@@ -6,6 +6,7 @@ from . import abi as a
 
 
 class WireArena:
+    hash_domains=("memory-state","sir")
     def __init__(self,literals,budget):
         self.mem=(ctypes.c_uint32*a.WORDS)()
         self.mem[a.NEXT],self.mem[a.POOL],self.mem[a.BUDGET]=1,a.PBASE,budget
@@ -113,7 +114,7 @@ class WireArena:
         elif kind==a.ARRAY: value=[visit(v) for _,v in self.edges(h)]
         elif kind==a.DIGEST:
             domain=visit(x)
-            if domain not in ("memory-state","sir"):
+            if domain not in self.hash_domains:
                 raise ValueError(("unknown semantic hash domain",domain))
             value="sha256:"+sha256(("aura:"+domain+":1\0").encode()+cj1.wire(visit(n))).hexdigest()
         elif kind==a.SORTED:

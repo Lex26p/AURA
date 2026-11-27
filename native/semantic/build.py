@@ -63,7 +63,7 @@ def partition(groups):
             yield family,unit
 
 
-def make_module(unit,funcs):
+def make_module(unit,funcs,pid=PID):
     real=deepcopy(unit)
     local={row["id"] for row in real}
     imports=set()
@@ -89,19 +89,19 @@ def make_module(unit,funcs):
                                         "blocks":[c.block("entry",[],c.ret({"u32":0}))]}}
             declarations.append(projection)
         boundary=c.mod("links",declarations,sorted(imports))
-        interface=c.cj1.digest("interface",c.cj1.public_view(boundary,"api",PID))
+        interface=c.cj1.digest("interface",c.cj1.public_view(boundary,"api",pid))
         routes=[{"id":"b."+n,"provider":"links","view":"api","slot":"s."+n,
                  "expected":{"module":"links","def":n},"interface":interface} for n in sorted(imports)]
         modules.append(boundary)
     entry="build."+real[0]["id"]
     real.append(c.linear(entry,[],"U8",[],c.ret({"u8":0})))
     modules.append(c.mod("impl",real,imports=routes))
-    return c.cj1.encode(c.package(PID,modules,entry=entry,owner="impl")),sorted(imports)
+    return c.cj1.encode(c.package(pid,modules,entry=entry,owner="impl")),sorted(imports)
 
 
 def one(task):
     from w5.driver import build
-    raw, key, cache, exports, imports = task
+    raw, key, cache, exports, imports, pid = task
     dest=cache/key
     dest.mkdir(parents=True,exist_ok=True)
     obj=dest/"impl.o"; seal=dest/"receipt.json"
@@ -133,7 +133,7 @@ def one(task):
                       binding(driver,"build_oir",partial(driver.build_oir,budget=limit)),
                       binding(driver,"build_mir",partial(driver.build_mir,budget=limit))):
                     m=build(src,tmp/"hosted",keep_intermediates=True)
-            units=[name for name,owner in m["units"].items() if owner==[PID,"impl"]]
+            units=[name for name,owner in m["units"].items() if owner==[pid,"impl"]]
             if len(units)!=1:
                 raise ValueError("expected one implementation module")
             filename=units[0]+".o"
@@ -150,9 +150,10 @@ def one(task):
         return {"failure":getattr(error,"detail",str(error)),"functions":exports}
 
 
-def link(out,partial=False,jobs=3,only=None):
+def link(out,partial=False,jobs=3,only=None,*,generator=generate,pid=PID,image_name="semantic",
+         receipt_format="AURA.NativeSemantic/1",partitioner=partition):
     out.mkdir(parents=True,exist_ok=True)
-    groups,funcs,raw=generate(out,partial)
+    groups,funcs,raw=generator(out,partial)
     deps={name:{op["args"][0]["local"] for block in row["body"]["blocks"]
                 for op in block["operations"] if op["op"]=="call"} for name,row in funcs.items()}
     if set().union(*deps.values())-set(funcs):
@@ -161,12 +162,12 @@ def link(out,partial=False,jobs=3,only=None):
     compiler=sha(c.cj1.wire([attest(),toolchain(),"AURA.W5.SemanticModules/1"]))
     cache=out/"objects"
     work=[]
-    for family,rows in partition(groups):
+    for family,rows in partitioner(groups):
         if only and family not in only:
             continue
-        source,imports=make_module(rows,funcs)
+        source,imports=make_module(rows,funcs,pid)
         key=sha(source+compiler.encode())[7:]
-        work.append((source,key,cache,[r["id"] for r in rows],imports))
+        work.append((source,key,cache,[r["id"] for r in rows],imports,pid))
     results=[]
     with ProcessPoolExecutor(max_workers=jobs) as pool:
         futures=[pool.submit(one,item) for item in work]
@@ -182,18 +183,18 @@ def link(out,partial=False,jobs=3,only=None):
     imported=sorted({name for r in results for name in r["imports"]})
     if len(set(exported))!=len(exported) or set(exported)!=set(funcs) or set(imported)-set(exported):
         raise ValueError("incomplete or ambiguous component linkage")
-    symbols={name:function_symbol([PID,"impl",name]) for name in exported}
-    target=out/"semantic.so"
-    aliases=["--defsym="+function_symbol([PID,"links",n])+"="+symbols[n] for n in imported]
+    symbols={name:function_symbol([pid,"impl",name]) for name in exported}
+    target=out/(image_name+".so")
+    aliases=["--defsym="+function_symbol([pid,"links",n])+"="+symbols[n] for n in imported]
     subprocess.run(["ld","-shared","-Bsymbolic","-z","defs","-z","noexecstack","--build-id=none",
                     "-o",target,*aliases,*(cache/r["cache"]/"impl.o" for r in results)],check=True)
     addresses={p[2]:p[0] for line in subprocess.check_output(["nm","-D","--defined-only",target],text=True).splitlines()
                if len(p:=line.split())==3}
-    if any(addresses[function_symbol([PID,"links",n])]!=addresses[symbols[n]] for n in imported):
+    if any(addresses[function_symbol([pid,"links",n])]!=addresses[symbols[n]] for n in imported):
         raise ValueError("ELF alias does not bind real implementation")
     from native.semantic.link_check import check_stack
     stack=check_stack(target,symbols,deps)
-    receipt={"format":"AURA.NativeSemantic/1","source":sha(raw),"tables":sha((out/"literals.json").read_bytes()),
+    receipt={"format":receipt_format,"source":sha(raw),"tables":sha((out/"literals.json").read_bytes()),
              "image":sha(target.read_bytes()),"compiler":compiler,"units":results,"symbols":symbols,
              "partial":partial,"platform":"linux-x64/1","stack":stack}
     (out/"component.json").write_bytes(c.cj1.wire(receipt))

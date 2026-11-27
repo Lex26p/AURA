@@ -1,0 +1,210 @@
+{
+  "functions": [
+    {
+      "case": "arguments",
+      "function": [
+        "registerAndStack",
+        "app",
+        "arg1"
+      ],
+      "sha256": "9e95396e73b6675cf7951910f384f2831b79e5a25099e9c267f46507f4182fd7",
+      "byteEqual": true,
+      "frameBytes": 16,
+      "spills": 0
+    },
+    {
+      "case": "arguments",
+      "function": [
+        "registerAndStack",
+        "app",
+        "arg6"
+      ],
+      "sha256": "41ddda349b47d57f0bf40ff093d63b3a119f8637296165ddc6bde92eba0fbff7",
+      "byteEqual": true,
+      "frameBytes": 48,
+      "spills": 1
+    },
+    {
+      "case": "arguments",
+      "function": [
+        "registerAndStack",
+        "app",
+        "arg9"
+      ],
+      "sha256": "5340e2072988a42fcc75e7d3add9678f8534d94ecb0012f25a5998f1c6a9210a",
+      "byteEqual": true,
+      "frameBytes": 64,
+      "spills": 4
+    },
+    {
+      "case": "arguments",
+      "function": [
+        "registerAndStack",
+        "app",
+        "run"
+      ],
+      "sha256": "c01328c21e05fae32eed506b62e82dc4f450f71e9652eb9f211727dfab38fb97",
+      "byteEqual": true,
+      "frameBytes": 80,
+      "spills": 4
+    },
+    {
+      "case": "pressure",
+      "function": [
+        "liveAcrossCall11",
+        "app",
+        "pass"
+      ],
+      "sha256": "fbd43b891adfafe2e9e6a07ef53b3987fb518452e0b9841c55fb7c6c51869c8a",
+      "byteEqual": true,
+      "frameBytes": 16,
+      "spills": 0
+    },
+    {
+      "case": "pressure",
+      "function": [
+        "liveAcrossCall11",
+        "app",
+        "run"
+      ],
+      "sha256": "9f417b627e036923259214cf077f870d19ac554959f2fd3532dc69b15d26f365",
+      "byteEqual": true,
+      "frameBytes": 160,
+      "spills": 13
+    },
+    {
+      "case": "swap",
+      "function": [
+        "swapAtBackedge",
+        "app",
+        "run"
+      ],
+      "sha256": "df2673a91e9da66b56a826b9aa51f1e2339163bef2f44ad5dd4981572f1ffdf7",
+      "byteEqual": true,
+      "frameBytes": 48,
+      "spills": 0
+    },
+    {
+      "case": "records",
+      "function": [
+        "packedReturn",
+        "app",
+        "make"
+      ],
+      "sha256": "14be1daa01dd78e7ac7a98f7f17c6565fd7c9edc3b41f9bd48c1dc6ad110b6bb",
+      "byteEqual": true,
+      "frameBytes": 48,
+      "spills": 0
+    },
+    {
+      "case": "records",
+      "function": [
+        "packedReturn",
+        "app",
+        "mass"
+      ],
+      "sha256": "59e82a08e8bf7cd2e39cbe2659152901394fb3f6c52f4a1e161d02e4da310711",
+      "byteEqual": true,
+      "frameBytes": 32,
+      "spills": 0
+    },
+    {
+      "case": "records",
+      "function": [
+        "packedReturn",
+        "app",
+        "run"
+      ],
+      "sha256": "6115c2290cc8a7e0ffcd4153df2e6501a0b270e93e42df2f9d30f85aaa861293",
+      "byteEqual": true,
+      "frameBytes": 32,
+      "spills": 0
+    },
+    {
+      "case": "indexed",
+      "function": [
+        "externalU32Table",
+        "app",
+        "run"
+      ],
+      "sha256": "48d2a6e4b8bd7ae7521dc73661810991cfdc08512e00ff4cfb9152acb459d585",
+      "byteEqual": true,
+      "frameBytes": 32,
+      "spills": 0
+    },
+    {
+      "case": "arithmetic",
+      "function": [
+        "checkedRecipe",
+        "app",
+        "run"
+      ],
+      "sha256": "7a369e984fcc84274f2dceb29b5cfea73ce1919c078c1ec9a2f358a7fa5d5a20",
+      "byteEqual": true,
+      "frameBytes": 48,
+      "spills": 0
+    },
+    {
+      "case": "enum",
+      "function": [
+        "enumWord",
+        "app",
+        "run"
+      ],
+      "sha256": "de5dbec20c399cc78b1f801e2081964ec570ea7bd21fb07eabae7d2364e0a859",
+      "byteEqual": true,
+      "frameBytes": 16,
+      "spills": 0
+    }
+  ],
+  "mutations": [
+    "interfering-registers",
+    "misaligned-frame",
+    "hidden-result-argument-shift",
+    "lost-live-range",
+    "aliased-callee-save"
+  ],
+  "staticImages": [
+    {
+      "case": "padded-record-array-and-result-codecs",
+      "statics": [
+        {
+          "id": [
+            "backendData",
+            "app",
+            "compact"
+          ],
+          "symbol": "aura_d_6261636b656e6444617461_617070_636f6d70616374",
+          "alignment": 4,
+          "size": 4,
+          "bytes": "00010000"
+        },
+        {
+          "id": [
+            "backendData",
+            "app",
+            "large"
+          ],
+          "symbol": "aura_d_6261636b656e6444617461_617070_6c61726765",
+          "alignment": 4,
+          "size": 8,
+          "bytes": "0000000045102687"
+        },
+        {
+          "id": [
+            "backendData",
+            "app",
+            "rows"
+          ],
+          "symbol": "aura_d_6261636b656e6444617461_617070_726f7773",
+          "alignment": 4,
+          "size": 16,
+          "bytes": "d30000009a4832fed30000009a4832fe"
+        }
+      ]
+    }
+  ],
+  "image": "sha256:ec074c7aba7357f4e811c4c16b9b3a24564a5b99526eae3c46fd6e80148ec226",
+  "allocationBudget": 250000,
+  "status": "Accepted"
+}

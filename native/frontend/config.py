@@ -24,15 +24,16 @@ def binding(component, name, replacement):
         setattr(component,name,previous)
 
 
-def selected_worker(command, mode, stats, semantic_mode="bootstrap", semantic_stats=None):
+def selected_worker(command, mode, stats, semantic_mode="bootstrap", semantic_stats=None,
+                    backend_mode="bootstrap", backend_stats=None):
     if command.command == "build" and semantic_mode == "native":
         from native.semantic.api import Session
         with Session(stats=semantic_stats) as session:
-            return _selected(command, mode, stats, semantic_mode, session, semantic_stats)
-    return _selected(command, mode, stats, semantic_mode, None, semantic_stats)
+            return _selected(command, mode, stats, semantic_mode, session, semantic_stats, backend_mode,backend_stats)
+    return _selected(command, mode, stats, semantic_mode, None, semantic_stats, backend_mode,backend_stats)
 
 
-def _selected(command, mode, stats, semantic_mode, session, semantic_stats):
+def _selected(command, mode, stats, semantic_mode, session, semantic_stats, backend_mode,backend_stats):
     from .api import load
 
     try:
@@ -83,10 +84,20 @@ def _selected(command, mode, stats, semantic_mode, session, semantic_stats):
                             raise cli.Issue("SnapshotChanged","W2 frontend handoff")
                         return compile_result(front, mode=semantic_mode, session=session, stats=semantic_stats)
                     selected.enter_context(binding(driver,"compile_result",semantic_pinned))
+                if backend_mode!="bootstrap":
+                    from native.backend.provider import selected_build
+                    return selected_build(build,project,target,front,options,backend_mode,backend_stats)
                 return build(project,target,**options)
 
         with binding(runner,"parse",preadmission), binding(runner,"build",build_pinned):
-            return runner.qualify(source,output,store=store)
+            result=runner.qualify(source,output,store=store)
+            if backend_mode=="compare" and "comparison" in backend_stats:
+                report=backend_stats["comparison"]
+                report["bootstrapValidation"]=result["status"]
+                report["bootstrapObserved"]=result.get("observed")
+                report["observedEqual"]=(result["status"]==report["nativeValidation"]=="Accepted"
+                                         and result.get("observed")==report.get("nativeObserved"))
+            return result
 
 
 def run(argv):
@@ -95,27 +106,32 @@ def run(argv):
                         metavar="bootstrap|native|compare",help="W1 implementation (default: bootstrap)")
     parser.add_argument("--semantic","--semantic-implementation",default="bootstrap",
                         metavar="bootstrap|native|compare",help="W2 implementation (default: bootstrap)")
+    parser.add_argument("--backend","--backend-implementation",default="bootstrap",
+                        metavar="bootstrap|native|compare",help="W3/W4 implementation (default: bootstrap)")
     if "-h" in argv or "--help" in argv:
         print(parser.format_help())
         return integer_options.run(["--help"])
-    for name in ("frontend","semantic"):
+    for name in ("frontend","semantic","backend"):
         flags = {"--"+name,"--"+name+"-implementation"}
         if sum(arg.partition("=")[0] in flags for arg in argv) > 1:
             raise ProviderError("InvalidConfiguration","repeated "+name+" selection")
     options, remaining = parser.parse_known_args(argv)
-    for name in ("frontend","semantic"):
+    for name in ("frontend","semantic","backend"):
         if getattr(options,name) not in ("bootstrap","native","compare"):
             raise ProviderError("InvalidConfiguration","expected bootstrap, native or compare "+name)
         if any(arg.startswith("--"+name) for arg in remaining):
             raise ProviderError("InvalidConfiguration","unknown "+name+" option")
     stats = {"mode":options.frontend}
     semantic_stats = {"mode":options.semantic}
-    with binding(cli,"worker",lambda command: selected_worker(command,options.frontend,stats,options.semantic,semantic_stats)):
+    backend_stats={"mode":options.backend}
+    with binding(cli,"worker",lambda command: selected_worker(command,options.frontend,stats,options.semantic,semantic_stats,
+                                                              options.backend,backend_stats)):
         with redirect_stdout(StringIO()) as out:
             rc = integer_options.run(remaining)
     result = json.loads(out.getvalue())
     result["frontendProvider"] = stats
     result["semanticProvider"] = semantic_stats
+    result["backendProvider"] = backend_stats
     print(json.dumps(result,ensure_ascii=False))
     return rc
 

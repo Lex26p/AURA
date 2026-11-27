@@ -19,6 +19,11 @@ native/frontend/tables.json -text !eol
 native/semantic/** text=auto eol=lf
 native/semantic/*.cj1 -text !eol
 native/semantic/literals.json -text !eol
+native/backend/** text=auto eol=lf
+native/backend/*.cj1 -text !eol
+native/backend/literals.json -text !eol
+evidence/bootstrap/w8.7/component.json -text !eol
+evidence/bootstrap/w8.7/*.so binary
 evidence/bootstrap/w8.6/component.json -text !eol
 evidence/bootstrap/w8.6/*.so binary
 evidence/bootstrap/w8.5/component.json -text !eol

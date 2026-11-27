@@ -170,7 +170,7 @@ def strings():
 
 
 STACK=1_900_000
-def equality():
+def equality(wide_kind=None):
     f=Fn("jEqGroup",("x","y","n"))
     f.set("count","n")
     f.set("px",pos(f,"x")); f.set("py",pos(f,"y")); f.set("k",f.rd("px"))
@@ -202,7 +202,12 @@ def equality():
     f.label("other"); f.branch(f.eq("k",a.SORTED),"sorted","scalar")
     f.label("sorted"); guard(f,f.ne(member(f,"px",3),member(f,"py",3)))
     f.wr("s",member(f,"px",1)); f.wr(f.add("s",1),member(f,"py",1)); f.set("n",f.add("n",2)); f.jump("loop")
-    f.label("scalar"); f.branch(f.eq(f.call("jCmpScalar","x","y"),0),"loop","no")
+    f.label("scalar")
+    if wide_kind is not None:
+        f.branch(f.eq("k",wide_kind),"decimal","compare")
+        f.label("decimal"); f.set("x",member(f,"px",1)); f.set("y",member(f,"py",1)); f.jump("compare")
+        f.label("compare")
+    f.branch(f.eq(f.call("jCmpScalar","x","y"),0),"loop","no")
     f.label("no"); f.ret(0); yield f.done()
 
 

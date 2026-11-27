@@ -1,0 +1,22 @@
+{
+  "format": "AURA.BootstrapMigration.Backend/1",
+  "workspaceID": "AURA.ProgrammingLanguage",
+  "stage": "W8.7",
+  "inherits": {
+    "path": "manifests/native-semantic.json",
+    "sha256": "sha256:9afa677965ed716065729d4cdb4f3964a34ffe827876fdcc4a2d73c60343f43f"
+  },
+  "componentManifest": "evidence/bootstrap/w8.7/component.json",
+  "componentManifestSHA256": "sha256:7eea7085e084bac993f20ddd08ecdce5981836133d47d18be109f8f7b5bb6411",
+  "activeImplementation": "bootstrap",
+  "availableImplementations": [
+    "bootstrap",
+    "native",
+    "compare"
+  ],
+  "acceptedRevision": "sha256:21c4948222877960ed395a0b0b95b1dd0de8e437a31b491ef04f8498b03cf2bb",
+  "target": "linux-x64/1",
+  "source": "native/backend/backend.cj1",
+  "tables": "native/backend/literals.json",
+  "report": "evidence/bootstrap/W8.7_ACCEPTANCE.md"
+}

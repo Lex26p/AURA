@@ -21,6 +21,7 @@ mono_crash.*
 /build/w8.4/
 /build/w8.5/
 /build/w8.6/
+/build/w8.7/
 [Dd]ebug/
 [Dd]ebugPublic/
 [Rr]elease/

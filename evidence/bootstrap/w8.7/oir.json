@@ -1,0 +1,120 @@
+{
+  "status": "Accepted",
+  "image": "sha256:ec074c7aba7357f4e811c4c16b9b3a24564a5b99526eae3c46fd6e80148ec226",
+  "cases": [
+    {
+      "case": "independent",
+      "sirHash": "sha256:70da859c080d5d425a7b53d6caf653ab763da8b3edf85757306a3c90ed43f738",
+      "oirHash": "sha256:6bf4d1375630175531926c1d94914364150d7ab81438aea473c225d11791f68d",
+      "byteEqual": true
+    },
+    {
+      "case": "independent-reschedule",
+      "control": "Accepted",
+      "observed": "Accepted",
+      "diagnostic": null
+    },
+    {
+      "case": "forged-origin",
+      "control": "Rejected",
+      "observed": "Rejected",
+      "diagnostic": "InvalidOrigin"
+    },
+    {
+      "case": "broken-type",
+      "control": "Rejected",
+      "observed": "Rejected",
+      "diagnostic": "InvalidSSA"
+    },
+    {
+      "case": "wrong-snapshot",
+      "control": "Rejected",
+      "observed": "Rejected",
+      "diagnostic": "SnapshotMismatch"
+    },
+    {
+      "case": "stale-domain-hash",
+      "control": "Rejected",
+      "observed": "Rejected",
+      "diagnostic": "Integrity"
+    },
+    {
+      "case": "diamond",
+      "sirHash": "sha256:d904811d51a7692d49e1650a62acbc08a9766cd183443867ec879fce5996de33",
+      "oirHash": "sha256:4af7afac049664703785f49b72c82234ef3a734b94773387446ff559681585d6",
+      "byteEqual": true
+    },
+    {
+      "case": "broken-edge",
+      "control": "Rejected",
+      "observed": "Rejected",
+      "diagnostic": "InvalidOIR"
+    },
+    {
+      "case": "false-diamond-dominator",
+      "control": "Rejected",
+      "observed": "Rejected",
+      "diagnostic": "InvalidOIR"
+    },
+    {
+      "case": "counter",
+      "sirHash": "sha256:b8385084a7e06a643ff75a8fe4c33c100c8b27e0a5341be786ee570caa732ffe",
+      "oirHash": "sha256:c278a04763cec67b9d31cdd2fed3643d8cb9994d2adebd857ba224e8ad19c443",
+      "byteEqual": true
+    },
+    {
+      "case": "exits",
+      "sirHash": "sha256:1b59385f46127f98a45c2a341353c17aa39d9ff662f41618a1f10e7dc29b8346",
+      "oirHash": "sha256:25ccf7e03efe2b05e5af9d9432f6cd2feb91034aacb3d619fc096ca758fe3cb8",
+      "byteEqual": true
+    },
+    {
+      "case": "history",
+      "sirHash": "sha256:e9742f29a7a5c934e469a84f8f251ae2715de2ff7d482ec9bce791939b88fd4e",
+      "oirHash": "sha256:ec49dad59118b87cf5f44eb36e937540a06b74973a5f54a3e27aceb8dc5729a6",
+      "byteEqual": true
+    },
+    {
+      "case": "missing-memory-dependency",
+      "control": "Rejected",
+      "observed": "Rejected",
+      "diagnostic": "InvalidDependency"
+    },
+    {
+      "case": "array",
+      "sirHash": "sha256:d619ff3c882662620e69814d8e7c70a1528095feb9ff68c3dd3040bbdcbe8dde",
+      "oirHash": "sha256:db314ec9e872ecc0717225a425d76561e4ef01fac4c69a91d8bc0ca1001af72a",
+      "byteEqual": true
+    },
+    {
+      "case": "notifications",
+      "sirHash": "sha256:e3bab7a7421b10d77c525174e02e4ed3d3998a4be058cf03f3f59153f8ec5151",
+      "oirHash": "sha256:13c12b585e294e94f02847d0c986401d238c54c15fb14f9756b9beed6ceefad4",
+      "byteEqual": true
+    },
+    {
+      "case": "lost-port-order",
+      "control": "Rejected",
+      "observed": "Rejected",
+      "diagnostic": "InvalidDependency"
+    },
+    {
+      "case": "errors",
+      "sirHash": "sha256:8c290cb52a8099ef92d87a349b94f0e843d6948dc01d312ad9477875117114b7",
+      "oirHash": "sha256:777f1cf816f8dbda4dacfb060ced87237d0a0f093eaf9128d96bc717bd173d73",
+      "byteEqual": true
+    },
+    {
+      "case": "record",
+      "sirHash": "sha256:3c265fbecc89ed4857268da38eb40efd6bb539fdd89729c95cc947456f3598ee",
+      "oirHash": "sha256:b4dd6bfd821381a47b26eb4dcddc145e61c6fb6e64166b67ef4a923319716bdd",
+      "byteEqual": true
+    },
+    {
+      "case": "loop-memory",
+      "sirHash": "sha256:3bc462a561eb3b2e85f6ac293ca4a21b0151520e65003b6dedde90eda0f9ad2f",
+      "oirHash": "sha256:394efbb0d25afbb06d2b5b94441ba9ce58d1915bfacf1c58f3857fa336bd4045",
+      "byteEqual": true
+    }
+  ]
+}
