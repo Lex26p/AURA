@@ -79,6 +79,7 @@ def collect(args):
     before = json.loads(git("show", PARENT + ":" + REGISTRY))
     return {
         "status": "Accepted", "previousCommit": PARENT,
+        "rawReports": {"w0.json": sha(args.w0.read_bytes()), "w82-suite.json": sha(args.w82.read_bytes())},
         "W0": {"trustedBaseline": w0["baseline"], "checks": list(w0["checks"]), "criteria": w0["criteria"]},
         "W8.2": {"status": w82["status"], "workerHash": w82["workerHash"], "cases": len(w82["numeric"]),
                  "suiteHash": w82["suiteHash"], "buildValidationID": w82["buildValidationID"]},

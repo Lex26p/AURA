@@ -121,6 +121,9 @@ def decide(commit):
         require(set(modes) == MODES and all(r["documentTiming"]["count"] >= 100 for r in modes.values()) and
                 len({r["observationHash"] for r in modes.values()}) == 1, case)
     regression = read(FOLDER / "regression.json")
+    require(set(regression["rawReports"]) == {"w0.json", "w82-suite.json"} and
+            all(sha((FOLDER / name).read_bytes()) == expected for name, expected in regression["rawReports"].items()),
+            "W0/W8.2 raw regression reports")
     require(regression["W8.3"]["total"] == 1000160 and regression["W8.3"]["mismatches"] == 0 and
             regression["rc1ReleaseFiles"] == 3497 and regression["W8.3ValidationID"] == prior["validationID"],
             "regressions")
