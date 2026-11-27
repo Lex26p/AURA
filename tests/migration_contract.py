@@ -62,6 +62,16 @@ def check():
         if response(wanted).hex() != case["response"]:
             raise ValueError(("ResponseBytes", case["token"]))
     req, rep = request("0"), response(0)
+    high_byte = req[:8] + b"\xff" + bytes(9)
+    if unpack_request(high_byte) != (1, b"\xff" + bytes(9)):
+        raise ValueError("Non-ASCII payload is a well-formed frame")
+    try:
+        cj1.integer(chr(255))
+    except ValueError as exc:
+        if str(exc) != ERROR:
+            raise
+    else:
+        raise ValueError("Non-ASCII byte accepted as a decimal digit")
     invalid = [(unpack_request, raw) for raw in (req[:-1], req+b"x", b"B"+req[1:], req[:4]+b"\x02"+req[5:],
                req[:5]+b"\x00"+req[6:], req[:6]+b"\x0c"+req[7:], req[:7]+b"\x01"+req[8:],
                req[:-1]+b"\x01", req[:6]+b"\x0b"+req[7:])]
@@ -75,7 +85,8 @@ def check():
                 continue
             raise
         raise ValueError("Invalid frame accepted")
-    return {"callbackCases":len(cases["cases"]), "wirePairs":len(cases["wire"]), "malformedFrames":len(invalid)}
+    return {"callbackCases":len(cases["cases"]), "wirePairs":len(cases["wire"]),
+            "malformedFrames":len(invalid), "rawNonAsciiFrame": "valid frame / IntegerRange"}
 
 
 if __name__ == "__main__":

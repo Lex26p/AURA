@@ -21,6 +21,12 @@ mono_crash.*
 [Dd]ebugPublic/
 [Rr]elease/
 [Rr]eleases/
+!/w7/release/
+/w7/release/*
+!/w7/release/AURA-Core0-RC1.tar.gz
+!/w7/release/AURA-Core0-RC1.sha256
+!/w7/release/RELEASE.json
+!/w7/release/qualification.json
 x64/
 x86/
 [Ww][Ii][Nn]32/

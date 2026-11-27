@@ -1,0 +1,24 @@
+{
+  "status": "Accepted",
+  "components": 39,
+  "verifiedRC1Files": 3497,
+  "prematureDefault": "Rejected",
+  "recovery": {
+    "restored": 3,
+    "secondRestore": 0,
+    "conflictPreserved": true
+  },
+  "pythonContract": {
+    "callbackCases": 27,
+    "wirePairs": 4,
+    "malformedFrames": 17,
+    "rawNonAsciiFrame": "valid frame / IntegerRange"
+  },
+  "smokeValidationID": "sha256:b8f2ded4d16cea98e7353a6b5e979de3817cf3c35ac5e0422baf4676dc6b26eb",
+  "gitRecovery": {
+    "gitPinnedFiles": 692,
+    "restoredAndRehashed": 2805,
+    "total": 3497,
+    "scope": "Git index blobs plus ignored release files in a temporary directory"
+  }
+}

@@ -3,6 +3,26 @@
 ###############################################################################
 * text=auto
 
+# Keep the bytes of the qualified bootstrap reproducible on Windows and Linux.
+/aura text eol=lf
+/aura-core0 text eol=lf
+/W*_ACCEPTANCE.md text eol=lf
+catalog/** text=auto eol=lf
+docs/** text=auto eol=lf
+evidence/bootstrap/** text=auto eol=lf
+fixtures/** text=auto eol=lf
+manifests/** text=auto eol=lf
+oracle/** text=auto eol=lf
+platform/** text=auto eol=lf
+schemas/** text=auto eol=lf
+spec/** text=auto eol=lf
+tests/** text=auto eol=lf
+w[1-7]/** text=auto eol=lf
+w7/toolchain-packages.txt -text !eol whitespace=cr-at-eol,blank-at-eol,blank-at-eof,space-before-tab
+w7/release/* -text !eol
+w7/release/qualification.json whitespace=cr-at-eol,blank-at-eol,blank-at-eof,space-before-tab
+w7/release/*.tar.gz binary
+
 ###############################################################################
 # Set default behavior for command prompt diff.
 #

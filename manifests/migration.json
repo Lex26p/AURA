@@ -1,6 +1,12 @@
 {
   "format": "AURA.BootstrapMigration/1",
   "workspaceID": "AURA.ProgrammingLanguage",
+  "repository": {
+    "origin": "https://github.com/Lex26p/AURA",
+    "gitRootCommit": "40b8cc047b109493fedaa13de2049fd70382a5b3",
+    "checkpointRef": "refs/tags/aura-w8.1",
+    "baselineRef": "refs/tags/aura-core0-rc1-archive"
+  },
   "stage": "W8.1",
   "baseline": {
     "path": "w7/release/AURA-Core0-RC1.tar.gz",

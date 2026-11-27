@@ -1,0 +1,26 @@
+# AURA Programming Language
+
+Текущая разработка ведётся в корне репозитория **Lex26p/AURA**. Рабочая версия компилятора — Core0 RC1. Этап W8.1 фиксирует её устройство и контракт первого компонента для переноса на AURA. Состояние каждой части и фактически выбранная реализация указаны в [Migration Manifest](manifests/migration.json).
+
+## Сборка из корня
+
+В Ubuntu 26.04 x86-64 выполните из корня рабочего дерева Git следующие команды.
+
+```sh
+python3 -B tools/restore_rc1.py --restore-missing
+sh ./aura-core0 build w5/examples/F-modules.cj1 --output /tmp/aura-example/program
+sh ./aura-core0 validate w5/examples/F-modules.cj1 --output /tmp/aura-example/program
+/tmp/aura-example/program
+echo "$?"
+```
+
+Ожидаемый результат — код 109 при пустом выводе. Первая команда восстанавливает только отсутствующие файлы из закреплённого архива. В существующей проверенной папке она покажет `restored: 0`. При несовпадении имеющегося файла операция завершается до записи. Проверку без записи выполняет `python3 -B tools/restore_rc1.py`. Для строгой сборки требуются версии инструментов из [инструкции RC1](w7/README.md).
+
+## Материалы проекта
+
+- [Карта рабочей папки, зависимости и план W8](docs/bootstrap-migration.md)
+- [Приёмка W8.1](W8.1_ACCEPTANCE.md) и [задание W8.2](docs/W8.2.md)
+- [Спецификация Core0](spec/Core0.md) и [приёмка RC1](W7_ACCEPTANCE.md)
+- [Архив самостоятельных прежних версий](archive/README.md)
+
+Папки `w1/`–`w7/` содержат действующие модули одного Python Bootstrap и свидетельства их квалификации. Точка входа `aura-core0` обращается к этому коду. Историческая команда `aura` воспроизводит интерфейс W5.

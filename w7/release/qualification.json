@@ -1,0 +1,61 @@
+{
+  "buildsIndexed": 93,
+  "criteria": {
+    "1": "Accepted",
+    "10": "Accepted",
+    "11": "Accepted",
+    "12": "Accepted",
+    "13": "Accepted",
+    "14": "Accepted",
+    "15": "Accepted",
+    "16": "Accepted",
+    "17": "Accepted",
+    "18": "Accepted",
+    "19": "Accepted",
+    "2": "Accepted",
+    "20": "Accepted",
+    "21": "Accepted",
+    "22": "Accepted",
+    "23": "Accepted",
+    "24": "Accepted",
+    "25": "Accepted",
+    "26": "Accepted",
+    "27": "Accepted",
+    "28": "Accepted",
+    "29": "Accepted",
+    "3": "Accepted",
+    "30": "Accepted",
+    "4": "Accepted",
+    "5": "Accepted",
+    "6": "Accepted",
+    "7": "Accepted",
+    "8": "Accepted",
+    "9": "Accepted"
+  },
+  "format": "AURA.Core0.ReleaseQualification/1",
+  "freezeID": "sha256:190d039963d8e25e1a962b776a4695f0c51faa608ad1664ee208a346f8c08b3e",
+  "programReceipts": {
+    "Accepted": 90,
+    "Rejected": 2,
+    "Unknown": 1
+  },
+  "receipts": {
+    "W7_ACCEPTANCE.md": "c254159181e92903ca45439752e0db7e2c42ff1a7efe0dac30ddf1c2ae50c72d",
+    "w7/release/AURA-Core0-RC1.sha256": "6b960960bc5dc215b7456a39715c55699cf8115fd4d4b6edb83b3998aef62f16",
+    "w7/release/RELEASE.json": "e34e29902ed9711a04f5f624c66d53c802ffa9dc7ff872c16b522b95f908c0dd",
+    "w7/results/build-manifest.json": "dd487e83a319e4a6a583f9291226d05a8f12779f23b726c0c2e61e9b78822a93",
+    "w7/results/clean-environment-setup.json": "d8ef564ea260b037d4c57ca4e9b7c43bda2b6f876c5af5cf9e550351d4563815",
+    "w7/results/clean-environment.json": "20e7fd0b7d26daf6c7037018450d6146f730f388d6dc5bc607fc156bf4a2dc8a",
+    "w7/results/clean.json": "e61dc7573fad113338adf6e3ee32f30458e6edb078b02907a2012d5c264586fd",
+    "w7/results/validation-manifest.json": "db555b9cc50b9bc69fdc14cf2f8ae1503ec0ea2ef8a8abbdc9b35621506da66a"
+  },
+  "scope": "Core0/Mod/1; hosted Linux x86-64, WSL2 Ubuntu 26.04; one physical host and kernel",
+  "status": "Accepted",
+  "verifiedArchive": {
+    "bytes": 8812387,
+    "files": 3497,
+    "path": "w7/release/AURA-Core0-RC1.tar.gz",
+    "sha256": "b37c635bfa42d2e21dbfc25d8b82badcff6bf42b27ce5a3bd8d16a017363d793",
+    "uniqueFileBodies": 2986
+  }
+}

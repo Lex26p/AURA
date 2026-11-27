@@ -15,7 +15,7 @@ def probe():
     with tempfile.TemporaryDirectory(prefix="aura-bootstrap-probe-") as work:
         image = Path(work) / "program"
         for command in ("build", "validate"):
-            result = subprocess.run(["sh", "w7/aura", command, SOURCE, "--output", str(image)],
+            result = subprocess.run(["sh", "aura-core0", command, SOURCE, "--output", str(image)],
                                     cwd=ROOT, capture_output=True, timeout=205)
             if result.returncode:
                 raise RuntimeError((command, result.returncode, result.stdout, result.stderr))

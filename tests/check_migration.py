@@ -1,9 +1,13 @@
 """Check the W8 workspace manifest and its anchors without rebuilding the compiler."""
 import ast
 import hashlib
+import io
 import json
 import re
+import subprocess
+import sys
 import tarfile
+import tempfile
 from graphlib import TopologicalSorter
 from pathlib import Path
 
@@ -35,8 +39,14 @@ def digest(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
+def workspace_file(name):
+    path = (ROOT / name).resolve()
+    require(not Path(name).is_absolute() and path.is_relative_to(ROOT) and path.is_file(), name)
+    return path
+
+
 def read(name):
-    return json.loads((ROOT / name).read_bytes())
+    return json.loads(workspace_file(name).read_bytes())
 
 
 def wire(value):
@@ -65,8 +75,7 @@ def verify_baseline(registry):
 
 def symbol(entry):
     filename, _, qualified = entry.partition("#")
-    path = ROOT/filename
-    require(path.is_file(), entry)
+    path = workspace_file(filename)
     if qualified:
         node = ast.parse(path.read_bytes())
         for part in qualified.split("."):
@@ -74,19 +83,48 @@ def symbol(entry):
             require(node is not None, entry)
 
 
+def check_selection(row):
+    key = row["ComponentID"]
+    status = row["migrationStatus"]
+    require(status in STATES, key)
+    index = STATES.index(status)
+    expected = "aura" if index >= STATES.index("DefaultAURA") else "bootstrap"
+    require(row["activeImplementation"] == expected, "active default: " + key)
+    if index < STATES.index("DifferentiallyValidated"):
+        return
+    gates = (("DifferentiallyValidated","differential"), ("Integrated","integration"),
+             ("DefaultAURA","defaultDecision"), ("RetiredPython","ownerRetirement"))
+    artifact = row.get("nativeArtifactHash", "")
+    require(re.fullmatch(r"sha256:[0-9a-f]{64}", artifact), "native artifact: " + key)
+    for state, kind in gates:
+        if index >= STATES.index(state):
+            ref = row.get("migrationEvidence", {}).get(kind, {})
+            require(ref.get("path") and ref.get("sha256"), "missing " + kind + ": " + key)
+            raw = workspace_file(ref["path"]).read_bytes()
+            require("sha256:" + digest(raw) == ref["sha256"], ref["path"])
+            decision = json.loads(raw)
+            for name, value in (("kind",kind), ("status","Accepted"), ("ComponentID",key),
+                                ("artifactHash",artifact), ("contractVersion",row["contractVersion"])):
+                require(decision.get(name) == value, (key,kind,name))
+            if kind == "differential":
+                require(decision.get("validationID") and decision["validationID"] == row["ValidationID"], key)
+
+
 def verify_registry(registry):
-    require(registry["format"] == "AURA.BootstrapMigration/1" and registry["stage"] == "W8.1", "wrong checkpoint")
+    require(registry["format"] == "AURA.BootstrapMigration/1" and
+            re.fullmatch(r"W8\.(?:[1-9]|10)", registry["stage"]), "wrong checkpoint")
     require(tuple(registry["lifecycle"]) == STATES, "lifecycle")
     components = {c["ComponentID"]:c for c in registry["components"]}
-    require(len(registry["components"]) == len(components) and set(components) == REQUIRED, "component inventory")
+    require(len(registry["components"]) == len(components) and REQUIRED <= components.keys(), "component inventory")
     require(registry["firstComponent"] == "cj1-uint-token", "candidate")
     for key, row in components.items():
         require(row["name"] and row["language"] and row["contractVersion"] and row["currentImplementation"], key)
         for entry in row["currentImplementation"]:
             symbol(entry)
-        require(set(row["dependencies"]) <= REQUIRED and key not in row["dependencies"], key)
-        require(row["migrationStatus"] == "PythonOnly" and row["activeImplementation"] == "bootstrap" and
-                row["acceptedRevision"] == FREEZE, "premature promotion: " + key)
+        require(set(row["dependencies"]) <= components.keys() and key not in row["dependencies"], key)
+        if registry["stage"] == "W8.1":
+            require(row["migrationStatus"] == "PythonOnly" and row["acceptedRevision"] == FREEZE, key)
+        check_selection(row)
         evidence = read(row["testCoverage"]["path"])
         if row["ValidationID"] is not None:
             require(evidence["status"] == "Accepted" and evidence["validationID"] == row["ValidationID"], key)
@@ -109,9 +147,80 @@ def verify_probe():
     return ident
 
 
+def verify_recovery():
+    sys.path.insert(0, str(ROOT / "tools"))
+    from restore_rc1 import check_or_restore, inputs
+    archive, manifest = inputs(ROOT)
+    names = ["w7/artifacts/history/F-modules/program",
+             "w7/artifacts/history/F-modules/program.build/core0.ld", "w7/toolchain-packages.txt"]
+    with tempfile.TemporaryDirectory() as work:
+        root = Path(work).resolve()
+        run = lambda restore: check_or_restore(root, archive, manifest, names, restore)
+        require(run(False)["missing"] == 3 and not list(root.iterdir()), "read-only preflight")
+        require(run(True)["restored"] == 3 and run(True)["restored"] == 0, "idempotent recovery")
+        present = root / names[0]
+        present.write_bytes(b"local edit")
+        (root / names[-1]).unlink()
+        try:
+            run(True)
+        except ValueError as exc:
+            require("left untouched" in str(exc), str(exc))
+        else:
+            raise ValueError("overwrite of a local change")
+        require(present.read_bytes() == b"local edit" and not (root/names[-1]).exists(), "conflict changed files")
+    return {"restored":3, "secondRestore":0, "conflictPreserved":True}
+
+
+def verify_git_recovery():
+    """Read pinned sources from Git and exercise only the omitted artifacts in a temp dir."""
+    sys.path.insert(0, str(ROOT / "tools"))
+    from restore_rc1 import inputs, check_or_restore
+    archive, manifest = inputs(ROOT)
+    expected = manifest["files"]
+    roots = sorted({p.split("/")[0] for p in expected})
+    listing = subprocess.check_output(["git", "ls-files", "--stage", "-z", "--", *roots], cwd=ROOT)
+    selected = {}
+    for entry in filter(None, listing.split(b"\0")):
+        meta, name = entry.split(b"\t", 1)
+        name = name.decode()
+        if name in expected:
+            mode, obj, stage = meta.split()
+            require(stage == b"0" and (mode == b"100755") == (name in manifest["executable"]), name)
+            selected[name] = obj
+    objects = sorted(set(selected.values()))
+    proc = subprocess.run(["git", "cat-file", "--batch"], cwd=ROOT, input=b"\n".join(objects)+b"\n",
+                          capture_output=True, check=True)
+    stream = io.BytesIO(proc.stdout)
+    hashes = {}
+    for want in objects:
+        oid, kind, length = stream.readline().split()
+        require(oid == want and kind == b"blob", "unexpected Git object")
+        hashes[oid] = "sha256:" + digest(stream.read(int(length)))
+        require(stream.read(1) == b"\n", "Git batch framing")
+    for name, obj in selected.items():
+        require(expected[name] == hashes[obj], "Git checkout content differs: " + name)
+    omitted = sorted(expected.keys() - selected.keys())
+    with tempfile.TemporaryDirectory() as work:
+        root = Path(work).resolve()
+        result = check_or_restore(root, archive, manifest, omitted, True)
+        require(result["restored"] == len(omitted) and not result["missing"], "incomplete restore")
+        require(not check_or_restore(root, archive, manifest, omitted, False)["missing"], "missing artifacts")
+    return {"gitPinnedFiles":len(selected), "restoredAndRehashed":len(omitted),
+            "total":len(expected), "scope":"Git index blobs plus ignored release files in a temporary directory"}
+
+
 def main():
     registry = read("manifests/migration.json")
     count = verify_registry(registry)
+    # A historical integration ValidationID cannot authorize a new default.
+    premature = dict(registry["components"][0], migrationStatus="DefaultAURA", activeImplementation="aura",
+                     nativeArtifactHash="sha256:"+"0"*64, migrationEvidence={})
+    try:
+        check_selection(premature)
+    except ValueError as exc:
+        require("missing differential" in str(exc), str(exc))
+    else:
+        raise ValueError("promoted a component without differential evidence")
     files = verify_baseline(registry)
     for doc in ("docs/bootstrap-frontend.md","docs/bootstrap-ir.md","docs/bootstrap-toolchain.md",
                 "docs/bootstrap-migration.md","docs/W8.2.md","W8.1_ACCEPTANCE.md"):
@@ -119,9 +228,17 @@ def main():
         for ref in re.findall(r"\]\(([^)]+)\)", path.read_text(encoding="utf8")):
             if not ref.startswith(("http:", "https:", "#")):
                 require((path.parent/ref.split("#")[0]).exists(), (doc,ref))
-    return {"status":"Accepted", "components":count, "verifiedRC1Files":files,
+    return {"status":"Accepted", "components":count, "verifiedRC1Files":files, "prematureDefault":"Rejected",
+            "recovery":verify_recovery(),
             "pythonContract":check_token(), "smokeValidationID":verify_probe()}
 
 
 if __name__ == "__main__":
-    print(json.dumps(main(), indent=2))
+    import argparse
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--git-recovery", action="store_true", help="also test every release file absent from the Git index")
+    args = cli.parse_args()
+    result = main()
+    if args.git_recovery:
+        result["gitRecovery"] = verify_git_recovery()
+    print(json.dumps(result, indent=2))
