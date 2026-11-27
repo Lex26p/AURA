@@ -4,10 +4,10 @@
   "repository": {
     "origin": "https://github.com/Lex26p/AURA",
     "gitRootCommit": "40b8cc047b109493fedaa13de2049fd70382a5b3",
-    "checkpointRef": "refs/tags/aura-w8.2",
+    "checkpointRef": "refs/tags/aura-w8.3",
     "baselineRef": "refs/tags/aura-core0-rc1-archive"
   },
-  "stage": "W8.2",
+  "stage": "W8.3",
   "baseline": {
     "path": "w7/release/AURA-Core0-RC1.tar.gz",
     "archiveSHA256": "b37c635bfa42d2e21dbfc25d8b82badcff6bf42b27ce5a3bd8d16a017363d793",
@@ -35,7 +35,7 @@
       "contractVersion": "AURA.CJ1.UIntToken/1",
       "dependencies": [],
       "portability": "candidate",
-      "migrationStatus": "AURABuilt",
+      "migrationStatus": "DifferentiallyValidated",
       "activeImplementation": "bootstrap",
       "nativeBuild": {
         "path": "evidence/bootstrap/w8.2-component.json",
@@ -46,13 +46,17 @@
         "nativeTrials": {
           "path": "evidence/bootstrap/w8.2/tests.json",
           "sha256": "sha256:90cd6e73231ce7fd3fed111531852135a7f6ab6a481a929fc526f211d0e452dd"
+        },
+        "differential": {
+          "path": "evidence/bootstrap/w8.3/validation.json",
+          "sha256": "sha256:d7477af75cf83d70b0b8f96600ebcee09aea392023747e2483003db0b49d028e"
         }
       },
       "testCoverage": {
-        "path": "evidence/bootstrap/w8.2/qualification.json",
-        "scope": "W8.2 fixed worker build, verified link, direct ABI and native smoke"
+        "path": "evidence/bootstrap/w8.3/validation.json",
+        "scope": "W8.3 finite three-way differential campaign"
       },
-      "ValidationID": "sha256:983d9df88782ede534fc5afd10afb1c42a7fd68e19a75bb2ed26804239bcd4ee",
+      "ValidationID": "sha256:1c9c92544127dde9d546df129c1c0761e0515f5fffe78b9ab2a4ea86c6ded8a6",
       "acceptedRevision": "sha256:190d039963d8e25e1a962b776a4695f0c51faa608ad1664ee208a346f8c08b3e"
     },
     {

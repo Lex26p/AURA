@@ -18,6 +18,7 @@ echo "$?"
 
 ## Материалы проекта
 
+- [Сравнительная проверка компонента W8.3, полный журнал и команды повторения](evidence/bootstrap/W8.3_ACCEPTANCE.md)
 - [Сборка, запуск и испытания нативного компонента W8.2](evidence/bootstrap/W8.2_ACCEPTANCE.md)
 - [Карта рабочей папки, зависимости и план W8](docs/bootstrap-migration.md)
 - [Приёмка W8.1](W8.1_ACCEPTANCE.md) и [задание W8.2](docs/W8.2.md)

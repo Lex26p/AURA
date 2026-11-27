@@ -1,0 +1,59 @@
+{
+  "counterexamples": [],
+  "minimizerControl": {
+    "minimal": {
+      "aura": "IntegerRange",
+      "auraValue": null,
+      "buildValidationID": "sha256:983d9df88782ede534fc5afd10afb1c42a7fd68e19a75bb2ed26804239bcd4ee",
+      "class": "synthetic-observation-fault",
+      "diagnostic": null,
+      "differences": [
+        "wire-bytes"
+      ],
+      "exit": 0,
+      "id": "minimizer-control",
+      "inputHex": "78",
+      "kind": "text",
+      "match": false,
+      "oracle": "IntegerRange",
+      "oracleCause": "Lexical",
+      "oracleWire": "413852530101010000000000",
+      "python": "IntegerRange",
+      "pythonException": "ValueError",
+      "requestHex": "413852510101010078000000000000000000",
+      "seed": null,
+      "signal": null,
+      "stderr": "",
+      "wire": "413852530101000007000000"
+    },
+    "minimality": "deleting any one remaining byte/codepoint loses this discrepancy signature",
+    "original": {
+      "aura": "IntegerRange",
+      "auraValue": null,
+      "buildValidationID": "sha256:983d9df88782ede534fc5afd10afb1c42a7fd68e19a75bb2ed26804239bcd4ee",
+      "class": "synthetic-observation-fault",
+      "diagnostic": null,
+      "differences": [
+        "wire-bytes"
+      ],
+      "exit": 0,
+      "id": "minimizer-control",
+      "inputHex": "317837",
+      "kind": "text",
+      "match": false,
+      "oracle": "IntegerRange",
+      "oracleCause": "Lexical",
+      "oracleWire": "413852530101010000000000",
+      "python": "IntegerRange",
+      "pythonException": "ValueError",
+      "requestHex": "413852510101030031783700000000000000",
+      "seed": null,
+      "signal": null,
+      "stderr": "",
+      "wire": "413852530101000007000000"
+    },
+    "replayMinimal": "python3 -B tests/differential_cj1.py --minimizer-control",
+    "replayOriginal": "python3 -B tests/differential_cj1.py --minimizer-control",
+    "reproducible": true
+  }
+}

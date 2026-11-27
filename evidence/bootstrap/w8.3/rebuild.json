@@ -1,0 +1,175 @@
+{
+  "builds": [
+    {
+      "MIR": "sha256:b3c0aabf340fb9ec175cf2e48de313babd4ab8aef5366467253804586adc941b",
+      "OIR": "sha256:dfba383f80a7cbd9ac5666094c01b936fc0a9a2f191d8a88bdea8beeb4452c8c",
+      "SIR": "sha256:f9360b27a078661165df1b904db08a1e77d4590c06d6d14676ae4288bee2d7a8",
+      "buildID": "sha256:8b407a33655219e24b506d6439585bcc2e05206bfb8b924290db5c44fd311328",
+      "files": {
+        "hosted": "sha256:c1aff06231286965c4d0c5f58010f0418c9941a91fd542ac9cf24d2fa822dbc8",
+        "link-proof.json": "sha256:831d5c9fdcf2640c22a13658630dcfc878d865efc36b1e07819897c4c9281ea8",
+        "linux-io.o": "sha256:21c4cc53b18f385dd846d3b41db67678c9277e7278654f20b840c0e68a77c0cf",
+        "token.o": "sha256:59c26fc841dcc2ffb19b2174e7ad3710167ce7a78a58a836a7034e66f56e59d1",
+        "worker": "sha256:a3d99d93ee45e6cbadde751c5f22cbd9c65de015a6845b75088ec9817fb28284",
+        "worker-host.o": "sha256:d7818a6bcb314bca5a0d904d46f9318c22d57f8c0f465ee572138d0045b7bc29",
+        "worker.map": "sha256:8408f7a720dac0d8e548fc43ec6da693a78315ee35dfca94796870fe35ca88de"
+      },
+      "hostedExecution": {
+        "exitCode": 42,
+        "packetsHex": [],
+        "stderrHex": "",
+        "stdoutHex": ""
+      },
+      "hostedStages": {
+        "assembly": "Accepted",
+        "elf": "Accepted",
+        "execution": "Accepted",
+        "frontend": "Accepted",
+        "mir": "Accepted",
+        "object": "Accepted",
+        "oir": "Accepted",
+        "sir": "Accepted"
+      },
+      "hostedW6ID": "ac116132074eb45b6bd32b09dde65f2b91958de1536d7b49570d6e9ba67df55e",
+      "hostedW7ID": "sha256:b3dd2c9e57b5f35dec41b74c9ae0fb3107d742452d5e3e89458c19a73f73da3d",
+      "observations": [
+        {
+          "exitCode": 0,
+          "request": "413852510101010030000000000000000000",
+          "stderr": "",
+          "stdout": "413852530101000000000000",
+          "token": "0"
+        },
+        {
+          "exitCode": 0,
+          "request": "413852510101030031783700000000000000",
+          "stderr": "",
+          "stdout": "413852530101010000000000",
+          "token": "1x7"
+        },
+        {
+          "exitCode": 0,
+          "request": "4138525101010a0035303030303030303030",
+          "stderr": "",
+          "stdout": "413852530101010000000000",
+          "token": "5000000000"
+        },
+        {
+          "exitCode": 0,
+          "request": "4138525101010a0034323934393637323936",
+          "stderr": "",
+          "stdout": "413852530101010000000000",
+          "token": "4294967296"
+        },
+        {
+          "exitCode": 0,
+          "request": "4138525101010a0034323934393637323935",
+          "stderr": "",
+          "stdout": "4138525301010000ffffffff",
+          "token": "4294967295"
+        }
+      ],
+      "qualifiedSymbol": "aura_f_636a3155496e74546f6b656e_746f6b656e_7061727365",
+      "seed": 1303,
+      "selectedUnit": "unit0001.o",
+      "sourceRevision": "sha256:f03e38b2290dc1771f80f34d785a215860a3fc62c224c0f443d10c589f9f79da"
+    },
+    {
+      "MIR": "sha256:b3c0aabf340fb9ec175cf2e48de313babd4ab8aef5366467253804586adc941b",
+      "OIR": "sha256:dfba383f80a7cbd9ac5666094c01b936fc0a9a2f191d8a88bdea8beeb4452c8c",
+      "SIR": "sha256:f9360b27a078661165df1b904db08a1e77d4590c06d6d14676ae4288bee2d7a8",
+      "buildID": "sha256:8b407a33655219e24b506d6439585bcc2e05206bfb8b924290db5c44fd311328",
+      "files": {
+        "hosted": "sha256:c1aff06231286965c4d0c5f58010f0418c9941a91fd542ac9cf24d2fa822dbc8",
+        "link-proof.json": "sha256:831d5c9fdcf2640c22a13658630dcfc878d865efc36b1e07819897c4c9281ea8",
+        "linux-io.o": "sha256:21c4cc53b18f385dd846d3b41db67678c9277e7278654f20b840c0e68a77c0cf",
+        "token.o": "sha256:59c26fc841dcc2ffb19b2174e7ad3710167ce7a78a58a836a7034e66f56e59d1",
+        "worker": "sha256:a3d99d93ee45e6cbadde751c5f22cbd9c65de015a6845b75088ec9817fb28284",
+        "worker-host.o": "sha256:d7818a6bcb314bca5a0d904d46f9318c22d57f8c0f465ee572138d0045b7bc29",
+        "worker.map": "sha256:8408f7a720dac0d8e548fc43ec6da693a78315ee35dfca94796870fe35ca88de"
+      },
+      "hostedExecution": {
+        "exitCode": 42,
+        "packetsHex": [],
+        "stderrHex": "",
+        "stdoutHex": ""
+      },
+      "hostedStages": {
+        "assembly": "Accepted",
+        "elf": "Accepted",
+        "execution": "Accepted",
+        "frontend": "Accepted",
+        "mir": "Accepted",
+        "object": "Accepted",
+        "oir": "Accepted",
+        "sir": "Accepted"
+      },
+      "hostedW6ID": "ab67cbaadbedbf42ae4301aad9655886d7647788bdd0f598d7fb174375d55ce9",
+      "hostedW7ID": "sha256:bbea2286ba8eabbe21c9decf5cb40616ec3f2c04cc14da211ce881be4b7f80e5",
+      "observations": [
+        {
+          "exitCode": 0,
+          "request": "413852510101010030000000000000000000",
+          "stderr": "",
+          "stdout": "413852530101000000000000",
+          "token": "0"
+        },
+        {
+          "exitCode": 0,
+          "request": "413852510101030031783700000000000000",
+          "stderr": "",
+          "stdout": "413852530101010000000000",
+          "token": "1x7"
+        },
+        {
+          "exitCode": 0,
+          "request": "4138525101010a0035303030303030303030",
+          "stderr": "",
+          "stdout": "413852530101010000000000",
+          "token": "5000000000"
+        },
+        {
+          "exitCode": 0,
+          "request": "4138525101010a0034323934393637323936",
+          "stderr": "",
+          "stdout": "413852530101010000000000",
+          "token": "4294967296"
+        },
+        {
+          "exitCode": 0,
+          "request": "4138525101010a0034323934393637323935",
+          "stderr": "",
+          "stdout": "4138525301010000ffffffff",
+          "token": "4294967295"
+        }
+      ],
+      "qualifiedSymbol": "aura_f_636a3155496e74546f6b656e_746f6b656e_7061727365",
+      "seed": 5307,
+      "selectedUnit": "unit0001.o",
+      "sourceRevision": "sha256:f03e38b2290dc1771f80f34d785a215860a3fc62c224c0f443d10c589f9f79da"
+    }
+  ],
+  "comparison": "fresh private Linux directories; byte-identical to release",
+  "component": {
+    "ABIProfile": "linux-sysv-amd64.aura/1",
+    "BuildID": "sha256:8b407a33655219e24b506d6439585bcc2e05206bfb8b924290db5c44fd311328",
+    "CompilerFreezeID": "sha256:190d039963d8e25e1a962b776a4695f0c51faa608ad1664ee208a346f8c08b3e",
+    "ComponentID": "cj1-uint-token",
+    "ComponentVersion": "1",
+    "Contract": "AURA.CJ1.UIntToken/1",
+    "ELFHash": "sha256:a3d99d93ee45e6cbadde751c5f22cbd9c65de015a6845b75088ec9817fb28284",
+    "ObjectHash": "sha256:59c26fc841dcc2ffb19b2174e7ad3710167ce7a78a58a836a7034e66f56e59d1",
+    "ProtocolVersion": 1,
+    "SnapshotRoot": "sha256:8f2352c055fc474ccbc4fd40cf40a96b1f67ffe12fd15e8d5b0e1ded5ca633e4",
+    "SourceRevision": "sha256:f03e38b2290dc1771f80f34d785a215860a3fc62c224c0f443d10c589f9f79da",
+    "TargetProfile": "linux-x64/1",
+    "ValidationID": "sha256:983d9df88782ede534fc5afd10afb1c42a7fd68e19a75bb2ed26804239bcd4ee",
+    "auraSourceHash": "sha256:39504a08676969729c37e61402690cdf53245c4cd004c2e1205ccccc8043dc1c",
+    "buildReceiptHash": "sha256:2fc92d17ccbf6497c98432419afe04b32f568579d6b7c6c611dcb1bb49b1c1b4",
+    "checkpoint": "e3a826c521bf6d0fc9f3441b34e191002bdf87b6",
+    "pythonFileHash": "sha256:b32be96a0e4425958c57cf7bd94cb9c18af54559f75d203b0ec54b0b842b19e9",
+    "pythonFunctionHash": "sha256:c6e6d8f2eb110a91b3279fc7f74539b476dda45dbdb3b3d6c2d50aecde7ec6cc"
+  },
+  "runnerHash": "sha256:f1db61c58e4aa368bb540086384ebfc5427042e4ffff6798ccd6aa2cb0cdb85d",
+  "status": "Accepted"
+}

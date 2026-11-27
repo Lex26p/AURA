@@ -1,0 +1,87 @@
+{
+  "caseSeed": "base seed + zero-based generated input index",
+  "component": {
+    "ABIProfile": "linux-sysv-amd64.aura/1",
+    "BuildID": "sha256:8b407a33655219e24b506d6439585bcc2e05206bfb8b924290db5c44fd311328",
+    "CompilerFreezeID": "sha256:190d039963d8e25e1a962b776a4695f0c51faa608ad1664ee208a346f8c08b3e",
+    "ComponentID": "cj1-uint-token",
+    "ComponentVersion": "1",
+    "Contract": "AURA.CJ1.UIntToken/1",
+    "ELFHash": "sha256:a3d99d93ee45e6cbadde751c5f22cbd9c65de015a6845b75088ec9817fb28284",
+    "ObjectHash": "sha256:59c26fc841dcc2ffb19b2174e7ad3710167ce7a78a58a836a7034e66f56e59d1",
+    "ProtocolVersion": 1,
+    "SnapshotRoot": "sha256:8f2352c055fc474ccbc4fd40cf40a96b1f67ffe12fd15e8d5b0e1ded5ca633e4",
+    "SourceRevision": "sha256:f03e38b2290dc1771f80f34d785a215860a3fc62c224c0f443d10c589f9f79da",
+    "TargetProfile": "linux-x64/1",
+    "ValidationID": "sha256:983d9df88782ede534fc5afd10afb1c42a7fd68e19a75bb2ed26804239bcd4ee",
+    "auraSourceHash": "sha256:39504a08676969729c37e61402690cdf53245c4cd004c2e1205ccccc8043dc1c",
+    "buildReceiptHash": "sha256:2fc92d17ccbf6497c98432419afe04b32f568579d6b7c6c611dcb1bb49b1c1b4",
+    "checkpoint": "e3a826c521bf6d0fc9f3441b34e191002bdf87b6",
+    "pythonFileHash": "sha256:b32be96a0e4425958c57cf7bd94cb9c18af54559f75d203b0ec54b0b842b19e9",
+    "pythonFunctionHash": "sha256:c6e6d8f2eb110a91b3279fc7f74539b476dda45dbdb3b3d6c2d50aecde7ec6cc"
+  },
+  "countsByInputClass": {
+    "W8.1": 28,
+    "W8.2": 12,
+    "W8.2-raw": 3,
+    "boundary": 24,
+    "empty": 62500,
+    "invalid-position": 51,
+    "leading-zeros": 62500,
+    "length-and-zero": 9,
+    "long-digits": 62500,
+    "long-nines": 62500,
+    "mixed-ascii": 62500,
+    "near-boundary": 62500,
+    "overflow-add": 62500,
+    "overflow-multiply": 62500,
+    "raw-byte-boundary": 28,
+    "raw-high-byte": 62500,
+    "raw-utf8-or-high": 5,
+    "repeated-digit": 62500,
+    "short": 62500,
+    "ten-valid": 62500,
+    "u32": 62500,
+    "unicode-text": 62500,
+    "whitespace": 62500,
+    "zeros-in-number": 62500
+  },
+  "countsByOracleCause": {
+    "AddOverflow": 62502,
+    "Lexical": 500112,
+    "MultiplyOverflow": 62507
+  },
+  "countsByOracleResult": {
+    "IntegerRange": 625121,
+    "Ok": 375039
+  },
+  "distinctInputsByKindAndBytes": 573416,
+  "elapsedSeconds": 472.205,
+  "files": {
+    "counterexamples.json": "sha256:13475cb2a23bf8389957a2249267a31aba3c42ed7200e2c0b871b37d9c74e93b",
+    "observations.jsonl.gz": "sha256:04e7d638c36ce769b5e2e62a6a9f3c8f533b85f357ef85b76f29ee322907eef0"
+  },
+  "fixedCompleted": 160,
+  "generatedCompleted": 1000000,
+  "generatedRequested": 1000000,
+  "generator": "AURA.CJ1.DifferentialCases/1",
+  "inputEncoding": {
+    "raw": "literal payload in frame; Python and Decimal receive Latin-1 one-byte projection",
+    "text": "UTF-8 bytes of the exact string; request uses A8RQ v1 sentinel as specified"
+  },
+  "internalReasons": "not exported by component wire or Python callback; evaluated independently in scoped branch trace",
+  "jobs": 4,
+  "mismatches": 0,
+  "oneRequestPerELFProcess": true,
+  "seed": 2692948006,
+  "sources": {
+    "evidence/bootstrap/w8.2/tests.json": "sha256:90cd6e73231ce7fd3fed111531852135a7f6ab6a481a929fc526f211d0e452dd",
+    "fixtures/migration/cj1-uint-token-v1.json": "sha256:f2f8f5fa539ec8f1dd08a649cdd9c0f9e53c153d77a86c159b97f73819abf227",
+    "tests/cj1.py": "sha256:b32be96a0e4425958c57cf7bd94cb9c18af54559f75d203b0ec54b0b842b19e9",
+    "tests/differential_cj1.py": "sha256:d87e9dd0ccdf365d4d16185980b8f495096aa4150bc59aad7c7bf188bb192e29",
+    "tests/migration_contract.py": "sha256:32bad6958e4f06c31cd9e39c91e90a6ddcc574fb7c94cea16b6f26a97ffb5b57",
+    "tests/native_cj1.py": "sha256:5b2c356c75519cb2ddea69cd24b7a12292d179f46b446b806390f110b605a66d"
+  },
+  "status": "Accepted",
+  "total": 1000160
+}
