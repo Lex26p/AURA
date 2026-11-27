@@ -1,6 +1,6 @@
 # AURA Programming Language
 
-Текущая разработка ведётся в корне репозитория **Lex26p/AURA**. Рабочая версия компилятора — Core0 RC1. С W8.4 штатный декодер CJ1 позволяет выбрать реализацию разбора целого токена для одного вызова компилятора. По умолчанию он использует Python. Нативный компонент квалифицирован для Linux x86-64. [Migration Manifest](manifests/migration.json)
+Рабочая версия компилятора — Core0 RC1. На Linux x86-64 команда `aura-core0` поддерживает нативный Frontend W8.5. Для одного запуска укажите `--frontend native` или `--frontend compare`. Без флага компилятор использует Python Bootstrap. Отдельный выбор реализации целого токена CJ1 из W8.4 также доступен. [Реестр W8.5](manifests/native-frontend.json) · [Реестр W8.4](manifests/migration.json)
 
 ## Сборка из корня
 
@@ -18,6 +18,7 @@ echo "$?"
 
 ## Материалы проекта
 
+- [Нативный Frontend W8.5, его профиль, команды и результаты проверки](evidence/bootstrap/W8.5_ACCEPTANCE.md)
 - [Выбор реализации CJ1, результаты интеграции и повторение испытаний W8.4](evidence/bootstrap/W8.4_ACCEPTANCE.md)
 - [Сравнительная проверка компонента W8.3, полный журнал и команды повторения](evidence/bootstrap/W8.3_ACCEPTANCE.md)
 - [Сборка, запуск и испытания нативного компонента W8.2](evidence/bootstrap/W8.2_ACCEPTANCE.md)

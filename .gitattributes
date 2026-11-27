@@ -13,6 +13,11 @@ evidence/bootstrap/** text=auto eol=lf
 fixtures/** text=auto eol=lf
 manifests/** text=auto eol=lf
 native/cj1/** text=auto eol=lf
+native/frontend/** text=auto eol=lf
+native/frontend/*.cj1 -text !eol
+native/frontend/tables.json -text !eol
+evidence/bootstrap/w8.5/component.json -text !eol
+evidence/bootstrap/w8.5/*.so binary
 evidence/bootstrap/w8.2/worker binary
 evidence/bootstrap/w8.2/hosted binary
 evidence/bootstrap/w8.2/*.o binary

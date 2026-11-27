@@ -1,0 +1,1088 @@
+{
+  "scope": "W8.5 integrated Frontend",
+  "portable": [
+    {
+      "case": "F-modules",
+      "inputSHA256": "sha256:791a2d450fbdfd15903c8508d298961b1f945d0c09761b0aadbc1deb0f9e3f13",
+      "expected": null,
+      "bootstrap": {
+        "status": "Accepted",
+        "w2BytesHash": "sha256:cba3bf6d15a6841bd59019ff613c24d67a9db05249b2e51583e448e8896762db",
+        "revision": "sha256:509fed46689955443cabc8e4bb5db0dc1e4ed7663a7eaa28137545961e81938b",
+        "root": "sha256:2738c26494a0f2ced341dda4e5719318e79522b364d3cbd1c502c396b0b1b2f7",
+        "modules": [
+          [
+            "w5modules",
+            "selector"
+          ],
+          [
+            "w5modules",
+            "app"
+          ]
+        ]
+      },
+      "native": {
+        "status": "Accepted",
+        "w2BytesHash": "sha256:cba3bf6d15a6841bd59019ff613c24d67a9db05249b2e51583e448e8896762db",
+        "revision": "sha256:509fed46689955443cabc8e4bb5db0dc1e4ed7663a7eaa28137545961e81938b",
+        "root": "sha256:2738c26494a0f2ced341dda4e5719318e79522b364d3cbd1c502c396b0b1b2f7",
+        "modules": [
+          [
+            "w5modules",
+            "selector"
+          ],
+          [
+            "w5modules",
+            "app"
+          ]
+        ]
+      },
+      "resolvedTypeReferences": 14,
+      "compare": {
+        "w2BytesHash": "sha256:cba3bf6d15a6841bd59019ff613c24d67a9db05249b2e51583e448e8896762db",
+        "metrics": {
+          "selectedSourceHash": "sha256:791a2d450fbdfd15903c8508d298961b1f945d0c09761b0aadbc1deb0f9e3f13",
+          "typeReferences": 14,
+          "decodeNs": 15861618,
+          "structureNs": 185495,
+          "resolveNs": 548380,
+          "documents": 1,
+          "integers": 40,
+          "hashes": 7,
+          "comparison": {
+            "match": true,
+            "bootstrap": {
+              "status": "Accepted",
+              "w2SHA256": "sha256:cba3bf6d15a6841bd59019ff613c24d67a9db05249b2e51583e448e8896762db"
+            },
+            "native": {
+              "status": "Accepted",
+              "w2SHA256": "sha256:cba3bf6d15a6841bd59019ff613c24d67a9db05249b2e51583e448e8896762db"
+            }
+          },
+          "loadNs": 140224781
+        }
+      },
+      "nativeBootstrapDecoderDisabled": true,
+      "injectedMismatch": {
+        "match": false,
+        "bootstrap": {
+          "status": "Accepted",
+          "w2SHA256": "sha256:cba3bf6d15a6841bd59019ff613c24d67a9db05249b2e51583e448e8896762db"
+        },
+        "native": {
+          "status": "Rejected",
+          "diagnostic": {
+            "version": 1,
+            "stage": "binding",
+            "revision": "sha256:509fed46689955443cabc8e4bb5db0dc1e4ed7663a7eaa28137545961e81938b",
+            "module": null,
+            "definition": null,
+            "node": null,
+            "field": null,
+            "route": [],
+            "code": "Integrity",
+            "rule": "acceptance fault injection",
+            "expected": null,
+            "actual": null
+          }
+        }
+      },
+      "compareAfterSourceReplacement": {
+        "match": true,
+        "bootstrap": {
+          "status": "Accepted",
+          "w2SHA256": "sha256:cba3bf6d15a6841bd59019ff613c24d67a9db05249b2e51583e448e8896762db"
+        },
+        "native": {
+          "status": "Accepted",
+          "w2SHA256": "sha256:cba3bf6d15a6841bd59019ff613c24d67a9db05249b2e51583e448e8896762db"
+        }
+      },
+      "W2AfterSourceRemoved": "sha256:8f99e1d20d19ade1869d3b4141b8de26e3ac40f35e0e27dab20d48d27cf82c20",
+      "status": "Accepted"
+    },
+    {
+      "case": "three-modules-private-and-public",
+      "inputSHA256": "sha256:f376df498b0cd932f316497a74c3a27e207248ba62006f183f464da852343726",
+      "expected": null,
+      "bootstrap": {
+        "status": "Accepted",
+        "w2BytesHash": "sha256:09ae974639d88947c1021faa369adb1aaa3417280e759850b0f3ed9c67d0286b",
+        "revision": "sha256:21222167c2774efe1583968bad6edfc8ce71a4a360ecab9935bc56d93eefc684",
+        "root": "sha256:2cddf51996f40223c6efbbe7968b35679975231bd84fc840b49c0ca4efd09f42",
+        "modules": [
+          [
+            "w7chain3",
+            "leaf"
+          ],
+          [
+            "w7chain3",
+            "middle"
+          ],
+          [
+            "w7chain3",
+            "app"
+          ]
+        ]
+      },
+      "native": {
+        "status": "Accepted",
+        "w2BytesHash": "sha256:09ae974639d88947c1021faa369adb1aaa3417280e759850b0f3ed9c67d0286b",
+        "revision": "sha256:21222167c2774efe1583968bad6edfc8ce71a4a360ecab9935bc56d93eefc684",
+        "root": "sha256:2cddf51996f40223c6efbbe7968b35679975231bd84fc840b49c0ca4efd09f42",
+        "modules": [
+          [
+            "w7chain3",
+            "leaf"
+          ],
+          [
+            "w7chain3",
+            "middle"
+          ],
+          [
+            "w7chain3",
+            "app"
+          ]
+        ]
+      },
+      "resolvedTypeReferences": 4,
+      "compare": {
+        "w2BytesHash": "sha256:09ae974639d88947c1021faa369adb1aaa3417280e759850b0f3ed9c67d0286b",
+        "metrics": {
+          "selectedSourceHash": "sha256:f376df498b0cd932f316497a74c3a27e207248ba62006f183f464da852343726",
+          "typeReferences": 4,
+          "decodeNs": 6940550,
+          "structureNs": 169796,
+          "resolveNs": 336799,
+          "documents": 1,
+          "integers": 20,
+          "hashes": 8,
+          "comparison": {
+            "match": true,
+            "bootstrap": {
+              "status": "Accepted",
+              "w2SHA256": "sha256:09ae974639d88947c1021faa369adb1aaa3417280e759850b0f3ed9c67d0286b"
+            },
+            "native": {
+              "status": "Accepted",
+              "w2SHA256": "sha256:09ae974639d88947c1021faa369adb1aaa3417280e759850b0f3ed9c67d0286b"
+            }
+          },
+          "loadNs": 128528932
+        }
+      },
+      "nativeBootstrapDecoderDisabled": true,
+      "status": "Accepted"
+    },
+    {
+      "case": "without-import",
+      "inputSHA256": "sha256:7e5e44a0826159f1239c1aec687d3f7a3c84e13ef73d7ed09449e9cbd38ebd52",
+      "expected": "MissingImport",
+      "bootstrap": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "binding",
+          "revision": "sha256:1277752d4bd4b04211d03ce766468b80cd97260655a1c2d8b61f4afd172629a6",
+          "module": "app",
+          "definition": "run",
+          "node": "received",
+          "field": "/modules/0/definitions/0/body/blocks/0/operations/0/args/0",
+          "route": [],
+          "code": "MissingImport",
+          "rule": "declared direct binding",
+          "expected": "b.forward",
+          "actual": "absent"
+        }
+      },
+      "native": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "binding",
+          "revision": "sha256:1277752d4bd4b04211d03ce766468b80cd97260655a1c2d8b61f4afd172629a6",
+          "module": "app",
+          "definition": "run",
+          "node": "received",
+          "field": "/modules/0/definitions/0/body/blocks/0/operations/0/args/0",
+          "route": [],
+          "code": "MissingImport",
+          "rule": "a direct import must authorize the reference",
+          "expected": null,
+          "actual": {
+            "nativeCode": 14
+          }
+        }
+      },
+      "differentDiagnosticFields": [],
+      "status": "Accepted"
+    },
+    {
+      "case": "private-export",
+      "inputSHA256": "sha256:84064b804061f65ce3fb9ce68f6d91c19c8e6ca4452d69586a26bcbb4dd2b354",
+      "expected": "PrivateAccess",
+      "bootstrap": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "binding",
+          "revision": "sha256:e051bbc6d89307330a9d022eb66ccdf95776c2e717b1699b33ed68aa8c09b40f",
+          "module": "leaf",
+          "definition": "secret",
+          "node": null,
+          "field": "/modules/1/exports/s.read",
+          "route": [],
+          "code": "PrivateAccess",
+          "rule": "public export slot",
+          "expected": "public",
+          "actual": "private"
+        }
+      },
+      "native": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "binding",
+          "revision": "sha256:e051bbc6d89307330a9d022eb66ccdf95776c2e717b1699b33ed68aa8c09b40f",
+          "module": "leaf",
+          "definition": "secret",
+          "node": null,
+          "field": "/modules/1/exports/0/target",
+          "route": [],
+          "code": "PrivateAccess",
+          "rule": "referenced declaration must be public",
+          "expected": null,
+          "actual": {
+            "nativeCode": 13
+          }
+        }
+      },
+      "differentDiagnosticFields": [
+        "field"
+      ],
+      "status": "Accepted"
+    },
+    {
+      "case": "stale-defid",
+      "inputSHA256": "sha256:505505873bd3230247db1a951f01f5f64d72e6a3020f1420b25f3ddb1a805d4f",
+      "expected": "MissingTarget",
+      "bootstrap": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "binding",
+          "revision": "sha256:7d324c383de41853e937279e9f05391aa9ccc9704fd5efc287f5a3523ef32f99",
+          "module": "middle",
+          "definition": null,
+          "node": null,
+          "field": "/modules/2/imports/b.read/expected",
+          "route": [
+            "b.read",
+            "api",
+            "s.read"
+          ],
+          "code": "MissingTarget",
+          "rule": "exact imported definition",
+          "expected": {
+            "def": "secret",
+            "module": "leaf"
+          },
+          "actual": "read"
+        }
+      },
+      "native": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "binding",
+          "revision": "sha256:7d324c383de41853e937279e9f05391aa9ccc9704fd5efc287f5a3523ef32f99",
+          "module": "middle",
+          "definition": null,
+          "node": null,
+          "field": "/modules/2/imports/0/expected",
+          "route": [],
+          "code": "MissingTarget",
+          "rule": "definition ID belongs to the selected module (MissingDefinition)",
+          "expected": null,
+          "actual": {
+            "nativeCode": 34
+          }
+        }
+      },
+      "differentDiagnosticFields": [
+        "field"
+      ],
+      "status": "Accepted"
+    },
+    {
+      "case": "wrong-kind",
+      "inputSHA256": "sha256:5700ed21b7cc3f92810ed02eed9b08fd797ecccad81aa1401b921cae08f74826",
+      "expected": "InvalidReference",
+      "bootstrap": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "binding",
+          "revision": "sha256:22d9d22b4a9ab81be63ecf7b9f58d823d0729a87c81b0d4b1e60c3254a4fe6a8",
+          "module": "leaf",
+          "definition": "read",
+          "node": "getPrivate",
+          "field": "/modules/1/definitions/0/body/blocks/0/operations/0/args/0",
+          "route": [],
+          "code": "InvalidReference",
+          "rule": "call references function",
+          "expected": "function",
+          "actual": "static"
+        }
+      },
+      "native": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "binding",
+          "revision": "sha256:22d9d22b4a9ab81be63ecf7b9f58d823d0729a87c81b0d4b1e60c3254a4fe6a8",
+          "module": "leaf",
+          "definition": "read",
+          "node": "getPrivate",
+          "field": "/modules/1/definitions/0/body/blocks/0/operations/0/args/0",
+          "route": [],
+          "code": "InvalidReference",
+          "rule": "reference kind must match its target",
+          "expected": null,
+          "actual": {
+            "nativeCode": 12
+          }
+        }
+      },
+      "differentDiagnosticFields": [],
+      "status": "Accepted"
+    },
+    {
+      "case": "public-contract",
+      "inputSHA256": "sha256:26f609f5242c7158247cde91912084d62c95c34ac8b67c277db9f5ebb7366f7f",
+      "expected": "ContractMismatch",
+      "bootstrap": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "binding",
+          "revision": "sha256:b1405b8bb56d844fd237effeeb34c2c849079434a07ccbc990d9c30070b1edb5",
+          "module": "middle",
+          "definition": null,
+          "node": null,
+          "field": "/modules/2/imports/b.read",
+          "route": [],
+          "code": "ContractMismatch",
+          "rule": "W0 InterfaceHash",
+          "expected": "sha256:16cb6c2f0a43810ce078d2fe82cff27b8653082aceaff2b04f66aa7d3b91b49d",
+          "actual": "sha256:55730c95f12e0ff8ed02e41f811da885152c8f31bd9ca4ffc64c09b601ec80cf"
+        }
+      },
+      "native": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "integrity",
+          "revision": "sha256:b1405b8bb56d844fd237effeeb34c2c849079434a07ccbc990d9c30070b1edb5",
+          "module": "middle",
+          "definition": null,
+          "node": null,
+          "field": "/modules/2/imports/0/interface",
+          "route": [],
+          "code": "ContractMismatch",
+          "rule": "public declaration and interface hash must match",
+          "expected": null,
+          "actual": {
+            "nativeCode": 16
+          }
+        }
+      },
+      "differentDiagnosticFields": [
+        "field"
+      ],
+      "status": "Accepted"
+    },
+    {
+      "case": "cycle",
+      "inputSHA256": "sha256:01badfe8a6ecbff80d2b01901f8ee6833239db4f3bb0f7bc4bb74eb066c36537",
+      "expected": "ModuleCycle",
+      "bootstrap": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "binding",
+          "revision": "sha256:0ed0227d36105d6f34f98c4dd68e4a1e302bbef36ae9fef0c4cfad0f8a2d6a83",
+          "module": "middle",
+          "definition": null,
+          "node": null,
+          "field": "/modules/2",
+          "route": [],
+          "code": "ModuleCycle",
+          "rule": "Mod/1 import DAG",
+          "expected": "acyclic",
+          "actual": [
+            "w7chain3/middle",
+            "w7chain3/leaf",
+            "w7chain3/middle"
+          ]
+        }
+      },
+      "native": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "binding",
+          "revision": "sha256:0ed0227d36105d6f34f98c4dd68e4a1e302bbef36ae9fef0c4cfad0f8a2d6a83",
+          "module": "middle",
+          "definition": null,
+          "node": null,
+          "field": "/modules/2",
+          "route": [],
+          "code": "ModuleCycle",
+          "rule": "acyclic Mod/1 imports (ImportCycle)",
+          "expected": null,
+          "actual": {
+            "nativeCode": 17
+          }
+        }
+      },
+      "differentDiagnosticFields": [],
+      "status": "Accepted"
+    },
+    {
+      "case": "duplicate-node-id",
+      "inputSHA256": "sha256:694dca10093f98eb3283aaa92ee0827905a9d8c6f18b3eef2f27b8ef860c0eb5",
+      "expected": "DuplicateID",
+      "bootstrap": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "binding",
+          "revision": "sha256:195d8bd11c286c18a8d113fc24cffe69580c9adb76503eac83ef132532dd1603",
+          "module": "app",
+          "definition": "run",
+          "node": "received",
+          "field": "/modules/0/definitions/0/body/blocks/0/operations/1/id",
+          "route": [],
+          "code": "DuplicateID",
+          "rule": "NodeID unique within DefID",
+          "expected": null,
+          "actual": "received"
+        }
+      },
+      "native": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "binding",
+          "revision": "sha256:195d8bd11c286c18a8d113fc24cffe69580c9adb76503eac83ef132532dd1603",
+          "module": "app",
+          "definition": "run",
+          "node": "received",
+          "field": "/modules/0/definitions/0/body/blocks/0/operations/1",
+          "route": [],
+          "code": "DuplicateID",
+          "rule": "unique ID in owner",
+          "expected": null,
+          "actual": {
+            "nativeCode": 10
+          }
+        }
+      },
+      "differentDiagnosticFields": [
+        "field"
+      ],
+      "status": "Accepted"
+    },
+    {
+      "case": "damaged-snapshot-root",
+      "inputSHA256": "sha256:ef11e56400859bf17f5eb941ba70b4cbd2af143d37506855759c97890aa9bd42",
+      "expected": "InvalidSnapshot",
+      "bootstrap": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "integrity",
+          "revision": "sha256:c410ae26791020b8524c975adab0b74fdc8fb6b585fe838e8e7e0527e3efc2d5",
+          "module": null,
+          "definition": null,
+          "node": null,
+          "field": "/snapshot",
+          "route": [],
+          "code": "InvalidSnapshot",
+          "rule": "SnapshotRoot",
+          "expected": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "actual": "sha256:2cddf51996f40223c6efbbe7968b35679975231bd84fc840b49c0ca4efd09f42"
+        }
+      },
+      "native": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "integrity",
+          "revision": "sha256:c410ae26791020b8524c975adab0b74fdc8fb6b585fe838e8e7e0527e3efc2d5",
+          "module": null,
+          "definition": null,
+          "node": null,
+          "field": "/revision/root",
+          "route": [],
+          "code": "InvalidSnapshot",
+          "rule": "snapshot metadata must match the selected revision and project",
+          "expected": null,
+          "actual": {
+            "nativeCode": 18
+          }
+        }
+      },
+      "differentDiagnosticFields": [
+        "field"
+      ],
+      "status": "Accepted"
+    },
+    {
+      "case": "explicit-stale-revision",
+      "inputSHA256": "sha256:f376df498b0cd932f316497a74c3a27e207248ba62006f183f464da852343726",
+      "expected": "SnapshotChanged",
+      "bootstrap": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "integrity",
+          "revision": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "module": null,
+          "definition": null,
+          "node": null,
+          "field": "/revisionID",
+          "route": [],
+          "code": "SnapshotChanged",
+          "rule": "selected package revision",
+          "expected": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "actual": "sha256:21222167c2774efe1583968bad6edfc8ce71a4a360ecab9935bc56d93eefc684"
+        }
+      },
+      "native": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "pin",
+          "revision": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "module": null,
+          "definition": null,
+          "node": null,
+          "field": "/revisionID",
+          "route": [],
+          "code": "SnapshotChanged",
+          "rule": "pinned revision",
+          "expected": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "actual": "sha256:21222167c2774efe1583968bad6edfc8ce71a4a360ecab9935bc56d93eefc684"
+        }
+      },
+      "differentDiagnosticFields": [],
+      "status": "Accepted"
+    },
+    {
+      "case": "damaged-module-hash",
+      "inputSHA256": "sha256:e6b9463108b80ffcf0cab79235472b79b3546015ebec0d5308b42fd6c54f166b",
+      "expected": "Integrity",
+      "bootstrap": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "integrity",
+          "revision": "sha256:21222167c2774efe1583968bad6edfc8ce71a4a360ecab9935bc56d93eefc684",
+          "module": "leaf",
+          "definition": null,
+          "node": null,
+          "field": "/modules/leaf",
+          "route": [],
+          "code": "Integrity",
+          "rule": "sealed module",
+          "expected": "sha256:d0d604ca30ba525c28a271a6a5bd36ce1310da63b62f9d6cfe673af916b27ef5",
+          "actual": "sha256:d3253c190ad99a3c6868bbefe722766e0cb84fc12a5c82786616d8b51ac28328"
+        }
+      },
+      "native": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "integrity",
+          "revision": "sha256:21222167c2774efe1583968bad6edfc8ce71a4a360ecab9935bc56d93eefc684",
+          "module": "leaf",
+          "definition": null,
+          "node": null,
+          "field": "/snapshot/records/1/hash",
+          "route": [],
+          "code": "Integrity",
+          "rule": "content hash must match (InvalidHash)",
+          "expected": null,
+          "actual": {
+            "nativeCode": 19
+          }
+        }
+      },
+      "differentDiagnosticFields": [
+        "field"
+      ],
+      "status": "Accepted"
+    },
+    {
+      "case": "unsupported-operations",
+      "inputSHA256": "sha256:b099aec85d9fb1210a130221420c0b6765a1e8533e11a36c93f565773e46f718",
+      "expected": "UnsupportedSchema",
+      "bootstrap": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "open",
+          "revision": "sha256:21222167c2774efe1583968bad6edfc8ce71a4a360ecab9935bc56d93eefc684",
+          "module": null,
+          "definition": null,
+          "node": null,
+          "field": "/project/operations",
+          "route": [],
+          "code": "UnsupportedSchema",
+          "rule": "Core0/Mod/1 pinned profile",
+          "expected": 1,
+          "actual": 2
+        }
+      },
+      "native": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "structure",
+          "revision": "sha256:21222167c2774efe1583968bad6edfc8ce71a4a360ecab9935bc56d93eefc684",
+          "module": null,
+          "definition": null,
+          "node": null,
+          "field": "/project/operations",
+          "route": [],
+          "code": "UnsupportedSchema",
+          "rule": "supported wire version",
+          "expected": null,
+          "actual": {
+            "nativeCode": 9
+          }
+        }
+      },
+      "differentDiagnosticFields": [],
+      "status": "Accepted"
+    },
+    {
+      "case": "unsupported-platform",
+      "inputSHA256": "sha256:accb18bca99f3601d973f898a4326d2ef0b7c104d7ac5bceddbc70a18ceb08aa",
+      "expected": "UnsupportedProfile",
+      "bootstrap": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "open",
+          "revision": "sha256:21222167c2774efe1583968bad6edfc8ce71a4a360ecab9935bc56d93eefc684",
+          "module": null,
+          "definition": null,
+          "node": null,
+          "field": "/project/platform",
+          "route": [],
+          "code": "UnsupportedProfile",
+          "rule": "Core0/Mod/1 pinned profile",
+          "expected": "linux-x64/1",
+          "actual": "other"
+        }
+      },
+      "native": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "structure",
+          "revision": "sha256:21222167c2774efe1583968bad6edfc8ce71a4a360ecab9935bc56d93eefc684",
+          "module": null,
+          "definition": null,
+          "node": null,
+          "field": "/project/platform",
+          "route": [],
+          "code": "UnsupportedProfile",
+          "rule": "supported Core0 language and target profile",
+          "expected": null,
+          "actual": {
+            "nativeCode": 26
+          }
+        }
+      },
+      "differentDiagnosticFields": [],
+      "status": "Accepted"
+    },
+    {
+      "case": "missing-revision-object",
+      "inputSHA256": "sha256:b12346d47c607ef92569251e1748555cc404f92577a172d55c2ad4611896d255",
+      "expected": "MissingObject",
+      "bootstrap": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "open",
+          "revision": "sha256:21222167c2774efe1583968bad6edfc8ce71a4a360ecab9935bc56d93eefc684",
+          "module": null,
+          "definition": null,
+          "node": null,
+          "field": "/revision",
+          "route": [],
+          "code": "MissingObject",
+          "rule": "pinned object must be readable",
+          "expected": "/tmp/aura-w85-accept-qh8x1nfy/objects/21222167c2774efe1583968bad6edfc8ce71a4a360ecab9935bc56d93eefc684.cj1",
+          "actual": "No such file or directory"
+        }
+      },
+      "native": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "open",
+          "revision": "sha256:21222167c2774efe1583968bad6edfc8ce71a4a360ecab9935bc56d93eefc684",
+          "module": null,
+          "definition": null,
+          "node": null,
+          "field": null,
+          "route": [],
+          "code": "MissingObject",
+          "rule": "pinned object must be readable",
+          "expected": "/tmp/aura-w85-accept-qh8x1nfy/objects/21222167c2774efe1583968bad6edfc8ce71a4a360ecab9935bc56d93eefc684.cj1",
+          "actual": "No such file or directory"
+        }
+      },
+      "differentDiagnosticFields": [
+        "field"
+      ],
+      "status": "Accepted"
+    },
+    {
+      "case": "invalid-store-manifest",
+      "inputSHA256": "sha256:d39c78fe7927d589019f6c79323025bf47207de5208d2ee815353db9b75bd32c",
+      "expected": "InvalidManifest",
+      "bootstrap": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "open",
+          "revision": "sha256:21222167c2774efe1583968bad6edfc8ce71a4a360ecab9935bc56d93eefc684",
+          "module": null,
+          "definition": null,
+          "node": null,
+          "field": null,
+          "route": [],
+          "code": "InvalidManifest",
+          "rule": "HEAD descriptor AURA.Store/1",
+          "expected": null,
+          "actual": null
+        }
+      },
+      "native": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "pin",
+          "revision": "sha256:21222167c2774efe1583968bad6edfc8ce71a4a360ecab9935bc56d93eefc684",
+          "module": null,
+          "definition": null,
+          "node": null,
+          "field": null,
+          "route": [],
+          "code": "InvalidManifest",
+          "rule": "W0 portable envelope or store selector",
+          "expected": null,
+          "actual": {
+            "nativeCode": 31
+          }
+        }
+      },
+      "differentDiagnosticFields": [],
+      "status": "Accepted"
+    }
+  ],
+  "sqlite": {
+    "status": "Accepted",
+    "captured": {
+      "project": "w7chain2",
+      "revision": "sha256:fdf6ae5a14e5eab42417ec455b35dc111cb271240ddcd29d2b1550d5f38dfdca",
+      "root": "sha256:91777e8b7cf7e4eccec5934772cfb5215c1d2bd907ba3021ef213ba3f032d366",
+      "generation": 1
+    },
+    "publishedAfterPin": {
+      "project": "w7chain2",
+      "revision": "sha256:d45b9b5c10cc88fde8ce131823a3f06993765171e1f77b1544c81e06f0ef9ef0",
+      "root": "sha256:8fc8489eed499b083d570194d732e9c26e86be6043827c3d2db05cf2fbe46528",
+      "generation": 2
+    },
+    "firstW2BytesHash": "sha256:8c74965ff300c5608bd61a87da5c78c80e1326459dd2015a9132cf7718b3c222",
+    "laterW2BytesHash": "sha256:d0d8334c82ef4b9732f45e1c6e725f11e91da453e50f9f64d00023afc7ea3adb"
+  },
+  "dependencyClosure": {
+    "status": "Accepted",
+    "selected": [
+      "sha256:70938de7a57cf451c44f1d98d27fe81c677fdc5a0e7b72c5c9c9e8b04e51f233",
+      "sha256:9aa4d77a9d6d152d02f9dd13763d70463369c7bd70ac11163f7dac95cc88ade3"
+    ],
+    "newProviderHEAD": "sha256:438354cfea05b060633ef0865b43e9b4e907bd4324642d17c385b2fddfd5936f",
+    "resolvedModules": [
+      [
+        "w7provider",
+        "leaf"
+      ],
+      [
+        "w7external",
+        "middle"
+      ],
+      [
+        "w7external",
+        "app"
+      ]
+    ],
+    "w2BytesHash": "sha256:e8799bd1629a466f6210adfeac79534a90d8829f79981ab660bd41279e2a0ee7"
+  },
+  "decoderDiagnostics": {
+    "status": "Accepted",
+    "cases": [
+      {
+        "inputSHA256": "sha256:6eb96aa0de9598c69117c7341dc4431affee0b3bfcb07cbf3c3641f25111e7e3",
+        "native": {
+          "version": 1,
+          "stage": "structure",
+          "revision": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "module": null,
+          "definition": null,
+          "node": null,
+          "field": null,
+          "route": [],
+          "code": "InvalidCJ1",
+          "rule": "CJ1 decoder",
+          "expected": null,
+          "actual": {
+            "offset": 5
+          }
+        },
+        "bootstrap": {
+          "version": 1,
+          "stage": "structure",
+          "revision": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "module": null,
+          "definition": null,
+          "node": null,
+          "field": null,
+          "route": [],
+          "code": "InvalidCJ1",
+          "rule": "CJ1 §4: UTF-8, integers, scalar strings and limits",
+          "expected": "CJ1/1",
+          "actual": "Expecting value: line 1 column 6 (char 5)"
+        }
+      },
+      {
+        "inputSHA256": "sha256:1c53ee0df7b12fd4d65b976120c7fa6b847dc41dffd7f0331c3237a1ceab1756",
+        "native": {
+          "version": 1,
+          "stage": "structure",
+          "revision": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "module": null,
+          "definition": null,
+          "node": null,
+          "field": null,
+          "route": [],
+          "code": "DuplicateKey",
+          "rule": "CJ1 decoder",
+          "expected": null,
+          "actual": {
+            "offset": 7
+          }
+        },
+        "bootstrap": {
+          "version": 1,
+          "stage": "structure",
+          "revision": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "module": null,
+          "definition": null,
+          "node": null,
+          "field": "/a",
+          "route": [],
+          "code": "DuplicateKey",
+          "rule": "CJ1 §4: repeated object key",
+          "expected": "unique",
+          "actual": "a"
+        }
+      },
+      {
+        "inputSHA256": "sha256:2c1ba6ac713bfc21e74f3429be952fca3e7a796734394fd18a48eb6713880d89",
+        "native": {
+          "version": 1,
+          "stage": "structure",
+          "revision": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "module": null,
+          "definition": null,
+          "node": null,
+          "field": null,
+          "route": [],
+          "code": "InvalidUTF8",
+          "rule": "CJ1 decoder",
+          "expected": null,
+          "actual": {
+            "offset": 1
+          }
+        },
+        "bootstrap": {
+          "version": 1,
+          "stage": "structure",
+          "revision": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "module": null,
+          "definition": null,
+          "node": null,
+          "field": null,
+          "route": [],
+          "code": "InvalidCJ1",
+          "rule": "CJ1 §4: UTF-8, integers, scalar strings and limits",
+          "expected": "CJ1/1",
+          "actual": "'utf-8' codec can't decode byte 0xff in position 1: invalid start byte"
+        }
+      },
+      {
+        "inputSHA256": "sha256:d3ee90dfd8c7ae285b99965bc228314571a3a09deb168b69aa871a2d5bcef236",
+        "native": {
+          "version": 1,
+          "stage": "structure",
+          "revision": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "module": null,
+          "definition": null,
+          "node": null,
+          "field": null,
+          "route": [],
+          "code": "ResourceLimitExceeded",
+          "rule": "CJ1 decoder",
+          "expected": null,
+          "actual": {
+            "offset": 64
+          }
+        },
+        "bootstrap": {
+          "version": 1,
+          "stage": "structure",
+          "revision": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "module": null,
+          "definition": null,
+          "node": null,
+          "field": null,
+          "route": [],
+          "code": "ResourceLimit",
+          "rule": "CJ1 depth",
+          "expected": null,
+          "actual": null
+        }
+      }
+    ]
+  },
+  "performance": {
+    "status": "Accepted",
+    "inputSHA256": "sha256:791a2d450fbdfd15903c8508d298961b1f945d0c09761b0aadbc1deb0f9e3f13",
+    "runs": [
+      {
+        "mode": "bootstrap",
+        "totalLoadNs": 42338302,
+        "decodeNs": 1740924,
+        "structureNs": 10261901,
+        "resolveNs": 700286,
+        "peakProcessKiB": 55124,
+        "resourceMaxRSSKiB": 59076,
+        "w2ResultHash": "sha256:cba3bf6d15a6841bd59019ff613c24d67a9db05249b2e51583e448e8896762db",
+        "providerMetrics": {
+          "selectedSourceHash": "sha256:791a2d450fbdfd15903c8508d298961b1f945d0c09761b0aadbc1deb0f9e3f13",
+          "loadNs": 42327626
+        }
+      },
+      {
+        "mode": "native",
+        "totalLoadNs": 184943856,
+        "decodeNs": 10916196,
+        "structureNs": 186951,
+        "resolveNs": 376619,
+        "peakProcessKiB": 55256,
+        "resourceMaxRSSKiB": 59076,
+        "w2ResultHash": "sha256:cba3bf6d15a6841bd59019ff613c24d67a9db05249b2e51583e448e8896762db",
+        "providerMetrics": {
+          "selectedSourceHash": "sha256:791a2d450fbdfd15903c8508d298961b1f945d0c09761b0aadbc1deb0f9e3f13",
+          "typeReferences": 14,
+          "decodeNs": 10916196,
+          "structureNs": 186951,
+          "resolveNs": 376619,
+          "documents": 1,
+          "integers": 40,
+          "hashes": 7,
+          "loadNs": 184939052
+        }
+      }
+    ],
+    "scope": "One fresh Linux process per mode, same file. Total includes pinning, integrity, marshalling and provider setup. Python structural time covers W1 record/schema checks; resolution covers Structure and bind_bodies. Native structural and resolution times use the component phase clocks. Peak is Linux VmHWM of the measured executable; ru_maxrss is retained separately."
+  },
+  "compiler": {
+    "status": "Accepted",
+    "exit": 109,
+    "stdoutHex": "",
+    "stderrHex": "",
+    "elfHash": "sha256:66b577962cb9d3cc8ccd3df56796786c5fb4f2dc272fc30b15d269bd268f0625",
+    "command": {
+      "status": "Accepted",
+      "validationID": "sha256:9b89920ba548e3fa04d3bb68f79f100383f45f7c4659d0605dbbbdd05756817f",
+      "revision": "sha256:509fed46689955443cabc8e4bb5db0dc1e4ed7663a7eaa28137545961e81938b",
+      "buildID": "sha256:5d146b02277322c3203fca386af542f3ae194b560ebb4f59f1cc145a7811cc3d",
+      "artifactHash": "sha256:66b577962cb9d3cc8ccd3df56796786c5fb4f2dc272fc30b15d269bd268f0625",
+      "stages": {
+        "frontend": "Accepted",
+        "sir": "Accepted",
+        "oir": "Accepted",
+        "mir": "Accepted",
+        "assembly": "Accepted",
+        "object": "Accepted",
+        "elf": "Accepted",
+        "execution": "Accepted"
+      },
+      "observed": {
+        "exitCode": 109,
+        "stdoutHex": "",
+        "stderrHex": "",
+        "packetsHex": []
+      },
+      "diagnostics": [],
+      "cj1Provider": {
+        "format": "AURA.CJ1.Provider/1",
+        "configVersion": 1,
+        "mode": "bootstrap",
+        "primary": "bootstrap",
+        "ComponentID": "cj1-uint-token",
+        "identityVerified": false,
+        "ValidationID": null,
+        "ELFHash": null,
+        "preflightError": null,
+        "preflightDetail": null,
+        "tokens": 0,
+        "pythonCalls": 0,
+        "nativeAttempts": 0,
+        "nativeProcesses": 0,
+        "matches": 0,
+        "mismatches": 0,
+        "pythonNs": 0,
+        "nativeNs": 0
+      },
+      "frontendProvider": {
+        "mode": "native",
+        "selectedSourceHash": "sha256:791a2d450fbdfd15903c8508d298961b1f945d0c09761b0aadbc1deb0f9e3f13",
+        "typeReferences": 14,
+        "decodeNs": 11142110,
+        "structureNs": 194812,
+        "resolveNs": 396268,
+        "documents": 1,
+        "integers": 40,
+        "hashes": 7,
+        "loadNs": 200387481
+      }
+    },
+    "independentW6ID": "82397a939cab8e67a7412a9288a510b3c961848a078d922bbedb23fd1df87c03",
+    "validationFile": "frontend-trials-F-modules.w7.json",
+    "validationFileSHA256": "sha256:978b9c47290062b95b14cf80667e028594756d1e9a3e89efd5242e9c17dd0fd0"
+  },
+  "status": "Accepted"
+}

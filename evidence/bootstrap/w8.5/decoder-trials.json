@@ -1,0 +1,390 @@
+{
+  "status": "Accepted",
+  "revision": "sha256:a74d31016038747f2ad7bb2a9760bb7f74e2508f8c10f375732be8a274a5632b",
+  "componentHash": "sha256:a2b0277a070a16ed4b3fb3404da0e084cab6219295be4a5f45c6d2017f33dc89",
+  "scope": "CJ1 grammar and tape, qualified UIntToken wire v1, bounded native Linux ABI",
+  "cases": [
+    {
+      "case": "empty-map",
+      "inputHash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "bytes": 2,
+      "nativeStatus": 0,
+      "uintTokenCalls": 0,
+      "tapeNodes": 1,
+      "valueHash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "lexicalCanonical": true
+    },
+    {
+      "case": "null",
+      "inputHash": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "bytes": 4,
+      "nativeStatus": 0,
+      "uintTokenCalls": 0,
+      "tapeNodes": 1,
+      "valueHash": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "lexicalCanonical": true
+    },
+    {
+      "case": "single",
+      "inputHash": "sha256:f807212b6748a8300fc3702322caa515edf0a6ed9bbc86e94c451e351b080c60",
+      "bytes": 10,
+      "nativeStatus": 0,
+      "uintTokenCalls": 1,
+      "tapeNodes": 1,
+      "valueHash": "sha256:f807212b6748a8300fc3702322caa515edf0a6ed9bbc86e94c451e351b080c60",
+      "lexicalCanonical": true
+    },
+    {
+      "case": "nested",
+      "inputHash": "sha256:3bd280907c4d7d5386f8672d5a98e92fa9234287a5bafe2fcef47913f479524f",
+      "bytes": 35,
+      "nativeStatus": 0,
+      "uintTokenCalls": 1,
+      "tapeNodes": 10,
+      "valueHash": "sha256:3bd280907c4d7d5386f8672d5a98e92fa9234287a5bafe2fcef47913f479524f",
+      "lexicalCanonical": true
+    },
+    {
+      "case": "decoded-escapes",
+      "inputHash": "sha256:312bac6849a233b712e216250ca8d4e82aaf71c5237dadaefc92836adef46159",
+      "bytes": 30,
+      "nativeStatus": 0,
+      "uintTokenCalls": 0,
+      "tapeNodes": 2,
+      "valueHash": "sha256:312bac6849a233b712e216250ca8d4e82aaf71c5237dadaefc92836adef46159",
+      "lexicalCanonical": true
+    },
+    {
+      "case": "canonical-unicode",
+      "inputHash": "sha256:480a28b533095c79019f52e84b72057f6fcf952ee93617520fe09edc073f1007",
+      "bytes": 19,
+      "nativeStatus": 0,
+      "uintTokenCalls": 0,
+      "tapeNodes": 4,
+      "valueHash": "sha256:480a28b533095c79019f52e84b72057f6fcf952ee93617520fe09edc073f1007",
+      "lexicalCanonical": true
+    },
+    {
+      "case": "escaped-pair",
+      "inputHash": "sha256:d5616c1c737d2fbf9ca3e3b3335279f84d486e7e3640b836173d47eb037ccc75",
+      "bytes": 30,
+      "nativeStatus": 0,
+      "uintTokenCalls": 0,
+      "tapeNodes": 4,
+      "valueHash": "sha256:ad52ab59d6e82878c3c28c1a16f0cb20324d305125a8439a2cb095a33279e82a",
+      "lexicalCanonical": false
+    },
+    {
+      "case": "escaped-key",
+      "inputHash": "sha256:35de23ef9d4d02d685359d1ac82bac5106f1633e7cc92012c9ffbce5f3fe930b",
+      "bytes": 12,
+      "nativeStatus": 0,
+      "uintTokenCalls": 1,
+      "tapeNodes": 3,
+      "valueHash": "sha256:22b7d568f03c3923642093bd1beb8b18bbf1333a296c3b9b191cd0a6b2b558f3",
+      "lexicalCanonical": false
+    },
+    {
+      "case": "short-spellings",
+      "inputHash": "sha256:f51383f9f1f127bd875ff728d5b3753faaba50723a1e18920eab2e0ffcb51037",
+      "bytes": 19,
+      "nativeStatus": 0,
+      "uintTokenCalls": 0,
+      "tapeNodes": 3,
+      "valueHash": "sha256:e830519caf85012d505ec9eb72a2eba9b5731fb8436616c513a2eaa380012dc6",
+      "lexicalCanonical": false
+    },
+    {
+      "case": "whitespace",
+      "inputHash": "sha256:50003cca7687640aad0779337ac2fda86969663959bcd5c16c3b9f2c9294c49f",
+      "bytes": 19,
+      "nativeStatus": 0,
+      "uintTokenCalls": 2,
+      "tapeNodes": 5,
+      "valueHash": "sha256:70c75ca39048db680b52c5fd0040136c6bcb678be341277eaaac5afd16d4e70d",
+      "lexicalCanonical": false
+    },
+    {
+      "case": "boundary-scalars",
+      "inputHash": "sha256:5dde61dab7c1c9c8722a3e3c80cfcce2912d29f63a77bb762ce9b9891fac6e95",
+      "bytes": 22,
+      "nativeStatus": 0,
+      "uintTokenCalls": 0,
+      "tapeNodes": 2,
+      "valueHash": "sha256:5dde61dab7c1c9c8722a3e3c80cfcce2912d29f63a77bb762ce9b9891fac6e95",
+      "lexicalCanonical": true
+    },
+    {
+      "case": "shared-key-prefix",
+      "inputHash": "sha256:1ba8d018ce0173642d71fb3d96ec46ebd3a1ee685d83f326a85f6bbc70bd1448",
+      "bytes": 23,
+      "nativeStatus": 0,
+      "uintTokenCalls": 3,
+      "tapeNodes": 7,
+      "valueHash": "sha256:1ba8d018ce0173642d71fb3d96ec46ebd3a1ee685d83f326a85f6bbc70bd1448",
+      "lexicalCanonical": true
+    },
+    {
+      "case": "separate-key-scopes",
+      "inputHash": "sha256:69cfcd03a5a943878c5a50096f2a57182077240525f54e7d21404bdf3831a998",
+      "bytes": 32,
+      "nativeStatus": 0,
+      "uintTokenCalls": 0,
+      "tapeNodes": 10,
+      "valueHash": "sha256:69cfcd03a5a943878c5a50096f2a57182077240525f54e7d21404bdf3831a998",
+      "lexicalCanonical": true
+    },
+    {
+      "case": "array-depth-64",
+      "inputHash": "sha256:b3ff3b51ce17ef2a2a68203329ff0e73738c07df874044149c283b28841a0035",
+      "bytes": 128,
+      "nativeStatus": 0,
+      "uintTokenCalls": 0,
+      "tapeNodes": 64,
+      "valueHash": "sha256:b3ff3b51ce17ef2a2a68203329ff0e73738c07df874044149c283b28841a0035",
+      "lexicalCanonical": true
+    },
+    {
+      "case": "full-F-modules",
+      "inputHash": "sha256:791a2d450fbdfd15903c8508d298961b1f945d0c09761b0aadbc1deb0f9e3f13",
+      "bytes": 4610,
+      "nativeStatus": 0,
+      "uintTokenCalls": 40,
+      "tapeNodes": 665,
+      "valueHash": "sha256:791a2d450fbdfd15903c8508d298961b1f945d0c09761b0aadbc1deb0f9e3f13",
+      "lexicalCanonical": true
+    },
+    {
+      "case": "empty",
+      "inputHash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "nativeStatus": 1,
+      "uintTokenCalls": 0,
+      "byteOffset": 0
+    },
+    {
+      "case": "trailing-comma",
+      "inputHash": "sha256:886ad6246ed150b2930495926ba07d579307bc7fecaf4b391650dca8bae7bc66",
+      "bytes": 4,
+      "nativeStatus": 1,
+      "uintTokenCalls": 1,
+      "byteOffset": 3
+    },
+    {
+      "case": "trailing-root",
+      "inputHash": "sha256:6ea347251b20c8cc89f1332e213cc4a1a7bb4a152335442c35efc9d2e797e02f",
+      "bytes": 5,
+      "nativeStatus": 1,
+      "uintTokenCalls": 0,
+      "byteOffset": 4
+    },
+    {
+      "case": "missing-colon",
+      "inputHash": "sha256:767ee938616b3ef0c272d90d58a86d091f76789ba877e30c18514a88a5fdb752",
+      "bytes": 7,
+      "nativeStatus": 1,
+      "uintTokenCalls": 0,
+      "byteOffset": 5
+    },
+    {
+      "case": "invalid-escape",
+      "inputHash": "sha256:fea8542cd0e13500f959caed8be96ea7e17235727f19da6ecf5ac6a869ffe7d2",
+      "bytes": 4,
+      "nativeStatus": 1,
+      "uintTokenCalls": 0,
+      "byteOffset": 2
+    },
+    {
+      "case": "surrogate",
+      "inputHash": "sha256:8c0c59dd0d275aadcd462a5fe12eb352cbdfeaf961eae4f85a4660521df7d2f5",
+      "bytes": 8,
+      "nativeStatus": 1,
+      "uintTokenCalls": 0,
+      "byteOffset": 7
+    },
+    {
+      "case": "unpaired-low",
+      "inputHash": "sha256:aa68369aff102de57c3da5ad0dd5c24149f811b4afcd13c55f2da895bd15c782",
+      "bytes": 8,
+      "nativeStatus": 1,
+      "uintTokenCalls": 0,
+      "byteOffset": 7
+    },
+    {
+      "case": "control-byte",
+      "inputHash": "sha256:e0b6aa5e22df0d2a12cc3ebd8c821db5ae6cf6d7bcf45646dc2463cd63cb7783",
+      "bytes": 5,
+      "nativeStatus": 1,
+      "uintTokenCalls": 0,
+      "byteOffset": 3
+    },
+    {
+      "case": "bom",
+      "inputHash": "sha256:aa25e978046d680ef8740d837e6de5bc1e2a2dc6089dbda1012544b538d53f65",
+      "bytes": 5,
+      "nativeStatus": 1,
+      "uintTokenCalls": 0,
+      "byteOffset": 0
+    },
+    {
+      "case": "utf8-short",
+      "inputHash": "sha256:228354b2bc70ffaf27934195ff14a6ec9f460c97d29e46c6ebe42a451eaa372c",
+      "bytes": 3,
+      "nativeStatus": 2,
+      "uintTokenCalls": 0,
+      "byteOffset": 1
+    },
+    {
+      "case": "utf8-overlong",
+      "inputHash": "sha256:c3d323516b76150dc5c4f94a1fd38bda43a2045a486e3dbcaaa3916c7aa6772a",
+      "bytes": 5,
+      "nativeStatus": 2,
+      "uintTokenCalls": 0,
+      "byteOffset": 1
+    },
+    {
+      "case": "utf8-surrogate",
+      "inputHash": "sha256:ee4a76500d4d714ca691afe56c1fd9e0a5fbcb42d6c8f8d7178aae4ddb683cf7",
+      "bytes": 5,
+      "nativeStatus": 2,
+      "uintTokenCalls": 0,
+      "byteOffset": 1
+    },
+    {
+      "case": "utf8-outside",
+      "inputHash": "sha256:a0b68d72ba326dc7655b0da4c65889da62eda33c43e5b8aa7abccc3e80658ea6",
+      "bytes": 6,
+      "nativeStatus": 2,
+      "uintTokenCalls": 0,
+      "byteOffset": 1
+    },
+    {
+      "case": "duplicate",
+      "inputHash": "sha256:1c53ee0df7b12fd4d65b976120c7fa6b847dc41dffd7f0331c3237a1ceab1756",
+      "bytes": 13,
+      "nativeStatus": 3,
+      "uintTokenCalls": 2,
+      "byteOffset": 7
+    },
+    {
+      "case": "normalized-duplicate",
+      "inputHash": "sha256:37e0736a044b54711f0a8ba39f6a51eb2804c43de6d1d8f8191cfc4541e26dce",
+      "bytes": 18,
+      "nativeStatus": 3,
+      "uintTokenCalls": 2,
+      "byteOffset": 12
+    },
+    {
+      "case": "duplicate-with-bad-value",
+      "inputHash": "sha256:bfb82f9a39f2b61767beb75b0ede97046a9244ab2606dffe2ac9965844fbd713",
+      "bytes": 13,
+      "nativeStatus": 1,
+      "uintTokenCalls": 1,
+      "byteOffset": 11
+    },
+    {
+      "case": "invalid-key",
+      "inputHash": "sha256:d6a484a92979437c5ac464f521386e6f6b4b93801f397b657131933fa22b190d",
+      "bytes": 7,
+      "nativeStatus": 7,
+      "uintTokenCalls": 1,
+      "byteOffset": 1
+    },
+    {
+      "case": "integer-overflow",
+      "inputHash": "sha256:6c1ca4002509bc24e93aa4211830738fce7e205e41364e11301ac5a0635cb4b5",
+      "bytes": 10,
+      "nativeStatus": 6,
+      "uintTokenCalls": 1,
+      "byteOffset": 0
+    },
+    {
+      "case": "signed",
+      "inputHash": "sha256:cf3bae39dd692048a8bf961182e6a34dfd323eeb0748e162eaf055107f1cb873",
+      "bytes": 2,
+      "nativeStatus": 6,
+      "uintTokenCalls": 1,
+      "byteOffset": 0
+    },
+    {
+      "case": "float",
+      "inputHash": "sha256:14be4b45f18e0d8c67b4f719b5144eee88497e413709d11d85b096d8e2346310",
+      "bytes": 3,
+      "nativeStatus": 6,
+      "uintTokenCalls": 0,
+      "byteOffset": 0
+    },
+    {
+      "case": "exponent",
+      "inputHash": "sha256:0284f144df687ce1a1c243fbb7c3ca227f8de4da751170105109b133114af840",
+      "bytes": 4,
+      "nativeStatus": 6,
+      "uintTokenCalls": 0,
+      "byteOffset": 0
+    },
+    {
+      "case": "noninteger-nan",
+      "inputHash": "sha256:d5b592c05dc25b5032553f1b27f4139be95e881f73db33b02b05ab20c3f9981e",
+      "bytes": 3,
+      "nativeStatus": 6,
+      "uintTokenCalls": 0,
+      "byteOffset": 0
+    },
+    {
+      "case": "noninteger-infinity",
+      "inputHash": "sha256:d0067cad9a63e0813759a2bb841051ca73570c0da2e08e840a8eb45db6a7a010",
+      "bytes": 8,
+      "nativeStatus": 6,
+      "uintTokenCalls": 0,
+      "byteOffset": 0
+    },
+    {
+      "case": "noninteger-negative-infinity",
+      "inputHash": "sha256:c64ddf11bcd45660f0cf66dd0c22d2b4570ef3d3fc6527a9a6f6c722aefa3c39",
+      "bytes": 9,
+      "nativeStatus": 6,
+      "uintTokenCalls": 0,
+      "byteOffset": 0
+    },
+    {
+      "case": "incomplete-infinity",
+      "inputHash": "sha256:1daec9c71ee2a842cdee6977ad8c562ed4aa4fb1338becd25d79a104b473d9d8",
+      "bytes": 3,
+      "nativeStatus": 1,
+      "uintTokenCalls": 0,
+      "byteOffset": 0
+    },
+    {
+      "case": "integer-before-later-fault",
+      "inputHash": "sha256:3851b759f4d715d13e0187092d598341b7404d1894bf9caea7a50579082de620",
+      "bytes": 13,
+      "nativeStatus": 6,
+      "uintTokenCalls": 1,
+      "byteOffset": 1
+    },
+    {
+      "case": "depth-limit",
+      "inputHash": "sha256:d3ee90dfd8c7ae285b99965bc228314571a3a09deb168b69aa871a2d5bcef236",
+      "bytes": 130,
+      "nativeStatus": 4,
+      "uintTokenCalls": 0,
+      "byteOffset": 64
+    },
+    {
+      "case": "bytes-limit",
+      "inputHash": "sha256:0a6f21fda2a49df0c6671aacfe31136e24b4880f334ee89182752f35c2f0cb3d",
+      "bytes": 16385,
+      "nativeStatus": 4,
+      "uintTokenCalls": 0,
+      "byteOffset": 0
+    },
+    {
+      "case": "tape-limit",
+      "inputHash": "sha256:45262afe48bc8a9119ec35db1985a991975f8be966291a8c1f3e6981d5e9de4b",
+      "bytes": 10241,
+      "nativeStatus": 4,
+      "uintTokenCalls": 0,
+      "byteOffset": 10236
+    }
+  ]
+}

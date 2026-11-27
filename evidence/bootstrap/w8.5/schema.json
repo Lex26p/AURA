@@ -1,0 +1,234 @@
+{
+  "status": "Accepted",
+  "componentImage": "sha256:a2b0277a070a16ed4b3fb3404da0e084cab6219295be4a5f45c6d2017f33dc89",
+  "sourceRevision": "sha256:a74d31016038747f2ad7bb2a9760bb7f74e2508f8c10f375732be8a274a5632b",
+  "schemaSHA256": "sha256:26dbb63e77cba77f6c6ba50503f6afeec0662965024400ace0eb8e5f2c63a71a",
+  "scope": "native shape and reader on typed tape; lexer tested separately",
+  "trials": [
+    {
+      "case": "portable-F-modules",
+      "schemaValid": true,
+      "nativeCode": 0,
+      "projectedFields": 16,
+      "indexedTypes": 14
+    },
+    {
+      "case": "unknown-package-property",
+      "schemaValid": false,
+      "nativeCode": 8,
+      "path": []
+    },
+    {
+      "case": "missing-project",
+      "schemaValid": false,
+      "nativeCode": 8,
+      "path": []
+    },
+    {
+      "case": "integer-as-bool",
+      "schemaValid": false,
+      "nativeCode": 9,
+      "path": [
+        "project",
+        "schema"
+      ]
+    },
+    {
+      "case": "wrong-target",
+      "schemaValid": false,
+      "nativeCode": 26,
+      "path": [
+        "project",
+        "platform"
+      ]
+    },
+    {
+      "case": "bad-project-version",
+      "schemaValid": false,
+      "nativeCode": 9,
+      "path": [
+        "project",
+        "numeric"
+      ]
+    },
+    {
+      "case": "invalid-hash-prefix",
+      "schemaValid": false,
+      "nativeCode": 8,
+      "path": [
+        "revisionID"
+      ]
+    },
+    {
+      "case": "invalid-hash-letter",
+      "schemaValid": false,
+      "nativeCode": 8,
+      "path": [
+        "revisionID"
+      ]
+    },
+    {
+      "case": "invalid-identifier-start",
+      "schemaValid": false,
+      "nativeCode": 8,
+      "path": [
+        "project",
+        "id"
+      ]
+    },
+    {
+      "case": "invalid-identifier-interior",
+      "schemaValid": false,
+      "nativeCode": 8,
+      "path": [
+        "project",
+        "id"
+      ]
+    },
+    {
+      "case": "no-modules",
+      "schemaValid": false,
+      "nativeCode": 8,
+      "path": [
+        "modules"
+      ]
+    },
+    {
+      "case": "repeated-parent",
+      "schemaValid": false,
+      "nativeCode": 8,
+      "path": [
+        "revision",
+        "parents",
+        1
+      ]
+    },
+    {
+      "case": "bad-operation",
+      "schemaValid": false,
+      "nativeCode": 29,
+      "path": [
+        "modules",
+        0,
+        "definitions",
+        0,
+        "body",
+        "blocks",
+        0,
+        "operations",
+        0,
+        "op"
+      ]
+    },
+    {
+      "case": "wrong-operation-version",
+      "schemaValid": false,
+      "nativeCode": 29,
+      "path": [
+        "modules",
+        0,
+        "definitions",
+        0,
+        "body",
+        "blocks",
+        0,
+        "operations",
+        0,
+        "version"
+      ]
+    },
+    {
+      "case": "wrong-operation-arity",
+      "schemaValid": false,
+      "nativeCode": 8,
+      "path": [
+        "modules",
+        0,
+        "definitions",
+        0,
+        "body",
+        "blocks",
+        0,
+        "operations",
+        0,
+        "args"
+      ]
+    },
+    {
+      "case": "wrong-operation-operand",
+      "schemaValid": false,
+      "nativeCode": 8,
+      "path": [
+        "modules",
+        0,
+        "definitions",
+        0,
+        "body",
+        "blocks",
+        0,
+        "operations",
+        0,
+        "args",
+        0
+      ]
+    },
+    {
+      "case": "literal-u8-overflow",
+      "schemaValid": false,
+      "nativeCode": 30,
+      "path": [
+        "modules",
+        0,
+        "definitions",
+        0,
+        "body",
+        "blocks",
+        0,
+        "operations",
+        0,
+        "args",
+        2,
+        0,
+        "u8"
+      ]
+    },
+    {
+      "case": "definition-union",
+      "schemaValid": false,
+      "nativeCode": 8,
+      "path": [
+        "modules",
+        0,
+        "definitions",
+        0,
+        "kind"
+      ]
+    },
+    {
+      "case": "valid-nested-array-type",
+      "schemaValid": true,
+      "nativeCode": 0,
+      "projectedFields": 16,
+      "indexedTypes": 16
+    },
+    {
+      "case": "valid-unicode-name",
+      "schemaValid": true,
+      "nativeCode": 0,
+      "projectedFields": 16,
+      "indexedTypes": 14
+    },
+    {
+      "case": "oversize-name",
+      "schemaValid": false,
+      "nativeCode": 8,
+      "path": [
+        "modules",
+        0,
+        "definitions",
+        0,
+        "name"
+      ]
+    }
+  ]
+}

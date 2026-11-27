@@ -1,0 +1,36 @@
+{
+  "format": "AURA.BootstrapMigration.Frontend/1",
+  "workspaceID": "AURA.ProgrammingLanguage",
+  "stage": "W8.5",
+  "inherits": {
+    "path": "manifests/migration.json",
+    "sha256": "sha256:b284cad7306b0a9f66703c196aada948a3c50167b35b8438ccd697ccbd658dec"
+  },
+  "componentManifest": "evidence/bootstrap/w8.5/component.json",
+  "componentManifestSHA256": "sha256:9564833479fb7ed3336153c1e4b5c7fe90698afa77e2b7d2760eec86ef8313a5",
+  "activeImplementation": "bootstrap",
+  "migrationStatus": "Integrated",
+  "acceptedRevision": "sha256:a74d31016038747f2ad7bb2a9760bb7f74e2508f8c10f375732be8a274a5632b",
+  "availableImplementations": ["bootstrap", "native", "compare"],
+  "target": "linux-x64/1",
+  "source": "native/frontend/frontend.cj1",
+  "tables": "native/frontend/tables.json",
+  "report": "evidence/bootstrap/W8.5_ACCEPTANCE.md",
+  "evidence": {
+    "decoder": "evidence/bootstrap/w8.5/decoder-trials.json",
+    "schema": "evidence/bootstrap/w8.5/schema.json",
+    "resolution": "evidence/bootstrap/w8.5/resolver.json",
+    "integration": "evidence/bootstrap/w8.5/frontend-trials.json",
+    "qualification": "evidence/bootstrap/w8.5/frontend-trials-F-modules.w7.json",
+    "selection": "evidence/bootstrap/w8.5/cli-options.json"
+  },
+  "limits": {"closureBytes": 16384, "tapeNodes": 2048, "depth": 64, "projects": 128, "modules": 128},
+  "components": {
+    "cj1-decoder": ["decode"],
+    "canonical-reader": ["schema", "storePick", "storeLocks"],
+    "schema-validator": ["schema"],
+    "identity-resolver": ["resolve", "validateBodies"],
+    "module-resolver": ["resolve", "validateBodies", "prepareProof", "compareProof"],
+    "snapshot-resolver": ["storePick", "storeLocks", "resolve", "prepareProof", "compareProof"]
+  }
+}

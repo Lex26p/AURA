@@ -1,7 +1,15 @@
 #!/bin/sh
 for option in "$@"; do
     case "$option" in
-        --cj1-*|--help|-h)
+        --frontend|--frontend=*|--frontend-*|--help|-h)
+            root=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+            PYTHONPATH="$root${PYTHONPATH:+:$PYTHONPATH}" exec python3 -B -m native.frontend.config "$@"
+            ;;
+    esac
+done
+for option in "$@"; do
+    case "$option" in
+        --cj1-*)
             root=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
             PYTHONPATH="$root${PYTHONPATH:+:$PYTHONPATH}" exec python3 -B -m native.cj1.config "$@"
             ;;

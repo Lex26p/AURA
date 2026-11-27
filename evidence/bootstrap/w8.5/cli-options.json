@@ -1,0 +1,85 @@
+{
+  "status": "Accepted",
+  "trials": [
+    {
+      "case": "unknown-mode",
+      "exit": 1,
+      "code": "InvalidConfiguration"
+    },
+    {
+      "case": "duplicate-alias",
+      "exit": 1,
+      "code": "InvalidConfiguration"
+    },
+    {
+      "case": "unknown-option",
+      "exit": 1,
+      "code": "InvalidConfiguration"
+    },
+    {
+      "case": "invalid-mixed-options",
+      "exit": 1,
+      "code": "InvalidConfiguration"
+    },
+    {
+      "case": "invalid-cj1-bootstrap",
+      "exit": 1,
+      "code": "InvalidCJ1"
+    },
+    {
+      "case": "invalid-cj1-native",
+      "exit": 1,
+      "code": "InvalidCJ1"
+    },
+    {
+      "case": "invalid-cj1-compare",
+      "exit": 1,
+      "code": "InvalidCJ1"
+    },
+    {
+      "case": "frontend-and-cj1-compare",
+      "exit": 0,
+      "artifactHash": "sha256:66b577962cb9d3cc8ccd3df56796786c5fb4f2dc272fc30b15d269bd268f0625",
+      "W6W7Stages": {
+        "frontend": "Accepted",
+        "sir": "Accepted",
+        "oir": "Accepted",
+        "mir": "Accepted",
+        "assembly": "Accepted",
+        "object": "Accepted",
+        "elf": "Accepted",
+        "execution": "Accepted"
+      },
+      "frontend": {
+        "mode": "compare",
+        "selectedSourceHash": "sha256:791a2d450fbdfd15903c8508d298961b1f945d0c09761b0aadbc1deb0f9e3f13",
+        "typeReferences": 14,
+        "decodeNs": 11241845,
+        "structureNs": 199224,
+        "resolveNs": 414835,
+        "documents": 1,
+        "integers": 40,
+        "hashes": 7,
+        "comparison": {
+          "match": true,
+          "bootstrap": {
+            "status": "Accepted",
+            "w2SHA256": "sha256:cba3bf6d15a6841bd59019ff613c24d67a9db05249b2e51583e448e8896762db"
+          },
+          "native": {
+            "status": "Accepted",
+            "w2SHA256": "sha256:cba3bf6d15a6841bd59019ff613c24d67a9db05249b2e51583e448e8896762db"
+          }
+        },
+        "loadNs": 233587913
+      },
+      "matchedIntegerTokens": 120,
+      "observed": {
+        "exitCode": 109,
+        "stdoutHex": "",
+        "stderrHex": "",
+        "packetsHex": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,342 @@
+{
+  "scope": "W8.5 native resolver with W1 oracle",
+  "cases": [
+    {
+      "case": "public-nominal-layouts",
+      "revision": "sha256:25d7424e0c3cb0b6923c8134416049eecc3bfc51ed379b0b5ab085e90e9620c7",
+      "expectedCode": null,
+      "bootstrap": {
+        "status": "Accepted",
+        "w2SHA256": "sha256:d8d633ec60ac128b868e06c847c317034329b29ade295a507e102d0052e05d38",
+        "modules": [
+          [
+            "survey",
+            "geometry"
+          ],
+          [
+            "survey",
+            "consumer"
+          ],
+          [
+            "survey",
+            "settings"
+          ]
+        ]
+      },
+      "native": {
+        "status": "Accepted",
+        "w2SHA256": "sha256:d8d633ec60ac128b868e06c847c317034329b29ade295a507e102d0052e05d38",
+        "modules": [
+          [
+            "survey",
+            "geometry"
+          ],
+          [
+            "survey",
+            "consumer"
+          ],
+          [
+            "survey",
+            "settings"
+          ]
+        ]
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "locked-foreign-record-and-function",
+      "revision": "sha256:470212652ebcdb92d663bb8791bbf0114c7ec6e036b470436ec788024fd495e6",
+      "expectedCode": null,
+      "bootstrap": {
+        "status": "Accepted",
+        "w2SHA256": "sha256:a02b5d9803a00928a5aed4be6ee2e9e099f85c1c4d7386ea9212e14928d6a232",
+        "modules": [
+          [
+            "library",
+            "geometry"
+          ],
+          [
+            "survey",
+            "consumer"
+          ]
+        ]
+      },
+      "native": {
+        "status": "Accepted",
+        "w2SHA256": "sha256:a02b5d9803a00928a5aed4be6ee2e9e099f85c1c4d7386ea9212e14928d6a232",
+        "modules": [
+          [
+            "library",
+            "geometry"
+          ],
+          [
+            "survey",
+            "consumer"
+          ]
+        ]
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "lock-slot-disagrees-with-import",
+      "revision": "sha256:be03d10b05673aaa041fd43c4dc8ae3212500f6efb7862cd5fd2ef1979ead0dc",
+      "expectedCode": "ContractMismatch",
+      "bootstrap": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "binding",
+          "revision": "sha256:be03d10b05673aaa041fd43c4dc8ae3212500f6efb7862cd5fd2ef1979ead0dc",
+          "module": "consumer",
+          "definition": null,
+          "node": null,
+          "field": "/modules/0/imports/b.pair",
+          "route": [
+            "b.pair",
+            "api",
+            "s.pair"
+          ],
+          "code": "ContractMismatch",
+          "rule": "lock binds exact provider, view, slot and interface",
+          "expected": null,
+          "actual": null
+        }
+      },
+      "native": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "binding",
+          "revision": "sha256:be03d10b05673aaa041fd43c4dc8ae3212500f6efb7862cd5fd2ef1979ead0dc",
+          "module": "consumer",
+          "definition": null,
+          "node": null,
+          "field": "/modules/0/imports/0",
+          "route": [],
+          "code": "ContractMismatch",
+          "rule": "public declaration and interface hash must match",
+          "expected": null,
+          "actual": {
+            "nativeCode": 16
+          }
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "unused-lock-still-verifies-interface",
+      "revision": "sha256:c805c07a3cbb865de3e4847238b4423a6ecc6ad5a483b747efc3081db44190ed",
+      "expectedCode": "ContractMismatch",
+      "bootstrap": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "binding",
+          "revision": "sha256:c805c07a3cbb865de3e4847238b4423a6ecc6ad5a483b747efc3081db44190ed",
+          "module": null,
+          "definition": null,
+          "node": null,
+          "field": "/snapshot/locks/unused",
+          "route": [],
+          "code": "ContractMismatch",
+          "rule": "W0 InterfaceHash",
+          "expected": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "actual": "sha256:b752a86d0fa9b6cebbdb9ef60a3acee380427addf5d89515ad75f6384b14d994"
+        }
+      },
+      "native": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "integrity",
+          "revision": "sha256:c805c07a3cbb865de3e4847238b4423a6ecc6ad5a483b747efc3081db44190ed",
+          "module": null,
+          "definition": null,
+          "node": null,
+          "field": "/snapshot/locks/2/interface",
+          "route": [],
+          "code": "ContractMismatch",
+          "rule": "public declaration and interface hash must match",
+          "expected": null,
+          "actual": {
+            "nativeCode": 16
+          }
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "private-transitive-record-projection",
+      "revision": "sha256:ace7e8ae911dff99f5d33097de0592be210e97182dd5cc98bc59cfbefcf1fbb9",
+      "expectedCode": "PrivateAccess",
+      "bootstrap": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "binding",
+          "revision": "sha256:ace7e8ae911dff99f5d33097de0592be210e97182dd5cc98bc59cfbefcf1fbb9",
+          "module": "consumer",
+          "definition": "run",
+          "node": "projection",
+          "field": "/modules/0/definitions/0/body/blocks/0/operations/2",
+          "route": [],
+          "code": "PrivateAccess",
+          "rule": "foreign nominal declaration is public",
+          "expected": null,
+          "actual": "unrelated"
+        }
+      },
+      "native": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "binding",
+          "revision": "sha256:ace7e8ae911dff99f5d33097de0592be210e97182dd5cc98bc59cfbefcf1fbb9",
+          "module": "consumer",
+          "definition": "run",
+          "node": "projection",
+          "field": "/modules/0/definitions/0/body/blocks/0/operations/2/args/0",
+          "route": [],
+          "code": "PrivateAccess",
+          "rule": "referenced declaration must be public",
+          "expected": null,
+          "actual": {
+            "nativeCode": 13
+          }
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "noncanonical-identity-registry",
+      "revision": "sha256:25d7424e0c3cb0b6923c8134416049eecc3bfc51ed379b0b5ab085e90e9620c7",
+      "expectedCode": "InvalidCJ1",
+      "bootstrap": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "structure",
+          "revision": "sha256:25d7424e0c3cb0b6923c8134416049eecc3bfc51ed379b0b5ab085e90e9620c7",
+          "module": null,
+          "definition": null,
+          "node": null,
+          "field": null,
+          "route": [],
+          "code": "InvalidCJ1",
+          "rule": "exact canonical Package bytes",
+          "expected": null,
+          "actual": null
+        }
+      },
+      "native": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "binding",
+          "revision": "sha256:25d7424e0c3cb0b6923c8134416049eecc3bfc51ed379b0b5ab085e90e9620c7",
+          "module": null,
+          "definition": null,
+          "node": null,
+          "field": "/snapshot/identities/1",
+          "route": [],
+          "code": "InvalidCJ1",
+          "rule": "exact canonical CJ1 encoding",
+          "expected": null,
+          "actual": {
+            "nativeCode": 1
+          }
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "cycle-with-blocked-client",
+      "revision": "sha256:0ed0227d36105d6f34f98c4dd68e4a1e302bbef36ae9fef0c4cfad0f8a2d6a83",
+      "expectedCode": "ModuleCycle",
+      "bootstrap": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "binding",
+          "revision": "sha256:0ed0227d36105d6f34f98c4dd68e4a1e302bbef36ae9fef0c4cfad0f8a2d6a83",
+          "module": "middle",
+          "definition": null,
+          "node": null,
+          "field": "/modules/2",
+          "route": [],
+          "code": "ModuleCycle",
+          "rule": "Mod/1 import DAG",
+          "expected": "acyclic",
+          "actual": [
+            "w7chain3/middle",
+            "w7chain3/leaf",
+            "w7chain3/middle"
+          ]
+        }
+      },
+      "native": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "binding",
+          "revision": "sha256:0ed0227d36105d6f34f98c4dd68e4a1e302bbef36ae9fef0c4cfad0f8a2d6a83",
+          "module": "middle",
+          "definition": null,
+          "node": null,
+          "field": "/modules/2",
+          "route": [],
+          "code": "ModuleCycle",
+          "rule": "acyclic Mod/1 imports (ImportCycle)",
+          "expected": null,
+          "actual": {
+            "nativeCode": 17
+          }
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "private-export-target",
+      "revision": "sha256:e051bbc6d89307330a9d022eb66ccdf95776c2e717b1699b33ed68aa8c09b40f",
+      "expectedCode": "PrivateAccess",
+      "bootstrap": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "binding",
+          "revision": "sha256:e051bbc6d89307330a9d022eb66ccdf95776c2e717b1699b33ed68aa8c09b40f",
+          "module": "leaf",
+          "definition": "secret",
+          "node": null,
+          "field": "/modules/1/exports/s.read",
+          "route": [],
+          "code": "PrivateAccess",
+          "rule": "public export slot",
+          "expected": "public",
+          "actual": "private"
+        }
+      },
+      "native": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "binding",
+          "revision": "sha256:e051bbc6d89307330a9d022eb66ccdf95776c2e717b1699b33ed68aa8c09b40f",
+          "module": "leaf",
+          "definition": "secret",
+          "node": null,
+          "field": "/modules/1/exports/0/target",
+          "route": [],
+          "code": "PrivateAccess",
+          "rule": "referenced declaration must be public",
+          "expected": null,
+          "actual": {
+            "nativeCode": 13
+          }
+        }
+      },
+      "status": "Accepted"
+    }
+  ],
+  "status": "Accepted"
+}

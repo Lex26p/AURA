@@ -1,0 +1,32 @@
+{
+  "invocation": [
+    "sh",
+    "aura-core0",
+    "validate",
+    "w5/examples/F-modules.cj1",
+    "--output",
+    "build/w8.5/cli-bootstrap/F"
+  ],
+  "status": "Accepted",
+  "validationID": "sha256:9c4e071bc43d8f9c0d1c7877c433fb95509a4b12d6e5a56535b9870a49947f6c",
+  "revision": "sha256:509fed46689955443cabc8e4bb5db0dc1e4ed7663a7eaa28137545961e81938b",
+  "buildID": "sha256:5d146b02277322c3203fca386af542f3ae194b560ebb4f59f1cc145a7811cc3d",
+  "artifactHash": "sha256:66b577962cb9d3cc8ccd3df56796786c5fb4f2dc272fc30b15d269bd268f0625",
+  "stages": {
+    "frontend": "Accepted",
+    "sir": "Accepted",
+    "oir": "Accepted",
+    "mir": "Accepted",
+    "assembly": "Accepted",
+    "object": "Accepted",
+    "elf": "Accepted",
+    "execution": "Accepted"
+  },
+  "observed": {
+    "exitCode": 109,
+    "stdoutHex": "",
+    "stderrHex": "",
+    "packetsHex": []
+  },
+  "diagnostics": []
+}
