@@ -1,0 +1,167 @@
+{
+  "ABIProfile": "linux-sysv-amd64.aura/1",
+  "ActiveImplementation": "bootstrap",
+  "BootstrapFunction": "tests/cj1.py#integer",
+  "BuildID": "sha256:8b407a33655219e24b506d6439585bcc2e05206bfb8b924290db5c44fd311328",
+  "BuildManifestHash": "sha256:cd7418b3cce7474affeb4220ce39c5a8d41fbabacf71e67e3ebc13d75b85102a",
+  "CompilerFreezeID": "sha256:190d039963d8e25e1a962b776a4695f0c51faa608ad1664ee208a346f8c08b3e",
+  "ComponentID": "cj1-uint-token",
+  "ComponentVersion": "1",
+  "Contract": "AURA.CJ1.UIntToken/1",
+  "Core0Profile": "AURA.Core0.RC1/1",
+  "DefID": "parse",
+  "ELFHash": "sha256:a3d99d93ee45e6cbadde751c5f22cbd9c65de015a6845b75088ec9817fb28284",
+  "HostCommands": [
+    [
+      "as",
+      "--64",
+      "--fatal-warnings",
+      "-o",
+      "linux-io.o",
+      "linux-io.s"
+    ],
+    [
+      "gcc",
+      "-std=c11",
+      "-Os",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-march=x86-64",
+      "-ffreestanding",
+      "-fno-pie",
+      "-fno-stack-protector",
+      "-fno-asynchronous-unwind-tables",
+      "-fcf-protection=none",
+      "-fno-ident",
+      "-fno-merge-constants",
+      "-falign-functions=1",
+      "-DAURA_PARSE=aura_f_636a3155496e74546f6b656e_746f6b656e_7061727365",
+      "-c",
+      "worker.c",
+      "-o",
+      "host-raw.o"
+    ],
+    [
+      "objcopy",
+      "--strip-symbol=worker.c",
+      "host-raw.o",
+      "worker-host.o"
+    ],
+    [
+      "ld",
+      "-m",
+      "elf_x86_64",
+      "-static",
+      "-nostdlib",
+      "--no-undefined",
+      "--fatal-warnings",
+      "--build-id=none",
+      "--discard-none",
+      "-z",
+      "noexecstack",
+      "-z",
+      "max-page-size=4096",
+      "-T",
+      "core0.ld",
+      "-Map=worker.map",
+      "-o",
+      "worker",
+      "linux-io.o",
+      "worker-host.o",
+      "token.o"
+    ],
+    [
+      "gcc",
+      "-std=c11",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-no-pie",
+      "-DAURA_PARSE=aura_f_636a3155496e74546f6b656e_746f6b656e_7061727365",
+      "abi-probe.c",
+      "token.o",
+      "-o",
+      "abi-probe"
+    ],
+    [
+      "./abi-probe"
+    ],
+    [
+      "gcc",
+      "--version"
+    ],
+    [
+      "as",
+      "--version"
+    ],
+    [
+      "ld",
+      "--version"
+    ],
+    [
+      "objcopy",
+      "--version"
+    ]
+  ],
+  "HostTools": {
+    "as": {
+      "path": "/usr/bin/x86_64-linux-gnu-as",
+      "sha256": "sha256:4e5fcaa3cdc160173cb5cfe7aa35dc39d7aa1f06ba8d75b8d923bbae5473991b",
+      "version": "GNU assembler (GNU Binutils for Ubuntu) 2.46"
+    },
+    "gcc": {
+      "path": "/usr/bin/x86_64-linux-gnu-gcc-15",
+      "sha256": "sha256:b5f1b773a7c733738352000c92a077dc5852a1a2fc6d836b1e411be1e9ec5f88",
+      "version": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0"
+    },
+    "ld": {
+      "path": "/usr/bin/x86_64-linux-gnu-ld.bfd",
+      "sha256": "sha256:97f48d93b8b076a92d2809ec29dcb17f0f37c8827358f832255e2ed22fef6075",
+      "version": "GNU ld (GNU Binutils for Ubuntu) 2.46"
+    },
+    "objcopy": {
+      "path": "/usr/bin/x86_64-linux-gnu-objcopy",
+      "sha256": "sha256:05f4473d24f7330a9b13f43d007d619a2e792e33de453cd7533a2d97c30da770",
+      "version": "GNU objcopy (GNU Binutils for Ubuntu) 2.46"
+    }
+  },
+  "HostedELFHash": "sha256:c1aff06231286965c4d0c5f58010f0418c9941a91fd542ac9cf24d2fa822dbc8",
+  "HostedValidationID": "sha256:29dd7a2e66a9807f6a0cf548ff7c15d4bc6e3c86fdf6e19fa99a8ce0e64cab86",
+  "LinkInputs": {
+    "linux-io.o": "21c4cc53b18f385dd846d3b41db67678c9277e7278654f20b840c0e68a77c0cf",
+    "token.o": "59c26fc841dcc2ffb19b2174e7ad3710167ce7a78a58a836a7034e66f56e59d1",
+    "worker-host.o": "d7818a6bcb314bca5a0d904d46f9318c22d57f8c0f465ee572138d0045b7bc29"
+  },
+  "LinkMapHash": "sha256:8408f7a720dac0d8e548fc43ec6da693a78315ee35dfca94796870fe35ca88de",
+  "MIRHash": "sha256:b3c0aabf340fb9ec175cf2e48de313babd4ab8aef5366467253804586adc941b",
+  "MigrationStatus": "AURABuilt",
+  "ModuleID": "token",
+  "NativeSymbol": "aura_f_636a3155496e74546f6b656e_746f6b656e_7061727365",
+  "OIRHash": "sha256:dfba383f80a7cbd9ac5666094c01b936fc0a9a2f191d8a88bdea8beeb4452c8c",
+  "ObjectHash": "sha256:59c26fc841dcc2ffb19b2174e7ad3710167ce7a78a58a836a7034e66f56e59d1",
+  "ObjectPath": "evidence/bootstrap/w8.2/token.o",
+  "ProjectID": "cj1UIntToken",
+  "ProtocolVersion": 1,
+  "QualificationPath": "evidence/bootstrap/w8.2/qualification.json",
+  "QualifiedUnit": "unit0001.o",
+  "SIRHash": "sha256:f9360b27a078661165df1b904db08a1e77d4590c06d6d14676ae4288bee2d7a8",
+  "SnapshotRoot": "sha256:8f2352c055fc474ccbc4fd40cf40a96b1f67ffe12fd15e8d5b0e1ded5ca633e4",
+  "SourceHashes": {
+    "fixtures/migration/cj1-uint-token-v1.json": "sha256:f2f8f5fa539ec8f1dd08a649cdd9c0f9e53c153d77a86c159b97f73819abf227",
+    "native/cj1/abi-probe.c": "sha256:c17e6ed2cf4c6c7eee6de3122d05d8d7c6de61d7ecc8c8a3a8cbe529c29a6dd8",
+    "native/cj1/abi.h": "sha256:0f27368bc88bb638c1c7bbe4a5d4295e082cb9a4f768757c93e50dc8b25e7adc",
+    "native/cj1/build.py": "sha256:f909957fccaac660421ae0901e6a2f306c1ceab5c0dc1288aa46e6ab6b0d7477",
+    "native/cj1/linux-io.s": "sha256:6b05081edc0b5cbdf774fc95aa20270d4a187db69dfbf89af521dd7d5147c032",
+    "native/cj1/uint-token.cj1": "sha256:39504a08676969729c37e61402690cdf53245c4cd004c2e1205ccccc8043dc1c",
+    "native/cj1/worker.c": "sha256:20eeb9bd98035988755c1e95d8654f46b01fc43902386e881ee45744a4f9a45e",
+    "tests/cj1.py": "sha256:b32be96a0e4425958c57cf7bd94cb9c18af54559f75d203b0ec54b0b842b19e9",
+    "w5/core0.ld": "sha256:3a4aeb29ccd58037fed623eef0494a121d806c1b5699be51f4f91f6de118d845",
+    "w5/elf.py": "sha256:cffc7d639c428eaaec82ca58a2448280231679e5668ad70b3f6fadbf479602de"
+  },
+  "SourceRevision": "sha256:f03e38b2290dc1771f80f34d785a215860a3fc62c224c0f443d10c589f9f79da",
+  "TargetProfile": "linux-x64/1",
+  "ValidationID": "sha256:983d9df88782ede534fc5afd10afb1c42a7fd68e19a75bb2ed26804239bcd4ee",
+  "WorkerPath": "evidence/bootstrap/w8.2/worker"
+}

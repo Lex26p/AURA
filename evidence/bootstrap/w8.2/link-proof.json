@@ -1,0 +1,134 @@
+{
+  "componentCall": {
+    "addend": -4,
+    "displacement": 113,
+    "kind": "R_X86_64_PLT32",
+    "object": "worker-host.o",
+    "offset": 228,
+    "place": 4194586,
+    "section": ".text",
+    "symbol": "aura_f_636a3155496e74546f6b656e_746f6b656e_7061727365",
+    "target": 4194703
+  },
+  "componentSymbol": "aura_f_636a3155496e74546f6b656e_746f6b656e_7061727365",
+  "elfEntry": 4194304,
+  "entryAddress": 4194358,
+  "entrySymbol": "worker_main",
+  "objects": {
+    "linux-io.o": "21c4cc53b18f385dd846d3b41db67678c9277e7278654f20b840c0e68a77c0cf",
+    "token.o": "59c26fc841dcc2ffb19b2174e7ad3710167ce7a78a58a836a7034e66f56e59d1",
+    "worker-host.o": "d7818a6bcb314bca5a0d904d46f9318c22d57f8c0f465ee572138d0045b7bc29"
+  },
+  "relocations": [
+    {
+      "addend": -4,
+      "displacement": 42,
+      "kind": "R_X86_64_PLT32",
+      "object": "linux-io.o",
+      "offset": 8,
+      "place": 4194312,
+      "section": ".text.start",
+      "symbol": "worker_main",
+      "target": 4194358
+    },
+    {
+      "addend": -4,
+      "displacement": -61,
+      "kind": "R_X86_64_PLT32",
+      "object": "worker-host.o",
+      "offset": 25,
+      "place": 4194383,
+      "section": ".text",
+      "symbol": "aura_read",
+      "target": 4194326
+    },
+    {
+      "addend": -4,
+      "displacement": 113,
+      "kind": "R_X86_64_PLT32",
+      "object": "worker-host.o",
+      "offset": 228,
+      "place": 4194586,
+      "section": ".text",
+      "symbol": "aura_f_636a3155496e74546f6b656e_746f6b656e_7061727365",
+      "target": 4194703
+    },
+    {
+      "addend": -4,
+      "displacement": -328,
+      "kind": "R_X86_64_PLT32",
+      "object": "worker-host.o",
+      "offset": 305,
+      "place": 4194663,
+      "section": ".text",
+      "symbol": "aura_write",
+      "target": 4194339
+    }
+  ],
+  "sections": [
+    {
+      "address": 4194304,
+      "fileOffset": 4096,
+      "object": "linux-io.o",
+      "output": ".text",
+      "section": ".text.start",
+      "size": 22
+    },
+    {
+      "address": 4194326,
+      "fileOffset": 4118,
+      "object": "linux-io.o",
+      "output": ".text",
+      "section": ".text",
+      "size": 32
+    },
+    {
+      "address": 4194358,
+      "fileOffset": 4150,
+      "object": "worker-host.o",
+      "output": ".text",
+      "section": ".text",
+      "size": 345
+    },
+    {
+      "address": 4194703,
+      "fileOffset": 4495,
+      "object": "token.o",
+      "output": ".text",
+      "section": ".text",
+      "size": 1174
+    }
+  ],
+  "segments": [
+    {
+      "address": 4194304,
+      "alignment": 4096,
+      "fileSize": 1573,
+      "flags": 5,
+      "memorySize": 1573,
+      "offset": 4096,
+      "type": "PT_LOAD"
+    },
+    {
+      "address": 0,
+      "alignment": 4096,
+      "fileSize": 0,
+      "flags": 4,
+      "memorySize": 0,
+      "offset": 232,
+      "type": "PT_LOAD"
+    },
+    {
+      "address": 0,
+      "alignment": 8,
+      "fileSize": 0,
+      "flags": 6,
+      "memorySize": 0,
+      "offset": 0,
+      "type": "PT_GNU_STACK"
+    }
+  ],
+  "status": "Accepted",
+  "symbolsVerified": 77,
+  "verifiedBytes": 1573
+}

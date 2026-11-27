@@ -1,0 +1,126 @@
+{
+  "builds": [
+    {
+      "MIR": "sha256:b3c0aabf340fb9ec175cf2e48de313babd4ab8aef5366467253804586adc941b",
+      "OIR": "sha256:dfba383f80a7cbd9ac5666094c01b936fc0a9a2f191d8a88bdea8beeb4452c8c",
+      "SIR": "sha256:f9360b27a078661165df1b904db08a1e77d4590c06d6d14676ae4288bee2d7a8",
+      "buildID": "sha256:8b407a33655219e24b506d6439585bcc2e05206bfb8b924290db5c44fd311328",
+      "files": {
+        "hosted": "sha256:c1aff06231286965c4d0c5f58010f0418c9941a91fd542ac9cf24d2fa822dbc8",
+        "hosted.manifest.json": "sha256:cd7418b3cce7474affeb4220ce39c5a8d41fbabacf71e67e3ebc13d75b85102a",
+        "link-proof.json": "sha256:831d5c9fdcf2640c22a13658630dcfc878d865efc36b1e07819897c4c9281ea8",
+        "linux-io.o": "sha256:21c4cc53b18f385dd846d3b41db67678c9277e7278654f20b840c0e68a77c0cf",
+        "token.o": "sha256:59c26fc841dcc2ffb19b2174e7ad3710167ce7a78a58a836a7034e66f56e59d1",
+        "worker": "sha256:a3d99d93ee45e6cbadde751c5f22cbd9c65de015a6845b75088ec9817fb28284",
+        "worker-host.o": "sha256:d7818a6bcb314bca5a0d904d46f9318c22d57f8c0f465ee572138d0045b7bc29",
+        "worker.map": "sha256:8408f7a720dac0d8e548fc43ec6da693a78315ee35dfca94796870fe35ca88de"
+      },
+      "name": "w8.2-clean-a",
+      "observations": [
+        {
+          "exit": 0,
+          "request": "4138525101010a0034323934393637323935",
+          "stderr": "",
+          "stdout": "4138525301010000ffffffff"
+        },
+        {
+          "exit": 0,
+          "request": "4138525101010a0034323934393637323936",
+          "stderr": "",
+          "stdout": "413852530101010000000000"
+        },
+        {
+          "exit": 64,
+          "request": "41385251",
+          "stderr": "",
+          "stdout": ""
+        }
+      ],
+      "snapshotRoot": "sha256:8f2352c055fc474ccbc4fd40cf40a96b1f67ffe12fd15e8d5b0e1ded5ca633e4",
+      "sourceRevision": "sha256:f03e38b2290dc1771f80f34d785a215860a3fc62c224c0f443d10c589f9f79da",
+      "validationID": "sha256:856f8456e61ec52c3163c4e1dd3cd91c32b16ec88851a69a7f1bdea2542826f6"
+    },
+    {
+      "MIR": "sha256:b3c0aabf340fb9ec175cf2e48de313babd4ab8aef5366467253804586adc941b",
+      "OIR": "sha256:dfba383f80a7cbd9ac5666094c01b936fc0a9a2f191d8a88bdea8beeb4452c8c",
+      "SIR": "sha256:f9360b27a078661165df1b904db08a1e77d4590c06d6d14676ae4288bee2d7a8",
+      "buildID": "sha256:8b407a33655219e24b506d6439585bcc2e05206bfb8b924290db5c44fd311328",
+      "files": {
+        "hosted": "sha256:c1aff06231286965c4d0c5f58010f0418c9941a91fd542ac9cf24d2fa822dbc8",
+        "hosted.manifest.json": "sha256:cd7418b3cce7474affeb4220ce39c5a8d41fbabacf71e67e3ebc13d75b85102a",
+        "link-proof.json": "sha256:831d5c9fdcf2640c22a13658630dcfc878d865efc36b1e07819897c4c9281ea8",
+        "linux-io.o": "sha256:21c4cc53b18f385dd846d3b41db67678c9277e7278654f20b840c0e68a77c0cf",
+        "token.o": "sha256:59c26fc841dcc2ffb19b2174e7ad3710167ce7a78a58a836a7034e66f56e59d1",
+        "worker": "sha256:a3d99d93ee45e6cbadde751c5f22cbd9c65de015a6845b75088ec9817fb28284",
+        "worker-host.o": "sha256:d7818a6bcb314bca5a0d904d46f9318c22d57f8c0f465ee572138d0045b7bc29",
+        "worker.map": "sha256:8408f7a720dac0d8e548fc43ec6da693a78315ee35dfca94796870fe35ca88de"
+      },
+      "name": "w8.2-clean-b",
+      "observations": [
+        {
+          "exit": 0,
+          "request": "4138525101010a0034323934393637323935",
+          "stderr": "",
+          "stdout": "4138525301010000ffffffff"
+        },
+        {
+          "exit": 0,
+          "request": "4138525101010a0034323934393637323936",
+          "stderr": "",
+          "stdout": "413852530101010000000000"
+        },
+        {
+          "exit": 64,
+          "request": "41385251",
+          "stderr": "",
+          "stdout": ""
+        }
+      ],
+      "snapshotRoot": "sha256:8f2352c055fc474ccbc4fd40cf40a96b1f67ffe12fd15e8d5b0e1ded5ca633e4",
+      "sourceRevision": "sha256:f03e38b2290dc1771f80f34d785a215860a3fc62c224c0f443d10c589f9f79da",
+      "validationID": "sha256:0df93f9fbaea0f5c4418dbed802df974c039454d4b50411cc030132a903028eb"
+    },
+    {
+      "MIR": "sha256:b3c0aabf340fb9ec175cf2e48de313babd4ab8aef5366467253804586adc941b",
+      "OIR": "sha256:dfba383f80a7cbd9ac5666094c01b936fc0a9a2f191d8a88bdea8beeb4452c8c",
+      "SIR": "sha256:f9360b27a078661165df1b904db08a1e77d4590c06d6d14676ae4288bee2d7a8",
+      "buildID": "sha256:8b407a33655219e24b506d6439585bcc2e05206bfb8b924290db5c44fd311328",
+      "files": {
+        "hosted": "sha256:c1aff06231286965c4d0c5f58010f0418c9941a91fd542ac9cf24d2fa822dbc8",
+        "hosted.manifest.json": "sha256:cd7418b3cce7474affeb4220ce39c5a8d41fbabacf71e67e3ebc13d75b85102a",
+        "link-proof.json": "sha256:831d5c9fdcf2640c22a13658630dcfc878d865efc36b1e07819897c4c9281ea8",
+        "linux-io.o": "sha256:21c4cc53b18f385dd846d3b41db67678c9277e7278654f20b840c0e68a77c0cf",
+        "token.o": "sha256:59c26fc841dcc2ffb19b2174e7ad3710167ce7a78a58a836a7034e66f56e59d1",
+        "worker": "sha256:a3d99d93ee45e6cbadde751c5f22cbd9c65de015a6845b75088ec9817fb28284",
+        "worker-host.o": "sha256:d7818a6bcb314bca5a0d904d46f9318c22d57f8c0f465ee572138d0045b7bc29",
+        "worker.map": "sha256:8408f7a720dac0d8e548fc43ec6da693a78315ee35dfca94796870fe35ca88de"
+      },
+      "name": "w8.2",
+      "observations": [
+        {
+          "exit": 0,
+          "request": "4138525101010a0034323934393637323935",
+          "stderr": "",
+          "stdout": "4138525301010000ffffffff"
+        },
+        {
+          "exit": 0,
+          "request": "4138525101010a0034323934393637323936",
+          "stderr": "",
+          "stdout": "413852530101010000000000"
+        },
+        {
+          "exit": 64,
+          "request": "41385251",
+          "stderr": "",
+          "stdout": ""
+        }
+      ],
+      "snapshotRoot": "sha256:8f2352c055fc474ccbc4fd40cf40a96b1f67ffe12fd15e8d5b0e1ded5ca633e4",
+      "sourceRevision": "sha256:f03e38b2290dc1771f80f34d785a215860a3fc62c224c0f443d10c589f9f79da",
+      "validationID": "sha256:983d9df88782ede534fc5afd10afb1c42a7fd68e19a75bb2ed26804239bcd4ee"
+    }
+  ],
+  "scope": "two fresh RC1 builds and the published W8.2 component",
+  "status": "Accepted"
+}

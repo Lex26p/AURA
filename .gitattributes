@@ -12,6 +12,10 @@ docs/** text=auto eol=lf
 evidence/bootstrap/** text=auto eol=lf
 fixtures/** text=auto eol=lf
 manifests/** text=auto eol=lf
+native/cj1/** text=auto eol=lf
+evidence/bootstrap/w8.2/worker binary
+evidence/bootstrap/w8.2/hosted binary
+evidence/bootstrap/w8.2/*.o binary
 oracle/** text=auto eol=lf
 platform/** text=auto eol=lf
 schemas/** text=auto eol=lf

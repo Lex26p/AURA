@@ -1,0 +1,31 @@
+{
+  "status": "Accepted",
+  "components": 39,
+  "verifiedRC1Files": 3497,
+  "prematureDefault": "Rejected",
+  "recovery": {
+    "restored": 3,
+    "secondRestore": 0,
+    "conflictPreserved": true
+  },
+  "pythonContract": {
+    "callbackCases": 27,
+    "wirePairs": 4,
+    "malformedFrames": 17,
+    "rawNonAsciiFrame": "valid frame / IntegerRange"
+  },
+  "smokeValidationID": "sha256:b8f2ded4d16cea98e7353a6b5e979de3817cf3c35ac5e0422baf4676dc6b26eb",
+  "nativeWorker": {
+    "status": "AURABuilt",
+    "validationID": "sha256:983d9df88782ede534fc5afd10afb1c42a7fd68e19a75bb2ed26804239bcd4ee",
+    "artifact": "sha256:a3d99d93ee45e6cbadde751c5f22cbd9c65de015a6845b75088ec9817fb28284",
+    "default": "bootstrap",
+    "finiteTrialsHash": "sha256:90cd6e73231ce7fd3fed111531852135a7f6ab6a481a929fc526f211d0e452dd"
+  },
+  "gitRecovery": {
+    "gitPinnedFiles": 692,
+    "restoredAndRehashed": 2805,
+    "total": 3497,
+    "scope": "Git index blobs plus ignored release files in a temporary directory"
+  }
+}

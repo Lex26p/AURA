@@ -1,0 +1,76 @@
+
+Merging object attributes
+
+
+Discarded input sections
+
+ .note.GNU-stack
+                0x0000000000000000        0x0 linux-io.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 worker-host.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 token.o
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+*default*        0x0000000000000000 0xffffffffffffffff
+
+Linker script and memory map
+
+                0x0000000000400000                . = 0x400000
+
+.text           0x0000000000400000      0x625
+ *(.text.start)
+ .text.start    0x0000000000400000       0x16 linux-io.o
+                0x0000000000400000                _start
+ *(.text)
+ .text          0x0000000000400016       0x20 linux-io.o
+                0x0000000000400016                aura_read
+                0x0000000000400023                aura_write
+ .text          0x0000000000400036      0x159 worker-host.o
+                0x0000000000400036                worker_main
+ .text          0x000000000040018f      0x496 token.o
+                0x000000000040018f                aura_f_636a3155496e74546f6b656e_746f6b656e_7061727365
+
+.iplt           0x0000000000400625        0x0
+ .iplt          0x0000000000400625        0x0 linux-io.o
+
+.rela.dyn       0x0000000000400628        0x0
+ .rela.got      0x0000000000400628        0x0 linux-io.o
+ .rela.iplt     0x0000000000400628        0x0 linux-io.o
+                0x0000000000401000                . = ALIGN (0x1000)
+
+.rodata
+ *(.rodata)
+
+.data           0x0000000000401000        0x0
+ *(.data)
+ .data          0x0000000000401000        0x0 linux-io.o
+ .data          0x0000000000401000        0x0 worker-host.o
+ .data          0x0000000000401000        0x0 token.o
+
+.got            0x0000000000401000        0x0
+ .got           0x0000000000401000        0x0 linux-io.o
+
+.got.plt        0x0000000000401000        0x0
+ .got.plt       0x0000000000401000        0x0 linux-io.o
+
+.igot.plt       0x0000000000401000        0x0
+ .igot.plt      0x0000000000401000        0x0 linux-io.o
+
+.bss            0x0000000000401000        0x0
+ *(.bss)
+ .bss           0x0000000000401000        0x0 linux-io.o
+ .bss           0x0000000000401000        0x0 worker-host.o
+ .bss           0x0000000000401000        0x0 token.o
+ *(COMMON)
+                0x0000000000000001                ASSERT (((SIZEOF (.data) == 0x0) && (SIZEOF (.bss) == 0x0)), Core0 has no writable static objects)
+
+/DISCARD/
+ *(.note.GNU-stack)
+ *(.comment)
+LOAD linux-io.o
+LOAD worker-host.o
+LOAD token.o
+OUTPUT(worker elf64-x86-64)

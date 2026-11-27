@@ -1,0 +1,132 @@
+{
+  "status": "Accepted",
+  "scope": "W7 source-level control flow on published token.parse",
+  "sourceHash": "sha256:39504a08676969729c37e61402690cdf53245c4cd004c2e1205ccccc8043dc1c",
+  "revision": "sha256:f03e38b2290dc1771f80f34d785a215860a3fc62c224c0f443d10c589f9f79da",
+  "parserHash": "sha256:9ef839db8c38af3de90c8c86839cbda8a899e68ec1b6224a31395ef09b4cea93",
+  "cases": [
+    {
+      "token": "1x",
+      "result": {
+        "tag": 1,
+        "value": 0
+      },
+      "decimalMultiplies": 1,
+      "decimalAdds": 1,
+      "visitedSuffix": [
+        "upperBound",
+        "lexicalFailure",
+        "error",
+        "returnError"
+      ],
+      "firstFailure": null
+    },
+    {
+      "token": "1x7",
+      "result": {
+        "tag": 1,
+        "value": 0
+      },
+      "decimalMultiplies": 1,
+      "decimalAdds": 1,
+      "visitedSuffix": [
+        "upperBound",
+        "lexicalFailure",
+        "error",
+        "returnError"
+      ],
+      "firstFailure": null
+    },
+    {
+      "token": "1/",
+      "result": {
+        "tag": 1,
+        "value": 0
+      },
+      "decimalMultiplies": 1,
+      "decimalAdds": 1,
+      "visitedSuffix": [
+        "decimalDigit",
+        "lowerBound",
+        "lexicalFailure",
+        "error",
+        "returnError"
+      ],
+      "firstFailure": {
+        "module": "token",
+        "function": "parse",
+        "block": "decode",
+        "node": "decimalDigit",
+        "op": "u8.sub.checked",
+        "project": "cj1UIntToken",
+        "error": "Underflow"
+      }
+    },
+    {
+      "token": "5000000000",
+      "result": {
+        "tag": 1,
+        "value": 0
+      },
+      "decimalMultiplies": 10,
+      "decimalAdds": 9,
+      "visitedSuffix": [
+        "product10",
+        "checkProduct",
+        "productFailure",
+        "error",
+        "returnError"
+      ],
+      "firstFailure": {
+        "module": "token",
+        "function": "parse",
+        "block": "scale",
+        "node": "product10",
+        "op": "u32.mul.checked",
+        "project": "cj1UIntToken",
+        "error": "Overflow"
+      }
+    },
+    {
+      "token": "4294967296",
+      "result": {
+        "tag": 1,
+        "value": 0
+      },
+      "decimalMultiplies": 10,
+      "decimalAdds": 10,
+      "visitedSuffix": [
+        "accumulated",
+        "checkSum",
+        "sumFailure",
+        "error",
+        "returnError"
+      ],
+      "firstFailure": {
+        "module": "token",
+        "function": "parse",
+        "block": "sum",
+        "node": "accumulated",
+        "op": "u32.add.checked",
+        "project": "cj1UIntToken",
+        "error": "Overflow"
+      }
+    },
+    {
+      "token": "4294967295",
+      "result": {
+        "tag": 0,
+        "value": 4294967295
+      },
+      "decimalMultiplies": 10,
+      "decimalAdds": 10,
+      "visitedSuffix": [
+        "finished",
+        "testLength",
+        "ok",
+        "returnValue"
+      ],
+      "firstFailure": null
+    }
+  ]
+}

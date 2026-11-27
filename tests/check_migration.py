@@ -83,6 +83,53 @@ def symbol(entry):
             require(node is not None, entry)
 
 
+def verify_native_build(row):
+    """Bind the W8.2 migration entry to the retained bytes and scoped worker verdict."""
+    ref = row["nativeBuild"]
+    raw = workspace_file(ref["path"]).read_bytes()
+    require("sha256:" + digest(raw) == ref["sha256"], "component manifest hash")
+    native = json.loads(raw)
+    require(native["ComponentID"] == row["ComponentID"] and native["Contract"] == row["contractVersion"]
+            and native["ProtocolVersion"] == 1 and native["CompilerFreezeID"] == FREEZE,
+            "native component identity")
+    require(native["ELFHash"] == row["nativeArtifactHash"] ==
+            "sha256:" + digest(workspace_file(native["WorkerPath"]).read_bytes()), "worker bytes")
+    require(native["ObjectHash"] == "sha256:" + digest(workspace_file(native["ObjectPath"]).read_bytes()),
+            "retained AURA object")
+    for path, expected in native["SourceHashes"].items():
+        require("sha256:" + digest(workspace_file(path).read_bytes()) == expected, path)
+    proof = read(native["QualificationPath"])
+    ident = proof.pop("validationID")
+    require(ident == "sha256:" + digest(b"aura:w8.2:host-qualification:1\0" + wire(proof))
+            and ident == row["ValidationID"] == native["ValidationID"], "worker qualification identity")
+    require(proof["status"] == "Accepted" and proof["worker"] == native["ELFHash"] and
+            proof["tokenObject"] == native["ObjectHash"] and proof["revision"] == native["SourceRevision"],
+            "worker qualification scope")
+    require("sha256:" + digest(workspace_file("evidence/bootstrap/w8.2/hosted").read_bytes()) == native["HostedELFHash"] and
+            proof["hostedValidationID"] == native["HostedValidationID"] != ident, "hosted qualification")
+    folder = workspace_file(native["QualificationPath"]).parent
+    for field, name in (("buildManifestHash", "hosted.manifest.json"), ("linkMap", "worker.map"),
+                        ("linkProof", "link-proof.json"), ("abiProbe", "abi.json")):
+        require("sha256:" + digest((folder / name).read_bytes()) == proof[field], name)
+    for name in ("linux-io.o", "worker-host.o", "token.o"):
+        require(digest((folder / name).read_bytes()) == native["LinkInputs"][name], name)
+    hosted = json.loads((folder / "hosted.w7.json").read_bytes())
+    hosted_id = hosted.pop("validationID")
+    require(hosted_id == native["HostedValidationID"] ==
+            "sha256:" + digest(b"aura:w7:validation:1\0" + wire(hosted)), "hosted W7 receipt")
+    trials_ref = row["migrationEvidence"]["nativeTrials"]
+    trials_bytes = workspace_file(trials_ref["path"]).read_bytes()
+    require("sha256:" + digest(trials_bytes) == trials_ref["sha256"], "native trials receipt")
+    trials = json.loads(trials_bytes)
+    require(trials["status"] == "Accepted" and trials["buildValidationID"] == ident and
+            trials["workerHash"] == native["ELFHash"] and trials["objectHash"] == native["ObjectHash"],
+            "native trials cover another build")
+    for key, path in (("suiteHash", "tests/native_cj1.py"), ("hostHash", "native/cj1/host.py"),
+                      ("fixtureHash", "fixtures/migration/cj1-uint-token-v1.json")):
+        require("sha256:" + digest(workspace_file(path).read_bytes()) == trials[key], path)
+    return native["ELFHash"]
+
+
 def check_selection(row):
     key = row["ComponentID"]
     status = row["migrationStatus"]
@@ -124,6 +171,8 @@ def verify_registry(registry):
         require(set(row["dependencies"]) <= components.keys() and key not in row["dependencies"], key)
         if registry["stage"] == "W8.1":
             require(row["migrationStatus"] == "PythonOnly" and row["acceptedRevision"] == FREEZE, key)
+        if key == "cj1-uint-token" and row["migrationStatus"] == "AURABuilt":
+            verify_native_build(row)
         check_selection(row)
         evidence = read(row["testCoverage"]["path"])
         if row["ValidationID"] is not None:
@@ -228,9 +277,14 @@ def main():
         for ref in re.findall(r"\]\(([^)]+)\)", path.read_text(encoding="utf8")):
             if not ref.startswith(("http:", "https:", "#")):
                 require((path.parent/ref.split("#")[0]).exists(), (doc,ref))
-    return {"status":"Accepted", "components":count, "verifiedRC1Files":files, "prematureDefault":"Rejected",
-            "recovery":verify_recovery(),
-            "pythonContract":check_token(), "smokeValidationID":verify_probe()}
+    result = {"status":"Accepted", "components":count, "verifiedRC1Files":files, "prematureDefault":"Rejected",
+              "recovery":verify_recovery(), "pythonContract":check_token(), "smokeValidationID":verify_probe()}
+    first = next(r for r in registry["components"] if r["ComponentID"] == registry["firstComponent"])
+    if first["migrationStatus"] == "AURABuilt":
+        result["nativeWorker"] = {"status": first["migrationStatus"], "validationID": first["ValidationID"],
+                                  "artifact": first["nativeArtifactHash"], "default": first["activeImplementation"],
+                                  "finiteTrialsHash": first["migrationEvidence"]["nativeTrials"]["sha256"]}
+    return result
 
 
 if __name__ == "__main__":
