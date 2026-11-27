@@ -18,7 +18,7 @@ class NativeResult(Result):
         return {**self.model(),"typeReferences":json.loads(self._references),"diagnostics":[]}
 
 
-def native(selected, stats):
+def native(selected, stats, on_structural=None):
     with Image() as image:
         try:
             cap, first = capture(image, selected)
@@ -45,7 +45,8 @@ def native(selected, stats):
                     break
                 # The native lock reader selects the next content address. Take one tape at a time.
                 cap, doc = assemble(image,selected.get,pending.pop(),None,0,None)
-            result = image.bind(documents, initial_generation)
+            result = (image.bind(documents,initial_generation,on_structural=on_structural)
+                      if on_structural is not None else image.bind(documents,initial_generation))
             refs = [r for doc in documents for r in doc.type_references]
             stats["typeReferences"] = len(refs)
             return NativeResult(result.revision,result.root,result.generation,result.project,
@@ -62,7 +63,8 @@ def observe(fn):
     return result, None, {"status":"Accepted","w2SHA256":sha(result.export_result())}
 
 
-def load(path, *, mode="bootstrap", revision=None, store=None, project=None, stats=None, after_pin=None):
+def load(path, *, mode="bootstrap", revision=None, store=None, project=None, stats=None, after_pin=None,
+         on_structural=None):
     if mode not in ("bootstrap","native","compare"):
         raise ValueError("unsupported frontend mode")
     stats = {} if stats is None else stats
@@ -72,7 +74,7 @@ def load(path, *, mode="bootstrap", revision=None, store=None, project=None, sta
             if mode == "bootstrap":
                 return reference(selected,stats)
             if mode == "native":
-                return native(selected, stats)
+                return native(selected, stats,on_structural)
             primary, error, baseline = observe(lambda: reference(selected,stats))
             native_stats = {}
             try:

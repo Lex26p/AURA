@@ -1,6 +1,6 @@
 # AURA Programming Language
 
-Рабочая версия компилятора — Core0 RC1. На Linux x86-64 команда `aura-core0` поддерживает нативный Frontend W8.5. Для одного запуска укажите `--frontend native` или `--frontend compare`. Без флага компилятор использует Python Bootstrap. Отдельный выбор реализации целого токена CJ1 из W8.4 также доступен. [Реестр W8.5](manifests/native-frontend.json) · [Реестр W8.4](manifests/migration.json)
+Рабочая версия компилятора — Core0 RC1. На Linux x86-64 команда `aura-core0` поддерживает нативный Frontend W8.5 и семантическое ядро W8.6. Для полного нативного маршрута до SIR/1 передайте `--frontend native --semantic native`. Для сравнения двух реализаций W2 на одном закреплённом входе используйте `--frontend native --semantic compare`. Без флагов действует Python Bootstrap. Выбор реализации разбора целого токена CJ1 доступен отдельно. [Отчёт W8.6](evidence/bootstrap/W8.6_ACCEPTANCE.md) · [Реестр W8.5](manifests/native-frontend.json) · [Реестр W8.4](manifests/migration.json)
 
 ## Сборка из корня
 

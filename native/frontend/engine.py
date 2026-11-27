@@ -175,7 +175,7 @@ class Image:
             raise RuntimeError("invalid lock index count")
         return [document.value(i) for i in mem[tape.LOCK_ROWS:tape.LOCK_ROWS+count]]
 
-    def bind(self, documents, generation):
+    def bind(self, documents, generation, *, on_structural=None):
         document = Document.join(documents)
         mem = document.mem
         chosen = documents[0].revision
@@ -206,7 +206,7 @@ class Image:
         else:
             raise Failure("ResourceLimitExceeded","integrity",Where(chosen),"digest request count")
         self.metrics["resolveNs"] += perf_counter_ns() - started
-        return document.result(documents[0].project, chosen, documents[0].root, generation)
+        return document.result(documents[0].project,chosen,documents[0].root,generation,on_structural)
 
     def project(self, document, *, revision=None, root=None, generation=0, project=None):
         self.inspect_package(document, revision=revision, root=root, project=project)
@@ -319,7 +319,7 @@ class Document:
             loc = loc.at(definition=self.value(self.mem[tape.FAULT_DEF]))
         raise Failure(ERRORS[code],stage,loc,RULES.get(code,ERRORS[code]),actual={"nativeCode":code})
 
-    def result(self, owner, revision, root, generation):
+    def result(self, owner, revision, root, generation, on_structural=None):
         mem = self.mem
         def rows(count_slot, base, width):
             count = mem[count_slot]
@@ -353,4 +353,7 @@ class Document:
                  "resolvedModules":order,"resolvedDefinitions":definitions,"importGraph":{"order":order,"edges":edges},
                  "exportIndex":exports,"originMap":origins,
                  "packages":[d.items[0] for d in sorted(self.documents,key=lambda d:d.revision)]}
-        return Result(revision,root,generation,owner,cj1.wire(model))
+        result=Result(revision,root,generation,owner,cj1.wire(model))
+        if on_structural is not None:
+            on_structural(model)
+        return result

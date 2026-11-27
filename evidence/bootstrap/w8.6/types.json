@@ -1,0 +1,473 @@
+{
+  "scope": "Native Semantic Core type and flow checks",
+  "status": "Accepted",
+  "cases": [
+    {
+      "case": "scalar-function",
+      "expectedCode": null,
+      "revision": "sha256:c9a6e7c27a725e781ad46f2c028476fcd2120daa33e6f91edda6f1c5bdeeb771",
+      "bootstrap": {
+        "status": "Accepted",
+        "sirHash": "sha256:49fb34436fa1669485afd90f65292f0ca7a42afeabc02b3ec783b00ed77a5ca8",
+        "bytes": 3528,
+        "wireSHA256": "sha256:e878516be7d292278165204eba3fc6382b80396e8a466e929e2bd62059b79646"
+      },
+      "native": {
+        "status": "Accepted",
+        "sirHash": "sha256:49fb34436fa1669485afd90f65292f0ca7a42afeabc02b3ec783b00ed77a5ca8",
+        "bytes": 3528,
+        "wireSHA256": "sha256:e878516be7d292278165204eba3fc6382b80396e8a466e929e2bd62059b79646"
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "wrong-call-argument",
+      "expectedCode": "TypeMismatch",
+      "revision": "sha256:bfcc4ceb4b976b07e5a43ef51822dc609618c886fe2c4b73887367c2b11bd3e0",
+      "bootstrap": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:bfcc4ceb4b976b07e5a43ef51822dc609618c886fe2c4b73887367c2b11bd3e0",
+          "module": "app",
+          "definition": "run",
+          "node": "invoke",
+          "field": "/modules/0/definitions/1/body/blocks/0/operations/0/args/2/0",
+          "route": [],
+          "code": "TypeMismatch",
+          "rule": "ordered call argument type",
+          "expected": "U8",
+          "actual": "Bool"
+        }
+      },
+      "native": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:bfcc4ceb4b976b07e5a43ef51822dc609618c886fe2c4b73887367c2b11bd3e0",
+          "module": "app",
+          "definition": "run",
+          "node": "invoke",
+          "field": "/modules/0/definitions/1/body/blocks/0/operations/0/args/2/0",
+          "route": [],
+          "code": "TypeMismatch",
+          "rule": "ordered call argument type",
+          "expected": "U8",
+          "actual": "Bool"
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "wrong-return",
+      "expectedCode": "TypeMismatch",
+      "revision": "sha256:c3fd5b13a1133b3f3080f469e0aef3c62fd8f96981319f2e2c2e134042ab7c1f",
+      "bootstrap": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:c3fd5b13a1133b3f3080f469e0aef3c62fd8f96981319f2e2c2e134042ab7c1f",
+          "module": "app",
+          "definition": "run",
+          "node": "done",
+          "field": "/modules/0/definitions/0/body/blocks/0/terminator",
+          "route": [],
+          "code": "TypeMismatch",
+          "rule": "declared return type",
+          "expected": "Bool",
+          "actual": "U8"
+        }
+      },
+      "native": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:c3fd5b13a1133b3f3080f469e0aef3c62fd8f96981319f2e2c2e134042ab7c1f",
+          "module": "app",
+          "definition": "run",
+          "node": "done",
+          "field": "/modules/0/definitions/0/body/blocks/0/terminator",
+          "route": [],
+          "code": "TypeMismatch",
+          "rule": "declared return type",
+          "expected": "Bool",
+          "actual": "U8"
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "nominal-identity",
+      "expectedCode": "TypeMismatch",
+      "revision": "sha256:7c53b1a6c641289ab54a0b6160ae5c7ef5ab821426032b20054a1799b0739cbe",
+      "bootstrap": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:7c53b1a6c641289ab54a0b6160ae5c7ef5ab821426032b20054a1799b0739cbe",
+          "module": "app",
+          "definition": "run",
+          "node": "sent",
+          "field": "/modules/0/definitions/3/body/blocks/0/operations/7/args/2/0",
+          "route": [],
+          "code": "TypeMismatch",
+          "rule": "ordered call argument type",
+          "expected": {
+            "nominal": {
+              "project": "aggregateFields",
+              "module": "app",
+              "def": "replica"
+            }
+          },
+          "actual": {
+            "nominal": {
+              "project": "aggregateFields",
+              "module": "app",
+              "def": "sample"
+            }
+          }
+        }
+      },
+      "native": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:7c53b1a6c641289ab54a0b6160ae5c7ef5ab821426032b20054a1799b0739cbe",
+          "module": "app",
+          "definition": "run",
+          "node": "sent",
+          "field": "/modules/0/definitions/3/body/blocks/0/operations/7/args/2/0",
+          "route": [],
+          "code": "TypeMismatch",
+          "rule": "ordered call argument type",
+          "expected": {
+            "nominal": {
+              "project": "aggregateFields",
+              "module": "app",
+              "def": "replica"
+            }
+          },
+          "actual": {
+            "nominal": {
+              "project": "aggregateFields",
+              "module": "app",
+              "def": "sample"
+            }
+          }
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "wrong-explicit-conversion",
+      "expectedCode": "TypeMismatch",
+      "revision": "sha256:9f8cd6785823b8fc544fe1e50a4562b5a350c99f37b1ef1eda776708fdcc44bd",
+      "bootstrap": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:9f8cd6785823b8fc544fe1e50a4562b5a350c99f37b1ef1eda776708fdcc44bd",
+          "module": "app",
+          "definition": "run",
+          "node": "narrow",
+          "field": "/modules/0/definitions/0/body/blocks/0/operations/0/args/0",
+          "route": [],
+          "code": "TypeMismatch",
+          "rule": "exact numeric operand type",
+          "expected": "U32",
+          "actual": "U8"
+        }
+      },
+      "native": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:9f8cd6785823b8fc544fe1e50a4562b5a350c99f37b1ef1eda776708fdcc44bd",
+          "module": "app",
+          "definition": "run",
+          "node": "narrow",
+          "field": "/modules/0/definitions/0/body/blocks/0/operations/0/args/0",
+          "route": [],
+          "code": "TypeMismatch",
+          "rule": "exact numeric operand type",
+          "expected": "U32",
+          "actual": "U8"
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "nominal-layout-field-types",
+      "expectedCode": null,
+      "revision": "sha256:205da684d9bd9d40c06566ffad552b65e36c3ed2436c7c7cb4aef85dea881a4c",
+      "bootstrap": {
+        "status": "Accepted",
+        "sirHash": "sha256:e3f8adc6a4451a1361b7b53b165d3a7fdcbcd04491d89b3a097ff6be32545ff2",
+        "bytes": 14442,
+        "wireSHA256": "sha256:d9f8e92f37cb1c1a2a97dcf1dc2dbe2de706f897a40b22d3c940fc056c20afc8"
+      },
+      "native": {
+        "status": "Accepted",
+        "sirHash": "sha256:e3f8adc6a4451a1361b7b53b165d3a7fdcbcd04491d89b3a097ff6be32545ff2",
+        "bytes": 14442,
+        "wireSHA256": "sha256:d9f8e92f37cb1c1a2a97dcf1dc2dbe2de706f897a40b22d3c940fc056c20afc8"
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "reachable-loop",
+      "expectedCode": null,
+      "revision": "sha256:34ce71821195cd5dede1ab4cae5f361f289089fef5a2d17877255e7cf6be43db",
+      "bootstrap": {
+        "status": "Accepted",
+        "sirHash": "sha256:316f5bcf0630caefdd64a6a5a2ff7ea62afa967979cb2160bd5e6e172f6ca5e2",
+        "bytes": 5090,
+        "wireSHA256": "sha256:d35fd46a9f48f8fbffa281476582b51fa156df70f147d9ba20561597040e19de"
+      },
+      "native": {
+        "status": "Accepted",
+        "sirHash": "sha256:316f5bcf0630caefdd64a6a5a2ff7ea62afa967979cb2160bd5e6e172f6ca5e2",
+        "bytes": 5090,
+        "wireSHA256": "sha256:d35fd46a9f48f8fbffa281476582b51fa156df70f147d9ba20561597040e19de"
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "non-dominating-use",
+      "expectedCode": "InvalidControlFlow",
+      "revision": "sha256:881cf5773db5926e7c69907520b44a8d65102b547d203d7e0c909778fdcc9fe5",
+      "bootstrap": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:881cf5773db5926e7c69907520b44a8d65102b547d203d7e0c909778fdcc9fe5",
+          "module": "app",
+          "definition": "run",
+          "node": "done",
+          "field": "/modules/0/definitions/0/blocks/join",
+          "route": [],
+          "code": "InvalidControlFlow",
+          "rule": "definition must dominate its use, including edge arguments",
+          "expected": {
+            "node": "defined",
+            "slot": 0
+          },
+          "actual": "done"
+        }
+      },
+      "native": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:881cf5773db5926e7c69907520b44a8d65102b547d203d7e0c909778fdcc9fe5",
+          "module": "app",
+          "definition": "run",
+          "node": "done",
+          "field": "/modules/0/definitions/0/blocks/join",
+          "route": [],
+          "code": "InvalidControlFlow",
+          "rule": "definition must dominate its use, including edge arguments",
+          "expected": {
+            "node": "defined",
+            "slot": 0
+          },
+          "actual": "done"
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "edge-type",
+      "expectedCode": "TypeMismatch",
+      "revision": "sha256:4cf3e2c3c2952ff46d690752602103beee7559ed8735b758292d4a7b4061542f",
+      "bootstrap": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:4cf3e2c3c2952ff46d690752602103beee7559ed8735b758292d4a7b4061542f",
+          "module": "app",
+          "definition": "run",
+          "node": "send",
+          "field": "/modules/0/definitions/0/body/blocks/0/terminator",
+          "route": [],
+          "code": "TypeMismatch",
+          "rule": "edge operand type",
+          "expected": "U8",
+          "actual": "Bool"
+        }
+      },
+      "native": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:4cf3e2c3c2952ff46d690752602103beee7559ed8735b758292d4a7b4061542f",
+          "module": "app",
+          "definition": "run",
+          "node": "send",
+          "field": "/modules/0/definitions/0/body/blocks/0/terminator",
+          "route": [],
+          "code": "TypeMismatch",
+          "rule": "edge operand type",
+          "expected": "U8",
+          "actual": "Bool"
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "budget-below-empty-function",
+      "expectedCode": "ResourceLimit",
+      "revision": "sha256:38504b6a908bd6381ee09a2c65425311ee5a132890767124961478ca1d49f599",
+      "bootstrap": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:38504b6a908bd6381ee09a2c65425311ee5a132890767124961478ca1d49f599",
+          "module": "app",
+          "definition": "run",
+          "node": null,
+          "field": "/modules/0/definitions/0",
+          "route": [],
+          "code": "ResourceLimit",
+          "rule": "number of declarations and program points",
+          "expected": 1,
+          "actual": 3
+        }
+      },
+      "budget": 1,
+      "native": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:38504b6a908bd6381ee09a2c65425311ee5a132890767124961478ca1d49f599",
+          "module": "app",
+          "definition": "run",
+          "node": null,
+          "field": "/modules/0/definitions/0",
+          "route": [],
+          "code": "ResourceLimit",
+          "rule": "number of declarations and program points",
+          "expected": 1,
+          "actual": 3
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "budget-one-below-empty-function",
+      "expectedCode": "ResourceLimit",
+      "revision": "sha256:38504b6a908bd6381ee09a2c65425311ee5a132890767124961478ca1d49f599",
+      "bootstrap": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:38504b6a908bd6381ee09a2c65425311ee5a132890767124961478ca1d49f599",
+          "module": "app",
+          "definition": "run",
+          "node": null,
+          "field": "/modules/0/definitions/0",
+          "route": [],
+          "code": "ResourceLimit",
+          "rule": "number of declarations and program points",
+          "expected": 2,
+          "actual": 3
+        }
+      },
+      "budget": 2,
+      "native": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:38504b6a908bd6381ee09a2c65425311ee5a132890767124961478ca1d49f599",
+          "module": "app",
+          "definition": "run",
+          "node": null,
+          "field": "/modules/0/definitions/0",
+          "route": [],
+          "code": "ResourceLimit",
+          "rule": "number of declarations and program points",
+          "expected": 2,
+          "actual": 3
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "budget-exact-empty-function",
+      "expectedCode": null,
+      "revision": "sha256:38504b6a908bd6381ee09a2c65425311ee5a132890767124961478ca1d49f599",
+      "bootstrap": {
+        "status": "Accepted",
+        "sirHash": "sha256:681a161a5c279904f9caf5003c6a54946451453966032a7c5453e349109974a5",
+        "bytes": 2830,
+        "wireSHA256": "sha256:765aa5a53f51269b662c212da696f0ac29dd6297f9dd5c9f97dbf5a20055f66d"
+      },
+      "budget": 3,
+      "native": {
+        "status": "Accepted",
+        "sirHash": "sha256:681a161a5c279904f9caf5003c6a54946451453966032a7c5453e349109974a5",
+        "bytes": 2830,
+        "wireSHA256": "sha256:765aa5a53f51269b662c212da696f0ac29dd6297f9dd5c9f97dbf5a20055f66d"
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "budget-cumulative-program-points",
+      "expectedCode": "ResourceLimit",
+      "revision": "sha256:41d2464c1132383518acdafcf9e3b15df2d3366da1af8c36161028cdd0552cee",
+      "bootstrap": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:41d2464c1132383518acdafcf9e3b15df2d3366da1af8c36161028cdd0552cee",
+          "module": "app",
+          "definition": "run",
+          "node": null,
+          "field": "/modules/0/definitions/1",
+          "route": [],
+          "code": "ResourceLimit",
+          "rule": "number of declarations and program points",
+          "expected": 8,
+          "actual": 9
+        }
+      },
+      "budget": 8,
+      "native": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:41d2464c1132383518acdafcf9e3b15df2d3366da1af8c36161028cdd0552cee",
+          "module": "app",
+          "definition": "run",
+          "node": null,
+          "field": "/modules/0/definitions/1",
+          "route": [],
+          "code": "ResourceLimit",
+          "rule": "number of declarations and program points",
+          "expected": 8,
+          "actual": 9
+        }
+      },
+      "status": "Accepted"
+    }
+  ],
+  "nativeImage": "sha256:a455363eed05c799817c630379b41aff1a3a39bd247773a7a0f507216fd650c2"
+}

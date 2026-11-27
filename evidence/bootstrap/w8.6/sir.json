@@ -1,0 +1,287 @@
+{
+  "status": "Accepted",
+  "image": "sha256:a455363eed05c799817c630379b41aff1a3a39bd247773a7a0f507216fd650c2",
+  "construction": [
+    {
+      "case": "straight-line",
+      "revision": "sha256:0387123ffa5e4652cd600d6c03368d70a8adaaff0fd48a1773070ace6028845d",
+      "root": "sha256:af9f247297cf805ab3abc9e4a6bdd543438caeb8d4664de08199ae1eb6b0799e",
+      "oracle": "sha256:2b52ea668daad160756f42f5f81a029984b93b4a413b37548c7165b16bf62a95",
+      "status": "Accepted",
+      "actual": "sha256:2b52ea668daad160756f42f5f81a029984b93b4a413b37548c7165b16bf62a95",
+      "byteEqual": true,
+      "bytes": 2837,
+      "bootstrapSemanticDisabled": true
+    },
+    {
+      "case": "branch-with-initialization",
+      "revision": "sha256:8d49b93ade2e8c084efdbd944c5eeb79716803ae35c7c1535514272c88f96cf5",
+      "root": "sha256:3ebf42d0222b43159eed39ce9971c83676310e1ae1916a281cb6c31584972c44",
+      "oracle": "sha256:ea5859979f4e8d0c4954035bece1465fc0b5a9b64dd39cd271d71467cd110f13",
+      "status": "Accepted",
+      "actual": "sha256:ea5859979f4e8d0c4954035bece1465fc0b5a9b64dd39cd271d71467cd110f13",
+      "byteEqual": true,
+      "bytes": 10544,
+      "bootstrapSemanticDisabled": true
+    },
+    {
+      "case": "reachable-loop",
+      "revision": "sha256:aa25ffe07499d9afa7bb2b1dea7f8c4f874740c8b26daa222c1a924aa1c9374c",
+      "root": "sha256:62575f246a735d18489eadd8b3a67d2b1cea8dfba657f0198a9b4104625c235f",
+      "oracle": "sha256:cecd601e04ac7fc7f1d5258252b5ede588d9ebf98473168060b366a0e019c826",
+      "status": "Accepted",
+      "actual": "sha256:cecd601e04ac7fc7f1d5258252b5ede588d9ebf98473168060b366a0e019c826",
+      "byteEqual": true,
+      "bytes": 5081,
+      "bootstrapSemanticDisabled": true
+    },
+    {
+      "case": "checked-error-and-read",
+      "revision": "sha256:94d602ee25e06969fce4a872f7a94902c5c866bd55d03956f3c9476219852607",
+      "root": "sha256:957c28cd2d241f8566770781540ccba1ca894420082d2cdc3eba618fc6135923",
+      "oracle": "sha256:6c5c8b5ec52dd2a78744df4afe6f8b0456eaa0159a177b8eff6cbc17450d6095",
+      "status": "Accepted",
+      "actual": "sha256:6c5c8b5ec52dd2a78744df4afe6f8b0456eaa0159a177b8eff6cbc17450d6095",
+      "byteEqual": true,
+      "bytes": 5034,
+      "bootstrapSemanticDisabled": true
+    },
+    {
+      "case": "F-modules",
+      "revision": "sha256:509fed46689955443cabc8e4bb5db0dc1e4ed7663a7eaa28137545961e81938b",
+      "root": "sha256:2738c26494a0f2ced341dda4e5719318e79522b364d3cbd1c502c396b0b1b2f7",
+      "oracle": "sha256:8f99e1d20d19ade1869d3b4141b8de26e3ac40f35e0e27dab20d48d27cf82c20",
+      "status": "Accepted",
+      "actual": "sha256:8f99e1d20d19ade1869d3b4141b8de26e3ac40f35e0e27dab20d48d27cf82c20",
+      "byteEqual": true,
+      "bytes": 18997,
+      "bootstrapSemanticDisabled": true
+    }
+  ],
+  "mutations": {
+    "status": "Accepted",
+    "cases": [
+      {
+        "case": "unaltered",
+        "submitted": "sha256:deb0c20301cc71ad531f0cf849892409300a6963c30912662780d3bf8a57f2da",
+        "resealed": true,
+        "expected": null,
+        "validation": {
+          "status": "Accepted",
+          "revision": "sha256:509fed46689955443cabc8e4bb5db0dc1e4ed7663a7eaa28137545961e81938b",
+          "root": "sha256:2738c26494a0f2ced341dda4e5719318e79522b364d3cbd1c502c396b0b1b2f7",
+          "sirHash": "sha256:8f99e1d20d19ade1869d3b4141b8de26e3ac40f35e0e27dab20d48d27cf82c20"
+        },
+        "status": "Accepted"
+      },
+      {
+        "case": "forged-root",
+        "submitted": "sha256:ef7aa70cc794bacbe5010068ed0a066d0a971d7ae9e79de2ad44904d4a82472d",
+        "resealed": true,
+        "expected": "SnapshotMismatch",
+        "validation": {
+          "status": "Rejected",
+          "severity": "error",
+          "reason": "Core0 semValidate",
+          "diagnostic": {
+            "version": 1,
+            "stage": "validation",
+            "revision": "sha256:509fed46689955443cabc8e4bb5db0dc1e4ed7663a7eaa28137545961e81938b",
+            "module": null,
+            "definition": null,
+            "node": null,
+            "field": null,
+            "route": [],
+            "code": "SnapshotMismatch",
+            "rule": "Core0 semValidate",
+            "expected": null,
+            "actual": null
+          }
+        },
+        "status": "Accepted"
+      },
+      {
+        "case": "false-operation-origin",
+        "submitted": "sha256:3828f34226a300356d0af27de91173c62f5b99fef253767aab6749a3e4699651",
+        "resealed": true,
+        "expected": "InvalidOrigin",
+        "validation": {
+          "status": "Rejected",
+          "severity": "error",
+          "reason": "Core0 svFunctions",
+          "diagnostic": {
+            "version": 1,
+            "stage": "validation",
+            "revision": "sha256:509fed46689955443cabc8e4bb5db0dc1e4ed7663a7eaa28137545961e81938b",
+            "module": "app",
+            "definition": "run",
+            "node": "saved",
+            "field": "/modules/0/definitions/0/body/blocks/0/operations/0",
+            "route": [],
+            "code": "InvalidOrigin",
+            "rule": "Core0 svFunctions",
+            "expected": null,
+            "actual": null
+          }
+        },
+        "status": "Accepted"
+      },
+      {
+        "case": "wrong-result-type",
+        "submitted": "sha256:5852f18ee6b515e52f7b2346fc6b04783eccbc5fce1fdabcdd50d18b0d26ed54",
+        "resealed": true,
+        "expected": "InvalidSIR",
+        "validation": {
+          "status": "Rejected",
+          "severity": "error",
+          "reason": "Core0 svFunctions",
+          "diagnostic": {
+            "version": 1,
+            "stage": "validation",
+            "revision": "sha256:509fed46689955443cabc8e4bb5db0dc1e4ed7663a7eaa28137545961e81938b",
+            "module": "app",
+            "definition": "run",
+            "node": "saved",
+            "field": "/modules/0/definitions/0/body/blocks/0/operations/0",
+            "route": [],
+            "code": "InvalidSIR",
+            "rule": "Core0 svFunctions",
+            "expected": null,
+            "actual": null
+          }
+        },
+        "status": "Accepted"
+      },
+      {
+        "case": "lost-function-effect",
+        "submitted": "sha256:39cc0265c6348665fd1c463ea23e41357243e706e28173f8650fcca5a4a13eef",
+        "resealed": true,
+        "expected": "InvalidSIR",
+        "validation": {
+          "status": "Rejected",
+          "severity": "error",
+          "reason": "Core0 svFunctions",
+          "diagnostic": {
+            "version": 1,
+            "stage": "validation",
+            "revision": "sha256:509fed46689955443cabc8e4bb5db0dc1e4ed7663a7eaa28137545961e81938b",
+            "module": "app",
+            "definition": "run",
+            "node": null,
+            "field": "/modules/0/definitions/0",
+            "route": [],
+            "code": "InvalidSIR",
+            "rule": "Core0 svFunctions",
+            "expected": null,
+            "actual": null
+          }
+        },
+        "status": "Accepted"
+      },
+      {
+        "case": "unlinked-memory-point",
+        "submitted": "sha256:58f81875d0c88f9b676d64936972db3249d0fa58799f00978a42f5d10f750786",
+        "resealed": true,
+        "expected": "InvalidSIR",
+        "validation": {
+          "status": "Rejected",
+          "severity": "error",
+          "reason": "Core0 svFunctions",
+          "diagnostic": {
+            "version": 1,
+            "stage": "validation",
+            "revision": "sha256:509fed46689955443cabc8e4bb5db0dc1e4ed7663a7eaa28137545961e81938b",
+            "module": "app",
+            "definition": "run",
+            "node": "saved",
+            "field": "/modules/0/definitions/0/body/blocks/0/operations/0",
+            "route": [],
+            "code": "InvalidSIR",
+            "rule": "Core0 svFunctions",
+            "expected": null,
+            "actual": null
+          }
+        },
+        "status": "Accepted"
+      },
+      {
+        "case": "changed-operand",
+        "submitted": "sha256:8535fe2f3bea81a9f5df49e65ada2dda233752e75d145f5615dfe30a13310474",
+        "resealed": true,
+        "expected": "InvalidSIR",
+        "validation": {
+          "status": "Rejected",
+          "severity": "error",
+          "reason": "Core0 svFunctions",
+          "diagnostic": {
+            "version": 1,
+            "stage": "validation",
+            "revision": "sha256:509fed46689955443cabc8e4bb5db0dc1e4ed7663a7eaa28137545961e81938b",
+            "module": "app",
+            "definition": "run",
+            "node": "saved",
+            "field": "/modules/0/definitions/0/body/blocks/0/operations/0",
+            "route": [],
+            "code": "InvalidSIR",
+            "rule": "Core0 svFunctions",
+            "expected": null,
+            "actual": null
+          }
+        },
+        "status": "Accepted"
+      },
+      {
+        "case": "additional-closed-field",
+        "submitted": "sha256:49dfbe3d488a0ef8f816b50ded48b8213485706a3f14db3b0d3c29510b4a4822",
+        "resealed": true,
+        "expected": "InvalidSIR",
+        "validation": {
+          "status": "Rejected",
+          "severity": "error",
+          "reason": "Core0 svFunctions",
+          "diagnostic": {
+            "version": 1,
+            "stage": "validation",
+            "revision": "sha256:509fed46689955443cabc8e4bb5db0dc1e4ed7663a7eaa28137545961e81938b",
+            "module": "app",
+            "definition": "run",
+            "node": null,
+            "field": "/modules/0/definitions/0",
+            "route": [],
+            "code": "InvalidSIR",
+            "rule": "Core0 svFunctions",
+            "expected": null,
+            "actual": null
+          }
+        },
+        "status": "Accepted"
+      },
+      {
+        "case": "wrong-domain-hash",
+        "submitted": "sha256:c2202e343dae72065321240b57ac8dcff3d33cf77494786662d8e53a639abac8",
+        "resealed": false,
+        "expected": "InvalidSIR",
+        "validation": {
+          "status": "Rejected",
+          "severity": "error",
+          "reason": "Core0 semCheckSeal",
+          "diagnostic": {
+            "version": 1,
+            "stage": "validation",
+            "revision": "sha256:509fed46689955443cabc8e4bb5db0dc1e4ed7663a7eaa28137545961e81938b",
+            "module": null,
+            "definition": null,
+            "node": null,
+            "field": null,
+            "route": [],
+            "code": "InvalidSIR",
+            "rule": "Core0 semCheckSeal",
+            "expected": null,
+            "actual": null
+          }
+        },
+        "status": "Accepted"
+      }
+    ]
+  }
+}

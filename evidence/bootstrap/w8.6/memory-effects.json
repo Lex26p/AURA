@@ -1,0 +1,1071 @@
+{
+  "scope": "Native memory and effects",
+  "image": "sha256:a455363eed05c799817c630379b41aff1a3a39bd247773a7a0f507216fd650c2",
+  "status": "Accepted",
+  "cases": [
+    {
+      "case": "move-delivery",
+      "expectedCode": null,
+      "revision": "sha256:df26eda71bb89f6919f63db8c15578fec438eda35e4f3bec9f0b22ae35938291",
+      "bootstrap": {
+        "status": "Accepted",
+        "sirHash": "sha256:6c6aab1b0f445a5cc47f0f3bad34c54c53ecd64c17d317b25e996b13b7533d31",
+        "bytes": 6992,
+        "wireSHA256": "sha256:c9da310d0c13237eac6b31b48c9bf92a27b0f2b49a5040c916ed2207058bf52a"
+      },
+      "native": {
+        "status": "Accepted",
+        "sirHash": "sha256:6c6aab1b0f445a5cc47f0f3bad34c54c53ecd64c17d317b25e996b13b7533d31",
+        "bytes": 6992,
+        "wireSHA256": "sha256:c9da310d0c13237eac6b31b48c9bf92a27b0f2b49a5040c916ed2207058bf52a"
+      },
+      "diagnosticsEqual": true,
+      "status": "Accepted"
+    },
+    {
+      "case": "read-after-move",
+      "expectedCode": "UseAfterMove",
+      "revision": "sha256:a2397de85949069b740adb737823e3c492f4f2337550c454dbfc04b07c4db9e1",
+      "bootstrap": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:a2397de85949069b740adb737823e3c492f4f2337550c454dbfc04b07c4db9e1",
+          "module": "app",
+          "definition": "run",
+          "node": "bad",
+          "field": "/modules/0/definitions/1/body/blocks/0/operations/2",
+          "route": [],
+          "code": "UseAfterMove",
+          "rule": "value or component was moved on an incoming path",
+          "expected": "initialized live value",
+          "actual": {
+            "root": "node:value",
+            "range": [
+              "0",
+              "1"
+            ],
+            "region": "@value",
+            "mode": "owner",
+            "via": [],
+            "holder": null
+          }
+        }
+      },
+      "native": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:a2397de85949069b740adb737823e3c492f4f2337550c454dbfc04b07c4db9e1",
+          "module": "app",
+          "definition": "run",
+          "node": "bad",
+          "field": "/modules/0/definitions/1/body/blocks/0/operations/2",
+          "route": [],
+          "code": "UseAfterMove",
+          "rule": "value or component was moved on an incoming path",
+          "expected": "initialized live value",
+          "actual": {
+            "root": "node:value",
+            "range": [
+              "0",
+              "1"
+            ],
+            "region": "@value",
+            "mode": "owner",
+            "via": [],
+            "holder": null
+          }
+        }
+      },
+      "diagnosticsEqual": true,
+      "status": "Accepted"
+    },
+    {
+      "case": "double-move",
+      "expectedCode": "UseAfterMove",
+      "revision": "sha256:fc490d899590395f0e2f9d18d793d6213e7001d4885a7ddac8b822bcc60907bf",
+      "bootstrap": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:fc490d899590395f0e2f9d18d793d6213e7001d4885a7ddac8b822bcc60907bf",
+          "module": "app",
+          "definition": "run",
+          "node": "bad",
+          "field": "/modules/0/definitions/1/body/blocks/0/operations/2",
+          "route": [],
+          "code": "UseAfterMove",
+          "rule": "value or component was moved on an incoming path",
+          "expected": "initialized live value",
+          "actual": {
+            "root": "node:value",
+            "range": [
+              "0",
+              "1"
+            ],
+            "region": "@value",
+            "mode": "owner",
+            "via": [],
+            "holder": null
+          }
+        }
+      },
+      "native": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:fc490d899590395f0e2f9d18d793d6213e7001d4885a7ddac8b822bcc60907bf",
+          "module": "app",
+          "definition": "run",
+          "node": "bad",
+          "field": "/modules/0/definitions/1/body/blocks/0/operations/2",
+          "route": [],
+          "code": "UseAfterMove",
+          "rule": "value or component was moved on an incoming path",
+          "expected": "initialized live value",
+          "actual": {
+            "root": "node:value",
+            "range": [
+              "0",
+              "1"
+            ],
+            "region": "@value",
+            "mode": "owner",
+            "via": [],
+            "holder": null
+          }
+        }
+      },
+      "diagnosticsEqual": true,
+      "status": "Accepted"
+    },
+    {
+      "case": "branch-moves-before-merge",
+      "expectedCode": "UseAfterMove",
+      "revision": "sha256:24ca1aa85d1f3d916629921fd472cea6af1c144e65af4b854bb67ab559f31d00",
+      "bootstrap": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:24ca1aa85d1f3d916629921fd472cea6af1c144e65af4b854bb67ab559f31d00",
+          "module": "app",
+          "definition": "run",
+          "node": "done",
+          "field": "/modules/0/definitions/0/body/blocks/1/terminator",
+          "route": [],
+          "code": "UseAfterMove",
+          "rule": "value or component was moved on an incoming path",
+          "expected": "initialized live value",
+          "actual": {
+            "root": "node:value",
+            "range": [
+              "0",
+              "1"
+            ],
+            "region": "@value",
+            "mode": "owner",
+            "via": [],
+            "holder": null
+          }
+        }
+      },
+      "native": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:24ca1aa85d1f3d916629921fd472cea6af1c144e65af4b854bb67ab559f31d00",
+          "module": "app",
+          "definition": "run",
+          "node": "done",
+          "field": "/modules/0/definitions/0/body/blocks/1/terminator",
+          "route": [],
+          "code": "UseAfterMove",
+          "rule": "value or component was moved on an incoming path",
+          "expected": "initialized live value",
+          "actual": {
+            "root": "node:value",
+            "range": [
+              "0",
+              "1"
+            ],
+            "region": "@value",
+            "mode": "owner",
+            "via": [],
+            "holder": null
+          }
+        }
+      },
+      "diagnosticsEqual": true,
+      "status": "Accepted"
+    },
+    {
+      "case": "move-through-backedge",
+      "expectedCode": "UseAfterMove",
+      "revision": "sha256:9364ed0400c96fe10d48da04bf9cf1c5ff4d2a031fdcd3bfb7acfec88e84fa58",
+      "bootstrap": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:9364ed0400c96fe10d48da04bf9cf1c5ff4d2a031fdcd3bfb7acfec88e84fa58",
+          "module": "app",
+          "definition": "run",
+          "node": "relocated",
+          "field": "/modules/0/definitions/0/body/blocks/3/operations/0",
+          "route": [],
+          "code": "UseAfterMove",
+          "rule": "value or component was moved on an incoming path",
+          "expected": "initialized live value",
+          "actual": {
+            "root": "node:value",
+            "range": [
+              "0",
+              "1"
+            ],
+            "region": "@value",
+            "mode": "owner",
+            "via": [],
+            "holder": null
+          }
+        }
+      },
+      "native": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:9364ed0400c96fe10d48da04bf9cf1c5ff4d2a031fdcd3bfb7acfec88e84fa58",
+          "module": "app",
+          "definition": "run",
+          "node": "relocated",
+          "field": "/modules/0/definitions/0/body/blocks/3/operations/0",
+          "route": [],
+          "code": "UseAfterMove",
+          "rule": "value or component was moved on an incoming path",
+          "expected": "initialized live value",
+          "actual": {
+            "root": "node:value",
+            "range": [
+              "0",
+              "1"
+            ],
+            "region": "@value",
+            "mode": "owner",
+            "via": [],
+            "holder": null
+          }
+        }
+      },
+      "diagnosticsEqual": true,
+      "status": "Accepted"
+    },
+    {
+      "case": "nested-borrow",
+      "expectedCode": null,
+      "revision": "sha256:a4880d976f996aca7b4e16a87e1d7346db45c979c7d6e4e060cd9dbf5603d04b",
+      "bootstrap": {
+        "status": "Accepted",
+        "sirHash": "sha256:14c012bedc2d85f42dae687403859d5068f5900045994dfdc1499772cda94e6a",
+        "bytes": 10755,
+        "wireSHA256": "sha256:26db79cfebe689b15607fca0ef729dfefff81da3729aa85070e10812e42d3063"
+      },
+      "native": {
+        "status": "Accepted",
+        "sirHash": "sha256:14c012bedc2d85f42dae687403859d5068f5900045994dfdc1499772cda94e6a",
+        "bytes": 10755,
+        "wireSHA256": "sha256:26db79cfebe689b15607fca0ef729dfefff81da3729aa85070e10812e42d3063"
+      },
+      "diagnosticsEqual": true,
+      "status": "Accepted"
+    },
+    {
+      "case": "shared-readers",
+      "expectedCode": null,
+      "revision": "sha256:431df66b0a4834f30ddab0804881ad35c97a6194f5d7d8141cffed31ab09b9a6",
+      "bootstrap": {
+        "status": "Accepted",
+        "sirHash": "sha256:173611ee0f04c4b42bb27ce36a9cbd1471eb86a1976f47ac97a8a7f126f7f12f",
+        "bytes": 12931,
+        "wireSHA256": "sha256:97bb3a8d3fcb48fd13ffa2c9c0e53c96af23929a39c424f734343d21c115c966"
+      },
+      "native": {
+        "status": "Accepted",
+        "sirHash": "sha256:173611ee0f04c4b42bb27ce36a9cbd1471eb86a1976f47ac97a8a7f126f7f12f",
+        "bytes": 12931,
+        "wireSHA256": "sha256:97bb3a8d3fcb48fd13ffa2c9c0e53c96af23929a39c424f734343d21c115c966"
+      },
+      "diagnosticsEqual": true,
+      "status": "Accepted"
+    },
+    {
+      "case": "read-write-conflict",
+      "expectedCode": "LoanConflict",
+      "revision": "sha256:c098fd3978da2c03e2953324cfc2aba05be63a82ace284ddfbc5abc61e6237d1",
+      "bootstrap": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:c098fd3978da2c03e2953324cfc2aba05be63a82ace284ddfbc5abc61e6237d1",
+          "module": "app",
+          "definition": "run",
+          "node": "b",
+          "field": "/modules/0/definitions/0/body/blocks/0/operations/3",
+          "route": [],
+          "code": "LoanConflict",
+          "rule": "overlapping access conflicts with a live loan",
+          "expected": {
+            "root": "node:cell",
+            "range": [
+              "0",
+              "1"
+            ],
+            "region": "@cell",
+            "mode": "owner",
+            "via": [],
+            "holder": null
+          },
+          "actual": "a"
+        }
+      },
+      "native": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:c098fd3978da2c03e2953324cfc2aba05be63a82ace284ddfbc5abc61e6237d1",
+          "module": "app",
+          "definition": "run",
+          "node": "b",
+          "field": "/modules/0/definitions/0/body/blocks/0/operations/3",
+          "route": [],
+          "code": "LoanConflict",
+          "rule": "overlapping access conflicts with a live loan",
+          "expected": {
+            "root": "node:cell",
+            "range": [
+              "0",
+              "1"
+            ],
+            "region": "@cell",
+            "mode": "owner",
+            "via": [],
+            "holder": null
+          },
+          "actual": "a"
+        }
+      },
+      "diagnosticsEqual": true,
+      "status": "Accepted"
+    },
+    {
+      "case": "parent-closed-before-child",
+      "expectedCode": "LoanConflict",
+      "revision": "sha256:0b5e77f32caf829fe96dc0a7c514ad7917614bf9b6cf07eed5ef99d749473d79",
+      "bootstrap": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:0b5e77f32caf829fe96dc0a7c514ad7917614bf9b6cf07eed5ef99d749473d79",
+          "module": "app",
+          "definition": "run",
+          "node": "bad",
+          "field": "/modules/0/definitions/0/body/blocks/0/operations/4",
+          "route": [],
+          "code": "LoanConflict",
+          "rule": "a parent loan must outlive its child",
+          "expected": "no live child",
+          "actual": "outer"
+        }
+      },
+      "native": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:0b5e77f32caf829fe96dc0a7c514ad7917614bf9b6cf07eed5ef99d749473d79",
+          "module": "app",
+          "definition": "run",
+          "node": "bad",
+          "field": "/modules/0/definitions/0/body/blocks/0/operations/4",
+          "route": [],
+          "code": "LoanConflict",
+          "rule": "a parent loan must outlive its child",
+          "expected": "no live child",
+          "actual": "outer"
+        }
+      },
+      "diagnosticsEqual": true,
+      "status": "Accepted"
+    },
+    {
+      "case": "expired-borrow",
+      "expectedCode": "DeadLoan",
+      "revision": "sha256:d60fd592048e528f086a877ce9c7127ed2163a8b049dad16ffb951467ba819ce",
+      "bootstrap": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:d60fd592048e528f086a877ce9c7127ed2163a8b049dad16ffb951467ba819ce",
+          "module": "app",
+          "definition": "run",
+          "node": "bad",
+          "field": "/modules/0/definitions/0/body/blocks/0/operations/4",
+          "route": [],
+          "code": "DeadLoan",
+          "rule": "value or borrowed access is no longer live",
+          "expected": "live right",
+          "actual": "DeadLoan"
+        }
+      },
+      "native": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:d60fd592048e528f086a877ce9c7127ed2163a8b049dad16ffb951467ba819ce",
+          "module": "app",
+          "definition": "run",
+          "node": "bad",
+          "field": "/modules/0/definitions/0/body/blocks/0/operations/4",
+          "route": [],
+          "code": "DeadLoan",
+          "rule": "value or borrowed access is no longer live",
+          "expected": "live right",
+          "actual": "DeadLoan"
+        }
+      },
+      "diagnosticsEqual": true,
+      "status": "Accepted"
+    },
+    {
+      "case": "fresh-borrow-keeps-old-alias-dead",
+      "expectedCode": "DeadLoan",
+      "revision": "sha256:f1110e7709c8a417f4279e67294f523b8ca7b5d3226393c17aa05094ef81f82b",
+      "bootstrap": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:f1110e7709c8a417f4279e67294f523b8ca7b5d3226393c17aa05094ef81f82b",
+          "module": "app",
+          "definition": "run",
+          "node": "invalid",
+          "field": "/modules/0/definitions/0/body/blocks/0/operations/6",
+          "route": [],
+          "code": "DeadLoan",
+          "rule": "value or borrowed access is no longer live",
+          "expected": "live right",
+          "actual": "DeadLoan"
+        }
+      },
+      "native": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:f1110e7709c8a417f4279e67294f523b8ca7b5d3226393c17aa05094ef81f82b",
+          "module": "app",
+          "definition": "run",
+          "node": "invalid",
+          "field": "/modules/0/definitions/0/body/blocks/0/operations/6",
+          "route": [],
+          "code": "DeadLoan",
+          "rule": "value or borrowed access is no longer live",
+          "expected": "live right",
+          "actual": "DeadLoan"
+        }
+      },
+      "diagnosticsEqual": true,
+      "status": "Accepted"
+    },
+    {
+      "case": "loop-reborrows",
+      "expectedCode": null,
+      "revision": "sha256:5e14e9df48fe43a056f38600ed29092d89c6d457f3702eb85f3796fa811971aa",
+      "bootstrap": {
+        "status": "Accepted",
+        "sirHash": "sha256:040922be0ecc204aa6f2c902029cf13032f0f7dd78239190850f15c67e29461d",
+        "bytes": 11194,
+        "wireSHA256": "sha256:d23d6206430494ec1da86183576299fe96e9a88485d8c68e2371e6e6afe8cba0"
+      },
+      "native": {
+        "status": "Accepted",
+        "sirHash": "sha256:040922be0ecc204aa6f2c902029cf13032f0f7dd78239190850f15c67e29461d",
+        "bytes": 11194,
+        "wireSHA256": "sha256:d23d6206430494ec1da86183576299fe96e9a88485d8c68e2371e6e6afe8cba0"
+      },
+      "diagnosticsEqual": true,
+      "status": "Accepted"
+    },
+    {
+      "case": "all-paths-initialized",
+      "expectedCode": null,
+      "revision": "sha256:8d49b93ade2e8c084efdbd944c5eeb79716803ae35c7c1535514272c88f96cf5",
+      "bootstrap": {
+        "status": "Accepted",
+        "sirHash": "sha256:ea5859979f4e8d0c4954035bece1465fc0b5a9b64dd39cd271d71467cd110f13",
+        "bytes": 10544,
+        "wireSHA256": "sha256:6ea5f6e53261baa17eb044f50ada57606c6e728eaa1ff1dbd9546b2fcc02eead"
+      },
+      "native": {
+        "status": "Accepted",
+        "sirHash": "sha256:ea5859979f4e8d0c4954035bece1465fc0b5a9b64dd39cd271d71467cd110f13",
+        "bytes": 10544,
+        "wireSHA256": "sha256:6ea5f6e53261baa17eb044f50ada57606c6e728eaa1ff1dbd9546b2fcc02eead"
+      },
+      "diagnosticsEqual": true,
+      "status": "Accepted"
+    },
+    {
+      "case": "one-path-uninitialized",
+      "expectedCode": "Uninitialized",
+      "revision": "sha256:7334c38205efa838e48cfe27e7cf0376c22ea697ef3e445cb58948ed52cd3fec",
+      "bootstrap": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:7334c38205efa838e48cfe27e7cf0376c22ea697ef3e445cb58948ed52cd3fec",
+          "module": "app",
+          "definition": "run",
+          "node": "read",
+          "field": "/modules/0/definitions/0/body/blocks/2/operations/0",
+          "route": [],
+          "code": "Uninitialized",
+          "rule": "every component being read must be initialized on every incoming path",
+          "expected": "initialized range",
+          "actual": {
+            "root": "node:slot",
+            "range": [
+              "0",
+              "1"
+            ],
+            "region": "@slot",
+            "mode": "owner",
+            "via": [],
+            "holder": null
+          }
+        }
+      },
+      "native": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:7334c38205efa838e48cfe27e7cf0376c22ea697ef3e445cb58948ed52cd3fec",
+          "module": "app",
+          "definition": "run",
+          "node": "read",
+          "field": "/modules/0/definitions/0/body/blocks/2/operations/0",
+          "route": [],
+          "code": "Uninitialized",
+          "rule": "every component being read must be initialized on every incoming path",
+          "expected": "initialized range",
+          "actual": {
+            "root": "node:slot",
+            "range": [
+              "0",
+              "1"
+            ],
+            "region": "@slot",
+            "mode": "owner",
+            "via": [],
+            "holder": null
+          }
+        }
+      },
+      "diagnosticsEqual": true,
+      "status": "Accepted"
+    },
+    {
+      "case": "zero-iteration-loop",
+      "expectedCode": "Uninitialized",
+      "revision": "sha256:61444094a64a441f71e46e5fb78f3063dc4dbc592d796a6a4d935c693edf9f45",
+      "bootstrap": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:61444094a64a441f71e46e5fb78f3063dc4dbc592d796a6a4d935c693edf9f45",
+          "module": "app",
+          "definition": "run",
+          "node": "read",
+          "field": "/modules/0/definitions/0/body/blocks/2/operations/0",
+          "route": [],
+          "code": "Uninitialized",
+          "rule": "every component being read must be initialized on every incoming path",
+          "expected": "initialized range",
+          "actual": {
+            "root": "node:slot",
+            "range": [
+              "0",
+              "1"
+            ],
+            "region": "@slot",
+            "mode": "owner",
+            "via": [],
+            "holder": null
+          }
+        }
+      },
+      "native": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:61444094a64a441f71e46e5fb78f3063dc4dbc592d796a6a4d935c693edf9f45",
+          "module": "app",
+          "definition": "run",
+          "node": "read",
+          "field": "/modules/0/definitions/0/body/blocks/2/operations/0",
+          "route": [],
+          "code": "Uninitialized",
+          "rule": "every component being read must be initialized on every incoming path",
+          "expected": "initialized range",
+          "actual": {
+            "root": "node:slot",
+            "range": [
+              "0",
+              "1"
+            ],
+            "region": "@slot",
+            "mode": "owner",
+            "via": [],
+            "holder": null
+          }
+        }
+      },
+      "diagnosticsEqual": true,
+      "status": "Accepted"
+    },
+    {
+      "case": "partial-record-initialization",
+      "expectedCode": "Uninitialized",
+      "revision": "sha256:369c6dbf14e5e25be781a576c146594e400fe62825fb3067fcb4fb7ac420f62a",
+      "bootstrap": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:369c6dbf14e5e25be781a576c146594e400fe62825fb3067fcb4fb7ac420f62a",
+          "module": "app",
+          "definition": "run",
+          "node": "assembled",
+          "field": "/modules/0/definitions/3/body/blocks/0/operations/4",
+          "route": [],
+          "code": "Uninitialized",
+          "rule": "every component being read must be initialized on every incoming path",
+          "expected": "initialized range",
+          "actual": {
+            "root": "node:cell",
+            "range": [
+              "0",
+              "2"
+            ],
+            "region": "@cell",
+            "mode": "owner",
+            "via": [],
+            "holder": null
+          }
+        }
+      },
+      "native": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:369c6dbf14e5e25be781a576c146594e400fe62825fb3067fcb4fb7ac420f62a",
+          "module": "app",
+          "definition": "run",
+          "node": "assembled",
+          "field": "/modules/0/definitions/3/body/blocks/0/operations/4",
+          "route": [],
+          "code": "Uninitialized",
+          "rule": "every component being read must be initialized on every incoming path",
+          "expected": "initialized range",
+          "actual": {
+            "root": "node:cell",
+            "range": [
+              "0",
+              "2"
+            ],
+            "region": "@cell",
+            "mode": "owner",
+            "via": [],
+            "holder": null
+          }
+        }
+      },
+      "diagnosticsEqual": true,
+      "status": "Accepted"
+    },
+    {
+      "case": "array-bounds-edges",
+      "expectedCode": null,
+      "revision": "sha256:3c450de3cc2f19e0260e8c9b8fe919ecc6e05e6adc81398fac435c1d2f5f2550",
+      "bootstrap": {
+        "status": "Accepted",
+        "sirHash": "sha256:b8cd9c29136750c7345a4891abd7ce0ba40713286987cd4150d1bb8da5b69c82",
+        "bytes": 10369,
+        "wireSHA256": "sha256:f48bdc57c77c89bca5133266afcb0c5c87c9796a0df2542180e98ce065b52811"
+      },
+      "native": {
+        "status": "Accepted",
+        "sirHash": "sha256:b8cd9c29136750c7345a4891abd7ce0ba40713286987cd4150d1bb8da5b69c82",
+        "bytes": 10369,
+        "wireSHA256": "sha256:f48bdc57c77c89bca5133266afcb0c5c87c9796a0df2542180e98ce065b52811"
+      },
+      "diagnosticsEqual": true,
+      "status": "Accepted"
+    },
+    {
+      "case": "only-success-initializes-array",
+      "expectedCode": null,
+      "revision": "sha256:57efdf0dd6583a060b56bf7acdeeac79e4c974c7bba5b1331ecf55833d22699e",
+      "bootstrap": {
+        "status": "Accepted",
+        "sirHash": "sha256:073f27ecd7a377d106f0f738349b176f41f51a279ea923fe49ec0080eaa65c1b",
+        "bytes": 7432,
+        "wireSHA256": "sha256:1aca39e779a208bce6cf5ff13a2cea82c54b9dd970f5a41687e51aea097f59c0"
+      },
+      "native": {
+        "status": "Accepted",
+        "sirHash": "sha256:073f27ecd7a377d106f0f738349b176f41f51a279ea923fe49ec0080eaa65c1b",
+        "bytes": 7432,
+        "wireSHA256": "sha256:1aca39e779a208bce6cf5ff13a2cea82c54b9dd970f5a41687e51aea097f59c0"
+      },
+      "diagnosticsEqual": true,
+      "status": "Accepted"
+    },
+    {
+      "case": "bounds-edge-does-not-initialize",
+      "expectedCode": "Uninitialized",
+      "revision": "sha256:74b6ffecbb9f14ba798ce81170eae39bbd8d84701e503a1117352f94994a6225",
+      "bootstrap": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:74b6ffecbb9f14ba798ce81170eae39bbd8d84701e503a1117352f94994a6225",
+          "module": "app",
+          "definition": "run",
+          "node": "snap",
+          "field": "/modules/0/definitions/0/body/blocks/2/operations/0",
+          "route": [],
+          "code": "Uninitialized",
+          "rule": "every component being read must be initialized on every incoming path",
+          "expected": "initialized range",
+          "actual": {
+            "root": "node:place",
+            "range": [
+              "0",
+              "1"
+            ],
+            "region": "@place",
+            "mode": "owner",
+            "via": [],
+            "holder": null
+          }
+        }
+      },
+      "native": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:74b6ffecbb9f14ba798ce81170eae39bbd8d84701e503a1117352f94994a6225",
+          "module": "app",
+          "definition": "run",
+          "node": "snap",
+          "field": "/modules/0/definitions/0/body/blocks/2/operations/0",
+          "route": [],
+          "code": "Uninitialized",
+          "rule": "every component being read must be initialized on every incoming path",
+          "expected": "initialized range",
+          "actual": {
+            "root": "node:place",
+            "range": [
+              "0",
+              "1"
+            ],
+            "region": "@place",
+            "mode": "owner",
+            "via": [],
+            "holder": null
+          }
+        }
+      },
+      "diagnosticsEqual": true,
+      "status": "Accepted"
+    },
+    {
+      "case": "zero-byte-grid-with-4294967296-leaves",
+      "expectedCode": null,
+      "revision": "sha256:eb87323c2691877dacfa1610b387a2953e4f24a0f052106a398d127849be3777",
+      "bootstrap": {
+        "status": "Accepted",
+        "sirHash": "sha256:62f1791ff0fcf30080881b901f156ebcf655f791c3f33b42517efbcde38503a2",
+        "bytes": 3891,
+        "wireSHA256": "sha256:57ec3595a27e6f78f200ce37f215549dc6429cff1f7da7f4d57b881d1d34cab1"
+      },
+      "native": {
+        "status": "Accepted",
+        "sirHash": "sha256:62f1791ff0fcf30080881b901f156ebcf655f791c3f33b42517efbcde38503a2",
+        "bytes": 3891,
+        "wireSHA256": "sha256:57ec3595a27e6f78f200ce37f215549dc6429cff1f7da7f4d57b881d1d34cab1"
+      },
+      "diagnosticsEqual": true,
+      "status": "Accepted"
+    },
+    {
+      "case": "transitive-effects",
+      "expectedCode": null,
+      "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+      "bootstrap": {
+        "status": "Accepted",
+        "sirHash": "sha256:a2eb7a65e38b4087ca461184be0b6b6effcdb19c05bb092689fd33403f03f262",
+        "bytes": 15242,
+        "wireSHA256": "sha256:42142f7bf369b8b8ee4e4c9096bb193e88b11fb1ee37eb5f4898add9517dee05"
+      },
+      "native": {
+        "status": "Accepted",
+        "sirHash": "sha256:a2eb7a65e38b4087ca461184be0b6b6effcdb19c05bb092689fd33403f03f262",
+        "bytes": 15242,
+        "wireSHA256": "sha256:42142f7bf369b8b8ee4e4c9096bb193e88b11fb1ee37eb5f4898add9517dee05"
+      },
+      "diagnosticsEqual": true,
+      "status": "Accepted"
+    },
+    {
+      "case": "missing-read",
+      "expectedCode": "MissingRead",
+      "revision": "sha256:17a703966012bb27459b0570879eb5a1129798f5b56e196662b6bc7de7f6ebc1",
+      "bootstrap": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:17a703966012bb27459b0570879eb5a1129798f5b56e196662b6bc7de7f6ebc1",
+          "module": "sensor",
+          "definition": "touch",
+          "node": "before",
+          "field": "/modules/1/definitions/0/blocks/entry",
+          "route": [],
+          "code": "MissingRead",
+          "rule": "reachable effects must fit declared contract (including substituted callees)",
+          "expected": [
+            {
+              "kind": "Write",
+              "region": "storage"
+            }
+          ],
+          "actual": [
+            {
+              "kind": "Read",
+              "region": "storage"
+            }
+          ]
+        }
+      },
+      "native": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:17a703966012bb27459b0570879eb5a1129798f5b56e196662b6bc7de7f6ebc1",
+          "module": "sensor",
+          "definition": "touch",
+          "node": "before",
+          "field": "/modules/1/definitions/0/blocks/entry",
+          "route": [],
+          "code": "MissingRead",
+          "rule": "reachable effects must fit declared contract (including substituted callees)",
+          "expected": [
+            {
+              "kind": "Write",
+              "region": "storage"
+            }
+          ],
+          "actual": [
+            {
+              "kind": "Read",
+              "region": "storage"
+            }
+          ]
+        }
+      },
+      "diagnosticsEqual": true,
+      "status": "Accepted"
+    },
+    {
+      "case": "missing-write",
+      "expectedCode": "EffectMismatch",
+      "revision": "sha256:34469ab2dbf8b92b58186f7d2fa596d75c93e7e30cf317ad1d238d5b81f868a2",
+      "bootstrap": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:34469ab2dbf8b92b58186f7d2fa596d75c93e7e30cf317ad1d238d5b81f868a2",
+          "module": "sensor",
+          "definition": "touch",
+          "node": "update",
+          "field": "/modules/1/definitions/0/blocks/entry",
+          "route": [],
+          "code": "EffectMismatch",
+          "rule": "reachable effects must fit declared contract (including substituted callees)",
+          "expected": [
+            {
+              "kind": "Read",
+              "region": "storage"
+            }
+          ],
+          "actual": [
+            {
+              "kind": "Write",
+              "region": "storage"
+            }
+          ]
+        }
+      },
+      "native": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:34469ab2dbf8b92b58186f7d2fa596d75c93e7e30cf317ad1d238d5b81f868a2",
+          "module": "sensor",
+          "definition": "touch",
+          "node": "update",
+          "field": "/modules/1/definitions/0/blocks/entry",
+          "route": [],
+          "code": "EffectMismatch",
+          "rule": "reachable effects must fit declared contract (including substituted callees)",
+          "expected": [
+            {
+              "kind": "Read",
+              "region": "storage"
+            }
+          ],
+          "actual": [
+            {
+              "kind": "Write",
+              "region": "storage"
+            }
+          ]
+        }
+      },
+      "diagnosticsEqual": true,
+      "status": "Accepted"
+    },
+    {
+      "case": "unadvertised-transitive-write",
+      "expectedCode": "EffectMismatch",
+      "revision": "sha256:8b56f68c2b1b71eed4d303a50f3e2b0cfe4a7c6a6872ffb8c3b1a781aa6286c9",
+      "bootstrap": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:8b56f68c2b1b71eed4d303a50f3e2b0cfe4a7c6a6872ffb8c3b1a781aa6286c9",
+          "module": "app",
+          "definition": "run",
+          "node": "request",
+          "field": "/modules/0/definitions/1/blocks/entry",
+          "route": [],
+          "code": "EffectMismatch",
+          "rule": "reachable effects must fit declared contract (including substituted callees)",
+          "expected": [
+            {
+              "kind": "Read",
+              "region": "output"
+            }
+          ],
+          "actual": [
+            {
+              "kind": "Write",
+              "region": "output"
+            }
+          ]
+        }
+      },
+      "native": {
+        "status": "Rejected",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:8b56f68c2b1b71eed4d303a50f3e2b0cfe4a7c6a6872ffb8c3b1a781aa6286c9",
+          "module": "app",
+          "definition": "run",
+          "node": "request",
+          "field": "/modules/0/definitions/1/blocks/entry",
+          "route": [],
+          "code": "EffectMismatch",
+          "rule": "reachable effects must fit declared contract (including substituted callees)",
+          "expected": [
+            {
+              "kind": "Read",
+              "region": "output"
+            }
+          ],
+          "actual": [
+            {
+              "kind": "Write",
+              "region": "output"
+            }
+          ]
+        }
+      },
+      "diagnosticsEqual": true,
+      "status": "Accepted"
+    },
+    {
+      "case": "private-region-call",
+      "expectedCode": null,
+      "revision": "sha256:b1a6c95ca7fc2d195f72c61c118d1acd81e2e9082a0e0a6c4d58e049a0d72366",
+      "bootstrap": {
+        "status": "Accepted",
+        "sirHash": "sha256:d989aa237c6d6ae1ee3431a0c89b6f22ab9b7aa7a995d4efb0ef5b98db13abe9",
+        "bytes": 11409,
+        "wireSHA256": "sha256:682b52f595ef212bc0b6f8dc8b8f54eab16294f4f2d117d2982593c6f84e2104"
+      },
+      "native": {
+        "status": "Accepted",
+        "sirHash": "sha256:d989aa237c6d6ae1ee3431a0c89b6f22ab9b7aa7a995d4efb0ef5b98db13abe9",
+        "bytes": 11409,
+        "wireSHA256": "sha256:682b52f595ef212bc0b6f8dc8b8f54eab16294f4f2d117d2982593c6f84e2104"
+      },
+      "diagnosticsEqual": true,
+      "status": "Accepted"
+    },
+    {
+      "case": "explicit-output-and-halt",
+      "expectedCode": null,
+      "revision": "sha256:f338c1984b80423eda248b90488daf2c5f59a47d03b8d0ab0d40b0bb01964aeb",
+      "bootstrap": {
+        "status": "Accepted",
+        "sirHash": "sha256:0773dd4f64174681e1d239d22cc03f137c1e9c00c3275e9a0ef13105d640db77",
+        "bytes": 6131,
+        "wireSHA256": "sha256:494aca30ad309cc7a8e2bf929c15df355d0d64b2973f12c108435f9b79f3f7ea"
+      },
+      "native": {
+        "status": "Accepted",
+        "sirHash": "sha256:0773dd4f64174681e1d239d22cc03f137c1e9c00c3275e9a0ef13105d640db77",
+        "bytes": 6131,
+        "wireSHA256": "sha256:494aca30ad309cc7a8e2bf929c15df355d0d64b2973f12c108435f9b79f3f7ea"
+      },
+      "diagnosticsEqual": true,
+      "status": "Accepted"
+    }
+  ]
+}
