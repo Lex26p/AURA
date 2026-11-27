@@ -1,0 +1,28 @@
+{
+  "closedCallback": "InvalidConfiguration",
+  "concurrentModes": [
+    "compare",
+    "compare",
+    "bootstrap"
+  ],
+  "concurrentNativeProcesses": [
+    2,
+    2,
+    0
+  ],
+  "distinctComparisonIDs": 4,
+  "exceptionRestoredJSONBinding": true,
+  "foreignInputPreserved": true,
+  "format": "AURA.W8.4.ProviderGuards/1",
+  "journalRows": 6,
+  "nestedCompareMatches": 2,
+  "nestedNativeProcesses": 1,
+  "rejectedJournalPaths": {
+    "fifo": "InvalidConfiguration",
+    "source.cj1": "InvalidConfiguration",
+    "symlink": "InvalidConfiguration",
+    "truncated.jsonl": "InvalidConfiguration"
+  },
+  "status": "Accepted",
+  "unrelatedStdlibCallback": "original Python"
+}

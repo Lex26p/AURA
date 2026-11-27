@@ -1,0 +1,92 @@
+{
+  "W0": {
+    "checks": [
+      "core",
+      "schemas",
+      "catalog",
+      "codecs",
+      "numeric",
+      "cj1",
+      "pin",
+      "legacy",
+      "positive",
+      "negative",
+      "platform",
+      "trace"
+    ],
+    "criteria": {
+      "adapter": "Accepted",
+      "cj1": "Accepted",
+      "core": "Accepted",
+      "effects": "Accepted",
+      "errors": "Accepted",
+      "modules": "Accepted",
+      "negative": "Accepted",
+      "numeric": "Accepted",
+      "op": "Accepted",
+      "platform": "Accepted",
+      "positive": "Accepted",
+      "profile": "Accepted",
+      "schema": "Accepted",
+      "trace": "Accepted",
+      "u32": "Accepted",
+      "u8": "Accepted",
+      "w1": "Accepted"
+    },
+    "trustedBaseline": "sha256:038c22fcf16d3d2b4e3bb29b6d963d071a28775019beb2e344370fec4aaf3686"
+  },
+  "W8.2": {
+    "buildValidationID": "sha256:983d9df88782ede534fc5afd10afb1c42a7fd68e19a75bb2ed26804239bcd4ee",
+    "cases": 43,
+    "status": "Accepted",
+    "suiteHash": "sha256:5b2c356c75519cb2ddea69cd24b7a12292d179f46b446b806390f110b605a66d",
+    "workerHash": "sha256:a3d99d93ee45e6cbadde751c5f22cbd9c65de015a6845b75088ec9817fb28284"
+  },
+  "W8.3": {
+    "countsByOracleResult": {
+      "IntegerRange": 625121,
+      "Ok": 375039
+    },
+    "elapsedSeconds": 464.369,
+    "files": {
+      "counterexamples.json": "sha256:13475cb2a23bf8389957a2249267a31aba3c42ed7200e2c0b871b37d9c74e93b",
+      "observations.jsonl.gz": "sha256:04e7d638c36ce769b5e2e62a6a9f3c8f533b85f357ef85b76f29ee322907eef0"
+    },
+    "fixedCompleted": 160,
+    "generatedCompleted": 1000000,
+    "jobs": 3,
+    "mismatches": 0,
+    "seed": 2692948006,
+    "total": 1000160
+  },
+  "W8.3ValidationID": "sha256:1c9c92544127dde9d546df129c1c0761e0515f5fffe78b9ab2a4ea86c6ded8a6",
+  "gitRecovery": {
+    "gitPinnedFiles": 692,
+    "restoredAndRehashed": 2805,
+    "scope": "Git index blobs plus ignored release files in a temporary directory",
+    "total": 3497
+  },
+  "history": {
+    "changedLauncher": {
+      "newSHA256": "sha256:25ea142c1f03e546524c2f543a91815b1d291875fd1297864d0aef45000a9476",
+      "oldSHA256": "sha256:09a32fd9ace2f60a982c0b4425c77e4b63ca7e7e6f08040bd2d927eec87afb1e",
+      "path": "aura-core0"
+    },
+    "checkoutLineEndings": [
+      {
+        "checkoutSHA256": "sha256:ec26ae89bde77dabb07fb86770edcee6eebe3d71ef811654fb3d16d69f182f54",
+        "crlfLines": 47,
+        "gitSHA256": "sha256:06839f80b8d13746fa522937ab645564ba77da09ca9d2c469d037588768571c2",
+        "path": "docs/bootstrap-ir.md"
+      }
+    ],
+    "unchangedGitBlobs": 66
+  },
+  "previousCommit": "c40a75c02f070e4c0fded856defb598085614eae",
+  "rawReports": {
+    "w0.json": "sha256:2035d3661d1671f932a268c0fb2d6537cc4130335bf84f81e4913619afa9a5ac",
+    "w82-suite.json": "sha256:c2a7deece3eeea3c9a89aad95309e5b4e99a507737675b1b15e75a4849a9185c"
+  },
+  "rc1ReleaseFiles": 3497,
+  "status": "Accepted"
+}

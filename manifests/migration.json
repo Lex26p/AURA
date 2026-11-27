@@ -4,10 +4,10 @@
   "repository": {
     "origin": "https://github.com/Lex26p/AURA",
     "gitRootCommit": "40b8cc047b109493fedaa13de2049fd70382a5b3",
-    "checkpointRef": "refs/tags/aura-w8.3",
+    "checkpointRef": "refs/tags/aura-w8.4",
     "baselineRef": "refs/tags/aura-core0-rc1-archive"
   },
-  "stage": "W8.3",
+  "stage": "W8.4",
   "baseline": {
     "path": "w7/release/AURA-Core0-RC1.tar.gz",
     "archiveSHA256": "b37c635bfa42d2e21dbfc25d8b82badcff6bf42b27ce5a3bd8d16a017363d793",
@@ -35,7 +35,7 @@
       "contractVersion": "AURA.CJ1.UIntToken/1",
       "dependencies": [],
       "portability": "candidate",
-      "migrationStatus": "DifferentiallyValidated",
+      "migrationStatus": "Integrated",
       "activeImplementation": "bootstrap",
       "nativeBuild": {
         "path": "evidence/bootstrap/w8.2-component.json",
@@ -50,6 +50,10 @@
         "differential": {
           "path": "evidence/bootstrap/w8.3/validation.json",
           "sha256": "sha256:d7477af75cf83d70b0b8f96600ebcee09aea392023747e2483003db0b49d028e"
+        },
+        "integration": {
+          "path": "evidence/bootstrap/w8.4/integration.json",
+          "sha256": "sha256:dd3f36c574f7437dcd8f6b937d699befef38f997ce1f10e5b5673bf5185d7b9f"
         }
       },
       "testCoverage": {
@@ -57,6 +61,7 @@
         "scope": "W8.3 finite three-way differential campaign"
       },
       "ValidationID": "sha256:1c9c92544127dde9d546df129c1c0761e0515f5fffe78b9ab2a4ea86c6ded8a6",
+      "integrationValidationID": "sha256:1872bec2f4b6a6c91a4d70bf1e1d086776aabc1a983d41ce2803db49e9552755",
       "acceptedRevision": "sha256:190d039963d8e25e1a962b776a4695f0c51faa608ad1664ee208a346f8c08b3e"
     },
     {

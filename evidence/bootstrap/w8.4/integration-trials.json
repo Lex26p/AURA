@@ -1,0 +1,2714 @@
+{
+  "boundary": "w1.wire.decode -> tests/cj1.py decode -> selected parse_int",
+  "comparisonLog": {
+    "count": 211,
+    "matches": 192,
+    "mismatches": 19,
+    "path": "comparisons.jsonl",
+    "sha256": "sha256:c652aa1f6328bf605391edd2c0dd48ead2c335a96061c227ff3a698c0791bd56"
+  },
+  "controls": {
+    "defaultUnderEnvironment": "bootstrap",
+    "invalidConfiguration": [
+      {
+        "code": "InvalidConfiguration",
+        "mode": "not-a-provider",
+        "version": 1
+      },
+      {
+        "code": "InvalidConfiguration",
+        "mode": "native",
+        "version": 2
+      },
+      {
+        "code": "InvalidConfiguration",
+        "mode": "compare",
+        "version": true
+      }
+    ],
+    "persistentRepeat": {
+      "count": 2,
+      "firstLine": 210
+    },
+    "preservedPythonRejection": {
+      "journal": {
+        "count": 1,
+        "firstLine": 208
+      },
+      "result": {
+        "diagnostic": {
+          "actual": "IntegerRange",
+          "code": "InvalidCJ1",
+          "definition": null,
+          "expected": "CJ1/1",
+          "field": "/document",
+          "module": null,
+          "node": null,
+          "revision": null,
+          "route": [],
+          "rule": "CJ1 §4: UTF-8, integers, scalar strings and limits",
+          "stage": "structure",
+          "version": 1
+        },
+        "reason": "CJ1 §4: UTF-8, integers, scalar strings and limits",
+        "severity": "error",
+        "status": "Rejected"
+      }
+    },
+    "sameDecodedValueDifferentBytes": {
+      "journal": {
+        "count": 1,
+        "firstLine": 209
+      },
+      "result": {
+        "status": "Accepted",
+        "valueHash": "sha256:080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22"
+      }
+    },
+    "unopenedFifos": {
+      "image-fifo": "IdentityMismatch",
+      "journal-fifo": "InvalidConfiguration",
+      "manifest-fifo": "IdentityMismatch"
+    }
+  },
+  "documents": [
+    {
+      "case": "small-valid",
+      "expectedTokens": [
+        "0",
+        "1",
+        "4294967295"
+      ],
+      "inputHash": "sha256:4b1e356c5959cee7880b5c2df62f44dda8e111c869f5060bff2bee6b6f7fc9c1",
+      "inputLength": 22,
+      "modes": {
+        "bootstrap": {
+          "journal": null,
+          "launchedProcesses": 0,
+          "originalPythonCalls": 3,
+          "result": {
+            "status": "Accepted",
+            "valueHash": "sha256:4b1e356c5959cee7880b5c2df62f44dda8e111c869f5060bff2bee6b6f7fc9c1"
+          },
+          "rootValidations": 1
+        },
+        "compare": {
+          "journal": {
+            "count": 3,
+            "firstLine": 1
+          },
+          "launchedProcesses": 3,
+          "originalPythonCalls": 3,
+          "result": {
+            "status": "Accepted",
+            "valueHash": "sha256:4b1e356c5959cee7880b5c2df62f44dda8e111c869f5060bff2bee6b6f7fc9c1"
+          },
+          "rootValidations": 1
+        },
+        "native": {
+          "journal": null,
+          "launchedProcesses": 3,
+          "originalPythonCalls": 0,
+          "result": {
+            "status": "Accepted",
+            "valueHash": "sha256:4b1e356c5959cee7880b5c2df62f44dda8e111c869f5060bff2bee6b6f7fc9c1"
+          },
+          "rootValidations": 1
+        }
+      }
+    },
+    {
+      "case": "leading-zero",
+      "expectedTokens": [
+        "0"
+      ],
+      "inputHash": "sha256:8e955b12c5bd485a2f5ad9ec07f09bf0cd19d368b6fed043e8049f6dc17cc899",
+      "inputLength": 4,
+      "modes": {
+        "bootstrap": {
+          "journal": null,
+          "launchedProcesses": 0,
+          "originalPythonCalls": 1,
+          "result": {
+            "diagnostic": {
+              "actual": "Expecting ',' delimiter: line 1 column 3 (char 2)",
+              "code": "InvalidCJ1",
+              "definition": null,
+              "expected": "CJ1/1",
+              "field": "/document",
+              "module": null,
+              "node": null,
+              "revision": null,
+              "route": [],
+              "rule": "CJ1 §4: UTF-8, integers, scalar strings and limits",
+              "stage": "structure",
+              "version": 1
+            },
+            "reason": "CJ1 §4: UTF-8, integers, scalar strings and limits",
+            "severity": "error",
+            "status": "Rejected"
+          },
+          "rootValidations": 0
+        },
+        "compare": {
+          "journal": {
+            "count": 1,
+            "firstLine": 4
+          },
+          "launchedProcesses": 1,
+          "originalPythonCalls": 1,
+          "result": {
+            "diagnostic": {
+              "actual": "Expecting ',' delimiter: line 1 column 3 (char 2)",
+              "code": "InvalidCJ1",
+              "definition": null,
+              "expected": "CJ1/1",
+              "field": "/document",
+              "module": null,
+              "node": null,
+              "revision": null,
+              "route": [],
+              "rule": "CJ1 §4: UTF-8, integers, scalar strings and limits",
+              "stage": "structure",
+              "version": 1
+            },
+            "reason": "CJ1 §4: UTF-8, integers, scalar strings and limits",
+            "severity": "error",
+            "status": "Rejected"
+          },
+          "rootValidations": 0
+        },
+        "native": {
+          "journal": null,
+          "launchedProcesses": 1,
+          "originalPythonCalls": 0,
+          "result": {
+            "diagnostic": {
+              "actual": "Expecting ',' delimiter: line 1 column 3 (char 2)",
+              "code": "InvalidCJ1",
+              "definition": null,
+              "expected": "CJ1/1",
+              "field": "/document",
+              "module": null,
+              "node": null,
+              "revision": null,
+              "route": [],
+              "rule": "CJ1 §4: UTF-8, integers, scalar strings and limits",
+              "stage": "structure",
+              "version": 1
+            },
+            "reason": "CJ1 §4: UTF-8, integers, scalar strings and limits",
+            "severity": "error",
+            "status": "Rejected"
+          },
+          "rootValidations": 0
+        }
+      }
+    },
+    {
+      "case": "negative",
+      "expectedTokens": [
+        "-1"
+      ],
+      "inputHash": "sha256:0c31e9341837b3869856e8ea000cdc2668e68a8bd0f291d61c3d7ea52bbcff96",
+      "inputLength": 8,
+      "modes": {
+        "bootstrap": {
+          "journal": null,
+          "launchedProcesses": 0,
+          "originalPythonCalls": 1,
+          "result": {
+            "diagnostic": {
+              "actual": "IntegerRange",
+              "code": "InvalidCJ1",
+              "definition": null,
+              "expected": "CJ1/1",
+              "field": "/document",
+              "module": null,
+              "node": null,
+              "revision": null,
+              "route": [],
+              "rule": "CJ1 §4: UTF-8, integers, scalar strings and limits",
+              "stage": "structure",
+              "version": 1
+            },
+            "reason": "CJ1 §4: UTF-8, integers, scalar strings and limits",
+            "severity": "error",
+            "status": "Rejected"
+          },
+          "rootValidations": 0
+        },
+        "compare": {
+          "journal": {
+            "count": 1,
+            "firstLine": 5
+          },
+          "launchedProcesses": 1,
+          "originalPythonCalls": 1,
+          "result": {
+            "diagnostic": {
+              "actual": "IntegerRange",
+              "code": "InvalidCJ1",
+              "definition": null,
+              "expected": "CJ1/1",
+              "field": "/document",
+              "module": null,
+              "node": null,
+              "revision": null,
+              "route": [],
+              "rule": "CJ1 §4: UTF-8, integers, scalar strings and limits",
+              "stage": "structure",
+              "version": 1
+            },
+            "reason": "CJ1 §4: UTF-8, integers, scalar strings and limits",
+            "severity": "error",
+            "status": "Rejected"
+          },
+          "rootValidations": 0
+        },
+        "native": {
+          "journal": null,
+          "launchedProcesses": 1,
+          "originalPythonCalls": 0,
+          "result": {
+            "diagnostic": {
+              "actual": "IntegerRange",
+              "code": "InvalidCJ1",
+              "definition": null,
+              "expected": "CJ1/1",
+              "field": "/document",
+              "module": null,
+              "node": null,
+              "revision": null,
+              "route": [],
+              "rule": "CJ1 §4: UTF-8, integers, scalar strings and limits",
+              "stage": "structure",
+              "version": 1
+            },
+            "reason": "CJ1 §4: UTF-8, integers, scalar strings and limits",
+            "severity": "error",
+            "status": "Rejected"
+          },
+          "rootValidations": 0
+        }
+      }
+    },
+    {
+      "case": "above-limit",
+      "expectedTokens": [
+        "7",
+        "4294967296"
+      ],
+      "inputHash": "sha256:6ba3b9dcc36060f2c47ab1f664c992716b67c725be94a11180c58adb2cca4b8d",
+      "inputLength": 16,
+      "modes": {
+        "bootstrap": {
+          "journal": null,
+          "launchedProcesses": 0,
+          "originalPythonCalls": 2,
+          "result": {
+            "diagnostic": {
+              "actual": "IntegerRange",
+              "code": "InvalidCJ1",
+              "definition": null,
+              "expected": "CJ1/1",
+              "field": "/document",
+              "module": null,
+              "node": null,
+              "revision": null,
+              "route": [],
+              "rule": "CJ1 §4: UTF-8, integers, scalar strings and limits",
+              "stage": "structure",
+              "version": 1
+            },
+            "reason": "CJ1 §4: UTF-8, integers, scalar strings and limits",
+            "severity": "error",
+            "status": "Rejected"
+          },
+          "rootValidations": 0
+        },
+        "compare": {
+          "journal": {
+            "count": 2,
+            "firstLine": 6
+          },
+          "launchedProcesses": 2,
+          "originalPythonCalls": 2,
+          "result": {
+            "diagnostic": {
+              "actual": "IntegerRange",
+              "code": "InvalidCJ1",
+              "definition": null,
+              "expected": "CJ1/1",
+              "field": "/document",
+              "module": null,
+              "node": null,
+              "revision": null,
+              "route": [],
+              "rule": "CJ1 §4: UTF-8, integers, scalar strings and limits",
+              "stage": "structure",
+              "version": 1
+            },
+            "reason": "CJ1 §4: UTF-8, integers, scalar strings and limits",
+            "severity": "error",
+            "status": "Rejected"
+          },
+          "rootValidations": 0
+        },
+        "native": {
+          "journal": null,
+          "launchedProcesses": 2,
+          "originalPythonCalls": 0,
+          "result": {
+            "diagnostic": {
+              "actual": "IntegerRange",
+              "code": "InvalidCJ1",
+              "definition": null,
+              "expected": "CJ1/1",
+              "field": "/document",
+              "module": null,
+              "node": null,
+              "revision": null,
+              "route": [],
+              "rule": "CJ1 §4: UTF-8, integers, scalar strings and limits",
+              "stage": "structure",
+              "version": 1
+            },
+            "reason": "CJ1 §4: UTF-8, integers, scalar strings and limits",
+            "severity": "error",
+            "status": "Rejected"
+          },
+          "rootValidations": 0
+        }
+      }
+    },
+    {
+      "case": "ten-digit-product-overflow",
+      "expectedTokens": [
+        "5000000000"
+      ],
+      "inputHash": "sha256:599c4ffbe33241698f1e4ee57aebf77bcda7fe723c10781e9065b7fc19ac4ffd",
+      "inputLength": 12,
+      "modes": {
+        "bootstrap": {
+          "journal": null,
+          "launchedProcesses": 0,
+          "originalPythonCalls": 1,
+          "result": {
+            "diagnostic": {
+              "actual": "IntegerRange",
+              "code": "InvalidCJ1",
+              "definition": null,
+              "expected": "CJ1/1",
+              "field": "/document",
+              "module": null,
+              "node": null,
+              "revision": null,
+              "route": [],
+              "rule": "CJ1 §4: UTF-8, integers, scalar strings and limits",
+              "stage": "structure",
+              "version": 1
+            },
+            "reason": "CJ1 §4: UTF-8, integers, scalar strings and limits",
+            "severity": "error",
+            "status": "Rejected"
+          },
+          "rootValidations": 0
+        },
+        "compare": {
+          "journal": {
+            "count": 1,
+            "firstLine": 8
+          },
+          "launchedProcesses": 1,
+          "originalPythonCalls": 1,
+          "result": {
+            "diagnostic": {
+              "actual": "IntegerRange",
+              "code": "InvalidCJ1",
+              "definition": null,
+              "expected": "CJ1/1",
+              "field": "/document",
+              "module": null,
+              "node": null,
+              "revision": null,
+              "route": [],
+              "rule": "CJ1 §4: UTF-8, integers, scalar strings and limits",
+              "stage": "structure",
+              "version": 1
+            },
+            "reason": "CJ1 §4: UTF-8, integers, scalar strings and limits",
+            "severity": "error",
+            "status": "Rejected"
+          },
+          "rootValidations": 0
+        },
+        "native": {
+          "journal": null,
+          "launchedProcesses": 1,
+          "originalPythonCalls": 0,
+          "result": {
+            "diagnostic": {
+              "actual": "IntegerRange",
+              "code": "InvalidCJ1",
+              "definition": null,
+              "expected": "CJ1/1",
+              "field": "/document",
+              "module": null,
+              "node": null,
+              "revision": null,
+              "route": [],
+              "rule": "CJ1 §4: UTF-8, integers, scalar strings and limits",
+              "stage": "structure",
+              "version": 1
+            },
+            "reason": "CJ1 §4: UTF-8, integers, scalar strings and limits",
+            "severity": "error",
+            "status": "Rejected"
+          },
+          "rootValidations": 0
+        }
+      }
+    },
+    {
+      "case": "long-token",
+      "expectedTokens": [
+        "99999999999999999"
+      ],
+      "inputHash": "sha256:12681bc45f59bdedbdec711c7bf28c7ee695ae27a2e28e07cf6a4fc56e59943d",
+      "inputLength": 19,
+      "modes": {
+        "bootstrap": {
+          "journal": null,
+          "launchedProcesses": 0,
+          "originalPythonCalls": 1,
+          "result": {
+            "diagnostic": {
+              "actual": "IntegerRange",
+              "code": "InvalidCJ1",
+              "definition": null,
+              "expected": "CJ1/1",
+              "field": "/document",
+              "module": null,
+              "node": null,
+              "revision": null,
+              "route": [],
+              "rule": "CJ1 §4: UTF-8, integers, scalar strings and limits",
+              "stage": "structure",
+              "version": 1
+            },
+            "reason": "CJ1 §4: UTF-8, integers, scalar strings and limits",
+            "severity": "error",
+            "status": "Rejected"
+          },
+          "rootValidations": 0
+        },
+        "compare": {
+          "journal": {
+            "count": 1,
+            "firstLine": 9
+          },
+          "launchedProcesses": 1,
+          "originalPythonCalls": 1,
+          "result": {
+            "diagnostic": {
+              "actual": "IntegerRange",
+              "code": "InvalidCJ1",
+              "definition": null,
+              "expected": "CJ1/1",
+              "field": "/document",
+              "module": null,
+              "node": null,
+              "revision": null,
+              "route": [],
+              "rule": "CJ1 §4: UTF-8, integers, scalar strings and limits",
+              "stage": "structure",
+              "version": 1
+            },
+            "reason": "CJ1 §4: UTF-8, integers, scalar strings and limits",
+            "severity": "error",
+            "status": "Rejected"
+          },
+          "rootValidations": 0
+        },
+        "native": {
+          "journal": null,
+          "launchedProcesses": 1,
+          "originalPythonCalls": 0,
+          "result": {
+            "diagnostic": {
+              "actual": "IntegerRange",
+              "code": "InvalidCJ1",
+              "definition": null,
+              "expected": "CJ1/1",
+              "field": "/document",
+              "module": null,
+              "node": null,
+              "revision": null,
+              "route": [],
+              "rule": "CJ1 §4: UTF-8, integers, scalar strings and limits",
+              "stage": "structure",
+              "version": 1
+            },
+            "reason": "CJ1 §4: UTF-8, integers, scalar strings and limits",
+            "severity": "error",
+            "status": "Rejected"
+          },
+          "rootValidations": 0
+        }
+      }
+    },
+    {
+      "case": "lexically-incomplete-json",
+      "expectedTokens": [
+        "1"
+      ],
+      "inputHash": "sha256:58c3f9ac9d3f3c537680210ebc926f401f70f9a9698f668fad55cb396cc39e78",
+      "inputLength": 5,
+      "modes": {
+        "bootstrap": {
+          "journal": null,
+          "launchedProcesses": 0,
+          "originalPythonCalls": 1,
+          "result": {
+            "diagnostic": {
+              "actual": "Expecting ',' delimiter: line 1 column 3 (char 2)",
+              "code": "InvalidCJ1",
+              "definition": null,
+              "expected": "CJ1/1",
+              "field": "/document",
+              "module": null,
+              "node": null,
+              "revision": null,
+              "route": [],
+              "rule": "CJ1 §4: UTF-8, integers, scalar strings and limits",
+              "stage": "structure",
+              "version": 1
+            },
+            "reason": "CJ1 §4: UTF-8, integers, scalar strings and limits",
+            "severity": "error",
+            "status": "Rejected"
+          },
+          "rootValidations": 0
+        },
+        "compare": {
+          "journal": {
+            "count": 1,
+            "firstLine": 10
+          },
+          "launchedProcesses": 1,
+          "originalPythonCalls": 1,
+          "result": {
+            "diagnostic": {
+              "actual": "Expecting ',' delimiter: line 1 column 3 (char 2)",
+              "code": "InvalidCJ1",
+              "definition": null,
+              "expected": "CJ1/1",
+              "field": "/document",
+              "module": null,
+              "node": null,
+              "revision": null,
+              "route": [],
+              "rule": "CJ1 §4: UTF-8, integers, scalar strings and limits",
+              "stage": "structure",
+              "version": 1
+            },
+            "reason": "CJ1 §4: UTF-8, integers, scalar strings and limits",
+            "severity": "error",
+            "status": "Rejected"
+          },
+          "rootValidations": 0
+        },
+        "native": {
+          "journal": null,
+          "launchedProcesses": 1,
+          "originalPythonCalls": 0,
+          "result": {
+            "diagnostic": {
+              "actual": "Expecting ',' delimiter: line 1 column 3 (char 2)",
+              "code": "InvalidCJ1",
+              "definition": null,
+              "expected": "CJ1/1",
+              "field": "/document",
+              "module": null,
+              "node": null,
+              "revision": null,
+              "route": [],
+              "rule": "CJ1 §4: UTF-8, integers, scalar strings and limits",
+              "stage": "structure",
+              "version": 1
+            },
+            "reason": "CJ1 §4: UTF-8, integers, scalar strings and limits",
+            "severity": "error",
+            "status": "Rejected"
+          },
+          "rootValidations": 0
+        }
+      }
+    },
+    {
+      "case": "float-callback",
+      "expectedTokens": [],
+      "inputHash": "sha256:c2272c0a862f11de35da66ec8be34349001ddebae43b85ab1dafb188f8ad7b30",
+      "inputLength": 5,
+      "modes": {
+        "bootstrap": {
+          "journal": null,
+          "launchedProcesses": 0,
+          "originalPythonCalls": 0,
+          "result": {
+            "diagnostic": {
+              "actual": "IntegerRange",
+              "code": "InvalidCJ1",
+              "definition": null,
+              "expected": "CJ1/1",
+              "field": "/document",
+              "module": null,
+              "node": null,
+              "revision": null,
+              "route": [],
+              "rule": "CJ1 §4: UTF-8, integers, scalar strings and limits",
+              "stage": "structure",
+              "version": 1
+            },
+            "reason": "CJ1 §4: UTF-8, integers, scalar strings and limits",
+            "severity": "error",
+            "status": "Rejected"
+          },
+          "rootValidations": 0
+        },
+        "compare": {
+          "journal": null,
+          "launchedProcesses": 0,
+          "originalPythonCalls": 0,
+          "result": {
+            "diagnostic": {
+              "actual": "IntegerRange",
+              "code": "InvalidCJ1",
+              "definition": null,
+              "expected": "CJ1/1",
+              "field": "/document",
+              "module": null,
+              "node": null,
+              "revision": null,
+              "route": [],
+              "rule": "CJ1 §4: UTF-8, integers, scalar strings and limits",
+              "stage": "structure",
+              "version": 1
+            },
+            "reason": "CJ1 §4: UTF-8, integers, scalar strings and limits",
+            "severity": "error",
+            "status": "Rejected"
+          },
+          "rootValidations": 0
+        },
+        "native": {
+          "journal": null,
+          "launchedProcesses": 0,
+          "originalPythonCalls": 0,
+          "result": {
+            "diagnostic": {
+              "actual": "IntegerRange",
+              "code": "InvalidCJ1",
+              "definition": null,
+              "expected": "CJ1/1",
+              "field": "/document",
+              "module": null,
+              "node": null,
+              "revision": null,
+              "route": [],
+              "rule": "CJ1 §4: UTF-8, integers, scalar strings and limits",
+              "stage": "structure",
+              "version": 1
+            },
+            "reason": "CJ1 §4: UTF-8, integers, scalar strings and limits",
+            "severity": "error",
+            "status": "Rejected"
+          },
+          "rootValidations": 0
+        }
+      }
+    },
+    {
+      "case": "exponent-callback",
+      "expectedTokens": [],
+      "inputHash": "sha256:eb2e707a532b6de9634d4636b9b1efb746cf492b29a5fc72ee57a4634e2a82cc",
+      "inputLength": 5,
+      "modes": {
+        "bootstrap": {
+          "journal": null,
+          "launchedProcesses": 0,
+          "originalPythonCalls": 0,
+          "result": {
+            "diagnostic": {
+              "actual": "IntegerRange",
+              "code": "InvalidCJ1",
+              "definition": null,
+              "expected": "CJ1/1",
+              "field": "/document",
+              "module": null,
+              "node": null,
+              "revision": null,
+              "route": [],
+              "rule": "CJ1 §4: UTF-8, integers, scalar strings and limits",
+              "stage": "structure",
+              "version": 1
+            },
+            "reason": "CJ1 §4: UTF-8, integers, scalar strings and limits",
+            "severity": "error",
+            "status": "Rejected"
+          },
+          "rootValidations": 0
+        },
+        "compare": {
+          "journal": null,
+          "launchedProcesses": 0,
+          "originalPythonCalls": 0,
+          "result": {
+            "diagnostic": {
+              "actual": "IntegerRange",
+              "code": "InvalidCJ1",
+              "definition": null,
+              "expected": "CJ1/1",
+              "field": "/document",
+              "module": null,
+              "node": null,
+              "revision": null,
+              "route": [],
+              "rule": "CJ1 §4: UTF-8, integers, scalar strings and limits",
+              "stage": "structure",
+              "version": 1
+            },
+            "reason": "CJ1 §4: UTF-8, integers, scalar strings and limits",
+            "severity": "error",
+            "status": "Rejected"
+          },
+          "rootValidations": 0
+        },
+        "native": {
+          "journal": null,
+          "launchedProcesses": 0,
+          "originalPythonCalls": 0,
+          "result": {
+            "diagnostic": {
+              "actual": "IntegerRange",
+              "code": "InvalidCJ1",
+              "definition": null,
+              "expected": "CJ1/1",
+              "field": "/document",
+              "module": null,
+              "node": null,
+              "revision": null,
+              "route": [],
+              "rule": "CJ1 §4: UTF-8, integers, scalar strings and limits",
+              "stage": "structure",
+              "version": 1
+            },
+            "reason": "CJ1 §4: UTF-8, integers, scalar strings and limits",
+            "severity": "error",
+            "status": "Rejected"
+          },
+          "rootValidations": 0
+        }
+      }
+    },
+    {
+      "case": "quoted-token",
+      "expectedTokens": [],
+      "inputHash": "sha256:086f53abfa43995346c3e7810bcf3e24c889227687c552be5adca28116230e78",
+      "inputLength": 11,
+      "modes": {
+        "bootstrap": {
+          "journal": null,
+          "launchedProcesses": 0,
+          "originalPythonCalls": 0,
+          "result": {
+            "status": "Accepted",
+            "valueHash": "sha256:086f53abfa43995346c3e7810bcf3e24c889227687c552be5adca28116230e78"
+          },
+          "rootValidations": 1
+        },
+        "compare": {
+          "journal": null,
+          "launchedProcesses": 0,
+          "originalPythonCalls": 0,
+          "result": {
+            "status": "Accepted",
+            "valueHash": "sha256:086f53abfa43995346c3e7810bcf3e24c889227687c552be5adca28116230e78"
+          },
+          "rootValidations": 1
+        },
+        "native": {
+          "journal": null,
+          "launchedProcesses": 0,
+          "originalPythonCalls": 0,
+          "result": {
+            "status": "Accepted",
+            "valueHash": "sha256:086f53abfa43995346c3e7810bcf3e24c889227687c552be5adca28116230e78"
+          },
+          "rootValidations": 1
+        }
+      }
+    },
+    {
+      "case": "duplicate-key",
+      "expectedTokens": [
+        "1",
+        "2"
+      ],
+      "inputHash": "sha256:280161de9f9fae7e6b28d36d8856ee50260eb3386fbfeee87876dd91b68e416e",
+      "inputLength": 13,
+      "modes": {
+        "bootstrap": {
+          "journal": null,
+          "launchedProcesses": 0,
+          "originalPythonCalls": 2,
+          "result": {
+            "diagnostic": {
+              "actual": "n",
+              "code": "DuplicateKey",
+              "definition": null,
+              "expected": "unique",
+              "field": "/document/n",
+              "module": null,
+              "node": null,
+              "revision": null,
+              "route": [],
+              "rule": "CJ1 §4: repeated object key",
+              "stage": "structure",
+              "version": 1
+            },
+            "reason": "CJ1 §4: repeated object key",
+            "severity": "error",
+            "status": "Rejected"
+          },
+          "rootValidations": 0
+        },
+        "compare": {
+          "journal": {
+            "count": 2,
+            "firstLine": 11
+          },
+          "launchedProcesses": 2,
+          "originalPythonCalls": 2,
+          "result": {
+            "diagnostic": {
+              "actual": "n",
+              "code": "DuplicateKey",
+              "definition": null,
+              "expected": "unique",
+              "field": "/document/n",
+              "module": null,
+              "node": null,
+              "revision": null,
+              "route": [],
+              "rule": "CJ1 §4: repeated object key",
+              "stage": "structure",
+              "version": 1
+            },
+            "reason": "CJ1 §4: repeated object key",
+            "severity": "error",
+            "status": "Rejected"
+          },
+          "rootValidations": 0
+        },
+        "native": {
+          "journal": null,
+          "launchedProcesses": 2,
+          "originalPythonCalls": 0,
+          "result": {
+            "diagnostic": {
+              "actual": "n",
+              "code": "DuplicateKey",
+              "definition": null,
+              "expected": "unique",
+              "field": "/document/n",
+              "module": null,
+              "node": null,
+              "revision": null,
+              "route": [],
+              "rule": "CJ1 §4: repeated object key",
+              "stage": "structure",
+              "version": 1
+            },
+            "reason": "CJ1 §4: repeated object key",
+            "severity": "error",
+            "status": "Rejected"
+          },
+          "rootValidations": 0
+        }
+      }
+    },
+    {
+      "case": "invalid-utf8",
+      "expectedTokens": [],
+      "inputHash": "sha256:379af949f1f0fe32439c2c960df7adf60d3a858b8c640c858fb780fb79bf5c94",
+      "inputLength": 3,
+      "modes": {
+        "bootstrap": {
+          "journal": null,
+          "launchedProcesses": 0,
+          "originalPythonCalls": 0,
+          "result": {
+            "diagnostic": {
+              "actual": "'utf-8' codec can't decode byte 0xff in position 1: invalid start byte",
+              "code": "InvalidCJ1",
+              "definition": null,
+              "expected": "CJ1/1",
+              "field": "/document",
+              "module": null,
+              "node": null,
+              "revision": null,
+              "route": [],
+              "rule": "CJ1 §4: UTF-8, integers, scalar strings and limits",
+              "stage": "structure",
+              "version": 1
+            },
+            "reason": "CJ1 §4: UTF-8, integers, scalar strings and limits",
+            "severity": "error",
+            "status": "Rejected"
+          },
+          "rootValidations": 0
+        },
+        "compare": {
+          "journal": null,
+          "launchedProcesses": 0,
+          "originalPythonCalls": 0,
+          "result": {
+            "diagnostic": {
+              "actual": "'utf-8' codec can't decode byte 0xff in position 1: invalid start byte",
+              "code": "InvalidCJ1",
+              "definition": null,
+              "expected": "CJ1/1",
+              "field": "/document",
+              "module": null,
+              "node": null,
+              "revision": null,
+              "route": [],
+              "rule": "CJ1 §4: UTF-8, integers, scalar strings and limits",
+              "stage": "structure",
+              "version": 1
+            },
+            "reason": "CJ1 §4: UTF-8, integers, scalar strings and limits",
+            "severity": "error",
+            "status": "Rejected"
+          },
+          "rootValidations": 0
+        },
+        "native": {
+          "journal": null,
+          "launchedProcesses": 0,
+          "originalPythonCalls": 0,
+          "result": {
+            "diagnostic": {
+              "actual": "'utf-8' codec can't decode byte 0xff in position 1: invalid start byte",
+              "code": "InvalidCJ1",
+              "definition": null,
+              "expected": "CJ1/1",
+              "field": "/document",
+              "module": null,
+              "node": null,
+              "revision": null,
+              "route": [],
+              "rule": "CJ1 §4: UTF-8, integers, scalar strings and limits",
+              "stage": "structure",
+              "version": 1
+            },
+            "reason": "CJ1 §4: UTF-8, integers, scalar strings and limits",
+            "severity": "error",
+            "status": "Rejected"
+          },
+          "rootValidations": 0
+        }
+      }
+    },
+    {
+      "case": "F-modules",
+      "expectedTokens": [
+        "0",
+        "1",
+        "2",
+        "41",
+        "99",
+        "81",
+        "65",
+        "102",
+        "2449473537",
+        "553648129",
+        "3524519291",
+        "1",
+        "0",
+        "1",
+        "0",
+        "0",
+        "1",
+        "0",
+        "1",
+        "253",
+        "1",
+        "1",
+        "1",
+        "0",
+        "1",
+        "1",
+        "1",
+        "3524519291",
+        "1",
+        "0",
+        "1",
+        "84",
+        "1",
+        "193",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "inputHash": "sha256:791a2d450fbdfd15903c8508d298961b1f945d0c09761b0aadbc1deb0f9e3f13",
+      "inputLength": 4610,
+      "modes": {
+        "bootstrap": {
+          "journal": null,
+          "launchedProcesses": 0,
+          "originalPythonCalls": 40,
+          "result": {
+            "status": "Accepted",
+            "valueHash": "sha256:791a2d450fbdfd15903c8508d298961b1f945d0c09761b0aadbc1deb0f9e3f13"
+          },
+          "rootValidations": 1
+        },
+        "compare": {
+          "journal": {
+            "count": 40,
+            "firstLine": 13
+          },
+          "launchedProcesses": 40,
+          "originalPythonCalls": 40,
+          "result": {
+            "status": "Accepted",
+            "valueHash": "sha256:791a2d450fbdfd15903c8508d298961b1f945d0c09761b0aadbc1deb0f9e3f13"
+          },
+          "rootValidations": 1
+        },
+        "native": {
+          "journal": null,
+          "launchedProcesses": 40,
+          "originalPythonCalls": 0,
+          "result": {
+            "status": "Accepted",
+            "valueHash": "sha256:791a2d450fbdfd15903c8508d298961b1f945d0c09761b0aadbc1deb0f9e3f13"
+          },
+          "rootValidations": 1
+        }
+      }
+    },
+    {
+      "case": "one-max",
+      "expectedTokens": [
+        "4294967295"
+      ],
+      "inputHash": "sha256:f807212b6748a8300fc3702322caa515edf0a6ed9bbc86e94c451e351b080c60",
+      "inputLength": 10,
+      "modes": {
+        "bootstrap": {
+          "journal": null,
+          "launchedProcesses": 0,
+          "originalPythonCalls": 1,
+          "result": {
+            "status": "Accepted",
+            "valueHash": "sha256:f807212b6748a8300fc3702322caa515edf0a6ed9bbc86e94c451e351b080c60"
+          },
+          "rootValidations": 1
+        },
+        "compare": {
+          "journal": {
+            "count": 1,
+            "firstLine": 53
+          },
+          "launchedProcesses": 1,
+          "originalPythonCalls": 1,
+          "result": {
+            "status": "Accepted",
+            "valueHash": "sha256:f807212b6748a8300fc3702322caa515edf0a6ed9bbc86e94c451e351b080c60"
+          },
+          "rootValidations": 1
+        },
+        "native": {
+          "journal": null,
+          "launchedProcesses": 1,
+          "originalPythonCalls": 0,
+          "result": {
+            "status": "Accepted",
+            "valueHash": "sha256:f807212b6748a8300fc3702322caa515edf0a6ed9bbc86e94c451e351b080c60"
+          },
+          "rootValidations": 1
+        }
+      }
+    },
+    {
+      "case": "duplicate-token-values",
+      "expectedTokens": [
+        "1",
+        "1",
+        "16909060"
+      ],
+      "inputHash": "sha256:d697f5bdb5a007c826b7554b9be275ff11cbcfc57a38b08d012aaa660fdcd403",
+      "inputLength": 14,
+      "modes": {
+        "bootstrap": {
+          "journal": null,
+          "launchedProcesses": 0,
+          "originalPythonCalls": 3,
+          "result": {
+            "status": "Accepted",
+            "valueHash": "sha256:d697f5bdb5a007c826b7554b9be275ff11cbcfc57a38b08d012aaa660fdcd403"
+          },
+          "rootValidations": 1
+        },
+        "compare": {
+          "journal": {
+            "count": 3,
+            "firstLine": 54
+          },
+          "launchedProcesses": 3,
+          "originalPythonCalls": 3,
+          "result": {
+            "status": "Accepted",
+            "valueHash": "sha256:d697f5bdb5a007c826b7554b9be275ff11cbcfc57a38b08d012aaa660fdcd403"
+          },
+          "rootValidations": 1
+        },
+        "native": {
+          "journal": null,
+          "launchedProcesses": 3,
+          "originalPythonCalls": 0,
+          "result": {
+            "status": "Accepted",
+            "valueHash": "sha256:d697f5bdb5a007c826b7554b9be275ff11cbcfc57a38b08d012aaa660fdcd403"
+          },
+          "rootValidations": 1
+        }
+      }
+    },
+    {
+      "case": "many-integers",
+      "expectedTokens": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "29",
+        "30",
+        "31",
+        "32",
+        "33",
+        "34",
+        "35",
+        "36",
+        "37",
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "43",
+        "44",
+        "45",
+        "46",
+        "47",
+        "48",
+        "49",
+        "50",
+        "51",
+        "52",
+        "53",
+        "54",
+        "55",
+        "56",
+        "57",
+        "58",
+        "59",
+        "60",
+        "61",
+        "62",
+        "63",
+        "64",
+        "65",
+        "66",
+        "67",
+        "68",
+        "69",
+        "70",
+        "71",
+        "72",
+        "73",
+        "74",
+        "75",
+        "76",
+        "77",
+        "78",
+        "79",
+        "80",
+        "81",
+        "82",
+        "83",
+        "84",
+        "85",
+        "86",
+        "87",
+        "88",
+        "89",
+        "90",
+        "91",
+        "92",
+        "93",
+        "94",
+        "95",
+        "96",
+        "97",
+        "98",
+        "99",
+        "100",
+        "101",
+        "102",
+        "103",
+        "104",
+        "105",
+        "106",
+        "107",
+        "108",
+        "109",
+        "110",
+        "111",
+        "112",
+        "113",
+        "114",
+        "115",
+        "116",
+        "117",
+        "118",
+        "119",
+        "120",
+        "121",
+        "122",
+        "123",
+        "124",
+        "125",
+        "126",
+        "127"
+      ],
+      "inputHash": "sha256:4497d32c822ad4ae57132a3462f6a0630d5d4a7863915c4ee08634841c4fee9f",
+      "inputLength": 403,
+      "modes": {
+        "bootstrap": {
+          "journal": null,
+          "launchedProcesses": 0,
+          "originalPythonCalls": 128,
+          "result": {
+            "status": "Accepted",
+            "valueHash": "sha256:4497d32c822ad4ae57132a3462f6a0630d5d4a7863915c4ee08634841c4fee9f"
+          },
+          "rootValidations": 1
+        },
+        "compare": {
+          "journal": {
+            "count": 128,
+            "firstLine": 57
+          },
+          "launchedProcesses": 128,
+          "originalPythonCalls": 128,
+          "result": {
+            "status": "Accepted",
+            "valueHash": "sha256:4497d32c822ad4ae57132a3462f6a0630d5d4a7863915c4ee08634841c4fee9f"
+          },
+          "rootValidations": 1
+        },
+        "native": {
+          "journal": null,
+          "launchedProcesses": 128,
+          "originalPythonCalls": 0,
+          "result": {
+            "status": "Accepted",
+            "valueHash": "sha256:4497d32c822ad4ae57132a3462f6a0630d5d4a7863915c4ee08634841c4fee9f"
+          },
+          "rootValidations": 1
+        }
+      }
+    },
+    {
+      "case": "large-document",
+      "expectedTokens": [
+        "1"
+      ],
+      "inputHash": "sha256:8de95acc65bfd78857a7a20f7eb34f73f311c0675833eba7a5a69cfc5c409a8a",
+      "inputLength": 131101,
+      "modes": {
+        "bootstrap": {
+          "journal": null,
+          "launchedProcesses": 0,
+          "originalPythonCalls": 1,
+          "result": {
+            "status": "Accepted",
+            "valueHash": "sha256:8de95acc65bfd78857a7a20f7eb34f73f311c0675833eba7a5a69cfc5c409a8a"
+          },
+          "rootValidations": 1
+        },
+        "compare": {
+          "journal": {
+            "count": 1,
+            "firstLine": 185
+          },
+          "launchedProcesses": 1,
+          "originalPythonCalls": 1,
+          "result": {
+            "status": "Accepted",
+            "valueHash": "sha256:8de95acc65bfd78857a7a20f7eb34f73f311c0675833eba7a5a69cfc5c409a8a"
+          },
+          "rootValidations": 1
+        },
+        "native": {
+          "journal": null,
+          "launchedProcesses": 1,
+          "originalPythonCalls": 0,
+          "result": {
+            "status": "Accepted",
+            "valueHash": "sha256:8de95acc65bfd78857a7a20f7eb34f73f311c0675833eba7a5a69cfc5c409a8a"
+          },
+          "rootValidations": 1
+        }
+      }
+    },
+    {
+      "case": "zero-tokens",
+      "expectedTokens": [],
+      "inputHash": "sha256:74d9252f2adfb6df8c3f02c2b62e5000163528f9e46dbb815ee85fb1cc3cce40",
+      "inputLength": 41,
+      "modes": {
+        "bootstrap": {
+          "journal": null,
+          "launchedProcesses": 0,
+          "originalPythonCalls": 0,
+          "result": {
+            "status": "Accepted",
+            "valueHash": "sha256:74d9252f2adfb6df8c3f02c2b62e5000163528f9e46dbb815ee85fb1cc3cce40"
+          },
+          "rootValidations": 1
+        },
+        "compare": {
+          "journal": null,
+          "launchedProcesses": 0,
+          "originalPythonCalls": 0,
+          "result": {
+            "status": "Accepted",
+            "valueHash": "sha256:74d9252f2adfb6df8c3f02c2b62e5000163528f9e46dbb815ee85fb1cc3cce40"
+          },
+          "rootValidations": 1
+        },
+        "native": {
+          "journal": null,
+          "launchedProcesses": 0,
+          "originalPythonCalls": 0,
+          "result": {
+            "status": "Accepted",
+            "valueHash": "sha256:74d9252f2adfb6df8c3f02c2b62e5000163528f9e46dbb815ee85fb1cc3cce40"
+          },
+          "rootValidations": 1
+        }
+      }
+    },
+    {
+      "case": "early-failure",
+      "expectedTokens": [
+        "4294967296"
+      ],
+      "inputHash": "sha256:01eeb96bcc3de0bebb8576a03c3b7572def51f399ee63565f473871ec2f7b0b1",
+      "inputLength": 18,
+      "modes": {
+        "bootstrap": {
+          "journal": null,
+          "launchedProcesses": 0,
+          "originalPythonCalls": 1,
+          "result": {
+            "diagnostic": {
+              "actual": "IntegerRange",
+              "code": "InvalidCJ1",
+              "definition": null,
+              "expected": "CJ1/1",
+              "field": "/document",
+              "module": null,
+              "node": null,
+              "revision": null,
+              "route": [],
+              "rule": "CJ1 §4: UTF-8, integers, scalar strings and limits",
+              "stage": "structure",
+              "version": 1
+            },
+            "reason": "CJ1 §4: UTF-8, integers, scalar strings and limits",
+            "severity": "error",
+            "status": "Rejected"
+          },
+          "rootValidations": 0
+        },
+        "compare": {
+          "journal": {
+            "count": 1,
+            "firstLine": 186
+          },
+          "launchedProcesses": 1,
+          "originalPythonCalls": 1,
+          "result": {
+            "diagnostic": {
+              "actual": "IntegerRange",
+              "code": "InvalidCJ1",
+              "definition": null,
+              "expected": "CJ1/1",
+              "field": "/document",
+              "module": null,
+              "node": null,
+              "revision": null,
+              "route": [],
+              "rule": "CJ1 §4: UTF-8, integers, scalar strings and limits",
+              "stage": "structure",
+              "version": 1
+            },
+            "reason": "CJ1 §4: UTF-8, integers, scalar strings and limits",
+            "severity": "error",
+            "status": "Rejected"
+          },
+          "rootValidations": 0
+        },
+        "native": {
+          "journal": null,
+          "launchedProcesses": 1,
+          "originalPythonCalls": 0,
+          "result": {
+            "diagnostic": {
+              "actual": "IntegerRange",
+              "code": "InvalidCJ1",
+              "definition": null,
+              "expected": "CJ1/1",
+              "field": "/document",
+              "module": null,
+              "node": null,
+              "revision": null,
+              "route": [],
+              "rule": "CJ1 §4: UTF-8, integers, scalar strings and limits",
+              "stage": "structure",
+              "version": 1
+            },
+            "reason": "CJ1 §4: UTF-8, integers, scalar strings and limits",
+            "severity": "error",
+            "status": "Rejected"
+          },
+          "rootValidations": 0
+        }
+      }
+    },
+    {
+      "case": "late-failure",
+      "expectedTokens": [
+        "1",
+        "2",
+        "3",
+        "4294967296"
+      ],
+      "inputHash": "sha256:5fcee415591e6fa2ecf215985a9ef70e97b069565ae3635d6ea8af790a2ef592",
+      "inputLength": 18,
+      "modes": {
+        "bootstrap": {
+          "journal": null,
+          "launchedProcesses": 0,
+          "originalPythonCalls": 4,
+          "result": {
+            "diagnostic": {
+              "actual": "IntegerRange",
+              "code": "InvalidCJ1",
+              "definition": null,
+              "expected": "CJ1/1",
+              "field": "/document",
+              "module": null,
+              "node": null,
+              "revision": null,
+              "route": [],
+              "rule": "CJ1 §4: UTF-8, integers, scalar strings and limits",
+              "stage": "structure",
+              "version": 1
+            },
+            "reason": "CJ1 §4: UTF-8, integers, scalar strings and limits",
+            "severity": "error",
+            "status": "Rejected"
+          },
+          "rootValidations": 0
+        },
+        "compare": {
+          "journal": {
+            "count": 4,
+            "firstLine": 187
+          },
+          "launchedProcesses": 4,
+          "originalPythonCalls": 4,
+          "result": {
+            "diagnostic": {
+              "actual": "IntegerRange",
+              "code": "InvalidCJ1",
+              "definition": null,
+              "expected": "CJ1/1",
+              "field": "/document",
+              "module": null,
+              "node": null,
+              "revision": null,
+              "route": [],
+              "rule": "CJ1 §4: UTF-8, integers, scalar strings and limits",
+              "stage": "structure",
+              "version": 1
+            },
+            "reason": "CJ1 §4: UTF-8, integers, scalar strings and limits",
+            "severity": "error",
+            "status": "Rejected"
+          },
+          "rootValidations": 0
+        },
+        "native": {
+          "journal": null,
+          "launchedProcesses": 4,
+          "originalPythonCalls": 0,
+          "result": {
+            "diagnostic": {
+              "actual": "IntegerRange",
+              "code": "InvalidCJ1",
+              "definition": null,
+              "expected": "CJ1/1",
+              "field": "/document",
+              "module": null,
+              "node": null,
+              "revision": null,
+              "route": [],
+              "rule": "CJ1 §4: UTF-8, integers, scalar strings and limits",
+              "stage": "structure",
+              "version": 1
+            },
+            "reason": "CJ1 §4: UTF-8, integers, scalar strings and limits",
+            "severity": "error",
+            "status": "Rejected"
+          },
+          "rootValidations": 0
+        }
+      }
+    }
+  ],
+  "faults": [
+    {
+      "case": "missing-elf",
+      "faultSource": "modified fixture in private checkout of registration and qualified artifacts",
+      "modes": {
+        "bootstrap": {
+          "journal": null,
+          "launchAttempts": 0,
+          "launchedProcesses": 0,
+          "originalPythonCalls": 1,
+          "result": {
+            "status": "Accepted",
+            "valueHash": "sha256:080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22"
+          },
+          "rootValidations": 1,
+          "transport": []
+        },
+        "compare": {
+          "journal": {
+            "count": 1,
+            "firstLine": 191
+          },
+          "launchAttempts": 0,
+          "launchedProcesses": 0,
+          "originalPythonCalls": 1,
+          "result": {
+            "status": "Accepted",
+            "valueHash": "sha256:080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22"
+          },
+          "rootValidations": 1,
+          "transport": []
+        },
+        "native": {
+          "journal": null,
+          "launchAttempts": 0,
+          "launchedProcesses": 0,
+          "originalPythonCalls": 0,
+          "result": {
+            "code": "TransportFailure",
+            "detail": "evidence/bootstrap/w8.2/worker: No such file or directory",
+            "status": "ProviderError"
+          },
+          "rootValidations": 0,
+          "transport": []
+        }
+      }
+    },
+    {
+      "case": "substituted-elf",
+      "faultSource": "modified fixture in private checkout of registration and qualified artifacts",
+      "modes": {
+        "bootstrap": {
+          "journal": null,
+          "launchAttempts": 0,
+          "launchedProcesses": 0,
+          "originalPythonCalls": 1,
+          "result": {
+            "status": "Accepted",
+            "valueHash": "sha256:080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22"
+          },
+          "rootValidations": 1,
+          "transport": []
+        },
+        "compare": {
+          "journal": {
+            "count": 1,
+            "firstLine": 192
+          },
+          "launchAttempts": 0,
+          "launchedProcesses": 0,
+          "originalPythonCalls": 1,
+          "result": {
+            "status": "Accepted",
+            "valueHash": "sha256:080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22"
+          },
+          "rootValidations": 1,
+          "transport": []
+        },
+        "native": {
+          "journal": null,
+          "launchAttempts": 0,
+          "launchedProcesses": 0,
+          "originalPythonCalls": 0,
+          "result": {
+            "code": "IdentityMismatch",
+            "detail": "evidence/bootstrap/w8.2/worker SHA-256",
+            "status": "ProviderError"
+          },
+          "rootValidations": 0,
+          "transport": []
+        }
+      }
+    },
+    {
+      "case": "wrong-manifest",
+      "faultSource": "modified fixture in private checkout of registration and qualified artifacts",
+      "modes": {
+        "bootstrap": {
+          "journal": null,
+          "launchAttempts": 0,
+          "launchedProcesses": 0,
+          "originalPythonCalls": 1,
+          "result": {
+            "status": "Accepted",
+            "valueHash": "sha256:080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22"
+          },
+          "rootValidations": 1,
+          "transport": []
+        },
+        "compare": {
+          "journal": {
+            "count": 1,
+            "firstLine": 193
+          },
+          "launchAttempts": 0,
+          "launchedProcesses": 0,
+          "originalPythonCalls": 1,
+          "result": {
+            "status": "Accepted",
+            "valueHash": "sha256:080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22"
+          },
+          "rootValidations": 1,
+          "transport": []
+        },
+        "native": {
+          "journal": null,
+          "launchAttempts": 0,
+          "launchedProcesses": 0,
+          "originalPythonCalls": 0,
+          "result": {
+            "code": "IdentityMismatch",
+            "detail": "migration.ComponentID",
+            "status": "ProviderError"
+          },
+          "rootValidations": 0,
+          "transport": []
+        }
+      }
+    },
+    {
+      "case": "wrong-validation-id",
+      "faultSource": "modified fixture in private checkout of registration and qualified artifacts",
+      "modes": {
+        "bootstrap": {
+          "journal": null,
+          "launchAttempts": 0,
+          "launchedProcesses": 0,
+          "originalPythonCalls": 1,
+          "result": {
+            "status": "Accepted",
+            "valueHash": "sha256:080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22"
+          },
+          "rootValidations": 1,
+          "transport": []
+        },
+        "compare": {
+          "journal": {
+            "count": 1,
+            "firstLine": 194
+          },
+          "launchAttempts": 0,
+          "launchedProcesses": 0,
+          "originalPythonCalls": 1,
+          "result": {
+            "status": "Accepted",
+            "valueHash": "sha256:080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22"
+          },
+          "rootValidations": 1,
+          "transport": []
+        },
+        "native": {
+          "journal": null,
+          "launchAttempts": 0,
+          "launchedProcesses": 0,
+          "originalPythonCalls": 0,
+          "result": {
+            "code": "IdentityMismatch",
+            "detail": "migration.component.ValidationID",
+            "status": "ProviderError"
+          },
+          "rootValidations": 0,
+          "transport": []
+        }
+      }
+    },
+    {
+      "case": "wrong-protocol",
+      "faultSource": "modified fixture in private checkout of registration and qualified artifacts",
+      "modes": {
+        "bootstrap": {
+          "journal": null,
+          "launchAttempts": 0,
+          "launchedProcesses": 0,
+          "originalPythonCalls": 1,
+          "result": {
+            "status": "Accepted",
+            "valueHash": "sha256:080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22"
+          },
+          "rootValidations": 1,
+          "transport": []
+        },
+        "compare": {
+          "journal": {
+            "count": 1,
+            "firstLine": 195
+          },
+          "launchAttempts": 0,
+          "launchedProcesses": 0,
+          "originalPythonCalls": 1,
+          "result": {
+            "status": "Accepted",
+            "valueHash": "sha256:080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22"
+          },
+          "rootValidations": 1,
+          "transport": []
+        },
+        "native": {
+          "journal": null,
+          "launchAttempts": 0,
+          "launchedProcesses": 0,
+          "originalPythonCalls": 0,
+          "result": {
+            "code": "IdentityMismatch",
+            "detail": "migration.component.nativeBuild",
+            "status": "ProviderError"
+          },
+          "rootValidations": 0,
+          "transport": []
+        }
+      }
+    },
+    {
+      "case": "start-failure",
+      "faultSource": "nonexistent executable supplied at transport seam",
+      "modes": {
+        "bootstrap": {
+          "journal": null,
+          "launchAttempts": 0,
+          "launchedProcesses": 0,
+          "originalPythonCalls": 1,
+          "result": {
+            "status": "Accepted",
+            "valueHash": "sha256:080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22"
+          },
+          "rootValidations": 1,
+          "transport": []
+        },
+        "compare": {
+          "journal": {
+            "count": 1,
+            "firstLine": 196
+          },
+          "launchAttempts": 1,
+          "launchedProcesses": 0,
+          "originalPythonCalls": 1,
+          "result": {
+            "status": "Accepted",
+            "valueHash": "sha256:080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22"
+          },
+          "rootValidations": 1,
+          "transport": [
+            {
+              "elapsedNs": 1439395,
+              "exitCode": null,
+              "reason": "TransportFailure",
+              "responseHex": "",
+              "signal": null,
+              "status": "Unknown",
+              "stderrBytes": 0,
+              "value": null
+            }
+          ]
+        },
+        "native": {
+          "journal": null,
+          "launchAttempts": 1,
+          "launchedProcesses": 0,
+          "originalPythonCalls": 0,
+          "result": {
+            "code": "TransportFailure",
+            "detail": "TransportFailure",
+            "status": "ProviderError"
+          },
+          "rootValidations": 0,
+          "transport": [
+            {
+              "elapsedNs": 1329833,
+              "exitCode": null,
+              "reason": "TransportFailure",
+              "responseHex": "",
+              "signal": null,
+              "status": "Unknown",
+              "stderrBytes": 0,
+              "value": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "short",
+      "faultSource": "controlled child in bounded host transport",
+      "modes": {
+        "bootstrap": {
+          "journal": null,
+          "launchAttempts": 0,
+          "launchedProcesses": 0,
+          "originalPythonCalls": 1,
+          "result": {
+            "status": "Accepted",
+            "valueHash": "sha256:080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22"
+          },
+          "rootValidations": 1,
+          "transport": []
+        },
+        "compare": {
+          "journal": {
+            "count": 1,
+            "firstLine": 197
+          },
+          "launchAttempts": 1,
+          "launchedProcesses": 1,
+          "originalPythonCalls": 1,
+          "result": {
+            "status": "Accepted",
+            "valueHash": "sha256:080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22"
+          },
+          "rootValidations": 1,
+          "transport": [
+            {
+              "elapsedNs": 760249373,
+              "exitCode": 0,
+              "reason": "TruncatedOutput",
+              "responseHex": "4138525301010000010000",
+              "signal": null,
+              "status": "ProtocolError",
+              "stderrBytes": 0,
+              "value": null
+            }
+          ]
+        },
+        "native": {
+          "journal": null,
+          "launchAttempts": 1,
+          "launchedProcesses": 1,
+          "originalPythonCalls": 0,
+          "result": {
+            "code": "ProtocolError",
+            "detail": "TruncatedOutput",
+            "status": "ProviderError"
+          },
+          "rootValidations": 0,
+          "transport": [
+            {
+              "elapsedNs": 828637178,
+              "exitCode": 0,
+              "reason": "TruncatedOutput",
+              "responseHex": "4138525301010000010000",
+              "signal": null,
+              "status": "ProtocolError",
+              "stderrBytes": 0,
+              "value": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "extra",
+      "faultSource": "controlled child in bounded host transport",
+      "modes": {
+        "bootstrap": {
+          "journal": null,
+          "launchAttempts": 0,
+          "launchedProcesses": 0,
+          "originalPythonCalls": 1,
+          "result": {
+            "status": "Accepted",
+            "valueHash": "sha256:080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22"
+          },
+          "rootValidations": 1,
+          "transport": []
+        },
+        "compare": {
+          "journal": {
+            "count": 1,
+            "firstLine": 198
+          },
+          "launchAttempts": 1,
+          "launchedProcesses": 1,
+          "originalPythonCalls": 1,
+          "result": {
+            "status": "Accepted",
+            "valueHash": "sha256:080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22"
+          },
+          "rootValidations": 1,
+          "transport": [
+            {
+              "elapsedNs": 750377422,
+              "exitCode": null,
+              "reason": "InvalidFrame",
+              "responseHex": "41385253010100000100000078",
+              "signal": 9,
+              "status": "ProtocolError",
+              "stderrBytes": 0,
+              "value": null
+            }
+          ]
+        },
+        "native": {
+          "journal": null,
+          "launchAttempts": 1,
+          "launchedProcesses": 1,
+          "originalPythonCalls": 0,
+          "result": {
+            "code": "ProtocolError",
+            "detail": "InvalidFrame",
+            "status": "ProviderError"
+          },
+          "rootValidations": 0,
+          "transport": [
+            {
+              "elapsedNs": 670220310,
+              "exitCode": null,
+              "reason": "InvalidFrame",
+              "responseHex": "41385253010100000100000078",
+              "signal": 9,
+              "status": "ProtocolError",
+              "stderrBytes": 0,
+              "value": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "tag",
+      "faultSource": "controlled child in bounded host transport",
+      "modes": {
+        "bootstrap": {
+          "journal": null,
+          "launchAttempts": 0,
+          "launchedProcesses": 0,
+          "originalPythonCalls": 1,
+          "result": {
+            "status": "Accepted",
+            "valueHash": "sha256:080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22"
+          },
+          "rootValidations": 1,
+          "transport": []
+        },
+        "compare": {
+          "journal": {
+            "count": 1,
+            "firstLine": 199
+          },
+          "launchAttempts": 1,
+          "launchedProcesses": 1,
+          "originalPythonCalls": 1,
+          "result": {
+            "status": "Accepted",
+            "valueHash": "sha256:080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22"
+          },
+          "rootValidations": 1,
+          "transport": [
+            {
+              "elapsedNs": 868816913,
+              "exitCode": 0,
+              "reason": "InvalidFrame",
+              "responseHex": "413852530101020001000000",
+              "signal": null,
+              "status": "ProtocolError",
+              "stderrBytes": 0,
+              "value": null
+            }
+          ]
+        },
+        "native": {
+          "journal": null,
+          "launchAttempts": 1,
+          "launchedProcesses": 1,
+          "originalPythonCalls": 0,
+          "result": {
+            "code": "ProtocolError",
+            "detail": "InvalidFrame",
+            "status": "ProviderError"
+          },
+          "rootValidations": 0,
+          "transport": [
+            {
+              "elapsedNs": 823002783,
+              "exitCode": 0,
+              "reason": "InvalidFrame",
+              "responseHex": "413852530101020001000000",
+              "signal": null,
+              "status": "ProtocolError",
+              "stderrBytes": 0,
+              "value": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "timeout",
+      "faultSource": "controlled child in bounded host transport",
+      "modes": {
+        "bootstrap": {
+          "journal": null,
+          "launchAttempts": 0,
+          "launchedProcesses": 0,
+          "originalPythonCalls": 1,
+          "result": {
+            "status": "Accepted",
+            "valueHash": "sha256:080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22"
+          },
+          "rootValidations": 1,
+          "transport": []
+        },
+        "compare": {
+          "journal": {
+            "count": 1,
+            "firstLine": 200
+          },
+          "launchAttempts": 1,
+          "launchedProcesses": 1,
+          "originalPythonCalls": 1,
+          "result": {
+            "status": "Accepted",
+            "valueHash": "sha256:080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22"
+          },
+          "rootValidations": 1,
+          "transport": [
+            {
+              "elapsedNs": 5008536052,
+              "exitCode": null,
+              "reason": "Timeout",
+              "responseHex": "",
+              "signal": 9,
+              "status": "Unknown",
+              "stderrBytes": 0,
+              "value": null
+            }
+          ]
+        },
+        "native": {
+          "journal": null,
+          "launchAttempts": 1,
+          "launchedProcesses": 1,
+          "originalPythonCalls": 0,
+          "result": {
+            "code": "Timeout",
+            "detail": "Timeout",
+            "status": "ProviderError"
+          },
+          "rootValidations": 0,
+          "transport": [
+            {
+              "elapsedNs": 5007491273,
+              "exitCode": null,
+              "reason": "Timeout",
+              "responseHex": "",
+              "signal": 9,
+              "status": "Unknown",
+              "stderrBytes": 0,
+              "value": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "signal",
+      "faultSource": "controlled child in bounded host transport",
+      "modes": {
+        "bootstrap": {
+          "journal": null,
+          "launchAttempts": 0,
+          "launchedProcesses": 0,
+          "originalPythonCalls": 1,
+          "result": {
+            "status": "Accepted",
+            "valueHash": "sha256:080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22"
+          },
+          "rootValidations": 1,
+          "transport": []
+        },
+        "compare": {
+          "journal": {
+            "count": 1,
+            "firstLine": 201
+          },
+          "launchAttempts": 1,
+          "launchedProcesses": 1,
+          "originalPythonCalls": 1,
+          "result": {
+            "status": "Accepted",
+            "valueHash": "sha256:080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22"
+          },
+          "rootValidations": 1,
+          "transport": [
+            {
+              "elapsedNs": 1052961446,
+              "exitCode": null,
+              "reason": "WorkerFailure",
+              "responseHex": "",
+              "signal": 15,
+              "status": "Unknown",
+              "stderrBytes": 0,
+              "value": null
+            }
+          ]
+        },
+        "native": {
+          "journal": null,
+          "launchAttempts": 1,
+          "launchedProcesses": 1,
+          "originalPythonCalls": 0,
+          "result": {
+            "code": "WorkerFailure",
+            "detail": "WorkerFailure",
+            "status": "ProviderError"
+          },
+          "rootValidations": 0,
+          "transport": [
+            {
+              "elapsedNs": 882945593,
+              "exitCode": null,
+              "reason": "WorkerFailure",
+              "responseHex": "",
+              "signal": 15,
+              "status": "Unknown",
+              "stderrBytes": 0,
+              "value": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "sigpipe",
+      "faultSource": "qualified sealed ELF with test-controlled output descriptor",
+      "modes": {
+        "bootstrap": {
+          "journal": null,
+          "launchAttempts": 0,
+          "launchedProcesses": 0,
+          "originalPythonCalls": 1,
+          "result": {
+            "status": "Accepted",
+            "valueHash": "sha256:080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22"
+          },
+          "rootValidations": 1,
+          "transport": []
+        },
+        "compare": {
+          "journal": {
+            "count": 1,
+            "firstLine": 202
+          },
+          "launchAttempts": 1,
+          "launchedProcesses": 1,
+          "originalPythonCalls": 1,
+          "result": {
+            "status": "Accepted",
+            "valueHash": "sha256:080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22"
+          },
+          "rootValidations": 1,
+          "transport": [
+            {
+              "elapsedNs": 1032276227,
+              "exitCode": null,
+              "reason": "WorkerFailure",
+              "responseHex": "",
+              "signal": 13,
+              "status": "Unknown",
+              "stderrBytes": 0,
+              "value": null
+            }
+          ]
+        },
+        "native": {
+          "journal": null,
+          "launchAttempts": 1,
+          "launchedProcesses": 1,
+          "originalPythonCalls": 0,
+          "result": {
+            "code": "WorkerFailure",
+            "detail": "WorkerFailure",
+            "status": "ProviderError"
+          },
+          "rootValidations": 0,
+          "transport": [
+            {
+              "elapsedNs": 1502775728,
+              "exitCode": null,
+              "reason": "WorkerFailure",
+              "responseHex": "",
+              "signal": 13,
+              "status": "Unknown",
+              "stderrBytes": 0,
+              "value": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "closed-stdin",
+      "faultSource": "controlled child in bounded host transport",
+      "modes": {
+        "bootstrap": {
+          "journal": null,
+          "launchAttempts": 0,
+          "launchedProcesses": 0,
+          "originalPythonCalls": 1,
+          "result": {
+            "status": "Accepted",
+            "valueHash": "sha256:080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22"
+          },
+          "rootValidations": 1,
+          "transport": []
+        },
+        "compare": {
+          "journal": {
+            "count": 1,
+            "firstLine": 203
+          },
+          "launchAttempts": 1,
+          "launchedProcesses": 1,
+          "originalPythonCalls": 1,
+          "result": {
+            "status": "Accepted",
+            "valueHash": "sha256:080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22"
+          },
+          "rootValidations": 1,
+          "transport": [
+            {
+              "elapsedNs": 867966214,
+              "exitCode": null,
+              "reason": "TransportFailure",
+              "responseHex": "",
+              "signal": 9,
+              "status": "Unknown",
+              "stderrBytes": 0,
+              "value": null
+            }
+          ]
+        },
+        "native": {
+          "journal": null,
+          "launchAttempts": 1,
+          "launchedProcesses": 1,
+          "originalPythonCalls": 0,
+          "result": {
+            "code": "TransportFailure",
+            "detail": "TransportFailure",
+            "status": "ProviderError"
+          },
+          "rootValidations": 0,
+          "transport": [
+            {
+              "elapsedNs": 983009613,
+              "exitCode": null,
+              "reason": "TransportFailure",
+              "responseHex": "",
+              "signal": 9,
+              "status": "Unknown",
+              "stderrBytes": 0,
+              "value": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "stdout-error",
+      "faultSource": "qualified sealed ELF with test-controlled output descriptor",
+      "modes": {
+        "bootstrap": {
+          "journal": null,
+          "launchAttempts": 0,
+          "launchedProcesses": 0,
+          "originalPythonCalls": 1,
+          "result": {
+            "status": "Accepted",
+            "valueHash": "sha256:080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22"
+          },
+          "rootValidations": 1,
+          "transport": []
+        },
+        "compare": {
+          "journal": {
+            "count": 1,
+            "firstLine": 204
+          },
+          "launchAttempts": 1,
+          "launchedProcesses": 1,
+          "originalPythonCalls": 1,
+          "result": {
+            "status": "Accepted",
+            "valueHash": "sha256:080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22"
+          },
+          "rootValidations": 1,
+          "transport": [
+            {
+              "elapsedNs": 1524171995,
+              "exitCode": 70,
+              "reason": "WorkerFailure",
+              "responseHex": "",
+              "signal": null,
+              "status": "Unknown",
+              "stderrBytes": 0,
+              "value": null
+            }
+          ]
+        },
+        "native": {
+          "journal": null,
+          "launchAttempts": 1,
+          "launchedProcesses": 1,
+          "originalPythonCalls": 0,
+          "result": {
+            "code": "WorkerFailure",
+            "detail": "WorkerFailure",
+            "status": "ProviderError"
+          },
+          "rootValidations": 0,
+          "transport": [
+            {
+              "elapsedNs": 978293756,
+              "exitCode": 70,
+              "reason": "WorkerFailure",
+              "responseHex": "",
+              "signal": null,
+              "status": "Unknown",
+              "stderrBytes": 0,
+              "value": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "stderr-overflow",
+      "faultSource": "controlled child in bounded host transport",
+      "modes": {
+        "bootstrap": {
+          "journal": null,
+          "launchAttempts": 0,
+          "launchedProcesses": 0,
+          "originalPythonCalls": 1,
+          "result": {
+            "status": "Accepted",
+            "valueHash": "sha256:080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22"
+          },
+          "rootValidations": 1,
+          "transport": []
+        },
+        "compare": {
+          "journal": {
+            "count": 1,
+            "firstLine": 205
+          },
+          "launchAttempts": 1,
+          "launchedProcesses": 1,
+          "originalPythonCalls": 1,
+          "result": {
+            "status": "Accepted",
+            "valueHash": "sha256:080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22"
+          },
+          "rootValidations": 1,
+          "transport": [
+            {
+              "elapsedNs": 858569403,
+              "exitCode": null,
+              "reason": "ResourceLimitExceeded",
+              "responseHex": "",
+              "signal": 9,
+              "status": "Unknown",
+              "stderrBytes": 4096,
+              "value": null
+            }
+          ]
+        },
+        "native": {
+          "journal": null,
+          "launchAttempts": 1,
+          "launchedProcesses": 1,
+          "originalPythonCalls": 0,
+          "result": {
+            "code": "ResourceLimitExceeded",
+            "detail": "ResourceLimitExceeded",
+            "status": "ProviderError"
+          },
+          "rootValidations": 0,
+          "transport": [
+            {
+              "elapsedNs": 1284305491,
+              "exitCode": null,
+              "reason": "ResourceLimitExceeded",
+              "responseHex": "",
+              "signal": 9,
+              "status": "Unknown",
+              "stderrBytes": 4096,
+              "value": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "cpu-limit",
+      "faultSource": "controlled child in bounded host transport",
+      "modes": {
+        "bootstrap": {
+          "journal": null,
+          "launchAttempts": 0,
+          "launchedProcesses": 0,
+          "originalPythonCalls": 1,
+          "result": {
+            "status": "Accepted",
+            "valueHash": "sha256:080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22"
+          },
+          "rootValidations": 1,
+          "transport": []
+        },
+        "compare": {
+          "journal": {
+            "count": 1,
+            "firstLine": 206
+          },
+          "launchAttempts": 1,
+          "launchedProcesses": 1,
+          "originalPythonCalls": 1,
+          "result": {
+            "status": "Accepted",
+            "valueHash": "sha256:080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22"
+          },
+          "rootValidations": 1,
+          "transport": [
+            {
+              "elapsedNs": 1520807136,
+              "exitCode": null,
+              "reason": "ResourceLimitExceeded",
+              "responseHex": "",
+              "signal": 24,
+              "status": "Unknown",
+              "stderrBytes": 0,
+              "value": null
+            }
+          ]
+        },
+        "native": {
+          "journal": null,
+          "launchAttempts": 1,
+          "launchedProcesses": 1,
+          "originalPythonCalls": 0,
+          "result": {
+            "code": "ResourceLimitExceeded",
+            "detail": "ResourceLimitExceeded",
+            "status": "ProviderError"
+          },
+          "rootValidations": 0,
+          "transport": [
+            {
+              "elapsedNs": 1524355359,
+              "exitCode": null,
+              "reason": "ResourceLimitExceeded",
+              "responseHex": "",
+              "signal": 24,
+              "status": "Unknown",
+              "stderrBytes": 0,
+              "value": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "different-value",
+      "faultSource": "controlled child in bounded host transport",
+      "modes": {
+        "bootstrap": {
+          "journal": null,
+          "launchAttempts": 0,
+          "launchedProcesses": 0,
+          "originalPythonCalls": 1,
+          "result": {
+            "status": "Accepted",
+            "valueHash": "sha256:080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22"
+          },
+          "rootValidations": 1,
+          "transport": []
+        },
+        "compare": {
+          "journal": {
+            "count": 1,
+            "firstLine": 207
+          },
+          "launchAttempts": 1,
+          "launchedProcesses": 1,
+          "originalPythonCalls": 1,
+          "result": {
+            "status": "Accepted",
+            "valueHash": "sha256:080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22"
+          },
+          "rootValidations": 1,
+          "transport": [
+            {
+              "elapsedNs": 1710417858,
+              "exitCode": 0,
+              "reason": null,
+              "responseHex": "413852530101000002000000",
+              "signal": null,
+              "status": "Ok",
+              "stderrBytes": 0,
+              "value": 2
+            }
+          ]
+        },
+        "native": {
+          "journal": null,
+          "launchAttempts": 1,
+          "launchedProcesses": 1,
+          "originalPythonCalls": 0,
+          "result": {
+            "status": "Accepted",
+            "valueHash": "sha256:038966de9f6b9a901b20b4c6ca8b2a46009feebe031babc842d43690c0bc222b"
+          },
+          "rootValidations": 1,
+          "transport": [
+            {
+              "elapsedNs": 1341146662,
+              "exitCode": 0,
+              "reason": null,
+              "responseHex": "413852530101000002000000",
+              "signal": null,
+              "status": "Ok",
+              "stderrBytes": 0,
+              "value": 2
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "format": "AURA.W8.4.IntegrationTrials/1",
+  "oracle": "W8.3 Decimal numeric_oracle plus archived W1 decoder values and complete diagnostics",
+  "sealedImage": {
+    "callsAfterReplacement": [
+      {
+        "executedHash": "sha256:a3d99d93ee45e6cbadde751c5f22cbd9c65de015a6845b75088ec9817fb28284",
+        "response": "413852530101000001000000",
+        "sealBits": 15
+      },
+      {
+        "executedHash": "sha256:a3d99d93ee45e6cbadde751c5f22cbd9c65de015a6845b75088ec9817fb28284",
+        "response": "413852530101000002000000",
+        "sealBits": 15
+      }
+    ],
+    "nextScope": {
+      "code": "IdentityMismatch",
+      "detail": "evidence/bootstrap/w8.2/worker SHA-256",
+      "status": "ProviderError"
+    },
+    "nextScopeLaunchAttempts": 0,
+    "qualifiedImage": "sha256:a3d99d93ee45e6cbadde751c5f22cbd9c65de015a6845b75088ec9817fb28284",
+    "replacementHash": "sha256:8fdcb4d646bc03be5ed1ab6a9a4c534fb9c407ffb48d8ea8d1bfaf80659dcbe1"
+  },
+  "sources": {
+    "evidence/bootstrap/w8.2-component.json": "sha256:2fc92d17ccbf6497c98432419afe04b32f568579d6b7c6c611dcb1bb49b1c1b4",
+    "evidence/bootstrap/w8.2/worker": "sha256:a3d99d93ee45e6cbadde751c5f22cbd9c65de015a6845b75088ec9817fb28284",
+    "evidence/bootstrap/w8.3/protocol.json": "sha256:6745bfb4979897fc360ab6440e37f2253ca610a96a6311671fd3f55e5db68533",
+    "evidence/bootstrap/w8.3/validation.json": "sha256:d7477af75cf83d70b0b8f96600ebcee09aea392023747e2483003db0b49d028e",
+    "fixtures/migration/cj1-uint-token-w8.4.json": "sha256:c5b3f6c18d38d118e3a607da83ca3adf77303020e739dbc5403593bfadf45e1f",
+    "native/cj1/decoder.py": "sha256:d5a821bb78d7fb9dd7c0356cedaf93bb054ff0dbb52136f35185b9f9f38fb978",
+    "native/cj1/host.py": "sha256:7efdbbcf0f09a143961936cc60b53a29c3ddd3aec418097d7021fd8d0891e377",
+    "native/cj1/provider.py": "sha256:bbd2518eb0c32649981380292167255887384f3e7ccdc2db1c4487ee26262dc6",
+    "native/cj1/qualified.py": "sha256:ea54a856b4ef3461f42e376ff2ae1ef8805f374efc2c1d19381ac3a01ed5aed8",
+    "tests/cj1.py": "sha256:b32be96a0e4425958c57cf7bd94cb9c18af54559f75d203b0ec54b0b842b19e9",
+    "tests/integration_cj1_trials.py": "sha256:a35a037db4c02ca5cfe0cca5238186219c325ffdaac767623eacd32f96dd7d50",
+    "tests/migration_contract.py": "sha256:32bad6958e4f06c31cd9e39c91e90a6ddcc574fb7c94cea16b6f26a97ffb5b57",
+    "tests/native_cj1.py": "sha256:5b2c356c75519cb2ddea69cd24b7a12292d179f46b446b806390f110b605a66d",
+    "w1/wire.py": "sha256:2b945db49db3deb325db29294763ab7d652273f3c107108215fad8ca6914a116"
+  },
+  "status": "Accepted"
+}
