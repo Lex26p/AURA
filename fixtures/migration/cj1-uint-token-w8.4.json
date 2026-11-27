@@ -1,0 +1,25 @@
+{
+  "format": "AURA.W8.4.DecoderFixtures/1",
+  "historicalDocuments": "evidence/bootstrap/w8.3/protocol.json",
+  "documents": [
+    {"case": "one-max", "json": "4294967295", "tokens": ["4294967295"]},
+    {"case": "duplicate-token-values", "json": "[1,1,16909060]", "tokens": ["1","1","16909060"]},
+    {"case": "many-integers", "rangeCount": 128},
+    {"case": "large-document", "stringCount": 4, "stringLength": 32768},
+    {"case": "zero-tokens", "json": "{\"values\":[true,false,null,\"4294967295\"]}", "tokens": []},
+    {"case": "early-failure", "json": "[4294967296,1,2,3]", "tokens": ["4294967296"], "error": "IntegerRange"},
+    {"case": "late-failure", "json": "[1,2,3,4294967296]", "tokens": ["1","2","3","4294967296"], "error": "IntegerRange"}
+  ],
+  "faultInput": "[1]",
+  "pythonRejectionControl": "[4294967296]",
+  "faults": [
+    ["missing-elf", "TransportFailure"], ["substituted-elf", "IdentityMismatch"],
+    ["wrong-manifest", "IdentityMismatch"], ["wrong-validation-id", "IdentityMismatch"],
+    ["wrong-protocol", "IdentityMismatch"], ["start-failure", "TransportFailure"],
+    ["short", "ProtocolError"], ["extra", "ProtocolError"], ["tag", "ProtocolError"],
+    ["timeout", "Timeout"], ["signal", "WorkerFailure"], ["sigpipe", "WorkerFailure"],
+    ["closed-stdin", "TransportFailure"], ["stdout-error", "WorkerFailure"],
+    ["stderr-overflow", "ResourceLimitExceeded"], ["cpu-limit", "ResourceLimitExceeded"],
+    ["different-value", "Ok"]
+  ]
+}

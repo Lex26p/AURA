@@ -1,2 +1,10 @@
 #!/bin/sh
+for option in "$@"; do
+    case "$option" in
+        --cj1-*|--help|-h)
+            root=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+            PYTHONPATH="$root${PYTHONPATH:+:$PYTHONPATH}" exec python3 -B -m native.cj1.config "$@"
+            ;;
+    esac
+done
 exec sh "$(dirname "$0")/w7/aura" "$@"
