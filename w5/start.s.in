@@ -1,0 +1,17 @@
+.intel_syntax noprefix
+.section .text.start,"ax",@progbits
+.globl _start
+.type _start,@function
+.globl aura_build_@BUILD@
+.hidden aura_build_@BUILD@
+aura_build_@BUILD@:
+_start:
+    xor ebp, ebp
+    and rsp, -16
+    cld
+    call @ENTRY@
+    movzx edi, al
+    mov eax, 60
+    syscall
+.size _start, .-_start
+.section .note.GNU-stack,"",@progbits

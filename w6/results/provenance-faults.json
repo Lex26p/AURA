@@ -1,0 +1,514 @@
+{
+  "status": "Accepted",
+  "failed": [],
+  "cases": [
+    {
+      "case": "valid ELF",
+      "expected": "Accepted",
+      "status": "Accepted",
+      "code": null,
+      "checked": [
+        "frontend",
+        "sir",
+        "oir",
+        "mir",
+        "assembly",
+        "object",
+        "elf"
+      ],
+      "scope": "elf",
+      "selected": "manifest",
+      "artifactHash": "sha256:fd513c4be77012e052cddcf50acdb4a0eb7853512d8c083877d4914b24c16445",
+      "sourceRevision": "sha256:d0f7e58c8773c327d94217102dfc340f15562e9b14b7fbe164fa2ce4f7f06ec7",
+      "manifestSHA256": "sha256:c02d7baa3057306164a770ed65f72685a9665a8fbfb2204cee085405751f2452",
+      "ELFPresent": true
+    },
+    {
+      "case": "producer link entry",
+      "expected": "Rejected",
+      "status": "Rejected",
+      "code": "LinkClaim",
+      "checked": [
+        "frontend",
+        "sir",
+        "oir",
+        "mir",
+        "assembly",
+        "object"
+      ],
+      "scope": "elf",
+      "selected": "manifest",
+      "artifactHash": "sha256:fd513c4be77012e052cddcf50acdb4a0eb7853512d8c083877d4914b24c16445",
+      "sourceRevision": "sha256:d0f7e58c8773c327d94217102dfc340f15562e9b14b7fbe164fa2ce4f7f06ec7",
+      "manifestSHA256": "sha256:26e1b03b05c63fa9c0ab8e8b82448e624d3cc5d4576f62de2fba7b339c9677b7",
+      "ELFPresent": true
+    },
+    {
+      "case": "producer relocation detail",
+      "expected": "Rejected",
+      "status": "Rejected",
+      "code": "LinkClaim",
+      "checked": [
+        "frontend",
+        "sir",
+        "oir",
+        "mir",
+        "assembly",
+        "object"
+      ],
+      "scope": "elf",
+      "selected": "manifest",
+      "artifactHash": "sha256:fd513c4be77012e052cddcf50acdb4a0eb7853512d8c083877d4914b24c16445",
+      "sourceRevision": "sha256:d0f7e58c8773c327d94217102dfc340f15562e9b14b7fbe164fa2ce4f7f06ec7",
+      "manifestSHA256": "sha256:6d1d9ca6865e91a15777c97bef1c0c012807dd0b4330925cdd5e9e19713b279a",
+      "ELFPresent": true
+    },
+    {
+      "case": "producer symbol extent",
+      "expected": "Rejected",
+      "status": "Rejected",
+      "code": "SymbolClaim",
+      "checked": [
+        "frontend",
+        "sir",
+        "oir",
+        "mir",
+        "assembly",
+        "object"
+      ],
+      "scope": "elf",
+      "selected": "manifest",
+      "artifactHash": "sha256:fd513c4be77012e052cddcf50acdb4a0eb7853512d8c083877d4914b24c16445",
+      "sourceRevision": "sha256:d0f7e58c8773c327d94217102dfc340f15562e9b14b7fbe164fa2ce4f7f06ec7",
+      "manifestSHA256": "sha256:7650d29727d6a972778b534f7b5c2ca466efdde46cc358310c7228d74c5115fd",
+      "ELFPresent": true
+    },
+    {
+      "case": "producer W4 text digest",
+      "expected": "Rejected",
+      "status": "Rejected",
+      "code": "ObjectTextClaim",
+      "checked": [
+        "frontend",
+        "sir",
+        "oir",
+        "mir",
+        "assembly",
+        "object"
+      ],
+      "scope": "elf",
+      "selected": "manifest",
+      "artifactHash": "sha256:fd513c4be77012e052cddcf50acdb4a0eb7853512d8c083877d4914b24c16445",
+      "sourceRevision": "sha256:d0f7e58c8773c327d94217102dfc340f15562e9b14b7fbe164fa2ce4f7f06ec7",
+      "manifestSHA256": "sha256:d8133119b44b69e7cbe16967408c04643659fbfce2262e023fd0fa652de96e0a",
+      "ELFPresent": true
+    },
+    {
+      "case": "producer verdict",
+      "expected": "Rejected",
+      "status": "Rejected",
+      "code": "ProducerStageClaims",
+      "checked": [
+        "frontend",
+        "sir",
+        "oir",
+        "mir",
+        "assembly",
+        "object"
+      ],
+      "scope": "elf",
+      "selected": "manifest",
+      "artifactHash": "sha256:fd513c4be77012e052cddcf50acdb4a0eb7853512d8c083877d4914b24c16445",
+      "sourceRevision": "sha256:d0f7e58c8773c327d94217102dfc340f15562e9b14b7fbe164fa2ce4f7f06ec7",
+      "manifestSHA256": "sha256:80aa3560b8f00338bee5be75ecf40b48934b44d4e191517f52145115684fc723",
+      "ELFPresent": true
+    },
+    {
+      "case": "producer unit owner",
+      "expected": "Rejected",
+      "status": "Rejected",
+      "code": "MachineObjectSet",
+      "checked": [
+        "frontend",
+        "sir",
+        "oir",
+        "mir",
+        "assembly"
+      ],
+      "scope": "elf",
+      "selected": "manifest",
+      "artifactHash": "sha256:fd513c4be77012e052cddcf50acdb4a0eb7853512d8c083877d4914b24c16445",
+      "sourceRevision": "sha256:d0f7e58c8773c327d94217102dfc340f15562e9b14b7fbe164fa2ce4f7f06ec7",
+      "manifestSHA256": "sha256:b0d308f46ac3c2b8c355429fac940c7bd1013494c659a76b37777c5fc5a823ae",
+      "ELFPresent": true
+    },
+    {
+      "case": "historical W5 tool identity",
+      "expected": "Rejected",
+      "status": "Rejected",
+      "code": "ProfileMismatch",
+      "checked": [],
+      "scope": "elf",
+      "selected": "manifest",
+      "artifactHash": "sha256:fd513c4be77012e052cddcf50acdb4a0eb7853512d8c083877d4914b24c16445",
+      "sourceRevision": "sha256:d0f7e58c8773c327d94217102dfc340f15562e9b14b7fbe164fa2ce4f7f06ec7",
+      "manifestSHA256": "sha256:2e9b7021cf874dd909e7b6893a7f08e7403dec9332c3d5ffedc923f8f9edc1c0",
+      "ELFPresent": true
+    },
+    {
+      "case": "independently selected other source",
+      "expected": "Rejected",
+      "status": "Rejected",
+      "code": "SelectedRevision",
+      "checked": [],
+      "scope": "mir",
+      "selected": "module.mir",
+      "artifactHash": null,
+      "sourceRevision": "sha256:d0f7e58c8773c327d94217102dfc340f15562e9b14b7fbe164fa2ce4f7f06ec7",
+      "manifestSHA256": "sha256:c02d7baa3057306164a770ed65f72685a9665a8fbfb2204cee085405751f2452",
+      "ELFPresent": false
+    },
+    {
+      "case": "source-linked early profile",
+      "expected": "Rejected",
+      "status": "Rejected",
+      "code": "ProfileMismatch",
+      "checked": [],
+      "scope": "mir",
+      "selected": "module.mir",
+      "artifactHash": null,
+      "sourceRevision": "sha256:d0f7e58c8773c327d94217102dfc340f15562e9b14b7fbe164fa2ce4f7f06ec7",
+      "manifestSHA256": "sha256:8faa7710f29fa6bafba0110686c6a7acd17d237e8fa0652fa5e99104a1a7d64e",
+      "ELFPresent": false
+    },
+    {
+      "case": "raw source-closure MIR prefix; no ELF",
+      "expected": "Accepted",
+      "status": "Accepted",
+      "code": null,
+      "checked": [
+        "frontend",
+        "sir",
+        "oir",
+        "mir"
+      ],
+      "scope": "mir",
+      "selected": "module.mir",
+      "artifactHash": null,
+      "sourceRevision": "sha256:d0f7e58c8773c327d94217102dfc340f15562e9b14b7fbe164fa2ce4f7f06ec7",
+      "manifestSHA256": "sha256:c02d7baa3057306164a770ed65f72685a9665a8fbfb2204cee085405751f2452",
+      "ELFPresent": false
+    },
+    {
+      "case": "wrong artifact stage",
+      "expected": "Rejected",
+      "status": "Rejected",
+      "code": "WrongStageInput",
+      "checked": [],
+      "scope": "mir",
+      "selected": "module.oir",
+      "artifactHash": null,
+      "sourceRevision": "sha256:d0f7e58c8773c327d94217102dfc340f15562e9b14b7fbe164fa2ce4f7f06ec7",
+      "manifestSHA256": "sha256:c02d7baa3057306164a770ed65f72685a9665a8fbfb2204cee085405751f2452",
+      "ELFPresent": false
+    },
+    {
+      "case": "nonexistent neighboring MIR",
+      "expected": "Rejected",
+      "status": "Rejected",
+      "code": "WrongStageInput",
+      "checked": [],
+      "scope": "mir",
+      "selected": "unrelated.mir",
+      "artifactHash": null,
+      "sourceRevision": "sha256:d0f7e58c8773c327d94217102dfc340f15562e9b14b7fbe164fa2ce4f7f06ec7",
+      "manifestSHA256": "sha256:c02d7baa3057306164a770ed65f72685a9665a8fbfb2204cee085405751f2452",
+      "ELFPresent": false
+    },
+    {
+      "case": "partially missing legal evidence",
+      "expected": "Unknown",
+      "status": "Unknown",
+      "code": "EvidenceUnavailable",
+      "checked": [],
+      "scope": "mir",
+      "selected": "module.mir",
+      "artifactHash": null,
+      "sourceRevision": "sha256:d0f7e58c8773c327d94217102dfc340f15562e9b14b7fbe164fa2ce4f7f06ec7",
+      "manifestSHA256": "sha256:c02d7baa3057306164a770ed65f72685a9665a8fbfb2204cee085405751f2452",
+      "ELFPresent": false
+    },
+    {
+      "case": "mixed OIR from another release",
+      "expected": "Rejected",
+      "status": "Rejected",
+      "code": "IRManifestLink",
+      "checked": [
+        "frontend",
+        "sir"
+      ],
+      "scope": "mir",
+      "selected": "module.mir",
+      "artifactHash": null,
+      "sourceRevision": "sha256:d0f7e58c8773c327d94217102dfc340f15562e9b14b7fbe164fa2ce4f7f06ec7",
+      "manifestSHA256": "sha256:8a737cf848649b0a2ab7dc38e5765b22ceeb8b34f86a83a9d9c1c1951af4010f",
+      "ELFPresent": false
+    },
+    {
+      "case": "canonical whole assembly without objects or ELF",
+      "expected": "Accepted",
+      "status": "Accepted",
+      "code": null,
+      "checked": [
+        "frontend",
+        "sir",
+        "oir",
+        "mir",
+        "assembly"
+      ],
+      "scope": "assembly",
+      "selected": "module.s",
+      "artifactHash": null,
+      "sourceRevision": "sha256:d0f7e58c8773c327d94217102dfc340f15562e9b14b7fbe164fa2ce4f7f06ec7",
+      "manifestSHA256": "sha256:c02d7baa3057306164a770ed65f72685a9665a8fbfb2204cee085405751f2452",
+      "ELFPresent": false
+    },
+    {
+      "case": "unit assembly alone is outside the CLI assembly selection",
+      "expected": "Rejected",
+      "status": "Rejected",
+      "code": "WrongStageInput",
+      "checked": [],
+      "scope": "assembly",
+      "selected": "unit0000.s",
+      "artifactHash": null,
+      "sourceRevision": "sha256:d0f7e58c8773c327d94217102dfc340f15562e9b14b7fbe164fa2ce4f7f06ec7",
+      "manifestSHA256": "sha256:c02d7baa3057306164a770ed65f72685a9665a8fbfb2204cee085405751f2452",
+      "ELFPresent": false
+    },
+    {
+      "case": "mixed unit assembly without objects or ELF",
+      "expected": "Rejected",
+      "status": "Rejected",
+      "code": "WrongStageInput",
+      "checked": [],
+      "scope": "assembly",
+      "selected": "unit0000.s",
+      "artifactHash": null,
+      "sourceRevision": "sha256:d0f7e58c8773c327d94217102dfc340f15562e9b14b7fbe164fa2ce4f7f06ec7",
+      "manifestSHA256": "sha256:d28eeec2f9faa5c4f528b3d283cb1d1ec3d0fe978bc18494900495c46dbd8d82",
+      "ELFPresent": false
+    },
+    {
+      "case": "mixed bootstrap assembly without objects or ELF",
+      "expected": "Rejected",
+      "status": "Rejected",
+      "code": "WrongStageInput",
+      "checked": [],
+      "scope": "assembly",
+      "selected": "start.s",
+      "artifactHash": null,
+      "sourceRevision": "sha256:d0f7e58c8773c327d94217102dfc340f15562e9b14b7fbe164fa2ce4f7f06ec7",
+      "manifestSHA256": "sha256:611ff6a3d09e5f57c7859f61f931cddf7cbcc2b6eb102789991e530625faea6f",
+      "ELFPresent": false
+    },
+    {
+      "case": "genuine module object and partition without ELF",
+      "expected": "Accepted",
+      "status": "Accepted",
+      "code": null,
+      "checked": [
+        "frontend",
+        "sir",
+        "oir",
+        "mir",
+        "assembly",
+        "object"
+      ],
+      "scope": "object",
+      "selected": "unit0000.o",
+      "artifactHash": null,
+      "sourceRevision": "sha256:d0f7e58c8773c327d94217102dfc340f15562e9b14b7fbe164fa2ce4f7f06ec7",
+      "manifestSHA256": "sha256:c02d7baa3057306164a770ed65f72685a9665a8fbfb2204cee085405751f2452",
+      "ELFPresent": false
+    },
+    {
+      "case": "foreign unit source versus genuine module object",
+      "expected": "Rejected",
+      "status": "Rejected",
+      "code": "AssemblyIdentity",
+      "checked": [
+        "frontend",
+        "sir",
+        "oir",
+        "mir",
+        "assembly"
+      ],
+      "scope": "object",
+      "selected": "unit0000.o",
+      "artifactHash": null,
+      "sourceRevision": "sha256:d0f7e58c8773c327d94217102dfc340f15562e9b14b7fbe164fa2ce4f7f06ec7",
+      "manifestSHA256": "sha256:d28eeec2f9faa5c4f528b3d283cb1d1ec3d0fe978bc18494900495c46dbd8d82",
+      "ELFPresent": false
+    },
+    {
+      "case": "foreign object with its true digest versus retained MIR",
+      "expected": "Rejected",
+      "status": "Rejected",
+      "code": "MachineSymbol",
+      "checked": [
+        "frontend",
+        "sir",
+        "oir",
+        "mir",
+        "assembly"
+      ],
+      "scope": "object",
+      "selected": "unit0000.o",
+      "artifactHash": null,
+      "sourceRevision": "sha256:d0f7e58c8773c327d94217102dfc340f15562e9b14b7fbe164fa2ce4f7f06ec7",
+      "manifestSHA256": "sha256:d4ffb5c9f2d0e4461ff3d136749e4b0fd833c441439043087a9b7be901bdfcfd",
+      "ELFPresent": false
+    },
+    {
+      "case": "external ELF summary",
+      "expected": "Rejected",
+      "status": "Rejected",
+      "code": "ProofClaim",
+      "checked": [
+        "frontend",
+        "sir",
+        "oir",
+        "mir",
+        "assembly",
+        "object"
+      ],
+      "scope": "elf",
+      "selected": "manifest",
+      "artifactHash": "sha256:fd513c4be77012e052cddcf50acdb4a0eb7853512d8c083877d4914b24c16445",
+      "sourceRevision": "sha256:d0f7e58c8773c327d94217102dfc340f15562e9b14b7fbe164fa2ce4f7f06ec7",
+      "manifestSHA256": "sha256:87a53dc3a8c55b79300ddb135ffdcbf6bc1d0df719a3aba5f4d93ae5724f2199",
+      "ELFPresent": true
+    },
+    {
+      "case": "external W4 verdict",
+      "expected": "Rejected",
+      "status": "Rejected",
+      "code": "ProofClaim",
+      "checked": [
+        "frontend",
+        "sir",
+        "oir",
+        "mir",
+        "assembly",
+        "object"
+      ],
+      "scope": "elf",
+      "selected": "manifest",
+      "artifactHash": "sha256:fd513c4be77012e052cddcf50acdb4a0eb7853512d8c083877d4914b24c16445",
+      "sourceRevision": "sha256:d0f7e58c8773c327d94217102dfc340f15562e9b14b7fbe164fa2ce4f7f06ec7",
+      "manifestSHA256": "sha256:5fbbb9c3701e78b2b68f1a4f50e9f08c01caec4f750038862f4221da21d12e09",
+      "ELFPresent": true
+    },
+    {
+      "case": "external partition verdict",
+      "expected": "Rejected",
+      "status": "Rejected",
+      "code": "ProofClaim",
+      "checked": [
+        "frontend",
+        "sir",
+        "oir",
+        "mir",
+        "assembly",
+        "object"
+      ],
+      "scope": "elf",
+      "selected": "manifest",
+      "artifactHash": "sha256:fd513c4be77012e052cddcf50acdb4a0eb7853512d8c083877d4914b24c16445",
+      "sourceRevision": "sha256:d0f7e58c8773c327d94217102dfc340f15562e9b14b7fbe164fa2ce4f7f06ec7",
+      "manifestSHA256": "sha256:72cc9f02815cdce7029839048151696c86bba663d1ce9dc30cc10769f3e58c9e",
+      "ELFPresent": true
+    },
+    {
+      "case": "externally altered stored report",
+      "expected": "Rejected",
+      "status": "Rejected",
+      "code": "DamagedEvidence"
+    },
+    {
+      "case": "current Python executable",
+      "expected": "Accepted",
+      "status": "Accepted",
+      "sha256": "sha256:52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+    },
+    {
+      "case": "current GNU objdump executable",
+      "expected": "Accepted",
+      "status": "Accepted",
+      "sha256": "sha256:44f07f8da860b15bd4dec909f229dec536595fb170a616fe3ab29c7b21c9736f"
+    },
+    {
+      "case": "current schema library attrs",
+      "expected": "Accepted",
+      "status": "Accepted",
+      "witness": {
+        "version": "25.4.0",
+        "code": "sha256:968dfa9256fa11dcda04bb9ff76b597273e617dfacd6cf3beab625a85ee7ac36"
+      }
+    },
+    {
+      "case": "current schema library rpds-py",
+      "expected": "Accepted",
+      "status": "Accepted",
+      "witness": {
+        "version": "0.27.1",
+        "code": "sha256:35b0c5b7e6ee4b20693e8fa032e42e390919320257b88bdf0870093c7c9c2c35"
+      }
+    },
+    {
+      "case": "current schema library referencing",
+      "expected": "Accepted",
+      "status": "Accepted",
+      "witness": {
+        "version": "0.36.2",
+        "code": "sha256:b723fa98d6b929535853adb6051f8e914bd76d06286320aed4768ef47e7b143b"
+      }
+    },
+    {
+      "case": "current schema library jsonschema",
+      "expected": "Accepted",
+      "status": "Accepted",
+      "witness": {
+        "version": "4.19.2",
+        "code": "sha256:10e5abe757bb0db5331b1bb35a404327cdb6a92f987eba1b6e5b8a4f0cf87d5f"
+      }
+    },
+    {
+      "case": "current schema library jsonschema-specifications",
+      "expected": "Accepted",
+      "status": "Accepted",
+      "witness": {
+        "version": "2023.12.1",
+        "code": "sha256:e330112daf269d645f77ca5c471dc915a67ac8f7874022f896d50651c940cb37"
+      }
+    }
+  ],
+  "observedBeforeCorrections": [
+    {
+      "case": "whole and split assembly without objects or ELF",
+      "expected": "Accepted",
+      "status": "Rejected",
+      "code": "WrongStageInput",
+      "checked": [],
+      "scope": "assembly",
+      "selected": "unit0000.s",
+      "artifactHash": null,
+      "sourceRevision": "sha256:d0f7e58c8773c327d94217102dfc340f15562e9b14b7fbe164fa2ce4f7f06ec7",
+      "manifestSHA256": "sha256:c02d7baa3057306164a770ed65f72685a9665a8fbfb2204cee085405751f2452",
+      "ELFPresent": false
+    }
+  ],
+  "scopeClarification": "The assembly-stage artifact is module.s. Individual startup and partition assembly participate in the object stage with the ET_REL witnesses.",
+  "trustBoundary": "Evidence reuse assumes the validator owner's protected store. Self-hashes identify content and do not establish third-party authority."
+}

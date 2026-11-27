@@ -1,0 +1,533 @@
+{
+  "format": "AURA21",
+  "types": {
+    "State": {
+      "stock": "Int",
+      "policy": "Bool",
+      "available": "Bool",
+      "accepted": "Map:Int",
+      "declined": "Map:Int"
+    },
+    "Order": {
+      "id": "Text",
+      "quantity": "Int",
+      "unitPrice": "Int"
+    },
+    "Quote": {
+      "id": "Text",
+      "quantity": "Int",
+      "total": "Int"
+    },
+    "Empty": {},
+    "Document": {
+      "code": "Text",
+      "content": "Text",
+      "size": "Int"
+    },
+    "Key": {
+      "key": "Text"
+    },
+    "Item": {
+      "key": "Text",
+      "value": "Text"
+    },
+    "Got": {
+      "code": "Text",
+      "key": "Text",
+      "value": "Text"
+    },
+    "Added": {
+      "code": "Text",
+      "key": "Text"
+    },
+    "policyFileNotice": {
+      "operation": "Text",
+      "status": "Text",
+      "request": "Empty",
+      "result": "Document"
+    },
+    "inventoryNotice": {
+      "operation": "Text",
+      "status": "Text",
+      "request": "Key",
+      "result": "Got"
+    },
+    "seedNotice": {
+      "operation": "Text",
+      "status": "Text",
+      "request": "Item",
+      "result": "Added"
+    }
+  },
+  "stateType": "State",
+  "initial": {
+    "stock": 1,
+    "policy": false,
+    "available": false,
+    "accepted": {},
+    "declined": {}
+  },
+  "functions": {},
+  "capabilities": {
+    "policyFile": {
+      "adapter": "",
+      "operation": "",
+      "request": "Empty",
+      "result": "Document",
+      "resultEvent": "onPolicy",
+      "limits": {
+        "maxBytes": 4096
+      }
+    },
+    "inventory": {
+      "adapter": "",
+      "operation": "",
+      "request": "Key",
+      "result": "Got",
+      "resultEvent": "onAvailability",
+      "limits": {
+        "maxBytes": 4096
+      }
+    },
+    "seed": {
+      "adapter": "",
+      "operation": "",
+      "request": "Item",
+      "result": "Added",
+      "resultEvent": "onAdded",
+      "limits": {
+        "maxBytes": 4096
+      }
+    }
+  },
+  "events": {
+    "onPolicy": {
+      "input": "policyFileNotice",
+      "result": "Bool"
+    },
+    "onAvailability": {
+      "input": "inventoryNotice",
+      "result": "Bool"
+    },
+    "onAdded": {
+      "input": "seedNotice",
+      "result": "Bool"
+    },
+    "price": {
+      "input": "Order",
+      "result": "Quote"
+    },
+    "reserve": {
+      "input": "Quote",
+      "result": "Bool"
+    }
+  },
+  "parallel": {
+    "workers": 4,
+    "pending": 32,
+    "sharedReads": [
+      "inventory"
+    ],
+    "adapterLimits": {
+      "file-v1": 1,
+      "record-db-v1": 2
+    },
+    "tasks": [],
+    "expected": {
+      "state": {
+        "stock": 0,
+        "policy": true,
+        "available": true,
+        "accepted": {
+          "A": 75
+        },
+        "declined": {
+          "B": 90
+        }
+      }
+    }
+  },
+  "contract": {
+    "cases": [
+      {
+        "name": "last-unit",
+        "steps": [
+          {
+            "event": "price",
+            "input": {
+              "id": "A",
+              "quantity": 1,
+              "unitPrice": 75
+            },
+            "expect": {
+              "id": "A",
+              "quantity": 1,
+              "total": 75
+            },
+            "state": [
+              {
+                "path": [],
+                "equals": {
+                  "stock": 1,
+                  "policy": false,
+                  "available": false,
+                  "accepted": {},
+                  "declined": {}
+                }
+              }
+            ]
+          },
+          {
+            "event": "price",
+            "input": {
+              "id": "B",
+              "quantity": 1,
+              "unitPrice": 90
+            },
+            "expect": {
+              "id": "B",
+              "quantity": 1,
+              "total": 90
+            },
+            "state": [
+              {
+                "path": [],
+                "equals": {
+                  "stock": 1,
+                  "policy": false,
+                  "available": false,
+                  "accepted": {},
+                  "declined": {}
+                }
+              }
+            ]
+          },
+          {
+            "event": "onPolicy",
+            "input": {
+              "operation": "0000000000000000000000000000000000000000000000000000000000000000",
+              "status": "success",
+              "request": {},
+              "result": {
+                "code": "ok",
+                "content": "OPEN",
+                "size": 4
+              }
+            },
+            "expect": true,
+            "state": [
+              {
+                "path": [],
+                "equals": {
+                  "stock": 1,
+                  "policy": true,
+                  "available": false,
+                  "accepted": {},
+                  "declined": {}
+                }
+              }
+            ]
+          },
+          {
+            "event": "onAvailability",
+            "input": {
+              "operation": "0000000000000000000000000000000000000000000000000000000000000000",
+              "status": "success",
+              "request": {
+                "key": "SKU-RED"
+              },
+              "result": {
+                "code": "ok",
+                "key": "SKU-RED",
+                "value": "available"
+              }
+            },
+            "expect": true,
+            "state": [
+              {
+                "path": [],
+                "equals": {
+                  "stock": 1,
+                  "policy": true,
+                  "available": true,
+                  "accepted": {},
+                  "declined": {}
+                }
+              }
+            ]
+          },
+          {
+            "event": "reserve",
+            "input": {
+              "id": "A",
+              "quantity": 1,
+              "total": 75
+            },
+            "expect": true,
+            "state": [
+              {
+                "path": [],
+                "equals": {
+                  "stock": 0,
+                  "policy": true,
+                  "available": true,
+                  "accepted": {
+                    "A": 75
+                  },
+                  "declined": {}
+                }
+              }
+            ]
+          },
+          {
+            "event": "reserve",
+            "input": {
+              "id": "B",
+              "quantity": 1,
+              "total": 90
+            },
+            "expect": false,
+            "state": [
+              {
+                "path": [],
+                "equals": {
+                  "stock": 0,
+                  "policy": true,
+                  "available": true,
+                  "accepted": {
+                    "A": 75
+                  },
+                  "declined": {
+                    "B": 90
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "closed-policy",
+        "steps": [
+          {
+            "event": "onAvailability",
+            "input": {
+              "operation": "0000000000000000000000000000000000000000000000000000000000000000",
+              "status": "success",
+              "request": {
+                "key": "SKU-RED"
+              },
+              "result": {
+                "code": "ok",
+                "key": "SKU-RED",
+                "value": "available"
+              }
+            },
+            "expect": true,
+            "state": [
+              {
+                "path": [],
+                "equals": {
+                  "stock": 1,
+                  "policy": false,
+                  "available": true,
+                  "accepted": {},
+                  "declined": {}
+                }
+              }
+            ]
+          },
+          {
+            "event": "reserve",
+            "input": {
+              "id": "A",
+              "quantity": 1,
+              "total": 75
+            },
+            "expect": false,
+            "state": [
+              {
+                "path": [],
+                "equals": {
+                  "stock": 1,
+                  "policy": false,
+                  "available": true,
+                  "accepted": {},
+                  "declined": {
+                    "A": 75
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "missing-catalog",
+        "steps": [
+          {
+            "event": "onPolicy",
+            "input": {
+              "operation": "0000000000000000000000000000000000000000000000000000000000000000",
+              "status": "success",
+              "request": {},
+              "result": {
+                "code": "ok",
+                "content": "OPEN",
+                "size": 4
+              }
+            },
+            "expect": true,
+            "state": [
+              {
+                "path": [],
+                "equals": {
+                  "stock": 1,
+                  "policy": true,
+                  "available": false,
+                  "accepted": {},
+                  "declined": {}
+                }
+              }
+            ]
+          },
+          {
+            "event": "onAvailability",
+            "input": {
+              "operation": "0000000000000000000000000000000000000000000000000000000000000000",
+              "status": "refused",
+              "request": {
+                "key": "SKU-RED"
+              },
+              "result": {
+                "code": "not-found",
+                "key": "",
+                "value": ""
+              }
+            },
+            "expect": false,
+            "state": [
+              {
+                "path": [],
+                "equals": {
+                  "stock": 1,
+                  "policy": true,
+                  "available": false,
+                  "accepted": {},
+                  "declined": {}
+                }
+              }
+            ]
+          },
+          {
+            "event": "reserve",
+            "input": {
+              "id": "B",
+              "quantity": 1,
+              "total": 90
+            },
+            "expect": false,
+            "state": [
+              {
+                "path": [],
+                "equals": {
+                  "stock": 1,
+                  "policy": true,
+                  "available": false,
+                  "accepted": {},
+                  "declined": {
+                    "B": 90
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "price-and-quantity",
+        "steps": [
+          {
+            "event": "price",
+            "input": {
+              "id": "C",
+              "quantity": 3,
+              "unitPrice": 12
+            },
+            "expect": {
+              "id": "C",
+              "quantity": 3,
+              "total": 36
+            },
+            "state": [
+              {
+                "path": [],
+                "equals": {
+                  "stock": 1,
+                  "policy": false,
+                  "available": false,
+                  "accepted": {},
+                  "declined": {}
+                }
+              }
+            ]
+          },
+          {
+            "event": "onPolicy",
+            "input": {
+              "operation": "0000000000000000000000000000000000000000000000000000000000000000",
+              "status": "success",
+              "request": {},
+              "result": {
+                "code": "ok",
+                "content": "OPEN",
+                "size": 4
+              }
+            },
+            "expect": true
+          },
+          {
+            "event": "onAvailability",
+            "input": {
+              "operation": "0000000000000000000000000000000000000000000000000000000000000000",
+              "status": "success",
+              "request": {
+                "key": "SKU-RED"
+              },
+              "result": {
+                "code": "ok",
+                "key": "SKU-RED",
+                "value": "available"
+              }
+            },
+            "expect": true
+          },
+          {
+            "event": "reserve",
+            "input": {
+              "id": "C",
+              "quantity": 3,
+              "total": 36
+            },
+            "expect": false,
+            "state": [
+              {
+                "path": [],
+                "equals": {
+                  "stock": 1,
+                  "policy": true,
+                  "available": true,
+                  "accepted": {},
+                  "declined": {
+                    "C": 36
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "properties": []
+  }
+}

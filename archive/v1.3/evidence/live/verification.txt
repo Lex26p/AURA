@@ -1,0 +1,42 @@
+PROVED contract=local.Warehouse component=Warehouse rows=18 coverage=all-local-inputs
+
+PROVED contract=local.Orders component=Orders rows=12 coverage=all-local-inputs
+
+VIOLATION contract=root.positive-service component=Warehouse chain=Orders.ask>Warehouse.ask>resource:stock>root.positive-service witness=IN order 0 | IN supply 0 | IN supply 0 | DELIVER Orders ask 0 expected=[issue exactly one, stock=1 and publish grant(0)] actual=[stock=2 order0=pending order1=new durable=Orders.ask(0) Warehouse.deny(0) ]
+
+step=1 action=[IN order 0] observation=[order[0]=pending order[1]=new stock=0]
+step=2 action=[IN supply 0] observation=[order[0]=pending order[1]=new stock=1]
+step=3 action=[IN supply 0] observation=[order[0]=pending order[1]=new stock=2]
+step=4 action=[DELIVER Orders ask 0] observation=[order[0]=pending order[1]=new stock=2]
+
+
+PROVED contract=warehouse-orders-1 states=96 transitions=684 schedules=all-finite-prefixes keys=2 service=two-milestones-under-eventual-delivery
+
+match run=pinned revision=R1 steps=7
+
+match run=updated revision=R2 steps=7
+
+change=strategy component=Warehouse
+affected=Orders
+affected=Warehouse
+recheck-contract=Orders
+recheck-contract=Warehouse
+resource=stock
+obligation=root.confirmation
+obligation=root.duplicate-order
+obligation=root.duplicate-request
+obligation=root.duplicate-result
+obligation=root.observation
+obligation=root.positive-service
+obligation=root.replenishment
+obligation=root.request
+
+left-proof=PROVED contract=warehouse-orders-1 states=108 transitions=756 schedules=all-finite-prefixes keys=2 service=two-milestones-under-eventual-delivery
+right-proof=PROVED contract=warehouse-orders-1 states=96 transitions=684 schedules=all-finite-prefixes keys=2 service=two-milestones-under-eventual-delivery
+step=1 left=[order[0]=new order[1]=new stock=1] right=[order[0]=new order[1]=new stock=2] different=1
+step=2 left=[order[0]=pending order[1]=new stock=1] right=[order[0]=pending order[1]=new stock=2] different=1
+step=3 left=[order[0]=pending order[1]=pending stock=1] right=[order[0]=pending order[1]=pending stock=2] different=1
+step=4 left=[order[0]=pending order[1]=pending stock=0] right=[order[0]=pending order[1]=pending stock=1] different=1
+step=5 left=[order[0]=pending order[1]=pending stock=0] right=[order[0]=pending order[1]=pending stock=0] different=0
+step=6 left=[order[0]=done order[1]=pending stock=0] right=[order[0]=done order[1]=pending stock=0] different=0
+differences=4 first=1 first-observation=1 steps=6

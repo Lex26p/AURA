@@ -1,0 +1,5 @@
+PASS segment 1: six independent orders compensated and archived; original reservation retained
+PASS segment 2: six independent orders compensated and archived; original reservation retained
+PASS segment 3: six independent orders compensated and archived; original reservation retained
+PASS paid the carried order from its original receipt; independent audit and offline replay
+match segments=4 match app=shop segment=4 published=0 state-sha256=b2bb1a1146b5fb7a193967855f59df1d5908956db2fefc9e3af5048c6495262d

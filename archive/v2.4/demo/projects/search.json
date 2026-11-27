@@ -1,0 +1,37 @@
+{
+  "from": "Tasks",
+  "where": [
+    "and",
+    [
+      "eq",
+      "project",
+      "p-atlas"
+    ],
+    [
+      "or",
+      [
+        "ge",
+        "priority",
+        3
+      ],
+      [
+        "not",
+        [
+          "eq",
+          "status",
+          "todo"
+        ]
+      ]
+    ]
+  ],
+  "order": [
+    [
+      "due",
+      "asc"
+    ]
+  ],
+  "select": [
+    "id",
+    "title"
+  ]
+}

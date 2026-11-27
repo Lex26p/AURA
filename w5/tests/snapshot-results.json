@@ -1,0 +1,25 @@
+{
+  "status": "Accepted",
+  "selectedRevision": "sha256:f976a2ee9dd805d8fd868bfcab1fd851ace98c1cfaf418398eb8b66f025e5051",
+  "newHEAD": "sha256:d0f7e58c8773c327d94217102dfc340f15562e9b14b7fbe164fa2ce4f7f06ec7",
+  "buildID": "sha256:cb97937cd1bc3c4b3cf81cc5e39857528648622a29ed5b79fd331570803e1938",
+  "elfHash": "sha256:a39ab9fd69c3bf7c2681739261af79ccef0cb8fc4f3ff273a065fc70a0e94a0b",
+  "zeroConstant": {
+    "bytes": "00000000",
+    "nativeExit": 71
+  },
+  "invalidRoot": "InvalidManifest",
+  "retained": [
+    ".aura-w5",
+    "module.mir",
+    "module.o",
+    "module.oir",
+    "module.s",
+    "module.sir",
+    "sources.json",
+    "start.o",
+    "start.s",
+    "unit0000.o",
+    "unit0000.s"
+  ]
+}

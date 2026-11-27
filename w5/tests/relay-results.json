@@ -1,0 +1,276 @@
+{
+  "status": "Accepted",
+  "original": {
+    "stage": "ET_REL",
+    "expected": {
+      "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+      "root": "sha256:c4efc832f5044b52fad485095b5958630f765e12c775451eeb46b818eb93533f",
+      "sirHash": "sha256:a2eb7a65e38b4087ca461184be0b6b6effcdb19c05bb092689fd33403f03f262",
+      "oirHash": "sha256:040ddd40304ebe2201225ae2aed7bc64001a26238ce49913eb9a6f6a4460e289",
+      "mirHash": "sha256:281ab943e98d1e74636b38d170521de9b461cd9dcc7eec3967b6eb536c98cd5a",
+      "objectTextSHA256": "cf14ec6ec807888fa0b6e5c13c2c52374958d58818eadcf789e6aa4aee8f7af6"
+    },
+    "measured": {
+      "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+      "root": "sha256:c4efc832f5044b52fad485095b5958630f765e12c775451eeb46b818eb93533f",
+      "sirHash": "sha256:a2eb7a65e38b4087ca461184be0b6b6effcdb19c05bb092689fd33403f03f262",
+      "oirHash": "sha256:040ddd40304ebe2201225ae2aed7bc64001a26238ce49913eb9a6f6a4460e289",
+      "mirHash": "sha256:281ab943e98d1e74636b38d170521de9b461cd9dcc7eec3967b6eb536c98cd5a",
+      "objectTextSHA256": "cf14ec6ec807888fa0b6e5c13c2c52374958d58818eadcf789e6aa4aee8f7af6"
+    },
+    "objectSHA256": "sha256:77bbfd804bca1a2248f5eb651159f2fcd37d6bf1e0cef31223542dbb12f36b18",
+    "w4Validation": {
+      "status": "Accepted",
+      "mirHash": "sha256:281ab943e98d1e74636b38d170521de9b461cd9dcc7eec3967b6eb536c98cd5a",
+      "instructions": 56,
+      "textBytes": 157,
+      "textHash": "cf14ec6ec807888fa0b6e5c13c2c52374958d58818eadcf789e6aa4aee8f7af6",
+      "objectHash": "77bbfd804bca1a2248f5eb651159f2fcd37d6bf1e0cef31223542dbb12f36b18",
+      "assemblyHash": "f878ac25c9eb1d1d529704e293ebc3a227184c30fed1c79a4e2e937c1be825d4",
+      "relocations": 2,
+      "tools": [
+        "GNU as",
+        "GNU objdump",
+        "llvm-objdump-21"
+      ],
+      "fragment": [
+        {
+          "offset": 0,
+          "mnemonic": "push",
+          "operands": "rbp"
+        },
+        {
+          "offset": 1,
+          "mnemonic": "mov",
+          "operands": "rbp,rsp"
+        },
+        {
+          "offset": 4,
+          "mnemonic": "sub",
+          "operands": "rsp,0x10"
+        },
+        {
+          "offset": 8,
+          "mnemonic": "mov",
+          "operands": "QWORD PTR [rbp-0x8],rbx"
+        },
+        {
+          "offset": 12,
+          "mnemonic": "mov",
+          "operands": "rax,rdi"
+        },
+        {
+          "offset": 15,
+          "mnemonic": "mov",
+          "operands": "rbx,rax"
+        },
+        {
+          "offset": 18,
+          "mnemonic": "jmp",
+          "operands": "14 <.Laura_f_72656c6179_617070_72656c6179_1>"
+        },
+        {
+          "offset": 20,
+          "mnemonic": "mov",
+          "operands": "rdi,rbx"
+        },
+        {
+          "offset": 23,
+          "mnemonic": "call",
+          "operands": "1c <.Laura_f_72656c6179_617070_72656c6179_1+0x8>"
+        },
+        {
+          "offset": 28,
+          "mnemonic": "mov",
+          "operands": "ebx,eax"
+        },
+        {
+          "offset": 30,
+          "mnemonic": "mov",
+          "operands": "eax,ebx"
+        },
+        {
+          "offset": 32,
+          "mnemonic": "jmp",
+          "operands": "22 <.Laura_f_72656c6179_617070_72656c6179_2>"
+        },
+        {
+          "offset": 34,
+          "mnemonic": "mov",
+          "operands": "rbx,QWORD PTR [rbp-0x8]"
+        },
+        {
+          "offset": 38,
+          "mnemonic": "mov",
+          "operands": "rsp,rbp"
+        },
+        {
+          "offset": 41,
+          "mnemonic": "pop",
+          "operands": "rbp"
+        },
+        {
+          "offset": 42,
+          "mnemonic": "ret",
+          "operands": ""
+        },
+        {
+          "offset": 43,
+          "mnemonic": "push",
+          "operands": "rbp"
+        },
+        {
+          "offset": 44,
+          "mnemonic": "mov",
+          "operands": "rbp,rsp"
+        },
+        {
+          "offset": 47,
+          "mnemonic": "sub",
+          "operands": "rsp,0x10"
+        },
+        {
+          "offset": 51,
+          "mnemonic": "mov",
+          "operands": "QWORD PTR [rbp-0x8],rbx"
+        },
+        {
+          "offset": 55,
+          "mnemonic": "mov",
+          "operands": "rax,rdi"
+        },
+        {
+          "offset": 58,
+          "mnemonic": "mov",
+          "operands": "rbx,rax"
+        },
+        {
+          "offset": 61,
+          "mnemonic": "jmp",
+          "operands": "3f <.Laura_f_72656c6179_617070_72756e_1>"
+        },
+        {
+          "offset": 63,
+          "mnemonic": "mov",
+          "operands": "rdi,rbx"
+        }
+      ]
+    },
+    "directHostedBuild": {
+      "status": "Rejected",
+      "diagnostic": {
+        "stage": "bootstrap",
+        "code": "HostedEntrySignature",
+        "detail": {
+          "entry": [
+            "relay",
+            "app",
+            "run"
+          ],
+          "requires": "() -> U8",
+          "actual": {
+            "effects": [
+              {
+                "kind": "Read",
+                "region": "output"
+              },
+              {
+                "kind": "Write",
+                "region": "output"
+              }
+            ],
+            "ensures": [],
+            "parameters": [
+              {
+                "id": "arg",
+                "type": {
+                  "ref": "write",
+                  "region": "output",
+                  "to": "U8"
+                }
+              }
+            ],
+            "regions": [
+              "output"
+            ],
+            "requires": [],
+            "result": "U8"
+          }
+        }
+      }
+    },
+    "source": "w2/examples/relay.cj1",
+    "semantics": "accepted original app.run requires a caller-supplied writable U8 reference"
+  },
+  "hostedChild": {
+    "source": "w5/examples/relay-hosted.cj1",
+    "parent": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+    "unchangedDefinitions": [
+      "app.relay",
+      "app.run",
+      "sensor.touch"
+    ],
+    "addedDefinition": "app.main",
+    "entryContract": "() -> U8; scratch binds to local stack storage",
+    "buildID": "sha256:1204efa226087d0e0963fb8b073279e555f9b7d65d9548f65394ce9389cf7c4a",
+    "artifactHash": "sha256:e536439a63ad2dc69cff49a4162b1530764beee95fc566a65b509227aad7ae51",
+    "revision": "sha256:0cdc1a3fe40a19eea7fec88d77121a59bdd7335178a6dc8c4830a554dca41479",
+    "root": "sha256:ac4533ea49296ccc0b707f8e9188e76d3819477a2c4c4f9d8760108731bacca3",
+    "sirHash": "sha256:11ca245fe885eb79a3f8a2c0556133c300dce6d44a381013b676b7d622759ce6",
+    "oirHash": "sha256:4d78b215e6e60a81a580e1fb0544b19d6e2e905d4bf1bcffa956257f56448c63",
+    "mirHash": "sha256:712f4f4d6d497dd7da5cf92a7ad3e416cf94340aa1700417c4d511b5d750cebf",
+    "verifiedBuild": "Accepted",
+    "oirObservation": {
+      "termination": {
+        "return": 17
+      },
+      "events": [
+        [
+          "write",
+          "relay.app.main.local",
+          5
+        ],
+        [
+          "borrow.write",
+          "relay.app.main.local"
+        ],
+        [
+          "read",
+          "relay.app.main.local",
+          5
+        ],
+        [
+          "write",
+          "relay.app.main.local",
+          17
+        ],
+        [
+          "read",
+          "relay.app.main.local",
+          17
+        ],
+        [
+          "borrow.end",
+          "relay.app.main.local"
+        ],
+        [
+          "read",
+          "relay.app.main.local",
+          17
+        ]
+      ],
+      "errors": [],
+      "memory": {
+        "relay.app.main.local": 17
+      }
+    },
+    "nativeProcess": {
+      "exit": 17,
+      "stdin": "/dev/null",
+      "stdoutHex": "",
+      "stderrHex": "",
+      "environment": {}
+    },
+    "evidenceDirectory": "relay-hosted/app.build"
+  }
+}

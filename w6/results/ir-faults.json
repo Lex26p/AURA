@@ -1,0 +1,1043 @@
+{
+  "status": "Accepted",
+  "expectedRejections": 24,
+  "mutations": [
+    {
+      "case": "source-type",
+      "fixture": "H-records",
+      "stage": "frontend",
+      "expectedCode": "SourceType",
+      "status": "Rejected",
+      "diagnostic": "SourceType",
+      "firstDivergence": {
+        "path": "/nominal",
+        "expected": {
+          "def": "MissingType",
+          "module": "app"
+        },
+        "observed": null
+      },
+      "artifact": "sources.json",
+      "singleSitePatch": {
+        "path": "/0/modules/0/definitions/0/body/blocks/0/operations/0/args/0/nominal/def",
+        "before": "package",
+        "after": "MissingType",
+        "operation": "replace"
+      },
+      "linkedOperations": [
+        {
+          "id": "value",
+          "op": "record.make"
+        }
+      ],
+      "originalDigest": "sha256:6793e39f58fffbb9a47347fed4df8a49c2d8684c4f292ede1dd1296d5b80e73d",
+      "rehashedArtifact": "sha256:8ce727ff38addb360e9656abfe2cbf935dfc6c81899adb02adb98d898f565112",
+      "revisionUnderTest": "sha256:acb70eedf44f0831d941111f3f11f0f771d829687644eea680fa8f2f5cc2eeb7",
+      "rootUnderTest": "sha256:695d366d2ecac873a10947816ade0ba1cfba0228ee418d842dae3f50a8805e0f",
+      "publishedELF": "sha256:56fbdbcd59d651596e37ec579c1c8c28a7bd9af549345ea819b16adbbfae63db"
+    },
+    {
+      "case": "source-op",
+      "fixture": "F-modules",
+      "stage": "frontend",
+      "expectedCode": "SourceOperation",
+      "status": "Rejected",
+      "diagnostic": "SourceOperation",
+      "firstDivergence": {
+        "path": "/source/w5modules/app/run/saved",
+        "expected": null,
+        "observed": "unregistered.operation"
+      },
+      "artifact": "sources.json",
+      "singleSitePatch": {
+        "path": "/0/modules/0/definitions/0/body/blocks/0/operations/0/op",
+        "before": "call",
+        "after": "unregistered.operation",
+        "operation": "replace"
+      },
+      "linkedOperations": [
+        {
+          "id": "saved",
+          "op": "unregistered.operation"
+        }
+      ],
+      "originalDigest": "sha256:d632607f1fd2220c694c244ae992b1d28c28f396dbd4092b3744ee41670ddab5",
+      "rehashedArtifact": "sha256:0d560e24d932fb29a655d1a7893b38a5db2d0c870c86b00f21446248ece833d5",
+      "revisionUnderTest": "sha256:81b37180cefe427c903389eeebe0dddd076c8a68970994d1f6e7e013f57edc26",
+      "rootUnderTest": "sha256:6f4891ab44e24b0904f454aa1a8b48eb3f740b61124a8278caf2d50973032148",
+      "publishedELF": "sha256:66b577962cb9d3cc8ccd3df56796786c5fb4f2dc272fc30b15d269bd268f0625"
+    },
+    {
+      "case": "source-effect",
+      "fixture": "L-external",
+      "stage": "frontend",
+      "expectedCode": "SourceEffect",
+      "status": "Rejected",
+      "diagnostic": "SourceEffect",
+      "firstDivergence": {
+        "path": "/source/w5external/app/run/commit/notice",
+        "expected": null,
+        "observed": null
+      },
+      "artifact": "sources.json",
+      "singleSitePatch": {
+        "path": "/0/modules/0/definitions/1/body/contract/effects",
+        "before": [
+          {
+            "kind": "Emit",
+            "port": "stdout"
+          }
+        ],
+        "after": [],
+        "operation": "replace"
+      },
+      "linkedOperations": [],
+      "originalDigest": "sha256:1f06bdc390bb248c34ade7b83441a50b15e361c36c862717350c017c8c421189",
+      "rehashedArtifact": "sha256:82897ed3d313568cebe68202fd7b30c52d0b1b71637e878ab249f00aa4f2281a",
+      "revisionUnderTest": "sha256:35101c5945a03957f1e91e221c9ab58de4d3c6ac246af7218f005e0a6b454ec7",
+      "rootUnderTest": "sha256:aa206de93892eae13e28a28b3afb78968284801bf8fd0bd9dd7a359d41ae8e34",
+      "publishedELF": "sha256:b80be46ba80ddc6c85eed2d9bae79290e1409f2578937decf726685f20cdd35c"
+    },
+    {
+      "case": "source-reference",
+      "fixture": "I-ownership",
+      "stage": "frontend",
+      "expectedCode": "SourceReference",
+      "status": "Rejected",
+      "diagnostic": "SourceReference",
+      "firstDivergence": {
+        "path": "/source/w5ownership/app/run/entry/transferred/operand",
+        "expected": {
+          "node": "absent",
+          "slot": 0
+        },
+        "observed": null
+      },
+      "artifact": "sources.json",
+      "singleSitePatch": {
+        "path": "/0/modules/0/definitions/0/body/blocks/0/operations/1/args/0/node",
+        "before": "original",
+        "after": "absent",
+        "operation": "replace"
+      },
+      "linkedOperations": [
+        {
+          "id": "transferred",
+          "op": "move"
+        }
+      ],
+      "originalDigest": "sha256:98de78f9653191b426838dd9052d827e49be8eb6744f22ceb8ff0519f1ca751f",
+      "rehashedArtifact": "sha256:c24d3b71a7b4f9d490411c4ce0b314bc3ed9f2e38e76ec79b2b93ee352afada2",
+      "revisionUnderTest": "sha256:6576ad8d8169644a92bcf71d5ba98b7dcdc5aaf574141d0e80fd3e9036aa302b",
+      "rootUnderTest": "sha256:8719861b01a04579961927a38414380587d5dc4b5543b9a25fddd6007357e9c6",
+      "publishedELF": "sha256:92e6ff8fbee46e7abe3ea9c646974757679db153881855321c83216a76456624"
+    },
+    {
+      "case": "source-contract",
+      "fixture": "A-hello",
+      "stage": "frontend",
+      "expectedCode": "SourceContract",
+      "status": "Rejected",
+      "diagnostic": "SourceContract",
+      "firstDivergence": {
+        "path": "/source/w5hello/app/run/entry/done",
+        "expected": "U8",
+        "observed": "U32"
+      },
+      "artifact": "sources.json",
+      "singleSitePatch": {
+        "path": "/0/modules/0/definitions/0/body/contract/result",
+        "before": "U8",
+        "after": "U32",
+        "operation": "replace"
+      },
+      "linkedOperations": [],
+      "originalDigest": "sha256:162ef606812d71f1602379c665f2d584dd748c834560e9004ee18cc16d9f3bdf",
+      "rehashedArtifact": "sha256:1ddbeffcad248e2998ebe5ebc2787024ecfc4b619474a929c80ec199dce5ae38",
+      "revisionUnderTest": "sha256:d4ae3354195709053863ce8c41670bdb91a0b4446c9fb21810dbbc84c41d72d2",
+      "rootUnderTest": "sha256:488b3175bd7cf885e2f35a61c01d6b4c8c49a517ce15c9c18cdb337956533aea",
+      "publishedELF": "sha256:fd513c4be77012e052cddcf50acdb4a0eb7853512d8c083877d4914b24c16445"
+    },
+    {
+      "case": "source-revision",
+      "fixture": "A-hello",
+      "stage": "frontend",
+      "expectedCode": "RevisionID",
+      "status": "Rejected",
+      "diagnostic": "RevisionID",
+      "firstDivergence": {
+        "path": "/source/w5hello/revisionID",
+        "expected": "sha256:d0f7e58c8773c327d94217102dfc340f15562e9b14b7fbe164fa2ce4f7f06ec7",
+        "observed": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+      },
+      "artifact": "sources.json",
+      "singleSitePatch": {
+        "path": "/0/revisionID",
+        "before": "sha256:d0f7e58c8773c327d94217102dfc340f15562e9b14b7fbe164fa2ce4f7f06ec7",
+        "after": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "operation": "replace"
+      },
+      "linkedOperations": [],
+      "originalDigest": "sha256:162ef606812d71f1602379c665f2d584dd748c834560e9004ee18cc16d9f3bdf",
+      "rehashedArtifact": "sha256:b031ae121cb4cd27edb16b0bb6a5015738841469f108f4277441d5e4273fbb9c",
+      "revisionUnderTest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "rootUnderTest": "sha256:899070afbeafed7e9919c27e671054777bc70fdf7e42a9585a94d6bb810d31aa",
+      "publishedELF": "sha256:fd513c4be77012e052cddcf50acdb4a0eb7853512d8c083877d4914b24c16445"
+    },
+    {
+      "case": "sir-operand",
+      "fixture": "B-arithmetic",
+      "stage": "sir",
+      "expectedCode": "SIROperand",
+      "status": "Rejected",
+      "diagnostic": "SIROperand",
+      "firstDivergence": {
+        "path": "/sir/w5arithmetic/app/run/finish/plus",
+        "expected": [
+          {
+            "value": {
+              "block": "finish",
+              "param": "low"
+            },
+            "type": "U8"
+          },
+          {
+            "value": {
+              "u8": 12
+            },
+            "type": "U8"
+          }
+        ],
+        "observed": [
+          {
+            "type": "U8",
+            "value": {
+              "block": "finish",
+              "param": "low"
+            }
+          },
+          {
+            "type": "U8",
+            "value": {
+              "u8": 13
+            }
+          }
+        ]
+      },
+      "artifact": "module.sir",
+      "singleSitePatch": {
+        "path": "/functions/0/blocks/2/operations/0/operands/1/value",
+        "before": {
+          "u8": 12
+        },
+        "after": {
+          "u8": 13
+        },
+        "operation": "replace"
+      },
+      "linkedOperations": [
+        {
+          "id": "plus",
+          "op": "u8.add.checked"
+        }
+      ],
+      "originalDigest": "sha256:4d924aae5ea9e1f0c5e4afa17a3dc7076e0835b9e71f867dc728593e620e4e3e",
+      "rehashedArtifact": "sha256:7b8bb19369b0131d34048b6f18c5ea68220ebe121240d48d388f83804f1e86ae",
+      "revisionUnderTest": "sha256:18f5e47c5ff6523aa0af0bf4a70cd790bbabc42bdd4a581c2271eec84a10a362",
+      "rootUnderTest": "sha256:a874ee83f0d502cca45d8f5afe8cdc009694b10e7f205c7065d3bd96dd02876a",
+      "publishedELF": "sha256:c445b7583e77d9286cf41e4a522954a2d70faa7f30c6c678f6a14655b62d5b9a"
+    },
+    {
+      "case": "sir-type",
+      "fixture": "B-arithmetic",
+      "stage": "sir",
+      "expectedCode": "SIRType",
+      "status": "Rejected",
+      "diagnostic": "SIRType",
+      "firstDivergence": {
+        "path": "/sir/w5arithmetic/app/run/entry/product",
+        "expected": {
+          "result": "U32.Overflow"
+        },
+        "observed": {
+          "result": "U8.Overflow"
+        }
+      },
+      "artifact": "module.sir",
+      "singleSitePatch": {
+        "path": "/functions/0/blocks/1/operations/0/type",
+        "before": {
+          "result": "U32.Overflow"
+        },
+        "after": {
+          "result": "U8.Overflow"
+        },
+        "operation": "replace"
+      },
+      "linkedOperations": [
+        {
+          "id": "product",
+          "op": "u32.mul.checked"
+        }
+      ],
+      "originalDigest": "sha256:4d924aae5ea9e1f0c5e4afa17a3dc7076e0835b9e71f867dc728593e620e4e3e",
+      "rehashedArtifact": "sha256:80e2ce619d840db69df238d0a6dd4b908e4c9a3210fa0544fd879e8566086b0e",
+      "revisionUnderTest": "sha256:18f5e47c5ff6523aa0af0bf4a70cd790bbabc42bdd4a581c2271eec84a10a362",
+      "rootUnderTest": "sha256:a874ee83f0d502cca45d8f5afe8cdc009694b10e7f205c7065d3bd96dd02876a",
+      "publishedELF": "sha256:c445b7583e77d9286cf41e4a522954a2d70faa7f30c6c678f6a14655b62d5b9a"
+    },
+    {
+      "case": "sir-error",
+      "fixture": "B-arithmetic",
+      "stage": "sir",
+      "expectedCode": "SIRError",
+      "status": "Rejected",
+      "diagnostic": "SIRError",
+      "firstDivergence": {
+        "path": "/sir/w5arithmetic/app/run/entry/product",
+        "expected": [
+          "Overflow"
+        ],
+        "observed": []
+      },
+      "artifact": "module.sir",
+      "singleSitePatch": {
+        "path": "/functions/0/blocks/1/operations/0/errors",
+        "before": [
+          "Overflow"
+        ],
+        "after": [],
+        "operation": "replace"
+      },
+      "linkedOperations": [
+        {
+          "id": "product",
+          "op": "u32.mul.checked"
+        }
+      ],
+      "originalDigest": "sha256:4d924aae5ea9e1f0c5e4afa17a3dc7076e0835b9e71f867dc728593e620e4e3e",
+      "rehashedArtifact": "sha256:4f655fb9ce111e6808caf10ef7c0b2733533a77605699c837a90d91349c4fd59",
+      "revisionUnderTest": "sha256:18f5e47c5ff6523aa0af0bf4a70cd790bbabc42bdd4a581c2271eec84a10a362",
+      "rootUnderTest": "sha256:a874ee83f0d502cca45d8f5afe8cdc009694b10e7f205c7065d3bd96dd02876a",
+      "publishedELF": "sha256:c445b7583e77d9286cf41e4a522954a2d70faa7f30c6c678f6a14655b62d5b9a"
+    },
+    {
+      "case": "sir-effect",
+      "fixture": "L-external",
+      "stage": "sir",
+      "expectedCode": "SIREffect",
+      "status": "Rejected",
+      "diagnostic": "SIREffect",
+      "firstDivergence": {
+        "path": "/sir/w5external/app/run/commit/notice",
+        "expected": null,
+        "observed": null
+      },
+      "artifact": "module.sir",
+      "singleSitePatch": {
+        "path": "/functions/0/blocks/0/operations/1/effects",
+        "before": [
+          {
+            "kind": "Emit",
+            "port": "stdout"
+          }
+        ],
+        "after": [],
+        "operation": "replace"
+      },
+      "linkedOperations": [
+        {
+          "id": "notice",
+          "op": "port.emit034"
+        }
+      ],
+      "originalDigest": "sha256:69fabb05f808315e1019c618af6b76f81036f72b0918b59c0ba5e029b7e7f758",
+      "rehashedArtifact": "sha256:86636149e262b986391b04b7bea2a5f5b0f55fb66be6bdb763fbd317b42d3843",
+      "revisionUnderTest": "sha256:52bbd87128a8b94f5f4ae0fd7a99bec7291cea691f473089ae24e5938dd08784",
+      "rootUnderTest": "sha256:b5a658a0398c4520c1bdb18d895e1ee13d89201ea4274b1a6df7e06cf97c9733",
+      "publishedELF": "sha256:b80be46ba80ddc6c85eed2d9bae79290e1409f2578937decf726685f20cdd35c"
+    },
+    {
+      "case": "sir-origin",
+      "fixture": "I-ownership",
+      "stage": "sir",
+      "expectedCode": "SIROrigin",
+      "status": "Rejected",
+      "diagnostic": "SIROrigin",
+      "firstDivergence": {
+        "path": "/sir/w5ownership/app/run/entry/loan",
+        "expected": {
+          "project": "w5ownership",
+          "module": "app",
+          "definition": "run",
+          "block": "entry",
+          "node": "loan",
+          "op": "borrow.read",
+          "version": 1,
+          "revision": "sha256:bd4995c99369592f8a5018a4ec55afc6c0d21de6b8e89b4b3e1e21a9ee192728"
+        },
+        "observed": {
+          "block": "entry",
+          "definition": "run",
+          "module": "app",
+          "node": "original",
+          "op": "borrow.read",
+          "project": "w5ownership",
+          "revision": "sha256:bd4995c99369592f8a5018a4ec55afc6c0d21de6b8e89b4b3e1e21a9ee192728",
+          "version": 1
+        }
+      },
+      "artifact": "module.sir",
+      "singleSitePatch": {
+        "path": "/functions/0/blocks/0/operations/4/origin/node",
+        "before": "loan",
+        "after": "original",
+        "operation": "replace"
+      },
+      "linkedOperations": [
+        {
+          "id": "loan",
+          "op": "borrow.read"
+        },
+        {
+          "op": "borrow.read"
+        }
+      ],
+      "originalDigest": "sha256:01c758e6cebe1c2f388cb671af1da9ebaed49ea2ad6a6cb3c54ae63b1a70017a",
+      "rehashedArtifact": "sha256:5898174129f22c29d0f7263d4fd8ad7a1ecb954ed38788ad1abe433c7dceaeda",
+      "revisionUnderTest": "sha256:bd4995c99369592f8a5018a4ec55afc6c0d21de6b8e89b4b3e1e21a9ee192728",
+      "rootUnderTest": "sha256:f75877ac8f350f941f8f2fbed39a2025c765f30cfa2910bd61b2b2328fda040f",
+      "publishedELF": "sha256:92e6ff8fbee46e7abe3ea9c646974757679db153881855321c83216a76456624"
+    },
+    {
+      "case": "sir-loan",
+      "fixture": "I-ownership",
+      "stage": "sir",
+      "expectedCode": "BorrowAcquisition",
+      "status": "Rejected",
+      "diagnostic": "BorrowAcquisition",
+      "firstDivergence": {
+        "path": "/sir/w5ownership/app/run/entry/loan",
+        "expected": null,
+        "observed": null
+      },
+      "artifact": "module.sir",
+      "singleSitePatch": {
+        "path": "/functions/0/blocks/0/operations/4/memory/after",
+        "before": [
+          "sha256:0ce48a22a6084fd9bad879ff31938293d23492b2a6d7d78334397a92d0d0e452"
+        ],
+        "after": [
+          "sha256:45e9f78eb2acfbdb78d4b5d40ede3314da02a1a5973852386cdeb71a5db7b139"
+        ],
+        "operation": "replace"
+      },
+      "linkedOperations": [
+        {
+          "id": "loan",
+          "op": "borrow.read"
+        }
+      ],
+      "originalDigest": "sha256:01c758e6cebe1c2f388cb671af1da9ebaed49ea2ad6a6cb3c54ae63b1a70017a",
+      "rehashedArtifact": "sha256:e7722e5f01e611eee0374bb357e2f7b6a04d5782d44c24d8bce2fa152edbd34e",
+      "revisionUnderTest": "sha256:bd4995c99369592f8a5018a4ec55afc6c0d21de6b8e89b4b3e1e21a9ee192728",
+      "rootUnderTest": "sha256:f75877ac8f350f941f8f2fbed39a2025c765f30cfa2910bd61b2b2328fda040f",
+      "publishedELF": "sha256:92e6ff8fbee46e7abe3ea9c646974757679db153881855321c83216a76456624"
+    },
+    {
+      "case": "oir-edge",
+      "fixture": "B-arithmetic",
+      "stage": "oir",
+      "expectedCode": "CFGEdge",
+      "status": "Rejected",
+      "diagnostic": "CFGEdge",
+      "firstDivergence": {
+        "path": "/oir/w5arithmetic/app/run/entry/first",
+        "expected": [
+          "Ok",
+          "Overflow"
+        ],
+        "observed": [
+          "Overflow"
+        ]
+      },
+      "artifact": "module.oir",
+      "singleSitePatch": {
+        "path": "/functions/0/edges/0",
+        "before": {
+          "arguments": [
+            "payload:edge:first:Ok"
+          ],
+          "arm": "Ok",
+          "backedge": false,
+          "from": "entry",
+          "id": "edge:first:Ok",
+          "to": "subtract"
+        },
+        "after": null,
+        "operation": "delete"
+      },
+      "linkedOperations": [],
+      "originalDigest": "sha256:b2876394f18344f24fcd96e43456e1103654d5ef882c825e4ff59bef23448d83",
+      "rehashedArtifact": "sha256:8da6fcd3b36df0044b0a58faf2db0c5f3dc6b2771a99021dfc1d0ce05ec7c848",
+      "revisionUnderTest": "sha256:18f5e47c5ff6523aa0af0bf4a70cd790bbabc42bdd4a581c2271eec84a10a362",
+      "rootUnderTest": "sha256:a874ee83f0d502cca45d8f5afe8cdc009694b10e7f205c7065d3bd96dd02876a",
+      "publishedELF": "sha256:c445b7583e77d9286cf41e4a522954a2d70faa7f30c6c678f6a14655b62d5b9a"
+    },
+    {
+      "case": "oir-target",
+      "fixture": "B-arithmetic",
+      "stage": "oir",
+      "expectedCode": "CFGTarget",
+      "status": "Rejected",
+      "diagnostic": "CFGTarget",
+      "firstDivergence": {
+        "path": "/oir/w5arithmetic/app/run/entry/edge:first:Ok",
+        "expected": "subtract",
+        "observed": "entry"
+      },
+      "artifact": "module.oir",
+      "singleSitePatch": {
+        "path": "/functions/0/edges/0/to",
+        "before": "subtract",
+        "after": "entry",
+        "operation": "replace"
+      },
+      "linkedOperations": [],
+      "originalDigest": "sha256:b2876394f18344f24fcd96e43456e1103654d5ef882c825e4ff59bef23448d83",
+      "rehashedArtifact": "sha256:f8b6b4ab35673ee6f479226a9cf186d1665665d57d22ec4c534edf75490680e8",
+      "revisionUnderTest": "sha256:18f5e47c5ff6523aa0af0bf4a70cd790bbabc42bdd4a581c2271eec84a10a362",
+      "rootUnderTest": "sha256:a874ee83f0d502cca45d8f5afe8cdc009694b10e7f205c7065d3bd96dd02876a",
+      "publishedELF": "sha256:c445b7583e77d9286cf41e4a522954a2d70faa7f30c6c678f6a14655b62d5b9a"
+    },
+    {
+      "case": "oir-memory",
+      "fixture": "I-ownership",
+      "stage": "oir",
+      "expectedCode": "Dependency.memory",
+      "status": "Rejected",
+      "diagnostic": "Dependency.memory",
+      "firstDivergence": {
+        "path": "/oir/w5ownership/app/run/entry/op:observed/memory",
+        "expected": [
+          "op:init",
+          "reaching-write",
+          "@slot"
+        ],
+        "observed": null
+      },
+      "artifact": "module.oir",
+      "singleSitePatch": {
+        "path": "/functions/0/blocks/0/operations/5/dependencies/memory",
+        "before": [
+          {
+            "from": "op:init",
+            "kind": "reaching-write",
+            "resource": "@slot",
+            "span": "block"
+          },
+          {
+            "from": "op:init",
+            "kind": "read-after-write",
+            "resource": "@slot",
+            "span": "block"
+          },
+          {
+            "from": "op:slot",
+            "kind": "rights-or-storage-order",
+            "resource": "@slot",
+            "span": "block"
+          }
+        ],
+        "after": [
+          {
+            "from": "op:init",
+            "kind": "read-after-write",
+            "resource": "@slot",
+            "span": "block"
+          },
+          {
+            "from": "op:slot",
+            "kind": "rights-or-storage-order",
+            "resource": "@slot",
+            "span": "block"
+          }
+        ],
+        "operation": "replace"
+      },
+      "linkedOperations": [
+        {
+          "id": "op:observed",
+          "opcode": "ref.load"
+        }
+      ],
+      "originalDigest": "sha256:4ea2c2921929dc94cadf01bada70372dfaec25ab3e20dd23bf33f4211e47fcb2",
+      "rehashedArtifact": "sha256:9a7d6684cffe0c1fe3623c1daa1797c198f7784f2e9747c774050cb2ac50c07a",
+      "revisionUnderTest": "sha256:bd4995c99369592f8a5018a4ec55afc6c0d21de6b8e89b4b3e1e21a9ee192728",
+      "rootUnderTest": "sha256:f75877ac8f350f941f8f2fbed39a2025c765f30cfa2910bd61b2b2328fda040f",
+      "publishedELF": "sha256:92e6ff8fbee46e7abe3ea9c646974757679db153881855321c83216a76456624"
+    },
+    {
+      "case": "oir-error",
+      "fixture": "B-arithmetic",
+      "stage": "oir",
+      "expectedCode": "Dependency.error",
+      "status": "Rejected",
+      "diagnostic": "Dependency.error",
+      "firstDivergence": {
+        "path": "/oir/w5arithmetic/app/run/entry/op:product/error",
+        "expected": [
+          "$entry",
+          "checked-outcome",
+          "Result"
+        ],
+        "observed": null
+      },
+      "artifact": "module.oir",
+      "singleSitePatch": {
+        "path": "/functions/0/blocks/1/operations/0/dependencies/error",
+        "before": [
+          {
+            "from": "$entry",
+            "kind": "checked-outcome",
+            "resource": "Result",
+            "span": "entry"
+          }
+        ],
+        "after": [],
+        "operation": "replace"
+      },
+      "linkedOperations": [
+        {
+          "id": "op:product",
+          "opcode": "u32.mul.checked"
+        }
+      ],
+      "originalDigest": "sha256:b2876394f18344f24fcd96e43456e1103654d5ef882c825e4ff59bef23448d83",
+      "rehashedArtifact": "sha256:067f2058dc310ff66a13fcdefa7a0337cc4cc2ce6c96d73f8e451f5e5c603422",
+      "revisionUnderTest": "sha256:18f5e47c5ff6523aa0af0bf4a70cd790bbabc42bdd4a581c2271eec84a10a362",
+      "rootUnderTest": "sha256:a874ee83f0d502cca45d8f5afe8cdc009694b10e7f205c7065d3bd96dd02876a",
+      "publishedELF": "sha256:c445b7583e77d9286cf41e4a522954a2d70faa7f30c6c678f6a14655b62d5b9a"
+    },
+    {
+      "case": "oir-ssa",
+      "fixture": "B-arithmetic",
+      "stage": "oir",
+      "expectedCode": "SSAOperand",
+      "status": "Rejected",
+      "diagnostic": "SSAOperand",
+      "firstDivergence": {
+        "path": "/oir/w5arithmetic/app/run/entry/op:product",
+        "expected": [
+          {
+            "value": "lit:u32:46001",
+            "type": "U32"
+          },
+          {
+            "value": "lit:u32:271",
+            "type": "U32"
+          }
+        ],
+        "observed": [
+          {
+            "type": "U32",
+            "value": "lit:u32:0"
+          },
+          {
+            "type": "U32",
+            "value": "lit:u32:271"
+          }
+        ]
+      },
+      "artifact": "module.oir",
+      "singleSitePatch": {
+        "path": "/functions/0/blocks/1/operations/0/operands/0/value",
+        "before": "lit:u32:46001",
+        "after": "lit:u32:0",
+        "operation": "replace"
+      },
+      "linkedOperations": [
+        {
+          "id": "op:product",
+          "opcode": "u32.mul.checked"
+        }
+      ],
+      "originalDigest": "sha256:b2876394f18344f24fcd96e43456e1103654d5ef882c825e4ff59bef23448d83",
+      "rehashedArtifact": "sha256:882d732f9fa6e045f83887ee22a503f6b528eebb4d9c798adde6ac2782a762cc",
+      "revisionUnderTest": "sha256:18f5e47c5ff6523aa0af0bf4a70cd790bbabc42bdd4a581c2271eec84a10a362",
+      "rootUnderTest": "sha256:a874ee83f0d502cca45d8f5afe8cdc009694b10e7f205c7065d3bd96dd02876a",
+      "publishedELF": "sha256:c445b7583e77d9286cf41e4a522954a2d70faa7f30c6c678f6a14655b62d5b9a"
+    },
+    {
+      "case": "oir-publication",
+      "fixture": "B-arithmetic",
+      "stage": "oir",
+      "expectedCode": "Dependency.publication",
+      "status": "Rejected",
+      "diagnostic": "Dependency.publication",
+      "firstDivergence": {
+        "path": "/oir/w5arithmetic/app/run/bad/op:unexpected/publication",
+        "expected": [
+          "$entry",
+          "return-context",
+          "completion"
+        ],
+        "observed": null
+      },
+      "artifact": "module.oir",
+      "singleSitePatch": {
+        "path": "/functions/0/blocks/0/terminator/dependencies/publication",
+        "before": [
+          {
+            "from": "$entry",
+            "kind": "return-context",
+            "resource": "completion",
+            "span": "entry"
+          },
+          {
+            "from": "op:byte",
+            "kind": "publish-after",
+            "resource": "completion",
+            "span": "path"
+          },
+          {
+            "from": "op:delta",
+            "kind": "publish-after",
+            "resource": "completion",
+            "span": "path"
+          },
+          {
+            "from": "op:plus",
+            "kind": "publish-after",
+            "resource": "completion",
+            "span": "path"
+          },
+          {
+            "from": "op:product",
+            "kind": "publish-after",
+            "resource": "completion",
+            "span": "path"
+          }
+        ],
+        "after": [
+          {
+            "from": "op:byte",
+            "kind": "publish-after",
+            "resource": "completion",
+            "span": "path"
+          },
+          {
+            "from": "op:delta",
+            "kind": "publish-after",
+            "resource": "completion",
+            "span": "path"
+          },
+          {
+            "from": "op:plus",
+            "kind": "publish-after",
+            "resource": "completion",
+            "span": "path"
+          },
+          {
+            "from": "op:product",
+            "kind": "publish-after",
+            "resource": "completion",
+            "span": "path"
+          }
+        ],
+        "operation": "replace"
+      },
+      "linkedOperations": [
+        {
+          "id": "op:unexpected",
+          "opcode": "return"
+        }
+      ],
+      "originalDigest": "sha256:b2876394f18344f24fcd96e43456e1103654d5ef882c825e4ff59bef23448d83",
+      "rehashedArtifact": "sha256:46d5b802a5b697ac35d984ec8c3dcbd8d73293a6cebe1cffc78d689091a52c70",
+      "revisionUnderTest": "sha256:18f5e47c5ff6523aa0af0bf4a70cd790bbabc42bdd4a581c2271eec84a10a362",
+      "rootUnderTest": "sha256:a874ee83f0d502cca45d8f5afe8cdc009694b10e7f205c7065d3bd96dd02876a",
+      "publishedELF": "sha256:c445b7583e77d9286cf41e4a522954a2d70faa7f30c6c678f6a14655b62d5b9a"
+    },
+    {
+      "case": "mir-register",
+      "fixture": "B-arithmetic",
+      "stage": "mir",
+      "expectedCode": "MachineReadUndefined",
+      "status": "Rejected",
+      "diagnostic": "MachineReadUndefined",
+      "firstDivergence": {
+        "path": "/mir/w5arithmetic/app/run/op:plus",
+        "expected": null,
+        "observed": "ecx"
+      },
+      "artifact": "module.mir",
+      "singleSitePatch": {
+        "path": "/functions/0/blocks/3/instructions/0/operands/1",
+        "before": "ebx",
+        "after": "ecx",
+        "operation": "replace"
+      },
+      "linkedOperations": [
+        {
+          "id": ".Laura_f_773561726974686d65746963_617070_72756e_3.0",
+          "opID": "X64.001"
+        }
+      ],
+      "originalDigest": "sha256:8e42a4a9a0775a24c723d5790f680cbd81bbfcd1ed102b6f359f9b6bda56e977",
+      "rehashedArtifact": "sha256:aa08476436f000d3a64a6b9ca56efe36b6751dc6742448ebf8c99efc9fe4202e",
+      "revisionUnderTest": "sha256:18f5e47c5ff6523aa0af0bf4a70cd790bbabc42bdd4a581c2271eec84a10a362",
+      "rootUnderTest": "sha256:a874ee83f0d502cca45d8f5afe8cdc009694b10e7f205c7065d3bd96dd02876a",
+      "publishedELF": "sha256:c445b7583e77d9286cf41e4a522954a2d70faa7f30c6c678f6a14655b62d5b9a"
+    },
+    {
+      "case": "mir-instruction",
+      "fixture": "B-arithmetic",
+      "stage": "mir",
+      "expectedCode": "MachineNumericResult",
+      "status": "Rejected",
+      "diagnostic": "MachineNumericResult",
+      "firstDivergence": {
+        "path": "/mir/w5arithmetic/app/run/op:plus/[0, 12]",
+        "expected": 12,
+        "observed": 256
+      },
+      "artifact": "module.mir",
+      "singleSitePatch": {
+        "path": "/functions/0/blocks/3/instructions/2/mnemonic",
+        "before": "add",
+        "after": "sub",
+        "operation": "replace"
+      },
+      "linkedOperations": [
+        {
+          "id": ".Laura_f_773561726974686d65746963_617070_72756e_3.2",
+          "opID": "X64.007"
+        }
+      ],
+      "originalDigest": "sha256:8e42a4a9a0775a24c723d5790f680cbd81bbfcd1ed102b6f359f9b6bda56e977",
+      "rehashedArtifact": "sha256:dd46d3407f3a67da97cab4eaf24774d09a0825a28d86e776b2a5865c82a2d90e",
+      "revisionUnderTest": "sha256:18f5e47c5ff6523aa0af0bf4a70cd790bbabc42bdd4a581c2271eec84a10a362",
+      "rootUnderTest": "sha256:a874ee83f0d502cca45d8f5afe8cdc009694b10e7f205c7065d3bd96dd02876a",
+      "publishedELF": "sha256:c445b7583e77d9286cf41e4a522954a2d70faa7f30c6c678f6a14655b62d5b9a"
+    },
+    {
+      "case": "mir-overflow",
+      "fixture": "B-arithmetic",
+      "stage": "mir",
+      "expectedCode": "MachineNumericResult",
+      "status": "Rejected",
+      "diagnostic": "MachineNumericResult",
+      "firstDivergence": {
+        "path": "/mir/w5arithmetic/app/run/op:plus/[255, 12]",
+        "expected": 256,
+        "observed": 267
+      },
+      "artifact": "module.mir",
+      "singleSitePatch": {
+        "path": "/functions/0/blocks/3/instructions/3/operands/1",
+        "before": "255",
+        "after": "eax",
+        "operation": "replace"
+      },
+      "linkedOperations": [
+        {
+          "id": ".Laura_f_773561726974686d65746963_617070_72756e_3.3",
+          "opID": "X64.009"
+        }
+      ],
+      "originalDigest": "sha256:8e42a4a9a0775a24c723d5790f680cbd81bbfcd1ed102b6f359f9b6bda56e977",
+      "rehashedArtifact": "sha256:be21ba7f1ec8198c6930047fc54718561a7fa4ee4e648be7de93f85bcad6304d",
+      "revisionUnderTest": "sha256:18f5e47c5ff6523aa0af0bf4a70cd790bbabc42bdd4a581c2271eec84a10a362",
+      "rootUnderTest": "sha256:a874ee83f0d502cca45d8f5afe8cdc009694b10e7f205c7065d3bd96dd02876a",
+      "publishedELF": "sha256:c445b7583e77d9286cf41e4a522954a2d70faa7f30c6c678f6a14655b62d5b9a"
+    },
+    {
+      "case": "mir-slot",
+      "fixture": "I-ownership",
+      "stage": "mir",
+      "expectedCode": "StackSlot",
+      "status": "Rejected",
+      "diagnostic": "StackSlot",
+      "firstDivergence": {
+        "path": "/mir/w5ownership/app/run/slots/save:r12",
+        "expected": null,
+        "observed": null
+      },
+      "artifact": "module.mir",
+      "singleSitePatch": {
+        "path": "/functions/0/plan/slots/save:r12/offset",
+        "before": 24,
+        "after": 65535,
+        "operation": "replace"
+      },
+      "linkedOperations": [],
+      "originalDigest": "sha256:302a303e426b6ba065ddea2a51cd97896da6d8f8b79e094ba779ee9de1342daa",
+      "rehashedArtifact": "sha256:a00070d0c6f20272a6049d6c1fb10d6906d9f4411dcfe4fa70c8f0337f61cdaa",
+      "revisionUnderTest": "sha256:bd4995c99369592f8a5018a4ec55afc6c0d21de6b8e89b4b3e1e21a9ee192728",
+      "rootUnderTest": "sha256:f75877ac8f350f941f8f2fbed39a2025c765f30cfa2910bd61b2b2328fda040f",
+      "publishedELF": "sha256:92e6ff8fbee46e7abe3ea9c646974757679db153881855321c83216a76456624"
+    },
+    {
+      "case": "mir-abi",
+      "fixture": "F-modules",
+      "stage": "mir",
+      "expectedCode": "MachineABI",
+      "status": "Rejected",
+      "diagnostic": "MachineABI",
+      "firstDivergence": {
+        "path": "/mir/w5modules/selector/select/plan/abi",
+        "expected": {
+          "result": "direct",
+          "arguments": [
+            {
+              "id": "a0",
+              "kind": "register",
+              "reg": "rdi"
+            },
+            {
+              "id": "a1",
+              "kind": "register",
+              "reg": "rsi"
+            },
+            {
+              "id": "a2",
+              "kind": "register",
+              "reg": "rdx"
+            },
+            {
+              "id": "a3",
+              "kind": "register",
+              "reg": "rcx"
+            },
+            {
+              "id": "a4",
+              "kind": "register",
+              "reg": "r8"
+            },
+            {
+              "id": "a5",
+              "kind": "register",
+              "reg": "r9"
+            },
+            {
+              "id": "a6",
+              "kind": "stack",
+              "offset": 16
+            },
+            {
+              "id": "a7",
+              "kind": "stack",
+              "offset": 24
+            },
+            {
+              "id": "a8",
+              "kind": "stack",
+              "offset": 32
+            }
+          ],
+          "stackBytes": 24
+        },
+        "observed": {
+          "arguments": [
+            {
+              "id": "a0",
+              "kind": "register",
+              "reg": "rdi"
+            },
+            {
+              "id": "a1",
+              "kind": "register",
+              "reg": "rsi"
+            },
+            {
+              "id": "a2",
+              "kind": "register",
+              "reg": "rdx"
+            },
+            {
+              "id": "a3",
+              "kind": "register",
+              "reg": "rcx"
+            },
+            {
+              "id": "a4",
+              "kind": "register",
+              "reg": "r8"
+            },
+            {
+              "id": "a5",
+              "kind": "register",
+              "reg": "r9"
+            },
+            {
+              "id": "a6",
+              "kind": "stack",
+              "offset": 48
+            },
+            {
+              "id": "a7",
+              "kind": "stack",
+              "offset": 24
+            },
+            {
+              "id": "a8",
+              "kind": "stack",
+              "offset": 32
+            }
+          ],
+          "result": "direct",
+          "stackBytes": 24
+        }
+      },
+      "artifact": "module.mir",
+      "singleSitePatch": {
+        "path": "/functions/1/plan/abi/arguments/6/offset",
+        "before": 16,
+        "after": 48,
+        "operation": "replace"
+      },
+      "linkedOperations": [],
+      "originalDigest": "sha256:5bf31ed4934b65f2a66dfabaa501076a9849f1b189bc4be47f7a0764f73b3138",
+      "rehashedArtifact": "sha256:5c01f4dbc9efa06542eca636d25a796164c27c33396d05e2c811d1f5391f589a",
+      "revisionUnderTest": "sha256:509fed46689955443cabc8e4bb5db0dc1e4ed7663a7eaa28137545961e81938b",
+      "rootUnderTest": "sha256:2738c26494a0f2ced341dda4e5719318e79522b364d3cbd1c502c396b0b1b2f7",
+      "publishedELF": "sha256:66b577962cb9d3cc8ccd3df56796786c5fb4f2dc272fc30b15d269bd268f0625"
+    },
+    {
+      "case": "mir-target",
+      "fixture": "B-arithmetic",
+      "stage": "mir",
+      "expectedCode": "MachineBranch",
+      "status": "Rejected",
+      "diagnostic": "MachineBranch",
+      "firstDivergence": {
+        "path": "/mir/w5arithmetic/app/run/.Laura_f_773561726974686d65746963_617070_72756e_0",
+        "expected": [
+          ".Laura_f_773561726974686d65746963_617070_72756e_2"
+        ],
+        "observed": [
+          ".Laura_f_773561726974686d65746963_617070_72756e_0"
+        ]
+      },
+      "artifact": "module.mir",
+      "singleSitePatch": {
+        "path": "/functions/0/blocks/0/instructions/5/operands/0",
+        "before": ".Laura_f_773561726974686d65746963_617070_72756e_2",
+        "after": ".Laura_f_773561726974686d65746963_617070_72756e_0",
+        "operation": "replace"
+      },
+      "linkedOperations": [
+        {
+          "id": ".Laura_f_773561726974686d65746963_617070_72756e_0.5",
+          "opID": "X64.030"
+        }
+      ],
+      "originalDigest": "sha256:8e42a4a9a0775a24c723d5790f680cbd81bbfcd1ed102b6f359f9b6bda56e977",
+      "rehashedArtifact": "sha256:af2c2050cd331fe12351e33611f7c1d6fe560dba52b1de58761af073f131b3e2",
+      "revisionUnderTest": "sha256:18f5e47c5ff6523aa0af0bf4a70cd790bbabc42bdd4a581c2271eec84a10a362",
+      "rootUnderTest": "sha256:a874ee83f0d502cca45d8f5afe8cdc009694b10e7f205c7065d3bd96dd02876a",
+      "publishedELF": "sha256:c445b7583e77d9286cf41e4a522954a2d70faa7f30c6c678f6a14655b62d5b9a"
+    }
+  ]
+}

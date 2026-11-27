@@ -1,0 +1,7 @@
+v1.7\evidence\logical-windows.json: bytes=17637 sha256=9549ece186e3bbce7cf31532d8fb8c11cb57bb63ec2bf3d1edaa047b1aa0c7a4
+  idempotent: journal=25 operations=6 orders=7 provider[charges=8 queries=2 debits=5 receipts=6]
+  manual: journal=8 operations=2 orders=2 provider[charges=2 queries=2 debits=1 receipts=1]
+v1.7\evidence\logical-linux.json: bytes=17637 sha256=9549ece186e3bbce7cf31532d8fb8c11cb57bb63ec2bf3d1edaa047b1aa0c7a4
+  idempotent: journal=25 operations=6 orders=7 provider[charges=8 queries=2 debits=5 receipts=6]
+  manual: journal=8 operations=2 orders=2 provider[charges=2 queries=2 debits=1 receipts=1]
+PASS 11: canonical logical observations are byte-identical

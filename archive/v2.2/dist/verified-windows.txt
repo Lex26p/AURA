@@ -1,0 +1,24 @@
+verified 164 hashes
+match app=shop segment=1 published=11 state-sha256=59621665450fa97a3ee8db9f3f639698115a6e2d37c14cbd1d1b06656a411c1a
+{"compensated":1,"operations":3,"ownerRequired":0,"paid":2,"pending":0,"publications":11,"review":0,"status":"consistent","stock":{"cup":3,"kit":2,"tea":0}}
+PASS 01 02 08 09 definitive refusal, one release, durable result and compensation deduplication
+PASS 03 cancelled after reservation, before external send
+PASS 10 revoked after reservation, before external send
+PASS 04 05 post-intent cancellation denied, restarted host found original receipt through read-only query
+PASS 10 post-intent revocation: retained stock and review
+PASS 06 durable confirmation survived failed publication; repair did not dispatch again
+PASS 07 11 12 process exit 81 before replacement during release; final balance restored
+PASS 07 11 12 process exit 82 after replacement during release; final balance restored
+PASS 13 14 multiple orders balance, portable offline replay and independent detection of altered stock
+business-scenarios=12 bytes=49016 SHA-256=e9456ece602a86ac2e310b3247952f4efefe744f28dabe1b87f042398903d494
+PASS 16 native AI broker, independent counterexamples, admissions, live payment and compensation
+{"create":{"candidate":"70f40b1e73d5976498c32e0da228207d8ee2eeb47d05cf365fe78c18c7a48ed6","requests":41},"fixture":{"candidate":"a9a9b8f8ff21411bbb436654e66edd72418a809f54caa3f920362f64cb3dcafd","requests":8},"orders":{"publish-fault":"paid","release-fault":"declined"},"replay":"match app=shop segment=1 published=6 state-sha256=7ed41cb1f61d2ce53c21f999f2b018c7acdda637701ce2551de71e458633b02c","stock":{"cup":3,"kit":2,"tea":1}}
+public-report-sha256=6c8d809ecc5e96a8e509fad98386eaf9d94c7e87b4f0311c7e1a90692c785817
+platform=Windows AMD64 core-sha256=f2b943a4a455f1c1fde54bf77763ead545e34633583b36107810a7f9d0804f36
+PASS paid and compensated obligations archived; state and watermarks preserved
+match segments=2 match app=shop segment=2 published=0 state-sha256=595fb261a68289247da999eb0c57599bac3ed5f55bbbf9663500986c4d0a52c9
+PASS unknown payment retained its unit; rotation rejected before archive creation
+match app=shop segment=1 published=3 state-sha256=ad05357f0030839c9170549a0b09c1a2742f0fd101735227d428d0e448922711
+PASS two held kits; attempts 1 and 2 stayed bounded; independent cup order paid
+match app=shop segment=1 published=7 state-sha256=f7abc6d7685e2ea8492b85749e1cbc9074be8dd2a68e0958892b18141550a7ca
+PASS packaged Windows x64 V2.2 release

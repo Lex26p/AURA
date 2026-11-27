@@ -1,0 +1,48 @@
+validation PASS
+PASS Predicate precedes bound, negative bound is a domain error; rollback holds
+PASS Insufficient local bound produces a resource outcome and preserves state
+PASS Unexpected resource refusal produces a counterexample
+PASS Unknown limit type
+PASS Predicate must be Bool
+PASS Accumulator type invariant
+PASS Initializer is outside binder
+PASS Limit is outside binder
+PASS Both lazy disjunction operands checked
+PASS Quotient operand type
+PASS Remainder operand type
+PASS Fallback branch checked even on success
+PASS Invalid recover code 'resource-limit'
+PASS Invalid recover code 'iteration-limit'
+PASS Invalid recover code 'input-type'
+PASS Invalid recover code 'reject:'
+PASS Invalid recover code 'reject:a\x00b'
+PASS Malformed iterate
+PASS No arbitrary contract error strings
+PASS Type-correct wrong body is rejected by owner examples
+PASS Exact domain recovery leaves a resource refusal visible
+PASS Handled divide-by-zero and lazy fallback
+PASS Unmatched error remains a domain failure
+PASS Unexecuted nested loop in unused function is still checked
+PASS Global budget wins before a huge local bound
+Passed 25 V1.6 validation checks.
+scenarios PASS
+PASS analytics: 100000 runtime numbers, two runs and two full replays, {"large": {"count": 13504, "max": 1000, "mean": 550, "min": 100, "sum": 7434120}, "negative": {"count": 15033, "max": -2, "mean": -500, "min": -1000, "sum": -7526768}, "small": {"count": 1483, "max": 98, "mean": 50, "min": 2, "sum": 74383}}
+PASS orders: atomic shortage, iteration-limit, recovery 81/82, gross=588 paid=302, Int64 maximum price
+PASS mutations: wrong logic produced a counterexample, wrong operand rejected by typing; global event budget aborted the long iteration
+Observation report SHA-256 58a599a7973270adaa0b41950f5d7708fa7aa0f09f790037a6a6238083aaf704
+development PASS
+PASS guide, empty baseline, direct nested dependencies and literal list
+PASS invalid MARK, exact trace length range, DRAFT and admission guard
+PASS malformed DEFINE retains READY; signature edit preserves body, invalidates verdict and permits repair
+PASS first output and state differences, preserved READY hash and owner admission
+ai_replay PASS
+PASS real author transcript reconstructed; counterexample, correction, comparison and immutable admission
+candidate=1c5d6de62253d240e15738ba3186ded03664a46ccc234d2ac07eb80c4b59a603 archive-sha256=9173a32dc864926294955c22d4b69af062bb57cab15f45790e414ec8d3cc0145
+PASS 255 fresh input pairs; independent gcd oracle {"gcdSum":1354,"nonzero":187}
+position=1 status=ok output={"gcdSum":1354,"nonzero":187} state-sha256=22751ab99394ebdbd23250e809f276bcdc67f24c3779f55653f9b7b70f8d26f6
+position=2 status=error error=iteration-limit state-sha256=22751ab99394ebdbd23250e809f276bcdc67f24c3779f55653f9b7b70f8d26f6
+position=3 status=error error=reject:negative state-sha256=22751ab99394ebdbd23250e809f276bcdc67f24c3779f55653f9b7b70f8d26f6
+position=4 status=ok output={"gcdSum":0,"nonzero":0} state-sha256=ac313006111f1881071f10e8df87463f956a09c6875cca6014677886a9148cb1
+match run=unseen revision=R1 steps=4 state-sha256=ac313006111f1881071f10e8df87463f956a09c6875cca6014677886a9148cb1
+position=2 status=error error=iteration-limit state-sha256=22751ab99394ebdbd23250e809f276bcdc67f24c3779f55653f9b7b70f8d26f6
+match run=sample revision=R1 steps=2 state-sha256=22751ab99394ebdbd23250e809f276bcdc67f24c3779f55653f9b7b70f8d26f6

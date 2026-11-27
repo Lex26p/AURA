@@ -1,0 +1,67 @@
+{
+  "id": "work",
+  "base": 3,
+  "actions": [
+    {
+      "op": "update",
+      "entity": "Tasks",
+      "id": "t-read",
+      "expect": 3,
+      "values": {
+        "assignee": "u-ada",
+        "status": "doing"
+      }
+    },
+    {
+      "op": "update",
+      "entity": "Tasks",
+      "id": "t-test",
+      "expect": 3,
+      "values": {
+        "assignee": "u-boris",
+        "status": "done"
+      }
+    },
+    {
+      "op": "create",
+      "entity": "Comments",
+      "id": "c-check",
+      "values": {
+        "task": "t-read",
+        "author": "u-ada",
+        "text": "Record identity checked.",
+        "created": "2026-11-20T10:00:00Z"
+      }
+    },
+    {
+      "op": "create",
+      "entity": "TaskRelations",
+      "id": "r-read-index",
+      "values": {
+        "source": "t-read",
+        "target": "t-index",
+        "kind": "blocks"
+      }
+    },
+    {
+      "op": "create",
+      "entity": "TaskRelations",
+      "id": "r-read-test",
+      "values": {
+        "source": "t-read",
+        "target": "t-test",
+        "kind": "relates"
+      }
+    },
+    {
+      "op": "create",
+      "entity": "TaskRelations",
+      "id": "r-index-test",
+      "values": {
+        "source": "t-index",
+        "target": "t-test",
+        "kind": "blocks"
+      }
+    }
+  ]
+}

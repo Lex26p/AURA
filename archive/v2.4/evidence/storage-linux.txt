@@ -1,0 +1,9 @@
+PASS owner contract survives reload: refused transaction and schema change roll back; original receipt returned, reused ID with new payload denied
+PASS issuer boundaries: filter and sort traversal require the target grant; owner contracts protected; revoked read denied
+PASS cascade preview returned all three affected IDs in two exact entity counts and left the state unchanged
+PASS exported exactly three committed frames, verified offline query/replay and rejected offline mutation
+PASS replay rejected independent image with truncated frame
+PASS replay rejected independent image with missing frame
+PASS replay rejected independent image with rewritten-middle frame
+PASS replay rejected independent image with rewritten-tip frame
+PASS process exit 81 before commit left one invisible frame; a distinct successful commit replaced it without losing the archived data

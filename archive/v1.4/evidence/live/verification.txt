@@ -1,0 +1,7 @@
+R1 owner ADMIT aed25f1d91780c1d86ac19d0055c6df95963d564cc24a34e74238797f4585062; provider=Codex
+R2 owner ADMIT c1c27109a00f8878f78e234db3929fb3be34eb10ca5bddd20ad26c94ea358585; provider=Codex
+Rejected improve candidate: case="positive-successor-product" step=1 event="score" input=[-3,0,2,5] expected=36 actual=29
+Independent verification reproduced the rejected candidate and counterexample.
+R1 output=779 processed=1, replay match
+R2 output=826 processed=1, replay match
+PASS. Архив живого сеанса SHA-256 4AB4452D6F0D8C476DAA5C761A26CCB237AAD7F42396A438EB75E32A7FEBE5E1

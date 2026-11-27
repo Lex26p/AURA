@@ -1,0 +1,915 @@
+[
+ {
+  "id": "u8.add.checked",
+  "rule": "037 §4; registry/1",
+  "expected": "wire shape valid",
+  "bad": "remove final operand or add an unexpected one to a zero-operand operation",
+  "input": {
+   "id": "fixtureNode",
+   "op": "u8.add.checked",
+   "version": 1,
+   "args": [
+    {
+     "u8": 1
+    },
+    {
+     "u8": 1
+    }
+   ]
+  }
+ },
+ {
+  "id": "u8.mul.checked",
+  "rule": "037 §4; registry/1",
+  "expected": "wire shape valid",
+  "bad": "remove final operand or add an unexpected one to a zero-operand operation",
+  "input": {
+   "id": "fixtureNode",
+   "op": "u8.mul.checked",
+   "version": 1,
+   "args": [
+    {
+     "u8": 1
+    },
+    {
+     "u8": 1
+    }
+   ]
+  }
+ },
+ {
+  "id": "u8.sub.checked",
+  "rule": "037 §4; registry/1",
+  "expected": "wire shape valid",
+  "bad": "remove final operand or add an unexpected one to a zero-operand operation",
+  "input": {
+   "id": "fixtureNode",
+   "op": "u8.sub.checked",
+   "version": 1,
+   "args": [
+    {
+     "u8": 1
+    },
+    {
+     "u8": 1
+    }
+   ]
+  }
+ },
+ {
+  "id": "u8.eq",
+  "rule": "037 §4; registry/1",
+  "expected": "wire shape valid",
+  "bad": "remove final operand or add an unexpected one to a zero-operand operation",
+  "input": {
+   "id": "fixtureNode",
+   "op": "u8.eq",
+   "version": 1,
+   "args": [
+    {
+     "u8": 1
+    },
+    {
+     "u8": 1
+    }
+   ]
+  }
+ },
+ {
+  "id": "u8.ne",
+  "rule": "037 §4; registry/1",
+  "expected": "wire shape valid",
+  "bad": "remove final operand or add an unexpected one to a zero-operand operation",
+  "input": {
+   "id": "fixtureNode",
+   "op": "u8.ne",
+   "version": 1,
+   "args": [
+    {
+     "u8": 1
+    },
+    {
+     "u8": 1
+    }
+   ]
+  }
+ },
+ {
+  "id": "u8.lt",
+  "rule": "037 §4; registry/1",
+  "expected": "wire shape valid",
+  "bad": "remove final operand or add an unexpected one to a zero-operand operation",
+  "input": {
+   "id": "fixtureNode",
+   "op": "u8.lt",
+   "version": 1,
+   "args": [
+    {
+     "u8": 1
+    },
+    {
+     "u8": 1
+    }
+   ]
+  }
+ },
+ {
+  "id": "u8.le",
+  "rule": "037 §4; registry/1",
+  "expected": "wire shape valid",
+  "bad": "remove final operand or add an unexpected one to a zero-operand operation",
+  "input": {
+   "id": "fixtureNode",
+   "op": "u8.le",
+   "version": 1,
+   "args": [
+    {
+     "u8": 1
+    },
+    {
+     "u8": 1
+    }
+   ]
+  }
+ },
+ {
+  "id": "u8.gt",
+  "rule": "037 §4; registry/1",
+  "expected": "wire shape valid",
+  "bad": "remove final operand or add an unexpected one to a zero-operand operation",
+  "input": {
+   "id": "fixtureNode",
+   "op": "u8.gt",
+   "version": 1,
+   "args": [
+    {
+     "u8": 1
+    },
+    {
+     "u8": 1
+    }
+   ]
+  }
+ },
+ {
+  "id": "u8.ge",
+  "rule": "037 §4; registry/1",
+  "expected": "wire shape valid",
+  "bad": "remove final operand or add an unexpected one to a zero-operand operation",
+  "input": {
+   "id": "fixtureNode",
+   "op": "u8.ge",
+   "version": 1,
+   "args": [
+    {
+     "u8": 1
+    },
+    {
+     "u8": 1
+    }
+   ]
+  }
+ },
+ {
+  "id": "u32.add.checked",
+  "rule": "037 §4; registry/1",
+  "expected": "wire shape valid",
+  "bad": "remove final operand or add an unexpected one to a zero-operand operation",
+  "input": {
+   "id": "fixtureNode",
+   "op": "u32.add.checked",
+   "version": 1,
+   "args": [
+    {
+     "u32": 1
+    },
+    {
+     "u32": 1
+    }
+   ]
+  }
+ },
+ {
+  "id": "u32.mul.checked",
+  "rule": "037 §4; registry/1",
+  "expected": "wire shape valid",
+  "bad": "remove final operand or add an unexpected one to a zero-operand operation",
+  "input": {
+   "id": "fixtureNode",
+   "op": "u32.mul.checked",
+   "version": 1,
+   "args": [
+    {
+     "u32": 1
+    },
+    {
+     "u32": 1
+    }
+   ]
+  }
+ },
+ {
+  "id": "u32.sub.checked",
+  "rule": "037 §4; registry/1",
+  "expected": "wire shape valid",
+  "bad": "remove final operand or add an unexpected one to a zero-operand operation",
+  "input": {
+   "id": "fixtureNode",
+   "op": "u32.sub.checked",
+   "version": 1,
+   "args": [
+    {
+     "u32": 1
+    },
+    {
+     "u32": 1
+    }
+   ]
+  }
+ },
+ {
+  "id": "u32.eq",
+  "rule": "037 §4; registry/1",
+  "expected": "wire shape valid",
+  "bad": "remove final operand or add an unexpected one to a zero-operand operation",
+  "input": {
+   "id": "fixtureNode",
+   "op": "u32.eq",
+   "version": 1,
+   "args": [
+    {
+     "u32": 1
+    },
+    {
+     "u32": 1
+    }
+   ]
+  }
+ },
+ {
+  "id": "u32.ne",
+  "rule": "037 §4; registry/1",
+  "expected": "wire shape valid",
+  "bad": "remove final operand or add an unexpected one to a zero-operand operation",
+  "input": {
+   "id": "fixtureNode",
+   "op": "u32.ne",
+   "version": 1,
+   "args": [
+    {
+     "u32": 1
+    },
+    {
+     "u32": 1
+    }
+   ]
+  }
+ },
+ {
+  "id": "u32.lt",
+  "rule": "037 §4; registry/1",
+  "expected": "wire shape valid",
+  "bad": "remove final operand or add an unexpected one to a zero-operand operation",
+  "input": {
+   "id": "fixtureNode",
+   "op": "u32.lt",
+   "version": 1,
+   "args": [
+    {
+     "u32": 1
+    },
+    {
+     "u32": 1
+    }
+   ]
+  }
+ },
+ {
+  "id": "u32.le",
+  "rule": "037 §4; registry/1",
+  "expected": "wire shape valid",
+  "bad": "remove final operand or add an unexpected one to a zero-operand operation",
+  "input": {
+   "id": "fixtureNode",
+   "op": "u32.le",
+   "version": 1,
+   "args": [
+    {
+     "u32": 1
+    },
+    {
+     "u32": 1
+    }
+   ]
+  }
+ },
+ {
+  "id": "u32.gt",
+  "rule": "037 §4; registry/1",
+  "expected": "wire shape valid",
+  "bad": "remove final operand or add an unexpected one to a zero-operand operation",
+  "input": {
+   "id": "fixtureNode",
+   "op": "u32.gt",
+   "version": 1,
+   "args": [
+    {
+     "u32": 1
+    },
+    {
+     "u32": 1
+    }
+   ]
+  }
+ },
+ {
+  "id": "u32.ge",
+  "rule": "037 §4; registry/1",
+  "expected": "wire shape valid",
+  "bad": "remove final operand or add an unexpected one to a zero-operand operation",
+  "input": {
+   "id": "fixtureNode",
+   "op": "u32.ge",
+   "version": 1,
+   "args": [
+    {
+     "u32": 1
+    },
+    {
+     "u32": 1
+    }
+   ]
+  }
+ },
+ {
+  "id": "u8.widen",
+  "rule": "037 §4; registry/1",
+  "expected": "wire shape valid",
+  "bad": "remove final operand or add an unexpected one to a zero-operand operation",
+  "input": {
+   "id": "fixtureNode",
+   "op": "u8.widen",
+   "version": 1,
+   "args": [
+    {
+     "u8": 1
+    }
+   ]
+  }
+ },
+ {
+  "id": "u32.convert.exact",
+  "rule": "037 §4; registry/1",
+  "expected": "wire shape valid",
+  "bad": "remove final operand or add an unexpected one to a zero-operand operation",
+  "input": {
+   "id": "fixtureNode",
+   "op": "u32.convert.exact",
+   "version": 1,
+   "args": [
+    {
+     "u32": 1
+    }
+   ]
+  }
+ },
+ {
+  "id": "copy",
+  "rule": "037 §4; registry/1",
+  "expected": "wire shape valid",
+  "bad": "remove final operand or add an unexpected one to a zero-operand operation",
+  "input": {
+   "id": "fixtureNode",
+   "op": "copy",
+   "version": 1,
+   "args": [
+    {
+     "param": "byte"
+    }
+   ]
+  }
+ },
+ {
+  "id": "move",
+  "rule": "037 §4; registry/1",
+  "expected": "wire shape valid",
+  "bad": "remove final operand or add an unexpected one to a zero-operand operation",
+  "input": {
+   "id": "fixtureNode",
+   "op": "move",
+   "version": 1,
+   "args": [
+    {
+     "param": "owner"
+    }
+   ]
+  }
+ },
+ {
+  "id": "stack.place",
+  "rule": "037 §4; registry/1",
+  "expected": "wire shape valid",
+  "bad": "remove final operand or add an unexpected one to a zero-operand operation",
+  "input": {
+   "id": "fixtureNode",
+   "op": "stack.place",
+   "version": 1,
+   "args": [
+    "U8"
+   ]
+  }
+ },
+ {
+  "id": "static.place",
+  "rule": "037 §4; registry/1",
+  "expected": "wire shape valid",
+  "bad": "remove final operand or add an unexpected one to a zero-operand operation",
+  "input": {
+   "id": "fixtureNode",
+   "op": "static.place",
+   "version": 1,
+   "args": [
+    {
+     "module": "demo",
+     "def": "cache"
+    }
+   ]
+  }
+ },
+ {
+  "id": "borrow.read",
+  "rule": "037 §4; registry/1",
+  "expected": "wire shape valid",
+  "bad": "remove final operand or add an unexpected one to a zero-operand operation",
+  "input": {
+   "id": "fixtureNode",
+   "op": "borrow.read",
+   "version": 1,
+   "args": [
+    {
+     "param": "owner"
+    }
+   ]
+  }
+ },
+ {
+  "id": "borrow.write",
+  "rule": "037 §4; registry/1",
+  "expected": "wire shape valid",
+  "bad": "remove final operand or add an unexpected one to a zero-operand operation",
+  "input": {
+   "id": "fixtureNode",
+   "op": "borrow.write",
+   "version": 1,
+   "args": [
+    {
+     "param": "owner"
+    }
+   ]
+  }
+ },
+ {
+  "id": "borrow.end",
+  "rule": "037 §4; registry/1",
+  "expected": "wire shape valid",
+  "bad": "remove final operand or add an unexpected one to a zero-operand operation",
+  "input": {
+   "id": "fixtureNode",
+   "op": "borrow.end",
+   "version": 1,
+   "args": [
+    {
+     "param": "liveLoan"
+    }
+   ]
+  }
+ },
+ {
+  "id": "ref.load",
+  "rule": "037 §4; registry/1",
+  "expected": "wire shape valid",
+  "bad": "remove final operand or add an unexpected one to a zero-operand operation",
+  "input": {
+   "id": "fixtureNode",
+   "op": "ref.load",
+   "version": 1,
+   "args": [
+    {
+     "param": "readByte"
+    }
+   ]
+  }
+ },
+ {
+  "id": "ref.store",
+  "rule": "037 §4; registry/1",
+  "expected": "wire shape valid",
+  "bad": "remove final operand or add an unexpected one to a zero-operand operation",
+  "input": {
+   "id": "fixtureNode",
+   "op": "ref.store",
+   "version": 1,
+   "args": [
+    {
+     "param": "writeByte"
+    },
+    {
+     "param": "byte"
+    }
+   ]
+  }
+ },
+ {
+  "id": "record.make",
+  "rule": "037 §4; registry/1",
+  "expected": "wire shape valid",
+  "bad": "remove final operand or add an unexpected one to a zero-operand operation",
+  "input": {
+   "id": "fixtureNode",
+   "op": "record.make",
+   "version": 1,
+   "args": [
+    {
+     "nominal": {
+      "module": "demo",
+      "def": "Point"
+     }
+    },
+    [
+     {
+      "field": "x",
+      "value": {
+       "u8": 0
+      }
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "id": "record.field",
+  "rule": "037 §4; registry/1",
+  "expected": "wire shape valid",
+  "bad": "remove final operand or add an unexpected one to a zero-operand operation",
+  "input": {
+   "id": "fixtureNode",
+   "op": "record.field",
+   "version": 1,
+   "args": [
+    {
+     "param": "pointPlace"
+    },
+    "x"
+   ]
+  }
+ },
+ {
+  "id": "enum.make",
+  "rule": "037 §4; registry/1",
+  "expected": "wire shape valid",
+  "bad": "remove final operand or add an unexpected one to a zero-operand operation",
+  "input": {
+   "id": "fixtureNode",
+   "op": "enum.make",
+   "version": 1,
+   "args": [
+    {
+     "nominal": {
+      "module": "demo",
+      "def": "Color"
+     }
+    },
+    "Red"
+   ]
+  }
+ },
+ {
+  "id": "enum.match",
+  "rule": "037 §4; registry/1",
+  "expected": "wire shape valid",
+  "bad": "remove final operand or add an unexpected one to a zero-operand operation",
+  "input": {
+   "id": "fixtureNode",
+   "op": "enum.match",
+   "version": 1,
+   "args": [
+    {
+     "param": "color"
+    },
+    [
+     {
+      "tag": "Red",
+      "edge": {
+       "target": "onRed",
+       "args": []
+      }
+     },
+     {
+      "tag": "Blue",
+      "edge": {
+       "target": "onBlue",
+       "args": []
+      }
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "id": "array.make",
+  "rule": "037 §4; registry/1",
+  "expected": "wire shape valid",
+  "bad": "remove final operand or add an unexpected one to a zero-operand operation",
+  "input": {
+   "id": "fixtureNode",
+   "op": "array.make",
+   "version": 1,
+   "args": [
+    {
+     "array": 1,
+     "element": "U8"
+    },
+    [
+     {
+      "u8": 0
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "id": "array.read",
+  "rule": "037 §4; registry/1",
+  "expected": "wire shape valid",
+  "bad": "remove final operand or add an unexpected one to a zero-operand operation",
+  "input": {
+   "id": "fixtureNode",
+   "op": "array.read",
+   "version": 1,
+   "args": [
+    {
+     "param": "arrayPlace"
+    },
+    {
+     "u32": 0
+    },
+    {
+     "target": "hasElement",
+     "args": []
+    },
+    {
+     "target": "bounds",
+     "args": []
+    }
+   ]
+  }
+ },
+ {
+  "id": "array.write",
+  "rule": "037 §4; registry/1",
+  "expected": "wire shape valid",
+  "bad": "remove final operand or add an unexpected one to a zero-operand operation",
+  "input": {
+   "id": "fixtureNode",
+   "op": "array.write",
+   "version": 1,
+   "args": [
+    {
+     "param": "arrayPlace"
+    },
+    {
+     "u32": 0
+    },
+    {
+     "u8": 1
+    },
+    {
+     "target": "done",
+     "args": []
+    },
+    {
+     "target": "bounds",
+     "args": []
+    }
+   ]
+  }
+ },
+ {
+  "id": "result.ok",
+  "rule": "037 §4; registry/1",
+  "expected": "wire shape valid",
+  "bad": "remove final operand or add an unexpected one to a zero-operand operation",
+  "input": {
+   "id": "fixtureNode",
+   "op": "result.ok",
+   "version": 1,
+   "args": [
+    "U8.Overflow",
+    {
+     "u8": 255
+    }
+   ]
+  }
+ },
+ {
+  "id": "result.err",
+  "rule": "037 §4; registry/1",
+  "expected": "wire shape valid",
+  "bad": "remove final operand or add an unexpected one to a zero-operand operation",
+  "input": {
+   "id": "fixtureNode",
+   "op": "result.err",
+   "version": 1,
+   "args": [
+    "U8.Overflow",
+    "Overflow"
+   ]
+  }
+ },
+ {
+  "id": "matchResult",
+  "rule": "037 §4; registry/1",
+  "expected": "wire shape valid",
+  "bad": "remove final operand or add an unexpected one to a zero-operand operation",
+  "input": {
+   "id": "fixtureNode",
+   "op": "matchResult",
+   "version": 1,
+   "args": [
+    {
+     "param": "outcome"
+    },
+    [
+     {
+      "tag": "Ok",
+      "edge": {
+       "target": "onOk",
+       "args": []
+      }
+     },
+     {
+      "tag": "Overflow",
+      "edge": {
+       "target": "onOverflow",
+       "args": []
+      }
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "id": "result.propagate",
+  "rule": "037 §4; registry/1",
+  "expected": "wire shape valid",
+  "bad": "remove final operand or add an unexpected one to a zero-operand operation",
+  "input": {
+   "id": "fixtureNode",
+   "op": "result.propagate",
+   "version": 1,
+   "args": [
+    {
+     "param": "outcome"
+    },
+    {
+     "target": "hasValue",
+     "args": []
+    },
+    [
+     {
+      "from": "Overflow",
+      "to": "Overflow"
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "id": "br",
+  "rule": "037 §4; registry/1",
+  "expected": "wire shape valid",
+  "bad": "remove final operand or add an unexpected one to a zero-operand operation",
+  "input": {
+   "id": "fixtureNode",
+   "op": "br",
+   "version": 1,
+   "args": [
+    {
+     "target": "next",
+     "args": []
+    }
+   ]
+  }
+ },
+ {
+  "id": "condbr",
+  "rule": "037 §4; registry/1",
+  "expected": "wire shape valid",
+  "bad": "remove final operand or add an unexpected one to a zero-operand operation",
+  "input": {
+   "id": "fixtureNode",
+   "op": "condbr",
+   "version": 1,
+   "args": [
+    {
+     "bool": true
+    },
+    {
+     "target": "left",
+     "args": []
+    },
+    {
+     "target": "right",
+     "args": []
+    }
+   ]
+  }
+ },
+ {
+  "id": "call",
+  "rule": "037 §4; registry/1",
+  "expected": "wire shape valid",
+  "bad": "remove final operand or add an unexpected one to a zero-operand operation",
+  "input": {
+   "id": "fixtureNode",
+   "op": "call",
+   "version": 1,
+   "args": [
+    {
+     "binding": "bump"
+    },
+    [
+     {
+      "formal": "r",
+      "actual": "r"
+     }
+    ],
+    [
+     {
+      "param": "readByte"
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "id": "port.emit034",
+  "rule": "037 §4; registry/1",
+  "expected": "wire shape valid",
+  "bad": "remove final operand or add an unexpected one to a zero-operand operation",
+  "input": {
+   "id": "fixtureNode",
+   "op": "port.emit034",
+   "version": 1,
+   "args": [
+    {
+     "param": "outcome"
+    }
+   ]
+  }
+ },
+ {
+  "id": "return",
+  "rule": "037 §4; registry/1",
+  "expected": "wire shape valid",
+  "bad": "remove final operand or add an unexpected one to a zero-operand operation",
+  "input": {
+   "id": "fixtureNode",
+   "op": "return",
+   "version": 1,
+   "args": [
+    {
+     "param": "byte"
+    }
+   ]
+  }
+ },
+ {
+  "id": "return.unit",
+  "rule": "037 §4; registry/1",
+  "expected": "wire shape valid",
+  "bad": "remove final operand or add an unexpected one to a zero-operand operation",
+  "input": {
+   "id": "fixtureNode",
+   "op": "return.unit",
+   "version": 1,
+   "args": []
+  }
+ },
+ {
+  "id": "port.write",
+  "rule": "037 §4; registry/1",
+  "expected": "wire shape valid",
+  "bad": "remove final operand or add an unexpected one to a zero-operand operation",
+  "input": {
+   "id": "fixtureNode",
+   "op": "port.write",
+   "version": 1,
+   "args": [
+    {
+     "param": "arrayRead"
+    }
+   ]
+  }
+ }
+]

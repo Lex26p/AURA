@@ -1,0 +1,3807 @@
+{
+  "capabilities": {
+    "payment": {
+      "adapter": "pay-v1",
+      "limits": {
+        "maxBytes": 4096
+      },
+      "operation": "charge",
+      "request": "Payment",
+      "result": "Receipt",
+      "resultEvent": "settle"
+    }
+  },
+  "contract": {
+    "cases": [
+      {
+        "name": "last-unit-and-receipt",
+        "steps": [
+          {
+            "event": "price",
+            "expect": {
+              "id": "A",
+              "qty": 1,
+              "sku": "tea",
+              "total": 75
+            },
+            "input": {
+              "id": "A",
+              "qty": 1,
+              "sku": "tea"
+            }
+          },
+          {
+            "event": "reserve",
+            "expect": {
+              "charges": [
+                {
+                  "amount": 75,
+                  "order": "A"
+                }
+              ],
+              "notes": []
+            },
+            "input": {
+              "id": "A",
+              "qty": 1,
+              "sku": "tea",
+              "total": 75
+            },
+            "state": [
+              {
+                "equals": 0,
+                "path": [
+                  "stock",
+                  "tea"
+                ]
+              },
+              {
+                "equals": {
+                  "qty": 1,
+                  "sku": "tea",
+                  "status": "reserved",
+                  "total": 75
+                },
+                "path": [
+                  "orders",
+                  "A"
+                ]
+              }
+            ]
+          },
+          {
+            "event": "reserve",
+            "expect": {
+              "charges": [],
+              "notes": [
+                {
+                  "message": "sold-out",
+                  "order": "B"
+                }
+              ]
+            },
+            "input": {
+              "id": "B",
+              "qty": 1,
+              "sku": "tea",
+              "total": 75
+            },
+            "state": [
+              {
+                "equals": 0,
+                "path": [
+                  "stock",
+                  "tea"
+                ]
+              },
+              {
+                "equals": {
+                  "qty": 1,
+                  "sku": "tea",
+                  "status": "sold-out",
+                  "total": 75
+                },
+                "path": [
+                  "orders",
+                  "B"
+                ]
+              }
+            ]
+          },
+          {
+            "event": "reserve",
+            "expect": {
+              "charges": [],
+              "notes": []
+            },
+            "input": {
+              "id": "A",
+              "qty": 1,
+              "sku": "tea",
+              "total": 75
+            },
+            "state": [
+              {
+                "equals": 0,
+                "path": [
+                  "stock",
+                  "tea"
+                ]
+              }
+            ]
+          },
+          {
+            "event": "settle",
+            "expect": {
+              "notes": [
+                {
+                  "message": "paid",
+                  "order": "A"
+                }
+              ]
+            },
+            "input": {
+              "operation": "unit-id",
+              "request": {
+                "amount": 75,
+                "order": "A"
+              },
+              "result": {
+                "amount": 75,
+                "code": "ok",
+                "order": "A"
+              },
+              "status": "success"
+            },
+            "state": [
+              {
+                "equals": "paid",
+                "path": [
+                  "orders",
+                  "A",
+                  "status"
+                ]
+              },
+              {
+                "equals": 0,
+                "path": [
+                  "stock",
+                  "tea"
+                ]
+              }
+            ]
+          },
+          {
+            "event": "notify",
+            "expect": {},
+            "input": {
+              "message": "paid",
+              "order": "A"
+            },
+            "state": [
+              {
+                "equals": "paid",
+                "path": [
+                  "notices",
+                  "A"
+                ]
+              }
+            ]
+          },
+          {
+            "event": "close",
+            "expect": {},
+            "input": "A",
+            "state": [
+              {
+                "equals": {
+                  "B": {
+                    "qty": 1,
+                    "sku": "tea",
+                    "status": "sold-out",
+                    "total": 75
+                  }
+                },
+                "path": [
+                  "orders"
+                ]
+              },
+              {
+                "equals": {},
+                "path": [
+                  "notices"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "unknown-holds-stock",
+        "steps": [
+          {
+            "event": "reserve",
+            "expect": {
+              "charges": [
+                {
+                  "amount": 180,
+                  "order": "C"
+                }
+              ],
+              "notes": []
+            },
+            "input": {
+              "id": "C",
+              "qty": 2,
+              "sku": "cup",
+              "total": 180
+            },
+            "state": [
+              {
+                "equals": 2,
+                "path": [
+                  "stock",
+                  "cup"
+                ]
+              }
+            ]
+          },
+          {
+            "event": "settle",
+            "expect": {
+              "notes": [
+                {
+                  "message": "review",
+                  "order": "C"
+                }
+              ]
+            },
+            "input": {
+              "operation": "unit-id",
+              "request": {
+                "amount": 180,
+                "order": "C"
+              },
+              "result": {
+                "amount": 0,
+                "code": "unknown",
+                "order": ""
+              },
+              "status": "unknown"
+            },
+            "state": [
+              {
+                "equals": "review",
+                "path": [
+                  "orders",
+                  "C",
+                  "status"
+                ]
+              },
+              {
+                "equals": 2,
+                "path": [
+                  "stock",
+                  "cup"
+                ]
+              }
+            ]
+          },
+          {
+            "event": "close",
+            "expect": {},
+            "input": "C",
+            "state": [
+              {
+                "equals": "review",
+                "path": [
+                  "orders",
+                  "C",
+                  "status"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "invalid-order",
+        "steps": [
+          {
+            "error": "reject:quantity",
+            "event": "price",
+            "input": {
+              "id": "X",
+              "qty": 0,
+              "sku": "cup"
+            }
+          }
+        ]
+      },
+      {
+        "name": "refused-releases-each-unit-once",
+        "steps": [
+          {
+            "event": "reserve",
+            "expect": {
+              "charges": [
+                {
+                  "amount": 2400,
+                  "order": "X"
+                }
+              ],
+              "notes": []
+            },
+            "input": {
+              "id": "X",
+              "qty": 2,
+              "sku": "kit",
+              "total": 2400
+            },
+            "state": [
+              {
+                "equals": 0,
+                "path": [
+                  "stock",
+                  "kit"
+                ]
+              },
+              {
+                "equals": "reserved",
+                "path": [
+                  "orders",
+                  "X",
+                  "status"
+                ]
+              }
+            ]
+          },
+          {
+            "event": "release",
+            "expect": {
+              "notes": [
+                {
+                  "message": "declined",
+                  "order": "X"
+                }
+              ]
+            },
+            "input": {
+              "attempt": 1,
+              "notice": {
+                "operation": "unit-id",
+                "request": {
+                  "amount": 2400,
+                  "order": "X"
+                },
+                "result": {
+                  "amount": 0,
+                  "code": "declined",
+                  "order": ""
+                },
+                "status": "refused"
+              }
+            },
+            "state": [
+              {
+                "equals": 2,
+                "path": [
+                  "stock",
+                  "kit"
+                ]
+              },
+              {
+                "equals": "declined",
+                "path": [
+                  "orders",
+                  "X",
+                  "status"
+                ]
+              }
+            ]
+          },
+          {
+            "event": "release",
+            "expect": {
+              "notes": []
+            },
+            "input": {
+              "attempt": 2,
+              "notice": {
+                "operation": "unit-id",
+                "request": {
+                  "amount": 2400,
+                  "order": "X"
+                },
+                "result": {
+                  "amount": 0,
+                  "code": "declined",
+                  "order": ""
+                },
+                "status": "refused"
+              }
+            },
+            "state": [
+              {
+                "equals": 2,
+                "path": [
+                  "stock",
+                  "kit"
+                ]
+              },
+              {
+                "equals": "declined",
+                "path": [
+                  "orders",
+                  "X",
+                  "status"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "cancelled-releases-each-unit-once",
+        "steps": [
+          {
+            "event": "reserve",
+            "expect": {
+              "charges": [
+                {
+                  "amount": 2400,
+                  "order": "Y"
+                }
+              ],
+              "notes": []
+            },
+            "input": {
+              "id": "Y",
+              "qty": 2,
+              "sku": "kit",
+              "total": 2400
+            },
+            "state": [
+              {
+                "equals": 0,
+                "path": [
+                  "stock",
+                  "kit"
+                ]
+              },
+              {
+                "equals": "reserved",
+                "path": [
+                  "orders",
+                  "Y",
+                  "status"
+                ]
+              }
+            ]
+          },
+          {
+            "event": "release",
+            "expect": {
+              "notes": [
+                {
+                  "message": "cancelled",
+                  "order": "Y"
+                }
+              ]
+            },
+            "input": {
+              "attempt": 1,
+              "notice": {
+                "operation": "unit-id",
+                "request": {
+                  "amount": 2400,
+                  "order": "Y"
+                },
+                "result": {
+                  "amount": 0,
+                  "code": "cancelled",
+                  "order": ""
+                },
+                "status": "cancelled"
+              }
+            },
+            "state": [
+              {
+                "equals": 2,
+                "path": [
+                  "stock",
+                  "kit"
+                ]
+              },
+              {
+                "equals": "cancelled",
+                "path": [
+                  "orders",
+                  "Y",
+                  "status"
+                ]
+              }
+            ]
+          },
+          {
+            "event": "release",
+            "expect": {
+              "notes": []
+            },
+            "input": {
+              "attempt": 2,
+              "notice": {
+                "operation": "unit-id",
+                "request": {
+                  "amount": 2400,
+                  "order": "Y"
+                },
+                "result": {
+                  "amount": 0,
+                  "code": "cancelled",
+                  "order": ""
+                },
+                "status": "cancelled"
+              }
+            },
+            "state": [
+              {
+                "equals": 2,
+                "path": [
+                  "stock",
+                  "kit"
+                ]
+              },
+              {
+                "equals": "cancelled",
+                "path": [
+                  "orders",
+                  "Y",
+                  "status"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "revoked-releases-each-unit-once",
+        "steps": [
+          {
+            "event": "reserve",
+            "expect": {
+              "charges": [
+                {
+                  "amount": 2400,
+                  "order": "Z"
+                }
+              ],
+              "notes": []
+            },
+            "input": {
+              "id": "Z",
+              "qty": 2,
+              "sku": "kit",
+              "total": 2400
+            },
+            "state": [
+              {
+                "equals": 0,
+                "path": [
+                  "stock",
+                  "kit"
+                ]
+              },
+              {
+                "equals": "reserved",
+                "path": [
+                  "orders",
+                  "Z",
+                  "status"
+                ]
+              }
+            ]
+          },
+          {
+            "event": "release",
+            "expect": {
+              "notes": [
+                {
+                  "message": "cancelled",
+                  "order": "Z"
+                }
+              ]
+            },
+            "input": {
+              "attempt": 1,
+              "notice": {
+                "operation": "unit-id",
+                "request": {
+                  "amount": 2400,
+                  "order": "Z"
+                },
+                "result": {
+                  "amount": 0,
+                  "code": "revoked",
+                  "order": ""
+                },
+                "status": "revoked"
+              }
+            },
+            "state": [
+              {
+                "equals": 2,
+                "path": [
+                  "stock",
+                  "kit"
+                ]
+              },
+              {
+                "equals": "cancelled",
+                "path": [
+                  "orders",
+                  "Z",
+                  "status"
+                ]
+              }
+            ]
+          },
+          {
+            "event": "release",
+            "expect": {
+              "notes": []
+            },
+            "input": {
+              "attempt": 2,
+              "notice": {
+                "operation": "unit-id",
+                "request": {
+                  "amount": 2400,
+                  "order": "Z"
+                },
+                "result": {
+                  "amount": 0,
+                  "code": "revoked",
+                  "order": ""
+                },
+                "status": "revoked"
+              }
+            },
+            "state": [
+              {
+                "equals": 2,
+                "path": [
+                  "stock",
+                  "kit"
+                ]
+              },
+              {
+                "equals": "cancelled",
+                "path": [
+                  "orders",
+                  "Z",
+                  "status"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "unknown-prevents-compensation",
+        "steps": [
+          {
+            "event": "reserve",
+            "expect": {
+              "charges": [
+                {
+                  "amount": 75,
+                  "order": "partial"
+                }
+              ],
+              "notes": []
+            },
+            "input": {
+              "id": "partial",
+              "qty": 1,
+              "sku": "tea",
+              "total": 75
+            },
+            "state": [
+              {
+                "equals": 0,
+                "path": [
+                  "stock",
+                  "tea"
+                ]
+              },
+              {
+                "equals": "reserved",
+                "path": [
+                  "orders",
+                  "partial",
+                  "status"
+                ]
+              }
+            ]
+          },
+          {
+            "event": "release",
+            "expect": {
+              "notes": []
+            },
+            "input": {
+              "attempt": 1,
+              "notice": {
+                "operation": "unit-id",
+                "request": {
+                  "amount": 75,
+                  "order": "partial"
+                },
+                "result": {
+                  "amount": 0,
+                  "code": "unknown",
+                  "order": ""
+                },
+                "status": "unknown"
+              }
+            },
+            "state": [
+              {
+                "equals": 0,
+                "path": [
+                  "stock",
+                  "tea"
+                ]
+              },
+              {
+                "equals": "reserved",
+                "path": [
+                  "orders",
+                  "partial",
+                  "status"
+                ]
+              }
+            ]
+          },
+          {
+            "event": "settle",
+            "expect": {
+              "notes": [
+                {
+                  "message": "review",
+                  "order": "partial"
+                }
+              ]
+            },
+            "input": {
+              "operation": "unit-id",
+              "request": {
+                "amount": 75,
+                "order": "partial"
+              },
+              "result": {
+                "amount": 0,
+                "code": "unknown",
+                "order": ""
+              },
+              "status": "unknown"
+            },
+            "state": [
+              {
+                "equals": 0,
+                "path": [
+                  "stock",
+                  "tea"
+                ]
+              },
+              {
+                "equals": "review",
+                "path": [
+                  "orders",
+                  "partial",
+                  "status"
+                ]
+              }
+            ]
+          },
+          {
+            "event": "release",
+            "expect": {
+              "notes": []
+            },
+            "input": {
+              "attempt": 2,
+              "notice": {
+                "operation": "unit-id",
+                "request": {
+                  "amount": 75,
+                  "order": "partial"
+                },
+                "result": {
+                  "amount": 0,
+                  "code": "unknown",
+                  "order": ""
+                },
+                "status": "unknown"
+              }
+            },
+            "state": [
+              {
+                "equals": 0,
+                "path": [
+                  "stock",
+                  "tea"
+                ]
+              },
+              {
+                "equals": "review",
+                "path": [
+                  "orders",
+                  "partial",
+                  "status"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "repair-preserves-captured-units",
+        "steps": [
+          {
+            "event": "reserve",
+            "expect": {
+              "charges": [
+                {
+                  "amount": 180,
+                  "order": "receipt-only"
+                }
+              ],
+              "notes": []
+            },
+            "input": {
+              "id": "receipt-only",
+              "qty": 2,
+              "sku": "cup",
+              "total": 180
+            },
+            "state": [
+              {
+                "equals": 2,
+                "path": [
+                  "stock",
+                  "cup"
+                ]
+              },
+              {
+                "equals": "reserved",
+                "path": [
+                  "orders",
+                  "receipt-only",
+                  "status"
+                ]
+              }
+            ]
+          },
+          {
+            "error": "reject:receipt-mismatch",
+            "event": "repair",
+            "input": {
+              "attempt": 1,
+              "notice": {
+                "operation": "unit-id",
+                "request": {
+                  "amount": 180,
+                  "order": "receipt-only"
+                },
+                "result": {
+                  "amount": 90,
+                  "code": "ok",
+                  "order": "receipt-only"
+                },
+                "status": "success"
+              }
+            }
+          },
+          {
+            "event": "repair",
+            "expect": {
+              "notes": [
+                {
+                  "message": "paid",
+                  "order": "receipt-only"
+                }
+              ]
+            },
+            "input": {
+              "attempt": 1,
+              "notice": {
+                "operation": "unit-id",
+                "request": {
+                  "amount": 180,
+                  "order": "receipt-only"
+                },
+                "result": {
+                  "amount": 180,
+                  "code": "ok",
+                  "order": "receipt-only"
+                },
+                "status": "success"
+              }
+            },
+            "state": [
+              {
+                "equals": 2,
+                "path": [
+                  "stock",
+                  "cup"
+                ]
+              },
+              {
+                "equals": "paid",
+                "path": [
+                  "orders",
+                  "receipt-only",
+                  "status"
+                ]
+              }
+            ]
+          },
+          {
+            "event": "repair",
+            "expect": {
+              "notes": []
+            },
+            "input": {
+              "attempt": 2,
+              "notice": {
+                "operation": "unit-id",
+                "request": {
+                  "amount": 180,
+                  "order": "receipt-only"
+                },
+                "result": {
+                  "amount": 180,
+                  "code": "ok",
+                  "order": "receipt-only"
+                },
+                "status": "success"
+              }
+            },
+            "state": [
+              {
+                "equals": 2,
+                "path": [
+                  "stock",
+                  "cup"
+                ]
+              },
+              {
+                "equals": "paid",
+                "path": [
+                  "orders",
+                  "receipt-only",
+                  "status"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "refusal-must-use-linked-release",
+        "steps": [
+          {
+            "event": "reserve",
+            "expect": {
+              "charges": [
+                {
+                  "amount": 1200,
+                  "order": "no-release-from-settle"
+                }
+              ],
+              "notes": []
+            },
+            "input": {
+              "id": "no-release-from-settle",
+              "qty": 1,
+              "sku": "kit",
+              "total": 1200
+            },
+            "state": [
+              {
+                "equals": 1,
+                "path": [
+                  "stock",
+                  "kit"
+                ]
+              },
+              {
+                "equals": "reserved",
+                "path": [
+                  "orders",
+                  "no-release-from-settle",
+                  "status"
+                ]
+              }
+            ]
+          },
+          {
+            "event": "settle",
+            "expect": {
+              "notes": []
+            },
+            "input": {
+              "operation": "unit-id",
+              "request": {
+                "amount": 1200,
+                "order": "no-release-from-settle"
+              },
+              "result": {
+                "amount": 0,
+                "code": "declined",
+                "order": ""
+              },
+              "status": "refused"
+            },
+            "state": [
+              {
+                "equals": 1,
+                "path": [
+                  "stock",
+                  "kit"
+                ]
+              },
+              {
+                "equals": "reserved",
+                "path": [
+                  "orders",
+                  "no-release-from-settle",
+                  "status"
+                ]
+              }
+            ]
+          },
+          {
+            "event": "release",
+            "expect": {
+              "notes": [
+                {
+                  "message": "declined",
+                  "order": "no-release-from-settle"
+                }
+              ]
+            },
+            "input": {
+              "attempt": 1,
+              "notice": {
+                "operation": "unit-id",
+                "request": {
+                  "amount": 1200,
+                  "order": "no-release-from-settle"
+                },
+                "result": {
+                  "amount": 0,
+                  "code": "declined",
+                  "order": ""
+                },
+                "status": "refused"
+              }
+            },
+            "state": [
+              {
+                "equals": 2,
+                "path": [
+                  "stock",
+                  "kit"
+                ]
+              },
+              {
+                "equals": "declined",
+                "path": [
+                  "orders",
+                  "no-release-from-settle",
+                  "status"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "injected-publish-fault",
+        "steps": [
+          {
+            "event": "reserve",
+            "expect": {
+              "charges": [
+                {
+                  "amount": 90,
+                  "order": "publish-fault"
+                }
+              ],
+              "notes": []
+            },
+            "input": {
+              "id": "publish-fault",
+              "qty": 1,
+              "sku": "cup",
+              "total": 90
+            },
+            "state": [
+              {
+                "equals": 3,
+                "path": [
+                  "stock",
+                  "cup"
+                ]
+              },
+              {
+                "equals": "reserved",
+                "path": [
+                  "orders",
+                  "publish-fault",
+                  "status"
+                ]
+              }
+            ]
+          },
+          {
+            "error": "reject:publication-fault",
+            "event": "settle",
+            "input": {
+              "operation": "unit-id",
+              "request": {
+                "amount": 90,
+                "order": "publish-fault"
+              },
+              "result": {
+                "amount": 90,
+                "code": "ok",
+                "order": "publish-fault"
+              },
+              "status": "success"
+            }
+          },
+          {
+            "event": "repair",
+            "expect": {
+              "notes": [
+                {
+                  "message": "paid",
+                  "order": "publish-fault"
+                }
+              ]
+            },
+            "input": {
+              "attempt": 1,
+              "notice": {
+                "operation": "unit-id",
+                "request": {
+                  "amount": 90,
+                  "order": "publish-fault"
+                },
+                "result": {
+                  "amount": 90,
+                  "code": "ok",
+                  "order": "publish-fault"
+                },
+                "status": "success"
+              }
+            },
+            "state": [
+              {
+                "equals": 3,
+                "path": [
+                  "stock",
+                  "cup"
+                ]
+              },
+              {
+                "equals": "paid",
+                "path": [
+                  "orders",
+                  "publish-fault",
+                  "status"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "injected-release-fault",
+        "steps": [
+          {
+            "event": "reserve",
+            "expect": {
+              "charges": [
+                {
+                  "amount": 1200,
+                  "order": "release-fault"
+                }
+              ],
+              "notes": []
+            },
+            "input": {
+              "id": "release-fault",
+              "qty": 1,
+              "sku": "kit",
+              "total": 1200
+            },
+            "state": [
+              {
+                "equals": 1,
+                "path": [
+                  "stock",
+                  "kit"
+                ]
+              },
+              {
+                "equals": "reserved",
+                "path": [
+                  "orders",
+                  "release-fault",
+                  "status"
+                ]
+              }
+            ]
+          },
+          {
+            "error": "reject:release-fault",
+            "event": "release",
+            "input": {
+              "attempt": 1,
+              "notice": {
+                "operation": "unit-id",
+                "request": {
+                  "amount": 1200,
+                  "order": "release-fault"
+                },
+                "result": {
+                  "amount": 0,
+                  "code": "declined",
+                  "order": ""
+                },
+                "status": "refused"
+              }
+            }
+          },
+          {
+            "event": "release",
+            "expect": {
+              "notes": [
+                {
+                  "message": "declined",
+                  "order": "release-fault"
+                }
+              ]
+            },
+            "input": {
+              "attempt": 2,
+              "notice": {
+                "operation": "unit-id",
+                "request": {
+                  "amount": 1200,
+                  "order": "release-fault"
+                },
+                "result": {
+                  "amount": 0,
+                  "code": "declined",
+                  "order": ""
+                },
+                "status": "refused"
+              }
+            },
+            "state": [
+              {
+                "equals": 2,
+                "path": [
+                  "stock",
+                  "kit"
+                ]
+              },
+              {
+                "equals": "declined",
+                "path": [
+                  "orders",
+                  "release-fault",
+                  "status"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "injected-release-always-fault",
+        "steps": [
+          {
+            "event": "reserve",
+            "expect": {
+              "charges": [
+                {
+                  "amount": 1200,
+                  "order": "release-always-fault"
+                }
+              ],
+              "notes": []
+            },
+            "input": {
+              "id": "release-always-fault",
+              "qty": 1,
+              "sku": "kit",
+              "total": 1200
+            },
+            "state": [
+              {
+                "equals": 1,
+                "path": [
+                  "stock",
+                  "kit"
+                ]
+              },
+              {
+                "equals": "reserved",
+                "path": [
+                  "orders",
+                  "release-always-fault",
+                  "status"
+                ]
+              }
+            ]
+          },
+          {
+            "error": "reject:release-fault",
+            "event": "release",
+            "input": {
+              "attempt": 1,
+              "notice": {
+                "operation": "unit-id",
+                "request": {
+                  "amount": 1200,
+                  "order": "release-always-fault"
+                },
+                "result": {
+                  "amount": 0,
+                  "code": "declined",
+                  "order": ""
+                },
+                "status": "refused"
+              }
+            }
+          },
+          {
+            "error": "reject:release-fault",
+            "event": "release",
+            "input": {
+              "attempt": 2,
+              "notice": {
+                "operation": "unit-id",
+                "request": {
+                  "amount": 1200,
+                  "order": "release-always-fault"
+                },
+                "result": {
+                  "amount": 0,
+                  "code": "declined",
+                  "order": ""
+                },
+                "status": "refused"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "injected-release-unknown",
+        "steps": [
+          {
+            "event": "reserve",
+            "expect": {
+              "charges": [
+                {
+                  "amount": 1200,
+                  "order": "release-unknown"
+                }
+              ],
+              "notes": []
+            },
+            "input": {
+              "id": "release-unknown",
+              "qty": 1,
+              "sku": "kit",
+              "total": 1200
+            },
+            "state": [
+              {
+                "equals": 1,
+                "path": [
+                  "stock",
+                  "kit"
+                ]
+              },
+              {
+                "equals": "reserved",
+                "path": [
+                  "orders",
+                  "release-unknown",
+                  "status"
+                ]
+              }
+            ]
+          },
+          {
+            "error": "reject:compensation-unknown",
+            "event": "release",
+            "input": {
+              "attempt": 1,
+              "notice": {
+                "operation": "unit-id",
+                "request": {
+                  "amount": 1200,
+                  "order": "release-unknown"
+                },
+                "result": {
+                  "amount": 0,
+                  "code": "declined",
+                  "order": ""
+                },
+                "status": "refused"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "properties": [
+      {
+        "event": "price",
+        "field": "prices",
+        "kind": "preserves"
+      }
+    ]
+  },
+  "events": {
+    "close": {
+      "input": "Text",
+      "next": [
+        "if",
+        [
+          "call",
+          "finished",
+          [
+            "get",
+            [
+              "var",
+              "state"
+            ],
+            "orders"
+          ],
+          [
+            "var",
+            "input"
+          ]
+        ],
+        [
+          "with",
+          [
+            "with",
+            [
+              "var",
+              "state"
+            ],
+            "orders",
+            [
+              "erase",
+              [
+                "get",
+                [
+                  "var",
+                  "state"
+                ],
+                "orders"
+              ],
+              [
+                "var",
+                "input"
+              ]
+            ]
+          ],
+          "notices",
+          [
+            "erase",
+            [
+              "get",
+              [
+                "var",
+                "state"
+              ],
+              "notices"
+            ],
+            [
+              "var",
+              "input"
+            ]
+          ]
+        ],
+        [
+          "var",
+          "state"
+        ]
+      ],
+      "out": [
+        "record",
+        "Empty",
+        {}
+      ],
+      "result": "Empty"
+    },
+    "copyId": {
+      "input": "Text",
+      "next": [
+        "var",
+        "state"
+      ],
+      "out": [
+        "var",
+        "input"
+      ],
+      "result": "Text"
+    },
+    "copyNote": {
+      "input": "Note",
+      "next": [
+        "var",
+        "state"
+      ],
+      "out": [
+        "var",
+        "input"
+      ],
+      "result": "Note"
+    },
+    "notify": {
+      "input": "Note",
+      "next": [
+        "with",
+        [
+          "var",
+          "state"
+        ],
+        "notices",
+        [
+          "put",
+          [
+            "get",
+            [
+              "var",
+              "state"
+            ],
+            "notices"
+          ],
+          [
+            "get",
+            [
+              "var",
+              "input"
+            ],
+            "order"
+          ],
+          [
+            "get",
+            [
+              "var",
+              "input"
+            ],
+            "message"
+          ]
+        ]
+      ],
+      "out": [
+        "record",
+        "Empty",
+        {}
+      ],
+      "result": "Empty"
+    },
+    "price": {
+      "input": "Order",
+      "next": [
+        "var",
+        "state"
+      ],
+      "out": [
+        "require",
+        [
+          "lt",
+          [
+            "lit",
+            "Int",
+            0
+          ],
+          [
+            "get",
+            [
+              "var",
+              "input"
+            ],
+            "qty"
+          ]
+        ],
+        "quantity",
+        [
+          "record",
+          "Quote",
+          {
+            "id": [
+              "get",
+              [
+                "var",
+                "input"
+              ],
+              "id"
+            ],
+            "qty": [
+              "get",
+              [
+                "var",
+                "input"
+              ],
+              "qty"
+            ],
+            "sku": [
+              "get",
+              [
+                "var",
+                "input"
+              ],
+              "sku"
+            ],
+            "total": [
+              "mul",
+              [
+                "lookup",
+                [
+                  "get",
+                  [
+                    "var",
+                    "state"
+                  ],
+                  "prices"
+                ],
+                [
+                  "get",
+                  [
+                    "var",
+                    "input"
+                  ],
+                  "sku"
+                ]
+              ],
+              [
+                "get",
+                [
+                  "var",
+                  "input"
+                ],
+                "qty"
+              ]
+            ]
+          }
+        ]
+      ],
+      "result": "Quote"
+    },
+    "release": {
+      "input": "Recovery",
+      "next": [
+        "require",
+        [
+          "not",
+          [
+            "eq",
+            [
+              "get",
+              [
+                "get",
+                [
+                  "get",
+                  [
+                    "var",
+                    "input"
+                  ],
+                  "notice"
+                ],
+                "request"
+              ],
+              "order"
+            ],
+            [
+              "lit",
+              "Text",
+              "release-unknown"
+            ]
+          ]
+        ],
+        "compensation-unknown",
+        [
+          "require",
+          [
+            "not",
+            [
+              "or",
+              [
+                "eq",
+                [
+                  "get",
+                  [
+                    "get",
+                    [
+                      "get",
+                      [
+                        "var",
+                        "input"
+                      ],
+                      "notice"
+                    ],
+                    "request"
+                  ],
+                  "order"
+                ],
+                [
+                  "lit",
+                  "Text",
+                  "release-always-fault"
+                ]
+              ],
+              [
+                "and",
+                [
+                  "eq",
+                  [
+                    "get",
+                    [
+                      "get",
+                      [
+                        "get",
+                        [
+                          "var",
+                          "input"
+                        ],
+                        "notice"
+                      ],
+                      "request"
+                    ],
+                    "order"
+                  ],
+                  [
+                    "lit",
+                    "Text",
+                    "release-fault"
+                  ]
+                ],
+                [
+                  "eq",
+                  [
+                    "get",
+                    [
+                      "var",
+                      "input"
+                    ],
+                    "attempt"
+                  ],
+                  [
+                    "lit",
+                    "Int",
+                    1
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "release-fault",
+          [
+            "if",
+            [
+              "and",
+              [
+                "call",
+                "held",
+                [
+                  "get",
+                  [
+                    "var",
+                    "state"
+                  ],
+                  "orders"
+                ],
+                [
+                  "get",
+                  [
+                    "var",
+                    "input"
+                  ],
+                  "notice"
+                ]
+              ],
+              [
+                "or",
+                [
+                  "eq",
+                  [
+                    "get",
+                    [
+                      "get",
+                      [
+                        "var",
+                        "input"
+                      ],
+                      "notice"
+                    ],
+                    "status"
+                  ],
+                  [
+                    "lit",
+                    "Text",
+                    "refused"
+                  ]
+                ],
+                [
+                  "or",
+                  [
+                    "eq",
+                    [
+                      "get",
+                      [
+                        "get",
+                        [
+                          "var",
+                          "input"
+                        ],
+                        "notice"
+                      ],
+                      "status"
+                    ],
+                    [
+                      "lit",
+                      "Text",
+                      "cancelled"
+                    ]
+                  ],
+                  [
+                    "eq",
+                    [
+                      "get",
+                      [
+                        "get",
+                        [
+                          "var",
+                          "input"
+                        ],
+                        "notice"
+                      ],
+                      "status"
+                    ],
+                    [
+                      "lit",
+                      "Text",
+                      "revoked"
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "call",
+              "recordDecision",
+              [
+                "var",
+                "state"
+              ],
+              [
+                "get",
+                [
+                  "var",
+                  "input"
+                ],
+                "notice"
+              ],
+              [
+                "if",
+                [
+                  "eq",
+                  [
+                    "get",
+                    [
+                      "get",
+                      [
+                        "var",
+                        "input"
+                      ],
+                      "notice"
+                    ],
+                    "status"
+                  ],
+                  [
+                    "lit",
+                    "Text",
+                    "refused"
+                  ]
+                ],
+                [
+                  "lit",
+                  "Text",
+                  "declined"
+                ],
+                [
+                  "lit",
+                  "Text",
+                  "cancelled"
+                ]
+              ],
+              [
+                "lit",
+                "Bool",
+                true
+              ]
+            ],
+            [
+              "var",
+              "state"
+            ]
+          ]
+        ]
+      ],
+      "out": [
+        "if",
+        [
+          "and",
+          [
+            "call",
+            "held",
+            [
+              "get",
+              [
+                "var",
+                "state"
+              ],
+              "orders"
+            ],
+            [
+              "get",
+              [
+                "var",
+                "input"
+              ],
+              "notice"
+            ]
+          ],
+          [
+            "or",
+            [
+              "eq",
+              [
+                "get",
+                [
+                  "get",
+                  [
+                    "var",
+                    "input"
+                  ],
+                  "notice"
+                ],
+                "status"
+              ],
+              [
+                "lit",
+                "Text",
+                "refused"
+              ]
+            ],
+            [
+              "or",
+              [
+                "eq",
+                [
+                  "get",
+                  [
+                    "get",
+                    [
+                      "var",
+                      "input"
+                    ],
+                    "notice"
+                  ],
+                  "status"
+                ],
+                [
+                  "lit",
+                  "Text",
+                  "cancelled"
+                ]
+              ],
+              [
+                "eq",
+                [
+                  "get",
+                  [
+                    "get",
+                    [
+                      "var",
+                      "input"
+                    ],
+                    "notice"
+                  ],
+                  "status"
+                ],
+                [
+                  "lit",
+                  "Text",
+                  "revoked"
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          "call",
+          "sendNotice",
+          [
+            "get",
+            [
+              "var",
+              "input"
+            ],
+            "notice"
+          ],
+          [
+            "if",
+            [
+              "eq",
+              [
+                "get",
+                [
+                  "get",
+                  [
+                    "var",
+                    "input"
+                  ],
+                  "notice"
+                ],
+                "status"
+              ],
+              [
+                "lit",
+                "Text",
+                "refused"
+              ]
+            ],
+            [
+              "lit",
+              "Text",
+              "declined"
+            ],
+            [
+              "lit",
+              "Text",
+              "cancelled"
+            ]
+          ]
+        ],
+        [
+          "record",
+          "Delivery",
+          {
+            "notes": [
+              "list",
+              "Note"
+            ]
+          }
+        ]
+      ],
+      "result": "Delivery"
+    },
+    "repair": {
+      "input": "Recovery",
+      "next": [
+        "if",
+        [
+          "and",
+          [
+            "call",
+            "held",
+            [
+              "get",
+              [
+                "var",
+                "state"
+              ],
+              "orders"
+            ],
+            [
+              "get",
+              [
+                "var",
+                "input"
+              ],
+              "notice"
+            ]
+          ],
+          [
+            "eq",
+            [
+              "get",
+              [
+                "get",
+                [
+                  "var",
+                  "input"
+                ],
+                "notice"
+              ],
+              "status"
+            ],
+            [
+              "lit",
+              "Text",
+              "success"
+            ]
+          ]
+        ],
+        [
+          "require",
+          [
+            "or",
+            [
+              "not",
+              [
+                "eq",
+                [
+                  "get",
+                  [
+                    "get",
+                    [
+                      "var",
+                      "input"
+                    ],
+                    "notice"
+                  ],
+                  "status"
+                ],
+                [
+                  "lit",
+                  "Text",
+                  "success"
+                ]
+              ]
+            ],
+            [
+              "call",
+              "confirmed",
+              [
+                "get",
+                [
+                  "var",
+                  "input"
+                ],
+                "notice"
+              ]
+            ]
+          ],
+          "receipt-mismatch",
+          [
+            "call",
+            "recordDecision",
+            [
+              "var",
+              "state"
+            ],
+            [
+              "get",
+              [
+                "var",
+                "input"
+              ],
+              "notice"
+            ],
+            [
+              "lit",
+              "Text",
+              "paid"
+            ],
+            [
+              "lit",
+              "Bool",
+              false
+            ]
+          ]
+        ],
+        [
+          "var",
+          "state"
+        ]
+      ],
+      "out": [
+        "if",
+        [
+          "and",
+          [
+            "call",
+            "held",
+            [
+              "get",
+              [
+                "var",
+                "state"
+              ],
+              "orders"
+            ],
+            [
+              "get",
+              [
+                "var",
+                "input"
+              ],
+              "notice"
+            ]
+          ],
+          [
+            "eq",
+            [
+              "get",
+              [
+                "get",
+                [
+                  "var",
+                  "input"
+                ],
+                "notice"
+              ],
+              "status"
+            ],
+            [
+              "lit",
+              "Text",
+              "success"
+            ]
+          ]
+        ],
+        [
+          "call",
+          "sendNotice",
+          [
+            "get",
+            [
+              "var",
+              "input"
+            ],
+            "notice"
+          ],
+          [
+            "lit",
+            "Text",
+            "paid"
+          ]
+        ],
+        [
+          "record",
+          "Delivery",
+          {
+            "notes": [
+              "list",
+              "Note"
+            ]
+          }
+        ]
+      ],
+      "result": "Delivery"
+    },
+    "reserve": {
+      "input": "Quote",
+      "next": [
+        "if",
+        [
+          "has",
+          [
+            "get",
+            [
+              "var",
+              "state"
+            ],
+            "orders"
+          ],
+          [
+            "get",
+            [
+              "var",
+              "input"
+            ],
+            "id"
+          ]
+        ],
+        [
+          "var",
+          "state"
+        ],
+        [
+          "let",
+          "ok",
+          [
+            "call",
+            "inStock",
+            [
+              "get",
+              [
+                "var",
+                "state"
+              ],
+              "stock"
+            ],
+            [
+              "var",
+              "input"
+            ]
+          ],
+          [
+            "with",
+            [
+              "if",
+              [
+                "var",
+                "ok"
+              ],
+              [
+                "with",
+                [
+                  "var",
+                  "state"
+                ],
+                "stock",
+                [
+                  "put",
+                  [
+                    "get",
+                    [
+                      "var",
+                      "state"
+                    ],
+                    "stock"
+                  ],
+                  [
+                    "get",
+                    [
+                      "var",
+                      "input"
+                    ],
+                    "sku"
+                  ],
+                  [
+                    "sub",
+                    [
+                      "lookup",
+                      [
+                        "get",
+                        [
+                          "var",
+                          "state"
+                        ],
+                        "stock"
+                      ],
+                      [
+                        "get",
+                        [
+                          "var",
+                          "input"
+                        ],
+                        "sku"
+                      ]
+                    ],
+                    [
+                      "get",
+                      [
+                        "var",
+                        "input"
+                      ],
+                      "qty"
+                    ]
+                  ]
+                ]
+              ],
+              [
+                "var",
+                "state"
+              ]
+            ],
+            "orders",
+            [
+              "put",
+              [
+                "get",
+                [
+                  "var",
+                  "state"
+                ],
+                "orders"
+              ],
+              [
+                "get",
+                [
+                  "var",
+                  "input"
+                ],
+                "id"
+              ],
+              [
+                "call",
+                "entryFrom",
+                [
+                  "var",
+                  "input"
+                ],
+                [
+                  "if",
+                  [
+                    "var",
+                    "ok"
+                  ],
+                  [
+                    "lit",
+                    "Text",
+                    "reserved"
+                  ],
+                  [
+                    "lit",
+                    "Text",
+                    "sold-out"
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      "out": [
+        "if",
+        [
+          "has",
+          [
+            "get",
+            [
+              "var",
+              "state"
+            ],
+            "orders"
+          ],
+          [
+            "get",
+            [
+              "var",
+              "input"
+            ],
+            "id"
+          ]
+        ],
+        [
+          "record",
+          "Decision",
+          {
+            "charges": [
+              "list",
+              "Payment"
+            ],
+            "notes": [
+              "list",
+              "Note"
+            ]
+          }
+        ],
+        [
+          "if",
+          [
+            "call",
+            "inStock",
+            [
+              "get",
+              [
+                "var",
+                "state"
+              ],
+              "stock"
+            ],
+            [
+              "var",
+              "input"
+            ]
+          ],
+          [
+            "record",
+            "Decision",
+            {
+              "charges": [
+                "list",
+                "Payment",
+                [
+                  "record",
+                  "Payment",
+                  {
+                    "amount": [
+                      "get",
+                      [
+                        "var",
+                        "input"
+                      ],
+                      "total"
+                    ],
+                    "order": [
+                      "get",
+                      [
+                        "var",
+                        "input"
+                      ],
+                      "id"
+                    ]
+                  }
+                ]
+              ],
+              "notes": [
+                "list",
+                "Note"
+              ]
+            }
+          ],
+          [
+            "record",
+            "Decision",
+            {
+              "charges": [
+                "list",
+                "Payment"
+              ],
+              "notes": [
+                "list",
+                "Note",
+                [
+                  "record",
+                  "Note",
+                  {
+                    "message": [
+                      "lit",
+                      "Text",
+                      "sold-out"
+                    ],
+                    "order": [
+                      "get",
+                      [
+                        "var",
+                        "input"
+                      ],
+                      "id"
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        ]
+      ],
+      "result": "Decision"
+    },
+    "settle": {
+      "input": "PaymentNotice",
+      "next": [
+        "require",
+        [
+          "not",
+          [
+            "and",
+            [
+              "eq",
+              [
+                "get",
+                [
+                  "var",
+                  "input"
+                ],
+                "status"
+              ],
+              [
+                "lit",
+                "Text",
+                "success"
+              ]
+            ],
+            [
+              "eq",
+              [
+                "get",
+                [
+                  "get",
+                  [
+                    "var",
+                    "input"
+                  ],
+                  "request"
+                ],
+                "order"
+              ],
+              [
+                "lit",
+                "Text",
+                "publish-fault"
+              ]
+            ]
+          ]
+        ],
+        "publication-fault",
+        [
+          "if",
+          [
+            "and",
+            [
+              "call",
+              "held",
+              [
+                "get",
+                [
+                  "var",
+                  "state"
+                ],
+                "orders"
+              ],
+              [
+                "var",
+                "input"
+              ]
+            ],
+            [
+              "or",
+              [
+                "eq",
+                [
+                  "get",
+                  [
+                    "var",
+                    "input"
+                  ],
+                  "status"
+                ],
+                [
+                  "lit",
+                  "Text",
+                  "success"
+                ]
+              ],
+              [
+                "and",
+                [
+                  "eq",
+                  [
+                    "get",
+                    [
+                      "var",
+                      "input"
+                    ],
+                    "status"
+                  ],
+                  [
+                    "lit",
+                    "Text",
+                    "unknown"
+                  ]
+                ],
+                [
+                  "eq",
+                  [
+                    "get",
+                    [
+                      "lookup",
+                      [
+                        "get",
+                        [
+                          "var",
+                          "state"
+                        ],
+                        "orders"
+                      ],
+                      [
+                        "get",
+                        [
+                          "get",
+                          [
+                            "var",
+                            "input"
+                          ],
+                          "request"
+                        ],
+                        "order"
+                      ]
+                    ],
+                    "status"
+                  ],
+                  [
+                    "lit",
+                    "Text",
+                    "reserved"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          [
+            "require",
+            [
+              "or",
+              [
+                "not",
+                [
+                  "eq",
+                  [
+                    "get",
+                    [
+                      "var",
+                      "input"
+                    ],
+                    "status"
+                  ],
+                  [
+                    "lit",
+                    "Text",
+                    "success"
+                  ]
+                ]
+              ],
+              [
+                "call",
+                "confirmed",
+                [
+                  "var",
+                  "input"
+                ]
+              ]
+            ],
+            "receipt-mismatch",
+            [
+              "call",
+              "recordDecision",
+              [
+                "var",
+                "state"
+              ],
+              [
+                "var",
+                "input"
+              ],
+              [
+                "if",
+                [
+                  "eq",
+                  [
+                    "get",
+                    [
+                      "var",
+                      "input"
+                    ],
+                    "status"
+                  ],
+                  [
+                    "lit",
+                    "Text",
+                    "success"
+                  ]
+                ],
+                [
+                  "lit",
+                  "Text",
+                  "paid"
+                ],
+                [
+                  "lit",
+                  "Text",
+                  "review"
+                ]
+              ],
+              [
+                "lit",
+                "Bool",
+                false
+              ]
+            ]
+          ],
+          [
+            "var",
+            "state"
+          ]
+        ]
+      ],
+      "out": [
+        "if",
+        [
+          "and",
+          [
+            "call",
+            "held",
+            [
+              "get",
+              [
+                "var",
+                "state"
+              ],
+              "orders"
+            ],
+            [
+              "var",
+              "input"
+            ]
+          ],
+          [
+            "or",
+            [
+              "eq",
+              [
+                "get",
+                [
+                  "var",
+                  "input"
+                ],
+                "status"
+              ],
+              [
+                "lit",
+                "Text",
+                "success"
+              ]
+            ],
+            [
+              "and",
+              [
+                "eq",
+                [
+                  "get",
+                  [
+                    "var",
+                    "input"
+                  ],
+                  "status"
+                ],
+                [
+                  "lit",
+                  "Text",
+                  "unknown"
+                ]
+              ],
+              [
+                "eq",
+                [
+                  "get",
+                  [
+                    "lookup",
+                    [
+                      "get",
+                      [
+                        "var",
+                        "state"
+                      ],
+                      "orders"
+                    ],
+                    [
+                      "get",
+                      [
+                        "get",
+                        [
+                          "var",
+                          "input"
+                        ],
+                        "request"
+                      ],
+                      "order"
+                    ]
+                  ],
+                  "status"
+                ],
+                [
+                  "lit",
+                  "Text",
+                  "reserved"
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          "call",
+          "sendNotice",
+          [
+            "var",
+            "input"
+          ],
+          [
+            "if",
+            [
+              "eq",
+              [
+                "get",
+                [
+                  "var",
+                  "input"
+                ],
+                "status"
+              ],
+              [
+                "lit",
+                "Text",
+                "success"
+              ]
+            ],
+            [
+              "lit",
+              "Text",
+              "paid"
+            ],
+            [
+              "lit",
+              "Text",
+              "review"
+            ]
+          ]
+        ],
+        [
+          "record",
+          "Delivery",
+          {
+            "notes": [
+              "list",
+              "Note"
+            ]
+          }
+        ]
+      ],
+      "result": "Delivery"
+    }
+  },
+  "format": "AURA22",
+  "functions": {
+    "confirmed": {
+      "body": [
+        "and",
+        [
+          "eq",
+          [
+            "get",
+            [
+              "var",
+              "notice"
+            ],
+            "status"
+          ],
+          [
+            "lit",
+            "Text",
+            "success"
+          ]
+        ],
+        [
+          "and",
+          [
+            "eq",
+            [
+              "get",
+              [
+                "get",
+                [
+                  "var",
+                  "notice"
+                ],
+                "result"
+              ],
+              "code"
+            ],
+            [
+              "lit",
+              "Text",
+              "ok"
+            ]
+          ],
+          [
+            "and",
+            [
+              "eq",
+              [
+                "get",
+                [
+                  "get",
+                  [
+                    "var",
+                    "notice"
+                  ],
+                  "result"
+                ],
+                "order"
+              ],
+              [
+                "get",
+                [
+                  "get",
+                  [
+                    "var",
+                    "notice"
+                  ],
+                  "request"
+                ],
+                "order"
+              ]
+            ],
+            [
+              "eq",
+              [
+                "get",
+                [
+                  "get",
+                  [
+                    "var",
+                    "notice"
+                  ],
+                  "result"
+                ],
+                "amount"
+              ],
+              [
+                "get",
+                [
+                  "get",
+                  [
+                    "var",
+                    "notice"
+                  ],
+                  "request"
+                ],
+                "amount"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "params": [
+        [
+          "notice",
+          "PaymentNotice"
+        ]
+      ],
+      "returns": "Bool"
+    },
+    "entryFrom": {
+      "body": [
+        "record",
+        "Entry",
+        {
+          "qty": [
+            "get",
+            [
+              "var",
+              "quote"
+            ],
+            "qty"
+          ],
+          "sku": [
+            "get",
+            [
+              "var",
+              "quote"
+            ],
+            "sku"
+          ],
+          "status": [
+            "var",
+            "status"
+          ],
+          "total": [
+            "get",
+            [
+              "var",
+              "quote"
+            ],
+            "total"
+          ]
+        }
+      ],
+      "params": [
+        [
+          "quote",
+          "Quote"
+        ],
+        [
+          "status",
+          "Text"
+        ]
+      ],
+      "returns": "Entry"
+    },
+    "finished": {
+      "body": [
+        "and",
+        [
+          "has",
+          [
+            "var",
+            "entries"
+          ],
+          [
+            "var",
+            "id"
+          ]
+        ],
+        [
+          "or",
+          [
+            "eq",
+            [
+              "get",
+              [
+                "lookup",
+                [
+                  "var",
+                  "entries"
+                ],
+                [
+                  "var",
+                  "id"
+                ]
+              ],
+              "status"
+            ],
+            [
+              "lit",
+              "Text",
+              "paid"
+            ]
+          ],
+          [
+            "or",
+            [
+              "eq",
+              [
+                "get",
+                [
+                  "lookup",
+                  [
+                    "var",
+                    "entries"
+                  ],
+                  [
+                    "var",
+                    "id"
+                  ]
+                ],
+                "status"
+              ],
+              [
+                "lit",
+                "Text",
+                "declined"
+              ]
+            ],
+            [
+              "or",
+              [
+                "eq",
+                [
+                  "get",
+                  [
+                    "lookup",
+                    [
+                      "var",
+                      "entries"
+                    ],
+                    [
+                      "var",
+                      "id"
+                    ]
+                  ],
+                  "status"
+                ],
+                [
+                  "lit",
+                  "Text",
+                  "cancelled"
+                ]
+              ],
+              [
+                "eq",
+                [
+                  "get",
+                  [
+                    "lookup",
+                    [
+                      "var",
+                      "entries"
+                    ],
+                    [
+                      "var",
+                      "id"
+                    ]
+                  ],
+                  "status"
+                ],
+                [
+                  "lit",
+                  "Text",
+                  "sold-out"
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      "params": [
+        [
+          "entries",
+          "Map:Entry"
+        ],
+        [
+          "id",
+          "Text"
+        ]
+      ],
+      "returns": "Bool"
+    },
+    "held": {
+      "body": [
+        "and",
+        [
+          "has",
+          [
+            "var",
+            "entries"
+          ],
+          [
+            "get",
+            [
+              "get",
+              [
+                "var",
+                "notice"
+              ],
+              "request"
+            ],
+            "order"
+          ]
+        ],
+        [
+          "and",
+          [
+            "or",
+            [
+              "eq",
+              [
+                "get",
+                [
+                  "lookup",
+                  [
+                    "var",
+                    "entries"
+                  ],
+                  [
+                    "get",
+                    [
+                      "get",
+                      [
+                        "var",
+                        "notice"
+                      ],
+                      "request"
+                    ],
+                    "order"
+                  ]
+                ],
+                "status"
+              ],
+              [
+                "lit",
+                "Text",
+                "reserved"
+              ]
+            ],
+            [
+              "eq",
+              [
+                "get",
+                [
+                  "lookup",
+                  [
+                    "var",
+                    "entries"
+                  ],
+                  [
+                    "get",
+                    [
+                      "get",
+                      [
+                        "var",
+                        "notice"
+                      ],
+                      "request"
+                    ],
+                    "order"
+                  ]
+                ],
+                "status"
+              ],
+              [
+                "lit",
+                "Text",
+                "review"
+              ]
+            ]
+          ],
+          [
+            "eq",
+            [
+              "get",
+              [
+                "lookup",
+                [
+                  "var",
+                  "entries"
+                ],
+                [
+                  "get",
+                  [
+                    "get",
+                    [
+                      "var",
+                      "notice"
+                    ],
+                    "request"
+                  ],
+                  "order"
+                ]
+              ],
+              "total"
+            ],
+            [
+              "get",
+              [
+                "get",
+                [
+                  "var",
+                  "notice"
+                ],
+                "request"
+              ],
+              "amount"
+            ]
+          ]
+        ]
+      ],
+      "params": [
+        [
+          "entries",
+          "Map:Entry"
+        ],
+        [
+          "notice",
+          "PaymentNotice"
+        ]
+      ],
+      "returns": "Bool"
+    },
+    "inStock": {
+      "body": [
+        "le",
+        [
+          "get",
+          [
+            "var",
+            "quote"
+          ],
+          "qty"
+        ],
+        [
+          "lookup",
+          [
+            "var",
+            "available"
+          ],
+          [
+            "get",
+            [
+              "var",
+              "quote"
+            ],
+            "sku"
+          ]
+        ]
+      ],
+      "params": [
+        [
+          "available",
+          "Map:Int"
+        ],
+        [
+          "quote",
+          "Quote"
+        ]
+      ],
+      "returns": "Bool"
+    },
+    "recordDecision": {
+      "body": [
+        "with",
+        [
+          "if",
+          [
+            "var",
+            "credit"
+          ],
+          [
+            "with",
+            [
+              "var",
+              "prior"
+            ],
+            "stock",
+            [
+              "put",
+              [
+                "get",
+                [
+                  "var",
+                  "prior"
+                ],
+                "stock"
+              ],
+              [
+                "get",
+                [
+                  "lookup",
+                  [
+                    "get",
+                    [
+                      "var",
+                      "prior"
+                    ],
+                    "orders"
+                  ],
+                  [
+                    "get",
+                    [
+                      "get",
+                      [
+                        "var",
+                        "notice"
+                      ],
+                      "request"
+                    ],
+                    "order"
+                  ]
+                ],
+                "sku"
+              ],
+              [
+                "add",
+                [
+                  "lookup",
+                  [
+                    "get",
+                    [
+                      "var",
+                      "prior"
+                    ],
+                    "stock"
+                  ],
+                  [
+                    "get",
+                    [
+                      "lookup",
+                      [
+                        "get",
+                        [
+                          "var",
+                          "prior"
+                        ],
+                        "orders"
+                      ],
+                      [
+                        "get",
+                        [
+                          "get",
+                          [
+                            "var",
+                            "notice"
+                          ],
+                          "request"
+                        ],
+                        "order"
+                      ]
+                    ],
+                    "sku"
+                  ]
+                ],
+                [
+                  "get",
+                  [
+                    "lookup",
+                    [
+                      "get",
+                      [
+                        "var",
+                        "prior"
+                      ],
+                      "orders"
+                    ],
+                    [
+                      "get",
+                      [
+                        "get",
+                        [
+                          "var",
+                          "notice"
+                        ],
+                        "request"
+                      ],
+                      "order"
+                    ]
+                  ],
+                  "qty"
+                ]
+              ]
+            ]
+          ],
+          [
+            "var",
+            "prior"
+          ]
+        ],
+        "orders",
+        [
+          "put",
+          [
+            "get",
+            [
+              "var",
+              "prior"
+            ],
+            "orders"
+          ],
+          [
+            "get",
+            [
+              "get",
+              [
+                "var",
+                "notice"
+              ],
+              "request"
+            ],
+            "order"
+          ],
+          [
+            "with",
+            [
+              "lookup",
+              [
+                "get",
+                [
+                  "var",
+                  "prior"
+                ],
+                "orders"
+              ],
+              [
+                "get",
+                [
+                  "get",
+                  [
+                    "var",
+                    "notice"
+                  ],
+                  "request"
+                ],
+                "order"
+              ]
+            ],
+            "status",
+            [
+              "var",
+              "decision"
+            ]
+          ]
+        ]
+      ],
+      "params": [
+        [
+          "prior",
+          "State"
+        ],
+        [
+          "notice",
+          "PaymentNotice"
+        ],
+        [
+          "decision",
+          "Text"
+        ],
+        [
+          "credit",
+          "Bool"
+        ]
+      ],
+      "returns": "State"
+    },
+    "sendNotice": {
+      "body": [
+        "record",
+        "Delivery",
+        {
+          "notes": [
+            "list",
+            "Note",
+            [
+              "record",
+              "Note",
+              {
+                "message": [
+                  "var",
+                  "decision"
+                ],
+                "order": [
+                  "get",
+                  [
+                    "get",
+                    [
+                      "var",
+                      "notice"
+                    ],
+                    "request"
+                  ],
+                  "order"
+                ]
+              }
+            ]
+          ]
+        }
+      ],
+      "params": [
+        [
+          "notice",
+          "PaymentNotice"
+        ],
+        [
+          "decision",
+          "Text"
+        ]
+      ],
+      "returns": "Delivery"
+    }
+  },
+  "initial": {
+    "notices": {},
+    "orders": {},
+    "prices": {
+      "cup": 90,
+      "kit": 1200,
+      "tea": 75
+    },
+    "stock": {
+      "cup": 4,
+      "kit": 2,
+      "tea": 1
+    }
+  },
+  "service": {
+    "adapterLimits": {
+      "pay-v1": 1
+    },
+    "ingress": {
+      "archive": "Text",
+      "order": "Order"
+    },
+    "maxEvents": 3,
+    "maxTasks": 4,
+    "nonnegative": [
+      "stock"
+    ],
+    "obligations": {
+      "amount": "amount",
+      "callRoute": "charge",
+      "key": "order",
+      "maxAttempts": 2,
+      "openRoute": "order",
+      "orders": "orders",
+      "qty": "qty",
+      "release": "release",
+      "repair": "repair",
+      "sku": "sku",
+      "status": "status",
+      "stock": "stock",
+      "total": "total"
+    },
+    "pending": 12,
+    "routes": {
+      "archive": {
+        "compute": "copyId",
+        "emit": {},
+        "publish": "close"
+      },
+      "charge": {
+        "call": "payment",
+        "emit": {
+          "notes": "notice"
+        }
+      },
+      "notice": {
+        "compute": "copyNote",
+        "emit": {},
+        "publish": "notify"
+      },
+      "order": {
+        "compute": "price",
+        "emit": {
+          "charges": "charge",
+          "notes": "notice"
+        },
+        "publish": "reserve"
+      }
+    },
+    "sharedReads": [],
+    "workers": 4
+  },
+  "stateType": "State",
+  "types": {
+    "Decision": {
+      "charges": "List:Payment",
+      "notes": "List:Note"
+    },
+    "Delivery": {
+      "notes": "List:Note"
+    },
+    "Empty": {},
+    "Entry": {
+      "qty": "Int",
+      "sku": "Text",
+      "status": "Text",
+      "total": "Int"
+    },
+    "Note": {
+      "message": "Text",
+      "order": "Text"
+    },
+    "Order": {
+      "id": "Text",
+      "qty": "Int",
+      "sku": "Text"
+    },
+    "Payment": {
+      "amount": "Int",
+      "order": "Text"
+    },
+    "PaymentNotice": {
+      "operation": "Text",
+      "request": "Payment",
+      "result": "Receipt",
+      "status": "Text"
+    },
+    "Quote": {
+      "id": "Text",
+      "qty": "Int",
+      "sku": "Text",
+      "total": "Int"
+    },
+    "Receipt": {
+      "amount": "Int",
+      "code": "Text",
+      "order": "Text"
+    },
+    "Recovery": {
+      "attempt": "Int",
+      "notice": "PaymentNotice"
+    },
+    "State": {
+      "notices": "Map:Text",
+      "orders": "Map:Entry",
+      "prices": "Map:Int",
+      "stock": "Map:Int"
+    }
+  }
+}

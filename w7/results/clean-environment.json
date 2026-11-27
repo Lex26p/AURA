@@ -1,0 +1,2053 @@
+{
+  "archiveSHA256": "b37c635bfa42d2e21dbfc25d8b82badcff6bf42b27ce5a3bd8d16a017363d793",
+  "hardwareIndependence": "Unknown",
+  "installation": {
+    "arch": "amd64",
+    "archiveKeyringSHA256": "80a36b0a6de2f69f49d2df75ef473ccde121e9e190b9ea01d20a4f63778d5c31",
+    "basePackageCount": 174,
+    "cachedDebCount": 250,
+    "debootstrap": "debootstrap 1.0.142ubuntu2",
+    "earlierAttempt": "{'command': ['chroot', '/var/tmp/aura-core0-w7-clean/root-u02c00iq', 'apt-get', '-y', '--no-install-recommends', 'install', 'binutils=2.46-3ubuntu2', 'binutils-x86-64-linux-gnu=2.46-3ubuntu2', '/tmp/aura-debs/gcc_4%3a15.2.0-5ubuntu1_amd64.deb', '/tmp/aura-debs/gcc-15_15.2.0-16ubuntu1_amd64.deb', 'libc6-dev:amd64=2.43-2ubuntu2.7', 'libpython3.14-minimal:amd64=3.14.4-1ubuntu0.2', 'libpython3.14-stdlib:amd64=3.14.4-1ubuntu0.2', 'llvm-21=1:21.1.8-6ubuntu1', 'python3=3.14.3-0ubuntu2', 'python3-attr=25.4.0-1build1', 'python3-jsonschema=4.19.2-6ubuntu2', 'python3-jsonschema-specifications=2023.12.1-4', 'python3-referencing=0.36.2-1ubuntu2', 'python3-rpds-py=0.27.1-2ubuntu3', 'python3.14=3.14.4-1ubuntu0.2', 'python3.14-minimal=3.14.4-1ubuntu0.2'], 'exit': 100, 'stdout': 'c6-dev : Depends: libc6 (= 2.43-2ubuntu2.7) but 2.43-2ubuntu2 is to be installed\\n             Depends: libc-dev-bin (= 2.43-2ubuntu2.7) but it is not going to be installed\\n             Depends: linux-libc-dev but it is not going to be installed\\n             Depends: rpcsvc-proto but it is not going to be installed\\n libpython3.14-stdlib : Depends: media-types but it is not going to be installed or\\n                                 mime-support but it is not installable\\n                        Depends: netbase but it is not going to be installed\\n                        Depends: tzdata but it is not going to be installed\\n                        Depends: libffi8 (>= 3.4) but it is not going to be installed\\n                        Depends: libreadline8t64 (>= 7.0~beta) but it is not going to be installed\\n                        Depends: libsqlite3-0 (>= 3.36.0) but it is not going to be installed\\n llvm-21 : Depends: llvm-21-runtime (= 1:21.1.8-6ubuntu1) but it is not going to be installed\\n           Depends: llvm-21-linker-tools (= 1:21.1.8-6ubuntu1) but it is not going to be installed\\n           Depends: libcurl4t64 (>= 7.16.2) but it is not going to be installed\\n           Depends: libllvm21 (>= 1:21.1.0) but it is not going to be installed\\n           Depends: libpfm4 but it is not going to be installed\\n python3 : PreDepends: python3-minimal (= 3.14.3-0ubuntu2) but it is not going to be installed\\n           Depends: libpython3-stdlib (= 3.14.3-0ubuntu2) but it is not going to be installed\\n python3.14 : Depends: media-types but it is not going to be installed or\\n                       mime-support but it is not installable\\n              Depends: tzdata but it is not going to be installed\\n python3.14-minimal : Depends: libexpat1 (>= 2.7.2) but it is not going to be installed\\n', 'stderr': 'E: Unable to satisfy dependencies. Reached two conflicting assignments:\\n   1. binutils-x86-64-linux-gnu:amd64=2.46-3ubuntu2 is selected for install\\n   2. binutils-x86-64-linux-gnu:amd64=2.46-3ubuntu2 Depends binutils-common (= 2.46-3ubuntu2)\\n      but none of the choices are installable:\\n      - binutils-common:amd64=2.46-3ubuntu2 is not selected for install\\n'}",
+    "elapsedSeconds": 47.38,
+    "osRelease": "PRETTY_NAME=\"Ubuntu 26.04 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"26.04\"\nVERSION=\"26.04 (Resolute Raccoon)\"\nVERSION_CODENAME=resolute\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=resolute\nLOGO=ubuntu-logo\n",
+    "packages": [
+      "binutils-common:amd64=2.46-3ubuntu2",
+      "binutils-x86-64-linux-gnu=2.46-3ubuntu2",
+      "binutils=2.46-3ubuntu2",
+      "gcc-15=15.2.0-16ubuntu1",
+      "gcc=4:15.2.0-5ubuntu1",
+      "libbinutils:amd64=2.46-3ubuntu2",
+      "libc6-dev:amd64=2.43-2ubuntu2.7",
+      "libctf-nobfd0:amd64=2.46-3ubuntu2",
+      "libctf0:amd64=2.46-3ubuntu2",
+      "libgprofng0:amd64=2.46-3ubuntu2",
+      "libllvm21:amd64=1:21.1.8-6ubuntu1",
+      "libpython3-stdlib:amd64=3.14.3-0ubuntu2",
+      "libpython3.14-minimal:amd64=3.14.4-1ubuntu0.2",
+      "libpython3.14-stdlib:amd64=3.14.4-1ubuntu0.2",
+      "libsframe3:amd64=2.46-3ubuntu2",
+      "llvm-21-linker-tools=1:21.1.8-6ubuntu1",
+      "llvm-21-runtime=1:21.1.8-6ubuntu1",
+      "llvm-21=1:21.1.8-6ubuntu1",
+      "python3-attr=25.4.0-1build1",
+      "python3-jsonschema-specifications=2023.12.1-4",
+      "python3-jsonschema=4.19.2-6ubuntu2",
+      "python3-minimal=3.14.3-0ubuntu2",
+      "python3-referencing=0.36.2-1ubuntu2",
+      "python3-rpds-py=0.27.1-2ubuntu3",
+      "python3.14-minimal=3.14.4-1ubuntu0.2",
+      "python3.14=3.14.4-1ubuntu0.2",
+      "python3=3.14.3-0ubuntu2"
+    ],
+    "privateDirectory": "root-u02c00iq",
+    "reusedVerifiedDebs": [
+      {
+        "file": "gcc_4%3a15.2.0-5ubuntu1_amd64.deb",
+        "sha256": "d780844418b745c432a5d6c85f055625f37e27523b026baee0c87d386a0aab0a"
+      },
+      {
+        "file": "gcc-15_15.2.0-16ubuntu1_amd64.deb",
+        "sha256": "28da225c111d3ce9d230209cca24db46ec645f631f593f188bef718d8a1e4711"
+      }
+    ],
+    "rootInstallation": "new debootstrap --variant=minbase",
+    "sharedHostKernel": "6.18.40.1-microsoft-standard-WSL2",
+    "status": "Accepted",
+    "suite": "resolute",
+    "ubuntuMirror": "https://archive.ubuntu.com/ubuntu"
+  },
+  "runs": [
+    {
+      "artifactHash": "sha256:66b577962cb9d3cc8ccd3df56796786c5fb4f2dc272fc30b15d269bd268f0625",
+      "build": {
+        "artifactHash": "sha256:66b577962cb9d3cc8ccd3df56796786c5fb4f2dc272fc30b15d269bd268f0625",
+        "buildID": "sha256:5d146b02277322c3203fca386af542f3ae194b560ebb4f59f1cc145a7811cc3d",
+        "diagnostics": [],
+        "observed": {
+          "exitCode": 109,
+          "packetsHex": [],
+          "stderrHex": "",
+          "stdoutHex": ""
+        },
+        "revision": "sha256:509fed46689955443cabc8e4bb5db0dc1e4ed7663a7eaa28137545961e81938b",
+        "stages": {
+          "assembly": "Accepted",
+          "elf": "Accepted",
+          "execution": "Accepted",
+          "frontend": "Accepted",
+          "mir": "Accepted",
+          "object": "Accepted",
+          "oir": "Accepted",
+          "sir": "Accepted"
+        },
+        "status": "Accepted",
+        "validationID": "sha256:3d74c573fb5823ac43540ccc515b5524b815de59bdadb615040e1781d01d3a2a"
+      },
+      "buildManifest": {
+        "abi": "linux-sysv-amd64.aura/1",
+        "artifactHash": "sha256:66b577962cb9d3cc8ccd3df56796786c5fb4f2dc272fc30b15d269bd268f0625",
+        "assemblerFlags": [
+          "--64",
+          "-L",
+          "--fatal-warnings"
+        ],
+        "assemblyHash": "sha256:849c18fb23c6dc7a9a39c21fb2dae0c952196de1b00662bc5bd8ac77de21d758",
+        "backend": "aura.amd64/1",
+        "buildID": "sha256:5d146b02277322c3203fca386af542f3ae194b560ebb4f59f1cc145a7811cc3d",
+        "compiler": "AURA.W5/1",
+        "entrySymbol": "aura_f_77356d6f64756c6573_617070_72756e",
+        "format": "AURA.BuildManifest/1",
+        "frontend": "AURA.W1/1",
+        "implementation": {
+          "aura.py": "sha256:19297fe27ead9d059a21fa60114e3fb2cc1941ea5cee8731d8510bb2501e336f",
+          "core0.ld": "sha256:3a4aeb29ccd58037fed623eef0494a121d806c1b5699be51f4f91f6de118d845",
+          "driver.py": "sha256:0baf65591fbce5324afa8505cacd7454617ddae9c0f86e048e34d6cb42608235",
+          "elf.py": "sha256:cffc7d639c428eaaec82ca58a2448280231679e5668ad70b3f6fadbf479602de",
+          "inputs.py": "sha256:125f6906bede001791e484309921d28ba2fef6a8fe732c5423b8f82b55b92461",
+          "publish.py": "sha256:da69dd687ebacfc4367aa50148685748afaa8b03453314fdc309e73d5233ccb8",
+          "start.s.in": "sha256:e545fc2ac30475debff17f015ce73793ec001ad2ee3b21e381171be90a861105",
+          "support.py": "sha256:a6a22b87b273c825b85bf5937a57301dc1a267c73262d3899f4f377a21fd800f",
+          "units.py": "sha256:ec8685c5dae1f750ccb1e1ca66724187fb39c0e064886a1a64b8dec338fc034f",
+          "verification.py": "sha256:872638046ce919f927ca666de14cc05d4d0a04273384a2171348f94104602107"
+        },
+        "intermediates": {
+          "core0.ld": "sha256:3a4aeb29ccd58037fed623eef0494a121d806c1b5699be51f4f91f6de118d845",
+          "disassembly.txt": "sha256:6c9fc8e4c964801eda9dbc6581d648f8cca694b8eb17dab3dc76e04225005a03",
+          "elf-validation.json": "sha256:8c740cb790ddab477e938d56106965f8b394e7d3773509d51098d422a6f03780",
+          "link.map": "sha256:e2d18eb5fe614aebd19f9d5a67f472c401a0a1fedd628e1635249648ab4bd7f5",
+          "module.mir": "sha256:5bf31ed4934b65f2a66dfabaa501076a9849f1b189bc4be47f7a0764f73b3138",
+          "module.o": "sha256:6185010ffea32cd359799a42099c68835f73f9a496925cd7426ee1884de8eb8b",
+          "module.oir": "sha256:ff5eff5e7046bd11236a6a6a8b4053d8b7332429f2d587eb8048bd4f46974b28",
+          "module.s": "sha256:849c18fb23c6dc7a9a39c21fb2dae0c952196de1b00662bc5bd8ac77de21d758",
+          "module.sir": "sha256:deb0c20301cc71ad531f0cf849892409300a6963c30912662780d3bf8a57f2da",
+          "readelf.txt": "sha256:2bc0c5f8357d67315ef423dd2929cf795113bc1ea4febd72b602435adbf38838",
+          "sources.json": "sha256:d632607f1fd2220c694c244ae992b1d28c28f396dbd4092b3744ee41670ddab5",
+          "start.o": "sha256:b0b88df6ba3d7277baaeaacf74d832a1b1498557c0cd49d9846433744da996c7",
+          "start.s": "sha256:739dc8f3d90ae3c30cc934efc4541192c8704eb52447c4b8c4ebeca273c98b06",
+          "unit0000.o": "sha256:e5d0ea35be922d343a49f8dc810e141ed3a0142c647e77dd4abdf4c5dd6d017f",
+          "unit0000.s": "sha256:90c3c3a53cad5eb49db39a5f644a21128e840ac26ff094bf5c5d03b96f062bd7",
+          "unit0001.o": "sha256:175811d90ac072f1fd3dce0530f80cf1d8ce37a9a7119b32d3d778c48bc232c7",
+          "unit0001.s": "sha256:dd516e960c450ae53d3232901a9f73e50af38e0f629f3605711c7fc24efdceaf"
+        },
+        "isa": "x86-64.core0-int/1",
+        "link": {
+          "elfEntry": 4194304,
+          "entryAddress": 4194326,
+          "entrySymbol": "aura_f_77356d6f64756c6573_617070_72756e",
+          "objects": {
+            "start.o": "b0b88df6ba3d7277baaeaacf74d832a1b1498557c0cd49d9846433744da996c7",
+            "unit0000.o": "e5d0ea35be922d343a49f8dc810e141ed3a0142c647e77dd4abdf4c5dd6d017f",
+            "unit0001.o": "175811d90ac072f1fd3dce0530f80cf1d8ce37a9a7119b32d3d778c48bc232c7"
+          },
+          "relocations": [
+            {
+              "addend": -4,
+              "displacement": 10,
+              "kind": "R_X86_64_PLT32",
+              "object": "start.o",
+              "offset": 8,
+              "place": 4194312,
+              "section": ".text.start",
+              "symbol": "aura_f_77356d6f64756c6573_617070_72756e",
+              "target": 4194326
+            },
+            {
+              "addend": -4,
+              "displacement": 328,
+              "kind": "R_X86_64_PLT32",
+              "object": "unit0000.o",
+              "offset": 24,
+              "place": 4194350,
+              "section": ".text",
+              "symbol": "aura_f_77356d6f64756c6573_73656c6563746f72_746167",
+              "target": 4194682
+            },
+            {
+              "addend": -4,
+              "displacement": 115,
+              "kind": "R_X86_64_PLT32",
+              "object": "unit0000.o",
+              "offset": 92,
+              "place": 4194418,
+              "section": ".text",
+              "symbol": "aura_f_77356d6f64756c6573_73656c6563746f72_73656c656374",
+              "target": 4194537
+            },
+            {
+              "addend": -4,
+              "displacement": 249,
+              "kind": "R_X86_64_PLT32",
+              "object": "unit0000.o",
+              "offset": 103,
+              "place": 4194429,
+              "section": ".text",
+              "symbol": "aura_f_77356d6f64756c6573_73656c6563746f72_746167",
+              "target": 4194682
+            }
+          ],
+          "sections": [
+            {
+              "address": 4194304,
+              "fileOffset": 4096,
+              "object": "start.o",
+              "output": ".text",
+              "section": ".text.start",
+              "size": 22
+            },
+            {
+              "address": 4194326,
+              "fileOffset": 4118,
+              "object": "unit0000.o",
+              "output": ".text",
+              "section": ".text",
+              "size": 211
+            },
+            {
+              "address": 4194537,
+              "fileOffset": 4329,
+              "object": "unit0001.o",
+              "output": ".text",
+              "section": ".text",
+              "size": 217
+            }
+          ],
+          "status": "Accepted",
+          "symbolsVerified": 31,
+          "verifiedBytes": 450
+        },
+        "linkerFlags": [
+          "-m",
+          "elf_x86_64",
+          "-static",
+          "-nostdlib",
+          "--no-undefined",
+          "--fatal-warnings",
+          "--build-id=none",
+          "--discard-none",
+          "-z",
+          "noexecstack",
+          "-z",
+          "max-page-size=4096",
+          "-T",
+          "core0.ld",
+          "-Map=link.map",
+          "-o",
+          "image"
+        ],
+        "linkerScriptHash": "sha256:3a4aeb29ccd58037fed623eef0494a121d806c1b5699be51f4f91f6de118d845",
+        "machineOpCatalog": 1,
+        "mirHash": "sha256:45f0477344a081e40641de26f9dd45aeb11842408573eda5643c223d7e46e792",
+        "objectOrder": [
+          "start.o",
+          "unit0000.o",
+          "unit0001.o"
+        ],
+        "objects": {
+          "start.o": "sha256:b0b88df6ba3d7277baaeaacf74d832a1b1498557c0cd49d9846433744da996c7",
+          "unit0000.o": "sha256:e5d0ea35be922d343a49f8dc810e141ed3a0142c647e77dd4abdf4c5dd6d017f",
+          "unit0001.o": "sha256:175811d90ac072f1fd3dce0530f80cf1d8ce37a9a7119b32d3d778c48bc232c7"
+        },
+        "oirHash": "sha256:6cedd93b33c8b219d27ed5ba6f642b56f39379013aef7d1fe32a40815703c662",
+        "project": "w5modules",
+        "revision": "sha256:509fed46689955443cabc8e4bb5db0dc1e4ed7663a7eaa28137545961e81938b",
+        "root": "sha256:2738c26494a0f2ced341dda4e5719318e79522b364d3cbd1c502c396b0b1b2f7",
+        "runtime": "linux-core0.start/1",
+        "schemaVersions": {
+          "cj1": 1,
+          "codecs": 1,
+          "numeric": 1,
+          "operations": 1,
+          "schema": 1
+        },
+        "sirHash": "sha256:8f99e1d20d19ade1869d3b4141b8de26e3ac40f35e0e27dab20d48d27cf82c20",
+        "sourceHash": "sha256:d632607f1fd2220c694c244ae992b1d28c28f396dbd4092b3744ee41670ddab5",
+        "symbols": {
+          ".Laura_f_77356d6f64756c6573_617070_72756e_0": {
+            "address": 4194326,
+            "binding": "LOCAL",
+            "section": ".text",
+            "size": 0,
+            "type": "NOTYPE",
+            "visibility": 0
+          },
+          ".Laura_f_77356d6f64756c6573_617070_72756e_1": {
+            "address": 4194344,
+            "binding": "LOCAL",
+            "section": ".text",
+            "size": 0,
+            "type": "NOTYPE",
+            "visibility": 0
+          },
+          ".Laura_f_77356d6f64756c6573_617070_72756e_10": {
+            "address": 4194527,
+            "binding": "LOCAL",
+            "section": ".text",
+            "size": 0,
+            "type": "NOTYPE",
+            "visibility": 0
+          },
+          ".Laura_f_77356d6f64756c6573_617070_72756e_11": {
+            "address": 4194535,
+            "binding": "LOCAL",
+            "section": ".text",
+            "size": 0,
+            "type": "NOTYPE",
+            "visibility": 0
+          },
+          ".Laura_f_77356d6f64756c6573_617070_72756e_2": {
+            "address": 4194449,
+            "binding": "LOCAL",
+            "section": ".text",
+            "size": 0,
+            "type": "NOTYPE",
+            "visibility": 0
+          },
+          ".Laura_f_77356d6f64756c6573_617070_72756e_3": {
+            "address": 4194456,
+            "binding": "LOCAL",
+            "section": ".text",
+            "size": 0,
+            "type": "NOTYPE",
+            "visibility": 0
+          },
+          ".Laura_f_77356d6f64756c6573_617070_72756e_4": {
+            "address": 4194460,
+            "binding": "LOCAL",
+            "section": ".text",
+            "size": 0,
+            "type": "NOTYPE",
+            "visibility": 0
+          },
+          ".Laura_f_77356d6f64756c6573_617070_72756e_5": {
+            "address": 4194481,
+            "binding": "LOCAL",
+            "section": ".text",
+            "size": 0,
+            "type": "NOTYPE",
+            "visibility": 0
+          },
+          ".Laura_f_77356d6f64756c6573_617070_72756e_6": {
+            "address": 4194483,
+            "binding": "LOCAL",
+            "section": ".text",
+            "size": 0,
+            "type": "NOTYPE",
+            "visibility": 0
+          },
+          ".Laura_f_77356d6f64756c6573_617070_72756e_7": {
+            "address": 4194496,
+            "binding": "LOCAL",
+            "section": ".text",
+            "size": 0,
+            "type": "NOTYPE",
+            "visibility": 0
+          },
+          ".Laura_f_77356d6f64756c6573_617070_72756e_8": {
+            "address": 4194506,
+            "binding": "LOCAL",
+            "section": ".text",
+            "size": 0,
+            "type": "NOTYPE",
+            "visibility": 0
+          },
+          ".Laura_f_77356d6f64756c6573_617070_72756e_9": {
+            "address": 4194517,
+            "binding": "LOCAL",
+            "section": ".text",
+            "size": 0,
+            "type": "NOTYPE",
+            "visibility": 0
+          },
+          ".Laura_f_77356d6f64756c6573_73656c6563746f72_73656c656374_0": {
+            "address": 4194537,
+            "binding": "LOCAL",
+            "section": ".text",
+            "size": 0,
+            "type": "NOTYPE",
+            "visibility": 0
+          },
+          ".Laura_f_77356d6f64756c6573_73656c6563746f72_73656c656374_1": {
+            "address": 4194616,
+            "binding": "LOCAL",
+            "section": ".text",
+            "size": 0,
+            "type": "NOTYPE",
+            "visibility": 0
+          },
+          ".Laura_f_77356d6f64756c6573_73656c6563746f72_73656c656374_2": {
+            "address": 4194644,
+            "binding": "LOCAL",
+            "section": ".text",
+            "size": 0,
+            "type": "NOTYPE",
+            "visibility": 0
+          },
+          ".Laura_f_77356d6f64756c6573_73656c6563746f72_73656c656374_3": {
+            "address": 4194648,
+            "binding": "LOCAL",
+            "section": ".text",
+            "size": 0,
+            "type": "NOTYPE",
+            "visibility": 0
+          },
+          ".Laura_f_77356d6f64756c6573_73656c6563746f72_73656c656374_4": {
+            "address": 4194653,
+            "binding": "LOCAL",
+            "section": ".text",
+            "size": 0,
+            "type": "NOTYPE",
+            "visibility": 0
+          },
+          ".Laura_f_77356d6f64756c6573_73656c6563746f72_73656c656374_5": {
+            "address": 4194655,
+            "binding": "LOCAL",
+            "section": ".text",
+            "size": 0,
+            "type": "NOTYPE",
+            "visibility": 0
+          },
+          ".Laura_f_77356d6f64756c6573_73656c6563746f72_73656c656374_6": {
+            "address": 4194657,
+            "binding": "LOCAL",
+            "section": ".text",
+            "size": 0,
+            "type": "NOTYPE",
+            "visibility": 0
+          },
+          ".Laura_f_77356d6f64756c6573_73656c6563746f72_746167_0": {
+            "address": 4194682,
+            "binding": "LOCAL",
+            "section": ".text",
+            "size": 0,
+            "type": "NOTYPE",
+            "visibility": 0
+          },
+          ".Laura_f_77356d6f64756c6573_73656c6563746f72_746167_1": {
+            "address": 4194700,
+            "binding": "LOCAL",
+            "section": ".text",
+            "size": 0,
+            "type": "NOTYPE",
+            "visibility": 0
+          },
+          ".Laura_f_77356d6f64756c6573_73656c6563746f72_746167_2": {
+            "address": 4194727,
+            "binding": "LOCAL",
+            "section": ".text",
+            "size": 0,
+            "type": "NOTYPE",
+            "visibility": 0
+          },
+          ".Laura_f_77356d6f64756c6573_73656c6563746f72_746167_3": {
+            "address": 4194734,
+            "binding": "LOCAL",
+            "section": ".text",
+            "size": 0,
+            "type": "NOTYPE",
+            "visibility": 0
+          },
+          ".Laura_f_77356d6f64756c6573_73656c6563746f72_746167_4": {
+            "address": 4194741,
+            "binding": "LOCAL",
+            "section": ".text",
+            "size": 0,
+            "type": "NOTYPE",
+            "visibility": 0
+          },
+          ".Laura_f_77356d6f64756c6573_73656c6563746f72_746167_5": {
+            "address": 4194743,
+            "binding": "LOCAL",
+            "section": ".text",
+            "size": 0,
+            "type": "NOTYPE",
+            "visibility": 0
+          },
+          ".Laura_f_77356d6f64756c6573_73656c6563746f72_746167_6": {
+            "address": 4194745,
+            "binding": "LOCAL",
+            "section": ".text",
+            "size": 0,
+            "type": "NOTYPE",
+            "visibility": 0
+          },
+          "_start": {
+            "address": 4194304,
+            "binding": "GLOBAL",
+            "section": ".text",
+            "size": 22,
+            "type": "FUNC",
+            "visibility": 0
+          },
+          "aura_build_5d146b02277322c3203fca386af542f3ae194b560ebb4f59f1cc145a7811cc3d": {
+            "address": 4194304,
+            "binding": "GLOBAL",
+            "section": ".text",
+            "size": 0,
+            "type": "NOTYPE",
+            "visibility": 2
+          },
+          "aura_f_77356d6f64756c6573_617070_72756e": {
+            "address": 4194326,
+            "binding": "GLOBAL",
+            "section": ".text",
+            "size": 211,
+            "type": "FUNC",
+            "visibility": 0
+          },
+          "aura_f_77356d6f64756c6573_73656c6563746f72_73656c656374": {
+            "address": 4194537,
+            "binding": "GLOBAL",
+            "section": ".text",
+            "size": 145,
+            "type": "FUNC",
+            "visibility": 0
+          },
+          "aura_f_77356d6f64756c6573_73656c6563746f72_746167": {
+            "address": 4194682,
+            "binding": "GLOBAL",
+            "section": ".text",
+            "size": 72,
+            "type": "FUNC",
+            "visibility": 0
+          }
+        },
+        "targetProfile": "linux-x64/1",
+        "tools": {
+          "as": {
+            "command": "as",
+            "sha256": "sha256:4e5fcaa3cdc160173cb5cfe7aa35dc39d7aa1f06ba8d75b8d923bbae5473991b",
+            "version": "GNU assembler (GNU Binutils for Ubuntu) 2.46"
+          },
+          "ld": {
+            "command": "ld",
+            "sha256": "sha256:97f48d93b8b076a92d2809ec29dcb17f0f37c8827358f832255e2ed22fef6075",
+            "version": "GNU ld (GNU Binutils for Ubuntu) 2.46"
+          },
+          "llvm-objdump": {
+            "command": "llvm-objdump-21",
+            "sha256": "sha256:488163ed1ce6e9dcd82730dd1643e382ea811e835d41d4724b82bd34ccc0af8b",
+            "version": "Ubuntu LLVM version 21.1.8"
+          },
+          "nm": {
+            "command": "nm",
+            "sha256": "sha256:f04262bf48192a7cbb78a17ca49ae03f8930b0372bd0115576f957b2e2a57a01",
+            "version": "GNU nm (GNU Binutils for Ubuntu) 2.46"
+          },
+          "objcopy": {
+            "command": "objcopy",
+            "sha256": "sha256:05f4473d24f7330a9b13f43d007d619a2e792e33de453cd7533a2d97c30da770",
+            "version": "GNU objcopy (GNU Binutils for Ubuntu) 2.46"
+          },
+          "objdump": {
+            "command": "objdump",
+            "sha256": "sha256:44f07f8da860b15bd4dec909f229dec536595fb170a616fe3ab29c7b21c9736f",
+            "version": "GNU objdump (GNU Binutils for Ubuntu) 2.46"
+          },
+          "python": {
+            "sha256": "sha256:52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+            "version": "3.14.4"
+          },
+          "readelf": {
+            "command": "readelf",
+            "sha256": "sha256:c857339616bbbfa5eba32733e22365048903fbaf6ed2126b897dd138bcb741fc",
+            "version": "GNU readelf (GNU Binutils for Ubuntu) 2.46"
+          }
+        },
+        "units": {
+          "unit0000": [
+            "w5modules",
+            "app"
+          ],
+          "unit0001": [
+            "w5modules",
+            "selector"
+          ]
+        },
+        "upstream": {
+          "sourceClosure": "sha256:7b733081d12b8fb7e1974fe4da53d6099a27872f2da04b370dbd231a100e9a3c",
+          "w0": "038c22fcf16d3d2b4e3bb29b6d963d071a28775019beb2e344370fec4aaf3686",
+          "w4": "75b329ac082421c916b3582cdde61ed9cf15a48c98d776f93a35569da7925ae4"
+        },
+        "validation": {
+          "assembly": "Accepted",
+          "etRel": "Accepted",
+          "frontend": "Accepted",
+          "linkedELF": "Accepted",
+          "mir": "Accepted",
+          "oir": "Accepted",
+          "provenance": "Accepted",
+          "sir": "Accepted"
+        },
+        "w4ObjectTextHash": "62cd276871b21638f45086b44a2b5abd825cc016b13be1198d6e32be0c7822b4"
+      },
+      "native": [
+        109,
+        "",
+        "",
+        null
+      ],
+      "retainedHashes": {
+        "F-modules": "66b577962cb9d3cc8ccd3df56796786c5fb4f2dc272fc30b15d269bd268f0625",
+        "F-modules.build/.aura-w5": "03633b181ab8e2f7437eccade8ab123a49f73ad696a48b79538e08ec9e8d91ba",
+        "F-modules.build/core0.ld": "3a4aeb29ccd58037fed623eef0494a121d806c1b5699be51f4f91f6de118d845",
+        "F-modules.build/disassembly.txt": "6c9fc8e4c964801eda9dbc6581d648f8cca694b8eb17dab3dc76e04225005a03",
+        "F-modules.build/elf-validation.json": "8c740cb790ddab477e938d56106965f8b394e7d3773509d51098d422a6f03780",
+        "F-modules.build/link.map": "e2d18eb5fe614aebd19f9d5a67f472c401a0a1fedd628e1635249648ab4bd7f5",
+        "F-modules.build/module.mir": "5bf31ed4934b65f2a66dfabaa501076a9849f1b189bc4be47f7a0764f73b3138",
+        "F-modules.build/module.o": "6185010ffea32cd359799a42099c68835f73f9a496925cd7426ee1884de8eb8b",
+        "F-modules.build/module.oir": "ff5eff5e7046bd11236a6a6a8b4053d8b7332429f2d587eb8048bd4f46974b28",
+        "F-modules.build/module.s": "849c18fb23c6dc7a9a39c21fb2dae0c952196de1b00662bc5bd8ac77de21d758",
+        "F-modules.build/module.sir": "deb0c20301cc71ad531f0cf849892409300a6963c30912662780d3bf8a57f2da",
+        "F-modules.build/readelf.txt": "2bc0c5f8357d67315ef423dd2929cf795113bc1ea4febd72b602435adbf38838",
+        "F-modules.build/sources.json": "d632607f1fd2220c694c244ae992b1d28c28f396dbd4092b3744ee41670ddab5",
+        "F-modules.build/start.o": "b0b88df6ba3d7277baaeaacf74d832a1b1498557c0cd49d9846433744da996c7",
+        "F-modules.build/start.s": "739dc8f3d90ae3c30cc934efc4541192c8704eb52447c4b8c4ebeca273c98b06",
+        "F-modules.build/unit0000.o": "e5d0ea35be922d343a49f8dc810e141ed3a0142c647e77dd4abdf4c5dd6d017f",
+        "F-modules.build/unit0000.s": "90c3c3a53cad5eb49db39a5f644a21128e840ac26ff094bf5c5d03b96f062bd7",
+        "F-modules.build/unit0001.o": "175811d90ac072f1fd3dce0530f80cf1d8ce37a9a7119b32d3d778c48bc232c7",
+        "F-modules.build/unit0001.s": "dd516e960c450ae53d3232901a9f73e50af38e0f629f3605711c7fc24efdceaf",
+        "F-modules.manifest.json": "a46515f3c42f9ada1ccb5e1dfbd24a6d90488a14ef20a1ffd68d113f856d4ccd"
+      },
+      "testedFiles": 3497,
+      "validate": {
+        "artifactHash": "sha256:66b577962cb9d3cc8ccd3df56796786c5fb4f2dc272fc30b15d269bd268f0625",
+        "buildID": "sha256:5d146b02277322c3203fca386af542f3ae194b560ebb4f59f1cc145a7811cc3d",
+        "diagnostics": [],
+        "observed": {
+          "exitCode": 109,
+          "packetsHex": [],
+          "stderrHex": "",
+          "stdoutHex": ""
+        },
+        "revision": "sha256:509fed46689955443cabc8e4bb5db0dc1e4ed7663a7eaa28137545961e81938b",
+        "stages": {
+          "assembly": "Accepted",
+          "elf": "Accepted",
+          "execution": "Accepted",
+          "frontend": "Accepted",
+          "mir": "Accepted",
+          "object": "Accepted",
+          "oir": "Accepted",
+          "sir": "Accepted"
+        },
+        "status": "Accepted",
+        "validationID": "sha256:a2d1d484405a9b7266073304850a3a1ddf919aba9c73d4c1471ae808852b5251"
+      },
+      "validationManifest": {
+        "artifactHash": "sha256:66b577962cb9d3cc8ccd3df56796786c5fb4f2dc272fc30b15d269bd268f0625",
+        "buildID": "sha256:5d146b02277322c3203fca386af542f3ae194b560ebb4f59f1cc145a7811cc3d",
+        "components": {
+          "oracle.py": "sha256:0f0b95822d23a5527ddcd51623708edf41a5b9f0fb3ce755b27933dfd8373bbe",
+          "runner.py": "sha256:6aaca308fb6ad2c237aa7c9299ddd81881a4227c5386b657400dd57d0f14ba1e"
+        },
+        "counts": {
+          "blocks": 9,
+          "functions": 3,
+          "modules": 2,
+          "operations": 15
+        },
+        "diagnostics": [],
+        "elapsedMs": 195.428,
+        "expected": {
+          "exitCode": 109,
+          "packetsHex": [],
+          "stderrHex": "",
+          "stdoutHex": ""
+        },
+        "firstFailure": null,
+        "format": "AURA.Core0.Validation/1",
+        "limits": {
+          "blocks": 8192,
+          "compilerMemoryBytes": 1073741824,
+          "compilerSeconds": 180,
+          "dynamicSteps": 50000,
+          "elfBytes": 67108864,
+          "frameBytes": 1048576,
+          "functions": 1024,
+          "modules": 128,
+          "nativeSeconds": 5,
+          "operations": 65536,
+          "sourceBytes": 16777216,
+          "stackPathBytes": 8388608
+        },
+        "manifestHash": "sha256:a46515f3c42f9ada1ccb5e1dfbd24a6d90488a14ef20a1ffd68d113f856d4ccd",
+        "nativeMs": 3.136,
+        "observed": {
+          "exitCode": 109,
+          "packetsHex": [],
+          "stderrHex": "",
+          "stdoutHex": ""
+        },
+        "peakNativeKiB": 29056,
+        "profile": "AURA.Core0.RC1/1",
+        "project": "w5modules",
+        "revision": "sha256:509fed46689955443cabc8e4bb5db0dc1e4ed7663a7eaa28137545961e81938b",
+        "root": "sha256:2738c26494a0f2ced341dda4e5719318e79522b364d3cbd1c502c396b0b1b2f7",
+        "selectedSourceHash": "sha256:791a2d450fbdfd15903c8508d298961b1f945d0c09761b0aadbc1deb0f9e3f13",
+        "stages": {
+          "assembly": "Accepted",
+          "elf": "Accepted",
+          "execution": "Accepted",
+          "frontend": "Accepted",
+          "mir": "Accepted",
+          "object": "Accepted",
+          "oir": "Accepted",
+          "sir": "Accepted"
+        },
+        "status": "Accepted",
+        "traceHashes": [
+          "sha256:1564a5e3cb848740a27adcb9eeb17f60146bc8de95740d341900542ae9bd29fe",
+          "sha256:1564a5e3cb848740a27adcb9eeb17f60146bc8de95740d341900542ae9bd29fe",
+          "sha256:1564a5e3cb848740a27adcb9eeb17f60146bc8de95740d341900542ae9bd29fe"
+        ],
+        "validationID": "sha256:a2d1d484405a9b7266073304850a3a1ddf919aba9c73d4c1471ae808852b5251",
+        "w6": {
+          "artifactHash": "sha256:66b577962cb9d3cc8ccd3df56796786c5fb4f2dc272fc30b15d269bd268f0625",
+          "buildID": "sha256:5d146b02277322c3203fca386af542f3ae194b560ebb4f59f1cc145a7811cc3d",
+          "buildProvenance": {
+            "buildID": "sha256:5d146b02277322c3203fca386af542f3ae194b560ebb4f59f1cc145a7811cc3d",
+            "compilerIdentity": {
+              "aura.py": "sha256:19297fe27ead9d059a21fa60114e3fb2cc1941ea5cee8731d8510bb2501e336f",
+              "core0.ld": "sha256:3a4aeb29ccd58037fed623eef0494a121d806c1b5699be51f4f91f6de118d845",
+              "driver.py": "sha256:0baf65591fbce5324afa8505cacd7454617ddae9c0f86e048e34d6cb42608235",
+              "elf.py": "sha256:cffc7d639c428eaaec82ca58a2448280231679e5668ad70b3f6fadbf479602de",
+              "inputs.py": "sha256:125f6906bede001791e484309921d28ba2fef6a8fe732c5423b8f82b55b92461",
+              "publish.py": "sha256:da69dd687ebacfc4367aa50148685748afaa8b03453314fdc309e73d5233ccb8",
+              "start.s.in": "sha256:e545fc2ac30475debff17f015ce73793ec001ad2ee3b21e381171be90a861105",
+              "support.py": "sha256:a6a22b87b273c825b85bf5937a57301dc1a267c73262d3899f4f377a21fd800f",
+              "units.py": "sha256:ec8685c5dae1f750ccb1e1ca66724187fb39c0e064886a1a64b8dec338fc034f",
+              "verification.py": "sha256:872638046ce919f927ca666de14cc05d4d0a04273384a2171348f94104602107"
+            },
+            "files": 17,
+            "profile": "linux-x64/1",
+            "sourceClosure": "sha256:7b733081d12b8fb7e1974fe4da53d6099a27872f2da04b370dbd231a100e9a3c",
+            "upstreamFiles": 147,
+            "w5Files": 368,
+            "w5Seal": "588ecc9131a92856035fd892a8eb22172b215102d3d93932a791ebdcbbc16f2f",
+            "w5ToolsAtBuild": {
+              "as": {
+                "command": "as",
+                "sha256": "sha256:4e5fcaa3cdc160173cb5cfe7aa35dc39d7aa1f06ba8d75b8d923bbae5473991b",
+                "version": "GNU assembler (GNU Binutils for Ubuntu) 2.46"
+              },
+              "ld": {
+                "command": "ld",
+                "sha256": "sha256:97f48d93b8b076a92d2809ec29dcb17f0f37c8827358f832255e2ed22fef6075",
+                "version": "GNU ld (GNU Binutils for Ubuntu) 2.46"
+              },
+              "llvm-objdump": {
+                "command": "llvm-objdump-21",
+                "sha256": "sha256:488163ed1ce6e9dcd82730dd1643e382ea811e835d41d4724b82bd34ccc0af8b",
+                "version": "Ubuntu LLVM version 21.1.8"
+              },
+              "nm": {
+                "command": "nm",
+                "sha256": "sha256:f04262bf48192a7cbb78a17ca49ae03f8930b0372bd0115576f957b2e2a57a01",
+                "version": "GNU nm (GNU Binutils for Ubuntu) 2.46"
+              },
+              "objcopy": {
+                "command": "objcopy",
+                "sha256": "sha256:05f4473d24f7330a9b13f43d007d619a2e792e33de453cd7533a2d97c30da770",
+                "version": "GNU objcopy (GNU Binutils for Ubuntu) 2.46"
+              },
+              "objdump": {
+                "command": "objdump",
+                "sha256": "sha256:44f07f8da860b15bd4dec909f229dec536595fb170a616fe3ab29c7b21c9736f",
+                "version": "GNU objdump (GNU Binutils for Ubuntu) 2.46"
+              },
+              "python": {
+                "sha256": "sha256:52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+                "version": "3.14.4"
+              },
+              "readelf": {
+                "command": "readelf",
+                "sha256": "sha256:c857339616bbbfa5eba32733e22365048903fbaf6ed2126b897dd138bcb741fc",
+                "version": "GNU readelf (GNU Binutils for Ubuntu) 2.46"
+              }
+            }
+          },
+          "checked": [
+            "frontend",
+            "sir",
+            "oir",
+            "mir",
+            "assembly",
+            "object",
+            "elf"
+          ],
+          "counterexample": null,
+          "criteriaVersion": "AURA.W6.Criteria/1",
+          "date": "2026-11-27T14:22:58.904125+00:00",
+          "diagnostics": [],
+          "elapsedMs": 188.876,
+          "format": "AURA.Validation/1",
+          "inputKey": "ae7cb3242f9dcba616af0815a33b75070b6151430253d2488892a1a397133254",
+          "manifestHash": "sha256:a46515f3c42f9ada1ccb5e1dfbd24a6d90488a14ef20a1ffd68d113f856d4ccd",
+          "oracleVersion": "sha256:d0ad4b5267ffc048e00fdf84c79e0d6f0a669b834b17062e2dda71951e74b086",
+          "peakValidatorKiB": 43372,
+          "project": "w5modules",
+          "provenance": {
+            "criteriaHash": "sha256:fdc32e214ac64afa04ec51ea014562ae5651e2e00cdd2a6e0a72b2c6abd2e0c0",
+            "criteriaVersion": "AURA.W6.Criteria/1",
+            "gnuObjdump": "sha256:44f07f8da860b15bd4dec909f229dec536595fb170a616fe3ab29c7b21c9736f",
+            "implementation": {
+              "canonical.py": "sha256:7ab07da75cd6d75a2476432a8afd658649c2afc7f65df53aba608323c5180721",
+              "cli.py": "sha256:a5fd2e1598d656a6dc77882b68db2a38fe89f2538e2bbd67843417d9257538ba",
+              "common.py": "sha256:178728ab05967feac53711c90e4958b7137a0903002862b78ad779f0c37cfbf5",
+              "decoder.py": "sha256:388d917fd9fcce73e7ac6f5230794180c39ad5e22f592a35cb97a579c9748a0f",
+              "entry.py": "sha256:d1d559422e28bf1972ff56234bf0a69096d9166c14bc68beb6a8886da7de3157",
+              "evidence.py": "sha256:b548a9d14ff09b22bec558ba2c6135d20efbd92fc6c1a38b31ca32db33d25cc6",
+              "gen_recipes.py": "sha256:2119f4969590a80e2510c5db39dadf8ab3bcfead91ad30055385b7b487ac8299",
+              "harness.py": "sha256:fa86d6ced7942a318e54b6c39e8b344afc3ebe355387a6bea8d43b52d82ba7da",
+              "image.py": "sha256:5953c5e9fe8072aecda0520431317466c7b1ba642a5f942ada0848b9dbbc20b3",
+              "ir.py": "sha256:ed2fe60391f9cdd2608a1b45645c5d2b7f084b4ee0e9ab2d73d2d4fdec38838e",
+              "machine.py": "sha256:4aa412c23573ee53bcd4216625b4fb12697fae94b1e60dbe2ac010bf6c9bf1d8",
+              "number_inputs.py": "sha256:3f5521398352c66258117ef05689d7c74e5247949872e6ffb557c2f001fce221",
+              "numeric.py": "sha256:f3bb083a3f89ec853c79d2a9893f7c855822a3187b86af611c1b37578a228254",
+              "oracle.py": "sha256:d0ad4b5267ffc048e00fdf84c79e0d6f0a669b834b17062e2dda71951e74b086",
+              "physical_numeric.py": "sha256:63c03febcd909c81888f097dbc597d62068d6b323ba344b2f166f30d3737cbd6",
+              "pipeline.py": "sha256:1fe6fda3c8269e56048feb51feb64489e985f6fb4ed2795db3ef197541a2c0a6",
+              "provenance.py": "sha256:7c62ddc5842bcd4f604c9f0d6cffaeb019952cc4fbf9209b9fa02767cf5f9340",
+              "tests/ir_faults.py": "sha256:b4253aab468138d13b90dd206c373a59de2f6b665f52d3fa1ecdf125ef58beab",
+              "tests/machine_faults.py": "sha256:f4efe8c3605a001a4e9d1d6cccb0cd6501cfa20c9067e60592e5d83b8649a9b8"
+            },
+            "installedBuildTools": {
+              "as": "sha256:4e5fcaa3cdc160173cb5cfe7aa35dc39d7aa1f06ba8d75b8d923bbae5473991b",
+              "ld": "sha256:97f48d93b8b076a92d2809ec29dcb17f0f37c8827358f832255e2ed22fef6075",
+              "llvm-objdump-21": "sha256:488163ed1ce6e9dcd82730dd1643e382ea811e835d41d4724b82bd34ccc0af8b",
+              "nm": "sha256:f04262bf48192a7cbb78a17ca49ae03f8930b0372bd0115576f957b2e2a57a01",
+              "objcopy": "sha256:05f4473d24f7330a9b13f43d007d619a2e792e33de453cd7533a2d97c30da770",
+              "objdump": "sha256:44f07f8da860b15bd4dec909f229dec536595fb170a616fe3ab29c7b21c9736f",
+              "readelf": "sha256:c857339616bbbfa5eba32733e22365048903fbaf6ed2126b897dd138bcb741fc"
+            },
+            "kernel": "6.18.40.1-microsoft-standard-WSL2",
+            "machine": "x86_64",
+            "oracleVersion": "sha256:d0ad4b5267ffc048e00fdf84c79e0d6f0a669b834b17062e2dda71951e74b086",
+            "python": "sha256:52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+            "schemaLibraries": {
+              "attrs": {
+                "code": "sha256:968dfa9256fa11dcda04bb9ff76b597273e617dfacd6cf3beab625a85ee7ac36",
+                "version": "25.4.0"
+              },
+              "jsonschema": {
+                "code": "sha256:10e5abe757bb0db5331b1bb35a404327cdb6a92f987eba1b6e5b8a4f0cf87d5f",
+                "version": "4.19.2"
+              },
+              "jsonschema-specifications": {
+                "code": "sha256:e330112daf269d645f77ca5c471dc915a67ac8f7874022f896d50651c940cb37",
+                "version": "2023.12.1"
+              },
+              "referencing": {
+                "code": "sha256:b723fa98d6b929535853adb6051f8e914bd76d06286320aed4768ef47e7b143b",
+                "version": "0.36.2"
+              },
+              "rpds-py": {
+                "code": "sha256:35b0c5b7e6ee4b20693e8fa032e42e390919320257b88bdf0870093c7c9c2c35",
+                "version": "0.27.1"
+              }
+            },
+            "target": "linux-x64/1",
+            "validatorVersion": "sha256:4c64a237fb77fc1537691827a6bc6ce19718e2ca834487e196e40a72304197c4"
+          },
+          "revision": "sha256:509fed46689955443cabc8e4bb5db0dc1e4ed7663a7eaa28137545961e81938b",
+          "root": "sha256:2738c26494a0f2ced341dda4e5719318e79522b364d3cbd1c502c396b0b1b2f7",
+          "scope": "elf",
+          "selectedSourceHash": "sha256:791a2d450fbdfd15903c8508d298961b1f945d0c09761b0aadbc1deb0f9e3f13",
+          "stages": {
+            "assembly": {
+              "evidence": {
+                "checkedABI": "fixed frame and callee saves",
+                "functions": 3,
+                "instructions": 140,
+                "staticObjects": 0
+              },
+              "ms": 13.478,
+              "status": "Accepted"
+            },
+            "elf": {
+              "evidence": {
+                "entry": 4194304,
+                "objects": 3,
+                "permissions": [
+                  "RX .text",
+                  "R .rodata",
+                  "RW non-executable stack"
+                ],
+                "relocations": 4,
+                "symbols": 31,
+                "verifiedBytes": 450
+              },
+              "ms": 1.658,
+              "status": "Accepted"
+            },
+            "frontend": {
+              "evidence": {
+                "definitions": 3,
+                "independent": [
+                  "canonical order, W0 schema, project/module record hashes, registry, roots, revisions",
+                  "import/export bindings, interface fingerprints, value/control references and ports"
+                ],
+                "modules": 2,
+                "projects": 1
+              },
+              "ms": 12.724,
+              "status": "Accepted"
+            },
+            "mir": {
+              "evidence": {
+                "anchors": 15,
+                "bitVectorExecutions": 30,
+                "independent": [
+                  "physical frame ranges and allocation collisions",
+                  "SysV argument and result channels",
+                  "ISA arithmetic sample evaluation",
+                  "operation/branch/provenance linkage and retained dependencies"
+                ],
+                "stackSlots": 14,
+                "supplemental": "W4 structural and transfer validator; W6 bit-vector arithmetic is sampled, detailed instruction templates are W4 checks"
+              },
+              "ms": 43.778,
+              "status": "Accepted"
+            },
+            "object": {
+              "evidence": {
+                "decoderPair": [
+                  "W6 restricted byte decoder",
+                  "GNU objdump"
+                ],
+                "startupBytes": 22,
+                "units": {
+                  "unit0000.o": {
+                    "functions": 1,
+                    "instructions": 62,
+                    "operandForms": {
+                      "call:target": 3,
+                      "jb:target": 1,
+                      "je:target": 1,
+                      "jmp:target": 11,
+                      "lea:r64,mem": 2,
+                      "mov:mem,r64": 7,
+                      "mov:mem,r8": 1,
+                      "mov:r32,imm": 12,
+                      "mov:r32,r32": 10,
+                      "mov:r64,mem": 3,
+                      "mov:r64,r64": 2,
+                      "movzx:r32,mem": 1,
+                      "pop:r64": 1,
+                      "push:r64": 1,
+                      "ret:": 1,
+                      "shl:r64,imm": 1,
+                      "shr:r64,imm": 1,
+                      "sub:r32,r32": 1,
+                      "sub:r64,imm": 1,
+                      "test:r32,r32": 1
+                    },
+                    "relocations": 3
+                  },
+                  "unit0001.o": {
+                    "functions": 2,
+                    "instructions": 78,
+                    "operandForms": {
+                      "cmp:r32,r32": 2,
+                      "jmp:target": 12,
+                      "jne:target": 2,
+                      "mov:mem,r32": 4,
+                      "mov:mem,r64": 6,
+                      "mov:r32,imm": 3,
+                      "mov:r32,mem": 5,
+                      "mov:r32,r32": 20,
+                      "mov:r64,mem": 6,
+                      "mov:r64,r64": 4,
+                      "movzx:r32,r8": 2,
+                      "pop:r64": 2,
+                      "push:r64": 2,
+                      "ret:": 2,
+                      "seta:r8": 1,
+                      "sete:r8": 1,
+                      "sub:r64,imm": 2,
+                      "test:r32,r32": 2
+                    },
+                    "relocations": 0
+                  }
+                },
+                "whole": {
+                  "functions": 3,
+                  "instructions": 140,
+                  "operandForms": {
+                    "call:target": 3,
+                    "cmp:r32,r32": 2,
+                    "jb:target": 1,
+                    "je:target": 1,
+                    "jmp:target": 23,
+                    "jne:target": 2,
+                    "lea:r64,mem": 2,
+                    "mov:mem,r32": 4,
+                    "mov:mem,r64": 13,
+                    "mov:mem,r8": 1,
+                    "mov:r32,imm": 15,
+                    "mov:r32,mem": 5,
+                    "mov:r32,r32": 30,
+                    "mov:r64,mem": 9,
+                    "mov:r64,r64": 6,
+                    "movzx:r32,mem": 1,
+                    "movzx:r32,r8": 2,
+                    "pop:r64": 3,
+                    "push:r64": 3,
+                    "ret:": 3,
+                    "seta:r8": 1,
+                    "sete:r8": 1,
+                    "shl:r64,imm": 1,
+                    "shr:r64,imm": 1,
+                    "sub:r32,r32": 1,
+                    "sub:r64,imm": 3,
+                    "test:r32,r32": 3
+                  },
+                  "relocations": 3
+                }
+              },
+              "ms": 15.999,
+              "status": "Accepted"
+            },
+            "oir": {
+              "evidence": {
+                "cfgArms": 6,
+                "independent": [
+                  "source operation order",
+                  "CFG targets and carried values",
+                  "SSA operand bindings and data dependencies",
+                  "reaching-write, port, first-error and completion obligations"
+                ],
+                "supplemental": "W3 standalone validator checks all path/loop dependency classes, dominance and access footprints",
+                "typedDependencies": 9
+              },
+              "ms": 11.48,
+              "status": "Accepted"
+            },
+            "sir": {
+              "evidence": {
+                "independent": [
+                  "canonical occurrences, signatures, nominal identities and operand types",
+                  "numeric/type/error contracts",
+                  "borrow acquisition, release, move witnesses, state continuity and hashes",
+                  "observed Emit and direct calls"
+                ],
+                "loanAcquisitions": 0,
+                "moves": 0,
+                "occurrences": 15,
+                "supplemental": "W2 type checking, region substitution and full path-sensitive ownership analysis share code with production W2"
+              },
+              "ms": 4.486,
+              "status": "Accepted"
+            }
+          },
+          "status": "Accepted",
+          "target": "linux-x64/1",
+          "unchecked": [
+            "general correctness for arbitrary inputs",
+            "execution on other hardware",
+            "execution"
+          ],
+          "validationID": "09f6d74e91e9cc2e4f9f20fc1771513c62deb1db4449983f73895122dcab98e6",
+          "validatorVersion": "sha256:4c64a237fb77fc1537691827a6bc6ce19718e2ca834487e196e40a72304197c4"
+        }
+      }
+    },
+    {
+      "artifactHash": "sha256:66b577962cb9d3cc8ccd3df56796786c5fb4f2dc272fc30b15d269bd268f0625",
+      "build": {
+        "artifactHash": "sha256:66b577962cb9d3cc8ccd3df56796786c5fb4f2dc272fc30b15d269bd268f0625",
+        "buildID": "sha256:5d146b02277322c3203fca386af542f3ae194b560ebb4f59f1cc145a7811cc3d",
+        "diagnostics": [],
+        "observed": {
+          "exitCode": 109,
+          "packetsHex": [],
+          "stderrHex": "",
+          "stdoutHex": ""
+        },
+        "revision": "sha256:509fed46689955443cabc8e4bb5db0dc1e4ed7663a7eaa28137545961e81938b",
+        "stages": {
+          "assembly": "Accepted",
+          "elf": "Accepted",
+          "execution": "Accepted",
+          "frontend": "Accepted",
+          "mir": "Accepted",
+          "object": "Accepted",
+          "oir": "Accepted",
+          "sir": "Accepted"
+        },
+        "status": "Accepted",
+        "validationID": "sha256:0473c70f576c8710c0abd36e405b4c26bfffbd2510ef3760b2f547bf9888f033"
+      },
+      "buildManifest": {
+        "abi": "linux-sysv-amd64.aura/1",
+        "artifactHash": "sha256:66b577962cb9d3cc8ccd3df56796786c5fb4f2dc272fc30b15d269bd268f0625",
+        "assemblerFlags": [
+          "--64",
+          "-L",
+          "--fatal-warnings"
+        ],
+        "assemblyHash": "sha256:849c18fb23c6dc7a9a39c21fb2dae0c952196de1b00662bc5bd8ac77de21d758",
+        "backend": "aura.amd64/1",
+        "buildID": "sha256:5d146b02277322c3203fca386af542f3ae194b560ebb4f59f1cc145a7811cc3d",
+        "compiler": "AURA.W5/1",
+        "entrySymbol": "aura_f_77356d6f64756c6573_617070_72756e",
+        "format": "AURA.BuildManifest/1",
+        "frontend": "AURA.W1/1",
+        "implementation": {
+          "aura.py": "sha256:19297fe27ead9d059a21fa60114e3fb2cc1941ea5cee8731d8510bb2501e336f",
+          "core0.ld": "sha256:3a4aeb29ccd58037fed623eef0494a121d806c1b5699be51f4f91f6de118d845",
+          "driver.py": "sha256:0baf65591fbce5324afa8505cacd7454617ddae9c0f86e048e34d6cb42608235",
+          "elf.py": "sha256:cffc7d639c428eaaec82ca58a2448280231679e5668ad70b3f6fadbf479602de",
+          "inputs.py": "sha256:125f6906bede001791e484309921d28ba2fef6a8fe732c5423b8f82b55b92461",
+          "publish.py": "sha256:da69dd687ebacfc4367aa50148685748afaa8b03453314fdc309e73d5233ccb8",
+          "start.s.in": "sha256:e545fc2ac30475debff17f015ce73793ec001ad2ee3b21e381171be90a861105",
+          "support.py": "sha256:a6a22b87b273c825b85bf5937a57301dc1a267c73262d3899f4f377a21fd800f",
+          "units.py": "sha256:ec8685c5dae1f750ccb1e1ca66724187fb39c0e064886a1a64b8dec338fc034f",
+          "verification.py": "sha256:872638046ce919f927ca666de14cc05d4d0a04273384a2171348f94104602107"
+        },
+        "intermediates": {
+          "core0.ld": "sha256:3a4aeb29ccd58037fed623eef0494a121d806c1b5699be51f4f91f6de118d845",
+          "disassembly.txt": "sha256:6c9fc8e4c964801eda9dbc6581d648f8cca694b8eb17dab3dc76e04225005a03",
+          "elf-validation.json": "sha256:8c740cb790ddab477e938d56106965f8b394e7d3773509d51098d422a6f03780",
+          "link.map": "sha256:e2d18eb5fe614aebd19f9d5a67f472c401a0a1fedd628e1635249648ab4bd7f5",
+          "module.mir": "sha256:5bf31ed4934b65f2a66dfabaa501076a9849f1b189bc4be47f7a0764f73b3138",
+          "module.o": "sha256:6185010ffea32cd359799a42099c68835f73f9a496925cd7426ee1884de8eb8b",
+          "module.oir": "sha256:ff5eff5e7046bd11236a6a6a8b4053d8b7332429f2d587eb8048bd4f46974b28",
+          "module.s": "sha256:849c18fb23c6dc7a9a39c21fb2dae0c952196de1b00662bc5bd8ac77de21d758",
+          "module.sir": "sha256:deb0c20301cc71ad531f0cf849892409300a6963c30912662780d3bf8a57f2da",
+          "readelf.txt": "sha256:2bc0c5f8357d67315ef423dd2929cf795113bc1ea4febd72b602435adbf38838",
+          "sources.json": "sha256:d632607f1fd2220c694c244ae992b1d28c28f396dbd4092b3744ee41670ddab5",
+          "start.o": "sha256:b0b88df6ba3d7277baaeaacf74d832a1b1498557c0cd49d9846433744da996c7",
+          "start.s": "sha256:739dc8f3d90ae3c30cc934efc4541192c8704eb52447c4b8c4ebeca273c98b06",
+          "unit0000.o": "sha256:e5d0ea35be922d343a49f8dc810e141ed3a0142c647e77dd4abdf4c5dd6d017f",
+          "unit0000.s": "sha256:90c3c3a53cad5eb49db39a5f644a21128e840ac26ff094bf5c5d03b96f062bd7",
+          "unit0001.o": "sha256:175811d90ac072f1fd3dce0530f80cf1d8ce37a9a7119b32d3d778c48bc232c7",
+          "unit0001.s": "sha256:dd516e960c450ae53d3232901a9f73e50af38e0f629f3605711c7fc24efdceaf"
+        },
+        "isa": "x86-64.core0-int/1",
+        "link": {
+          "elfEntry": 4194304,
+          "entryAddress": 4194326,
+          "entrySymbol": "aura_f_77356d6f64756c6573_617070_72756e",
+          "objects": {
+            "start.o": "b0b88df6ba3d7277baaeaacf74d832a1b1498557c0cd49d9846433744da996c7",
+            "unit0000.o": "e5d0ea35be922d343a49f8dc810e141ed3a0142c647e77dd4abdf4c5dd6d017f",
+            "unit0001.o": "175811d90ac072f1fd3dce0530f80cf1d8ce37a9a7119b32d3d778c48bc232c7"
+          },
+          "relocations": [
+            {
+              "addend": -4,
+              "displacement": 10,
+              "kind": "R_X86_64_PLT32",
+              "object": "start.o",
+              "offset": 8,
+              "place": 4194312,
+              "section": ".text.start",
+              "symbol": "aura_f_77356d6f64756c6573_617070_72756e",
+              "target": 4194326
+            },
+            {
+              "addend": -4,
+              "displacement": 328,
+              "kind": "R_X86_64_PLT32",
+              "object": "unit0000.o",
+              "offset": 24,
+              "place": 4194350,
+              "section": ".text",
+              "symbol": "aura_f_77356d6f64756c6573_73656c6563746f72_746167",
+              "target": 4194682
+            },
+            {
+              "addend": -4,
+              "displacement": 115,
+              "kind": "R_X86_64_PLT32",
+              "object": "unit0000.o",
+              "offset": 92,
+              "place": 4194418,
+              "section": ".text",
+              "symbol": "aura_f_77356d6f64756c6573_73656c6563746f72_73656c656374",
+              "target": 4194537
+            },
+            {
+              "addend": -4,
+              "displacement": 249,
+              "kind": "R_X86_64_PLT32",
+              "object": "unit0000.o",
+              "offset": 103,
+              "place": 4194429,
+              "section": ".text",
+              "symbol": "aura_f_77356d6f64756c6573_73656c6563746f72_746167",
+              "target": 4194682
+            }
+          ],
+          "sections": [
+            {
+              "address": 4194304,
+              "fileOffset": 4096,
+              "object": "start.o",
+              "output": ".text",
+              "section": ".text.start",
+              "size": 22
+            },
+            {
+              "address": 4194326,
+              "fileOffset": 4118,
+              "object": "unit0000.o",
+              "output": ".text",
+              "section": ".text",
+              "size": 211
+            },
+            {
+              "address": 4194537,
+              "fileOffset": 4329,
+              "object": "unit0001.o",
+              "output": ".text",
+              "section": ".text",
+              "size": 217
+            }
+          ],
+          "status": "Accepted",
+          "symbolsVerified": 31,
+          "verifiedBytes": 450
+        },
+        "linkerFlags": [
+          "-m",
+          "elf_x86_64",
+          "-static",
+          "-nostdlib",
+          "--no-undefined",
+          "--fatal-warnings",
+          "--build-id=none",
+          "--discard-none",
+          "-z",
+          "noexecstack",
+          "-z",
+          "max-page-size=4096",
+          "-T",
+          "core0.ld",
+          "-Map=link.map",
+          "-o",
+          "image"
+        ],
+        "linkerScriptHash": "sha256:3a4aeb29ccd58037fed623eef0494a121d806c1b5699be51f4f91f6de118d845",
+        "machineOpCatalog": 1,
+        "mirHash": "sha256:45f0477344a081e40641de26f9dd45aeb11842408573eda5643c223d7e46e792",
+        "objectOrder": [
+          "start.o",
+          "unit0000.o",
+          "unit0001.o"
+        ],
+        "objects": {
+          "start.o": "sha256:b0b88df6ba3d7277baaeaacf74d832a1b1498557c0cd49d9846433744da996c7",
+          "unit0000.o": "sha256:e5d0ea35be922d343a49f8dc810e141ed3a0142c647e77dd4abdf4c5dd6d017f",
+          "unit0001.o": "sha256:175811d90ac072f1fd3dce0530f80cf1d8ce37a9a7119b32d3d778c48bc232c7"
+        },
+        "oirHash": "sha256:6cedd93b33c8b219d27ed5ba6f642b56f39379013aef7d1fe32a40815703c662",
+        "project": "w5modules",
+        "revision": "sha256:509fed46689955443cabc8e4bb5db0dc1e4ed7663a7eaa28137545961e81938b",
+        "root": "sha256:2738c26494a0f2ced341dda4e5719318e79522b364d3cbd1c502c396b0b1b2f7",
+        "runtime": "linux-core0.start/1",
+        "schemaVersions": {
+          "cj1": 1,
+          "codecs": 1,
+          "numeric": 1,
+          "operations": 1,
+          "schema": 1
+        },
+        "sirHash": "sha256:8f99e1d20d19ade1869d3b4141b8de26e3ac40f35e0e27dab20d48d27cf82c20",
+        "sourceHash": "sha256:d632607f1fd2220c694c244ae992b1d28c28f396dbd4092b3744ee41670ddab5",
+        "symbols": {
+          ".Laura_f_77356d6f64756c6573_617070_72756e_0": {
+            "address": 4194326,
+            "binding": "LOCAL",
+            "section": ".text",
+            "size": 0,
+            "type": "NOTYPE",
+            "visibility": 0
+          },
+          ".Laura_f_77356d6f64756c6573_617070_72756e_1": {
+            "address": 4194344,
+            "binding": "LOCAL",
+            "section": ".text",
+            "size": 0,
+            "type": "NOTYPE",
+            "visibility": 0
+          },
+          ".Laura_f_77356d6f64756c6573_617070_72756e_10": {
+            "address": 4194527,
+            "binding": "LOCAL",
+            "section": ".text",
+            "size": 0,
+            "type": "NOTYPE",
+            "visibility": 0
+          },
+          ".Laura_f_77356d6f64756c6573_617070_72756e_11": {
+            "address": 4194535,
+            "binding": "LOCAL",
+            "section": ".text",
+            "size": 0,
+            "type": "NOTYPE",
+            "visibility": 0
+          },
+          ".Laura_f_77356d6f64756c6573_617070_72756e_2": {
+            "address": 4194449,
+            "binding": "LOCAL",
+            "section": ".text",
+            "size": 0,
+            "type": "NOTYPE",
+            "visibility": 0
+          },
+          ".Laura_f_77356d6f64756c6573_617070_72756e_3": {
+            "address": 4194456,
+            "binding": "LOCAL",
+            "section": ".text",
+            "size": 0,
+            "type": "NOTYPE",
+            "visibility": 0
+          },
+          ".Laura_f_77356d6f64756c6573_617070_72756e_4": {
+            "address": 4194460,
+            "binding": "LOCAL",
+            "section": ".text",
+            "size": 0,
+            "type": "NOTYPE",
+            "visibility": 0
+          },
+          ".Laura_f_77356d6f64756c6573_617070_72756e_5": {
+            "address": 4194481,
+            "binding": "LOCAL",
+            "section": ".text",
+            "size": 0,
+            "type": "NOTYPE",
+            "visibility": 0
+          },
+          ".Laura_f_77356d6f64756c6573_617070_72756e_6": {
+            "address": 4194483,
+            "binding": "LOCAL",
+            "section": ".text",
+            "size": 0,
+            "type": "NOTYPE",
+            "visibility": 0
+          },
+          ".Laura_f_77356d6f64756c6573_617070_72756e_7": {
+            "address": 4194496,
+            "binding": "LOCAL",
+            "section": ".text",
+            "size": 0,
+            "type": "NOTYPE",
+            "visibility": 0
+          },
+          ".Laura_f_77356d6f64756c6573_617070_72756e_8": {
+            "address": 4194506,
+            "binding": "LOCAL",
+            "section": ".text",
+            "size": 0,
+            "type": "NOTYPE",
+            "visibility": 0
+          },
+          ".Laura_f_77356d6f64756c6573_617070_72756e_9": {
+            "address": 4194517,
+            "binding": "LOCAL",
+            "section": ".text",
+            "size": 0,
+            "type": "NOTYPE",
+            "visibility": 0
+          },
+          ".Laura_f_77356d6f64756c6573_73656c6563746f72_73656c656374_0": {
+            "address": 4194537,
+            "binding": "LOCAL",
+            "section": ".text",
+            "size": 0,
+            "type": "NOTYPE",
+            "visibility": 0
+          },
+          ".Laura_f_77356d6f64756c6573_73656c6563746f72_73656c656374_1": {
+            "address": 4194616,
+            "binding": "LOCAL",
+            "section": ".text",
+            "size": 0,
+            "type": "NOTYPE",
+            "visibility": 0
+          },
+          ".Laura_f_77356d6f64756c6573_73656c6563746f72_73656c656374_2": {
+            "address": 4194644,
+            "binding": "LOCAL",
+            "section": ".text",
+            "size": 0,
+            "type": "NOTYPE",
+            "visibility": 0
+          },
+          ".Laura_f_77356d6f64756c6573_73656c6563746f72_73656c656374_3": {
+            "address": 4194648,
+            "binding": "LOCAL",
+            "section": ".text",
+            "size": 0,
+            "type": "NOTYPE",
+            "visibility": 0
+          },
+          ".Laura_f_77356d6f64756c6573_73656c6563746f72_73656c656374_4": {
+            "address": 4194653,
+            "binding": "LOCAL",
+            "section": ".text",
+            "size": 0,
+            "type": "NOTYPE",
+            "visibility": 0
+          },
+          ".Laura_f_77356d6f64756c6573_73656c6563746f72_73656c656374_5": {
+            "address": 4194655,
+            "binding": "LOCAL",
+            "section": ".text",
+            "size": 0,
+            "type": "NOTYPE",
+            "visibility": 0
+          },
+          ".Laura_f_77356d6f64756c6573_73656c6563746f72_73656c656374_6": {
+            "address": 4194657,
+            "binding": "LOCAL",
+            "section": ".text",
+            "size": 0,
+            "type": "NOTYPE",
+            "visibility": 0
+          },
+          ".Laura_f_77356d6f64756c6573_73656c6563746f72_746167_0": {
+            "address": 4194682,
+            "binding": "LOCAL",
+            "section": ".text",
+            "size": 0,
+            "type": "NOTYPE",
+            "visibility": 0
+          },
+          ".Laura_f_77356d6f64756c6573_73656c6563746f72_746167_1": {
+            "address": 4194700,
+            "binding": "LOCAL",
+            "section": ".text",
+            "size": 0,
+            "type": "NOTYPE",
+            "visibility": 0
+          },
+          ".Laura_f_77356d6f64756c6573_73656c6563746f72_746167_2": {
+            "address": 4194727,
+            "binding": "LOCAL",
+            "section": ".text",
+            "size": 0,
+            "type": "NOTYPE",
+            "visibility": 0
+          },
+          ".Laura_f_77356d6f64756c6573_73656c6563746f72_746167_3": {
+            "address": 4194734,
+            "binding": "LOCAL",
+            "section": ".text",
+            "size": 0,
+            "type": "NOTYPE",
+            "visibility": 0
+          },
+          ".Laura_f_77356d6f64756c6573_73656c6563746f72_746167_4": {
+            "address": 4194741,
+            "binding": "LOCAL",
+            "section": ".text",
+            "size": 0,
+            "type": "NOTYPE",
+            "visibility": 0
+          },
+          ".Laura_f_77356d6f64756c6573_73656c6563746f72_746167_5": {
+            "address": 4194743,
+            "binding": "LOCAL",
+            "section": ".text",
+            "size": 0,
+            "type": "NOTYPE",
+            "visibility": 0
+          },
+          ".Laura_f_77356d6f64756c6573_73656c6563746f72_746167_6": {
+            "address": 4194745,
+            "binding": "LOCAL",
+            "section": ".text",
+            "size": 0,
+            "type": "NOTYPE",
+            "visibility": 0
+          },
+          "_start": {
+            "address": 4194304,
+            "binding": "GLOBAL",
+            "section": ".text",
+            "size": 22,
+            "type": "FUNC",
+            "visibility": 0
+          },
+          "aura_build_5d146b02277322c3203fca386af542f3ae194b560ebb4f59f1cc145a7811cc3d": {
+            "address": 4194304,
+            "binding": "GLOBAL",
+            "section": ".text",
+            "size": 0,
+            "type": "NOTYPE",
+            "visibility": 2
+          },
+          "aura_f_77356d6f64756c6573_617070_72756e": {
+            "address": 4194326,
+            "binding": "GLOBAL",
+            "section": ".text",
+            "size": 211,
+            "type": "FUNC",
+            "visibility": 0
+          },
+          "aura_f_77356d6f64756c6573_73656c6563746f72_73656c656374": {
+            "address": 4194537,
+            "binding": "GLOBAL",
+            "section": ".text",
+            "size": 145,
+            "type": "FUNC",
+            "visibility": 0
+          },
+          "aura_f_77356d6f64756c6573_73656c6563746f72_746167": {
+            "address": 4194682,
+            "binding": "GLOBAL",
+            "section": ".text",
+            "size": 72,
+            "type": "FUNC",
+            "visibility": 0
+          }
+        },
+        "targetProfile": "linux-x64/1",
+        "tools": {
+          "as": {
+            "command": "as",
+            "sha256": "sha256:4e5fcaa3cdc160173cb5cfe7aa35dc39d7aa1f06ba8d75b8d923bbae5473991b",
+            "version": "GNU assembler (GNU Binutils for Ubuntu) 2.46"
+          },
+          "ld": {
+            "command": "ld",
+            "sha256": "sha256:97f48d93b8b076a92d2809ec29dcb17f0f37c8827358f832255e2ed22fef6075",
+            "version": "GNU ld (GNU Binutils for Ubuntu) 2.46"
+          },
+          "llvm-objdump": {
+            "command": "llvm-objdump-21",
+            "sha256": "sha256:488163ed1ce6e9dcd82730dd1643e382ea811e835d41d4724b82bd34ccc0af8b",
+            "version": "Ubuntu LLVM version 21.1.8"
+          },
+          "nm": {
+            "command": "nm",
+            "sha256": "sha256:f04262bf48192a7cbb78a17ca49ae03f8930b0372bd0115576f957b2e2a57a01",
+            "version": "GNU nm (GNU Binutils for Ubuntu) 2.46"
+          },
+          "objcopy": {
+            "command": "objcopy",
+            "sha256": "sha256:05f4473d24f7330a9b13f43d007d619a2e792e33de453cd7533a2d97c30da770",
+            "version": "GNU objcopy (GNU Binutils for Ubuntu) 2.46"
+          },
+          "objdump": {
+            "command": "objdump",
+            "sha256": "sha256:44f07f8da860b15bd4dec909f229dec536595fb170a616fe3ab29c7b21c9736f",
+            "version": "GNU objdump (GNU Binutils for Ubuntu) 2.46"
+          },
+          "python": {
+            "sha256": "sha256:52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+            "version": "3.14.4"
+          },
+          "readelf": {
+            "command": "readelf",
+            "sha256": "sha256:c857339616bbbfa5eba32733e22365048903fbaf6ed2126b897dd138bcb741fc",
+            "version": "GNU readelf (GNU Binutils for Ubuntu) 2.46"
+          }
+        },
+        "units": {
+          "unit0000": [
+            "w5modules",
+            "app"
+          ],
+          "unit0001": [
+            "w5modules",
+            "selector"
+          ]
+        },
+        "upstream": {
+          "sourceClosure": "sha256:7b733081d12b8fb7e1974fe4da53d6099a27872f2da04b370dbd231a100e9a3c",
+          "w0": "038c22fcf16d3d2b4e3bb29b6d963d071a28775019beb2e344370fec4aaf3686",
+          "w4": "75b329ac082421c916b3582cdde61ed9cf15a48c98d776f93a35569da7925ae4"
+        },
+        "validation": {
+          "assembly": "Accepted",
+          "etRel": "Accepted",
+          "frontend": "Accepted",
+          "linkedELF": "Accepted",
+          "mir": "Accepted",
+          "oir": "Accepted",
+          "provenance": "Accepted",
+          "sir": "Accepted"
+        },
+        "w4ObjectTextHash": "62cd276871b21638f45086b44a2b5abd825cc016b13be1198d6e32be0c7822b4"
+      },
+      "native": [
+        109,
+        "",
+        "",
+        null
+      ],
+      "retainedHashes": {
+        "F-modules": "66b577962cb9d3cc8ccd3df56796786c5fb4f2dc272fc30b15d269bd268f0625",
+        "F-modules.build/.aura-w5": "03633b181ab8e2f7437eccade8ab123a49f73ad696a48b79538e08ec9e8d91ba",
+        "F-modules.build/core0.ld": "3a4aeb29ccd58037fed623eef0494a121d806c1b5699be51f4f91f6de118d845",
+        "F-modules.build/disassembly.txt": "6c9fc8e4c964801eda9dbc6581d648f8cca694b8eb17dab3dc76e04225005a03",
+        "F-modules.build/elf-validation.json": "8c740cb790ddab477e938d56106965f8b394e7d3773509d51098d422a6f03780",
+        "F-modules.build/link.map": "e2d18eb5fe614aebd19f9d5a67f472c401a0a1fedd628e1635249648ab4bd7f5",
+        "F-modules.build/module.mir": "5bf31ed4934b65f2a66dfabaa501076a9849f1b189bc4be47f7a0764f73b3138",
+        "F-modules.build/module.o": "6185010ffea32cd359799a42099c68835f73f9a496925cd7426ee1884de8eb8b",
+        "F-modules.build/module.oir": "ff5eff5e7046bd11236a6a6a8b4053d8b7332429f2d587eb8048bd4f46974b28",
+        "F-modules.build/module.s": "849c18fb23c6dc7a9a39c21fb2dae0c952196de1b00662bc5bd8ac77de21d758",
+        "F-modules.build/module.sir": "deb0c20301cc71ad531f0cf849892409300a6963c30912662780d3bf8a57f2da",
+        "F-modules.build/readelf.txt": "2bc0c5f8357d67315ef423dd2929cf795113bc1ea4febd72b602435adbf38838",
+        "F-modules.build/sources.json": "d632607f1fd2220c694c244ae992b1d28c28f396dbd4092b3744ee41670ddab5",
+        "F-modules.build/start.o": "b0b88df6ba3d7277baaeaacf74d832a1b1498557c0cd49d9846433744da996c7",
+        "F-modules.build/start.s": "739dc8f3d90ae3c30cc934efc4541192c8704eb52447c4b8c4ebeca273c98b06",
+        "F-modules.build/unit0000.o": "e5d0ea35be922d343a49f8dc810e141ed3a0142c647e77dd4abdf4c5dd6d017f",
+        "F-modules.build/unit0000.s": "90c3c3a53cad5eb49db39a5f644a21128e840ac26ff094bf5c5d03b96f062bd7",
+        "F-modules.build/unit0001.o": "175811d90ac072f1fd3dce0530f80cf1d8ce37a9a7119b32d3d778c48bc232c7",
+        "F-modules.build/unit0001.s": "dd516e960c450ae53d3232901a9f73e50af38e0f629f3605711c7fc24efdceaf",
+        "F-modules.manifest.json": "a46515f3c42f9ada1ccb5e1dfbd24a6d90488a14ef20a1ffd68d113f856d4ccd"
+      },
+      "testedFiles": 3497,
+      "validate": {
+        "artifactHash": "sha256:66b577962cb9d3cc8ccd3df56796786c5fb4f2dc272fc30b15d269bd268f0625",
+        "buildID": "sha256:5d146b02277322c3203fca386af542f3ae194b560ebb4f59f1cc145a7811cc3d",
+        "diagnostics": [],
+        "observed": {
+          "exitCode": 109,
+          "packetsHex": [],
+          "stderrHex": "",
+          "stdoutHex": ""
+        },
+        "revision": "sha256:509fed46689955443cabc8e4bb5db0dc1e4ed7663a7eaa28137545961e81938b",
+        "stages": {
+          "assembly": "Accepted",
+          "elf": "Accepted",
+          "execution": "Accepted",
+          "frontend": "Accepted",
+          "mir": "Accepted",
+          "object": "Accepted",
+          "oir": "Accepted",
+          "sir": "Accepted"
+        },
+        "status": "Accepted",
+        "validationID": "sha256:382fcdb6527c41aabf1e29f29f761a08b722365bfa8d3d3f010b068550b8d93a"
+      },
+      "validationManifest": {
+        "artifactHash": "sha256:66b577962cb9d3cc8ccd3df56796786c5fb4f2dc272fc30b15d269bd268f0625",
+        "buildID": "sha256:5d146b02277322c3203fca386af542f3ae194b560ebb4f59f1cc145a7811cc3d",
+        "components": {
+          "oracle.py": "sha256:0f0b95822d23a5527ddcd51623708edf41a5b9f0fb3ce755b27933dfd8373bbe",
+          "runner.py": "sha256:6aaca308fb6ad2c237aa7c9299ddd81881a4227c5386b657400dd57d0f14ba1e"
+        },
+        "counts": {
+          "blocks": 9,
+          "functions": 3,
+          "modules": 2,
+          "operations": 15
+        },
+        "diagnostics": [],
+        "elapsedMs": 181.74,
+        "expected": {
+          "exitCode": 109,
+          "packetsHex": [],
+          "stderrHex": "",
+          "stdoutHex": ""
+        },
+        "firstFailure": null,
+        "format": "AURA.Core0.Validation/1",
+        "limits": {
+          "blocks": 8192,
+          "compilerMemoryBytes": 1073741824,
+          "compilerSeconds": 180,
+          "dynamicSteps": 50000,
+          "elfBytes": 67108864,
+          "frameBytes": 1048576,
+          "functions": 1024,
+          "modules": 128,
+          "nativeSeconds": 5,
+          "operations": 65536,
+          "sourceBytes": 16777216,
+          "stackPathBytes": 8388608
+        },
+        "manifestHash": "sha256:a46515f3c42f9ada1ccb5e1dfbd24a6d90488a14ef20a1ffd68d113f856d4ccd",
+        "nativeMs": 3.101,
+        "observed": {
+          "exitCode": 109,
+          "packetsHex": [],
+          "stderrHex": "",
+          "stdoutHex": ""
+        },
+        "peakNativeKiB": 29276,
+        "profile": "AURA.Core0.RC1/1",
+        "project": "w5modules",
+        "revision": "sha256:509fed46689955443cabc8e4bb5db0dc1e4ed7663a7eaa28137545961e81938b",
+        "root": "sha256:2738c26494a0f2ced341dda4e5719318e79522b364d3cbd1c502c396b0b1b2f7",
+        "selectedSourceHash": "sha256:791a2d450fbdfd15903c8508d298961b1f945d0c09761b0aadbc1deb0f9e3f13",
+        "stages": {
+          "assembly": "Accepted",
+          "elf": "Accepted",
+          "execution": "Accepted",
+          "frontend": "Accepted",
+          "mir": "Accepted",
+          "object": "Accepted",
+          "oir": "Accepted",
+          "sir": "Accepted"
+        },
+        "status": "Accepted",
+        "traceHashes": [
+          "sha256:1564a5e3cb848740a27adcb9eeb17f60146bc8de95740d341900542ae9bd29fe",
+          "sha256:1564a5e3cb848740a27adcb9eeb17f60146bc8de95740d341900542ae9bd29fe",
+          "sha256:1564a5e3cb848740a27adcb9eeb17f60146bc8de95740d341900542ae9bd29fe"
+        ],
+        "validationID": "sha256:382fcdb6527c41aabf1e29f29f761a08b722365bfa8d3d3f010b068550b8d93a",
+        "w6": {
+          "artifactHash": "sha256:66b577962cb9d3cc8ccd3df56796786c5fb4f2dc272fc30b15d269bd268f0625",
+          "buildID": "sha256:5d146b02277322c3203fca386af542f3ae194b560ebb4f59f1cc145a7811cc3d",
+          "buildProvenance": {
+            "buildID": "sha256:5d146b02277322c3203fca386af542f3ae194b560ebb4f59f1cc145a7811cc3d",
+            "compilerIdentity": {
+              "aura.py": "sha256:19297fe27ead9d059a21fa60114e3fb2cc1941ea5cee8731d8510bb2501e336f",
+              "core0.ld": "sha256:3a4aeb29ccd58037fed623eef0494a121d806c1b5699be51f4f91f6de118d845",
+              "driver.py": "sha256:0baf65591fbce5324afa8505cacd7454617ddae9c0f86e048e34d6cb42608235",
+              "elf.py": "sha256:cffc7d639c428eaaec82ca58a2448280231679e5668ad70b3f6fadbf479602de",
+              "inputs.py": "sha256:125f6906bede001791e484309921d28ba2fef6a8fe732c5423b8f82b55b92461",
+              "publish.py": "sha256:da69dd687ebacfc4367aa50148685748afaa8b03453314fdc309e73d5233ccb8",
+              "start.s.in": "sha256:e545fc2ac30475debff17f015ce73793ec001ad2ee3b21e381171be90a861105",
+              "support.py": "sha256:a6a22b87b273c825b85bf5937a57301dc1a267c73262d3899f4f377a21fd800f",
+              "units.py": "sha256:ec8685c5dae1f750ccb1e1ca66724187fb39c0e064886a1a64b8dec338fc034f",
+              "verification.py": "sha256:872638046ce919f927ca666de14cc05d4d0a04273384a2171348f94104602107"
+            },
+            "files": 17,
+            "profile": "linux-x64/1",
+            "sourceClosure": "sha256:7b733081d12b8fb7e1974fe4da53d6099a27872f2da04b370dbd231a100e9a3c",
+            "upstreamFiles": 147,
+            "w5Files": 368,
+            "w5Seal": "588ecc9131a92856035fd892a8eb22172b215102d3d93932a791ebdcbbc16f2f",
+            "w5ToolsAtBuild": {
+              "as": {
+                "command": "as",
+                "sha256": "sha256:4e5fcaa3cdc160173cb5cfe7aa35dc39d7aa1f06ba8d75b8d923bbae5473991b",
+                "version": "GNU assembler (GNU Binutils for Ubuntu) 2.46"
+              },
+              "ld": {
+                "command": "ld",
+                "sha256": "sha256:97f48d93b8b076a92d2809ec29dcb17f0f37c8827358f832255e2ed22fef6075",
+                "version": "GNU ld (GNU Binutils for Ubuntu) 2.46"
+              },
+              "llvm-objdump": {
+                "command": "llvm-objdump-21",
+                "sha256": "sha256:488163ed1ce6e9dcd82730dd1643e382ea811e835d41d4724b82bd34ccc0af8b",
+                "version": "Ubuntu LLVM version 21.1.8"
+              },
+              "nm": {
+                "command": "nm",
+                "sha256": "sha256:f04262bf48192a7cbb78a17ca49ae03f8930b0372bd0115576f957b2e2a57a01",
+                "version": "GNU nm (GNU Binutils for Ubuntu) 2.46"
+              },
+              "objcopy": {
+                "command": "objcopy",
+                "sha256": "sha256:05f4473d24f7330a9b13f43d007d619a2e792e33de453cd7533a2d97c30da770",
+                "version": "GNU objcopy (GNU Binutils for Ubuntu) 2.46"
+              },
+              "objdump": {
+                "command": "objdump",
+                "sha256": "sha256:44f07f8da860b15bd4dec909f229dec536595fb170a616fe3ab29c7b21c9736f",
+                "version": "GNU objdump (GNU Binutils for Ubuntu) 2.46"
+              },
+              "python": {
+                "sha256": "sha256:52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+                "version": "3.14.4"
+              },
+              "readelf": {
+                "command": "readelf",
+                "sha256": "sha256:c857339616bbbfa5eba32733e22365048903fbaf6ed2126b897dd138bcb741fc",
+                "version": "GNU readelf (GNU Binutils for Ubuntu) 2.46"
+              }
+            }
+          },
+          "checked": [
+            "frontend",
+            "sir",
+            "oir",
+            "mir",
+            "assembly",
+            "object",
+            "elf"
+          ],
+          "counterexample": null,
+          "criteriaVersion": "AURA.W6.Criteria/1",
+          "date": "2026-11-27T14:23:01.400447+00:00",
+          "diagnostics": [],
+          "elapsedMs": 175.359,
+          "format": "AURA.Validation/1",
+          "inputKey": "ae7cb3242f9dcba616af0815a33b75070b6151430253d2488892a1a397133254",
+          "manifestHash": "sha256:a46515f3c42f9ada1ccb5e1dfbd24a6d90488a14ef20a1ffd68d113f856d4ccd",
+          "oracleVersion": "sha256:d0ad4b5267ffc048e00fdf84c79e0d6f0a669b834b17062e2dda71951e74b086",
+          "peakValidatorKiB": 43360,
+          "project": "w5modules",
+          "provenance": {
+            "criteriaHash": "sha256:fdc32e214ac64afa04ec51ea014562ae5651e2e00cdd2a6e0a72b2c6abd2e0c0",
+            "criteriaVersion": "AURA.W6.Criteria/1",
+            "gnuObjdump": "sha256:44f07f8da860b15bd4dec909f229dec536595fb170a616fe3ab29c7b21c9736f",
+            "implementation": {
+              "canonical.py": "sha256:7ab07da75cd6d75a2476432a8afd658649c2afc7f65df53aba608323c5180721",
+              "cli.py": "sha256:a5fd2e1598d656a6dc77882b68db2a38fe89f2538e2bbd67843417d9257538ba",
+              "common.py": "sha256:178728ab05967feac53711c90e4958b7137a0903002862b78ad779f0c37cfbf5",
+              "decoder.py": "sha256:388d917fd9fcce73e7ac6f5230794180c39ad5e22f592a35cb97a579c9748a0f",
+              "entry.py": "sha256:d1d559422e28bf1972ff56234bf0a69096d9166c14bc68beb6a8886da7de3157",
+              "evidence.py": "sha256:b548a9d14ff09b22bec558ba2c6135d20efbd92fc6c1a38b31ca32db33d25cc6",
+              "gen_recipes.py": "sha256:2119f4969590a80e2510c5db39dadf8ab3bcfead91ad30055385b7b487ac8299",
+              "harness.py": "sha256:fa86d6ced7942a318e54b6c39e8b344afc3ebe355387a6bea8d43b52d82ba7da",
+              "image.py": "sha256:5953c5e9fe8072aecda0520431317466c7b1ba642a5f942ada0848b9dbbc20b3",
+              "ir.py": "sha256:ed2fe60391f9cdd2608a1b45645c5d2b7f084b4ee0e9ab2d73d2d4fdec38838e",
+              "machine.py": "sha256:4aa412c23573ee53bcd4216625b4fb12697fae94b1e60dbe2ac010bf6c9bf1d8",
+              "number_inputs.py": "sha256:3f5521398352c66258117ef05689d7c74e5247949872e6ffb557c2f001fce221",
+              "numeric.py": "sha256:f3bb083a3f89ec853c79d2a9893f7c855822a3187b86af611c1b37578a228254",
+              "oracle.py": "sha256:d0ad4b5267ffc048e00fdf84c79e0d6f0a669b834b17062e2dda71951e74b086",
+              "physical_numeric.py": "sha256:63c03febcd909c81888f097dbc597d62068d6b323ba344b2f166f30d3737cbd6",
+              "pipeline.py": "sha256:1fe6fda3c8269e56048feb51feb64489e985f6fb4ed2795db3ef197541a2c0a6",
+              "provenance.py": "sha256:7c62ddc5842bcd4f604c9f0d6cffaeb019952cc4fbf9209b9fa02767cf5f9340",
+              "tests/ir_faults.py": "sha256:b4253aab468138d13b90dd206c373a59de2f6b665f52d3fa1ecdf125ef58beab",
+              "tests/machine_faults.py": "sha256:f4efe8c3605a001a4e9d1d6cccb0cd6501cfa20c9067e60592e5d83b8649a9b8"
+            },
+            "installedBuildTools": {
+              "as": "sha256:4e5fcaa3cdc160173cb5cfe7aa35dc39d7aa1f06ba8d75b8d923bbae5473991b",
+              "ld": "sha256:97f48d93b8b076a92d2809ec29dcb17f0f37c8827358f832255e2ed22fef6075",
+              "llvm-objdump-21": "sha256:488163ed1ce6e9dcd82730dd1643e382ea811e835d41d4724b82bd34ccc0af8b",
+              "nm": "sha256:f04262bf48192a7cbb78a17ca49ae03f8930b0372bd0115576f957b2e2a57a01",
+              "objcopy": "sha256:05f4473d24f7330a9b13f43d007d619a2e792e33de453cd7533a2d97c30da770",
+              "objdump": "sha256:44f07f8da860b15bd4dec909f229dec536595fb170a616fe3ab29c7b21c9736f",
+              "readelf": "sha256:c857339616bbbfa5eba32733e22365048903fbaf6ed2126b897dd138bcb741fc"
+            },
+            "kernel": "6.18.40.1-microsoft-standard-WSL2",
+            "machine": "x86_64",
+            "oracleVersion": "sha256:d0ad4b5267ffc048e00fdf84c79e0d6f0a669b834b17062e2dda71951e74b086",
+            "python": "sha256:52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+            "schemaLibraries": {
+              "attrs": {
+                "code": "sha256:968dfa9256fa11dcda04bb9ff76b597273e617dfacd6cf3beab625a85ee7ac36",
+                "version": "25.4.0"
+              },
+              "jsonschema": {
+                "code": "sha256:10e5abe757bb0db5331b1bb35a404327cdb6a92f987eba1b6e5b8a4f0cf87d5f",
+                "version": "4.19.2"
+              },
+              "jsonschema-specifications": {
+                "code": "sha256:e330112daf269d645f77ca5c471dc915a67ac8f7874022f896d50651c940cb37",
+                "version": "2023.12.1"
+              },
+              "referencing": {
+                "code": "sha256:b723fa98d6b929535853adb6051f8e914bd76d06286320aed4768ef47e7b143b",
+                "version": "0.36.2"
+              },
+              "rpds-py": {
+                "code": "sha256:35b0c5b7e6ee4b20693e8fa032e42e390919320257b88bdf0870093c7c9c2c35",
+                "version": "0.27.1"
+              }
+            },
+            "target": "linux-x64/1",
+            "validatorVersion": "sha256:4c64a237fb77fc1537691827a6bc6ce19718e2ca834487e196e40a72304197c4"
+          },
+          "revision": "sha256:509fed46689955443cabc8e4bb5db0dc1e4ed7663a7eaa28137545961e81938b",
+          "root": "sha256:2738c26494a0f2ced341dda4e5719318e79522b364d3cbd1c502c396b0b1b2f7",
+          "scope": "elf",
+          "selectedSourceHash": "sha256:791a2d450fbdfd15903c8508d298961b1f945d0c09761b0aadbc1deb0f9e3f13",
+          "stages": {
+            "assembly": {
+              "evidence": {
+                "checkedABI": "fixed frame and callee saves",
+                "functions": 3,
+                "instructions": 140,
+                "staticObjects": 0
+              },
+              "ms": 14.421,
+              "status": "Accepted"
+            },
+            "elf": {
+              "evidence": {
+                "entry": 4194304,
+                "objects": 3,
+                "permissions": [
+                  "RX .text",
+                  "R .rodata",
+                  "RW non-executable stack"
+                ],
+                "relocations": 4,
+                "symbols": 31,
+                "verifiedBytes": 450
+              },
+              "ms": 1.447,
+              "status": "Accepted"
+            },
+            "frontend": {
+              "evidence": {
+                "definitions": 3,
+                "independent": [
+                  "canonical order, W0 schema, project/module record hashes, registry, roots, revisions",
+                  "import/export bindings, interface fingerprints, value/control references and ports"
+                ],
+                "modules": 2,
+                "projects": 1
+              },
+              "ms": 10.83,
+              "status": "Accepted"
+            },
+            "mir": {
+              "evidence": {
+                "anchors": 15,
+                "bitVectorExecutions": 30,
+                "independent": [
+                  "physical frame ranges and allocation collisions",
+                  "SysV argument and result channels",
+                  "ISA arithmetic sample evaluation",
+                  "operation/branch/provenance linkage and retained dependencies"
+                ],
+                "stackSlots": 14,
+                "supplemental": "W4 structural and transfer validator; W6 bit-vector arithmetic is sampled, detailed instruction templates are W4 checks"
+              },
+              "ms": 45.231,
+              "status": "Accepted"
+            },
+            "object": {
+              "evidence": {
+                "decoderPair": [
+                  "W6 restricted byte decoder",
+                  "GNU objdump"
+                ],
+                "startupBytes": 22,
+                "units": {
+                  "unit0000.o": {
+                    "functions": 1,
+                    "instructions": 62,
+                    "operandForms": {
+                      "call:target": 3,
+                      "jb:target": 1,
+                      "je:target": 1,
+                      "jmp:target": 11,
+                      "lea:r64,mem": 2,
+                      "mov:mem,r64": 7,
+                      "mov:mem,r8": 1,
+                      "mov:r32,imm": 12,
+                      "mov:r32,r32": 10,
+                      "mov:r64,mem": 3,
+                      "mov:r64,r64": 2,
+                      "movzx:r32,mem": 1,
+                      "pop:r64": 1,
+                      "push:r64": 1,
+                      "ret:": 1,
+                      "shl:r64,imm": 1,
+                      "shr:r64,imm": 1,
+                      "sub:r32,r32": 1,
+                      "sub:r64,imm": 1,
+                      "test:r32,r32": 1
+                    },
+                    "relocations": 3
+                  },
+                  "unit0001.o": {
+                    "functions": 2,
+                    "instructions": 78,
+                    "operandForms": {
+                      "cmp:r32,r32": 2,
+                      "jmp:target": 12,
+                      "jne:target": 2,
+                      "mov:mem,r32": 4,
+                      "mov:mem,r64": 6,
+                      "mov:r32,imm": 3,
+                      "mov:r32,mem": 5,
+                      "mov:r32,r32": 20,
+                      "mov:r64,mem": 6,
+                      "mov:r64,r64": 4,
+                      "movzx:r32,r8": 2,
+                      "pop:r64": 2,
+                      "push:r64": 2,
+                      "ret:": 2,
+                      "seta:r8": 1,
+                      "sete:r8": 1,
+                      "sub:r64,imm": 2,
+                      "test:r32,r32": 2
+                    },
+                    "relocations": 0
+                  }
+                },
+                "whole": {
+                  "functions": 3,
+                  "instructions": 140,
+                  "operandForms": {
+                    "call:target": 3,
+                    "cmp:r32,r32": 2,
+                    "jb:target": 1,
+                    "je:target": 1,
+                    "jmp:target": 23,
+                    "jne:target": 2,
+                    "lea:r64,mem": 2,
+                    "mov:mem,r32": 4,
+                    "mov:mem,r64": 13,
+                    "mov:mem,r8": 1,
+                    "mov:r32,imm": 15,
+                    "mov:r32,mem": 5,
+                    "mov:r32,r32": 30,
+                    "mov:r64,mem": 9,
+                    "mov:r64,r64": 6,
+                    "movzx:r32,mem": 1,
+                    "movzx:r32,r8": 2,
+                    "pop:r64": 3,
+                    "push:r64": 3,
+                    "ret:": 3,
+                    "seta:r8": 1,
+                    "sete:r8": 1,
+                    "shl:r64,imm": 1,
+                    "shr:r64,imm": 1,
+                    "sub:r32,r32": 1,
+                    "sub:r64,imm": 3,
+                    "test:r32,r32": 3
+                  },
+                  "relocations": 3
+                }
+              },
+              "ms": 15.562,
+              "status": "Accepted"
+            },
+            "oir": {
+              "evidence": {
+                "cfgArms": 6,
+                "independent": [
+                  "source operation order",
+                  "CFG targets and carried values",
+                  "SSA operand bindings and data dependencies",
+                  "reaching-write, port, first-error and completion obligations"
+                ],
+                "supplemental": "W3 standalone validator checks all path/loop dependency classes, dominance and access footprints",
+                "typedDependencies": 9
+              },
+              "ms": 11.29,
+              "status": "Accepted"
+            },
+            "sir": {
+              "evidence": {
+                "independent": [
+                  "canonical occurrences, signatures, nominal identities and operand types",
+                  "numeric/type/error contracts",
+                  "borrow acquisition, release, move witnesses, state continuity and hashes",
+                  "observed Emit and direct calls"
+                ],
+                "loanAcquisitions": 0,
+                "moves": 0,
+                "occurrences": 15,
+                "supplemental": "W2 type checking, region substitution and full path-sensitive ownership analysis share code with production W2"
+              },
+              "ms": 4.619,
+              "status": "Accepted"
+            }
+          },
+          "status": "Accepted",
+          "target": "linux-x64/1",
+          "unchecked": [
+            "general correctness for arbitrary inputs",
+            "execution on other hardware",
+            "execution"
+          ],
+          "validationID": "991c0502238029cd8950be04eebcd979f5e1860be1aefa722c681454940862e0",
+          "validatorVersion": "sha256:4c64a237fb77fc1537691827a6bc6ce19718e2ca834487e196e40a72304197c4"
+        }
+      }
+    }
+  ],
+  "scope": "two fresh unprivileged directory/process trials in one separately installed Ubuntu userspace on one WSL2 x86-64 kernel",
+  "status": "Accepted"
+}

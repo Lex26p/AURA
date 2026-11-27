@@ -1,0 +1,31 @@
+{
+  "protocol": "AURA-ADAPTER/1",
+  "adapter": "pay-v1",
+  "operations": {
+    "charge": {
+      "requestFields": {
+        "order": "Text",
+        "amount": "Int"
+      },
+      "resultFields": {
+        "code": "Text",
+        "order": "Text",
+        "amount": "Int"
+      },
+      "access": "write",
+      "retry": "deduplicated",
+      "query": true,
+      "errors": [
+        "declined",
+        "duplicate",
+        "conflict",
+        "storage-limit",
+        "invalid-key",
+        "too-large",
+        "invalid-value"
+      ],
+      "maxRequestBytes": 4096,
+      "maxResultBytes": 4096
+    }
+  }
+}

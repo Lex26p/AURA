@@ -1,0 +1,125 @@
+[
+  {
+    "op": "u32.add.checked",
+    "args": [
+      0,
+      0
+    ],
+    "expected": {
+      "ok": 0
+    }
+  },
+  {
+    "op": "u32.add.checked",
+    "args": [
+      0,
+      1
+    ],
+    "expected": {
+      "ok": 1
+    }
+  },
+  {
+    "op": "u32.add.checked",
+    "args": [
+      4294967295,
+      0
+    ],
+    "expected": {
+      "ok": 4294967295
+    }
+  },
+  {
+    "op": "u32.add.checked",
+    "args": [
+      4294967295,
+      1
+    ],
+    "expected": {
+      "err": "Overflow"
+    }
+  },
+  {
+    "op": "u32.mul.checked",
+    "args": [
+      65535,
+      65537
+    ],
+    "expected": {
+      "ok": 4294967295
+    }
+  },
+  {
+    "op": "u32.mul.checked",
+    "args": [
+      65536,
+      65536
+    ],
+    "expected": {
+      "err": "Overflow"
+    }
+  },
+  {
+    "op": "u32.sub.checked",
+    "args": [
+      0,
+      1
+    ],
+    "expected": {
+      "err": "Underflow"
+    }
+  },
+  {
+    "op": "u32.sub.checked",
+    "args": [
+      4294967295,
+      4294967295
+    ],
+    "expected": {
+      "ok": 0
+    }
+  },
+  {
+    "op": "u32.convert.exact",
+    "args": [
+      0
+    ],
+    "expected": {
+      "ok": 0
+    }
+  },
+  {
+    "op": "u32.convert.exact",
+    "args": [
+      255
+    ],
+    "expected": {
+      "ok": 255
+    }
+  },
+  {
+    "op": "u32.convert.exact",
+    "args": [
+      256
+    ],
+    "expected": {
+      "err": "OutOfRange"
+    }
+  },
+  {
+    "op": "u32.convert.exact",
+    "args": [
+      4294967295
+    ],
+    "expected": {
+      "err": "OutOfRange"
+    }
+  },
+  {
+    "op": "u8.widen",
+    "args": [
+      255
+    ],
+    "expected": 255
+  }
+]

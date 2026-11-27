@@ -1,0 +1,7 @@
+platform=Linux x86_64 core-sha256=f745da673a8b4ac473c877e1cf7e09259a8cabc255b417638d60610b4b8a5a04
+PASS paid and compensated obligations archived; state and watermarks preserved
+match segments=2 match app=shop segment=2 published=0 state-sha256=595fb261a68289247da999eb0c57599bac3ed5f55bbbf9663500986c4d0a52c9
+PASS unknown payment retained its unit; rotation rejected before archive creation
+match app=shop segment=1 published=3 state-sha256=ad05357f0030839c9170549a0b09c1a2742f0fd101735227d428d0e448922711
+PASS two held kits; attempts 1 and 2 stayed bounded; independent cup order paid
+match app=shop segment=1 published=7 state-sha256=f7abc6d7685e2ea8492b85749e1cbc9074be8dd2a68e0958892b18141550a7ca

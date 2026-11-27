@@ -1,0 +1,8 @@
+[
+  {"event":"create","input":{"id":"tea","name":"Tea","category":"grocery","price":25}},
+  {"event":"create","input":{"id":"coffee","name":"Coffee","category":"grocery","price":45}},
+  {"event":"receive","input":{"id":"tea","qty":6}},
+  {"event":"receive","input":{"id":"coffee","qty":3}},
+  {"event":"open","input":{"id":"a-9","lines":[{"id":"tea","qty":2},{"id":"tea","qty":3},{"id":"coffee","qty":1}]}},
+  {"event":"fulfil","input":"a-9"}
+]

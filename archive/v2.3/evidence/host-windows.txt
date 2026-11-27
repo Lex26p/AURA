@@ -1,0 +1,9 @@
+
+Caption                             Version    OSArchitecture
+-------                             -------    --------------
+Майкрософт Windows 11 Корпоративная 10.0.26200 64-разрядная
+cmake version 4.3.1-msvc1
+
+CMake suite maintained and supported by Kitware (kitware.com/cmake).
+Python 3.13.3
+

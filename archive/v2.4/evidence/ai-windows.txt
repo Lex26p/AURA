@@ -1,0 +1,3 @@
+PASS 17 native AI data session reproduced, scoped grants, model, transaction, query, verified store and replay
+{"exchanges":24,"head":"67e06eb207b52de9a12617f9dcc5a8c1dd085fa03b32b26bc3d3f9fb94a6c908","records":12,"sequence":5,"stateHash":"e778921381c747216f528b147f1e24c0a585a2606c5bad2186d7976ea53ba8cd"}
+ai-report-sha256=2a2fdeea3f904c237eaf0b424a9ed84ff14891249777fbb02b88fd7117e20519

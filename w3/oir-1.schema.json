@@ -1,0 +1,679 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aura:oir:1",
+  "title": "AURA OIR/1",
+  "type": "object",
+  "required": [
+    "format",
+    "lowering",
+    "project",
+    "revision",
+    "root",
+    "sirHash",
+    "oirHash",
+    "projects",
+    "modules",
+    "originMap",
+    "languageProfile",
+    "schemaVersions",
+    "targetProfile",
+    "importGraph",
+    "exportIndex",
+    "types",
+    "functions"
+  ],
+  "properties": {
+    "format": {
+      "const": "AURA.OIR/1"
+    },
+    "lowering": {
+      "const": "Core0.SIR1-OIR1/1"
+    },
+    "project": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "root": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "sirHash": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "oirHash": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "projects": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "modules": {
+      "type": "array",
+      "items": {}
+    },
+    "originMap": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "languageProfile": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "schemaVersions": {
+      "type": "object"
+    },
+    "targetProfile": {
+      "type": "string",
+      "minLength": 1
+    },
+    "importGraph": {
+      "type": "object"
+    },
+    "exportIndex": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "types": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "functions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/function"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "function": {
+      "type": "object",
+      "required": [
+        "id",
+        "entry",
+        "signature",
+        "effects",
+        "stack",
+        "memory",
+        "cfg",
+        "values",
+        "edges",
+        "blocks"
+      ],
+      "properties": {
+        "id": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "entry": {
+          "type": "string",
+          "minLength": 1
+        },
+        "signature": {
+          "type": "object"
+        },
+        "effects": {
+          "type": "object"
+        },
+        "stack": {
+          "type": "object",
+          "required": [
+            "localBytes",
+            "pathBytes"
+          ],
+          "properties": {
+            "localBytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "pathBytes": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false
+        },
+        "memory": {
+          "type": "object"
+        },
+        "cfg": {
+          "type": "object"
+        },
+        "values": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/value"
+          }
+        },
+        "edges": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/edge"
+          }
+        },
+        "blocks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/block"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "block": {
+      "type": "object",
+      "required": [
+        "id",
+        "parameters",
+        "incoming",
+        "outgoing",
+        "operations",
+        "terminator"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "incoming": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "outgoing": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "operations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/node"
+          }
+        },
+        "terminator": {
+          "$ref": "#/$defs/node"
+        }
+      },
+      "additionalProperties": false
+    },
+    "node": {
+      "type": "object",
+      "required": [
+        "id",
+        "opcode",
+        "version",
+        "args",
+        "operands",
+        "type",
+        "result",
+        "callee",
+        "effects",
+        "errors",
+        "halts",
+        "memory",
+        "origin",
+        "accesses",
+        "dependencies"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "opcode": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "const": 1
+        },
+        "args": {
+          "type": "array",
+          "items": {}
+        },
+        "operands": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "value",
+              "type"
+            ],
+            "properties": {
+              "value": {
+                "type": "string",
+                "minLength": 1
+              },
+              "type": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "type": "object"
+                  }
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "type": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "object"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "result": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "callee": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "regionMap": {
+          "type": "object"
+        },
+        "effects": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "halts": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "memory": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "origin": {
+          "$ref": "#/$defs/origin"
+        },
+        "accesses": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "region",
+              "root",
+              "range",
+              "mode",
+              "when"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "region": {
+                "type": "string"
+              },
+              "root": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "range": {
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[0-9]+$"
+                    },
+                    "minItems": 2,
+                    "maxItems": 2
+                  }
+                ]
+              },
+              "mode": {
+                "type": "string"
+              },
+              "when": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "dependencies": {
+          "type": "object",
+          "required": [
+            "data",
+            "control",
+            "memory",
+            "effect",
+            "error",
+            "publication"
+          ],
+          "properties": {
+            "data": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "control": {
+              "type": "object",
+              "required": [
+                "block",
+                "incoming"
+              ],
+              "properties": {
+                "block": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "incoming": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              "additionalProperties": false
+            },
+            "memory": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/dependency"
+              }
+            },
+            "effect": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/dependency"
+              }
+            },
+            "error": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/dependency"
+              }
+            },
+            "publication": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/dependency"
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "callBoundary": {
+          "type": "object",
+          "required": [
+            "mayNotReturn",
+            "errors"
+          ],
+          "properties": {
+            "mayNotReturn": {
+              "type": "boolean"
+            },
+            "errors": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "uniqueItems": true
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "origin": {
+      "type": "object",
+      "required": [
+        "project",
+        "revision",
+        "root",
+        "module",
+        "definition",
+        "block",
+        "node",
+        "op",
+        "version",
+        "sirNode"
+      ],
+      "properties": {
+        "project": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "root": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "module": {
+          "type": "string",
+          "minLength": 1
+        },
+        "definition": {
+          "type": "string",
+          "minLength": 1
+        },
+        "block": {
+          "type": "string",
+          "minLength": 1
+        },
+        "node": {
+          "type": "string",
+          "minLength": 1
+        },
+        "op": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sirNode": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "dependency": {
+      "type": "object",
+      "required": [
+        "from",
+        "kind",
+        "resource",
+        "span"
+      ],
+      "properties": {
+        "from": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "resource": {
+          "type": "string",
+          "minLength": 1
+        },
+        "span": {
+          "enum": [
+            "entry",
+            "block",
+            "path"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "edge": {
+      "type": "object",
+      "required": [
+        "id",
+        "from",
+        "to",
+        "arm",
+        "arguments",
+        "backedge"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "from": {
+          "type": "string",
+          "minLength": 1
+        },
+        "to": {
+          "type": "string",
+          "minLength": 1
+        },
+        "arm": {
+          "type": "string",
+          "minLength": 1
+        },
+        "arguments": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "backedge": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "value": {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "definition",
+        "uses"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "object"
+            }
+          ]
+        },
+        "definition": {
+          "type": "object"
+        },
+        "uses": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

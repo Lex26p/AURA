@@ -1,0 +1,3 @@
+PASS 17 AI-native broker, scoped owner delegation, actual late receipt, deduplication, audit and replay
+{"attempts":[["query","first-look","ai/investigator","absent"],["query","receipt-ready","ai/investigator","success"]],"audit":"consistent","brokerCrash":"interrupted; owner confirmed","charges":2,"orders":{"codex-order":"paid","other-buyer":"review"},"replay":"match","stock":{"cup":3,"kit":2,"tea":0}}
+public-report-sha256=fcbc2bb8b2642bdc375f0b4d14715de5bc9704e20d9bd44237376da5b3b2fae1

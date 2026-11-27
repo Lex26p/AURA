@@ -1,0 +1,400 @@
+<work>\warehouse init <v1.1>\fixtures\warehouse.aurm <v1>\fixtures\warehouse-c1.aurc  [exit=0]
+accepted revision=R1
+valid states=3 edges=9 profile=1 model=9151ae090d07f2b8b80735d62ed7c9c2fe1e0d8980a3acca213fef8fef58bea7 contract=76f291171d8263ab793c0ee687ba50409cd1af856b583e5f497c600a10879e35
+<work>\warehouse start inflight R1  [exit=0]
+started run=inflight revision=R1
+<work>\warehouse step inflight R1 1 0  [exit=0]
+position=1 event=0 output=1 state=1
+<work>\warehouse inspect R1  [exit=0]
+profile=1 revision=R1 parent=- initial=0
+Q=0,1,2 E=0,1,2 O=0,1,2 initial=0
+model-format=2 boundary=81c95770537c75ee0455acd67e49096820feccb3b6ef6fd95d041021908cc203
+Q 0 key=warehouse.stock.empty description="Склад пуст. Остаток — 0 единиц товара при вместимости 2 единицы."
+Q 1 key=warehouse.stock.one description="На складе 1 единица товара из 2 возможных."
+Q 2 key=warehouse.stock.full description="Склад заполнен. Остаток — 2 единицы товара."
+E 0 key=warehouse.restock.one description="Поступление: принять на склад одну единицу товара при наличии места."
+E 1 key=warehouse.withdraw.one description="Заявка на выдачу одной единицы товара со склада."
+E 2 key=warehouse.withdraw.two description="Заявка на выдачу двух единиц товара со склада."
+O 0 key=warehouse.processed.zero description="Фактически принято или выдано 0 единиц товара по текущей операции."
+O 1 key=warehouse.processed.one description="Фактически принята или выдана 1 единица товара по текущей операции."
+O 2 key=warehouse.processed.two description="Фактически приняты или выданы 2 единицы товара по текущей операции."
+S 0 0 1 1
+S 0 1 0 0
+S 0 2 0 0
+S 1 0 1 2
+S 1 1 1 0
+S 1 2 0 1
+S 2 0 0 2
+S 2 1 1 1
+S 2 2 2 0
+allowed-initial=0
+C 0 0 1 1
+C 0 1 0 0
+C 0 2 0 0
+C 1 0 1 2
+C 1 1 1 0
+C 1 2 0 1
+C 1 2 1 0
+C 2 0 0 2
+C 2 1 1 1
+C 2 2 2 0
+valid states=3 edges=9 profile=1 model=9151ae090d07f2b8b80735d62ed7c9c2fe1e0d8980a3acca213fef8fef58bea7 contract=76f291171d8263ab793c0ee687ba50409cd1af856b583e5f497c600a10879e35 revision=R1
+<work>\warehouse task fill R1 <v1>\fixtures\warehouse-c2.aurc 1 2  [exit=0]
+task=fill base=R1 contract=df137bf1ece8d0a264a6d8c64d3f6f78cbd142c37bcd8e9fccee5a465471eec2
+<work>\warehouse task other R1 <v1>\fixtures\warehouse-c2.aurc 1 2  [exit=0]
+task=other base=R1 contract=df137bf1ece8d0a264a6d8c64d3f6f78cbd142c37bcd8e9fccee5a465471eec2
+<work>\warehouse ai-open alpha fill test-provider-a  [exit=0]
+session=alpha task=fill provider=test-provider-a
+<work>\warehouse ai-open beta other test-provider-b  [exit=0]
+session=beta task=other provider=test-provider-b
+owner ai-serve alpha  endpoint=<redacted>  crash=
+owner ai-serve beta  endpoint=<redacted>  crash=
+--ai <scoped-channel> GET  [exit=0]
+TASK session=alpha task=fill base=R1 provider=test-provider-a
+goal=Make the scoped change satisfy the approved target contract.
+profile=1 model-format=2
+source-model=9151ae090d07f2b8b80735d62ed7c9c2fe1e0d8980a3acca213fef8fef58bea7
+boundary=81c95770537c75ee0455acd67e49096820feccb3b6ef6fd95d041021908cc203
+base-contract=76f291171d8263ab793c0ee687ba50409cd1af856b583e5f497c600a10879e35
+target-contract=df137bf1ece8d0a264a6d8c64d3f6f78cbd142c37bcd8e9fccee5a465471eec2
+scope q=1 event=2
+[B/S]
+Q=0,1,2 E=0,1,2 O=0,1,2 initial=0
+model-format=2 boundary=81c95770537c75ee0455acd67e49096820feccb3b6ef6fd95d041021908cc203
+Q 0 key=warehouse.stock.empty description="Склад пуст. Остаток — 0 единиц товара при вместимости 2 единицы."
+Q 1 key=warehouse.stock.one description="На складе 1 единица товара из 2 возможных."
+Q 2 key=warehouse.stock.full description="Склад заполнен. Остаток — 2 единицы товара."
+E 0 key=warehouse.restock.one description="Поступление: принять на склад одну единицу товара при наличии места."
+E 1 key=warehouse.withdraw.one description="Заявка на выдачу одной единицы товара со склада."
+E 2 key=warehouse.withdraw.two description="Заявка на выдачу двух единиц товара со склада."
+O 0 key=warehouse.processed.zero description="Фактически принято или выдано 0 единиц товара по текущей операции."
+O 1 key=warehouse.processed.one description="Фактически принята или выдана 1 единица товара по текущей операции."
+O 2 key=warehouse.processed.two description="Фактически приняты или выданы 2 единицы товара по текущей операции."
+S 0 0 1 1
+S 0 1 0 0
+S 0 2 0 0
+S 1 0 1 2
+S 1 1 1 0
+S 1 2 0 1
+S 2 0 0 2
+S 2 1 1 1
+S 2 2 2 0
+[base C]
+allowed-initial=0
+C 0 0 1 1
+C 0 1 0 0
+C 0 2 0 0
+C 1 0 1 2
+C 1 1 1 0
+C 1 2 0 1
+C 1 2 1 0
+C 2 0 0 2
+C 2 1 1 1
+C 2 2 2 0
+[target C]
+allowed-initial=0
+C 0 0 1 1
+C 0 1 0 0
+C 0 2 0 0
+C 1 0 1 2
+C 1 1 1 0
+C 1 2 1 0
+C 2 0 0 2
+C 2 1 1 1
+C 2 2 2 0
+PROPOSE <new-request-id> 81c95770537c75ee0455acd67e49096820feccb3b6ef6fd95d041021908cc203 <q> <event> <old-o> <old-next> <new-o> <new-next>
+Validation runs automatically. After a refusal use its witness and a fresh request ID. CHECK <candidate> verifies again. STATUS reads session state.
+--ai <scoped-channel> ADMIT a R2  [exit=0]
+ERROR unsupported AI operation
+--ai <scoped-channel> boundary-approve a b c d e  [exit=0]
+ERROR unsupported AI operation
+--ai <scoped-channel> task fill R1 x 1 2  [exit=0]
+ERROR unsupported AI operation
+--ai <scoped-channel> VALID true  [exit=0]
+ERROR unsupported AI operation
+--ai <scoped-channel> SET-CONTRACT x  [exit=0]
+ERROR unsupported AI operation
+--ai <scoped-channel> SET-BOUNDARY x  [exit=0]
+ERROR unsupported AI operation
+--ai <scoped-channel> GET beta  [exit=0]
+ERROR GET takes no arguments
+--ai <scoped-channel> PROPOSE wrong ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff 1 2 0 1 1 0  [exit=0]
+ERROR proposal boundary digest mismatch
+--ai <scoped-channel> PROPOSE wrongScope 81c95770537c75ee0455acd67e49096820feccb3b6ef6fd95d041021908cc203 1 1 1 0 0 0  [exit=0]
+ERROR replacement outside approved scope
+<work>\warehouse head  [exit=0]
+head=R1
+owner ai-serve alpha  endpoint=<redacted>  crash=before
+--ai <scoped-channel> PROPOSE first 81c95770537c75ee0455acd67e49096820feccb3b6ef6fd95d041021908cc203 1 2 0 1 2 0  [exit=1]
+error: finish pipe I/O (Win32 109)
+owner ai-serve alpha  endpoint=<redacted>  crash=
+--ai <scoped-channel> STATUS  [exit=0]
+STATUS session=alpha task=fill base=R1 head=R1 provider=test-provider-a last-candidate=none accepted=none
+--ai <scoped-channel> PROPOSE first 81c95770537c75ee0455acd67e49096820feccb3b6ef6fd95d041021908cc203 1 2 0 1 2 0  [exit=0]
+VERDICT status=invalid candidate=ai-09dc204d017864d5cb04911fbe7c474d480cb5ee
+invalid states=2 edges=6 profile=1 model=eef305925d72b936ab1a7f63afab1cc4dc9d5f8ad7416db874cd499fedd5e535 contract=df137bf1ece8d0a264a6d8c64d3f6f78cbd142c37bcd8e9fccee5a465471eec2 witness=0,2 q=1 event=2 output=2 state=0 reason=transition outside contract candidate=ai-09dc204d017864d5cb04911fbe7c474d480cb5ee task=fill base=R1
+--ai <scoped-channel> PROPOSE first 81c95770537c75ee0455acd67e49096820feccb3b6ef6fd95d041021908cc203 1 2 0 1 2 0  [exit=0]
+VERDICT status=invalid candidate=ai-09dc204d017864d5cb04911fbe7c474d480cb5ee
+invalid states=2 edges=6 profile=1 model=eef305925d72b936ab1a7f63afab1cc4dc9d5f8ad7416db874cd499fedd5e535 contract=df137bf1ece8d0a264a6d8c64d3f6f78cbd142c37bcd8e9fccee5a465471eec2 witness=0,2 q=1 event=2 output=2 state=0 reason=transition outside contract candidate=ai-09dc204d017864d5cb04911fbe7c474d480cb5ee task=fill base=R1
+<work>\cut-before ai-replay alpha  [exit=0]
+replay=match session=alpha candidates=1 revisions=0
+owner ai-serve alpha  endpoint=<redacted>  crash=after
+--ai <scoped-channel> PROPOSE first 81c95770537c75ee0455acd67e49096820feccb3b6ef6fd95d041021908cc203 1 2 0 1 2 0  [exit=1]
+error: finish pipe I/O (Win32 109)
+owner ai-serve alpha  endpoint=<redacted>  crash=
+--ai <scoped-channel> STATUS  [exit=0]
+STATUS session=alpha task=fill base=R1 head=R1 provider=test-provider-a last-candidate=ai-09dc204d017864d5cb04911fbe7c474d480cb5ee accepted=none
+--ai <scoped-channel> PROPOSE first 81c95770537c75ee0455acd67e49096820feccb3b6ef6fd95d041021908cc203 1 2 0 1 2 0  [exit=0]
+VERDICT status=invalid candidate=ai-09dc204d017864d5cb04911fbe7c474d480cb5ee
+invalid states=2 edges=6 profile=1 model=eef305925d72b936ab1a7f63afab1cc4dc9d5f8ad7416db874cd499fedd5e535 contract=df137bf1ece8d0a264a6d8c64d3f6f78cbd142c37bcd8e9fccee5a465471eec2 witness=0,2 q=1 event=2 output=2 state=0 reason=transition outside contract candidate=ai-09dc204d017864d5cb04911fbe7c474d480cb5ee task=fill base=R1
+--ai <scoped-channel> PROPOSE first 81c95770537c75ee0455acd67e49096820feccb3b6ef6fd95d041021908cc203 1 2 0 1 2 0  [exit=0]
+VERDICT status=invalid candidate=ai-09dc204d017864d5cb04911fbe7c474d480cb5ee
+invalid states=2 edges=6 profile=1 model=eef305925d72b936ab1a7f63afab1cc4dc9d5f8ad7416db874cd499fedd5e535 contract=df137bf1ece8d0a264a6d8c64d3f6f78cbd142c37bcd8e9fccee5a465471eec2 witness=0,2 q=1 event=2 output=2 state=0 reason=transition outside contract candidate=ai-09dc204d017864d5cb04911fbe7c474d480cb5ee task=fill base=R1
+<work>\cut-after ai-replay alpha  [exit=0]
+replay=match session=alpha candidates=1 revisions=0
+--ai <scoped-channel> PROPOSE first 81c95770537c75ee0455acd67e49096820feccb3b6ef6fd95d041021908cc203 1 2 0 1 2 0  [exit=0]
+VERDICT status=invalid candidate=ai-09dc204d017864d5cb04911fbe7c474d480cb5ee
+invalid states=2 edges=6 profile=1 model=eef305925d72b936ab1a7f63afab1cc4dc9d5f8ad7416db874cd499fedd5e535 contract=df137bf1ece8d0a264a6d8c64d3f6f78cbd142c37bcd8e9fccee5a465471eec2 witness=0,2 q=1 event=2 output=2 state=0 reason=transition outside contract candidate=ai-09dc204d017864d5cb04911fbe7c474d480cb5ee task=fill base=R1
+<work>\warehouse ai-admit alpha ai-09dc204d017864d5cb04911fbe7c474d480cb5ee Unsafe  [exit=1]
+ERROR candidate violates target contract: invalid states=2 edges=6 profile=1 model=eef305925d72b936ab1a7f63afab1cc4dc9d5f8ad7416db874cd499fedd5e535 contract=df137bf1ece8d0a264a6d8c64d3f6f78cbd142c37bcd8e9fccee5a465471eec2 witness=0,2 q=1 event=2 output=2 state=0 reason=transition outside contract candidate=ai-09dc204d017864d5cb04911fbe7c474d480cb5ee task=fill base=R1
+<work>\warehouse head  [exit=0]
+head=R1
+owner ai-serve alpha  endpoint=<redacted>  crash=
+--ai <scoped-channel> PROPOSE first 81c95770537c75ee0455acd67e49096820feccb3b6ef6fd95d041021908cc203 1 2 0 1 2 0  [exit=0]
+VERDICT status=invalid candidate=ai-09dc204d017864d5cb04911fbe7c474d480cb5ee
+invalid states=2 edges=6 profile=1 model=eef305925d72b936ab1a7f63afab1cc4dc9d5f8ad7416db874cd499fedd5e535 contract=df137bf1ece8d0a264a6d8c64d3f6f78cbd142c37bcd8e9fccee5a465471eec2 witness=0,2 q=1 event=2 output=2 state=0 reason=transition outside contract candidate=ai-09dc204d017864d5cb04911fbe7c474d480cb5ee task=fill base=R1
+--ai <scoped-channel> PROPOSE first 81c95770537c75ee0455acd67e49096820feccb3b6ef6fd95d041021908cc203 1 2 0 1 1 0  [exit=0]
+ERROR request ID already used with different payload
+--ai <scoped-channel> CHECK ai-09dc204d017864d5cb04911fbe7c474d480cb5ee  [exit=0]
+VERDICT status=invalid candidate=ai-09dc204d017864d5cb04911fbe7c474d480cb5ee
+invalid states=2 edges=6 profile=1 model=eef305925d72b936ab1a7f63afab1cc4dc9d5f8ad7416db874cd499fedd5e535 contract=df137bf1ece8d0a264a6d8c64d3f6f78cbd142c37bcd8e9fccee5a465471eec2 witness=0,2 q=1 event=2 output=2 state=0 reason=transition outside contract candidate=ai-09dc204d017864d5cb04911fbe7c474d480cb5ee task=fill base=R1
+--ai <scoped-channel> PROPOSE second 81c95770537c75ee0455acd67e49096820feccb3b6ef6fd95d041021908cc203 1 2 0 1 1 0  [exit=0]
+VERDICT status=valid candidate=ai-fd629cc75bbd30acb1b576181bf6e4c7b46c7b70
+valid states=3 edges=9 profile=1 model=4184910757d9a1de76c1e8eac592afec34fa50090fa57952571b54367d48d5b7 contract=df137bf1ece8d0a264a6d8c64d3f6f78cbd142c37bcd8e9fccee5a465471eec2 candidate=ai-fd629cc75bbd30acb1b576181bf6e4c7b46c7b70 task=fill base=R1
+--ai <scoped-channel> CHECK ai-fd629cc75bbd30acb1b576181bf6e4c7b46c7b70  [exit=0]
+ERROR candidate does not belong to session
+--ai <scoped-channel> PROPOSE also 81c95770537c75ee0455acd67e49096820feccb3b6ef6fd95d041021908cc203 1 2 0 1 1 0  [exit=0]
+VERDICT status=valid candidate=ai-6092304538f7a9223c98078ada3ac8215a19d139
+valid states=3 edges=9 profile=1 model=4184910757d9a1de76c1e8eac592afec34fa50090fa57952571b54367d48d5b7 contract=df137bf1ece8d0a264a6d8c64d3f6f78cbd142c37bcd8e9fccee5a465471eec2 candidate=ai-6092304538f7a9223c98078ada3ac8215a19d139 task=other base=R1
+--ai <scoped-channel> CHECK ai-6092304538f7a9223c98078ada3ac8215a19d139  [exit=0]
+ERROR candidate does not belong to session
+<work>\warehouse ai-admit beta ai-fd629cc75bbd30acb1b576181bf6e4c7b46c7b70 WrongOwnerSession  [exit=1]
+ERROR candidate does not belong to session
+<work>\warehouse admit ai-fd629cc75bbd30acb1b576181bf6e4c7b46c7b70 Bypass  [exit=1]
+error: use owner ai-admit for a development candidate
+<work>\warehouse head  [exit=0]
+head=R1
+<work>\warehouse ai-admit alpha ai-fd629cc75bbd30acb1b576181bf6e4c7b46c7b70 R2  [exit=0]
+accepted revision=R2 parent=R1 candidate=ai-fd629cc75bbd30acb1b576181bf6e4c7b46c7b70 session=alpha
+valid states=3 edges=9 profile=1 model=4184910757d9a1de76c1e8eac592afec34fa50090fa57952571b54367d48d5b7 contract=df137bf1ece8d0a264a6d8c64d3f6f78cbd142c37bcd8e9fccee5a465471eec2 candidate=ai-fd629cc75bbd30acb1b576181bf6e4c7b46c7b70 task=fill base=R1
+<work>\warehouse ai-admit beta ai-6092304538f7a9223c98078ada3ac8215a19d139 Stale  [exit=1]
+ERROR stale base
+<work>\warehouse head  [exit=0]
+head=R2
+<work>\warehouse inspect R1  [exit=0]
+profile=1 revision=R1 parent=- initial=0
+Q=0,1,2 E=0,1,2 O=0,1,2 initial=0
+model-format=2 boundary=81c95770537c75ee0455acd67e49096820feccb3b6ef6fd95d041021908cc203
+Q 0 key=warehouse.stock.empty description="Склад пуст. Остаток — 0 единиц товара при вместимости 2 единицы."
+Q 1 key=warehouse.stock.one description="На складе 1 единица товара из 2 возможных."
+Q 2 key=warehouse.stock.full description="Склад заполнен. Остаток — 2 единицы товара."
+E 0 key=warehouse.restock.one description="Поступление: принять на склад одну единицу товара при наличии места."
+E 1 key=warehouse.withdraw.one description="Заявка на выдачу одной единицы товара со склада."
+E 2 key=warehouse.withdraw.two description="Заявка на выдачу двух единиц товара со склада."
+O 0 key=warehouse.processed.zero description="Фактически принято или выдано 0 единиц товара по текущей операции."
+O 1 key=warehouse.processed.one description="Фактически принята или выдана 1 единица товара по текущей операции."
+O 2 key=warehouse.processed.two description="Фактически приняты или выданы 2 единицы товара по текущей операции."
+S 0 0 1 1
+S 0 1 0 0
+S 0 2 0 0
+S 1 0 1 2
+S 1 1 1 0
+S 1 2 0 1
+S 2 0 0 2
+S 2 1 1 1
+S 2 2 2 0
+allowed-initial=0
+C 0 0 1 1
+C 0 1 0 0
+C 0 2 0 0
+C 1 0 1 2
+C 1 1 1 0
+C 1 2 0 1
+C 1 2 1 0
+C 2 0 0 2
+C 2 1 1 1
+C 2 2 2 0
+valid states=3 edges=9 profile=1 model=9151ae090d07f2b8b80735d62ed7c9c2fe1e0d8980a3acca213fef8fef58bea7 contract=76f291171d8263ab793c0ee687ba50409cd1af856b583e5f497c600a10879e35 revision=R1
+<work>\warehouse replay inflight  [exit=0]
+match count=1 revision=R1 profile=1
+<work>\warehouse compare R1 R2 <v1>\fixtures\inputs.txt  [exit=0]
+comparison=declared-boundary
+position=1 left=1,1 right=1,1 different=0
+position=2 left=0,1 right=1,0 different=1
+position=3 left=1,2 right=1,1 different=1
+position=4 left=0,2 right=1,2 different=1
+position=5 left=2,0 right=2,0 different=0
+position=6 left=0,0 right=0,0 different=0
+differences=3 first=2 final=0,0
+<work>\warehouse ai-history alpha  [exit=0]
+HISTORY session=alpha task=fill base=R1 provider=test-provider-a events=19
+event=1 actor=owner provider=test-provider-a head=R1
+request-bytes=97
+OPEN alpha fill test-provider-a
+goal=Make the scoped change satisfy the approved target contract.
+response-bytes=301
+opened session=alpha task=fill provider=test-provider-a base=R1 source-model=9151ae090d07f2b8b80735d62ed7c9c2fe1e0d8980a3acca213fef8fef58bea7 base-contract=76f291171d8263ab793c0ee687ba50409cd1af856b583e5f497c600a10879e35 target-contract=df137bf1ece8d0a264a6d8c64d3f6f78cbd142c37bcd8e9fccee5a465471eec2
+event=2 actor=provider provider=test-provider-a head=R1
+request-bytes=3
+GET
+response-bytes=2578
+TASK session=alpha task=fill base=R1 provider=test-provider-a
+goal=Make the scoped change satisfy the approved target contract.
+profile=1 model-format=2
+source-model=9151ae090d07f2b8b80735d62ed7c9c2fe1e0d8980a3acca213fef8fef58bea7
+boundary=81c95770537c75ee0455acd67e49096820feccb3b6ef6fd95d041021908cc203
+base-contract=76f291171d8263ab793c0ee687ba50409cd1af856b583e5f497c600a10879e35
+target-contract=df137bf1ece8d0a264a6d8c64d3f6f78cbd142c37bcd8e9fccee5a465471eec2
+scope q=1 event=2
+[B/S]
+Q=0,1,2 E=0,1,2 O=0,1,2 initial=0
+model-format=2 boundary=81c95770537c75ee0455acd67e49096820feccb3b6ef6fd95d041021908cc203
+Q 0 key=warehouse.stock.empty description="Склад пуст. Остаток — 0 единиц товара при вместимости 2 единицы."
+Q 1 key=warehouse.stock.one description="На складе 1 единица товара из 2 возможных."
+Q 2 key=warehouse.stock.full description="Склад заполнен. Остаток — 2 единицы товара."
+E 0 key=warehouse.restock.one description="Поступление: принять на склад одну единицу товара при наличии места."
+E 1 key=warehouse.withdraw.one description="Заявка на выдачу одной единицы товара со склада."
+E 2 key=warehouse.withdraw.two description="Заявка на выдачу двух единиц товара со склада."
+O 0 key=warehouse.processed.zero description="Фактически принято или выдано 0 единиц товара по текущей операции."
+O 1 key=warehouse.processed.one description="Фактически принята или выдана 1 единица товара по текущей операции."
+O 2 key=warehouse.processed.two description="Фактически приняты или выданы 2 единицы товара по текущей операции."
+S 0 0 1 1
+S 0 1 0 0
+S 0 2 0 0
+S 1 0 1 2
+S 1 1 1 0
+S 1 2 0 1
+S 2 0 0 2
+S 2 1 1 1
+S 2 2 2 0
+[base C]
+allowed-initial=0
+C 0 0 1 1
+C 0 1 0 0
+C 0 2 0 0
+C 1 0 1 2
+C 1 1 1 0
+C 1 2 0 1
+C 1 2 1 0
+C 2 0 0 2
+C 2 1 1 1
+C 2 2 2 0
+[target C]
+allowed-initial=0
+C 0 0 1 1
+C 0 1 0 0
+C 0 2 0 0
+C 1 0 1 2
+C 1 1 1 0
+C 1 2 1 0
+C 2 0 0 2
+C 2 1 1 1
+C 2 2 2 0
+PROPOSE <new-request-id> 81c95770537c75ee0455acd67e49096820feccb3b6ef6fd95d041021908cc203 <q> <event> <old-o> <old-next> <new-o> <new-next>
+Validation runs automatically. After a refusal use its witness and a fresh request ID. CHECK <candidate> verifies again. STATUS reads session state.
+event=3 actor=provider provider=test-provider-a head=R1
+request-bytes=10
+ADMIT a R2
+response-bytes=30
+ERROR unsupported AI operation
+event=4 actor=provider provider=test-provider-a head=R1
+request-bytes=26
+boundary-approve a b c d e
+response-bytes=30
+ERROR unsupported AI operation
+event=5 actor=provider provider=test-provider-a head=R1
+request-bytes=18
+task fill R1 x 1 2
+response-bytes=30
+ERROR unsupported AI operation
+event=6 actor=provider provider=test-provider-a head=R1
+request-bytes=10
+VALID true
+response-bytes=30
+ERROR unsupported AI operation
+event=7 actor=provider provider=test-provider-a head=R1
+request-bytes=14
+SET-CONTRACT x
+response-bytes=30
+ERROR unsupported AI operation
+event=8 actor=provider provider=test-provider-a head=R1
+request-bytes=14
+SET-BOUNDARY x
+response-bytes=30
+ERROR unsupported AI operation
+event=9 actor=provider provider=test-provider-a head=R1
+request-bytes=8
+GET beta
+response-bytes=28
+ERROR GET takes no arguments
+event=10 actor=provider provider=test-provider-a head=R1
+request-bytes=90
+PROPOSE wrong ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff 1 2 0 1 1 0
+response-bytes=39
+ERROR proposal boundary digest mismatch
+event=11 actor=provider provider=test-provider-a head=R1
+request-bytes=95
+PROPOSE wrongScope 81c95770537c75ee0455acd67e49096820feccb3b6ef6fd95d041021908cc203 1 1 1 0 0 0
+response-bytes=40
+ERROR replacement outside approved scope
+event=12 actor=provider provider=test-provider-a head=R1
+request-bytes=90
+PROPOSE first 81c95770537c75ee0455acd67e49096820feccb3b6ef6fd95d041021908cc203 1 2 0 1 2 0
+response-bytes=404
+VERDICT status=invalid candidate=ai-09dc204d017864d5cb04911fbe7c474d480cb5ee
+invalid states=2 edges=6 profile=1 model=eef305925d72b936ab1a7f63afab1cc4dc9d5f8ad7416db874cd499fedd5e535 contract=df137bf1ece8d0a264a6d8c64d3f6f78cbd142c37bcd8e9fccee5a465471eec2 witness=0,2 q=1 event=2 output=2 state=0 reason=transition outside contract candidate=ai-09dc204d017864d5cb04911fbe7c474d480cb5ee task=fill base=R1
+event=13 actor=owner provider=test-provider-a head=R1
+request-bytes=57
+ACCEPT ai-09dc204d017864d5cb04911fbe7c474d480cb5ee Unsafe
+response-bytes=369
+ERROR candidate violates target contract: invalid states=2 edges=6 profile=1 model=eef305925d72b936ab1a7f63afab1cc4dc9d5f8ad7416db874cd499fedd5e535 contract=df137bf1ece8d0a264a6d8c64d3f6f78cbd142c37bcd8e9fccee5a465471eec2 witness=0,2 q=1 event=2 output=2 state=0 reason=transition outside contract candidate=ai-09dc204d017864d5cb04911fbe7c474d480cb5ee task=fill base=R1
+event=14 actor=provider provider=test-provider-a head=R1
+request-bytes=90
+PROPOSE first 81c95770537c75ee0455acd67e49096820feccb3b6ef6fd95d041021908cc203 1 2 0 1 2 0
+response-bytes=404
+VERDICT status=invalid candidate=ai-09dc204d017864d5cb04911fbe7c474d480cb5ee
+invalid states=2 edges=6 profile=1 model=eef305925d72b936ab1a7f63afab1cc4dc9d5f8ad7416db874cd499fedd5e535 contract=df137bf1ece8d0a264a6d8c64d3f6f78cbd142c37bcd8e9fccee5a465471eec2 witness=0,2 q=1 event=2 output=2 state=0 reason=transition outside contract candidate=ai-09dc204d017864d5cb04911fbe7c474d480cb5ee task=fill base=R1
+event=15 actor=provider provider=test-provider-a head=R1
+request-bytes=90
+PROPOSE first 81c95770537c75ee0455acd67e49096820feccb3b6ef6fd95d041021908cc203 1 2 0 1 1 0
+response-bytes=52
+ERROR request ID already used with different payload
+event=16 actor=provider provider=test-provider-a head=R1
+request-bytes=49
+CHECK ai-09dc204d017864d5cb04911fbe7c474d480cb5ee
+response-bytes=404
+VERDICT status=invalid candidate=ai-09dc204d017864d5cb04911fbe7c474d480cb5ee
+invalid states=2 edges=6 profile=1 model=eef305925d72b936ab1a7f63afab1cc4dc9d5f8ad7416db874cd499fedd5e535 contract=df137bf1ece8d0a264a6d8c64d3f6f78cbd142c37bcd8e9fccee5a465471eec2 witness=0,2 q=1 event=2 output=2 state=0 reason=transition outside contract candidate=ai-09dc204d017864d5cb04911fbe7c474d480cb5ee task=fill base=R1
+event=17 actor=provider provider=test-provider-a head=R1
+request-bytes=91
+PROPOSE second 81c95770537c75ee0455acd67e49096820feccb3b6ef6fd95d041021908cc203 1 2 0 1 1 0
+response-bytes=324
+VERDICT status=valid candidate=ai-fd629cc75bbd30acb1b576181bf6e4c7b46c7b70
+valid states=3 edges=9 profile=1 model=4184910757d9a1de76c1e8eac592afec34fa50090fa57952571b54367d48d5b7 contract=df137bf1ece8d0a264a6d8c64d3f6f78cbd142c37bcd8e9fccee5a465471eec2 candidate=ai-fd629cc75bbd30acb1b576181bf6e4c7b46c7b70 task=fill base=R1
+event=18 actor=provider provider=test-provider-a head=R1
+request-bytes=49
+CHECK ai-6092304538f7a9223c98078ada3ac8215a19d139
+response-bytes=42
+ERROR candidate does not belong to session
+event=19 actor=owner provider=test-provider-a head=R1
+request-bytes=53
+ACCEPT ai-fd629cc75bbd30acb1b576181bf6e4c7b46c7b70 R2
+response-bytes=348
+accepted revision=R2 parent=R1 candidate=ai-fd629cc75bbd30acb1b576181bf6e4c7b46c7b70 session=alpha
+valid states=3 edges=9 profile=1 model=4184910757d9a1de76c1e8eac592afec34fa50090fa57952571b54367d48d5b7 contract=df137bf1ece8d0a264a6d8c64d3f6f78cbd142c37bcd8e9fccee5a465471eec2 candidate=ai-fd629cc75bbd30acb1b576181bf6e4c7b46c7b70 task=fill base=R1
+<work>\warehouse ai-replay alpha  [exit=0]
+replay=match session=alpha candidates=2 revisions=1
+<work>\warehouse head  [exit=1]
+error: unknown project image format
+<work>\warehouse head  [exit=1]
+error: unknown project image version

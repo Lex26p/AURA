@@ -1,0 +1,86 @@
+-- The CXX compiler identification is GNU 15.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.5.5") found components: Crypto
+-- Found Python3: /usr/bin/python3 (found version "3.14.4") found components: Interpreter
+-- Configuring done (5.5s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/sansa/.cache/aura-v15.5vfaxzvL/gcc
+[1/14] Building CXX object CMakeFiles/aura_semantics.dir/mnt/c/Projects/AURA/v1.4/value.cpp.o
+[2/14] Building CXX object CMakeFiles/aura_semantics.dir/mnt/c/Projects/AURA/v1.4/execution.cpp.o
+[3/14] Building CXX object CMakeFiles/aura_semantics.dir/mnt/c/Projects/AURA/v1.4/model.cpp.o
+/mnt/c/Projects/AURA/v1.4/model.cpp: In function ‘aura::App aura::decode(const Value&)’:
+/mnt/c/Projects/AURA/v1.4/model.cpp:67:17: warning: possibly dangling reference to a temporary [-Wdangling-reference]
+   67 |     const auto &root = expect<Object>(manifest, "manifest");
+      |                 ^~~~
+/mnt/c/Projects/AURA/v1.4/model.cpp:67:49: note: ‘const aura::Text’ {aka ‘const std::__cxx11::basic_string<char>’} temporary created here
+   67 |     const auto &root = expect<Object>(manifest, "manifest");
+      |                                                 ^~~~~~~~~~
+/mnt/c/Projects/AURA/v1.4/model.cpp:72:76: warning: possibly dangling reference to a temporary [-Wdangling-reference]
+   72 |     for (const auto &[name, def] : expect<Object>(root.at("types"), "types")) {
+      |                                                                            ^
+/mnt/c/Projects/AURA/v1.4/model.cpp:72:69: note: ‘const aura::Text’ {aka ‘const std::__cxx11::basic_string<char>’} temporary created here
+   72 |     for (const auto &[name, def] : expect<Object>(root.at("types"), "types")) {
+      |                                                                     ^~~~~~~
+/mnt/c/Projects/AURA/v1.4/model.cpp:74:77: warning: possibly dangling reference to a temporary [-Wdangling-reference]
+   74 |         for (const auto &[field, type] : expect<Object>(def, "record schema"))
+      |                                                                             ^
+/mnt/c/Projects/AURA/v1.4/model.cpp:74:62: note: ‘const aura::Text’ {aka ‘const std::__cxx11::basic_string<char>’} temporary created here
+   74 |         for (const auto &[field, type] : expect<Object>(def, "record schema"))
+      |                                                              ^~~~~~~~~~~~~~~
+/mnt/c/Projects/AURA/v1.4/model.cpp:79:84: warning: possibly dangling reference to a temporary [-Wdangling-reference]
+   79 |     for (const auto &[name, def] : expect<Object>(root.at("functions"), "functions")) {
+      |                                                                                    ^
+/mnt/c/Projects/AURA/v1.4/model.cpp:79:73: note: ‘const aura::Text’ {aka ‘const std::__cxx11::basic_string<char>’} temporary created here
+   79 |     for (const auto &[name, def] : expect<Object>(root.at("functions"), "functions")) {
+      |                                                                         ^~~~~~~~~~~
+/mnt/c/Projects/AURA/v1.4/model.cpp:80:21: warning: possibly dangling reference to a temporary [-Wdangling-reference]
+   80 |         const auto &fn = expect<Object>(def, "function");
+      |                     ^~
+/mnt/c/Projects/AURA/v1.4/model.cpp:80:46: note: ‘const aura::Text’ {aka ‘const std::__cxx11::basic_string<char>’} temporary created here
+   80 |         const auto &fn = expect<Object>(def, "function");
+      |                                              ^~~~~~~~~~
+/mnt/c/Projects/AURA/v1.4/model.cpp:84:72: warning: possibly dangling reference to a temporary [-Wdangling-reference]
+   84 |         for (const auto &param : expect<List>(fn.at("params"), "params")) {
+      |                                                                        ^
+/mnt/c/Projects/AURA/v1.4/model.cpp:84:64: note: ‘const aura::Text’ {aka ‘const std::__cxx11::basic_string<char>’} temporary created here
+   84 |         for (const auto &param : expect<List>(fn.at("params"), "params")) {
+      |                                                                ^~~~~~~~
+/mnt/c/Projects/AURA/v1.4/model.cpp:85:25: warning: possibly dangling reference to a temporary [-Wdangling-reference]
+   85 |             const auto &pair = expect<List>(param, "parameter");
+      |                         ^~~~
+/mnt/c/Projects/AURA/v1.4/model.cpp:85:52: note: ‘const aura::Text’ {aka ‘const std::__cxx11::basic_string<char>’} temporary created here
+   85 |             const auto &pair = expect<List>(param, "parameter");
+      |                                                    ^~~~~~~~~~~
+/mnt/c/Projects/AURA/v1.4/model.cpp:88:25: warning: possibly dangling reference to a temporary [-Wdangling-reference]
+   88 |             const auto &paramName = expect<Text>(pair[0], "parameter name");
+      |                         ^~~~~~~~~
+/mnt/c/Projects/AURA/v1.4/model.cpp:88:59: note: ‘const aura::Text’ {aka ‘const std::__cxx11::basic_string<char>’} temporary created here
+   88 |             const auto &paramName = expect<Text>(pair[0], "parameter name");
+      |                                                           ^~~~~~~~~~~~~~~~
+/mnt/c/Projects/AURA/v1.4/model.cpp:97:78: warning: possibly dangling reference to a temporary [-Wdangling-reference]
+   97 |     for (const auto &[name, def] : expect<Object>(root.at("events"), "events")) {
+      |                                                                              ^
+/mnt/c/Projects/AURA/v1.4/model.cpp:97:70: note: ‘const aura::Text’ {aka ‘const std::__cxx11::basic_string<char>’} temporary created here
+   97 |     for (const auto &[name, def] : expect<Object>(root.at("events"), "events")) {
+      |                                                                      ^~~~~~~~
+/mnt/c/Projects/AURA/v1.4/model.cpp:98:21: warning: possibly dangling reference to a temporary [-Wdangling-reference]
+   98 |         const auto &op = expect<Object>(def, "event");
+      |                     ^~
+/mnt/c/Projects/AURA/v1.4/model.cpp:98:46: note: ‘const aura::Text’ {aka ‘const std::__cxx11::basic_string<char>’} temporary created here
+   98 |         const auto &op = expect<Object>(def, "event");
+      |                                              ^~~~~~~
+[4/14] Building CXX object CMakeFiles/aura_semantics.dir/mnt/c/Projects/AURA/v1.4/validation.cpp.o
+[5/14] Building CXX object CMakeFiles/aura_semantics.dir/mnt/c/Projects/AURA/v1.4/run.cpp.o
+[6/14] Building CXX object CMakeFiles/aura_semantics.dir/mnt/c/Projects/AURA/v1.4/development.cpp.o
+[7/14] Linking CXX static library libaura_semantics.a
+[8/14] Building CXX object CMakeFiles/aura.dir/linux/channel.cpp.o
+[9/14] Building CXX object CMakeFiles/aura.dir/linux/main.cpp.o
+[10/14] Building CXX object CMakeFiles/aura.dir/linux/store.cpp.o
+[11/14] Building CXX object CMakeFiles/aura.dir/linux/identity.cpp.o
+[12/14] Linking CXX executable aura
+[13/14] Building CXX object CMakeFiles/aura_engine_tests.dir/mnt/c/Projects/AURA/v1.4/tests/engine.cpp.o
+[14/14] Linking CXX executable aura_engine_tests

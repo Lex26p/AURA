@@ -1,0 +1,1598 @@
+{
+  "format": "AURA22",
+  "types": {
+    "State": {
+      "prices": "Map:Int",
+      "stock": "Map:Int",
+      "orders": "Map:Entry",
+      "notices": "Map:Text"
+    },
+    "Entry": {
+      "sku": "Text",
+      "qty": "Int",
+      "total": "Int",
+      "status": "Text"
+    },
+    "Order": {
+      "id": "Text",
+      "sku": "Text",
+      "qty": "Int"
+    },
+    "Quote": {
+      "id": "Text",
+      "sku": "Text",
+      "qty": "Int",
+      "total": "Int"
+    },
+    "Payment": {
+      "order": "Text",
+      "amount": "Int"
+    },
+    "Receipt": {
+      "code": "Text",
+      "order": "Text",
+      "amount": "Int"
+    },
+    "PaymentNotice": {
+      "operation": "Text",
+      "status": "Text",
+      "request": "Payment",
+      "result": "Receipt"
+    },
+    "Note": {
+      "order": "Text",
+      "message": "Text"
+    },
+    "Decision": {
+      "charges": "List:Payment",
+      "notes": "List:Note"
+    },
+    "Delivery": {
+      "notes": "List:Note"
+    },
+    "Empty": {},
+    "Recovery": {
+      "attempt": "Int",
+      "notice": "PaymentNotice"
+    }
+  },
+  "stateType": "State",
+  "initial": {
+    "prices": {
+      "tea": 75,
+      "cup": 90,
+      "kit": 1200
+    },
+    "stock": {
+      "tea": 1,
+      "cup": 4,
+      "kit": 2
+    },
+    "orders": {},
+    "notices": {}
+  },
+  "functions": {},
+  "capabilities": {
+    "payment": {
+      "adapter": "",
+      "operation": "",
+      "request": "Payment",
+      "result": "Receipt",
+      "resultEvent": "settle",
+      "limits": {
+        "maxBytes": 4096
+      }
+    }
+  },
+  "events": {
+    "price": {
+      "input": "Order",
+      "result": "Quote"
+    },
+    "reserve": {
+      "input": "Quote",
+      "result": "Decision"
+    },
+    "settle": {
+      "input": "PaymentNotice",
+      "result": "Delivery"
+    },
+    "copyNote": {
+      "input": "Note",
+      "result": "Note"
+    },
+    "notify": {
+      "input": "Note",
+      "result": "Empty"
+    },
+    "copyId": {
+      "input": "Text",
+      "result": "Text"
+    },
+    "close": {
+      "input": "Text",
+      "result": "Empty"
+    },
+    "repair": {
+      "input": "Recovery",
+      "result": "Delivery"
+    },
+    "release": {
+      "input": "Recovery",
+      "result": "Delivery"
+    }
+  },
+  "service": {
+    "workers": 4,
+    "pending": 12,
+    "maxEvents": 3,
+    "maxTasks": 4,
+    "adapterLimits": {
+      "pay-v1": 1
+    },
+    "sharedReads": [],
+    "ingress": {
+      "order": "Order",
+      "archive": "Text"
+    },
+    "routes": {},
+    "obligations": {
+      "openRoute": "order",
+      "callRoute": "charge",
+      "release": "release",
+      "repair": "repair",
+      "stock": "stock",
+      "orders": "orders",
+      "key": "order",
+      "sku": "sku",
+      "qty": "qty",
+      "status": "status",
+      "amount": "amount",
+      "total": "total",
+      "maxAttempts": 2
+    },
+    "nonnegative": [
+      "stock"
+    ]
+  },
+  "contract": {
+    "properties": [
+      {
+        "kind": "preserves",
+        "event": "price",
+        "field": "prices"
+      }
+    ],
+    "cases": [
+      {
+        "name": "last-unit-and-receipt",
+        "steps": [
+          {
+            "event": "price",
+            "input": {
+              "id": "A",
+              "sku": "tea",
+              "qty": 1
+            },
+            "expect": {
+              "id": "A",
+              "sku": "tea",
+              "qty": 1,
+              "total": 75
+            }
+          },
+          {
+            "event": "reserve",
+            "input": {
+              "id": "A",
+              "sku": "tea",
+              "qty": 1,
+              "total": 75
+            },
+            "expect": {
+              "charges": [
+                {
+                  "order": "A",
+                  "amount": 75
+                }
+              ],
+              "notes": []
+            },
+            "state": [
+              {
+                "path": [
+                  "stock",
+                  "tea"
+                ],
+                "equals": 0
+              },
+              {
+                "path": [
+                  "orders",
+                  "A"
+                ],
+                "equals": {
+                  "sku": "tea",
+                  "qty": 1,
+                  "total": 75,
+                  "status": "reserved"
+                }
+              }
+            ]
+          },
+          {
+            "event": "reserve",
+            "input": {
+              "id": "B",
+              "sku": "tea",
+              "qty": 1,
+              "total": 75
+            },
+            "expect": {
+              "charges": [],
+              "notes": [
+                {
+                  "order": "B",
+                  "message": "sold-out"
+                }
+              ]
+            },
+            "state": [
+              {
+                "path": [
+                  "stock",
+                  "tea"
+                ],
+                "equals": 0
+              },
+              {
+                "path": [
+                  "orders",
+                  "B"
+                ],
+                "equals": {
+                  "sku": "tea",
+                  "qty": 1,
+                  "total": 75,
+                  "status": "sold-out"
+                }
+              }
+            ]
+          },
+          {
+            "event": "reserve",
+            "input": {
+              "id": "A",
+              "sku": "tea",
+              "qty": 1,
+              "total": 75
+            },
+            "expect": {
+              "charges": [],
+              "notes": []
+            },
+            "state": [
+              {
+                "path": [
+                  "stock",
+                  "tea"
+                ],
+                "equals": 0
+              }
+            ]
+          },
+          {
+            "event": "settle",
+            "input": {
+              "operation": "unit-id",
+              "status": "success",
+              "request": {
+                "order": "A",
+                "amount": 75
+              },
+              "result": {
+                "code": "ok",
+                "order": "A",
+                "amount": 75
+              }
+            },
+            "expect": {
+              "notes": [
+                {
+                  "order": "A",
+                  "message": "paid"
+                }
+              ]
+            },
+            "state": [
+              {
+                "path": [
+                  "orders",
+                  "A",
+                  "status"
+                ],
+                "equals": "paid"
+              },
+              {
+                "path": [
+                  "stock",
+                  "tea"
+                ],
+                "equals": 0
+              }
+            ]
+          },
+          {
+            "event": "notify",
+            "input": {
+              "order": "A",
+              "message": "paid"
+            },
+            "expect": {},
+            "state": [
+              {
+                "path": [
+                  "notices",
+                  "A"
+                ],
+                "equals": "paid"
+              }
+            ]
+          },
+          {
+            "event": "close",
+            "input": "A",
+            "expect": {},
+            "state": [
+              {
+                "path": [
+                  "orders"
+                ],
+                "equals": {
+                  "B": {
+                    "sku": "tea",
+                    "qty": 1,
+                    "total": 75,
+                    "status": "sold-out"
+                  }
+                }
+              },
+              {
+                "path": [
+                  "notices"
+                ],
+                "equals": {}
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "unknown-holds-stock",
+        "steps": [
+          {
+            "event": "reserve",
+            "input": {
+              "id": "C",
+              "sku": "cup",
+              "qty": 2,
+              "total": 180
+            },
+            "expect": {
+              "charges": [
+                {
+                  "order": "C",
+                  "amount": 180
+                }
+              ],
+              "notes": []
+            },
+            "state": [
+              {
+                "path": [
+                  "stock",
+                  "cup"
+                ],
+                "equals": 2
+              }
+            ]
+          },
+          {
+            "event": "settle",
+            "input": {
+              "operation": "unit-id",
+              "status": "unknown",
+              "request": {
+                "order": "C",
+                "amount": 180
+              },
+              "result": {
+                "code": "unknown",
+                "order": "",
+                "amount": 0
+              }
+            },
+            "expect": {
+              "notes": [
+                {
+                  "order": "C",
+                  "message": "review"
+                }
+              ]
+            },
+            "state": [
+              {
+                "path": [
+                  "orders",
+                  "C",
+                  "status"
+                ],
+                "equals": "review"
+              },
+              {
+                "path": [
+                  "stock",
+                  "cup"
+                ],
+                "equals": 2
+              }
+            ]
+          },
+          {
+            "event": "close",
+            "input": "C",
+            "expect": {},
+            "state": [
+              {
+                "path": [
+                  "orders",
+                  "C",
+                  "status"
+                ],
+                "equals": "review"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "invalid-order",
+        "steps": [
+          {
+            "event": "price",
+            "input": {
+              "id": "X",
+              "sku": "cup",
+              "qty": 0
+            },
+            "error": "reject:quantity"
+          }
+        ]
+      },
+      {
+        "name": "refused-releases-each-unit-once",
+        "steps": [
+          {
+            "event": "reserve",
+            "input": {
+              "id": "X",
+              "sku": "kit",
+              "qty": 2,
+              "total": 2400
+            },
+            "expect": {
+              "charges": [
+                {
+                  "order": "X",
+                  "amount": 2400
+                }
+              ],
+              "notes": []
+            },
+            "state": [
+              {
+                "path": [
+                  "stock",
+                  "kit"
+                ],
+                "equals": 0
+              },
+              {
+                "path": [
+                  "orders",
+                  "X",
+                  "status"
+                ],
+                "equals": "reserved"
+              }
+            ]
+          },
+          {
+            "event": "release",
+            "input": {
+              "attempt": 1,
+              "notice": {
+                "operation": "unit-id",
+                "request": {
+                  "order": "X",
+                  "amount": 2400
+                },
+                "status": "refused",
+                "result": {
+                  "code": "declined",
+                  "order": "",
+                  "amount": 0
+                }
+              }
+            },
+            "expect": {
+              "notes": [
+                {
+                  "order": "X",
+                  "message": "declined"
+                }
+              ]
+            },
+            "state": [
+              {
+                "path": [
+                  "stock",
+                  "kit"
+                ],
+                "equals": 2
+              },
+              {
+                "path": [
+                  "orders",
+                  "X",
+                  "status"
+                ],
+                "equals": "declined"
+              }
+            ]
+          },
+          {
+            "event": "release",
+            "input": {
+              "attempt": 2,
+              "notice": {
+                "operation": "unit-id",
+                "request": {
+                  "order": "X",
+                  "amount": 2400
+                },
+                "status": "refused",
+                "result": {
+                  "code": "declined",
+                  "order": "",
+                  "amount": 0
+                }
+              }
+            },
+            "expect": {
+              "notes": []
+            },
+            "state": [
+              {
+                "path": [
+                  "stock",
+                  "kit"
+                ],
+                "equals": 2
+              },
+              {
+                "path": [
+                  "orders",
+                  "X",
+                  "status"
+                ],
+                "equals": "declined"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "cancelled-releases-each-unit-once",
+        "steps": [
+          {
+            "event": "reserve",
+            "input": {
+              "id": "Y",
+              "sku": "kit",
+              "qty": 2,
+              "total": 2400
+            },
+            "expect": {
+              "charges": [
+                {
+                  "order": "Y",
+                  "amount": 2400
+                }
+              ],
+              "notes": []
+            },
+            "state": [
+              {
+                "path": [
+                  "stock",
+                  "kit"
+                ],
+                "equals": 0
+              },
+              {
+                "path": [
+                  "orders",
+                  "Y",
+                  "status"
+                ],
+                "equals": "reserved"
+              }
+            ]
+          },
+          {
+            "event": "release",
+            "input": {
+              "attempt": 1,
+              "notice": {
+                "operation": "unit-id",
+                "request": {
+                  "order": "Y",
+                  "amount": 2400
+                },
+                "status": "cancelled",
+                "result": {
+                  "code": "cancelled",
+                  "order": "",
+                  "amount": 0
+                }
+              }
+            },
+            "expect": {
+              "notes": [
+                {
+                  "order": "Y",
+                  "message": "cancelled"
+                }
+              ]
+            },
+            "state": [
+              {
+                "path": [
+                  "stock",
+                  "kit"
+                ],
+                "equals": 2
+              },
+              {
+                "path": [
+                  "orders",
+                  "Y",
+                  "status"
+                ],
+                "equals": "cancelled"
+              }
+            ]
+          },
+          {
+            "event": "release",
+            "input": {
+              "attempt": 2,
+              "notice": {
+                "operation": "unit-id",
+                "request": {
+                  "order": "Y",
+                  "amount": 2400
+                },
+                "status": "cancelled",
+                "result": {
+                  "code": "cancelled",
+                  "order": "",
+                  "amount": 0
+                }
+              }
+            },
+            "expect": {
+              "notes": []
+            },
+            "state": [
+              {
+                "path": [
+                  "stock",
+                  "kit"
+                ],
+                "equals": 2
+              },
+              {
+                "path": [
+                  "orders",
+                  "Y",
+                  "status"
+                ],
+                "equals": "cancelled"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "revoked-releases-each-unit-once",
+        "steps": [
+          {
+            "event": "reserve",
+            "input": {
+              "id": "Z",
+              "sku": "kit",
+              "qty": 2,
+              "total": 2400
+            },
+            "expect": {
+              "charges": [
+                {
+                  "order": "Z",
+                  "amount": 2400
+                }
+              ],
+              "notes": []
+            },
+            "state": [
+              {
+                "path": [
+                  "stock",
+                  "kit"
+                ],
+                "equals": 0
+              },
+              {
+                "path": [
+                  "orders",
+                  "Z",
+                  "status"
+                ],
+                "equals": "reserved"
+              }
+            ]
+          },
+          {
+            "event": "release",
+            "input": {
+              "attempt": 1,
+              "notice": {
+                "operation": "unit-id",
+                "request": {
+                  "order": "Z",
+                  "amount": 2400
+                },
+                "status": "revoked",
+                "result": {
+                  "code": "revoked",
+                  "order": "",
+                  "amount": 0
+                }
+              }
+            },
+            "expect": {
+              "notes": [
+                {
+                  "order": "Z",
+                  "message": "cancelled"
+                }
+              ]
+            },
+            "state": [
+              {
+                "path": [
+                  "stock",
+                  "kit"
+                ],
+                "equals": 2
+              },
+              {
+                "path": [
+                  "orders",
+                  "Z",
+                  "status"
+                ],
+                "equals": "cancelled"
+              }
+            ]
+          },
+          {
+            "event": "release",
+            "input": {
+              "attempt": 2,
+              "notice": {
+                "operation": "unit-id",
+                "request": {
+                  "order": "Z",
+                  "amount": 2400
+                },
+                "status": "revoked",
+                "result": {
+                  "code": "revoked",
+                  "order": "",
+                  "amount": 0
+                }
+              }
+            },
+            "expect": {
+              "notes": []
+            },
+            "state": [
+              {
+                "path": [
+                  "stock",
+                  "kit"
+                ],
+                "equals": 2
+              },
+              {
+                "path": [
+                  "orders",
+                  "Z",
+                  "status"
+                ],
+                "equals": "cancelled"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "unknown-prevents-compensation",
+        "steps": [
+          {
+            "event": "reserve",
+            "input": {
+              "id": "partial",
+              "sku": "tea",
+              "qty": 1,
+              "total": 75
+            },
+            "expect": {
+              "charges": [
+                {
+                  "order": "partial",
+                  "amount": 75
+                }
+              ],
+              "notes": []
+            },
+            "state": [
+              {
+                "path": [
+                  "stock",
+                  "tea"
+                ],
+                "equals": 0
+              },
+              {
+                "path": [
+                  "orders",
+                  "partial",
+                  "status"
+                ],
+                "equals": "reserved"
+              }
+            ]
+          },
+          {
+            "event": "release",
+            "input": {
+              "attempt": 1,
+              "notice": {
+                "operation": "unit-id",
+                "request": {
+                  "order": "partial",
+                  "amount": 75
+                },
+                "status": "unknown",
+                "result": {
+                  "code": "unknown",
+                  "order": "",
+                  "amount": 0
+                }
+              }
+            },
+            "expect": {
+              "notes": []
+            },
+            "state": [
+              {
+                "path": [
+                  "stock",
+                  "tea"
+                ],
+                "equals": 0
+              },
+              {
+                "path": [
+                  "orders",
+                  "partial",
+                  "status"
+                ],
+                "equals": "reserved"
+              }
+            ]
+          },
+          {
+            "event": "settle",
+            "input": {
+              "operation": "unit-id",
+              "request": {
+                "order": "partial",
+                "amount": 75
+              },
+              "status": "unknown",
+              "result": {
+                "code": "unknown",
+                "order": "",
+                "amount": 0
+              }
+            },
+            "expect": {
+              "notes": [
+                {
+                  "order": "partial",
+                  "message": "review"
+                }
+              ]
+            },
+            "state": [
+              {
+                "path": [
+                  "stock",
+                  "tea"
+                ],
+                "equals": 0
+              },
+              {
+                "path": [
+                  "orders",
+                  "partial",
+                  "status"
+                ],
+                "equals": "review"
+              }
+            ]
+          },
+          {
+            "event": "release",
+            "input": {
+              "attempt": 2,
+              "notice": {
+                "operation": "unit-id",
+                "request": {
+                  "order": "partial",
+                  "amount": 75
+                },
+                "status": "unknown",
+                "result": {
+                  "code": "unknown",
+                  "order": "",
+                  "amount": 0
+                }
+              }
+            },
+            "expect": {
+              "notes": []
+            },
+            "state": [
+              {
+                "path": [
+                  "stock",
+                  "tea"
+                ],
+                "equals": 0
+              },
+              {
+                "path": [
+                  "orders",
+                  "partial",
+                  "status"
+                ],
+                "equals": "review"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "repair-preserves-captured-units",
+        "steps": [
+          {
+            "event": "reserve",
+            "input": {
+              "id": "receipt-only",
+              "sku": "cup",
+              "qty": 2,
+              "total": 180
+            },
+            "expect": {
+              "charges": [
+                {
+                  "order": "receipt-only",
+                  "amount": 180
+                }
+              ],
+              "notes": []
+            },
+            "state": [
+              {
+                "path": [
+                  "stock",
+                  "cup"
+                ],
+                "equals": 2
+              },
+              {
+                "path": [
+                  "orders",
+                  "receipt-only",
+                  "status"
+                ],
+                "equals": "reserved"
+              }
+            ]
+          },
+          {
+            "event": "repair",
+            "input": {
+              "attempt": 1,
+              "notice": {
+                "operation": "unit-id",
+                "request": {
+                  "order": "receipt-only",
+                  "amount": 180
+                },
+                "status": "success",
+                "result": {
+                  "code": "ok",
+                  "order": "receipt-only",
+                  "amount": 90
+                }
+              }
+            },
+            "error": "reject:receipt-mismatch"
+          },
+          {
+            "event": "repair",
+            "input": {
+              "attempt": 1,
+              "notice": {
+                "operation": "unit-id",
+                "request": {
+                  "order": "receipt-only",
+                  "amount": 180
+                },
+                "status": "success",
+                "result": {
+                  "code": "ok",
+                  "order": "receipt-only",
+                  "amount": 180
+                }
+              }
+            },
+            "expect": {
+              "notes": [
+                {
+                  "order": "receipt-only",
+                  "message": "paid"
+                }
+              ]
+            },
+            "state": [
+              {
+                "path": [
+                  "stock",
+                  "cup"
+                ],
+                "equals": 2
+              },
+              {
+                "path": [
+                  "orders",
+                  "receipt-only",
+                  "status"
+                ],
+                "equals": "paid"
+              }
+            ]
+          },
+          {
+            "event": "repair",
+            "input": {
+              "attempt": 2,
+              "notice": {
+                "operation": "unit-id",
+                "request": {
+                  "order": "receipt-only",
+                  "amount": 180
+                },
+                "status": "success",
+                "result": {
+                  "code": "ok",
+                  "order": "receipt-only",
+                  "amount": 180
+                }
+              }
+            },
+            "expect": {
+              "notes": []
+            },
+            "state": [
+              {
+                "path": [
+                  "stock",
+                  "cup"
+                ],
+                "equals": 2
+              },
+              {
+                "path": [
+                  "orders",
+                  "receipt-only",
+                  "status"
+                ],
+                "equals": "paid"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "refusal-must-use-linked-release",
+        "steps": [
+          {
+            "event": "reserve",
+            "input": {
+              "id": "no-release-from-settle",
+              "sku": "kit",
+              "qty": 1,
+              "total": 1200
+            },
+            "expect": {
+              "charges": [
+                {
+                  "order": "no-release-from-settle",
+                  "amount": 1200
+                }
+              ],
+              "notes": []
+            },
+            "state": [
+              {
+                "path": [
+                  "stock",
+                  "kit"
+                ],
+                "equals": 1
+              },
+              {
+                "path": [
+                  "orders",
+                  "no-release-from-settle",
+                  "status"
+                ],
+                "equals": "reserved"
+              }
+            ]
+          },
+          {
+            "event": "settle",
+            "input": {
+              "operation": "unit-id",
+              "request": {
+                "order": "no-release-from-settle",
+                "amount": 1200
+              },
+              "status": "refused",
+              "result": {
+                "code": "declined",
+                "order": "",
+                "amount": 0
+              }
+            },
+            "expect": {
+              "notes": []
+            },
+            "state": [
+              {
+                "path": [
+                  "stock",
+                  "kit"
+                ],
+                "equals": 1
+              },
+              {
+                "path": [
+                  "orders",
+                  "no-release-from-settle",
+                  "status"
+                ],
+                "equals": "reserved"
+              }
+            ]
+          },
+          {
+            "event": "release",
+            "input": {
+              "attempt": 1,
+              "notice": {
+                "operation": "unit-id",
+                "request": {
+                  "order": "no-release-from-settle",
+                  "amount": 1200
+                },
+                "status": "refused",
+                "result": {
+                  "code": "declined",
+                  "order": "",
+                  "amount": 0
+                }
+              }
+            },
+            "expect": {
+              "notes": [
+                {
+                  "order": "no-release-from-settle",
+                  "message": "declined"
+                }
+              ]
+            },
+            "state": [
+              {
+                "path": [
+                  "stock",
+                  "kit"
+                ],
+                "equals": 2
+              },
+              {
+                "path": [
+                  "orders",
+                  "no-release-from-settle",
+                  "status"
+                ],
+                "equals": "declined"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "ordinary-id-publish-fault",
+        "steps": [
+          {
+            "event": "reserve",
+            "input": {
+              "id": "publish-fault",
+              "sku": "cup",
+              "qty": 1,
+              "total": 90
+            },
+            "expect": {
+              "charges": [
+                {
+                  "order": "publish-fault",
+                  "amount": 90
+                }
+              ],
+              "notes": []
+            },
+            "state": [
+              {
+                "path": [
+                  "stock",
+                  "cup"
+                ],
+                "equals": 3
+              },
+              {
+                "path": [
+                  "orders",
+                  "publish-fault",
+                  "status"
+                ],
+                "equals": "reserved"
+              }
+            ]
+          },
+          {
+            "event": "settle",
+            "input": {
+              "operation": "unit-id",
+              "request": {
+                "order": "publish-fault",
+                "amount": 90
+              },
+              "status": "success",
+              "result": {
+                "code": "ok",
+                "order": "publish-fault",
+                "amount": 90
+              }
+            },
+            "expect": {
+              "notes": [
+                {
+                  "order": "publish-fault",
+                  "message": "paid"
+                }
+              ]
+            },
+            "state": [
+              {
+                "path": [
+                  "stock",
+                  "cup"
+                ],
+                "equals": 3
+              },
+              {
+                "path": [
+                  "orders",
+                  "publish-fault",
+                  "status"
+                ],
+                "equals": "paid"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "ordinary-id-release-fault",
+        "steps": [
+          {
+            "event": "reserve",
+            "input": {
+              "id": "release-fault",
+              "sku": "kit",
+              "qty": 1,
+              "total": 1200
+            },
+            "expect": {
+              "charges": [
+                {
+                  "order": "release-fault",
+                  "amount": 1200
+                }
+              ],
+              "notes": []
+            },
+            "state": [
+              {
+                "path": [
+                  "stock",
+                  "kit"
+                ],
+                "equals": 1
+              },
+              {
+                "path": [
+                  "orders",
+                  "release-fault",
+                  "status"
+                ],
+                "equals": "reserved"
+              }
+            ]
+          },
+          {
+            "event": "release",
+            "input": {
+              "attempt": 1,
+              "notice": {
+                "operation": "unit-id",
+                "request": {
+                  "order": "release-fault",
+                  "amount": 1200
+                },
+                "status": "refused",
+                "result": {
+                  "code": "declined",
+                  "order": "",
+                  "amount": 0
+                }
+              }
+            },
+            "expect": {
+              "notes": [
+                {
+                  "order": "release-fault",
+                  "message": "declined"
+                }
+              ]
+            },
+            "state": [
+              {
+                "path": [
+                  "stock",
+                  "kit"
+                ],
+                "equals": 2
+              },
+              {
+                "path": [
+                  "orders",
+                  "release-fault",
+                  "status"
+                ],
+                "equals": "declined"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "ordinary-id-release-always-fault",
+        "steps": [
+          {
+            "event": "reserve",
+            "input": {
+              "id": "release-always-fault",
+              "sku": "kit",
+              "qty": 1,
+              "total": 1200
+            },
+            "expect": {
+              "charges": [
+                {
+                  "order": "release-always-fault",
+                  "amount": 1200
+                }
+              ],
+              "notes": []
+            },
+            "state": [
+              {
+                "path": [
+                  "stock",
+                  "kit"
+                ],
+                "equals": 1
+              },
+              {
+                "path": [
+                  "orders",
+                  "release-always-fault",
+                  "status"
+                ],
+                "equals": "reserved"
+              }
+            ]
+          },
+          {
+            "event": "release",
+            "input": {
+              "attempt": 1,
+              "notice": {
+                "operation": "unit-id",
+                "request": {
+                  "order": "release-always-fault",
+                  "amount": 1200
+                },
+                "status": "refused",
+                "result": {
+                  "code": "declined",
+                  "order": "",
+                  "amount": 0
+                }
+              }
+            },
+            "expect": {
+              "notes": [
+                {
+                  "order": "release-always-fault",
+                  "message": "declined"
+                }
+              ]
+            },
+            "state": [
+              {
+                "path": [
+                  "stock",
+                  "kit"
+                ],
+                "equals": 2
+              },
+              {
+                "path": [
+                  "orders",
+                  "release-always-fault",
+                  "status"
+                ],
+                "equals": "declined"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "ordinary-id-release-unknown",
+        "steps": [
+          {
+            "event": "reserve",
+            "input": {
+              "id": "release-unknown",
+              "sku": "kit",
+              "qty": 1,
+              "total": 1200
+            },
+            "expect": {
+              "charges": [
+                {
+                  "order": "release-unknown",
+                  "amount": 1200
+                }
+              ],
+              "notes": []
+            },
+            "state": [
+              {
+                "path": [
+                  "stock",
+                  "kit"
+                ],
+                "equals": 1
+              },
+              {
+                "path": [
+                  "orders",
+                  "release-unknown",
+                  "status"
+                ],
+                "equals": "reserved"
+              }
+            ]
+          },
+          {
+            "event": "release",
+            "input": {
+              "attempt": 1,
+              "notice": {
+                "operation": "unit-id",
+                "request": {
+                  "order": "release-unknown",
+                  "amount": 1200
+                },
+                "status": "refused",
+                "result": {
+                  "code": "declined",
+                  "order": "",
+                  "amount": 0
+                }
+              }
+            },
+            "expect": {
+              "notes": [
+                {
+                  "order": "release-unknown",
+                  "message": "declined"
+                }
+              ]
+            },
+            "state": [
+              {
+                "path": [
+                  "stock",
+                  "kit"
+                ],
+                "equals": 2
+              },
+              {
+                "path": [
+                  "orders",
+                  "release-unknown",
+                  "status"
+                ],
+                "equals": "declined"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

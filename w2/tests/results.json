@@ -1,0 +1,5294 @@
+{
+  "status": "Accepted",
+  "platform": "Linux-6.18.40.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "python": "3.14.4",
+  "distro": "Ubuntu 26.04.1 LTS",
+  "counts": {
+    "Accepted": 104
+  },
+  "elapsedSeconds": 60.653,
+  "criteria": [
+    {
+      "id": 1,
+      "criterion": "Core0 type resolution",
+      "status": "Accepted",
+      "cases": [
+        "example-branch",
+        "example-ownership",
+        "example-borrows",
+        "example-fields",
+        "example-bounds",
+        "example-relay",
+        "example-reborrow-call",
+        "example-enum",
+        "example-numeric",
+        "example-ports",
+        "registered-op-coverage",
+        "unknown-nominal-type"
+      ]
+    },
+    {
+      "id": 2,
+      "criterion": "Stable nominal identity",
+      "status": "Accepted",
+      "cases": [
+        "nominal-same-layout-invalid-argument"
+      ]
+    },
+    {
+      "id": 3,
+      "criterion": "All registered operations are typed",
+      "status": "Accepted",
+      "cases": [
+        "registered-op-coverage"
+      ]
+    },
+    {
+      "id": 4,
+      "criterion": "Invalid types rejected",
+      "status": "Accepted",
+      "cases": [
+        "type-mismatch-numeric-width",
+        "invalid-conversion",
+        "nominal-same-layout-invalid-argument",
+        "incorrect-record-field-type",
+        "incorrect-array-element",
+        "invalid-return",
+        "unknown-nominal-type",
+        "ambiguous-unannotated-literal",
+        "unresolved-result-form",
+        "bad-condition",
+        "edge-operand-type",
+        "invalid-lifetime-escaping-ref"
+      ]
+    },
+    {
+      "id": 5,
+      "criterion": "Arguments and returns",
+      "status": "Accepted",
+      "cases": [
+        "generated-programs",
+        "accepted-W0-programs",
+        "nominal-same-layout-invalid-argument",
+        "invalid-return",
+        "indirect-call-outside-Core0"
+      ]
+    },
+    {
+      "id": 6,
+      "criterion": "Checked arithmetic",
+      "status": "Accepted",
+      "cases": [
+        "piecewise-and-boundaries"
+      ]
+    },
+    {
+      "id": 7,
+      "criterion": "First failure",
+      "status": "Accepted",
+      "cases": [
+        "piecewise-and-boundaries"
+      ]
+    },
+    {
+      "id": 8,
+      "criterion": "Ownership across reachable paths",
+      "status": "Accepted",
+      "cases": [
+        "array-success-initializes-element",
+        "array-bounds-leaves-element-uninitialized",
+        "multiple-shared-loans-and-reborrow",
+        "loan-loop",
+        "several-exits",
+        "local-loan-scope-exit",
+        "unreachable-initialization",
+        "one-branch-initialization",
+        "partial-record-initialization",
+        "use-after-move",
+        "double-move",
+        "move-one-branch",
+        "move-in-loop",
+        "read-write-conflict",
+        "two-write-conflict",
+        "premature-parent-end",
+        "owner-write-during-loan",
+        "move-while-borrowed",
+        "expired-reference",
+        "loan-backedge",
+        "loan-on-one-path",
+        "one-invalid-exit"
+      ]
+    },
+    {
+      "id": 9,
+      "criterion": "Borrows across reachable paths",
+      "status": "Accepted",
+      "cases": [
+        "store-only-callee-on-uninitialized-local",
+        "borrow-read-precondition-on-initialized-field",
+        "borrow-read-precondition-on-fresh-local",
+        "duplicate-write-capabilities-on-edge",
+        "expired-alias-after-reborrow",
+        "different-reads-after-write",
+        "multiple-shared-loans-and-reborrow",
+        "loan-loop",
+        "several-exits",
+        "local-loan-scope-exit",
+        "read-write-conflict",
+        "two-write-conflict",
+        "premature-parent-end",
+        "owner-write-during-loan",
+        "move-while-borrowed",
+        "expired-reference",
+        "loan-backedge",
+        "loan-on-one-path",
+        "one-invalid-exit",
+        "invalid-lifetime-escaping-ref"
+      ]
+    },
+    {
+      "id": 10,
+      "criterion": "Definite initialization",
+      "status": "Accepted",
+      "cases": [
+        "store-only-callee-on-uninitialized-local",
+        "borrow-read-precondition-on-initialized-field",
+        "borrow-read-precondition-on-fresh-local",
+        "write-upper-bound-does-not-prove-initialization",
+        "array-success-initializes-element",
+        "array-bounds-leaves-element-uninitialized",
+        "zero-iteration-loop-uninitialized",
+        "unreachable-block",
+        "unreachable-initialization",
+        "one-branch-initialization",
+        "partial-record-initialization",
+        "uninitialized-read"
+      ]
+    },
+    {
+      "id": 11,
+      "criterion": "Call effect propagation",
+      "status": "Accepted",
+      "cases": [
+        "locked-external-project-after-head-change",
+        "accepted-W0-programs",
+        "effect-and-call-facts",
+        "missing-read",
+        "missing-write",
+        "missing-transitive-write",
+        "recursion-outside-Core0",
+        "mutual-recursion-outside-Core0",
+        "indirect-call-outside-Core0"
+      ]
+    },
+    {
+      "id": 12,
+      "criterion": "Read and Write rights and effects",
+      "status": "Accepted",
+      "cases": [
+        "store-only-callee-on-uninitialized-local",
+        "borrow-read-precondition-on-initialized-field",
+        "write-upper-bound-does-not-prove-initialization",
+        "different-reads-after-write",
+        "effect-and-call-facts",
+        "missing-read",
+        "missing-write",
+        "missing-transitive-write"
+      ]
+    },
+    {
+      "id": 13,
+      "criterion": "Effect contract conformance",
+      "status": "Accepted",
+      "cases": [
+        "effect-and-call-facts",
+        "missing-read",
+        "missing-write",
+        "missing-transitive-write",
+        "missing-external-effect"
+      ]
+    },
+    {
+      "id": 14,
+      "criterion": "Control flow",
+      "status": "Accepted",
+      "cases": [
+        "duplicate-write-capabilities-on-edge",
+        "stack-path-exact-limit",
+        "stack-path-over-limit",
+        "array-success-initializes-element",
+        "array-bounds-leaves-element-uninitialized",
+        "zero-iteration-loop-uninitialized",
+        "tamper-proof-edge",
+        "tamper-proof-state-value",
+        "tamper-proof-missing-incoming",
+        "tamper-proof-state-chain",
+        "generated-programs",
+        "multiple-shared-loans-and-reborrow",
+        "loan-loop",
+        "several-exits",
+        "local-loan-scope-exit",
+        "zero-or-more-iterations",
+        "unreachable-block",
+        "unreachable-initialization",
+        "bad-condition",
+        "edge-operand-type",
+        "missing-target",
+        "non-dominating-value",
+        "one-branch-initialization",
+        "use-after-move",
+        "double-move",
+        "move-one-branch",
+        "move-in-loop",
+        "read-write-conflict",
+        "two-write-conflict",
+        "premature-parent-end",
+        "owner-write-during-loan",
+        "move-while-borrowed",
+        "expired-reference",
+        "loan-backedge",
+        "loan-on-one-path",
+        "analysis-budget",
+        "validator-out-of-budget",
+        "growing-functions-and-blocks"
+      ]
+    },
+    {
+      "id": 15,
+      "criterion": "Automatic SIR construction",
+      "status": "Accepted",
+      "cases": [
+        "example-branch",
+        "example-ownership",
+        "example-borrows",
+        "example-fields",
+        "example-bounds",
+        "example-relay",
+        "example-reborrow-call",
+        "example-enum",
+        "example-numeric",
+        "example-ports",
+        "generated-programs",
+        "accepted-W0-programs",
+        "CLI-and-separate-processes",
+        "growing-functions-and-blocks"
+      ]
+    },
+    {
+      "id": 16,
+      "criterion": "SIR semantic facts",
+      "status": "Accepted",
+      "cases": [
+        "store-only-callee-on-uninitialized-local",
+        "borrow-read-precondition-on-initialized-field",
+        "stack-path-exact-limit",
+        "stack-path-over-limit",
+        "different-reads-after-write",
+        "tamper-proof-edge",
+        "tamper-proof-state-value",
+        "tamper-proof-missing-incoming",
+        "tamper-proof-state-chain",
+        "example-branch",
+        "example-ownership",
+        "example-borrows",
+        "example-fields",
+        "example-bounds",
+        "example-relay",
+        "example-reborrow-call",
+        "example-enum",
+        "example-numeric",
+        "example-ports",
+        "registered-op-coverage",
+        "effect-and-call-facts",
+        "immutable-handoff",
+        "tamper-operand",
+        "tamper-value-type",
+        "tamper-args",
+        "tamper-effects",
+        "tamper-summary",
+        "tamper-memory",
+        "tamper-borrow",
+        "tamper-errors",
+        "tamper-flow",
+        "tamper-callee",
+        "tamper-contract",
+        "tamper-unsupported",
+        "tamper-hash",
+        "tamper-origin",
+        "tamper-index",
+        "tamper-root",
+        "tamper-revision",
+        "tamper-duplicate",
+        "tamper-terminator"
+      ]
+    },
+    {
+      "id": 17,
+      "criterion": "Independent SIR validation",
+      "status": "Accepted",
+      "cases": [
+        "locked-external-project-after-head-change",
+        "rehashed-artifact-and-forged-W1-handle",
+        "tamper-proof-edge",
+        "tamper-proof-state-value",
+        "tamper-proof-missing-incoming",
+        "tamper-proof-state-chain",
+        "CLI-rejection-and-unknown-exit-codes",
+        "immutable-handoff",
+        "tamper-operand",
+        "tamper-value-type",
+        "tamper-args",
+        "tamper-effects",
+        "tamper-summary",
+        "tamper-memory",
+        "tamper-borrow",
+        "tamper-errors",
+        "tamper-flow",
+        "tamper-callee",
+        "tamper-contract",
+        "tamper-unsupported",
+        "tamper-hash",
+        "tamper-origin",
+        "tamper-index",
+        "tamper-root",
+        "tamper-revision",
+        "tamper-duplicate",
+        "tamper-terminator",
+        "absent-source-evidence",
+        "validator-out-of-budget",
+        "CLI-and-separate-processes"
+      ]
+    },
+    {
+      "id": 18,
+      "criterion": "Source provenance",
+      "status": "Accepted",
+      "cases": [
+        "locked-external-project-after-head-change",
+        "rehashed-artifact-and-forged-W1-handle",
+        "example-branch",
+        "example-ownership",
+        "example-borrows",
+        "example-fields",
+        "example-bounds",
+        "example-relay",
+        "example-reborrow-call",
+        "example-enum",
+        "example-numeric",
+        "example-ports",
+        "tamper-operand",
+        "tamper-value-type",
+        "tamper-args",
+        "tamper-effects",
+        "tamper-summary",
+        "tamper-memory",
+        "tamper-borrow",
+        "tamper-errors",
+        "tamper-flow",
+        "tamper-callee",
+        "tamper-contract",
+        "tamper-unsupported",
+        "tamper-hash",
+        "tamper-origin",
+        "tamper-index",
+        "tamper-root",
+        "tamper-revision",
+        "tamper-duplicate",
+        "tamper-terminator"
+      ]
+    },
+    {
+      "id": 19,
+      "criterion": "Determinism",
+      "status": "Accepted",
+      "cases": [
+        "CLI-rejection-and-unknown-exit-codes",
+        "CLI-and-separate-processes"
+      ]
+    },
+    {
+      "id": 20,
+      "criterion": "All positive cases",
+      "status": "Accepted",
+      "cases": [
+        "store-only-callee-on-uninitialized-local",
+        "borrow-read-precondition-on-initialized-field",
+        "stack-path-exact-limit",
+        "array-success-initializes-element",
+        "different-reads-after-write",
+        "locked-external-project-after-head-change",
+        "example-branch",
+        "example-ownership",
+        "example-borrows",
+        "example-fields",
+        "example-bounds",
+        "example-relay",
+        "example-reborrow-call",
+        "example-enum",
+        "example-numeric",
+        "example-ports",
+        "registered-op-coverage",
+        "generated-programs",
+        "accepted-W0-programs",
+        "effect-and-call-facts",
+        "piecewise-and-boundaries",
+        "immutable-handoff",
+        "multiple-shared-loans-and-reborrow",
+        "loan-loop",
+        "several-exits",
+        "local-loan-scope-exit",
+        "zero-or-more-iterations",
+        "unreachable-block",
+        "CLI-and-separate-processes",
+        "growing-functions-and-blocks"
+      ]
+    },
+    {
+      "id": 21,
+      "criterion": "All negative cases",
+      "status": "Accepted",
+      "cases": [
+        "borrow-read-precondition-on-fresh-local",
+        "write-upper-bound-does-not-prove-initialization",
+        "duplicate-write-capabilities-on-edge",
+        "stack-path-over-limit",
+        "array-bounds-leaves-element-uninitialized",
+        "expired-alias-after-reborrow",
+        "zero-iteration-loop-uninitialized",
+        "rehashed-artifact-and-forged-W1-handle",
+        "tamper-proof-edge",
+        "tamper-proof-state-value",
+        "tamper-proof-missing-incoming",
+        "tamper-proof-state-chain",
+        "CLI-rejection-and-unknown-exit-codes",
+        "unreachable-initialization",
+        "type-mismatch-numeric-width",
+        "invalid-conversion",
+        "nominal-same-layout-invalid-argument",
+        "incorrect-record-field-type",
+        "incorrect-array-element",
+        "invalid-return",
+        "unknown-nominal-type",
+        "ambiguous-unannotated-literal",
+        "unresolved-result-form",
+        "bad-condition",
+        "edge-operand-type",
+        "missing-target",
+        "non-dominating-value",
+        "one-branch-initialization",
+        "partial-record-initialization",
+        "uninitialized-read",
+        "use-after-move",
+        "double-move",
+        "move-one-branch",
+        "move-in-loop",
+        "read-write-conflict",
+        "two-write-conflict",
+        "premature-parent-end",
+        "owner-write-during-loan",
+        "move-while-borrowed",
+        "expired-reference",
+        "loan-backedge",
+        "loan-on-one-path",
+        "one-invalid-exit",
+        "invalid-lifetime-escaping-ref",
+        "missing-read",
+        "missing-write",
+        "missing-transitive-write",
+        "missing-external-effect",
+        "recursion-outside-Core0",
+        "mutual-recursion-outside-Core0",
+        "indirect-call-outside-Core0",
+        "analysis-budget",
+        "tamper-operand",
+        "tamper-value-type",
+        "tamper-args",
+        "tamper-effects",
+        "tamper-summary",
+        "tamper-memory",
+        "tamper-borrow",
+        "tamper-errors",
+        "tamper-flow",
+        "tamper-callee",
+        "tamper-contract",
+        "tamper-unsupported",
+        "tamper-hash",
+        "tamper-origin",
+        "tamper-index",
+        "tamper-root",
+        "tamper-revision",
+        "tamper-duplicate",
+        "tamper-terminator",
+        "absent-source-evidence",
+        "validator-out-of-budget"
+      ]
+    },
+    {
+      "id": 22,
+      "criterion": "New programs",
+      "status": "Accepted",
+      "cases": [
+        "locked-external-project-after-head-change",
+        "example-branch",
+        "example-ownership",
+        "example-borrows",
+        "example-fields",
+        "example-bounds",
+        "example-relay",
+        "example-reborrow-call",
+        "example-enum",
+        "example-numeric",
+        "example-ports",
+        "generated-programs",
+        "growing-functions-and-blocks"
+      ]
+    },
+    {
+      "id": 23,
+      "criterion": "W3 semantic handoff",
+      "status": "Accepted",
+      "cases": [
+        "locked-external-project-after-head-change",
+        "rehashed-artifact-and-forged-W1-handle",
+        "immutable-handoff",
+        "absent-source-evidence",
+        "CLI-and-separate-processes"
+      ]
+    },
+    {
+      "id": 24,
+      "criterion": "Frozen W0 and W1",
+      "status": "Accepted",
+      "cases": [
+        "sealed-hashes"
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "case": "sealed-hashes",
+      "kind": "integration",
+      "section": "2",
+      "criteria": [
+        24
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "W0": "sha256:038c22fcf16d3d2b4e3bb29b6d963d071a28775019beb2e344370fec4aaf3686",
+        "sealedFiles": 42,
+        "W1": {
+          "__init__.py": "29882e3ec90b1f7b69120452feeb36ad347a9024973a2bf4b0ab4646c46d1a29",
+          "accept.py": "e5d2f92638506af0237589c7af56318c591114b2002d0116ca29b75dce9d2ccb",
+          "aura.py": "7b6f21c0a626ba81169919e45e99cc8003efc1698167882c336d7e080d9d6f8b",
+          "frontend.py": "786eda3edbf34f11c4a3d6e25a69aee2b53e30f41119736ca56603940923058e",
+          "input.py": "aa92b96ba23ccdb7399fdb56fcc5991e291173723922f8aee9317f265c95fac2",
+          "references.py": "4932ae8febd406cec281460da76972de151b07ff8a1fdc9642a5475bdf9acdc6",
+          "resolve.py": "6be7b02f8d7d7194ad647bebadfb94cafe381940798801028d54bff615a06943",
+          "testdata.py": "bc8d7a9b90427b9780234d2c451366c000c38bcf5820dea1d6fe27b56228cf38",
+          "wire.py": "2b945db49db3deb325db29294763ab7d652273f3c107108215fad8ca6914a116"
+        }
+      },
+      "ms": 1497.262
+    },
+    {
+      "case": "store-only-callee-on-uninitialized-local",
+      "kind": "positive",
+      "section": "17.2/17.3/17.5",
+      "criteria": [
+        9,
+        10,
+        12,
+        16,
+        20
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "requiredInitializedParameters": [],
+        "effects": [
+          {
+            "kind": "Write",
+            "region": "foreign"
+          }
+        ],
+        "sirHash": "sha256:446c2b520263f2f861dfcb12982b9a262520837fdeda2d1203972e441055fe30"
+      },
+      "ms": 166.628
+    },
+    {
+      "case": "borrow-read-precondition-on-initialized-field",
+      "kind": "positive",
+      "section": "17.2/17.3/17.5",
+      "criteria": [
+        9,
+        10,
+        12,
+        16,
+        20
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "requiredInitializedParameters": [
+          "destination"
+        ],
+        "effects": [],
+        "sirHash": "sha256:fd53d8e05f01afdab8ea56c34a6fdc8bfdc7dfb6422dbadc84b7565af83cab9c"
+      },
+      "ms": 176.065
+    },
+    {
+      "case": "borrow-read-precondition-on-fresh-local",
+      "kind": "negative",
+      "section": "17.2/17.3",
+      "criteria": [
+        9,
+        10,
+        21
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "stageBoundary": "W2",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:59d1a4bd6ecef5a28c7996afe3614b036598a802e3c214ef722e464aa6a0445a",
+          "module": "app",
+          "definition": "run",
+          "node": "invoke",
+          "field": "/modules/0/definitions/1/body/blocks/0/operations/2",
+          "route": [],
+          "code": "Uninitialized",
+          "rule": "every component being read must be initialized on every incoming path",
+          "expected": "initialized range",
+          "actual": {
+            "root": "node:target",
+            "range": [
+              "0",
+              "1"
+            ],
+            "region": "@target",
+            "mode": "write",
+            "via": [
+              "exclusive"
+            ],
+            "holder": "node:exclusive"
+          }
+        }
+      },
+      "ms": 71.294
+    },
+    {
+      "case": "write-upper-bound-does-not-prove-initialization",
+      "kind": "negative",
+      "section": "17.2/17.5",
+      "criteria": [
+        10,
+        12,
+        21
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "stageBoundary": "W2",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:09b4f725c6b9c463a67bd9026747be0e7b24fc6db2f19d51a8f5c3f8be9a64ed",
+          "module": "app",
+          "definition": "run",
+          "node": "readBack",
+          "field": "/modules/0/definitions/1/body/blocks/0/operations/4",
+          "route": [],
+          "code": "Uninitialized",
+          "rule": "every component being read must be initialized on every incoming path",
+          "expected": "initialized range",
+          "actual": {
+            "root": "node:target",
+            "range": [
+              "0",
+              "1"
+            ],
+            "region": "@target",
+            "mode": "owner",
+            "via": [],
+            "holder": null
+          }
+        }
+      },
+      "ms": 69.01
+    },
+    {
+      "case": "duplicate-write-capabilities-on-edge",
+      "kind": "negative",
+      "section": "17.3/17.4",
+      "criteria": [
+        9,
+        14,
+        21
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "stageBoundary": "W2",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:5a404a40bd3395ee59517d579f287ce034b23846d2eabdc4c7cbd824d06e1702",
+          "module": "app",
+          "definition": "run",
+          "node": "route",
+          "field": "/modules/0/definitions/0/body/blocks/0/terminator",
+          "route": [],
+          "code": "LoanConflict",
+          "rule": "one edge cannot duplicate overlapping exclusive rights",
+          "expected": {
+            "root": "param:right",
+            "range": [
+              "0",
+              "1"
+            ],
+            "region": "r",
+            "mode": "write",
+            "via": [
+              "input:param:right"
+            ],
+            "holder": "param:right"
+          },
+          "actual": {
+            "root": "param:right",
+            "range": [
+              "0",
+              "1"
+            ],
+            "region": "r",
+            "mode": "write",
+            "via": [
+              "input:param:right"
+            ],
+            "holder": "param:right"
+          }
+        }
+      },
+      "ms": 30.793
+    },
+    {
+      "case": "stack-path-exact-limit",
+      "kind": "positive",
+      "section": "17.7/19",
+      "criteria": [
+        14,
+        16,
+        20
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "revision": "sha256:b2722c61b5a2bf3f0b381fd6fd83b4c8a991b38e6f44d35e95b604b6473d5bfc",
+        "sirHash": "sha256:8792883614004bc0f0e07615f8550f02ba0e387aaf325dd5e6e1fd37a8fb76eb"
+      },
+      "ms": 236.453
+    },
+    {
+      "case": "stack-path-over-limit",
+      "kind": "negative",
+      "section": "17.7/19",
+      "criteria": [
+        14,
+        16,
+        21
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "stageBoundary": "W2",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:55e0b53eac2d7961a1fa29c901bae9c6dc8871988a45206028330a1050e93c16",
+          "module": "app",
+          "definition": "run",
+          "node": null,
+          "field": "/modules/0/definitions/8",
+          "route": [],
+          "code": "LayoutLimit",
+          "rule": "explicit stack places along a direct call chain",
+          "expected": 8388608,
+          "actual": 9437184
+        }
+      },
+      "ms": 145.869
+    },
+    {
+      "case": "array-success-initializes-element",
+      "kind": "positive",
+      "section": "17.2/17.4",
+      "criteria": [
+        8,
+        10,
+        14,
+        20
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "revision": "sha256:57efdf0dd6583a060b56bf7acdeeac79e4c974c7bba5b1331ecf55833d22699e",
+        "sirHash": "sha256:073f27ecd7a377d106f0f738349b176f41f51a279ea923fe49ec0080eaa65c1b"
+      },
+      "ms": 53.716
+    },
+    {
+      "case": "array-bounds-leaves-element-uninitialized",
+      "kind": "negative",
+      "section": "17.2/17.4",
+      "criteria": [
+        8,
+        10,
+        14,
+        21
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "stageBoundary": "W2",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:74b6ffecbb9f14ba798ce81170eae39bbd8d84701e503a1117352f94994a6225",
+          "module": "app",
+          "definition": "run",
+          "node": "snap",
+          "field": "/modules/0/definitions/0/body/blocks/2/operations/0",
+          "route": [],
+          "code": "Uninitialized",
+          "rule": "every component being read must be initialized on every incoming path",
+          "expected": "initialized range",
+          "actual": {
+            "root": "node:place",
+            "range": [
+              "0",
+              "1"
+            ],
+            "region": "@place",
+            "mode": "owner",
+            "via": [],
+            "holder": null
+          }
+        }
+      },
+      "ms": 24.01
+    },
+    {
+      "case": "expired-alias-after-reborrow",
+      "kind": "negative",
+      "section": "17.3",
+      "criteria": [
+        9,
+        21
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "stageBoundary": "W2",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:f1110e7709c8a417f4279e67294f523b8ca7b5d3226393c17aa05094ef81f82b",
+          "module": "app",
+          "definition": "run",
+          "node": "invalid",
+          "field": "/modules/0/definitions/0/body/blocks/0/operations/6",
+          "route": [],
+          "code": "DeadLoan",
+          "rule": "value or borrowed access is no longer live",
+          "expected": "live right",
+          "actual": "DeadLoan"
+        }
+      },
+      "ms": 36.527
+    },
+    {
+      "case": "zero-iteration-loop-uninitialized",
+      "kind": "negative",
+      "section": "17.4",
+      "criteria": [
+        10,
+        14,
+        21
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "stageBoundary": "W2",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:61444094a64a441f71e46e5fb78f3063dc4dbc592d796a6a4d935c693edf9f45",
+          "module": "app",
+          "definition": "run",
+          "node": "read",
+          "field": "/modules/0/definitions/0/body/blocks/2/operations/0",
+          "route": [],
+          "code": "Uninitialized",
+          "rule": "every component being read must be initialized on every incoming path",
+          "expected": "initialized range",
+          "actual": {
+            "root": "node:slot",
+            "range": [
+              "0",
+              "1"
+            ],
+            "region": "@slot",
+            "mode": "owner",
+            "via": [],
+            "holder": null
+          }
+        }
+      },
+      "ms": 51.281
+    },
+    {
+      "case": "different-reads-after-write",
+      "kind": "positive",
+      "section": "17.3/17.5",
+      "criteria": [
+        9,
+        12,
+        16,
+        20
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "before": [
+          {
+            "perExecution": true,
+            "place": {
+              "holder": "param:cell",
+              "mode": "write",
+              "range": [
+                "0",
+                "1"
+              ],
+              "region": "storage",
+              "root": "param:cell",
+              "via": [
+                "input:param:cell"
+              ]
+            },
+            "reachingWrites": [],
+            "source": "before"
+          }
+        ],
+        "after": [
+          {
+            "perExecution": true,
+            "place": {
+              "holder": "param:cell",
+              "mode": "write",
+              "range": [
+                "0",
+                "1"
+              ],
+              "region": "storage",
+              "root": "param:cell",
+              "via": [
+                "input:param:cell"
+              ]
+            },
+            "reachingWrites": [
+              "update"
+            ],
+            "source": "after"
+          }
+        ]
+      },
+      "ms": 220.28
+    },
+    {
+      "case": "locked-external-project-after-head-change",
+      "kind": "positive",
+      "section": "17.5/17.7",
+      "criteria": [
+        11,
+        17,
+        18,
+        22,
+        23,
+        20
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "pinned": {
+          "client": "sha256:c1f64cf882502312db557207502dbca7aef171db47c397e53bf918094c04a422",
+          "provider": "sha256:1a437e618262e426e517dd79cf5796ea404513d56501daa590d78d8d735afacf"
+        },
+        "changedHead": "sha256:8d49b93ade2e8c084efdbd944c5eeb79716803ae35c7c1535514272c88f96cf5",
+        "sirHash": "sha256:cebfc312411c9d179102e5b29eebfa3023f42f7bffd9857562ecf091077fa84e"
+      },
+      "ms": 140.974
+    },
+    {
+      "case": "rehashed-artifact-and-forged-W1-handle",
+      "kind": "negative",
+      "section": "17.7/18",
+      "criteria": [
+        17,
+        18,
+        23,
+        21
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "version": 1,
+        "stage": "validation",
+        "revision": "sha256:8d49b93ade2e8c084efdbd944c5eeb79716803ae35c7c1535514272c88f96cf5",
+        "module": null,
+        "definition": null,
+        "node": null,
+        "field": "/root",
+        "route": [],
+        "code": "SnapshotMismatch",
+        "rule": "public W1 result header and payload",
+        "expected": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "actual": "sha256:3ebf42d0222b43159eed39ce9971c83676310e1ae1916a281cb6c31584972c44"
+      },
+      "ms": 135.617
+    },
+    {
+      "case": "tamper-proof-edge",
+      "kind": "negative",
+      "section": "17.7/18",
+      "criteria": [
+        14,
+        16,
+        17,
+        21
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "version": 1,
+        "stage": "validation",
+        "revision": null,
+        "module": null,
+        "definition": null,
+        "node": null,
+        "field": null,
+        "route": [],
+        "code": "InvalidSIR",
+        "rule": "invalid SIR structure",
+        "expected": null,
+        "actual": "dangling SIR edge"
+      },
+      "ms": 3.417
+    },
+    {
+      "case": "tamper-proof-state-value",
+      "kind": "negative",
+      "section": "17.7/18",
+      "criteria": [
+        14,
+        16,
+        17,
+        21
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "version": 1,
+        "stage": "validation",
+        "revision": "sha256:8d49b93ade2e8c084efdbd944c5eeb79716803ae35c7c1535514272c88f96cf5",
+        "module": "app",
+        "definition": "run",
+        "node": null,
+        "field": null,
+        "route": [],
+        "code": "InvalidSIR",
+        "rule": "abstract memory state content address",
+        "expected": null,
+        "actual": null
+      },
+      "ms": 3.476
+    },
+    {
+      "case": "tamper-proof-missing-incoming",
+      "kind": "negative",
+      "section": "17.7/18",
+      "criteria": [
+        14,
+        16,
+        17,
+        21
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "version": 1,
+        "stage": "validation",
+        "revision": "sha256:8d49b93ade2e8c084efdbd944c5eeb79716803ae35c7c1535514272c88f96cf5",
+        "module": "app",
+        "definition": "run",
+        "node": null,
+        "field": null,
+        "route": [],
+        "code": "InvalidSIR",
+        "rule": "feasible block has at least one incoming state",
+        "expected": null,
+        "actual": null
+      },
+      "ms": 3.702
+    },
+    {
+      "case": "tamper-proof-state-chain",
+      "kind": "negative",
+      "section": "17.7/18",
+      "criteria": [
+        14,
+        16,
+        17,
+        21
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "version": 1,
+        "stage": "validation",
+        "revision": "sha256:8d49b93ade2e8c084efdbd944c5eeb79716803ae35c7c1535514272c88f96cf5",
+        "module": "app",
+        "definition": "run",
+        "node": "split",
+        "field": "/blocks/entry",
+        "route": [],
+        "code": "InvalidSIR",
+        "rule": "consecutive program points compose",
+        "expected": null,
+        "actual": null
+      },
+      "ms": 3.407
+    },
+    {
+      "case": "CLI-rejection-and-unknown-exit-codes",
+      "kind": "negative",
+      "section": "15/17.7",
+      "criteria": [
+        17,
+        19,
+        21
+      ],
+      "status": "Accepted",
+      "evidence": [
+        {
+          "family": "semantic",
+          "action": "check",
+          "exitCode": 1,
+          "output": {
+            "diagnostic": {
+              "actual": {
+                "holder": null,
+                "mode": "owner",
+                "range": [
+                  "0",
+                  "1"
+                ],
+                "region": "@slot",
+                "root": "node:slot",
+                "via": []
+              },
+              "code": "Uninitialized",
+              "definition": "run",
+              "expected": "initialized range",
+              "field": "/modules/0/definitions/0/body/blocks/2/operations/0",
+              "module": "app",
+              "node": "read",
+              "revision": "sha256:7334c38205efa838e48cfe27e7cf0376c22ea697ef3e445cb58948ed52cd3fec",
+              "route": [],
+              "rule": "every component being read must be initialized on every incoming path",
+              "stage": "type",
+              "version": 1
+            },
+            "reason": "every component being read must be initialized on every incoming path",
+            "severity": "error",
+            "status": "Rejected"
+          }
+        },
+        {
+          "family": "sir",
+          "action": "validate",
+          "exitCode": 2,
+          "output": {
+            "diagnostic": {
+              "actual": null,
+              "code": "InvalidEvidence",
+              "definition": null,
+              "expected": null,
+              "field": null,
+              "module": null,
+              "node": null,
+              "revision": null,
+              "route": [],
+              "rule": "independently pinned source unavailable",
+              "stage": "validation",
+              "version": 1
+            },
+            "reason": "independently pinned source unavailable",
+            "severity": "error",
+            "status": "Unknown"
+          }
+        },
+        {
+          "family": "sir",
+          "action": "validate",
+          "exitCode": 1,
+          "output": {
+            "diagnostic": {
+              "actual": "sha256:8d49b93ade2e8c084efdbd944c5eeb79716803ae35c7c1535514272c88f96cf5",
+              "code": "SnapshotMismatch",
+              "definition": null,
+              "expected": "sha256:7334c38205efa838e48cfe27e7cf0376c22ea697ef3e445cb58948ed52cd3fec",
+              "field": "/revision",
+              "module": null,
+              "node": null,
+              "revision": "sha256:7334c38205efa838e48cfe27e7cf0376c22ea697ef3e445cb58948ed52cd3fec",
+              "route": [],
+              "rule": "caller-selected W1 input",
+              "stage": "validation",
+              "version": 1
+            },
+            "reason": "caller-selected W1 input",
+            "severity": "error",
+            "status": "Rejected"
+          }
+        },
+        {
+          "family": "semantic",
+          "action": "check",
+          "exitCode": 2,
+          "output": {
+            "diagnostic": {
+              "actual": 0,
+              "code": "ResourceLimit",
+              "definition": null,
+              "expected": 1,
+              "field": null,
+              "module": null,
+              "node": null,
+              "revision": "sha256:8d49b93ade2e8c084efdbd944c5eeb79716803ae35c7c1535514272c88f96cf5",
+              "route": [],
+              "rule": "positive semantic work budget",
+              "stage": "type",
+              "version": 1
+            },
+            "reason": "positive semantic work budget",
+            "severity": "error",
+            "status": "Unknown"
+          }
+        }
+      ],
+      "ms": 23282.654
+    },
+    {
+      "case": "example-branch",
+      "kind": "positive",
+      "section": "17.8",
+      "criteria": [
+        1,
+        15,
+        16,
+        18,
+        22,
+        20
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "revision": "sha256:8d49b93ade2e8c084efdbd944c5eeb79716803ae35c7c1535514272c88f96cf5",
+        "root": "sha256:3ebf42d0222b43159eed39ce9971c83676310e1ae1916a281cb6c31584972c44",
+        "sirHash": "sha256:ea5859979f4e8d0c4954035bece1465fc0b5a9b64dd39cd271d71467cd110f13",
+        "functions": 1,
+        "sourceNodes": 8,
+        "bytes": 10544
+      },
+      "ms": 1.511
+    },
+    {
+      "case": "example-ownership",
+      "kind": "positive",
+      "section": "17.8",
+      "criteria": [
+        1,
+        15,
+        16,
+        18,
+        22,
+        20
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "revision": "sha256:df26eda71bb89f6919f63db8c15578fec438eda35e4f3bec9f0b22ae35938291",
+        "root": "sha256:f020a0d261bdafc2a2903714f6ac9e45882f4e7808bde845d116b59ae0fde419",
+        "sirHash": "sha256:6c6aab1b0f445a5cc47f0f3bad34c54c53ecd64c17d317b25e996b13b7533d31",
+        "functions": 2,
+        "sourceNodes": 5,
+        "bytes": 6992
+      },
+      "ms": 101.48
+    },
+    {
+      "case": "example-borrows",
+      "kind": "positive",
+      "section": "17.8",
+      "criteria": [
+        1,
+        15,
+        16,
+        18,
+        22,
+        20
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "revision": "sha256:a4880d976f996aca7b4e16a87e1d7346db45c979c7d6e4e060cd9dbf5603d04b",
+        "root": "sha256:0f40c1bf7f6cba6c7019d69b7ade23cee84addb731206b384b48e631337cfb4d",
+        "sirHash": "sha256:14c012bedc2d85f42dae687403859d5068f5900045994dfdc1499772cda94e6a",
+        "functions": 1,
+        "sourceNodes": 8,
+        "bytes": 10755
+      },
+      "ms": 122.915
+    },
+    {
+      "case": "example-fields",
+      "kind": "positive",
+      "section": "17.8",
+      "criteria": [
+        1,
+        15,
+        16,
+        18,
+        22,
+        20
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "revision": "sha256:205da684d9bd9d40c06566ffad552b65e36c3ed2436c7c7cb4aef85dea881a4c",
+        "root": "sha256:9adaac3f002f9244ed0f7cac753671949a99b2fbf142fe05809d0f2b3e8ae491",
+        "sirHash": "sha256:e3f8adc6a4451a1361b7b53b165d3a7fdcbcd04491d89b3a097ff6be32545ff2",
+        "functions": 2,
+        "sourceNodes": 10,
+        "bytes": 14442
+      },
+      "ms": 171.093
+    },
+    {
+      "case": "example-bounds",
+      "kind": "positive",
+      "section": "17.8",
+      "criteria": [
+        1,
+        15,
+        16,
+        18,
+        22,
+        20
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "revision": "sha256:3c450de3cc2f19e0260e8c9b8fe919ecc6e05e6adc81398fac435c1d2f5f2550",
+        "root": "sha256:0b1513420f597d760eb13b51a509b75d727e2ca21a4b0c50288a0257182c6b8c",
+        "sirHash": "sha256:b8cd9c29136750c7345a4891abd7ce0ba40713286987cd4150d1bb8da5b69c82",
+        "functions": 1,
+        "sourceNodes": 7,
+        "bytes": 10369
+      },
+      "ms": 133.925
+    },
+    {
+      "case": "example-relay",
+      "kind": "positive",
+      "section": "17.8",
+      "criteria": [
+        1,
+        15,
+        16,
+        18,
+        22,
+        20
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+        "root": "sha256:c4efc832f5044b52fad485095b5958630f765e12c775451eeb46b818eb93533f",
+        "sirHash": "sha256:a2eb7a65e38b4087ca461184be0b6b6effcdb19c05bb092689fd33403f03f262",
+        "functions": 3,
+        "sourceNodes": 8,
+        "bytes": 15242
+      },
+      "ms": 2.765
+    },
+    {
+      "case": "example-reborrow-call",
+      "kind": "positive",
+      "section": "17.8",
+      "criteria": [
+        1,
+        15,
+        16,
+        18,
+        22,
+        20
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "revision": "sha256:b1a6c95ca7fc2d195f72c61c118d1acd81e2e9082a0e0a6c4d58e049a0d72366",
+        "root": "sha256:9f932ff63c82e34461e099bb9fc1dffbb33320972c840925fa1cdd0dd6aa5a1c",
+        "sirHash": "sha256:d989aa237c6d6ae1ee3431a0c89b6f22ab9b7aa7a995d4efb0ef5b98db13abe9",
+        "functions": 2,
+        "sourceNodes": 8,
+        "bytes": 11409
+      },
+      "ms": 146.956
+    },
+    {
+      "case": "example-enum",
+      "kind": "positive",
+      "section": "17.8",
+      "criteria": [
+        1,
+        15,
+        16,
+        18,
+        22,
+        20
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "revision": "sha256:edc35b9770f0dfd75ac6867acb7ee98af76b495899ec323218e2975aa5ee4ba5",
+        "root": "sha256:c66d0b5322dc74cc28b4b951f4216664b82c407990ddbc065523b357b3712280",
+        "sirHash": "sha256:c011b43beb23e367fb84365232d97c124bb234e56fa2ee903c2075f06a866376",
+        "functions": 1,
+        "sourceNodes": 6,
+        "bytes": 8540
+      },
+      "ms": 103.961
+    },
+    {
+      "case": "example-numeric",
+      "kind": "positive",
+      "section": "17.8",
+      "criteria": [
+        1,
+        15,
+        16,
+        18,
+        22,
+        20
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "revision": "sha256:ecbc8f29978b1554720bc3f633187838b468debb326418a83e17c92b17990ec0",
+        "root": "sha256:8cdb7fc84b3d59e13fa2291ecbfc7cbaedc391619d277f8d68a2445dbbbff79f",
+        "sirHash": "sha256:3f1288706c9317f84c46e10d63f70264e560cdd1890ad6fdc086effd6b6a389b",
+        "functions": 31,
+        "sourceNodes": 58,
+        "bytes": 83112
+      },
+      "ms": 782.198
+    },
+    {
+      "case": "example-ports",
+      "kind": "positive",
+      "section": "17.8",
+      "criteria": [
+        1,
+        15,
+        16,
+        18,
+        22,
+        20
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "revision": "sha256:f338c1984b80423eda248b90488daf2c5f59a47d03b8d0ab0d40b0bb01964aeb",
+        "root": "sha256:6495171c150b7a2dd41105fecd6d52df6f77dfea47a609b0094196d0dcd2ecfc",
+        "sirHash": "sha256:0773dd4f64174681e1d239d22cc03f137c1e9c00c3275e9a0ef13105d640db77",
+        "functions": 1,
+        "sourceNodes": 5,
+        "bytes": 6131
+      },
+      "ms": 135.394
+    },
+    {
+      "case": "registered-op-coverage",
+      "kind": "positive",
+      "section": "17.1/17.7",
+      "criteria": [
+        1,
+        3,
+        16,
+        20
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "opIDs": [
+          "array.make",
+          "array.read",
+          "array.write",
+          "borrow.end",
+          "borrow.read",
+          "borrow.write",
+          "br",
+          "call",
+          "condbr",
+          "copy",
+          "enum.make",
+          "enum.match",
+          "matchResult",
+          "move",
+          "port.emit034",
+          "port.write",
+          "record.field",
+          "record.make",
+          "ref.load",
+          "ref.store",
+          "result.err",
+          "result.ok",
+          "result.propagate",
+          "return",
+          "return.unit",
+          "stack.place",
+          "static.place",
+          "u32.add.checked",
+          "u32.convert.exact",
+          "u32.eq",
+          "u32.ge",
+          "u32.gt",
+          "u32.le",
+          "u32.lt",
+          "u32.mul.checked",
+          "u32.ne",
+          "u32.sub.checked",
+          "u8.add.checked",
+          "u8.eq",
+          "u8.ge",
+          "u8.gt",
+          "u8.le",
+          "u8.lt",
+          "u8.mul.checked",
+          "u8.ne",
+          "u8.sub.checked",
+          "u8.widen"
+        ],
+        "count": 47
+      },
+      "ms": 0.544
+    },
+    {
+      "case": "generated-programs",
+      "kind": "positive",
+      "section": "17.8",
+      "criteria": [
+        5,
+        14,
+        15,
+        22,
+        20
+      ],
+      "status": "Accepted",
+      "evidence": [
+        {
+          "revision": "sha256:80df062aeac16b2434b0e4524dbf1cb876258c038e14d897f2fd3c0a7d7d1065",
+          "sirHash": "sha256:2110fb2a7fd1ba698c17476e34ad25a7cb458739b336d19805ade089ba3f358c"
+        },
+        {
+          "revision": "sha256:d95d64ecd3d32aeac4e14753a1b421a2e9ae6949783fc4668a395c6281be9fa9",
+          "sirHash": "sha256:fbac15ce5aa2b7df19a1c638a8d23c28affcf34239ba02caf4ffc13ca716f1df"
+        },
+        {
+          "revision": "sha256:630ab05de5b28d336821d6935e522683aa9113ee8c6b11db2b45c5fa8f67ee25",
+          "sirHash": "sha256:eade4cfb4c670e7ead1207654256d3d78250d5a46abf3e8df94bca97a775db5a"
+        },
+        {
+          "revision": "sha256:dc3aab8a299918547f1b1eca09566f8c0b5982b6bd7389867856c8a77979b037",
+          "sirHash": "sha256:2dbe7fc363a27a5d7550ad9da4b4d298959a5313913c56cf9381272867277f54"
+        },
+        {
+          "revision": "sha256:f8b647514361b254323851d8b856874a5ceb4f83e2ca0c23ae5c721f78906e61",
+          "sirHash": "sha256:92d0824445057df4e8aefe00b4bbd62fe21f53b0d0a2065c49d14ba46da3744b"
+        }
+      ],
+      "ms": 449.604
+    },
+    {
+      "case": "accepted-W0-programs",
+      "kind": "positive",
+      "section": "2/17.7",
+      "criteria": [
+        5,
+        11,
+        15,
+        20
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "vertical": {
+          "revision": "sha256:51e9fade70f5a80ce0f537f896c0e55f76b97684698698aca85a534741280f4f",
+          "sirHash": "sha256:5a447b348229cdc8be87de4f4370591eab9f8f1198d9cf7ec4a018ddf141fb58"
+        },
+        "numeric": {
+          "revision": "sha256:9855e5cbd57990d585e2e6f0262e32ad194b7aef6e7371dca2d89a338be84868",
+          "sirHash": "sha256:590853b462c74913f3c1937bcaae367f5885eec5f1c06c7a3290d65f615d1a89"
+        },
+        "piecewise": {
+          "revision": "sha256:461c121e9cace612bf8f8512ad5269f40dd703efdec59f175af16fbc2e75fbf7",
+          "sirHash": "sha256:e852b905b4b5759fdde12fe32099d82a372a9026cf291991c264a7f23458f2fa"
+        }
+      },
+      "ms": 287.892
+    },
+    {
+      "case": "effect-and-call-facts",
+      "kind": "positive",
+      "section": "17.5/17.7",
+      "criteria": [
+        11,
+        12,
+        13,
+        16,
+        20
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "callChain": {
+          "touch": {
+            "callees": [],
+            "direct": [
+              {
+                "kind": "Read",
+                "region": "storage"
+              },
+              {
+                "kind": "Write",
+                "region": "storage"
+              }
+            ],
+            "errors": [],
+            "halts": [],
+            "regions": [
+              {
+                "kind": "Read",
+                "region": "storage"
+              },
+              {
+                "kind": "Write",
+                "region": "storage"
+              }
+            ],
+            "total": [
+              {
+                "kind": "Read",
+                "region": "storage"
+              },
+              {
+                "kind": "Write",
+                "region": "storage"
+              }
+            ],
+            "transitive": []
+          },
+          "relay": {
+            "callees": [
+              [
+                "relay",
+                "sensor",
+                "touch"
+              ]
+            ],
+            "direct": [],
+            "errors": [],
+            "halts": [],
+            "regions": [
+              {
+                "kind": "Read",
+                "region": "middle"
+              },
+              {
+                "kind": "Write",
+                "region": "middle"
+              }
+            ],
+            "total": [
+              {
+                "kind": "Read",
+                "region": "middle"
+              },
+              {
+                "kind": "Write",
+                "region": "middle"
+              }
+            ],
+            "transitive": [
+              {
+                "kind": "Read",
+                "region": "middle"
+              },
+              {
+                "kind": "Write",
+                "region": "middle"
+              }
+            ]
+          },
+          "run": {
+            "callees": [
+              [
+                "relay",
+                "app",
+                "relay"
+              ]
+            ],
+            "direct": [],
+            "errors": [],
+            "halts": [],
+            "regions": [
+              {
+                "kind": "Read",
+                "region": "output"
+              },
+              {
+                "kind": "Write",
+                "region": "output"
+              }
+            ],
+            "total": [
+              {
+                "kind": "Read",
+                "region": "output"
+              },
+              {
+                "kind": "Write",
+                "region": "output"
+              }
+            ],
+            "transitive": [
+              {
+                "kind": "Read",
+                "region": "output"
+              },
+              {
+                "kind": "Write",
+                "region": "output"
+              }
+            ]
+          }
+        },
+        "readOnly": {
+          "callees": [],
+          "direct": [
+            {
+              "kind": "Read",
+              "region": "inbox"
+            }
+          ],
+          "errors": [],
+          "halts": [],
+          "regions": [
+            {
+              "kind": "Read",
+              "region": "inbox"
+            }
+          ],
+          "total": [
+            {
+              "kind": "Read",
+              "region": "inbox"
+            }
+          ],
+          "transitive": []
+        },
+        "foreignIO": {
+          "callees": [],
+          "direct": [
+            {
+              "kind": "Emit",
+              "port": "stdout"
+            }
+          ],
+          "errors": [
+            "Overflow",
+            "ShortWrite",
+            "WriteFailure"
+          ],
+          "halts": [
+            74
+          ],
+          "regions": [],
+          "total": [
+            {
+              "kind": "Emit",
+              "port": "stdout"
+            }
+          ],
+          "transitive": []
+        }
+      },
+      "ms": 0.275
+    },
+    {
+      "case": "piecewise-and-boundaries",
+      "kind": "positive",
+      "section": "17.6",
+      "criteria": [
+        6,
+        7,
+        20
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "sourceRevision": "sha256:461c121e9cace612bf8f8512ad5269f40dd703efdec59f175af16fbc2e75fbf7",
+        "sirHash": "sha256:e852b905b4b5759fdde12fe32099d82a372a9026cf291991c264a7f23458f2fa",
+        "U8": [
+          {
+            "err": "Underflow",
+            "at": "sub"
+          },
+          {
+            "ok": 1
+          },
+          {
+            "ok": 3
+          },
+          {
+            "ok": 5
+          },
+          {
+            "ok": 7
+          },
+          {
+            "ok": 9
+          },
+          {
+            "ok": 11
+          },
+          {
+            "ok": 13
+          },
+          {
+            "ok": 15
+          },
+          {
+            "ok": 17
+          },
+          {
+            "ok": 19
+          },
+          {
+            "ok": 21
+          },
+          {
+            "ok": 23
+          },
+          {
+            "ok": 25
+          },
+          {
+            "ok": 27
+          },
+          {
+            "ok": 29
+          },
+          {
+            "ok": 31
+          },
+          {
+            "ok": 33
+          },
+          {
+            "ok": 35
+          },
+          {
+            "ok": 37
+          },
+          {
+            "ok": 39
+          },
+          {
+            "ok": 41
+          },
+          {
+            "ok": 43
+          },
+          {
+            "ok": 45
+          },
+          {
+            "ok": 47
+          },
+          {
+            "ok": 49
+          },
+          {
+            "ok": 51
+          },
+          {
+            "ok": 53
+          },
+          {
+            "ok": 55
+          },
+          {
+            "ok": 57
+          },
+          {
+            "ok": 59
+          },
+          {
+            "ok": 61
+          },
+          {
+            "ok": 63
+          },
+          {
+            "ok": 65
+          },
+          {
+            "ok": 67
+          },
+          {
+            "ok": 69
+          },
+          {
+            "ok": 71
+          },
+          {
+            "ok": 73
+          },
+          {
+            "ok": 75
+          },
+          {
+            "ok": 77
+          },
+          {
+            "ok": 79
+          },
+          {
+            "ok": 81
+          },
+          {
+            "ok": 83
+          },
+          {
+            "ok": 85
+          },
+          {
+            "ok": 87
+          },
+          {
+            "ok": 89
+          },
+          {
+            "ok": 91
+          },
+          {
+            "ok": 93
+          },
+          {
+            "ok": 95
+          },
+          {
+            "ok": 97
+          },
+          {
+            "ok": 99
+          },
+          {
+            "ok": 101
+          },
+          {
+            "ok": 103
+          },
+          {
+            "ok": 105
+          },
+          {
+            "ok": 107
+          },
+          {
+            "ok": 109
+          },
+          {
+            "ok": 111
+          },
+          {
+            "ok": 113
+          },
+          {
+            "ok": 115
+          },
+          {
+            "ok": 117
+          },
+          {
+            "ok": 119
+          },
+          {
+            "ok": 121
+          },
+          {
+            "ok": 123
+          },
+          {
+            "ok": 125
+          },
+          {
+            "ok": 127
+          },
+          {
+            "ok": 129
+          },
+          {
+            "ok": 131
+          },
+          {
+            "ok": 133
+          },
+          {
+            "ok": 135
+          },
+          {
+            "ok": 137
+          },
+          {
+            "ok": 139
+          },
+          {
+            "ok": 141
+          },
+          {
+            "ok": 143
+          },
+          {
+            "ok": 145
+          },
+          {
+            "ok": 147
+          },
+          {
+            "ok": 149
+          },
+          {
+            "ok": 151
+          },
+          {
+            "ok": 153
+          },
+          {
+            "ok": 155
+          },
+          {
+            "ok": 157
+          },
+          {
+            "ok": 159
+          },
+          {
+            "ok": 161
+          },
+          {
+            "ok": 163
+          },
+          {
+            "ok": 165
+          },
+          {
+            "ok": 167
+          },
+          {
+            "ok": 169
+          },
+          {
+            "ok": 171
+          },
+          {
+            "ok": 173
+          },
+          {
+            "ok": 175
+          },
+          {
+            "ok": 177
+          },
+          {
+            "ok": 179
+          },
+          {
+            "ok": 181
+          },
+          {
+            "ok": 183
+          },
+          {
+            "ok": 185
+          },
+          {
+            "ok": 187
+          },
+          {
+            "ok": 189
+          },
+          {
+            "ok": 191
+          },
+          {
+            "ok": 193
+          },
+          {
+            "ok": 195
+          },
+          {
+            "ok": 197
+          },
+          {
+            "ok": 199
+          },
+          {
+            "ok": 201
+          },
+          {
+            "ok": 203
+          },
+          {
+            "ok": 205
+          },
+          {
+            "ok": 207
+          },
+          {
+            "ok": 209
+          },
+          {
+            "ok": 211
+          },
+          {
+            "ok": 213
+          },
+          {
+            "ok": 215
+          },
+          {
+            "ok": 217
+          },
+          {
+            "ok": 219
+          },
+          {
+            "ok": 221
+          },
+          {
+            "ok": 223
+          },
+          {
+            "ok": 225
+          },
+          {
+            "ok": 227
+          },
+          {
+            "ok": 229
+          },
+          {
+            "ok": 231
+          },
+          {
+            "ok": 233
+          },
+          {
+            "ok": 235
+          },
+          {
+            "ok": 237
+          },
+          {
+            "ok": 239
+          },
+          {
+            "ok": 241
+          },
+          {
+            "ok": 243
+          },
+          {
+            "ok": 245
+          },
+          {
+            "ok": 247
+          },
+          {
+            "ok": 249
+          },
+          {
+            "ok": 251
+          },
+          {
+            "ok": 253
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          }
+        ],
+        "U32": [
+          {
+            "ok": 0
+          },
+          {
+            "ok": 1
+          },
+          {
+            "ok": 4294967295
+          },
+          {
+            "err": "Overflow"
+          },
+          {
+            "ok": 4294967295
+          },
+          {
+            "err": "Overflow"
+          },
+          {
+            "err": "Underflow"
+          },
+          {
+            "ok": 0
+          },
+          {
+            "ok": 0
+          },
+          {
+            "ok": 255
+          },
+          {
+            "err": "OutOfRange"
+          },
+          {
+            "err": "OutOfRange"
+          },
+          255
+        ],
+        "n0": {
+          "err": "Underflow",
+          "at": "sub"
+        },
+        "n127": {
+          "ok": 253
+        },
+        "n128": {
+          "err": "Overflow",
+          "at": "mul"
+        }
+      },
+      "ms": 105.793
+    },
+    {
+      "case": "immutable-handoff",
+      "kind": "positive",
+      "section": "14/17.7",
+      "criteria": [
+        16,
+        17,
+        23,
+        20
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "bytes": 10544,
+        "sirHash": "sha256:ea5859979f4e8d0c4954035bece1465fc0b5a9b64dd39cd271d71467cd110f13",
+        "fields": [
+          "diagnostics",
+          "exportIndex",
+          "format",
+          "functions",
+          "importGraph",
+          "languageProfile",
+          "modules",
+          "originMap",
+          "project",
+          "projects",
+          "revision",
+          "root",
+          "schemaVersions",
+          "sirHash",
+          "targetProfile",
+          "types",
+          "validationStatus"
+        ]
+      },
+      "ms": 10.65
+    },
+    {
+      "case": "multiple-shared-loans-and-reborrow",
+      "kind": "positive",
+      "section": "17.2/17.3/17.4",
+      "criteria": [
+        8,
+        9,
+        14,
+        20
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "revision": "sha256:431df66b0a4834f30ddab0804881ad35c97a6194f5d7d8141cffed31ab09b9a6",
+        "sirHash": "sha256:173611ee0f04c4b42bb27ce36a9cbd1471eb86a1976f47ac97a8a7f126f7f12f"
+      },
+      "ms": 93.415
+    },
+    {
+      "case": "loan-loop",
+      "kind": "positive",
+      "section": "17.2/17.3/17.4",
+      "criteria": [
+        8,
+        9,
+        14,
+        20
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "revision": "sha256:5e14e9df48fe43a056f38600ed29092d89c6d457f3702eb85f3796fa811971aa",
+        "sirHash": "sha256:040922be0ecc204aa6f2c902029cf13032f0f7dd78239190850f15c67e29461d"
+      },
+      "ms": 82.952
+    },
+    {
+      "case": "several-exits",
+      "kind": "positive",
+      "section": "17.2/17.3/17.4",
+      "criteria": [
+        8,
+        9,
+        14,
+        20
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "revision": "sha256:b7048a4310678ae349c5ac685f55871487e29e48c8c16c2fd44953fa227e749e",
+        "sirHash": "sha256:07f9a70f67607790eca43a9b6473958ba85306b7ca4e559a4b98c52332012dd7"
+      },
+      "ms": 93.162
+    },
+    {
+      "case": "local-loan-scope-exit",
+      "kind": "positive",
+      "section": "17.2/17.3/17.4",
+      "criteria": [
+        8,
+        9,
+        14,
+        20
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "revision": "sha256:4df9215b2b065967b9b1747a15e07886cebcd1009fb6ddc92a6a2998cdd7077b",
+        "sirHash": "sha256:02fa66f2742ef7025df7fd726b778b33e3feed278d8db9923590a74d74da8f70"
+      },
+      "ms": 43.716
+    },
+    {
+      "case": "zero-or-more-iterations",
+      "kind": "positive",
+      "section": "17.4",
+      "criteria": [
+        14,
+        20
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "revision": "sha256:c61694590aa53b9a3a288e096be5b0c4a807a8bb768380dd8161e7956561aa29",
+        "sirHash": "sha256:d6ca540e03c6a4b0d3a0f1a2efbbe8608f3c5295d09f8e795915e35f5acea968"
+      },
+      "ms": 39.094
+    },
+    {
+      "case": "unreachable-block",
+      "kind": "positive",
+      "section": "17.4",
+      "criteria": [
+        10,
+        14,
+        20
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "revision": "sha256:4987efd549d83ffafddf39f61febac73dc2deda532a873b0255feeac5b2109a0",
+        "sirHash": "sha256:a8e079b5307bb5ba700bbe22a8bb153e3401e4cb8996c31f49b724abc97a23b9"
+      },
+      "ms": 62.604
+    },
+    {
+      "case": "unreachable-initialization",
+      "kind": "negative",
+      "section": "17.2/17.4",
+      "criteria": [
+        8,
+        10,
+        14,
+        21
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "stageBoundary": "W2",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:40056f81decdfa3bb7a4e92a01313ffade38a3566984e47de6f851c620b75026",
+          "module": "app",
+          "definition": "run",
+          "node": "load",
+          "field": "/modules/0/definitions/0/body/blocks/2/operations/0",
+          "route": [],
+          "code": "Uninitialized",
+          "rule": "every component being read must be initialized on every incoming path",
+          "expected": "initialized range",
+          "actual": {
+            "root": "node:place",
+            "range": [
+              "0",
+              "1"
+            ],
+            "region": "@place",
+            "mode": "owner",
+            "via": [],
+            "holder": null
+          }
+        }
+      },
+      "ms": 39.506
+    },
+    {
+      "case": "type-mismatch-numeric-width",
+      "kind": "negative",
+      "section": "17.1",
+      "criteria": [
+        4,
+        21
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "stageBoundary": "W2",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:50f54adeeeb2f98d25c0a777f6dfbe613697636c5c849a5cd5de9b69ea7a04e4",
+          "module": "app",
+          "definition": "run",
+          "node": "typed",
+          "field": "/modules/0/definitions/0/body/blocks/0/operations/0/args/0",
+          "route": [],
+          "code": "TypeMismatch",
+          "rule": "exact numeric operand type",
+          "expected": "U32",
+          "actual": "U8"
+        }
+      },
+      "ms": 18.365
+    },
+    {
+      "case": "invalid-conversion",
+      "kind": "negative",
+      "section": "17.1",
+      "criteria": [
+        4,
+        21
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "stageBoundary": "W2",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:30a24ec33ef40701c9140cb447d12930c18ce528f8113b214c0affbed070a0b2",
+          "module": "app",
+          "definition": "run",
+          "node": "typed",
+          "field": "/modules/0/definitions/0/body/blocks/0/operations/0/args/0",
+          "route": [],
+          "code": "TypeMismatch",
+          "rule": "exact numeric operand type",
+          "expected": "U8",
+          "actual": "U32"
+        }
+      },
+      "ms": 30.91
+    },
+    {
+      "case": "nominal-same-layout-invalid-argument",
+      "kind": "negative",
+      "section": "17.1",
+      "criteria": [
+        2,
+        4,
+        5,
+        21
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "stageBoundary": "W2",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:7c53b1a6c641289ab54a0b6160ae5c7ef5ab821426032b20054a1799b0739cbe",
+          "module": "app",
+          "definition": "run",
+          "node": "sent",
+          "field": "/modules/0/definitions/3/body/blocks/0/operations/7/args/2/0",
+          "route": [],
+          "code": "TypeMismatch",
+          "rule": "ordered call argument type",
+          "expected": {
+            "nominal": {
+              "project": "aggregateFields",
+              "module": "app",
+              "def": "replica"
+            }
+          },
+          "actual": {
+            "nominal": {
+              "project": "aggregateFields",
+              "module": "app",
+              "def": "sample"
+            }
+          }
+        }
+      },
+      "ms": 73.794
+    },
+    {
+      "case": "incorrect-record-field-type",
+      "kind": "negative",
+      "section": "17.1",
+      "criteria": [
+        4,
+        21
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "stageBoundary": "W2",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:bdeb31237605d77501d47a0b0db9a351c49f7166d4a8a1c3ca25cc72f7ac3ba2",
+          "module": "app",
+          "definition": "run",
+          "node": "storeCount",
+          "field": "/modules/0/definitions/3/body/blocks/0/operations/2/args/1",
+          "route": [],
+          "code": "TypeMismatch",
+          "rule": "stored value type",
+          "expected": "U32",
+          "actual": "Bool"
+        }
+      },
+      "ms": 59.491
+    },
+    {
+      "case": "incorrect-array-element",
+      "kind": "negative",
+      "section": "17.1",
+      "criteria": [
+        4,
+        21
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "stageBoundary": "W2",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:7a72ca973cb63e95c1d074b2b86a331e67dd5a8ccb04cbfa8ff08bc0d9228d85",
+          "module": "app",
+          "definition": "run",
+          "node": "pair",
+          "field": "/modules/0/definitions/0/body/blocks/0/operations/0/args/1/1",
+          "route": [],
+          "code": "TypeMismatch",
+          "rule": "array element type",
+          "expected": "U8",
+          "actual": "U32"
+        }
+      },
+      "ms": 45.852
+    },
+    {
+      "case": "invalid-return",
+      "kind": "negative",
+      "section": "17.1",
+      "criteria": [
+        4,
+        5,
+        21
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "stageBoundary": "W2",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:a004ba926d6dba39ceb8cf0ba10451ee97502a72a0e28fff2a5e4d37f59b673d",
+          "module": "app",
+          "definition": "run",
+          "node": "done",
+          "field": "/modules/0/definitions/0/body/blocks/0/terminator",
+          "route": [],
+          "code": "TypeMismatch",
+          "rule": "declared return type",
+          "expected": "U8",
+          "actual": "Bool"
+        }
+      },
+      "ms": 18.508
+    },
+    {
+      "case": "unknown-nominal-type",
+      "kind": "negative",
+      "section": "17.1/18",
+      "criteria": [
+        1,
+        4,
+        21
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "stageBoundary": "W1",
+        "diagnostic": {
+          "version": 1,
+          "stage": "binding",
+          "revision": "sha256:9919540a65aa27d2286b4e2f9cea584894e09652507f0d0a0eb85f5bd1c04c09",
+          "module": "app",
+          "definition": "run",
+          "node": "made",
+          "field": "/modules/0/definitions/0/body/blocks/0/operations/0/args/0/nominal",
+          "route": [],
+          "code": "MissingTarget",
+          "rule": "definition exists in owner",
+          "expected": "undeclared",
+          "actual": "absent"
+        }
+      },
+      "ms": 47.385
+    },
+    {
+      "case": "ambiguous-unannotated-literal",
+      "kind": "negative",
+      "section": "17.1",
+      "criteria": [
+        4,
+        21
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "stageBoundary": "W1",
+        "diagnostic": {
+          "version": 1,
+          "stage": "structure",
+          "revision": "sha256:bad37a48b7abe225d37979361cbd7b2bb7df70537f331b9dd9fdf02eb113a479",
+          "module": "app",
+          "definition": "run",
+          "node": "done",
+          "field": "/modules/0/definitions/0/body/blocks/0/terminator/args/0",
+          "route": [],
+          "code": "Schema",
+          "rule": "Core0/1 Module / type",
+          "expected": "object",
+          "actual": 1
+        }
+      },
+      "ms": 34.501
+    },
+    {
+      "case": "unresolved-result-form",
+      "kind": "negative",
+      "section": "17.1",
+      "criteria": [
+        4,
+        21
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "stageBoundary": "W1",
+        "diagnostic": {
+          "version": 1,
+          "stage": "structure",
+          "revision": "sha256:2926c284a68a98dfcf472a81144ecdd426880932404d0dd85f3f7e21c09c6241",
+          "module": "app",
+          "definition": "run",
+          "node": null,
+          "field": "/modules/0/definitions/0/body/contract/result/result",
+          "route": [],
+          "code": "Schema",
+          "rule": "Core0/1 Module / enum",
+          "expected": [
+            "U8.Overflow",
+            "U8.Underflow",
+            "U8.OutOfRange",
+            "U8.Overflow.Underflow",
+            "U32.Overflow",
+            "U32.Underflow",
+            "U32.Overflow.Underflow",
+            "U32.Bounds",
+            "Unit.Bounds",
+            "U32.ShortWrite.WriteFailure"
+          ],
+          "actual": "UnknownForm"
+        }
+      },
+      "ms": 33.994
+    },
+    {
+      "case": "bad-condition",
+      "kind": "negative",
+      "section": "17.1/17.4",
+      "criteria": [
+        4,
+        14,
+        21
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "stageBoundary": "W2",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:c482d092428082e65b97ce66080f19d56682e94d7cc541c440b48fb4912683ed",
+          "module": "app",
+          "definition": "run",
+          "node": "test",
+          "field": "/modules/0/definitions/0/body/blocks/1/terminator/args/0",
+          "route": [],
+          "code": "TypeMismatch",
+          "rule": "branch condition",
+          "expected": "Bool",
+          "actual": "U8"
+        }
+      },
+      "ms": 28.093
+    },
+    {
+      "case": "edge-operand-type",
+      "kind": "negative",
+      "section": "17.4",
+      "criteria": [
+        4,
+        14,
+        21
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "stageBoundary": "W2",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:deda0c27b55aea1ba43494fd853aab2b6e255edd6f758c71cc0667764041d9e1",
+          "module": "app",
+          "definition": "run",
+          "node": "out",
+          "field": "/modules/0/definitions/0/body/blocks/1/terminator",
+          "route": [],
+          "code": "TypeMismatch",
+          "rule": "edge operand type",
+          "expected": "U8",
+          "actual": "Bool"
+        }
+      },
+      "ms": 43.949
+    },
+    {
+      "case": "missing-target",
+      "kind": "negative",
+      "section": "17.4",
+      "criteria": [
+        14,
+        21
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "stageBoundary": "W1",
+        "diagnostic": {
+          "version": 1,
+          "stage": "binding",
+          "revision": "sha256:367941ec48830d5f8afbd6288e71c24c0e5fbf831253617c24551820c1a77146",
+          "module": "app",
+          "definition": "run",
+          "node": "goto",
+          "field": "/modules/0/definitions/0/body/blocks/0/terminator/args/0/target",
+          "route": [],
+          "code": "BadTarget",
+          "rule": "block in this function",
+          "expected": "never",
+          "actual": "absent"
+        }
+      },
+      "ms": 36.963
+    },
+    {
+      "case": "non-dominating-value",
+      "kind": "negative",
+      "section": "17.4",
+      "criteria": [
+        14,
+        21
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "stageBoundary": "W2",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:8226a89f71d834f544317bf7f4bd980d3866fb9d88fdc503e70eb4b7f483e222",
+          "module": "app",
+          "definition": "run",
+          "node": "early",
+          "field": "/modules/0/definitions/0/blocks/entry",
+          "route": [],
+          "code": "InvalidControlFlow",
+          "rule": "definition must dominate its use, including edge arguments",
+          "expected": {
+            "node": "later",
+            "slot": 0
+          },
+          "actual": "early"
+        }
+      },
+      "ms": 26.633
+    },
+    {
+      "case": "one-branch-initialization",
+      "kind": "negative",
+      "section": "17.2/17.4",
+      "criteria": [
+        8,
+        10,
+        14,
+        21
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "stageBoundary": "W2",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:7334c38205efa838e48cfe27e7cf0376c22ea697ef3e445cb58948ed52cd3fec",
+          "module": "app",
+          "definition": "run",
+          "node": "read",
+          "field": "/modules/0/definitions/0/body/blocks/2/operations/0",
+          "route": [],
+          "code": "Uninitialized",
+          "rule": "every component being read must be initialized on every incoming path",
+          "expected": "initialized range",
+          "actual": {
+            "root": "node:slot",
+            "range": [
+              "0",
+              "1"
+            ],
+            "region": "@slot",
+            "mode": "owner",
+            "via": [],
+            "holder": null
+          }
+        }
+      },
+      "ms": 59.451
+    },
+    {
+      "case": "partial-record-initialization",
+      "kind": "negative",
+      "section": "17.2",
+      "criteria": [
+        8,
+        10,
+        21
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "stageBoundary": "W2",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:369c6dbf14e5e25be781a576c146594e400fe62825fb3067fcb4fb7ac420f62a",
+          "module": "app",
+          "definition": "run",
+          "node": "assembled",
+          "field": "/modules/0/definitions/3/body/blocks/0/operations/4",
+          "route": [],
+          "code": "Uninitialized",
+          "rule": "every component being read must be initialized on every incoming path",
+          "expected": "initialized range",
+          "actual": {
+            "root": "node:cell",
+            "range": [
+              "0",
+              "2"
+            ],
+            "region": "@cell",
+            "mode": "owner",
+            "via": [],
+            "holder": null
+          }
+        }
+      },
+      "ms": 78.396
+    },
+    {
+      "case": "uninitialized-read",
+      "kind": "negative",
+      "section": "17.2",
+      "criteria": [
+        10,
+        21
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "stageBoundary": "W2",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:27efbe4d23215b68d53eff90a8a8fc8742a30f08826911868ebd1f5618dcdaca",
+          "module": "app",
+          "definition": "run",
+          "node": "early",
+          "field": "/modules/0/definitions/0/body/blocks/0/operations/1",
+          "route": [],
+          "code": "Uninitialized",
+          "rule": "every component being read must be initialized on every incoming path",
+          "expected": "initialized range",
+          "actual": {
+            "root": "node:cell",
+            "range": [
+              "0",
+              "1"
+            ],
+            "region": "@cell",
+            "mode": "owner",
+            "via": [],
+            "holder": null
+          }
+        }
+      },
+      "ms": 20.458
+    },
+    {
+      "case": "use-after-move",
+      "kind": "negative",
+      "section": "17.2/17.4",
+      "criteria": [
+        8,
+        14,
+        21
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "stageBoundary": "W2",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:a2397de85949069b740adb737823e3c492f4f2337550c454dbfc04b07c4db9e1",
+          "module": "app",
+          "definition": "run",
+          "node": "bad",
+          "field": "/modules/0/definitions/1/body/blocks/0/operations/2",
+          "route": [],
+          "code": "UseAfterMove",
+          "rule": "value or component was moved on an incoming path",
+          "expected": "initialized live value",
+          "actual": {
+            "root": "node:value",
+            "range": [
+              "0",
+              "1"
+            ],
+            "region": "@value",
+            "mode": "owner",
+            "via": [],
+            "holder": null
+          }
+        }
+      },
+      "ms": 50.934
+    },
+    {
+      "case": "double-move",
+      "kind": "negative",
+      "section": "17.2/17.4",
+      "criteria": [
+        8,
+        14,
+        21
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "stageBoundary": "W2",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:fc490d899590395f0e2f9d18d793d6213e7001d4885a7ddac8b822bcc60907bf",
+          "module": "app",
+          "definition": "run",
+          "node": "bad",
+          "field": "/modules/0/definitions/1/body/blocks/0/operations/2",
+          "route": [],
+          "code": "UseAfterMove",
+          "rule": "value or component was moved on an incoming path",
+          "expected": "initialized live value",
+          "actual": {
+            "root": "node:value",
+            "range": [
+              "0",
+              "1"
+            ],
+            "region": "@value",
+            "mode": "owner",
+            "via": [],
+            "holder": null
+          }
+        }
+      },
+      "ms": 57.017
+    },
+    {
+      "case": "move-one-branch",
+      "kind": "negative",
+      "section": "17.2/17.4",
+      "criteria": [
+        8,
+        14,
+        21
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "stageBoundary": "W2",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:24ca1aa85d1f3d916629921fd472cea6af1c144e65af4b854bb67ab559f31d00",
+          "module": "app",
+          "definition": "run",
+          "node": "done",
+          "field": "/modules/0/definitions/0/body/blocks/1/terminator",
+          "route": [],
+          "code": "UseAfterMove",
+          "rule": "value or component was moved on an incoming path",
+          "expected": "initialized live value",
+          "actual": {
+            "root": "node:value",
+            "range": [
+              "0",
+              "1"
+            ],
+            "region": "@value",
+            "mode": "owner",
+            "via": [],
+            "holder": null
+          }
+        }
+      },
+      "ms": 44.291
+    },
+    {
+      "case": "move-in-loop",
+      "kind": "negative",
+      "section": "17.2/17.4",
+      "criteria": [
+        8,
+        14,
+        21
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "stageBoundary": "W2",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:9364ed0400c96fe10d48da04bf9cf1c5ff4d2a031fdcd3bfb7acfec88e84fa58",
+          "module": "app",
+          "definition": "run",
+          "node": "relocated",
+          "field": "/modules/0/definitions/0/body/blocks/3/operations/0",
+          "route": [],
+          "code": "UseAfterMove",
+          "rule": "value or component was moved on an incoming path",
+          "expected": "initialized live value",
+          "actual": {
+            "root": "node:value",
+            "range": [
+              "0",
+              "1"
+            ],
+            "region": "@value",
+            "mode": "owner",
+            "via": [],
+            "holder": null
+          }
+        }
+      },
+      "ms": 46.49
+    },
+    {
+      "case": "read-write-conflict",
+      "kind": "negative",
+      "section": "17.3/17.4",
+      "criteria": [
+        8,
+        9,
+        14,
+        21
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "stageBoundary": "W2",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:c098fd3978da2c03e2953324cfc2aba05be63a82ace284ddfbc5abc61e6237d1",
+          "module": "app",
+          "definition": "run",
+          "node": "b",
+          "field": "/modules/0/definitions/0/body/blocks/0/operations/3",
+          "route": [],
+          "code": "LoanConflict",
+          "rule": "overlapping access conflicts with a live loan",
+          "expected": {
+            "root": "node:cell",
+            "range": [
+              "0",
+              "1"
+            ],
+            "region": "@cell",
+            "mode": "owner",
+            "via": [],
+            "holder": null
+          },
+          "actual": "a"
+        }
+      },
+      "ms": 35.9
+    },
+    {
+      "case": "two-write-conflict",
+      "kind": "negative",
+      "section": "17.3/17.4",
+      "criteria": [
+        8,
+        9,
+        14,
+        21
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "stageBoundary": "W2",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:fba011ff62e16e43b49386d1377d5dd7b7c403f59d2b90cea69dda44415c46e0",
+          "module": "app",
+          "definition": "run",
+          "node": "b",
+          "field": "/modules/0/definitions/0/body/blocks/0/operations/3",
+          "route": [],
+          "code": "LoanConflict",
+          "rule": "overlapping access conflicts with a live loan",
+          "expected": {
+            "root": "node:cell",
+            "range": [
+              "0",
+              "1"
+            ],
+            "region": "@cell",
+            "mode": "owner",
+            "via": [],
+            "holder": null
+          },
+          "actual": "a"
+        }
+      },
+      "ms": 37.937
+    },
+    {
+      "case": "premature-parent-end",
+      "kind": "negative",
+      "section": "17.3/17.4",
+      "criteria": [
+        8,
+        9,
+        14,
+        21
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "stageBoundary": "W2",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:0b5e77f32caf829fe96dc0a7c514ad7917614bf9b6cf07eed5ef99d749473d79",
+          "module": "app",
+          "definition": "run",
+          "node": "bad",
+          "field": "/modules/0/definitions/0/body/blocks/0/operations/4",
+          "route": [],
+          "code": "LoanConflict",
+          "rule": "a parent loan must outlive its child",
+          "expected": "no live child",
+          "actual": "outer"
+        }
+      },
+      "ms": 46.957
+    },
+    {
+      "case": "owner-write-during-loan",
+      "kind": "negative",
+      "section": "17.3/17.4",
+      "criteria": [
+        8,
+        9,
+        14,
+        21
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "stageBoundary": "W2",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:1f2e49e2f568b2c2a83a0a37f0aa5c11bb9c14c051da60a7aeb8a477529b5377",
+          "module": "app",
+          "definition": "run",
+          "node": "bad",
+          "field": "/modules/0/definitions/0/body/blocks/0/operations/3",
+          "route": [],
+          "code": "LoanConflict",
+          "rule": "overlapping access conflicts with a live loan",
+          "expected": {
+            "root": "node:cell",
+            "range": [
+              "0",
+              "1"
+            ],
+            "region": "@cell",
+            "mode": "owner",
+            "via": [],
+            "holder": null
+          },
+          "actual": "a"
+        }
+      },
+      "ms": 31.016
+    },
+    {
+      "case": "move-while-borrowed",
+      "kind": "negative",
+      "section": "17.3/17.4",
+      "criteria": [
+        8,
+        9,
+        14,
+        21
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "stageBoundary": "W2",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:dee982d781654d382b013b6da2e36e42ada1cab57b4b148cd4751e5fd93a73c2",
+          "module": "app",
+          "definition": "run",
+          "node": "bad",
+          "field": "/modules/0/definitions/0/body/blocks/0/operations/3",
+          "route": [],
+          "code": "LoanConflict",
+          "rule": "overlapping access conflicts with a live loan",
+          "expected": {
+            "root": "node:cell",
+            "range": [
+              "0",
+              "1"
+            ],
+            "region": "@cell",
+            "mode": "owner",
+            "via": [],
+            "holder": null
+          },
+          "actual": "a"
+        }
+      },
+      "ms": 31.445
+    },
+    {
+      "case": "expired-reference",
+      "kind": "negative",
+      "section": "17.3/17.4",
+      "criteria": [
+        8,
+        9,
+        14,
+        21
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "stageBoundary": "W2",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:d60fd592048e528f086a877ce9c7127ed2163a8b049dad16ffb951467ba819ce",
+          "module": "app",
+          "definition": "run",
+          "node": "bad",
+          "field": "/modules/0/definitions/0/body/blocks/0/operations/4",
+          "route": [],
+          "code": "DeadLoan",
+          "rule": "value or borrowed access is no longer live",
+          "expected": "live right",
+          "actual": "DeadLoan"
+        }
+      },
+      "ms": 39.648
+    },
+    {
+      "case": "loan-backedge",
+      "kind": "negative",
+      "section": "17.3/17.4",
+      "criteria": [
+        8,
+        9,
+        14,
+        21
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "stageBoundary": "W2",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:3255d1e4b734651224a6b6df377a16ae9d1cdbec5460d8cf8a38dc6ffd6cca4e",
+          "module": "app",
+          "definition": "run",
+          "node": "a",
+          "field": "/modules/0/definitions/0/body/blocks/0/operations/0",
+          "route": [],
+          "code": "LoanConflict",
+          "rule": "a borrow at this site is still active on the backedge",
+          "expected": null,
+          "actual": "a"
+        }
+      },
+      "ms": 42.392
+    },
+    {
+      "case": "loan-on-one-path",
+      "kind": "negative",
+      "section": "17.3/17.4",
+      "criteria": [
+        8,
+        9,
+        14,
+        21
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "stageBoundary": "W2",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:a47f6b1099b646d65831cc04c0b92d457cba139f21eb8411d53c8db178c22e01",
+          "module": "app",
+          "definition": "run",
+          "node": "bad",
+          "field": "/modules/0/definitions/0/body/blocks/3/operations/0",
+          "route": [],
+          "code": "LoanConflict",
+          "rule": "overlapping access conflicts with a live loan",
+          "expected": {
+            "root": "node:cell",
+            "range": [
+              "0",
+              "1"
+            ],
+            "region": "@cell",
+            "mode": "owner",
+            "via": [],
+            "holder": null
+          },
+          "actual": "a"
+        }
+      },
+      "ms": 60.064
+    },
+    {
+      "case": "one-invalid-exit",
+      "kind": "negative",
+      "section": "17.2/17.3",
+      "criteria": [
+        8,
+        9,
+        21
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "stageBoundary": "W2",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:6ea144f7f20c6e9f776eafc1bd457e6adb05f97229c981c0991db8292de9239d",
+          "module": "app",
+          "definition": "run",
+          "node": "late",
+          "field": "/modules/0/definitions/0/body/blocks/1/operations/1",
+          "route": [],
+          "code": "DeadLoan",
+          "rule": "value or borrowed access is no longer live",
+          "expected": "live right",
+          "actual": "DeadLoan"
+        }
+      },
+      "ms": 65.828
+    },
+    {
+      "case": "invalid-lifetime-escaping-ref",
+      "kind": "negative",
+      "section": "17.3",
+      "criteria": [
+        4,
+        9,
+        21
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "stageBoundary": "W2",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:e48a36accd36a9c2234c936820269bc7c84fd5cb485a4f83b12cab284b59eca7",
+          "module": "app",
+          "definition": "run",
+          "node": null,
+          "field": "/modules/0/definitions/0/body/contract/result",
+          "route": [],
+          "code": "TypeMismatch",
+          "rule": "a synchronous Ref cannot escape through return",
+          "expected": null,
+          "actual": null
+        }
+      },
+      "ms": 27.569
+    },
+    {
+      "case": "missing-read",
+      "kind": "negative",
+      "section": "17.5",
+      "criteria": [
+        11,
+        12,
+        13,
+        21
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "stageBoundary": "W2",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:17a703966012bb27459b0570879eb5a1129798f5b56e196662b6bc7de7f6ebc1",
+          "module": "sensor",
+          "definition": "touch",
+          "node": "before",
+          "field": "/modules/1/definitions/0/blocks/entry",
+          "route": [],
+          "code": "MissingRead",
+          "rule": "reachable effects must fit declared contract (including substituted callees)",
+          "expected": [
+            {
+              "kind": "Write",
+              "region": "storage"
+            }
+          ],
+          "actual": [
+            {
+              "kind": "Read",
+              "region": "storage"
+            }
+          ]
+        }
+      },
+      "ms": 78.876
+    },
+    {
+      "case": "missing-write",
+      "kind": "negative",
+      "section": "17.5",
+      "criteria": [
+        11,
+        12,
+        13,
+        21
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "stageBoundary": "W2",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:34469ab2dbf8b92b58186f7d2fa596d75c93e7e30cf317ad1d238d5b81f868a2",
+          "module": "sensor",
+          "definition": "touch",
+          "node": "update",
+          "field": "/modules/1/definitions/0/blocks/entry",
+          "route": [],
+          "code": "EffectMismatch",
+          "rule": "reachable effects must fit declared contract (including substituted callees)",
+          "expected": [
+            {
+              "kind": "Read",
+              "region": "storage"
+            }
+          ],
+          "actual": [
+            {
+              "kind": "Write",
+              "region": "storage"
+            }
+          ]
+        }
+      },
+      "ms": 78.642
+    },
+    {
+      "case": "missing-transitive-write",
+      "kind": "negative",
+      "section": "17.5",
+      "criteria": [
+        11,
+        12,
+        13,
+        21
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "stageBoundary": "W2",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:8b56f68c2b1b71eed4d303a50f3e2b0cfe4a7c6a6872ffb8c3b1a781aa6286c9",
+          "module": "app",
+          "definition": "run",
+          "node": "request",
+          "field": "/modules/0/definitions/1/blocks/entry",
+          "route": [],
+          "code": "EffectMismatch",
+          "rule": "reachable effects must fit declared contract (including substituted callees)",
+          "expected": [
+            {
+              "kind": "Read",
+              "region": "output"
+            }
+          ],
+          "actual": [
+            {
+              "kind": "Write",
+              "region": "output"
+            }
+          ]
+        }
+      },
+      "ms": 89.401
+    },
+    {
+      "case": "missing-external-effect",
+      "kind": "negative",
+      "section": "17.5",
+      "criteria": [
+        13,
+        21
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "stageBoundary": "W2",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:63adba1d5ef9a831bb1527404020c251a21ba3febe958b537bc6391a7b84e90b",
+          "module": "app",
+          "definition": "run",
+          "node": "reply",
+          "field": "/modules/0/definitions/0/blocks/entry",
+          "route": [],
+          "code": "EffectMismatch",
+          "rule": "reachable effects must fit declared contract (including substituted callees)",
+          "expected": [],
+          "actual": [
+            {
+              "kind": "Emit",
+              "port": "stdout"
+            }
+          ]
+        }
+      },
+      "ms": 44.417
+    },
+    {
+      "case": "recursion-outside-Core0",
+      "kind": "negative",
+      "section": "17.5",
+      "criteria": [
+        11,
+        21
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "stageBoundary": "W2",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:ce4bebdab8f53da26182e32bb1b17b7327a0e0c8c6ea14fc6dba850c496ed439",
+          "module": "app",
+          "definition": "run",
+          "node": null,
+          "field": "/modules/0/definitions/0",
+          "route": [],
+          "code": "Recursion",
+          "rule": "Core0 direct-call graph is acyclic",
+          "expected": "acyclic",
+          "actual": [
+            [
+              "calls",
+              "app",
+              "run"
+            ],
+            [
+              "calls",
+              "app",
+              "run"
+            ]
+          ]
+        }
+      },
+      "ms": 27.573
+    },
+    {
+      "case": "mutual-recursion-outside-Core0",
+      "kind": "negative",
+      "section": "17.5",
+      "criteria": [
+        11,
+        21
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "stageBoundary": "W2",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:bfe505fa9aed7b918f9018db5cabea8c524bdf0d0abe8361c597b1268819e2e3",
+          "module": "app",
+          "definition": "other",
+          "node": null,
+          "field": "/modules/0/definitions/0",
+          "route": [],
+          "code": "Recursion",
+          "rule": "Core0 direct-call graph is acyclic",
+          "expected": "acyclic",
+          "actual": [
+            [
+              "calls",
+              "app",
+              "other"
+            ],
+            [
+              "calls",
+              "app",
+              "run"
+            ],
+            [
+              "calls",
+              "app",
+              "other"
+            ]
+          ]
+        }
+      },
+      "ms": 45.709
+    },
+    {
+      "case": "indirect-call-outside-Core0",
+      "kind": "negative",
+      "section": "17.5",
+      "criteria": [
+        5,
+        11,
+        21
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "stageBoundary": "W1",
+        "diagnostic": {
+          "version": 1,
+          "stage": "structure",
+          "revision": "sha256:05359ab599eb456cb11e5baa2c8c217eae4ac119b44bf6ac856f1e4bd3928b11",
+          "module": "app",
+          "definition": "run",
+          "node": "callback",
+          "field": "/modules/0/definitions/0/body/blocks/0/operations/0/args/0",
+          "route": [],
+          "code": "Schema",
+          "rule": "Core0/1 Module / required",
+          "expected": [
+            "local"
+          ],
+          "actual": {
+            "indirect": "f"
+          }
+        }
+      },
+      "ms": 41.821
+    },
+    {
+      "case": "analysis-budget",
+      "kind": "negative",
+      "section": "17.4/18",
+      "criteria": [
+        14,
+        21
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "stageBoundary": "W2",
+        "diagnostic": {
+          "version": 1,
+          "stage": "type",
+          "revision": "sha256:c61694590aa53b9a3a288e096be5b0c4a807a8bb768380dd8161e7956561aa29",
+          "module": "app",
+          "definition": "run",
+          "node": null,
+          "field": "/modules/0/definitions/0",
+          "route": [],
+          "code": "ResourceLimit",
+          "rule": "number of declarations and program points",
+          "expected": 1,
+          "actual": 7
+        }
+      },
+      "ms": 23.746
+    },
+    {
+      "case": "tamper-operand",
+      "kind": "negative",
+      "section": "17.7/18",
+      "criteria": [
+        16,
+        17,
+        18,
+        21
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "recomputedHash": true,
+        "diagnostic": {
+          "version": 1,
+          "stage": "validation",
+          "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+          "module": "sensor",
+          "definition": "touch",
+          "node": "before",
+          "field": "/modules/1/definitions/0/blocks/entry",
+          "route": [],
+          "code": "InvalidSIR",
+          "rule": "independent per-op type/operand/result/error judgement",
+          "expected": {
+            "type": "U8",
+            "operands": [
+              {
+                "value": {
+                  "param": "cell"
+                },
+                "type": {
+                  "ref": "write",
+                  "region": "storage",
+                  "to": "U8"
+                }
+              }
+            ],
+            "callee": null,
+            "errors": []
+          },
+          "actual": {
+            "type": "U8",
+            "operands": [],
+            "callee": null,
+            "errors": []
+          }
+        }
+      },
+      "ms": 22.338
+    },
+    {
+      "case": "tamper-value-type",
+      "kind": "negative",
+      "section": "17.7/18",
+      "criteria": [
+        16,
+        17,
+        18,
+        21
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "recomputedHash": true,
+        "diagnostic": {
+          "version": 1,
+          "stage": "validation",
+          "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+          "module": "sensor",
+          "definition": "touch",
+          "node": "before",
+          "field": "/modules/1/definitions/0/blocks/entry",
+          "route": [],
+          "code": "InvalidSIR",
+          "rule": "independent per-op type/operand/result/error judgement",
+          "expected": {
+            "type": "U8",
+            "operands": [
+              {
+                "value": {
+                  "param": "cell"
+                },
+                "type": {
+                  "ref": "write",
+                  "region": "storage",
+                  "to": "U8"
+                }
+              }
+            ],
+            "callee": null,
+            "errors": []
+          },
+          "actual": {
+            "type": "Bool",
+            "operands": [
+              {
+                "type": {
+                  "ref": "write",
+                  "region": "storage",
+                  "to": "U8"
+                },
+                "value": {
+                  "param": "cell"
+                }
+              }
+            ],
+            "callee": null,
+            "errors": []
+          }
+        }
+      },
+      "ms": 17.357
+    },
+    {
+      "case": "tamper-args",
+      "kind": "negative",
+      "section": "17.7/18",
+      "criteria": [
+        16,
+        17,
+        18,
+        21
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "recomputedHash": true,
+        "diagnostic": {
+          "version": 1,
+          "stage": "validation",
+          "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+          "module": "sensor",
+          "definition": "touch",
+          "node": "before",
+          "field": "/modules/1/definitions/0/blocks/entry",
+          "route": [],
+          "code": "InvalidSIR",
+          "rule": "pinned operands, version, order and identity",
+          "expected": {
+            "args": [
+              {
+                "param": "cell"
+              }
+            ],
+            "id": "before",
+            "op": "ref.load",
+            "version": 1
+          },
+          "actual": {
+            "args": [
+              {
+                "u32": 3
+              }
+            ],
+            "id": "before",
+            "op": "ref.load",
+            "version": 1
+          }
+        }
+      },
+      "ms": 18.538
+    },
+    {
+      "case": "tamper-effects",
+      "kind": "negative",
+      "section": "17.7/18",
+      "criteria": [
+        16,
+        17,
+        18,
+        21
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "recomputedHash": true,
+        "diagnostic": {
+          "version": 1,
+          "stage": "validation",
+          "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+          "module": "sensor",
+          "definition": "touch",
+          "node": "before",
+          "field": "/modules/1/definitions/0/blocks/entry",
+          "route": [],
+          "code": "InvalidSIR",
+          "rule": "local and substituted call effects",
+          "expected": [
+            {
+              "kind": "Read",
+              "region": "storage"
+            }
+          ],
+          "actual": []
+        }
+      },
+      "ms": 26.415
+    },
+    {
+      "case": "tamper-summary",
+      "kind": "negative",
+      "section": "17.7/18",
+      "criteria": [
+        16,
+        17,
+        18,
+        21
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "recomputedHash": true,
+        "diagnostic": {
+          "version": 1,
+          "stage": "validation",
+          "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+          "module": "sensor",
+          "definition": "touch",
+          "node": null,
+          "field": "/modules/1/definitions/0",
+          "route": [],
+          "code": "InvalidSIR",
+          "rule": "summary over reachable operations and verified callees",
+          "expected": {
+            "direct": [
+              {
+                "kind": "Read",
+                "region": "storage"
+              },
+              {
+                "kind": "Write",
+                "region": "storage"
+              }
+            ],
+            "transitive": [],
+            "total": [
+              {
+                "kind": "Read",
+                "region": "storage"
+              },
+              {
+                "kind": "Write",
+                "region": "storage"
+              }
+            ],
+            "regions": [
+              {
+                "kind": "Read",
+                "region": "storage"
+              },
+              {
+                "kind": "Write",
+                "region": "storage"
+              }
+            ],
+            "errors": [],
+            "halts": [],
+            "callees": []
+          },
+          "actual": {
+            "callees": [],
+            "direct": [
+              {
+                "kind": "Read",
+                "region": "storage"
+              },
+              {
+                "kind": "Write",
+                "region": "storage"
+              }
+            ],
+            "errors": [],
+            "halts": [],
+            "regions": [
+              {
+                "kind": "Read",
+                "region": "storage"
+              },
+              {
+                "kind": "Write",
+                "region": "storage"
+              }
+            ],
+            "total": [],
+            "transitive": []
+          }
+        }
+      },
+      "ms": 26.537
+    },
+    {
+      "case": "tamper-memory",
+      "kind": "negative",
+      "section": "17.7/18",
+      "criteria": [
+        16,
+        17,
+        18,
+        21
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "recomputedHash": true,
+        "diagnostic": {
+          "version": 1,
+          "stage": "validation",
+          "revision": null,
+          "module": null,
+          "definition": null,
+          "node": null,
+          "field": null,
+          "route": [],
+          "code": "InvalidSIR",
+          "rule": "invalid SIR structure",
+          "expected": null,
+          "actual": "'before'"
+        }
+      },
+      "ms": 5.298
+    },
+    {
+      "case": "tamper-borrow",
+      "kind": "negative",
+      "section": "17.7/18",
+      "criteria": [
+        16,
+        17,
+        18,
+        21
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "recomputedHash": true,
+        "diagnostic": {
+          "version": 1,
+          "stage": "validation",
+          "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+          "module": "sensor",
+          "definition": "touch",
+          "node": "before",
+          "field": "/blocks/entry",
+          "route": [],
+          "code": "InvalidSIR",
+          "rule": "memory certificate references existing states",
+          "expected": null,
+          "actual": null
+        }
+      },
+      "ms": 7.752
+    },
+    {
+      "case": "tamper-errors",
+      "kind": "negative",
+      "section": "17.7/18",
+      "criteria": [
+        16,
+        17,
+        18,
+        21
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "recomputedHash": true,
+        "diagnostic": {
+          "version": 1,
+          "stage": "validation",
+          "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+          "module": "sensor",
+          "definition": "touch",
+          "node": "before",
+          "field": "/modules/1/definitions/0/blocks/entry",
+          "route": [],
+          "code": "InvalidSIR",
+          "rule": "independent per-op type/operand/result/error judgement",
+          "expected": {
+            "type": "U8",
+            "operands": [
+              {
+                "value": {
+                  "param": "cell"
+                },
+                "type": {
+                  "ref": "write",
+                  "region": "storage",
+                  "to": "U8"
+                }
+              }
+            ],
+            "callee": null,
+            "errors": []
+          },
+          "actual": {
+            "type": "U8",
+            "operands": [
+              {
+                "type": {
+                  "ref": "write",
+                  "region": "storage",
+                  "to": "U8"
+                },
+                "value": {
+                  "param": "cell"
+                }
+              }
+            ],
+            "callee": null,
+            "errors": [
+              "Underflow"
+            ]
+          }
+        }
+      },
+      "ms": 26.544
+    },
+    {
+      "case": "tamper-flow",
+      "kind": "negative",
+      "section": "17.7/18",
+      "criteria": [
+        16,
+        17,
+        18,
+        21
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "recomputedHash": true,
+        "diagnostic": {
+          "version": 1,
+          "stage": "validation",
+          "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+          "module": "sensor",
+          "definition": "touch",
+          "node": null,
+          "field": "/modules/1/definitions/0",
+          "route": [],
+          "code": "InvalidSIR",
+          "rule": "dominance, predecessors and reachable blocks",
+          "expected": {
+            "entry": "entry",
+            "reachable": [
+              "entry"
+            ],
+            "unreachable": [],
+            "successors": {
+              "entry": []
+            },
+            "predecessors": {
+              "entry": []
+            },
+            "immediateDominator": {
+              "entry": null
+            },
+            "reversePostorder": [
+              "entry"
+            ]
+          },
+          "actual": {
+            "entry": "entry",
+            "immediateDominator": {
+              "entry": null
+            },
+            "predecessors": {
+              "entry": []
+            },
+            "reachable": [],
+            "reversePostorder": [
+              "entry"
+            ],
+            "successors": {
+              "entry": []
+            },
+            "unreachable": []
+          }
+        }
+      },
+      "ms": 22.609
+    },
+    {
+      "case": "tamper-callee",
+      "kind": "negative",
+      "section": "17.7/18",
+      "criteria": [
+        16,
+        17,
+        18,
+        21
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "recomputedHash": true,
+        "diagnostic": {
+          "version": 1,
+          "stage": "validation",
+          "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+          "module": "app",
+          "definition": "run",
+          "node": "request",
+          "field": "/modules/0/definitions/1/blocks/entry",
+          "route": [],
+          "code": "InvalidSIR",
+          "rule": "independent per-op type/operand/result/error judgement",
+          "expected": {
+            "type": "U8",
+            "operands": [
+              {
+                "value": {
+                  "param": "arg"
+                },
+                "type": {
+                  "ref": "write",
+                  "region": "output",
+                  "to": "U8"
+                }
+              }
+            ],
+            "callee": [
+              "relay",
+              "app",
+              "relay"
+            ],
+            "errors": [],
+            "regionMap": {
+              "middle": "output"
+            }
+          },
+          "actual": {
+            "type": "U8",
+            "operands": [
+              {
+                "type": {
+                  "ref": "write",
+                  "region": "output",
+                  "to": "U8"
+                },
+                "value": {
+                  "param": "arg"
+                }
+              }
+            ],
+            "callee": [
+              "relay",
+              "sensor",
+              "touch"
+            ],
+            "errors": [],
+            "regionMap": {
+              "middle": "output"
+            }
+          }
+        }
+      },
+      "ms": 32.451
+    },
+    {
+      "case": "tamper-contract",
+      "kind": "negative",
+      "section": "17.7/18",
+      "criteria": [
+        16,
+        17,
+        18,
+        21
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "recomputedHash": true,
+        "diagnostic": {
+          "version": 1,
+          "stage": "validation",
+          "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+          "module": "sensor",
+          "definition": "touch",
+          "node": null,
+          "field": "/modules/1/definitions/0",
+          "route": [],
+          "code": "InvalidSIR",
+          "rule": "verified function signature",
+          "expected": {
+            "effects": [
+              {
+                "kind": "Read",
+                "region": "storage"
+              },
+              {
+                "kind": "Write",
+                "region": "storage"
+              }
+            ],
+            "ensures": [],
+            "parameters": [
+              {
+                "id": "cell",
+                "type": {
+                  "ref": "write",
+                  "region": "storage",
+                  "to": "U8"
+                }
+              }
+            ],
+            "regions": [
+              "storage"
+            ],
+            "requires": [],
+            "result": "U8"
+          },
+          "actual": {
+            "effects": [],
+            "ensures": [],
+            "parameters": [
+              {
+                "id": "cell",
+                "type": {
+                  "ref": "write",
+                  "region": "storage",
+                  "to": "U8"
+                }
+              }
+            ],
+            "regions": [
+              "storage"
+            ],
+            "requires": [],
+            "result": "U8"
+          }
+        }
+      },
+      "ms": 19.795
+    },
+    {
+      "case": "tamper-unsupported",
+      "kind": "negative",
+      "section": "17.7/18",
+      "criteria": [
+        16,
+        17,
+        18,
+        21
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "recomputedHash": true,
+        "diagnostic": {
+          "version": 1,
+          "stage": "validation",
+          "revision": null,
+          "module": null,
+          "definition": null,
+          "node": null,
+          "field": null,
+          "route": [],
+          "code": "InvalidSIR",
+          "rule": "invalid SIR structure",
+          "expected": null,
+          "actual": "invalid opcode/version"
+        }
+      },
+      "ms": 7.765
+    },
+    {
+      "case": "tamper-hash",
+      "kind": "negative",
+      "section": "17.7/18",
+      "criteria": [
+        16,
+        17,
+        18,
+        21
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "recomputedHash": false,
+        "diagnostic": {
+          "version": 1,
+          "stage": "validation",
+          "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+          "module": null,
+          "definition": null,
+          "node": null,
+          "field": "/sirHash",
+          "route": [],
+          "code": "InvalidSIR",
+          "rule": "SIR/1 domain digest",
+          "expected": "sha256:a2eb7a65e38b4087ca461184be0b6b6effcdb19c05bb092689fd33403f03f262",
+          "actual": "sha256:9999999999999999999999999999999999999999999999999999999999999999"
+        }
+      },
+      "ms": 12.242
+    },
+    {
+      "case": "tamper-origin",
+      "kind": "negative",
+      "section": "17.7/18",
+      "criteria": [
+        16,
+        17,
+        18,
+        21
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "recomputedHash": true,
+        "diagnostic": {
+          "version": 1,
+          "stage": "validation",
+          "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+          "module": "sensor",
+          "definition": "touch",
+          "node": "before",
+          "field": "/blocks/entry",
+          "route": [],
+          "code": "InvalidOrigin",
+          "rule": "origin agrees with semantic node",
+          "expected": {
+            "project": "relay",
+            "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+            "module": "sensor",
+            "definition": "touch",
+            "block": "entry",
+            "node": "before",
+            "op": "ref.load",
+            "version": 1
+          },
+          "actual": {
+            "block": "entry",
+            "definition": "touch",
+            "module": "sensor",
+            "node": "lost",
+            "op": "ref.load",
+            "project": "relay",
+            "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+            "version": 1
+          }
+        }
+      },
+      "ms": 6.832
+    },
+    {
+      "case": "tamper-index",
+      "kind": "negative",
+      "section": "17.7/18",
+      "criteria": [
+        16,
+        17,
+        18,
+        21
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "recomputedHash": true,
+        "diagnostic": {
+          "version": 1,
+          "stage": "validation",
+          "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+          "module": null,
+          "definition": null,
+          "node": null,
+          "field": "/originMap",
+          "route": [],
+          "code": "InvalidOrigin",
+          "rule": "W1 input facts",
+          "expected": {
+            "kind": "list",
+            "count": 3
+          },
+          "actual": []
+        }
+      },
+      "ms": 11.92
+    },
+    {
+      "case": "tamper-root",
+      "kind": "negative",
+      "section": "17.7/18",
+      "criteria": [
+        16,
+        17,
+        18,
+        21
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "recomputedHash": true,
+        "diagnostic": {
+          "version": 1,
+          "stage": "validation",
+          "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+          "module": null,
+          "definition": null,
+          "node": null,
+          "field": "/root",
+          "route": [],
+          "code": "SnapshotMismatch",
+          "rule": "caller-selected W1 input",
+          "expected": "sha256:c4efc832f5044b52fad485095b5958630f765e12c775451eeb46b818eb93533f",
+          "actual": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      },
+      "ms": 4.086
+    },
+    {
+      "case": "tamper-revision",
+      "kind": "negative",
+      "section": "17.7/18",
+      "criteria": [
+        16,
+        17,
+        18,
+        21
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "recomputedHash": true,
+        "diagnostic": {
+          "version": 1,
+          "stage": "validation",
+          "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+          "module": null,
+          "definition": null,
+          "node": null,
+          "field": "/revision",
+          "route": [],
+          "code": "SnapshotMismatch",
+          "rule": "caller-selected W1 input",
+          "expected": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+          "actual": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+        }
+      },
+      "ms": 3.718
+    },
+    {
+      "case": "tamper-duplicate",
+      "kind": "negative",
+      "section": "17.7/18",
+      "criteria": [
+        16,
+        17,
+        18,
+        21
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "recomputedHash": true,
+        "diagnostic": {
+          "version": 1,
+          "stage": "validation",
+          "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+          "module": "sensor",
+          "definition": "touch",
+          "node": "before",
+          "field": "/blocks/entry",
+          "route": [],
+          "code": "InvalidSIR",
+          "rule": "duplicate NodeID",
+          "expected": null,
+          "actual": null
+        }
+      },
+      "ms": 10.646
+    },
+    {
+      "case": "tamper-terminator",
+      "kind": "negative",
+      "section": "17.7/18",
+      "criteria": [
+        16,
+        17,
+        18,
+        21
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "recomputedHash": true,
+        "diagnostic": {
+          "version": 1,
+          "stage": "validation",
+          "revision": null,
+          "module": null,
+          "definition": null,
+          "node": null,
+          "field": null,
+          "route": [],
+          "code": "InvalidSIR",
+          "rule": "invalid SIR structure",
+          "expected": null,
+          "actual": "'target'"
+        }
+      },
+      "ms": 7.535
+    },
+    {
+      "case": "absent-source-evidence",
+      "kind": "negative",
+      "section": "17.7",
+      "criteria": [
+        17,
+        23,
+        21
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "validation": "Unknown",
+        "diagnostic": {
+          "version": 1,
+          "stage": "validation",
+          "revision": null,
+          "module": null,
+          "definition": null,
+          "node": null,
+          "field": null,
+          "route": [],
+          "code": "InvalidEvidence",
+          "rule": "independently pinned source unavailable",
+          "expected": null,
+          "actual": null
+        }
+      },
+      "ms": 2.284
+    },
+    {
+      "case": "validator-out-of-budget",
+      "kind": "negative",
+      "section": "17.4/17.7",
+      "criteria": [
+        14,
+        17,
+        21
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "validation": "Unknown",
+        "diagnostic": {
+          "version": 1,
+          "stage": "validation",
+          "revision": null,
+          "module": null,
+          "definition": null,
+          "node": null,
+          "field": null,
+          "route": [],
+          "code": "ResourceLimit",
+          "rule": "positive validator budget",
+          "expected": null,
+          "actual": null
+        }
+      },
+      "ms": 0.259
+    },
+    {
+      "case": "CLI-and-separate-processes",
+      "kind": "positive",
+      "section": "15/17.7",
+      "criteria": [
+        15,
+        17,
+        19,
+        23,
+        20
+      ],
+      "status": "Accepted",
+      "evidence": {
+        "stdoutBytes": {
+          "semantic check": 279,
+          "semantic types": 486,
+          "semantic ownership": 5629,
+          "semantic effects": 447,
+          "semantic export": 10544,
+          "sir validate": 279,
+          "sir inspect": 537
+        },
+        "PYTHONHASHSEED": [
+          0,
+          31,
+          271
+        ],
+        "cliBytes": 10544,
+        "cliSha256": "6ea5f6e53261baa17eb044f50ada57606c6e728eaa1ff1dbd9546b2fcc02eead"
+      },
+      "ms": 28508.385
+    },
+    {
+      "case": "growing-functions-and-blocks",
+      "kind": "positive",
+      "section": "19",
+      "criteria": [
+        14,
+        15,
+        22,
+        20
+      ],
+      "status": "Accepted",
+      "evidence": [
+        {
+          "functions": 2,
+          "blocks": 6,
+          "bytes": 8772,
+          "frontendMs": 28.398,
+          "semanticWithValidationMs": 12.991,
+          "validateAgainMs": 8.523,
+          "sirHash": "sha256:82b1b22d4c4f56d86045ccb3ff7d120c6bb6009fa1ce518a44f415979b8b94c1"
+        },
+        {
+          "functions": 4,
+          "blocks": 20,
+          "bytes": 24822,
+          "frontendMs": 117.431,
+          "semanticWithValidationMs": 48.381,
+          "validateAgainMs": 22.055,
+          "sirHash": "sha256:fd7acb9e6c640e5cb49e0fbc918761fd31cd112c39faae9003ddd328975c2f5b"
+        },
+        {
+          "functions": 8,
+          "blocks": 72,
+          "bytes": 81738,
+          "frontendMs": 221.408,
+          "semanticWithValidationMs": 110.825,
+          "validateAgainMs": 66.877,
+          "sirHash": "sha256:8750aaaecc04b8bf07e527e0adee7ac9f8ee3d9155060093e3262f1443a1eb0d"
+        }
+      ],
+      "ms": 647.831
+    }
+  ]
+}

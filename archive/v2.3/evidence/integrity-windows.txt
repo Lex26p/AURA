@@ -1,0 +1,14 @@
+PASS out-of-budget durable dispatch count -- ERROR resolution audit: invalid pending receipt dispatch
+PASS durable dispatch without an open obligation -- ERROR resolution audit: missing 0000000000000000000000000000000000000000000000000000000000000000
+PASS unregistered supplier attestation -- ERROR resolution audit: receipt transport has no matching original authority and supplier
+PASS mismatched operation for the recorded amount decision -- ERROR resolution audit: receipt, owner decision and local accounting disagree
+PASS duplicate receipt-attempt ID -- ERROR resolution audit: duplicate applied resolution command
+PASS deterministic replay of a duplicate attempt -- ERROR resolution: completed or duplicate request
+PASS substituted owner identity -- ERROR owner: decision context or consequences mismatch
+PASS altered signed rationale -- ERROR owner: invalid signature
+PASS deterministic replay of a forged owner decision -- ERROR owner: invalid signature
+PASS external refusal manufactured by internal loss -- ERROR resolution audit: receipt, owner decision and local accounting disagree
+PASS inventory credit without compensation -- ERROR resolution audit: receipt, owner decision and local accounting disagree
+PASS unresolved obligation omitted from checkpoint -- ERROR obligation: missing or spurious carried reservation
+PASS archive link that omits an active obligation -- ERROR service: checkpoint fingerprint mismatch
+PASS archive link that omits prior signed evidence -- ERROR service: checkpoint fingerprint mismatch

@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aura:diagnostic:1",
+  "title": "W0/W1 diagnostic envelope",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "stage": {
+      "enum": [
+        "open",
+        "integrity",
+        "structure",
+        "binding",
+        "pin",
+        "type",
+        "validation"
+      ]
+    },
+    "revision": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "module": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "definition": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "node": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "field": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "route": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "code": {
+      "type": "string",
+      "minLength": 1
+    },
+    "rule": {
+      "type": "string",
+      "minLength": 1
+    },
+    "expected": {},
+    "actual": {}
+  },
+  "required": [
+    "version",
+    "stage",
+    "revision",
+    "module",
+    "definition",
+    "node",
+    "field",
+    "route",
+    "code",
+    "rule",
+    "expected",
+    "actual"
+  ],
+  "additionalProperties": false
+}

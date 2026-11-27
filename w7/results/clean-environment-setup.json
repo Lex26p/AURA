@@ -1,0 +1,55 @@
+{
+  "arch": "amd64",
+  "archiveKeyringSHA256": "80a36b0a6de2f69f49d2df75ef473ccde121e9e190b9ea01d20a4f63778d5c31",
+  "basePackageCount": 174,
+  "cachedDebCount": 250,
+  "debootstrap": "debootstrap 1.0.142ubuntu2",
+  "earlierAttempt": "{'command': ['chroot', '/var/tmp/aura-core0-w7-clean/root-u02c00iq', 'apt-get', '-y', '--no-install-recommends', 'install', 'binutils=2.46-3ubuntu2', 'binutils-x86-64-linux-gnu=2.46-3ubuntu2', '/tmp/aura-debs/gcc_4%3a15.2.0-5ubuntu1_amd64.deb', '/tmp/aura-debs/gcc-15_15.2.0-16ubuntu1_amd64.deb', 'libc6-dev:amd64=2.43-2ubuntu2.7', 'libpython3.14-minimal:amd64=3.14.4-1ubuntu0.2', 'libpython3.14-stdlib:amd64=3.14.4-1ubuntu0.2', 'llvm-21=1:21.1.8-6ubuntu1', 'python3=3.14.3-0ubuntu2', 'python3-attr=25.4.0-1build1', 'python3-jsonschema=4.19.2-6ubuntu2', 'python3-jsonschema-specifications=2023.12.1-4', 'python3-referencing=0.36.2-1ubuntu2', 'python3-rpds-py=0.27.1-2ubuntu3', 'python3.14=3.14.4-1ubuntu0.2', 'python3.14-minimal=3.14.4-1ubuntu0.2'], 'exit': 100, 'stdout': 'c6-dev : Depends: libc6 (= 2.43-2ubuntu2.7) but 2.43-2ubuntu2 is to be installed\\n             Depends: libc-dev-bin (= 2.43-2ubuntu2.7) but it is not going to be installed\\n             Depends: linux-libc-dev but it is not going to be installed\\n             Depends: rpcsvc-proto but it is not going to be installed\\n libpython3.14-stdlib : Depends: media-types but it is not going to be installed or\\n                                 mime-support but it is not installable\\n                        Depends: netbase but it is not going to be installed\\n                        Depends: tzdata but it is not going to be installed\\n                        Depends: libffi8 (>= 3.4) but it is not going to be installed\\n                        Depends: libreadline8t64 (>= 7.0~beta) but it is not going to be installed\\n                        Depends: libsqlite3-0 (>= 3.36.0) but it is not going to be installed\\n llvm-21 : Depends: llvm-21-runtime (= 1:21.1.8-6ubuntu1) but it is not going to be installed\\n           Depends: llvm-21-linker-tools (= 1:21.1.8-6ubuntu1) but it is not going to be installed\\n           Depends: libcurl4t64 (>= 7.16.2) but it is not going to be installed\\n           Depends: libllvm21 (>= 1:21.1.0) but it is not going to be installed\\n           Depends: libpfm4 but it is not going to be installed\\n python3 : PreDepends: python3-minimal (= 3.14.3-0ubuntu2) but it is not going to be installed\\n           Depends: libpython3-stdlib (= 3.14.3-0ubuntu2) but it is not going to be installed\\n python3.14 : Depends: media-types but it is not going to be installed or\\n                       mime-support but it is not installable\\n              Depends: tzdata but it is not going to be installed\\n python3.14-minimal : Depends: libexpat1 (>= 2.7.2) but it is not going to be installed\\n', 'stderr': 'E: Unable to satisfy dependencies. Reached two conflicting assignments:\\n   1. binutils-x86-64-linux-gnu:amd64=2.46-3ubuntu2 is selected for install\\n   2. binutils-x86-64-linux-gnu:amd64=2.46-3ubuntu2 Depends binutils-common (= 2.46-3ubuntu2)\\n      but none of the choices are installable:\\n      - binutils-common:amd64=2.46-3ubuntu2 is not selected for install\\n'}",
+  "elapsedSeconds": 47.38,
+  "osRelease": "PRETTY_NAME=\"Ubuntu 26.04 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"26.04\"\nVERSION=\"26.04 (Resolute Raccoon)\"\nVERSION_CODENAME=resolute\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=resolute\nLOGO=ubuntu-logo\n",
+  "packages": [
+    "binutils-common:amd64=2.46-3ubuntu2",
+    "binutils-x86-64-linux-gnu=2.46-3ubuntu2",
+    "binutils=2.46-3ubuntu2",
+    "gcc-15=15.2.0-16ubuntu1",
+    "gcc=4:15.2.0-5ubuntu1",
+    "libbinutils:amd64=2.46-3ubuntu2",
+    "libc6-dev:amd64=2.43-2ubuntu2.7",
+    "libctf-nobfd0:amd64=2.46-3ubuntu2",
+    "libctf0:amd64=2.46-3ubuntu2",
+    "libgprofng0:amd64=2.46-3ubuntu2",
+    "libllvm21:amd64=1:21.1.8-6ubuntu1",
+    "libpython3-stdlib:amd64=3.14.3-0ubuntu2",
+    "libpython3.14-minimal:amd64=3.14.4-1ubuntu0.2",
+    "libpython3.14-stdlib:amd64=3.14.4-1ubuntu0.2",
+    "libsframe3:amd64=2.46-3ubuntu2",
+    "llvm-21-linker-tools=1:21.1.8-6ubuntu1",
+    "llvm-21-runtime=1:21.1.8-6ubuntu1",
+    "llvm-21=1:21.1.8-6ubuntu1",
+    "python3-attr=25.4.0-1build1",
+    "python3-jsonschema-specifications=2023.12.1-4",
+    "python3-jsonschema=4.19.2-6ubuntu2",
+    "python3-minimal=3.14.3-0ubuntu2",
+    "python3-referencing=0.36.2-1ubuntu2",
+    "python3-rpds-py=0.27.1-2ubuntu3",
+    "python3.14-minimal=3.14.4-1ubuntu0.2",
+    "python3.14=3.14.4-1ubuntu0.2",
+    "python3=3.14.3-0ubuntu2"
+  ],
+  "privateDirectory": "root-u02c00iq",
+  "reusedVerifiedDebs": [
+    {
+      "file": "gcc_4%3a15.2.0-5ubuntu1_amd64.deb",
+      "sha256": "d780844418b745c432a5d6c85f055625f37e27523b026baee0c87d386a0aab0a"
+    },
+    {
+      "file": "gcc-15_15.2.0-16ubuntu1_amd64.deb",
+      "sha256": "28da225c111d3ce9d230209cca24db46ec645f631f593f188bef718d8a1e4711"
+    }
+  ],
+  "rootInstallation": "new debootstrap --variant=minbase",
+  "sharedHostKernel": "6.18.40.1-microsoft-standard-WSL2",
+  "status": "Accepted",
+  "suite": "resolute",
+  "ubuntuMirror": "https://archive.ubuntu.com/ubuntu"
+}

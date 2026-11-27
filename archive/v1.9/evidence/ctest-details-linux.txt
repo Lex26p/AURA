@@ -1,0 +1,177 @@
+Start testing: Nov 19 18:08 MSK
+----------------------------------------------------------
+5/8 Testing: development
+5/8 Test: development
+Command: "/usr/bin/python3" "/mnt/c/Projects/AURA/v1.9/tests/development.py" "/home/sansa/.cache/aura-v19.u7yuraD4/all/aura"
+Directory: /home/sansa/.cache/aura-v19.u7yuraD4/all
+"development" start time: Nov 19 18:08 MSK
+Output:
+----------------------------------------------------------
+PASS guide, empty baseline, direct nested dependencies and literal list
+PASS invalid MARK, exact trace length range, DRAFT and admission guard
+PASS malformed DEFINE retains READY; signature edit preserves body, invalidates verdict and permits repair
+PASS first output and state differences, preserved READY hash and owner admission
+<end of output>
+Test time =   0.69 sec
+----------------------------------------------------------
+Test Passed.
+"development" end time: Nov 19 18:08 MSK
+"development" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/8 Testing: operators
+2/8 Test: operators
+Command: "/home/sansa/.cache/aura-v19.u7yuraD4/all/aura_operators_tests"
+Directory: /home/sansa/.cache/aura-v19.u7yuraD4/all
+"operators" start time: Nov 19 18:08 MSK
+Output:
+----------------------------------------------------------
+44 V1.9 operator checks passed
+<end of output>
+Test time =   1.06 sec
+----------------------------------------------------------
+Test Passed.
+"operators" end time: Nov 19 18:08 MSK
+"operators" time elapsed: 00:00:01
+----------------------------------------------------------
+
+8/8 Testing: worker_protocol
+8/8 Test: worker_protocol
+Command: "/usr/bin/python3" "/mnt/c/Projects/AURA/v1.9/adapters/../tests/worker_protocol.py" "/home/sansa/.cache/aura-v19.u7yuraD4/all/adapters/aura-record-db" "/home/sansa/.cache/aura-v19.u7yuraD4/all/adapters/aura-file-reader" "/home/sansa/.cache/aura-v19.u7yuraD4/all/adapters/aura-db-crash" "/home/sansa/.cache/aura-v19.u7yuraD4/all/adapters/aura-db-crash-before"
+Directory: /home/sansa/.cache/aura-v19.u7yuraD4/all/adapters
+"worker_protocol" start time: Nov 19 18:08 MSK
+Output:
+----------------------------------------------------------
+PASS direct handshake, exact descriptor, version and framing, graceful shutdown
+PASS independent process restart, retained grant-scoped receipt, ID conflict and duplicate-key refusal
+PASS durable before/after crash, lookup of uncertain operation, all four database operations
+PASS interrupted tail recovery and refusal to alter inconsistent committed data
+PASS second implementation: exact UTF-8 read, metadata and typed refusal
+<end of output>
+Test time =   0.48 sec
+----------------------------------------------------------
+Test Passed.
+"worker_protocol" end time: Nov 19 18:08 MSK
+"worker_protocol" time elapsed: 00:00:00
+----------------------------------------------------------
+
+1/8 Testing: engine
+1/8 Test: engine
+Command: "/home/sansa/.cache/aura-v19.u7yuraD4/all/aura_engine_tests"
+Directory: /home/sansa/.cache/aura-v19.u7yuraD4/all
+"engine" start time: Nov 19 18:08 MSK
+Output:
+----------------------------------------------------------
+48 low-level checks passed
+<end of output>
+Test time =   0.07 sec
+----------------------------------------------------------
+Test Passed.
+"engine" end time: Nov 19 18:08 MSK
+"engine" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/8 Testing: catalog
+3/8 Test: catalog
+Command: "/home/sansa/.cache/aura-v19.u7yuraD4/all/aura_catalog_tests"
+Directory: /home/sansa/.cache/aura-v19.u7yuraD4/all
+"catalog" start time: Nov 19 18:08 MSK
+Output:
+----------------------------------------------------------
+36 generic descriptor, authority and wire-outcome checks passed
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"catalog" end time: Nov 19 18:08 MSK
+"catalog" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/8 Testing: validation
+4/8 Test: validation
+Command: "/usr/bin/python3" "/mnt/c/Projects/AURA/v1.9/tests/validation.py" "/home/sansa/.cache/aura-v19.u7yuraD4/all/aura"
+Directory: /home/sansa/.cache/aura-v19.u7yuraD4/all
+"validation" start time: Nov 19 18:08 MSK
+Output:
+----------------------------------------------------------
+PASS Predicate precedes bound, negative bound is a domain error; rollback holds
+PASS Insufficient local bound produces a resource outcome and preserves state
+PASS Unexpected resource refusal produces a counterexample
+PASS Unknown limit type
+PASS Predicate must be Bool
+PASS Accumulator type invariant
+PASS Initializer is outside binder
+PASS Limit is outside binder
+PASS Both lazy disjunction operands checked
+PASS Quotient operand type
+PASS Remainder operand type
+PASS Fallback branch checked even on success
+PASS Invalid recover code 'resource-limit'
+PASS Invalid recover code 'iteration-limit'
+PASS Invalid recover code 'input-type'
+PASS Invalid recover code 'reject:'
+PASS Invalid recover code 'reject:a\x00b'
+PASS Malformed iterate
+PASS No arbitrary contract error strings
+PASS Type-correct wrong body is rejected by owner examples
+PASS Exact domain recovery leaves a resource refusal visible
+PASS Handled divide-by-zero and lazy fallback
+PASS Unmatched error remains a domain failure
+PASS Unexecuted nested loop in unused function is still checked
+PASS Global budget wins before a huge local bound
+Passed 25 V1.9 validation checks.
+<end of output>
+Test time =   1.02 sec
+----------------------------------------------------------
+Test Passed.
+"validation" end time: Nov 19 18:08 MSK
+"validation" time elapsed: 00:00:01
+----------------------------------------------------------
+
+7/8 Testing: ai_replay
+7/8 Test: ai_replay
+Command: "/usr/bin/python3" "/mnt/c/Projects/AURA/v1.9/tests/ai_replay.py" "/home/sansa/.cache/aura-v19.u7yuraD4/all/aura" "/home/sansa/.cache/aura-v19.u7yuraD4/all/adapters/aura-record-db" "/home/sansa/.cache/aura-v19.u7yuraD4/all/adapters/aura-file-reader" "/home/sansa/.cache/aura-v19.u7yuraD4/all/adapters/aura-db-crash" "/home/sansa/.cache/aura-v19.u7yuraD4/all/adapters/aura-db-timeout" "/home/sansa/.cache/aura-v19.u7yuraD4/all/adapters/aura-isolation-check"
+Directory: /home/sansa/.cache/aura-v19.u7yuraD4/all
+"ai_replay" start time: Nov 19 18:08 MSK
+Output:
+----------------------------------------------------------
+PASS 14 actual AI discovery and authorship replayed: 42 calls, R1 candidate=d6be0ca1ae433215436cac709fbc2d301fe2e833c41ecbf48b64bb7cf2293116
+<end of output>
+Test time =   1.00 sec
+----------------------------------------------------------
+Test Passed.
+"ai_replay" end time: Nov 19 18:08 MSK
+"ai_replay" time elapsed: 00:00:00
+----------------------------------------------------------
+
+6/8 Testing: acceptance
+6/8 Test: acceptance
+Command: "/usr/bin/python3" "/mnt/c/Projects/AURA/v1.9/tests/acceptance.py" "/home/sansa/.cache/aura-v19.u7yuraD4/all/aura" "/home/sansa/.cache/aura-v19.u7yuraD4/all/adapters/aura-record-db" "/home/sansa/.cache/aura-v19.u7yuraD4/all/adapters/aura-file-reader" "/home/sansa/.cache/aura-v19.u7yuraD4/all/adapters/aura-db-crash" "/home/sansa/.cache/aura-v19.u7yuraD4/all/adapters/aura-db-timeout" "/home/sansa/.cache/aura-v19.u7yuraD4/all/adapters/aura-isolation-check"
+Directory: /home/sansa/.cache/aura-v19.u7yuraD4/all
+"acceptance" start time: Nov 19 18:08 MSK
+Output:
+----------------------------------------------------------
+PASS 01 installed a new worker into a running-format project; unchanged core SHA-256 696b53739552dac110ca26b539323115d4a28bc45cc6f5c270bcfbf1003d6ea6
+PASS 02 identity pin and advertised descriptor checked before registration
+PASS 03 exact supported operations, schemas, budgets and retry rules discovered
+PASS 05 undeclared operation rejected by independent Validation
+PASS 06 no action without a grant; read-only resource cannot grant add
+PASS 04 granted add, lookup, list, count and recorded file content
+PASS 07 revoked grant and new generation both block the stale prepared action
+PASS 12 offline replay with both worker images, input document and database removed
+PASS replay matches a genuine absent receipt and rejects a journal with only its status changed
+PASS 09 crash after commit: 0.012s, unknown, no held worker lock
+PASS 10/11 crash: new authenticated process recovered same ID, one durable record
+PASS 08 timeout after commit: 2.210s, unknown, no held worker lock
+PASS 10/11 timeout: new authenticated process recovered same ID, one durable record
+PASS child observed both OS isolation controls in its own process
+logical-bytes=31814 sha256=ef5d1423e0a217e67afa2725cb8df7a896b6268bf4d7db2eef9fc375981c9354
+<end of output>
+Test time =   3.94 sec
+----------------------------------------------------------
+Test Passed.
+"acceptance" end time: Nov 19 18:08 MSK
+"acceptance" time elapsed: 00:00:03
+----------------------------------------------------------
+
+End testing: Nov 19 18:08 MSK

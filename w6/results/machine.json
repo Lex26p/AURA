@@ -1,0 +1,3394 @@
+{
+  "status": "Accepted",
+  "environment": "Linux-6.18.40.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "decoder": {
+    "program": "/usr/bin/objdump",
+    "realpath": "/usr/bin/x86_64-linux-gnu-objdump",
+    "sha256": "sha256:44f07f8da860b15bd4dec909f229dec536595fb170a616fe3ab29c7b21c9736f",
+    "version": "GNU objdump (GNU Binutils for Ubuntu) 2.46",
+    "implementation": "GNU binutils/libopcodes; separate process under GPLv3+, without linking its library."
+  },
+  "qualification": {
+    "machineOpIDs": 29,
+    "golden": [
+      {
+        "id": "X64.001",
+        "bytes": "89d8",
+        "mnemonic": "mov",
+        "operands": [
+          "eax",
+          "ebx"
+        ],
+        "status": "Accepted"
+      },
+      {
+        "id": "X64.002",
+        "bytes": "0fb6c3",
+        "mnemonic": "movzx",
+        "operands": [
+          "eax",
+          "bl"
+        ],
+        "status": "Accepted"
+      },
+      {
+        "id": "X64.003",
+        "bytes": "488d45f8",
+        "mnemonic": "lea",
+        "operands": [
+          "rax",
+          "[rbp-8]"
+        ],
+        "status": "Accepted"
+      },
+      {
+        "id": "X64.004",
+        "bytes": "55",
+        "mnemonic": "push",
+        "operands": [
+          "rbp"
+        ],
+        "status": "Accepted"
+      },
+      {
+        "id": "X64.005",
+        "bytes": "5d",
+        "mnemonic": "pop",
+        "operands": [
+          "rbp"
+        ],
+        "status": "Accepted"
+      },
+      {
+        "id": "X64.006",
+        "bytes": "01d8",
+        "mnemonic": "add",
+        "operands": [
+          "eax",
+          "ebx"
+        ],
+        "status": "Accepted"
+      },
+      {
+        "id": "X64.007",
+        "bytes": "29d8",
+        "mnemonic": "sub",
+        "operands": [
+          "eax",
+          "ebx"
+        ],
+        "status": "Accepted"
+      },
+      {
+        "id": "X64.008",
+        "bytes": "0fafc3",
+        "mnemonic": "imul",
+        "operands": [
+          "eax",
+          "ebx"
+        ],
+        "status": "Accepted"
+      },
+      {
+        "id": "X64.009",
+        "bytes": "39d8",
+        "mnemonic": "cmp",
+        "operands": [
+          "eax",
+          "ebx"
+        ],
+        "status": "Accepted"
+      },
+      {
+        "id": "X64.010",
+        "bytes": "85c0",
+        "mnemonic": "test",
+        "operands": [
+          "eax",
+          "eax"
+        ],
+        "status": "Accepted"
+      },
+      {
+        "id": "X64.011",
+        "bytes": "31c0",
+        "mnemonic": "xor",
+        "operands": [
+          "eax",
+          "eax"
+        ],
+        "status": "Accepted"
+      },
+      {
+        "id": "X64.014",
+        "bytes": "48c1e020",
+        "mnemonic": "shl",
+        "operands": [
+          "rax",
+          "32"
+        ],
+        "status": "Accepted"
+      },
+      {
+        "id": "X64.015",
+        "bytes": "48c1e820",
+        "mnemonic": "shr",
+        "operands": [
+          "rax",
+          "32"
+        ],
+        "status": "Accepted"
+      },
+      {
+        "id": "X64.016",
+        "bytes": "0f94c0",
+        "mnemonic": "sete",
+        "operands": [
+          "al"
+        ],
+        "status": "Accepted"
+      },
+      {
+        "id": "X64.017",
+        "bytes": "0f95c0",
+        "mnemonic": "setne",
+        "operands": [
+          "al"
+        ],
+        "status": "Accepted"
+      },
+      {
+        "id": "X64.018",
+        "bytes": "0f92c0",
+        "mnemonic": "setb",
+        "operands": [
+          "al"
+        ],
+        "status": "Accepted"
+      },
+      {
+        "id": "X64.019",
+        "bytes": "0f96c0",
+        "mnemonic": "setbe",
+        "operands": [
+          "al"
+        ],
+        "status": "Accepted"
+      },
+      {
+        "id": "X64.020",
+        "bytes": "0f97c0",
+        "mnemonic": "seta",
+        "operands": [
+          "al"
+        ],
+        "status": "Accepted"
+      },
+      {
+        "id": "X64.021",
+        "bytes": "0f93c0",
+        "mnemonic": "setae",
+        "operands": [
+          "al"
+        ],
+        "status": "Accepted"
+      },
+      {
+        "id": "X64.022",
+        "bytes": "7401",
+        "mnemonic": "je",
+        "operands": [
+          "@3"
+        ],
+        "status": "Accepted"
+      },
+      {
+        "id": "X64.023",
+        "bytes": "7502",
+        "mnemonic": "jne",
+        "operands": [
+          "@4"
+        ],
+        "status": "Accepted"
+      },
+      {
+        "id": "X64.024",
+        "bytes": "7203",
+        "mnemonic": "jb",
+        "operands": [
+          "@5"
+        ],
+        "status": "Accepted"
+      },
+      {
+        "id": "X64.026",
+        "bytes": "7704",
+        "mnemonic": "ja",
+        "operands": [
+          "@6"
+        ],
+        "status": "Accepted"
+      },
+      {
+        "id": "X64.028",
+        "bytes": "7805",
+        "mnemonic": "js",
+        "operands": [
+          "@7"
+        ],
+        "status": "Accepted"
+      },
+      {
+        "id": "X64.030",
+        "bytes": "eb00",
+        "mnemonic": "jmp",
+        "operands": [
+          "@2"
+        ],
+        "status": "Accepted"
+      },
+      {
+        "id": "X64.031",
+        "bytes": "e801000000",
+        "mnemonic": "call",
+        "operands": [
+          "@6"
+        ],
+        "status": "Accepted"
+      },
+      {
+        "id": "X64.032",
+        "bytes": "c3",
+        "mnemonic": "ret",
+        "operands": [],
+        "status": "Accepted"
+      },
+      {
+        "id": "X64.033",
+        "bytes": "0f05",
+        "mnemonic": "syscall",
+        "operands": [],
+        "status": "Accepted"
+      },
+      {
+        "id": "X64.034",
+        "bytes": "f3a4",
+        "mnemonic": "rep movsb",
+        "operands": [],
+        "status": "Accepted"
+      },
+      {
+        "id": "X64.001",
+        "bytes": "4188442408",
+        "mnemonic": "mov",
+        "operands": [
+          "BYTE PTR [r12+8]",
+          "al"
+        ],
+        "status": "Accepted"
+      },
+      {
+        "id": "X64.001",
+        "bytes": "4889442408",
+        "mnemonic": "mov",
+        "operands": [
+          "QWORD PTR [rsp+8]",
+          "rax"
+        ],
+        "status": "Accepted"
+      },
+      {
+        "id": "X64.001",
+        "bytes": "66448b6dfe",
+        "mnemonic": "mov",
+        "operands": [
+          "r13w",
+          "WORD PTR [rbp-2]"
+        ],
+        "status": "Accepted"
+      },
+      {
+        "id": "X64.001",
+        "bytes": "8b8500ffffff",
+        "mnemonic": "mov",
+        "operands": [
+          "eax",
+          "DWORD PTR [rbp-256]"
+        ],
+        "status": "Accepted"
+      },
+      {
+        "id": "X64.001",
+        "bytes": "488b05f9ffffff",
+        "mnemonic": "mov",
+        "operands": [
+          "rax",
+          "QWORD PTR [rip-7]"
+        ],
+        "status": "Accepted"
+      },
+      {
+        "id": "X64.001",
+        "bytes": "48b80807060504030201",
+        "mnemonic": "mov",
+        "operands": [
+          "rax",
+          "72623859790382856"
+        ],
+        "status": "Accepted"
+      },
+      {
+        "id": "X64.001",
+        "bytes": "c645ff7f",
+        "mnemonic": "mov",
+        "operands": [
+          "BYTE PTR [rbp-1]",
+          "127"
+        ],
+        "status": "Accepted"
+      },
+      {
+        "id": "X64.001",
+        "bytes": "c745fc04030201",
+        "mnemonic": "mov",
+        "operands": [
+          "DWORD PTR [rbp-4]",
+          "16909060"
+        ],
+        "status": "Accepted"
+      },
+      {
+        "id": "X64.001",
+        "bytes": "48c7c0ffffffff",
+        "mnemonic": "mov",
+        "operands": [
+          "rax",
+          "-1"
+        ],
+        "status": "Accepted"
+      },
+      {
+        "id": "X64.001",
+        "bytes": "41b1fe",
+        "mnemonic": "mov",
+        "operands": [
+          "r9b",
+          "254"
+        ],
+        "status": "Accepted"
+      },
+      {
+        "id": "X64.001",
+        "bytes": "4589f8",
+        "mnemonic": "mov",
+        "operands": [
+          "r8d",
+          "r15d"
+        ],
+        "status": "Accepted"
+      },
+      {
+        "id": "X64.002",
+        "bytes": "400fb6c7",
+        "mnemonic": "movzx",
+        "operands": [
+          "eax",
+          "dil"
+        ],
+        "status": "Accepted"
+      },
+      {
+        "id": "X64.002",
+        "bytes": "0fb745fe",
+        "mnemonic": "movzx",
+        "operands": [
+          "eax",
+          "WORD PTR [rbp-2]"
+        ],
+        "status": "Accepted"
+      },
+      {
+        "id": "X64.002",
+        "bytes": "480fb603",
+        "mnemonic": "movzx",
+        "operands": [
+          "rax",
+          "BYTE PTR [rbx]"
+        ],
+        "status": "Accepted"
+      },
+      {
+        "id": "X64.003",
+        "bytes": "4c8d1500000000",
+        "mnemonic": "lea",
+        "operands": [
+          "r10",
+          "[rip]"
+        ],
+        "status": "Accepted"
+      },
+      {
+        "id": "X64.003",
+        "bytes": "4c8d542410",
+        "mnemonic": "lea",
+        "operands": [
+          "r10",
+          "[rsp+16]"
+        ],
+        "status": "Accepted"
+      },
+      {
+        "id": "X64.004",
+        "bytes": "4154",
+        "mnemonic": "push",
+        "operands": [
+          "r12"
+        ],
+        "status": "Accepted"
+      },
+      {
+        "id": "X64.005",
+        "bytes": "415f",
+        "mnemonic": "pop",
+        "operands": [
+          "r15"
+        ],
+        "status": "Accepted"
+      },
+      {
+        "id": "X64.006",
+        "bytes": "4883c0ff",
+        "mnemonic": "add",
+        "operands": [
+          "rax",
+          "-1"
+        ],
+        "status": "Accepted"
+      },
+      {
+        "id": "X64.006",
+        "bytes": "04ff",
+        "mnemonic": "add",
+        "operands": [
+          "al",
+          "255"
+        ],
+        "status": "Accepted"
+      },
+      {
+        "id": "X64.006",
+        "bytes": "480500010000",
+        "mnemonic": "add",
+        "operands": [
+          "rax",
+          "256"
+        ],
+        "status": "Accepted"
+      },
+      {
+        "id": "X64.007",
+        "bytes": "2c01",
+        "mnemonic": "sub",
+        "operands": [
+          "al",
+          "1"
+        ],
+        "status": "Accepted"
+      },
+      {
+        "id": "X64.007",
+        "bytes": "4883ec10",
+        "mnemonic": "sub",
+        "operands": [
+          "rsp",
+          "16"
+        ],
+        "status": "Accepted"
+      },
+      {
+        "id": "X64.009",
+        "bytes": "3dffffffff",
+        "mnemonic": "cmp",
+        "operands": [
+          "eax",
+          "4294967295"
+        ],
+        "status": "Accepted"
+      },
+      {
+        "id": "X64.009",
+        "bytes": "807dff00",
+        "mnemonic": "cmp",
+        "operands": [
+          "BYTE PTR [rbp-1]",
+          "0"
+        ],
+        "status": "Accepted"
+      },
+      {
+        "id": "X64.009",
+        "bytes": "4881f800000100",
+        "mnemonic": "cmp",
+        "operands": [
+          "rax",
+          "65536"
+        ],
+        "status": "Accepted"
+      },
+      {
+        "id": "X64.009",
+        "bytes": "443b45fc",
+        "mnemonic": "cmp",
+        "operands": [
+          "r8d",
+          "DWORD PTR [rbp-4]"
+        ],
+        "status": "Accepted"
+      },
+      {
+        "id": "X64.010",
+        "bytes": "a801",
+        "mnemonic": "test",
+        "operands": [
+          "al",
+          "1"
+        ],
+        "status": "Accepted"
+      },
+      {
+        "id": "X64.010",
+        "bytes": "f7c0ff000000",
+        "mnemonic": "test",
+        "operands": [
+          "eax",
+          "255"
+        ],
+        "status": "Accepted"
+      },
+      {
+        "id": "X64.011",
+        "bytes": "347f",
+        "mnemonic": "xor",
+        "operands": [
+          "al",
+          "127"
+        ],
+        "status": "Accepted"
+      },
+      {
+        "id": "X64.008",
+        "bytes": "6bc3fd",
+        "mnemonic": "imul",
+        "operands": [
+          "eax",
+          "ebx",
+          "-3"
+        ],
+        "status": "Accepted"
+      },
+      {
+        "id": "X64.008",
+        "bytes": "4869c000010000",
+        "mnemonic": "imul",
+        "operands": [
+          "rax",
+          "rax",
+          "256"
+        ],
+        "status": "Accepted"
+      },
+      {
+        "id": "X64.014",
+        "bytes": "d1e0",
+        "mnemonic": "shl",
+        "operands": [
+          "eax",
+          "1"
+        ],
+        "status": "Accepted"
+      },
+      {
+        "id": "X64.015",
+        "bytes": "d3e8",
+        "mnemonic": "shr",
+        "operands": [
+          "eax",
+          "cl"
+        ],
+        "status": "Accepted"
+      },
+      {
+        "id": "X64.014",
+        "bytes": "c0e002",
+        "mnemonic": "shl",
+        "operands": [
+          "al",
+          "2"
+        ],
+        "status": "Accepted"
+      },
+      {
+        "id": "X64.016",
+        "bytes": "410f9445ff",
+        "mnemonic": "sete",
+        "operands": [
+          "BYTE PTR [r13-1]"
+        ],
+        "status": "Accepted"
+      },
+      {
+        "id": "X64.030",
+        "bytes": "e901000000",
+        "mnemonic": "jmp",
+        "operands": [
+          "@6"
+        ],
+        "status": "Accepted"
+      },
+      {
+        "id": "X64.023",
+        "bytes": "0f85faffffff",
+        "mnemonic": "jne",
+        "operands": [
+          "@0"
+        ],
+        "status": "Accepted"
+      },
+      {
+        "id": "X64.022",
+        "bytes": "0f8404000000",
+        "mnemonic": "je",
+        "operands": [
+          "@10"
+        ],
+        "status": "Accepted"
+      },
+      {
+        "id": "X64.024",
+        "bytes": "0f8204000000",
+        "mnemonic": "jb",
+        "operands": [
+          "@10"
+        ],
+        "status": "Accepted"
+      },
+      {
+        "id": "X64.026",
+        "bytes": "0f8704000000",
+        "mnemonic": "ja",
+        "operands": [
+          "@10"
+        ],
+        "status": "Accepted"
+      },
+      {
+        "id": "X64.028",
+        "bytes": "0f8804000000",
+        "mnemonic": "js",
+        "operands": [
+          "@10"
+        ],
+        "status": "Accepted"
+      }
+    ],
+    "negative": [
+      {
+        "name": "outside-profile NOP",
+        "status": "Unknown",
+        "diagnostic": "UnsupportedMachineEncoding",
+        "detail": "unqualified opcode 90 at 0"
+      },
+      {
+        "name": "truncated rel32",
+        "status": "Unknown",
+        "diagnostic": "UnsupportedMachineEncoding",
+        "detail": "truncated or oversized instruction at 0"
+      },
+      {
+        "name": "reserved encoding",
+        "status": "Unknown",
+        "diagnostic": "UnsupportedMachineEncoding",
+        "detail": "unsupported two-byte instruction at 0"
+      },
+      {
+        "name": "SIB scaled index outside profile",
+        "status": "Unknown",
+        "diagnostic": "UnsupportedMachineEncoding",
+        "detail": "unregistered scaled index, absolute base, or redundant SIB scale"
+      },
+      {
+        "name": "truncated repeated string",
+        "status": "Unknown",
+        "diagnostic": "UnsupportedMachineEncoding",
+        "detail": "truncated or oversized instruction at 0"
+      },
+      {
+        "name": "unqualified mandatory prefix",
+        "status": "Unknown",
+        "diagnostic": "UnsupportedMachineEncoding",
+        "detail": "unqualified opcode f2 at 0"
+      },
+      {
+        "name": "high-byte register",
+        "status": "Unknown",
+        "diagnostic": "UnsupportedMachineEncoding",
+        "detail": "high byte register outside Core0"
+      },
+      {
+        "name": "external decoder unavailable",
+        "status": "Unknown",
+        "diagnostic": "DecoderUnavailable",
+        "detail": "GNU objdump"
+      }
+    ]
+  },
+  "reference": "Intel 64 and IA-32 Architectures Software Developer's Manual, Volume 2 (instruction encodings)",
+  "referenceURL": "https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html",
+  "choice": "W6 strictly decodes saved bytes with a project-local scalar decoder and GNU objdump. Full W4/W5 regeneration continues to require the frozen LLVM decoder; replacing it there requires a separate baseline and repeat acceptance.",
+  "corpus": [
+    {
+      "manifest": "w5/artifacts/programs/A-hello/A-hello.manifest.json",
+      "buildID": "sha256:0937e54b35930935fefd2c69b017468982e33442c5cc366a413581efd876d3a0",
+      "revision": "sha256:d0f7e58c8773c327d94217102dfc340f15562e9b14b7fbe164fa2ce4f7f06ec7",
+      "artifactHash": "sha256:fd513c4be77012e052cddcf50acdb4a0eb7853512d8c083877d4914b24c16445",
+      "checks": {
+        "assembly": {
+          "functions": 1,
+          "staticObjects": 0,
+          "instructions": 8,
+          "checkedABI": "fixed frame and callee saves"
+        },
+        "object": {
+          "instructions": 8,
+          "relocations": 0,
+          "functions": 1,
+          "operandForms": {
+            "push:r64": 1,
+            "mov:r64,r64": 2,
+            "jmp:target": 2,
+            "mov:r32,imm": 1,
+            "pop:r64": 1,
+            "ret:": 1
+          }
+        },
+        "elf": {
+          "verifiedBytes": 40,
+          "relocations": 1,
+          "symbols": 6,
+          "objects": 2,
+          "entry": 4194304,
+          "permissions": [
+            "RX .text",
+            "R .rodata",
+            "RW non-executable stack"
+          ]
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "manifest": "w5/artifacts/programs/B-arithmetic/B-arithmetic.manifest.json",
+      "buildID": "sha256:6796d99262c46b1d49c8065fe4bc62f91e5230d5aa14d35d6a57f426c3fa957a",
+      "revision": "sha256:18f5e47c5ff6523aa0af0bf4a70cd790bbabc42bdd4a581c2271eec84a10a362",
+      "artifactHash": "sha256:c445b7583e77d9286cf41e4a522954a2d70faa7f30c6c678f6a14655b62d5b9a",
+      "checks": {
+        "assembly": {
+          "functions": 1,
+          "staticObjects": 0,
+          "instructions": 123,
+          "checkedABI": "fixed frame and callee saves"
+        },
+        "object": {
+          "instructions": 123,
+          "relocations": 0,
+          "functions": 1,
+          "operandForms": {
+            "push:r64": 1,
+            "mov:r64,r64": 2,
+            "sub:r64,imm": 1,
+            "mov:mem,r64": 8,
+            "jmp:target": 35,
+            "mov:r32,imm": 10,
+            "imul:r64,r64": 1,
+            "cmp:r64,r64": 1,
+            "ja:target": 3,
+            "mov:r32,r32": 19,
+            "add:r32,r32": 1,
+            "cmp:r32,imm": 3,
+            "sub:r32,r32": 1,
+            "jb:target": 2,
+            "lea:r64,mem": 8,
+            "mov:mem,r32": 2,
+            "mov:r32,mem": 2,
+            "mov:mem,r8": 2,
+            "movzx:r32,mem": 2,
+            "mov:r64,mem": 5,
+            "pop:r64": 1,
+            "ret:": 1,
+            "shl:r64,imm": 3,
+            "test:r32,r32": 3,
+            "je:target": 3,
+            "shr:r64,imm": 3
+          }
+        },
+        "elf": {
+          "verifiedBytes": 457,
+          "relocations": 1,
+          "symbols": 39,
+          "objects": 2,
+          "entry": 4194304,
+          "permissions": [
+            "RX .text",
+            "R .rodata",
+            "RW non-executable stack"
+          ]
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "manifest": "w5/artifacts/programs/C-branch/C-branch.manifest.json",
+      "buildID": "sha256:6752597673dfd12825035b0bf75410ffea2fdd6dbceb9581aa0eee68801b3917",
+      "revision": "sha256:61a934a89f7e137137d253891b5eb9a972e6976497344267b49d5fd7398247f3",
+      "artifactHash": "sha256:7f5653b76358bd087dfa94895162c9af3ec33fe733563e6439daf3ab05f613da",
+      "checks": {
+        "assembly": {
+          "functions": 2,
+          "staticObjects": 0,
+          "instructions": 74,
+          "checkedABI": "fixed frame and callee saves"
+        },
+        "object": {
+          "instructions": 74,
+          "relocations": 2,
+          "functions": 2,
+          "operandForms": {
+            "push:r64": 2,
+            "mov:r64,r64": 4,
+            "sub:r64,imm": 2,
+            "mov:mem,r64": 3,
+            "mov:r32,r32": 16,
+            "jmp:target": 17,
+            "mov:r32,imm": 7,
+            "cmp:r32,r32": 1,
+            "setae:r8": 1,
+            "movzx:r32,r8": 1,
+            "test:r32,r32": 1,
+            "jne:target": 1,
+            "mov:r64,mem": 3,
+            "pop:r64": 2,
+            "ret:": 2,
+            "call:target": 2,
+            "add:r32,r32": 1,
+            "cmp:r32,imm": 2,
+            "ja:target": 1,
+            "lea:r64,mem": 2,
+            "mov:mem,r8": 1,
+            "movzx:r32,mem": 1,
+            "jb:target": 1
+          }
+        },
+        "elf": {
+          "verifiedBytes": 234,
+          "relocations": 3,
+          "symbols": 23,
+          "objects": 2,
+          "entry": 4194304,
+          "permissions": [
+            "RX .text",
+            "R .rodata",
+            "RW non-executable stack"
+          ]
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "manifest": "w5/artifacts/programs/D-loop/D-loop.manifest.json",
+      "buildID": "sha256:0ef437f3358aa36568f29bb962cbde4cd22d6421c7cca1d50d012044077c6cac",
+      "revision": "sha256:c39772a95f2cbc32d7b5d6e96e9e2de688780712d32dedf31216cd2e47c85f53",
+      "artifactHash": "sha256:90dae7ccac22e5906fba911256037b0f4c3af6b9b755c01a96f8dde2bfe3655d",
+      "checks": {
+        "assembly": {
+          "functions": 1,
+          "staticObjects": 0,
+          "instructions": 69,
+          "checkedABI": "fixed frame and callee saves"
+        },
+        "object": {
+          "instructions": 69,
+          "relocations": 0,
+          "functions": 1,
+          "operandForms": {
+            "push:r64": 1,
+            "mov:r64,r64": 2,
+            "sub:r64,imm": 1,
+            "mov:mem,r64": 2,
+            "jmp:target": 18,
+            "mov:r32,imm": 5,
+            "mov:r32,r32": 14,
+            "add:r32,r32": 1,
+            "cmp:r32,imm": 2,
+            "ja:target": 1,
+            "cmp:r32,r32": 1,
+            "setb:r8": 1,
+            "movzx:r32,r8": 1,
+            "test:r32,r32": 1,
+            "jne:target": 1,
+            "lea:r64,mem": 6,
+            "mov:mem,r8": 3,
+            "movzx:r32,mem": 3,
+            "mov:r64,mem": 2,
+            "pop:r64": 1,
+            "ret:": 1,
+            "jb:target": 1
+          }
+        },
+        "elf": {
+          "verifiedBytes": 222,
+          "relocations": 1,
+          "symbols": 22,
+          "objects": 2,
+          "entry": 4194304,
+          "permissions": [
+            "RX .text",
+            "R .rodata",
+            "RW non-executable stack"
+          ]
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "manifest": "w5/artifacts/programs/E-functions/E-functions.manifest.json",
+      "buildID": "sha256:1c8acc64207ce80de05e593e2fed346354823fc32ddb1c98ff0a3b3da4196bdc",
+      "revision": "sha256:8738aec6e040627440b6b308e4df68e7b948e52ec4841f1b5c82b3ed773c6d71",
+      "artifactHash": "sha256:bca6dd0165599b4027dd4050f8f2bd45c32f37b03f43bea6461a39e45c99c2a2",
+      "checks": {
+        "assembly": {
+          "functions": 3,
+          "staticObjects": 0,
+          "instructions": 76,
+          "checkedABI": "fixed frame and callee saves"
+        },
+        "object": {
+          "instructions": 76,
+          "relocations": 3,
+          "functions": 3,
+          "operandForms": {
+            "push:r64": 3,
+            "mov:r64,r64": 6,
+            "sub:r64,imm": 3,
+            "mov:mem,r64": 4,
+            "movzx:r32,r8": 2,
+            "mov:r32,r32": 17,
+            "jmp:target": 15,
+            "mov:r32,imm": 4,
+            "add:r32,r32": 1,
+            "cmp:r32,imm": 2,
+            "ja:target": 1,
+            "lea:r64,mem": 2,
+            "mov:mem,r8": 1,
+            "movzx:r32,mem": 1,
+            "mov:r64,mem": 4,
+            "pop:r64": 3,
+            "ret:": 3,
+            "jb:target": 1,
+            "call:target": 3
+          }
+        },
+        "elf": {
+          "verifiedBytes": 236,
+          "relocations": 4,
+          "symbols": 23,
+          "objects": 2,
+          "entry": 4194304,
+          "permissions": [
+            "RX .text",
+            "R .rodata",
+            "RW non-executable stack"
+          ]
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "manifest": "w5/artifacts/programs/F-modules/F-modules.manifest.json",
+      "buildID": "sha256:5d146b02277322c3203fca386af542f3ae194b560ebb4f59f1cc145a7811cc3d",
+      "revision": "sha256:509fed46689955443cabc8e4bb5db0dc1e4ed7663a7eaa28137545961e81938b",
+      "artifactHash": "sha256:66b577962cb9d3cc8ccd3df56796786c5fb4f2dc272fc30b15d269bd268f0625",
+      "checks": {
+        "assembly": {
+          "functions": 3,
+          "staticObjects": 0,
+          "instructions": 140,
+          "checkedABI": "fixed frame and callee saves"
+        },
+        "object": {
+          "instructions": 140,
+          "relocations": 3,
+          "functions": 3,
+          "operandForms": {
+            "push:r64": 3,
+            "mov:r64,r64": 6,
+            "sub:r64,imm": 3,
+            "mov:mem,r64": 13,
+            "jmp:target": 23,
+            "mov:r32,imm": 15,
+            "call:target": 3,
+            "mov:r32,r32": 30,
+            "sub:r32,r32": 1,
+            "jb:target": 1,
+            "lea:r64,mem": 2,
+            "mov:mem,r8": 1,
+            "movzx:r32,mem": 1,
+            "mov:r64,mem": 9,
+            "pop:r64": 3,
+            "ret:": 3,
+            "shl:r64,imm": 1,
+            "test:r32,r32": 3,
+            "je:target": 1,
+            "shr:r64,imm": 1,
+            "mov:mem,r32": 4,
+            "mov:r32,mem": 5,
+            "cmp:r32,r32": 2,
+            "seta:r8": 1,
+            "movzx:r32,r8": 2,
+            "jne:target": 2,
+            "sete:r8": 1
+          }
+        },
+        "elf": {
+          "verifiedBytes": 450,
+          "relocations": 4,
+          "symbols": 31,
+          "objects": 3,
+          "entry": 4194304,
+          "permissions": [
+            "RX .text",
+            "R .rodata",
+            "RW non-executable stack"
+          ]
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "manifest": "w5/artifacts/programs/G-arrays/G-arrays.manifest.json",
+      "buildID": "sha256:f81f90c7f8d8fe88ee64bb9e70c162598d901597b575eccf61d5eaaf3d1ed5ca",
+      "revision": "sha256:2e1e167de8e98c0d0a4607782eb09a2ae678183ce6a6c5f3239bfc00d8161033",
+      "artifactHash": "sha256:a910fee321fe1706124a0071c075ae872e522f3cf6222752f9720d6fc161c474",
+      "checks": {
+        "assembly": {
+          "functions": 1,
+          "staticObjects": 0,
+          "instructions": 74,
+          "checkedABI": "fixed frame and callee saves"
+        },
+        "object": {
+          "instructions": 74,
+          "relocations": 0,
+          "functions": 1,
+          "operandForms": {
+            "push:r64": 1,
+            "mov:r64,r64": 7,
+            "sub:r64,imm": 1,
+            "mov:mem,r64": 2,
+            "jmp:target": 15,
+            "mov:r32,imm": 13,
+            "lea:r64,mem": 6,
+            "mov:mem,r8": 6,
+            "rep movsb:": 1,
+            "cmp:r32,imm": 3,
+            "jb:target": 3,
+            "mov:r32,r32": 4,
+            "movzx:r32,mem": 2,
+            "mov:r64,mem": 2,
+            "pop:r64": 1,
+            "ret:": 1,
+            "imul:r64,r64": 3,
+            "add:r64,r64": 3
+          }
+        },
+        "elf": {
+          "verifiedBytes": 270,
+          "relocations": 1,
+          "symbols": 19,
+          "objects": 2,
+          "entry": 4194304,
+          "permissions": [
+            "RX .text",
+            "R .rodata",
+            "RW non-executable stack"
+          ]
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "manifest": "w5/artifacts/programs/H-records/H-records.manifest.json",
+      "buildID": "sha256:ae3cae13721266966a2a4b8291e6a672fe6abbd812270b9f3cde42de219a9d25",
+      "revision": "sha256:a075d27f5ba2b9fc3c4a65cfdd75dabb7903da5544c7baa7423b4bc6ce322197",
+      "artifactHash": "sha256:56fbdbcd59d651596e37ec579c1c8c28a7bd9af549345ea819b16adbbfae63db",
+      "checks": {
+        "assembly": {
+          "functions": 2,
+          "staticObjects": 0,
+          "instructions": 76,
+          "checkedABI": "fixed frame and callee saves"
+        },
+        "object": {
+          "instructions": 76,
+          "relocations": 1,
+          "functions": 2,
+          "operandForms": {
+            "push:r64": 2,
+            "mov:r64,r64": 8,
+            "sub:r64,imm": 2,
+            "mov:mem,r64": 3,
+            "jmp:target": 13,
+            "lea:r64,mem": 7,
+            "mov:r32,imm": 7,
+            "mov:mem,r8": 3,
+            "mov:mem,r32": 1,
+            "mov:r64,mem": 4,
+            "rep movsb:": 1,
+            "pop:r64": 2,
+            "ret:": 2,
+            "call:target": 1,
+            "movzx:r32,mem": 3,
+            "mov:r32,r32": 11,
+            "add:r64,r64": 1,
+            "add:r32,r32": 1,
+            "cmp:r32,imm": 2,
+            "ja:target": 1,
+            "jb:target": 1
+          }
+        },
+        "elf": {
+          "verifiedBytes": 258,
+          "relocations": 2,
+          "symbols": 19,
+          "objects": 2,
+          "entry": 4194304,
+          "permissions": [
+            "RX .text",
+            "R .rodata",
+            "RW non-executable stack"
+          ]
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "manifest": "w5/artifacts/programs/I-ownership/I-ownership.manifest.json",
+      "buildID": "sha256:d09999e771f466630e9aa0eb792206bc39d5973abf7fc90f3cb7298ebac4b05a",
+      "revision": "sha256:bd4995c99369592f8a5018a4ec55afc6c0d21de6b8e89b4b3e1e21a9ee192728",
+      "artifactHash": "sha256:92e6ff8fbee46e7abe3ea9c646974757679db153881855321c83216a76456624",
+      "checks": {
+        "assembly": {
+          "functions": 1,
+          "staticObjects": 0,
+          "instructions": 27,
+          "checkedABI": "fixed frame and callee saves"
+        },
+        "object": {
+          "instructions": 27,
+          "relocations": 0,
+          "functions": 1,
+          "operandForms": {
+            "push:r64": 1,
+            "mov:r64,r64": 7,
+            "sub:r64,imm": 1,
+            "mov:mem,r64": 2,
+            "jmp:target": 2,
+            "mov:r32,imm": 1,
+            "mov:r32,r32": 6,
+            "lea:r64,mem": 1,
+            "mov:mem,r8": 1,
+            "movzx:r32,mem": 1,
+            "mov:r64,mem": 2,
+            "pop:r64": 1,
+            "ret:": 1
+          }
+        },
+        "elf": {
+          "verifiedBytes": 102,
+          "relocations": 1,
+          "symbols": 6,
+          "objects": 2,
+          "entry": 4194304,
+          "permissions": [
+            "RX .text",
+            "R .rodata",
+            "RW non-executable stack"
+          ]
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "manifest": "w5/artifacts/programs/J-errors/J-errors.manifest.json",
+      "buildID": "sha256:128996396a4ba1c5ac872bee4b5775a51638f76b583d4d16a4cd5c2fee173f80",
+      "revision": "sha256:19919bedd8b889c6537555e9da23b2575937ebbf4182248e788878a560be2c5d",
+      "artifactHash": "sha256:97373212d1c09ece8eb4adaa9f5b1cc9815b10f56f6476817888d8ec84ab9373",
+      "checks": {
+        "assembly": {
+          "functions": 1,
+          "staticObjects": 0,
+          "instructions": 163,
+          "checkedABI": "fixed frame and callee saves"
+        },
+        "object": {
+          "instructions": 163,
+          "relocations": 0,
+          "functions": 1,
+          "operandForms": {
+            "push:r64": 1,
+            "mov:r64,r64": 2,
+            "sub:r64,imm": 1,
+            "mov:mem,r64": 5,
+            "jmp:target": 35,
+            "mov:r32,imm": 35,
+            "add:r32,r32": 1,
+            "cmp:r32,imm": 3,
+            "ja:target": 1,
+            "mov:r32,r32": 21,
+            "mov:mem,r16": 3,
+            "lea:r64,mem": 13,
+            "syscall:": 6,
+            "cmp:r64,r64": 3,
+            "je:target": 5,
+            "mov:r64,mem": 4,
+            "test:r32,r32": 2,
+            "mov:mem,r8": 5,
+            "movzx:r32,mem": 4,
+            "mov:mem,r32": 1,
+            "mov:r32,mem": 1,
+            "pop:r64": 1,
+            "ret:": 1,
+            "jb:target": 3,
+            "imul:r64,r64": 1,
+            "add:r64,r64": 1,
+            "shr:r64,imm": 2,
+            "sub:r32,r32": 1,
+            "shl:r64,imm": 1
+          }
+        },
+        "elf": {
+          "verifiedBytes": 616,
+          "relocations": 1,
+          "symbols": 42,
+          "objects": 2,
+          "entry": 4194304,
+          "permissions": [
+            "RX .text",
+            "R .rodata",
+            "RW non-executable stack"
+          ]
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "manifest": "w5/artifacts/programs/K-memory/K-memory.manifest.json",
+      "buildID": "sha256:91d266073fa233fa2d4851f5a25d9762ba26dc9f552c93cc56fb1aba0b553c57",
+      "revision": "sha256:4d6f56f8049a7c08eafaabd2decf51028e45a21df012eb1d9eb23ed16c193134",
+      "artifactHash": "sha256:9feabd70c33ad5f7a963dc1409828a8f175df74f2fd9f04c76d9f46da81aa20d",
+      "checks": {
+        "assembly": {
+          "functions": 1,
+          "staticObjects": 1,
+          "instructions": 60,
+          "checkedABI": "fixed frame and callee saves"
+        },
+        "object": {
+          "instructions": 60,
+          "relocations": 1,
+          "functions": 1,
+          "operandForms": {
+            "push:r64": 1,
+            "mov:r64,r64": 9,
+            "sub:r64,imm": 1,
+            "mov:mem,r64": 2,
+            "jmp:target": 11,
+            "lea:r64,mem": 4,
+            "movzx:r32,mem": 4,
+            "mov:r32,r32": 13,
+            "mov:mem,r8": 3,
+            "mov:r32,imm": 3,
+            "add:r32,r32": 1,
+            "cmp:r32,imm": 2,
+            "ja:target": 1,
+            "mov:r64,mem": 2,
+            "pop:r64": 1,
+            "ret:": 1,
+            "jb:target": 1
+          }
+        },
+        "elf": {
+          "verifiedBytes": 202,
+          "relocations": 2,
+          "symbols": 16,
+          "objects": 2,
+          "entry": 4194304,
+          "permissions": [
+            "RX .text",
+            "R .rodata",
+            "RW non-executable stack"
+          ]
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "manifest": "w5/artifacts/programs/L-external/L-external.manifest.json",
+      "buildID": "sha256:abfc9c99ed01dbada6941d344d380867630f6aa3acc264506cbd20ab41243ef9",
+      "revision": "sha256:52bbd87128a8b94f5f4ae0fd7a99bec7291cea691f473089ae24e5938dd08784",
+      "artifactHash": "sha256:b80be46ba80ddc6c85eed2d9bae79290e1409f2578937decf726685f20cdd35c",
+      "checks": {
+        "assembly": {
+          "functions": 1,
+          "staticObjects": 1,
+          "instructions": 89,
+          "checkedABI": "fixed frame and callee saves"
+        },
+        "object": {
+          "instructions": 89,
+          "relocations": 1,
+          "functions": 1,
+          "operandForms": {
+            "push:r64": 1,
+            "mov:r64,r64": 4,
+            "sub:r64,imm": 1,
+            "mov:mem,r64": 4,
+            "jmp:target": 22,
+            "mov:r32,imm": 18,
+            "mov:r32,r32": 8,
+            "mov:mem,r16": 1,
+            "lea:r64,mem": 4,
+            "syscall:": 3,
+            "cmp:r64,r64": 2,
+            "je:target": 4,
+            "cmp:r32,r32": 1,
+            "sete:r8": 1,
+            "movzx:r32,r8": 1,
+            "test:r32,r32": 2,
+            "jne:target": 1,
+            "mov:mem,r32": 1,
+            "mov:r32,mem": 1,
+            "mov:r64,mem": 2,
+            "pop:r64": 1,
+            "ret:": 1,
+            "shl:r64,imm": 1,
+            "test:r64,r64": 1,
+            "js:target": 1,
+            "shr:r64,imm": 1,
+            "cmp:r32,imm": 1
+          }
+        },
+        "elf": {
+          "verifiedBytes": 4405,
+          "relocations": 2,
+          "symbols": 28,
+          "objects": 2,
+          "entry": 4194304,
+          "permissions": [
+            "RX .text",
+            "R .rodata",
+            "RW non-executable stack"
+          ]
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "manifest": "w5/artifacts/programs/F-modules/reversed/F-modules.manifest.json",
+      "buildID": "sha256:3473ec59ce0e19934ca0ae2ab76cc29983b4abec07add6ebb7badc3fda0a7530",
+      "revision": "sha256:509fed46689955443cabc8e4bb5db0dc1e4ed7663a7eaa28137545961e81938b",
+      "artifactHash": "sha256:1d90d4d833374c0dd43619876c8cb75995953bfc1560e6d97634ee171b83c764",
+      "checks": {
+        "assembly": {
+          "functions": 3,
+          "staticObjects": 0,
+          "instructions": 140,
+          "checkedABI": "fixed frame and callee saves"
+        },
+        "object": {
+          "instructions": 140,
+          "relocations": 3,
+          "functions": 3,
+          "operandForms": {
+            "push:r64": 3,
+            "mov:r64,r64": 6,
+            "sub:r64,imm": 3,
+            "mov:mem,r64": 13,
+            "jmp:target": 23,
+            "mov:r32,imm": 15,
+            "call:target": 3,
+            "mov:r32,r32": 30,
+            "sub:r32,r32": 1,
+            "jb:target": 1,
+            "lea:r64,mem": 2,
+            "mov:mem,r8": 1,
+            "movzx:r32,mem": 1,
+            "mov:r64,mem": 9,
+            "pop:r64": 3,
+            "ret:": 3,
+            "shl:r64,imm": 1,
+            "test:r32,r32": 3,
+            "je:target": 1,
+            "shr:r64,imm": 1,
+            "mov:mem,r32": 4,
+            "mov:r32,mem": 5,
+            "cmp:r32,r32": 2,
+            "seta:r8": 1,
+            "movzx:r32,r8": 2,
+            "jne:target": 2,
+            "sete:r8": 1
+          }
+        },
+        "elf": {
+          "verifiedBytes": 450,
+          "relocations": 4,
+          "symbols": 31,
+          "objects": 3,
+          "entry": 4194304,
+          "permissions": [
+            "RX .text",
+            "R .rodata",
+            "RW non-executable stack"
+          ]
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "manifest": "w5/artifacts/numeric/first/program.manifest.json",
+      "buildID": "sha256:d9850c326d12069827fecd4805430f4bf2670bf5375ec15e794e094f60a9f4eb",
+      "revision": "sha256:a706a82ff0288eab374f8c40708ffc6b52664b647d3568f11ea813c507ee7e92",
+      "artifactHash": "sha256:ac5dc7907038137136923e28435abe6b3a4f68b99361d43c6bc03a2ade9a753c",
+      "checks": {
+        "assembly": {
+          "functions": 5,
+          "staticObjects": 0,
+          "instructions": 340,
+          "checkedABI": "fixed frame and callee saves"
+        },
+        "object": {
+          "instructions": 340,
+          "relocations": 9,
+          "functions": 5,
+          "operandForms": {
+            "push:r64": 5,
+            "mov:r64,r64": 13,
+            "sub:r64,imm": 5,
+            "mov:mem,r64": 26,
+            "jmp:target": 68,
+            "mov:r32,imm": 42,
+            "mov:r32,r32": 58,
+            "call:target": 9,
+            "add:r32,r32": 1,
+            "cmp:r32,imm": 5,
+            "ja:target": 3,
+            "lea:r64,mem": 17,
+            "mov:mem,r8": 12,
+            "movzx:r32,mem": 7,
+            "mov:r64,mem": 21,
+            "pop:r64": 5,
+            "ret:": 5,
+            "jb:target": 5,
+            "movzx:r32,r8": 8,
+            "test:r32,r32": 3,
+            "je:target": 5,
+            "shr:r64,imm": 3,
+            "syscall:": 1,
+            "cmp:r64,r64": 1,
+            "shl:r64,imm": 4,
+            "test:r64,r64": 1,
+            "js:target": 1,
+            "imul:r64,r64": 2,
+            "cmp:r64,imm": 2,
+            "sub:r32,r32": 2
+          }
+        },
+        "elf": {
+          "verifiedBytes": 1138,
+          "relocations": 10,
+          "symbols": 80,
+          "objects": 2,
+          "entry": 4194304,
+          "permissions": [
+            "RX .text",
+            "R .rodata",
+            "RW non-executable stack"
+          ]
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "manifest": "w5/artifacts/numeric/pairs/program.manifest.json",
+      "buildID": "sha256:da13d3eda327e3a476b6f44ab7ad4b6db070c18e26b1659f8be0a53caf1d2d0a",
+      "revision": "sha256:32dcdcfd42378c5fc2dab5983ce41eae7a24a59f1ac32ea299678fa450b86e59",
+      "artifactHash": "sha256:82f6c5623bd693d5d6f3587968b8c2caa7707bdcaca2429e1f01d734dc4ff46e",
+      "checks": {
+        "assembly": {
+          "functions": 6,
+          "staticObjects": 0,
+          "instructions": 354,
+          "checkedABI": "fixed frame and callee saves"
+        },
+        "object": {
+          "instructions": 354,
+          "relocations": 10,
+          "functions": 6,
+          "operandForms": {
+            "push:r64": 6,
+            "mov:r64,r64": 12,
+            "sub:r64,imm": 6,
+            "mov:mem,r64": 26,
+            "movzx:r32,r8": 13,
+            "mov:r32,r32": 76,
+            "jmp:target": 64,
+            "mov:r32,imm": 37,
+            "call:target": 10,
+            "add:r32,r32": 3,
+            "cmp:r32,imm": 7,
+            "ja:target": 4,
+            "lea:r64,mem": 16,
+            "mov:mem,r8": 14,
+            "movzx:r32,mem": 8,
+            "mov:r64,mem": 22,
+            "pop:r64": 6,
+            "ret:": 6,
+            "jb:target": 5,
+            "imul:r64,r64": 1,
+            "cmp:r64,imm": 1,
+            "syscall:": 1,
+            "cmp:r64,r64": 1,
+            "je:target": 2,
+            "shl:r64,imm": 2,
+            "test:r64,r64": 1,
+            "js:target": 1,
+            "sub:r32,r32": 1,
+            "test:r32,r32": 1,
+            "shr:r64,imm": 1
+          }
+        },
+        "elf": {
+          "verifiedBytes": 1167,
+          "relocations": 11,
+          "symbols": 78,
+          "objects": 2,
+          "entry": 4194304,
+          "permissions": [
+            "RX .text",
+            "R .rodata",
+            "RW non-executable stack"
+          ]
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "manifest": "w5/artifacts/numeric/words/program.manifest.json",
+      "buildID": "sha256:004a1c71ca6f4c40b64db248e7d7332741a9d7ea1af740a39e4987d2005b6d1b",
+      "revision": "sha256:f82a0ff885340a946895e4ee9d1911b5b6a8e427ee9fd6db038963ed8ef5bc64",
+      "artifactHash": "sha256:8edbdf63e608ff5d0f1e944fcc194d21edf5a6ba4fa6f7439f0104792a95a180",
+      "checks": {
+        "assembly": {
+          "functions": 9,
+          "staticObjects": 1,
+          "instructions": 640,
+          "checkedABI": "fixed frame and callee saves"
+        },
+        "object": {
+          "instructions": 640,
+          "relocations": 55,
+          "functions": 9,
+          "operandForms": {
+            "push:r64": 9,
+            "mov:r64,r64": 20,
+            "sub:r64,imm": 8,
+            "mov:mem,r64": 41,
+            "movzx:r32,r8": 12,
+            "mov:r32,r32": 95,
+            "jmp:target": 94,
+            "add:r32,r32": 2,
+            "jb:target": 5,
+            "mov:r32,imm": 144,
+            "call:target": 54,
+            "lea:r64,mem": 29,
+            "mov:mem,r32": 11,
+            "mov:r32,mem": 12,
+            "mov:r64,mem": 29,
+            "pop:r64": 9,
+            "ret:": 9,
+            "shl:r64,imm": 8,
+            "test:r32,r32": 7,
+            "je:target": 8,
+            "shr:r64,imm": 6,
+            "sub:r32,r32": 2,
+            "imul:r64,r64": 2,
+            "cmp:r64,r64": 3,
+            "ja:target": 2,
+            "cmp:r32,imm": 2,
+            "mov:mem,r8": 6,
+            "movzx:r32,mem": 1,
+            "syscall:": 2,
+            "test:r64,r64": 2,
+            "js:target": 2,
+            "cmp:r32,r32": 1,
+            "setae:r8": 1,
+            "jne:target": 1,
+            "add:r64,r64": 1
+          }
+        },
+        "elf": {
+          "verifiedBytes": 2483,
+          "relocations": 56,
+          "symbols": 115,
+          "objects": 2,
+          "entry": 4194304,
+          "permissions": [
+            "RX .text",
+            "R .rodata",
+            "RW non-executable stack"
+          ]
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "manifest": "w5/artifacts/relay-hosted/app.manifest.json",
+      "buildID": "sha256:1204efa226087d0e0963fb8b073279e555f9b7d65d9548f65394ce9389cf7c4a",
+      "revision": "sha256:0cdc1a3fe40a19eea7fec88d77121a59bdd7335178a6dc8c4830a554dca41479",
+      "artifactHash": "sha256:e536439a63ad2dc69cff49a4162b1530764beee95fc566a65b509227aad7ae51",
+      "checks": {
+        "assembly": {
+          "functions": 4,
+          "staticObjects": 0,
+          "instructions": 98,
+          "checkedABI": "fixed frame and callee saves"
+        },
+        "object": {
+          "instructions": 98,
+          "relocations": 3,
+          "functions": 4,
+          "operandForms": {
+            "push:r64": 4,
+            "mov:r64,r64": 25,
+            "sub:r64,imm": 4,
+            "mov:mem,r64": 7,
+            "jmp:target": 12,
+            "mov:r32,r32": 14,
+            "lea:r64,mem": 1,
+            "mov:r32,imm": 3,
+            "mov:mem,r8": 2,
+            "call:target": 3,
+            "movzx:r32,mem": 3,
+            "cmp:r32,r32": 1,
+            "sete:r8": 1,
+            "movzx:r32,r8": 1,
+            "test:r32,r32": 1,
+            "jne:target": 1,
+            "mov:r64,mem": 7,
+            "pop:r64": 4,
+            "ret:": 4
+          }
+        },
+        "elf": {
+          "verifiedBytes": 302,
+          "relocations": 4,
+          "symbols": 22,
+          "objects": 3,
+          "entry": 4194304,
+          "permissions": [
+            "RX .text",
+            "R .rodata",
+            "RW non-executable stack"
+          ]
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "manifest": "w6/artifacts/generated/g00/program.manifest.json",
+      "buildID": "sha256:12e09d23485055cc6ed994658752c7b4d6ee40a32a007134d2d3a2db95ceecf1",
+      "revision": "sha256:eb7cbb1d36366b4bf08e819da44b3c870efdd9c3a6e66d6b1590c48d4853ba53",
+      "artifactHash": "sha256:ffaefc8d34cf4409ee4f8642775a346e024d9e8f3d34c87aaffac251d6c0c017",
+      "checks": {
+        "assembly": {
+          "functions": 6,
+          "staticObjects": 0,
+          "instructions": 227,
+          "checkedABI": "fixed frame and callee saves"
+        },
+        "object": {
+          "instructions": 227,
+          "relocations": 5,
+          "functions": 6,
+          "operandForms": {
+            "push:r64": 6,
+            "mov:r64,r64": 14,
+            "sub:r64,imm": 6,
+            "mov:mem,r64": 13,
+            "movzx:r32,r8": 6,
+            "mov:r32,r32": 45,
+            "jmp:target": 44,
+            "mov:r32,imm": 19,
+            "add:r32,r32": 1,
+            "cmp:r32,imm": 3,
+            "ja:target": 3,
+            "lea:r64,mem": 9,
+            "mov:mem,r8": 3,
+            "movzx:r32,mem": 3,
+            "mov:r64,mem": 11,
+            "pop:r64": 6,
+            "ret:": 6,
+            "jb:target": 1,
+            "cmp:r32,r32": 1,
+            "setne:r8": 1,
+            "test:r32,r32": 3,
+            "jne:target": 1,
+            "imul:r64,r64": 1,
+            "cmp:r64,r64": 2,
+            "mov:mem,r32": 2,
+            "mov:r32,mem": 1,
+            "shl:r64,imm": 2,
+            "je:target": 3,
+            "shr:r64,imm": 2,
+            "mov:mem,r16": 1,
+            "syscall:": 2,
+            "call:target": 5,
+            "add:r64,r64": 1
+          }
+        },
+        "elf": {
+          "verifiedBytes": 686,
+          "relocations": 6,
+          "symbols": 59,
+          "objects": 3,
+          "entry": 4194304,
+          "permissions": [
+            "RX .text",
+            "R .rodata",
+            "RW non-executable stack"
+          ]
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "manifest": "w6/artifacts/generated/g01/program.manifest.json",
+      "buildID": "sha256:97d7fc029bfa6966a7672d67512c9e0c814ac167af6d8878b55d7223180874e0",
+      "revision": "sha256:6f46c7f85d8e690e8391f8b6e5d65be2236c9c91d509f3fcc59ae1a02671b93f",
+      "artifactHash": "sha256:781d7ef7377ad9647164d4275e1c2b500960989938c3b7d7a086fbda46d00b0e",
+      "checks": {
+        "assembly": {
+          "functions": 7,
+          "staticObjects": 1,
+          "instructions": 367,
+          "checkedABI": "fixed frame and callee saves"
+        },
+        "object": {
+          "instructions": 367,
+          "relocations": 7,
+          "functions": 7,
+          "operandForms": {
+            "push:r64": 7,
+            "mov:r64,r64": 25,
+            "sub:r64,imm": 7,
+            "mov:mem,r64": 16,
+            "movzx:r32,r8": 7,
+            "mov:r32,r32": 72,
+            "jmp:target": 69,
+            "mov:r32,imm": 37,
+            "imul:r64,r64": 3,
+            "cmp:r64,r64": 3,
+            "ja:target": 4,
+            "cmp:r32,imm": 7,
+            "lea:r64,mem": 22,
+            "mov:mem,r32": 1,
+            "mov:r32,mem": 1,
+            "mov:mem,r8": 14,
+            "movzx:r32,mem": 9,
+            "mov:r64,mem": 14,
+            "pop:r64": 7,
+            "ret:": 7,
+            "shl:r64,imm": 2,
+            "test:r32,r32": 3,
+            "je:target": 4,
+            "shr:r64,imm": 2,
+            "jb:target": 4,
+            "rep movsb:": 1,
+            "add:r64,r64": 2,
+            "add:r32,r32": 2,
+            "call:target": 6,
+            "cmp:r32,r32": 1,
+            "setb:r8": 1,
+            "jne:target": 1,
+            "mov:mem,r16": 2,
+            "syscall:": 4
+          }
+        },
+        "elf": {
+          "verifiedBytes": 1170,
+          "relocations": 8,
+          "symbols": 88,
+          "objects": 3,
+          "entry": 4194304,
+          "permissions": [
+            "RX .text",
+            "R .rodata",
+            "RW non-executable stack"
+          ]
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "manifest": "w6/artifacts/generated/g02/program.manifest.json",
+      "buildID": "sha256:997cc7f81b151c0d2a9eca772a92be165686a34dfd1d17024475fa098849ae75",
+      "revision": "sha256:fd5f9e4cc4dfec63b76dd49e3ceae9ae5904466d746d53ee64e6c6b96ecb9b07",
+      "artifactHash": "sha256:8c4bc02783634b55d3ffce283b1f8a6aa513b952285b3b8b0d7cf1db4789edee",
+      "checks": {
+        "assembly": {
+          "functions": 6,
+          "staticObjects": 0,
+          "instructions": 265,
+          "checkedABI": "fixed frame and callee saves"
+        },
+        "object": {
+          "instructions": 265,
+          "relocations": 5,
+          "functions": 6,
+          "operandForms": {
+            "push:r64": 6,
+            "mov:r64,r64": 14,
+            "sub:r64,imm": 6,
+            "mov:mem,r64": 14,
+            "movzx:r32,r8": 7,
+            "mov:r32,r32": 53,
+            "jmp:target": 58,
+            "mov:r32,imm": 17,
+            "cmp:r32,r32": 2,
+            "setb:r8": 2,
+            "test:r32,r32": 5,
+            "jne:target": 2,
+            "mov:r64,mem": 11,
+            "pop:r64": 6,
+            "ret:": 6,
+            "lea:r64,mem": 14,
+            "mov:mem,r8": 6,
+            "mov:mem,r32": 2,
+            "add:r64,r64": 1,
+            "movzx:r32,mem": 6,
+            "imul:r64,r64": 1,
+            "cmp:r64,r64": 1,
+            "ja:target": 3,
+            "cmp:r32,imm": 3,
+            "mov:r32,mem": 1,
+            "shl:r64,imm": 3,
+            "je:target": 3,
+            "shr:r64,imm": 3,
+            "sub:r32,r32": 1,
+            "jb:target": 2,
+            "call:target": 5,
+            "add:r32,r32": 1
+          }
+        },
+        "elf": {
+          "verifiedBytes": 792,
+          "relocations": 6,
+          "symbols": 72,
+          "objects": 3,
+          "entry": 4194304,
+          "permissions": [
+            "RX .text",
+            "R .rodata",
+            "RW non-executable stack"
+          ]
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "manifest": "w6/artifacts/generated/g03/program.manifest.json",
+      "buildID": "sha256:5fdb18d2bec182e0f734663bba6311129208691ea2748e33986ecb7491330a86",
+      "revision": "sha256:9b6467bf050edecdcd7099d03ea1afeb0cf5c7e030bb5665e4049421b61aa7c1",
+      "artifactHash": "sha256:4edf0b2f810152d646d7ce840e4501af6d02ad931a6bc96387e864eda505ceb0",
+      "checks": {
+        "assembly": {
+          "functions": 4,
+          "staticObjects": 0,
+          "instructions": 184,
+          "checkedABI": "fixed frame and callee saves"
+        },
+        "object": {
+          "instructions": 184,
+          "relocations": 3,
+          "functions": 4,
+          "operandForms": {
+            "push:r64": 4,
+            "mov:r64,r64": 12,
+            "sub:r64,imm": 4,
+            "mov:mem,r64": 7,
+            "movzx:r32,r8": 4,
+            "mov:r32,r32": 26,
+            "jmp:target": 27,
+            "mov:r32,imm": 35,
+            "cmp:r32,r32": 1,
+            "setne:r8": 1,
+            "test:r32,r32": 1,
+            "jne:target": 1,
+            "mov:r64,mem": 7,
+            "pop:r64": 4,
+            "ret:": 4,
+            "cmp:r32,imm": 2,
+            "jb:target": 2,
+            "lea:r64,mem": 9,
+            "mov:mem,r8": 8,
+            "rep movsb:": 1,
+            "movzx:r32,mem": 2,
+            "imul:r64,r64": 2,
+            "add:r64,r64": 2,
+            "call:target": 3,
+            "mov:mem,r16": 3,
+            "syscall:": 6,
+            "cmp:r64,r64": 3,
+            "je:target": 3
+          }
+        },
+        "elf": {
+          "verifiedBytes": 648,
+          "relocations": 4,
+          "symbols": 40,
+          "objects": 3,
+          "entry": 4194304,
+          "permissions": [
+            "RX .text",
+            "R .rodata",
+            "RW non-executable stack"
+          ]
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "manifest": "w6/artifacts/generated/g04/program.manifest.json",
+      "buildID": "sha256:a7f99723878af0e6f18b02de07d331956c0338bc32f39f5633b7fadb2462abc3",
+      "revision": "sha256:b69320ebaa3264a193f525e3a36a7eca98aed73ae97e492bac324bbcf8968a2f",
+      "artifactHash": "sha256:fbdaab85568b8e6a71eac02ea1298a16768b25fe4b19d3d81fcf946fe9b09c12",
+      "checks": {
+        "assembly": {
+          "functions": 6,
+          "staticObjects": 0,
+          "instructions": 246,
+          "checkedABI": "fixed frame and callee saves"
+        },
+        "object": {
+          "instructions": 246,
+          "relocations": 5,
+          "functions": 6,
+          "operandForms": {
+            "push:r64": 6,
+            "mov:r64,r64": 23,
+            "sub:r64,imm": 6,
+            "mov:mem,r64": 10,
+            "movzx:r32,r8": 6,
+            "mov:r32,r32": 49,
+            "jmp:target": 39,
+            "mov:mem,r16": 1,
+            "lea:r64,mem": 16,
+            "mov:r32,imm": 22,
+            "syscall:": 2,
+            "cmp:r64,r64": 1,
+            "je:target": 1,
+            "mov:r64,mem": 10,
+            "pop:r64": 6,
+            "ret:": 6,
+            "mov:mem,r8": 10,
+            "mov:mem,r32": 1,
+            "add:r64,r64": 3,
+            "movzx:r32,mem": 7,
+            "cmp:r32,imm": 4,
+            "jb:target": 3,
+            "rep movsb:": 1,
+            "imul:r64,r64": 2,
+            "call:target": 5,
+            "cmp:r32,r32": 1,
+            "setb:r8": 1,
+            "test:r32,r32": 1,
+            "jne:target": 1,
+            "add:r32,r32": 1,
+            "ja:target": 1
+          }
+        },
+        "elf": {
+          "verifiedBytes": 773,
+          "relocations": 6,
+          "symbols": 54,
+          "objects": 3,
+          "entry": 4194304,
+          "permissions": [
+            "RX .text",
+            "R .rodata",
+            "RW non-executable stack"
+          ]
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "manifest": "w6/artifacts/generated/g05/program.manifest.json",
+      "buildID": "sha256:526afc5dde9b9dabb41944a37c59f57433c983e3362b2014901b08a60cc37c87",
+      "revision": "sha256:5bb688aa3b098a0c1306b7453e989f63fa1d85ea7663ffaa43f1f5d315cc8116",
+      "artifactHash": "sha256:fef4d44b2e39a4ccefc2136fa963d9a40599cf25abc4349b2dcef3c234e309e0",
+      "checks": {
+        "assembly": {
+          "functions": 4,
+          "staticObjects": 0,
+          "instructions": 103,
+          "checkedABI": "fixed frame and callee saves"
+        },
+        "object": {
+          "instructions": 103,
+          "relocations": 3,
+          "functions": 4,
+          "operandForms": {
+            "push:r64": 4,
+            "mov:r64,r64": 15,
+            "sub:r64,imm": 4,
+            "mov:mem,r64": 6,
+            "movzx:r32,r8": 4,
+            "mov:r32,r32": 23,
+            "jmp:target": 12,
+            "lea:r64,mem": 3,
+            "mov:mem,r8": 2,
+            "mov:r32,imm": 5,
+            "mov:mem,r32": 1,
+            "add:r64,r64": 1,
+            "movzx:r32,mem": 2,
+            "mov:r64,mem": 6,
+            "pop:r64": 4,
+            "ret:": 4,
+            "call:target": 3,
+            "cmp:r32,r32": 1,
+            "setbe:r8": 1,
+            "test:r32,r32": 1,
+            "jne:target": 1
+          }
+        },
+        "elf": {
+          "verifiedBytes": 317,
+          "relocations": 4,
+          "symbols": 22,
+          "objects": 3,
+          "entry": 4194304,
+          "permissions": [
+            "RX .text",
+            "R .rodata",
+            "RW non-executable stack"
+          ]
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "manifest": "w6/artifacts/generated/g06/program.manifest.json",
+      "buildID": "sha256:e936108cbb72fc7eb87f6f5ce4d504707a26531c2aa59d2ff618639bb5fb2033",
+      "revision": "sha256:9c4b9e1e330abab1d8f3781cc3b291a2d5e74c05b918f1d71c9cda5ac3c0ade1",
+      "artifactHash": "sha256:dd12da8677532e653c206a47d1ab9f4acb460cb394fffb62409bad536148dbc4",
+      "checks": {
+        "assembly": {
+          "functions": 7,
+          "staticObjects": 1,
+          "instructions": 353,
+          "checkedABI": "fixed frame and callee saves"
+        },
+        "object": {
+          "instructions": 353,
+          "relocations": 7,
+          "functions": 7,
+          "operandForms": {
+            "push:r64": 7,
+            "mov:r64,r64": 25,
+            "sub:r64,imm": 7,
+            "mov:mem,r64": 17,
+            "movzx:r32,r8": 6,
+            "mov:r32,r32": 64,
+            "jmp:target": 64,
+            "mov:r32,imm": 42,
+            "imul:r64,r64": 3,
+            "cmp:r64,r64": 4,
+            "ja:target": 3,
+            "cmp:r32,imm": 5,
+            "lea:r64,mem": 19,
+            "mov:mem,r32": 1,
+            "mov:r32,mem": 1,
+            "mov:mem,r8": 11,
+            "movzx:r32,mem": 7,
+            "mov:r64,mem": 14,
+            "pop:r64": 7,
+            "ret:": 7,
+            "shl:r64,imm": 3,
+            "test:r32,r32": 3,
+            "je:target": 6,
+            "shr:r64,imm": 3,
+            "add:r32,r32": 1,
+            "jb:target": 4,
+            "sub:r32,r32": 1,
+            "call:target": 6,
+            "mov:mem,r16": 3,
+            "syscall:": 6,
+            "rep movsb:": 1,
+            "add:r64,r64": 2
+          }
+        },
+        "elf": {
+          "verifiedBytes": 1116,
+          "relocations": 8,
+          "symbols": 84,
+          "objects": 3,
+          "entry": 4194304,
+          "permissions": [
+            "RX .text",
+            "R .rodata",
+            "RW non-executable stack"
+          ]
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "manifest": "w6/artifacts/generated/g07/program.manifest.json",
+      "buildID": "sha256:8af87ae8e926f8df20f610c8e3d7ef32b4f1fadb8383be0e0fcc32225baa00ce",
+      "revision": "sha256:55d4ffadc8210ffd0693888ef1106201c18f8fc2a842fcf6581224685019d6db",
+      "artifactHash": "sha256:3613e3d5ff2f4c09f5fd0c309ae7228c359b25a98945a03efa0db47c0602dba2",
+      "checks": {
+        "assembly": {
+          "functions": 5,
+          "staticObjects": 1,
+          "instructions": 239,
+          "checkedABI": "fixed frame and callee saves"
+        },
+        "object": {
+          "instructions": 239,
+          "relocations": 5,
+          "functions": 5,
+          "operandForms": {
+            "push:r64": 5,
+            "mov:r64,r64": 21,
+            "sub:r64,imm": 5,
+            "mov:mem,r64": 12,
+            "movzx:r32,r8": 4,
+            "mov:r32,r32": 45,
+            "jmp:target": 45,
+            "mov:r32,imm": 19,
+            "cmp:r32,imm": 5,
+            "jb:target": 3,
+            "lea:r64,mem": 14,
+            "mov:mem,r8": 10,
+            "rep movsb:": 1,
+            "movzx:r32,mem": 6,
+            "mov:r64,mem": 10,
+            "pop:r64": 5,
+            "ret:": 5,
+            "imul:r64,r64": 3,
+            "add:r64,r64": 2,
+            "call:target": 4,
+            "cmp:r64,r64": 1,
+            "ja:target": 3,
+            "mov:mem,r32": 1,
+            "mov:r32,mem": 1,
+            "shl:r64,imm": 2,
+            "test:r32,r32": 2,
+            "je:target": 2,
+            "shr:r64,imm": 2,
+            "add:r32,r32": 1
+          }
+        },
+        "elf": {
+          "verifiedBytes": 749,
+          "relocations": 6,
+          "symbols": 58,
+          "objects": 3,
+          "entry": 4194304,
+          "permissions": [
+            "RX .text",
+            "R .rodata",
+            "RW non-executable stack"
+          ]
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "manifest": "w6/artifacts/generated/g08/program.manifest.json",
+      "buildID": "sha256:8e39478c6699cac127496a5117f1ea922208d0f5a6d31b068cb801e59ba3d6a3",
+      "revision": "sha256:53d46fe91439f999657d4b16a5b9e437b43825c8459933e1da1dd1842a86270f",
+      "artifactHash": "sha256:d7e5733240271befeaecb9bfd8bee6645395d44e7a1c0ddc33b9a9f9f3482998",
+      "checks": {
+        "assembly": {
+          "functions": 6,
+          "staticObjects": 1,
+          "instructions": 229,
+          "checkedABI": "fixed frame and callee saves"
+        },
+        "object": {
+          "instructions": 229,
+          "relocations": 6,
+          "functions": 6,
+          "operandForms": {
+            "push:r64": 6,
+            "mov:r64,r64": 21,
+            "sub:r64,imm": 6,
+            "mov:mem,r64": 13,
+            "movzx:r32,r8": 6,
+            "mov:r32,r32": 50,
+            "jmp:target": 42,
+            "mov:r32,imm": 12,
+            "cmp:r32,r32": 1,
+            "setae:r8": 1,
+            "test:r32,r32": 3,
+            "jne:target": 1,
+            "mov:r64,mem": 11,
+            "pop:r64": 6,
+            "ret:": 6,
+            "imul:r64,r64": 1,
+            "cmp:r64,r64": 1,
+            "ja:target": 3,
+            "cmp:r32,imm": 3,
+            "lea:r64,mem": 10,
+            "mov:mem,r32": 2,
+            "mov:r32,mem": 1,
+            "mov:mem,r8": 4,
+            "movzx:r32,mem": 5,
+            "shl:r64,imm": 2,
+            "je:target": 2,
+            "shr:r64,imm": 2,
+            "add:r32,r32": 1,
+            "jb:target": 1,
+            "call:target": 5,
+            "add:r64,r64": 1
+          }
+        },
+        "elf": {
+          "verifiedBytes": 684,
+          "relocations": 7,
+          "symbols": 57,
+          "objects": 3,
+          "entry": 4194304,
+          "permissions": [
+            "RX .text",
+            "R .rodata",
+            "RW non-executable stack"
+          ]
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "manifest": "w6/artifacts/generated/g09/program.manifest.json",
+      "buildID": "sha256:6137bb0642297463492e49f054d4cbcdad1584d9b3ccd8e84b278ca874f8b79f",
+      "revision": "sha256:0bc996f067dd0dcc0bc6628e9502f9a852e0cb42cae0ad151e140eb5dffe4a60",
+      "artifactHash": "sha256:b3d2726d65c471d47dd4b583ee198d66f6cd0b988654b2ea777b04282739d383",
+      "checks": {
+        "assembly": {
+          "functions": 7,
+          "staticObjects": 0,
+          "instructions": 299,
+          "checkedABI": "fixed frame and callee saves"
+        },
+        "object": {
+          "instructions": 299,
+          "relocations": 6,
+          "functions": 7,
+          "operandForms": {
+            "push:r64": 7,
+            "mov:r64,r64": 25,
+            "sub:r64,imm": 7,
+            "mov:mem,r64": 12,
+            "movzx:r32,r8": 8,
+            "mov:r32,r32": 58,
+            "jmp:target": 47,
+            "mov:r32,imm": 33,
+            "cmp:r32,r32": 2,
+            "setb:r8": 1,
+            "test:r32,r32": 2,
+            "jne:target": 2,
+            "add:r32,r32": 1,
+            "cmp:r32,imm": 4,
+            "ja:target": 1,
+            "lea:r64,mem": 17,
+            "mov:mem,r8": 12,
+            "movzx:r32,mem": 7,
+            "mov:r64,mem": 12,
+            "pop:r64": 7,
+            "ret:": 7,
+            "jb:target": 3,
+            "mov:mem,r32": 1,
+            "add:r64,r64": 3,
+            "setne:r8": 1,
+            "call:target": 6,
+            "mov:mem,r16": 2,
+            "syscall:": 4,
+            "cmp:r64,r64": 2,
+            "je:target": 2,
+            "rep movsb:": 1,
+            "imul:r64,r64": 2
+          }
+        },
+        "elf": {
+          "verifiedBytes": 951,
+          "relocations": 7,
+          "symbols": 65,
+          "objects": 3,
+          "entry": 4194304,
+          "permissions": [
+            "RX .text",
+            "R .rodata",
+            "RW non-executable stack"
+          ]
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "manifest": "w6/artifacts/generated/g10/program.manifest.json",
+      "buildID": "sha256:47477d0a61026b9bf99eb9799eea0597918367bcdd7edf08e5c71230f8a125b0",
+      "revision": "sha256:7d85ad4633f81fd8bdb99e6934a9f6f4af7a27061532cb62267a857168354ec7",
+      "artifactHash": "sha256:1d9cb1d4307b3a5eb1c2cece7c7e2c81a25aaca85e91f024a6d1fdc8fec2a36a",
+      "checks": {
+        "assembly": {
+          "functions": 4,
+          "staticObjects": 0,
+          "instructions": 232,
+          "checkedABI": "fixed frame and callee saves"
+        },
+        "object": {
+          "instructions": 232,
+          "relocations": 3,
+          "functions": 4,
+          "operandForms": {
+            "push:r64": 4,
+            "mov:r64,r64": 12,
+            "sub:r64,imm": 4,
+            "mov:mem,r64": 10,
+            "movzx:r32,r8": 4,
+            "mov:r32,r32": 40,
+            "jmp:target": 50,
+            "mov:r32,imm": 22,
+            "cmp:r32,imm": 5,
+            "jb:target": 3,
+            "lea:r64,mem": 16,
+            "mov:mem,r8": 12,
+            "rep movsb:": 1,
+            "movzx:r32,mem": 6,
+            "mov:r64,mem": 8,
+            "pop:r64": 4,
+            "ret:": 4,
+            "imul:r64,r64": 3,
+            "add:r64,r64": 2,
+            "call:target": 3,
+            "cmp:r64,r64": 1,
+            "ja:target": 3,
+            "mov:mem,r32": 1,
+            "mov:r32,mem": 1,
+            "shl:r64,imm": 2,
+            "test:r32,r32": 3,
+            "je:target": 2,
+            "shr:r64,imm": 2,
+            "cmp:r32,r32": 1,
+            "setb:r8": 1,
+            "jne:target": 1,
+            "add:r32,r32": 1
+          }
+        },
+        "elf": {
+          "verifiedBytes": 756,
+          "relocations": 4,
+          "symbols": 60,
+          "objects": 3,
+          "entry": 4194304,
+          "permissions": [
+            "RX .text",
+            "R .rodata",
+            "RW non-executable stack"
+          ]
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "manifest": "w6/artifacts/generated/g11/program.manifest.json",
+      "buildID": "sha256:ae99975cae56159b3db9d6702ebcffa9614b12874323862c6614788596316258",
+      "revision": "sha256:214ab4ed63d77f00d0ea0bd294d60d682aa084f42bf896f3cf8f37f6c0ef6125",
+      "artifactHash": "sha256:d475774010924a073535948a6c6d929891b565041095cce739dadfb7bdd237ec",
+      "checks": {
+        "assembly": {
+          "functions": 5,
+          "staticObjects": 0,
+          "instructions": 214,
+          "checkedABI": "fixed frame and callee saves"
+        },
+        "object": {
+          "instructions": 214,
+          "relocations": 4,
+          "functions": 5,
+          "operandForms": {
+            "push:r64": 5,
+            "mov:r64,r64": 12,
+            "sub:r64,imm": 5,
+            "mov:mem,r64": 8,
+            "movzx:r32,r8": 6,
+            "mov:r32,r32": 42,
+            "jmp:target": 36,
+            "mov:mem,r16": 3,
+            "lea:r64,mem": 11,
+            "mov:r32,imm": 29,
+            "syscall:": 6,
+            "cmp:r64,r64": 3,
+            "je:target": 3,
+            "mov:r64,mem": 8,
+            "pop:r64": 5,
+            "ret:": 5,
+            "mov:mem,r8": 4,
+            "mov:mem,r32": 1,
+            "add:r64,r64": 1,
+            "movzx:r32,mem": 4,
+            "call:target": 4,
+            "cmp:r32,r32": 2,
+            "setb:r8": 2,
+            "test:r32,r32": 2,
+            "jne:target": 2,
+            "add:r32,r32": 1,
+            "cmp:r32,imm": 2,
+            "ja:target": 1,
+            "jb:target": 1
+          }
+        },
+        "elf": {
+          "verifiedBytes": 687,
+          "relocations": 5,
+          "symbols": 51,
+          "objects": 3,
+          "entry": 4194304,
+          "permissions": [
+            "RX .text",
+            "R .rodata",
+            "RW non-executable stack"
+          ]
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "manifest": "w6/artifacts/generated/g12/program.manifest.json",
+      "buildID": "sha256:42b6fabd6394f733594d0599c25a787d672d5bd2089d0f5e8fdb3035440e3978",
+      "revision": "sha256:066b9d725e8199d501f101251ed2f6470a10fc3c1529b68b2e3b5f359b5cc067",
+      "artifactHash": "sha256:8d822c4b2893eacad81521b99c2ada8ca6dd7b7a484f459253793c65da9403cc",
+      "checks": {
+        "assembly": {
+          "functions": 6,
+          "staticObjects": 0,
+          "instructions": 246,
+          "checkedABI": "fixed frame and callee saves"
+        },
+        "object": {
+          "instructions": 246,
+          "relocations": 5,
+          "functions": 6,
+          "operandForms": {
+            "push:r64": 6,
+            "mov:r64,r64": 23,
+            "sub:r64,imm": 6,
+            "mov:mem,r64": 13,
+            "movzx:r32,r8": 6,
+            "mov:r32,r32": 45,
+            "jmp:target": 42,
+            "mov:r32,imm": 20,
+            "cmp:r32,r32": 1,
+            "setne:r8": 1,
+            "test:r32,r32": 3,
+            "jne:target": 1,
+            "mov:r64,mem": 11,
+            "pop:r64": 6,
+            "ret:": 6,
+            "call:target": 5,
+            "cmp:r32,imm": 3,
+            "jb:target": 2,
+            "lea:r64,mem": 13,
+            "mov:mem,r8": 9,
+            "rep movsb:": 1,
+            "movzx:r32,mem": 5,
+            "imul:r64,r64": 3,
+            "add:r64,r64": 3,
+            "cmp:r64,r64": 1,
+            "ja:target": 2,
+            "mov:mem,r32": 2,
+            "mov:r32,mem": 1,
+            "shl:r64,imm": 2,
+            "je:target": 2,
+            "shr:r64,imm": 2
+          }
+        },
+        "elf": {
+          "verifiedBytes": 764,
+          "relocations": 6,
+          "symbols": 56,
+          "objects": 3,
+          "entry": 4194304,
+          "permissions": [
+            "RX .text",
+            "R .rodata",
+            "RW non-executable stack"
+          ]
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "manifest": "w6/artifacts/generated/g13/program.manifest.json",
+      "buildID": "sha256:274d3f9693ce3e64a67518a85d70814e9a6ad8cb5132183e6d654168413ae742",
+      "revision": "sha256:04b8e6f0d0145a7d5ee4e2a661e5fd9f7ef5179e55fa10e5e4484086b6922e15",
+      "artifactHash": "sha256:74eb55b48d6e638b13e2c02b913a7edd91a477ad64fc9fdd04d46936358e0bf0",
+      "checks": {
+        "assembly": {
+          "functions": 4,
+          "staticObjects": 0,
+          "instructions": 192,
+          "checkedABI": "fixed frame and callee saves"
+        },
+        "object": {
+          "instructions": 192,
+          "relocations": 3,
+          "functions": 4,
+          "operandForms": {
+            "push:r64": 4,
+            "mov:r64,r64": 13,
+            "sub:r64,imm": 4,
+            "mov:mem,r64": 10,
+            "movzx:r32,r8": 4,
+            "mov:r32,r32": 42,
+            "jmp:target": 41,
+            "lea:r64,mem": 11,
+            "mov:mem,r8": 5,
+            "movzx:r32,mem": 5,
+            "mov:r64,mem": 8,
+            "pop:r64": 4,
+            "ret:": 4,
+            "mov:r32,imm": 10,
+            "call:target": 3,
+            "cmp:r32,r32": 1,
+            "setb:r8": 1,
+            "test:r32,r32": 3,
+            "jne:target": 1,
+            "add:r32,r32": 1,
+            "cmp:r32,imm": 3,
+            "ja:target": 3,
+            "jb:target": 1,
+            "imul:r64,r64": 1,
+            "cmp:r64,r64": 1,
+            "mov:mem,r32": 1,
+            "mov:r32,mem": 1,
+            "shl:r64,imm": 2,
+            "je:target": 2,
+            "shr:r64,imm": 2
+          }
+        },
+        "elf": {
+          "verifiedBytes": 579,
+          "relocations": 4,
+          "symbols": 51,
+          "objects": 3,
+          "entry": 4194304,
+          "permissions": [
+            "RX .text",
+            "R .rodata",
+            "RW non-executable stack"
+          ]
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "manifest": "w6/artifacts/generated/g14/program.manifest.json",
+      "buildID": "sha256:8b05d0f531cc8d72dc356fc2ec5367e8d3ffc4e03cda2547607478db1eca5ac4",
+      "revision": "sha256:2b9d7d18511bf1ed3b9f3d4efef6b3951dba2197f2260e8f988ef9ce69ed8413",
+      "artifactHash": "sha256:afe846ff9319e57359b57033253d335e9077c22f9983faa3331da4916d45c05f",
+      "checks": {
+        "assembly": {
+          "functions": 4,
+          "staticObjects": 0,
+          "instructions": 197,
+          "checkedABI": "fixed frame and callee saves"
+        },
+        "object": {
+          "instructions": 197,
+          "relocations": 3,
+          "functions": 4,
+          "operandForms": {
+            "push:r64": 4,
+            "mov:r64,r64": 12,
+            "sub:r64,imm": 4,
+            "mov:mem,r64": 7,
+            "movzx:r32,r8": 4,
+            "mov:r32,r32": 37,
+            "jmp:target": 42,
+            "mov:r32,imm": 17,
+            "cmp:r32,r32": 1,
+            "setb:r8": 1,
+            "test:r32,r32": 1,
+            "jne:target": 1,
+            "add:r32,r32": 1,
+            "cmp:r32,imm": 5,
+            "ja:target": 2,
+            "lea:r64,mem": 14,
+            "mov:mem,r8": 9,
+            "movzx:r32,mem": 6,
+            "mov:r64,mem": 7,
+            "pop:r64": 4,
+            "ret:": 4,
+            "jb:target": 4,
+            "imul:r64,r64": 3,
+            "cmp:r64,imm": 1,
+            "call:target": 3,
+            "rep movsb:": 1,
+            "add:r64,r64": 2
+          }
+        },
+        "elf": {
+          "verifiedBytes": 623,
+          "relocations": 4,
+          "symbols": 52,
+          "objects": 3,
+          "entry": 4194304,
+          "permissions": [
+            "RX .text",
+            "R .rodata",
+            "RW non-executable stack"
+          ]
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "manifest": "w6/artifacts/generated/g15/program.manifest.json",
+      "buildID": "sha256:84bbfc27fac2cc1fac9897c459a142c53b9ba8b4fa2149e2d8f5b14d1aa92af7",
+      "revision": "sha256:55430e197a7573dfbcde60be51f8f8176c6c97276594c68980a93c5b89c8a181",
+      "artifactHash": "sha256:f9009eef52b32db7b95a448a4f3585fdf98eec199740172ce6d79cacbf3c0497",
+      "checks": {
+        "assembly": {
+          "functions": 4,
+          "staticObjects": 0,
+          "instructions": 161,
+          "checkedABI": "fixed frame and callee saves"
+        },
+        "object": {
+          "instructions": 161,
+          "relocations": 3,
+          "functions": 4,
+          "operandForms": {
+            "push:r64": 4,
+            "mov:r64,r64": 17,
+            "sub:r64,imm": 4,
+            "mov:mem,r64": 7,
+            "movzx:r32,r8": 3,
+            "mov:r32,r32": 29,
+            "jmp:target": 26,
+            "lea:r64,mem": 9,
+            "mov:mem,r8": 10,
+            "movzx:r32,mem": 4,
+            "mov:r64,mem": 7,
+            "pop:r64": 4,
+            "ret:": 4,
+            "mov:r32,imm": 16,
+            "cmp:r32,imm": 3,
+            "jb:target": 3,
+            "rep movsb:": 1,
+            "imul:r64,r64": 3,
+            "add:r64,r64": 2,
+            "call:target": 3,
+            "cmp:r64,imm": 1,
+            "ja:target": 1
+          }
+        },
+        "elf": {
+          "verifiedBytes": 544,
+          "relocations": 4,
+          "symbols": 36,
+          "objects": 3,
+          "entry": 4194304,
+          "permissions": [
+            "RX .text",
+            "R .rodata",
+            "RW non-executable stack"
+          ]
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "manifest": "w6/artifacts/generated/g16/program.manifest.json",
+      "buildID": "sha256:f48a3fb0ae89e43d20bb500333e01b3f89266ef41026eff4637990d1b910a64f",
+      "revision": "sha256:8723baa0029ce52e6ad65ebc791c4ed3c5794929fd310eba6d0612bcada57707",
+      "artifactHash": "sha256:57187263d5cd0f29f18764d8945bd518bbe2444b40b5c30dbbd2ab792451cf51",
+      "checks": {
+        "assembly": {
+          "functions": 7,
+          "staticObjects": 1,
+          "instructions": 323,
+          "checkedABI": "fixed frame and callee saves"
+        },
+        "object": {
+          "instructions": 323,
+          "relocations": 7,
+          "functions": 7,
+          "operandForms": {
+            "push:r64": 7,
+            "mov:r64,r64": 16,
+            "sub:r64,imm": 7,
+            "mov:mem,r64": 17,
+            "movzx:r32,r8": 8,
+            "mov:r32,r32": 67,
+            "jmp:target": 71,
+            "mov:mem,r16": 1,
+            "lea:r64,mem": 16,
+            "mov:r32,imm": 23,
+            "syscall:": 2,
+            "cmp:r64,r64": 2,
+            "je:target": 4,
+            "mov:r64,mem": 14,
+            "pop:r64": 7,
+            "ret:": 7,
+            "cmp:r32,r32": 2,
+            "setb:r8": 1,
+            "test:r32,r32": 5,
+            "jne:target": 2,
+            "add:r32,r32": 2,
+            "cmp:r32,imm": 5,
+            "ja:target": 4,
+            "mov:mem,r8": 6,
+            "movzx:r32,mem": 7,
+            "jb:target": 3,
+            "call:target": 6,
+            "sub:r32,r32": 1,
+            "shl:r64,imm": 3,
+            "shr:r64,imm": 3,
+            "imul:r64,r64": 1,
+            "mov:mem,r32": 1,
+            "mov:r32,mem": 1,
+            "setne:r8": 1
+          }
+        },
+        "elf": {
+          "verifiedBytes": 968,
+          "relocations": 8,
+          "symbols": 89,
+          "objects": 3,
+          "entry": 4194304,
+          "permissions": [
+            "RX .text",
+            "R .rodata",
+            "RW non-executable stack"
+          ]
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "manifest": "w6/artifacts/generated/g17/program.manifest.json",
+      "buildID": "sha256:8dbd311354a9f2c26246488724976f7290deb775fb6c9bf31cbe361914e9da74",
+      "revision": "sha256:3742069e00cb1a03d039e1f409527f71ef506cabc385aff185fdcf225dbd5e70",
+      "artifactHash": "sha256:1d07f5ca536bc8cb0fa2b7c15e92170fa6fa512f1288f2b108dee8df2f284927",
+      "checks": {
+        "assembly": {
+          "functions": 7,
+          "staticObjects": 1,
+          "instructions": 337,
+          "checkedABI": "fixed frame and callee saves"
+        },
+        "object": {
+          "instructions": 337,
+          "relocations": 7,
+          "functions": 7,
+          "operandForms": {
+            "push:r64": 7,
+            "mov:r64,r64": 22,
+            "sub:r64,imm": 7,
+            "mov:mem,r64": 15,
+            "movzx:r32,r8": 8,
+            "mov:r32,r32": 66,
+            "jmp:target": 69,
+            "mov:r32,imm": 25,
+            "cmp:r32,r32": 2,
+            "setb:r8": 2,
+            "test:r32,r32": 4,
+            "jne:target": 2,
+            "add:r32,r32": 2,
+            "cmp:r32,imm": 7,
+            "ja:target": 4,
+            "lea:r64,mem": 21,
+            "mov:mem,r8": 11,
+            "movzx:r32,mem": 9,
+            "mov:r64,mem": 13,
+            "pop:r64": 7,
+            "ret:": 7,
+            "jb:target": 4,
+            "imul:r64,r64": 3,
+            "cmp:r64,r64": 1,
+            "mov:mem,r32": 2,
+            "mov:r32,mem": 1,
+            "shl:r64,imm": 2,
+            "je:target": 2,
+            "shr:r64,imm": 2,
+            "call:target": 6,
+            "add:r64,r64": 3,
+            "rep movsb:": 1
+          }
+        },
+        "elf": {
+          "verifiedBytes": 1030,
+          "relocations": 8,
+          "symbols": 86,
+          "objects": 3,
+          "entry": 4194304,
+          "permissions": [
+            "RX .text",
+            "R .rodata",
+            "RW non-executable stack"
+          ]
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "manifest": "w6/artifacts/generated/g18/program.manifest.json",
+      "buildID": "sha256:8337f9b33ab98a2e298b64312fd6c228a2beea1a0d352532ab9afe3b5bc476ba",
+      "revision": "sha256:733e94c1f050c289eb7eb074261a1304296108a5cddf48d13c49c28f21a0e072",
+      "artifactHash": "sha256:41089aec7664f1e172d171e65ca64c05ff2e0a6d74105420357f60245863fcd3",
+      "checks": {
+        "assembly": {
+          "functions": 6,
+          "staticObjects": 0,
+          "instructions": 293,
+          "checkedABI": "fixed frame and callee saves"
+        },
+        "object": {
+          "instructions": 293,
+          "relocations": 5,
+          "functions": 6,
+          "operandForms": {
+            "push:r64": 6,
+            "mov:r64,r64": 16,
+            "sub:r64,imm": 6,
+            "mov:mem,r64": 14,
+            "movzx:r32,r8": 7,
+            "mov:r32,r32": 54,
+            "jmp:target": 60,
+            "mov:r32,imm": 27,
+            "imul:r64,r64": 3,
+            "cmp:r64,r64": 2,
+            "ja:target": 3,
+            "cmp:r32,imm": 5,
+            "lea:r64,mem": 17,
+            "mov:mem,r32": 1,
+            "mov:r32,mem": 1,
+            "mov:mem,r8": 9,
+            "movzx:r32,mem": 6,
+            "mov:r64,mem": 12,
+            "pop:r64": 6,
+            "ret:": 6,
+            "shl:r64,imm": 2,
+            "test:r32,r32": 4,
+            "je:target": 3,
+            "shr:r64,imm": 2,
+            "jb:target": 3,
+            "rep movsb:": 1,
+            "add:r64,r64": 2,
+            "call:target": 5,
+            "mov:mem,r16": 1,
+            "syscall:": 2,
+            "cmp:r32,r32": 2,
+            "setb:r8": 1,
+            "jne:target": 2,
+            "add:r32,r32": 1,
+            "setbe:r8": 1
+          }
+        },
+        "elf": {
+          "verifiedBytes": 904,
+          "relocations": 6,
+          "symbols": 75,
+          "objects": 3,
+          "entry": 4194304,
+          "permissions": [
+            "RX .text",
+            "R .rodata",
+            "RW non-executable stack"
+          ]
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "manifest": "w6/artifacts/generated/g19/program.manifest.json",
+      "buildID": "sha256:47a736264a30af52363895dcc48f3bf231a7a3b6f76aa0a74d40ec63aead6cab",
+      "revision": "sha256:665958635faad518119b97cb494beed1394cace63a887fa783d9faaca3507790",
+      "artifactHash": "sha256:ddf99b491fc3e4ecf6db9ab8d7ba5b9f0b0f55673e2feba19cada5c35ca30a17",
+      "checks": {
+        "assembly": {
+          "functions": 6,
+          "staticObjects": 0,
+          "instructions": 256,
+          "checkedABI": "fixed frame and callee saves"
+        },
+        "object": {
+          "instructions": 256,
+          "relocations": 5,
+          "functions": 6,
+          "operandForms": {
+            "push:r64": 6,
+            "mov:r64,r64": 21,
+            "sub:r64,imm": 6,
+            "mov:mem,r64": 11,
+            "movzx:r32,r8": 7,
+            "mov:r32,r32": 50,
+            "jmp:target": 43,
+            "lea:r64,mem": 14,
+            "mov:mem,r8": 12,
+            "movzx:r32,mem": 6,
+            "mov:r64,mem": 11,
+            "pop:r64": 6,
+            "ret:": 6,
+            "mov:r32,imm": 25,
+            "cmp:r32,imm": 4,
+            "jb:target": 3,
+            "rep movsb:": 1,
+            "imul:r64,r64": 2,
+            "add:r64,r64": 2,
+            "cmp:r32,r32": 2,
+            "setne:r8": 1,
+            "test:r32,r32": 2,
+            "jne:target": 2,
+            "call:target": 5,
+            "mov:mem,r16": 1,
+            "syscall:": 2,
+            "cmp:r64,r64": 1,
+            "je:target": 1,
+            "setb:r8": 1,
+            "add:r32,r32": 1,
+            "ja:target": 1
+          }
+        },
+        "elf": {
+          "verifiedBytes": 830,
+          "relocations": 6,
+          "symbols": 58,
+          "objects": 3,
+          "entry": 4194304,
+          "permissions": [
+            "RX .text",
+            "R .rodata",
+            "RW non-executable stack"
+          ]
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "manifest": "w6/artifacts/generated/meta-addFunction/program.manifest.json",
+      "buildID": "sha256:30611d60aa1a7f59f9616d306a6e4495e70d81e27ba03bb663d84464ad406d0c",
+      "revision": "sha256:098cb93b83bb992c370e2a68c1f2eb6c1aa7393692d9c9b12f39a00cfe19576e",
+      "artifactHash": "sha256:d8c1467fa63b7ca80cb149e54d8785ce522003a3c04671ecb2e851e46a9285c0",
+      "checks": {
+        "assembly": {
+          "functions": 5,
+          "staticObjects": 0,
+          "instructions": 40,
+          "checkedABI": "fixed frame and callee saves"
+        },
+        "object": {
+          "instructions": 40,
+          "relocations": 0,
+          "functions": 5,
+          "operandForms": {
+            "push:r64": 5,
+            "mov:r64,r64": 10,
+            "jmp:target": 10,
+            "mov:r32,imm": 5,
+            "pop:r64": 5,
+            "ret:": 5
+          }
+        },
+        "elf": {
+          "verifiedBytes": 112,
+          "relocations": 1,
+          "symbols": 22,
+          "objects": 4,
+          "entry": 4194304,
+          "permissions": [
+            "RX .text",
+            "R .rodata",
+            "RW non-executable stack"
+          ]
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "manifest": "w6/artifacts/generated/meta-base/program.manifest.json",
+      "buildID": "sha256:7d51c449d93fc484460705e9cea72488712bfa574f105bc877f20f604fb2fcc1",
+      "revision": "sha256:9c856479ee20f75164759484a9ec16b301255458757dfec74913ca946e77d7ab",
+      "artifactHash": "sha256:55706a1987514f9d7b108158f98b569f5a3ee8d75ffa3cd545fc3e0947ef77b0",
+      "checks": {
+        "assembly": {
+          "functions": 4,
+          "staticObjects": 0,
+          "instructions": 32,
+          "checkedABI": "fixed frame and callee saves"
+        },
+        "object": {
+          "instructions": 32,
+          "relocations": 0,
+          "functions": 4,
+          "operandForms": {
+            "push:r64": 4,
+            "mov:r64,r64": 8,
+            "jmp:target": 8,
+            "mov:r32,imm": 4,
+            "pop:r64": 4,
+            "ret:": 4
+          }
+        },
+        "elf": {
+          "verifiedBytes": 94,
+          "relocations": 1,
+          "symbols": 18,
+          "objects": 4,
+          "entry": 4194304,
+          "permissions": [
+            "RX .text",
+            "R .rodata",
+            "RW non-executable stack"
+          ]
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "manifest": "w6/artifacts/generated/meta-constant/program.manifest.json",
+      "buildID": "sha256:772f9a61704c65d2b670c6ab8247601a43c1f3b51117bccb5e618294ba7b14a6",
+      "revision": "sha256:5e2a13916d2c2b99f71364f59b1840e5d3cbe35acb24029098efd274b388e9e4",
+      "artifactHash": "sha256:36653725cdc958515dd112a8249e61846805595cfee473caee54bdab372d51e8",
+      "checks": {
+        "assembly": {
+          "functions": 4,
+          "staticObjects": 0,
+          "instructions": 32,
+          "checkedABI": "fixed frame and callee saves"
+        },
+        "object": {
+          "instructions": 32,
+          "relocations": 0,
+          "functions": 4,
+          "operandForms": {
+            "push:r64": 4,
+            "mov:r64,r64": 8,
+            "jmp:target": 8,
+            "mov:r32,imm": 4,
+            "pop:r64": 4,
+            "ret:": 4
+          }
+        },
+        "elf": {
+          "verifiedBytes": 94,
+          "relocations": 1,
+          "symbols": 18,
+          "objects": 4,
+          "entry": 4194304,
+          "permissions": [
+            "RX .text",
+            "R .rodata",
+            "RW non-executable stack"
+          ]
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "manifest": "w6/artifacts/generated/meta-declarationOrder/program.manifest.json",
+      "buildID": "sha256:7d51c449d93fc484460705e9cea72488712bfa574f105bc877f20f604fb2fcc1",
+      "revision": "sha256:9c856479ee20f75164759484a9ec16b301255458757dfec74913ca946e77d7ab",
+      "artifactHash": "sha256:55706a1987514f9d7b108158f98b569f5a3ee8d75ffa3cd545fc3e0947ef77b0",
+      "checks": {
+        "assembly": {
+          "functions": 4,
+          "staticObjects": 0,
+          "instructions": 32,
+          "checkedABI": "fixed frame and callee saves"
+        },
+        "object": {
+          "instructions": 32,
+          "relocations": 0,
+          "functions": 4,
+          "operandForms": {
+            "push:r64": 4,
+            "mov:r64,r64": 8,
+            "jmp:target": 8,
+            "mov:r32,imm": 4,
+            "pop:r64": 4,
+            "ret:": 4
+          }
+        },
+        "elf": {
+          "verifiedBytes": 94,
+          "relocations": 1,
+          "symbols": 18,
+          "objects": 4,
+          "entry": 4194304,
+          "permissions": [
+            "RX .text",
+            "R .rodata",
+            "RW non-executable stack"
+          ]
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "manifest": "w6/artifacts/generated/meta-independentModules/program.manifest.json",
+      "buildID": "sha256:7d51c449d93fc484460705e9cea72488712bfa574f105bc877f20f604fb2fcc1",
+      "revision": "sha256:9c856479ee20f75164759484a9ec16b301255458757dfec74913ca946e77d7ab",
+      "artifactHash": "sha256:55706a1987514f9d7b108158f98b569f5a3ee8d75ffa3cd545fc3e0947ef77b0",
+      "checks": {
+        "assembly": {
+          "functions": 4,
+          "staticObjects": 0,
+          "instructions": 32,
+          "checkedABI": "fixed frame and callee saves"
+        },
+        "object": {
+          "instructions": 32,
+          "relocations": 0,
+          "functions": 4,
+          "operandForms": {
+            "push:r64": 4,
+            "mov:r64,r64": 8,
+            "jmp:target": 8,
+            "mov:r32,imm": 4,
+            "pop:r64": 4,
+            "ret:": 4
+          }
+        },
+        "elf": {
+          "verifiedBytes": 94,
+          "relocations": 1,
+          "symbols": 18,
+          "objects": 4,
+          "entry": 4194304,
+          "permissions": [
+            "RX .text",
+            "R .rodata",
+            "RW non-executable stack"
+          ]
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "manifest": "w6/artifacts/generated/meta-rename/program.manifest.json",
+      "buildID": "sha256:f905d0d9e025d69bde0b0422fca3022cdb117e469006b779b0b9da470068b80e",
+      "revision": "sha256:5aad6b54c600b05b47f20337310f4e24a78259f9155f373169c405025b24654d",
+      "artifactHash": "sha256:f8fbd32f8dfcd6dddd3e247ee456392d385aa67039164d860d59060be987a038",
+      "checks": {
+        "assembly": {
+          "functions": 4,
+          "staticObjects": 0,
+          "instructions": 32,
+          "checkedABI": "fixed frame and callee saves"
+        },
+        "object": {
+          "instructions": 32,
+          "relocations": 0,
+          "functions": 4,
+          "operandForms": {
+            "push:r64": 4,
+            "mov:r64,r64": 8,
+            "jmp:target": 8,
+            "mov:r32,imm": 4,
+            "pop:r64": 4,
+            "ret:": 4
+          }
+        },
+        "elf": {
+          "verifiedBytes": 94,
+          "relocations": 1,
+          "symbols": 18,
+          "objects": 4,
+          "entry": 4194304,
+          "permissions": [
+            "RX .text",
+            "R .rodata",
+            "RW non-executable stack"
+          ]
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "manifest": "w6/artifacts/generated/meta-unusedPrivate/program.manifest.json",
+      "buildID": "sha256:a2f46ac4bbc7f6f92347fad411785ff3e51bb6ce209d06d096dfbb5e1d6d2c3b",
+      "revision": "sha256:7c5f5e54f74831ae23ea6c756389656c6c1f8eb790e8e28ac2dee67e556cde8a",
+      "artifactHash": "sha256:10c92571b86553bf0225a5e0bc68e24484a6cfebb7f4775ddbbe69bbf1eb6ae9",
+      "checks": {
+        "assembly": {
+          "functions": 4,
+          "staticObjects": 0,
+          "instructions": 32,
+          "checkedABI": "fixed frame and callee saves"
+        },
+        "object": {
+          "instructions": 32,
+          "relocations": 0,
+          "functions": 4,
+          "operandForms": {
+            "push:r64": 4,
+            "mov:r64,r64": 8,
+            "jmp:target": 8,
+            "mov:r32,imm": 4,
+            "pop:r64": 4,
+            "ret:": 4
+          }
+        },
+        "elf": {
+          "verifiedBytes": 94,
+          "relocations": 1,
+          "symbols": 18,
+          "objects": 4,
+          "entry": 4194304,
+          "permissions": [
+            "RX .text",
+            "R .rodata",
+            "RW non-executable stack"
+          ]
+        }
+      },
+      "status": "Accepted"
+    }
+  ],
+  "mutations": [
+    {
+      "name": "ET_REL register byte",
+      "status": "Rejected",
+      "diagnostic": "MachineOperand",
+      "detail": ".Laura_f_77356d656d6f7279_617070_72756e_0+0 expected ['rbp'], got ('rbx',)",
+      "stage": "object",
+      "originalHash": "sha256:5d415a3a167f28642494d62a6a1b161ab5647fead715f6ce55d0da796adc1ae2",
+      "submittedHash": "sha256:ab77d41e7ace36869501f45acaa3af4556c73998c7734da38d5942a0e8fc46dd"
+    },
+    {
+      "name": "ET_REL local label identity",
+      "status": "Rejected",
+      "diagnostic": "MachineSymbol",
+      "detail": ".Laura_f_77356d656d6f7279_617070_72756e_0",
+      "stage": "object",
+      "originalHash": "sha256:5d415a3a167f28642494d62a6a1b161ab5647fead715f6ce55d0da796adc1ae2",
+      "submittedHash": "sha256:cfcf35f158c90c34ddc20336e8b7db66bc6ae57f123a2671037eec07791ea895"
+    },
+    {
+      "name": "ET_REL relocation offset",
+      "status": "Rejected",
+      "diagnostic": "MachineRelocation",
+      "detail": ".Laura_f_77356d656d6f7279_617070_72756e_1+0 expected reference to aura_d_77356d656d6f7279_617070_696e697469616c",
+      "stage": "object",
+      "originalHash": "sha256:5d415a3a167f28642494d62a6a1b161ab5647fead715f6ce55d0da796adc1ae2",
+      "submittedHash": "sha256:d927774809423ba028c3069f0a41c53ebad6ff775adba92ec9c5c5f7b375c7fd"
+    },
+    {
+      "name": "ET_REL relocation rule",
+      "status": "Rejected",
+      "diagnostic": "MachineRelocation",
+      "detail": "invalid Rela entry",
+      "stage": "object",
+      "originalHash": "sha256:5d415a3a167f28642494d62a6a1b161ab5647fead715f6ce55d0da796adc1ae2",
+      "submittedHash": "sha256:b2c7220e90386806731682d8735a380e8883a77b025d9065592dcd19c0d18b30"
+    },
+    {
+      "name": "ET_REL symbolic reference",
+      "status": "Rejected",
+      "diagnostic": "MachineRelocation",
+      "detail": ".Laura_f_77356d656d6f7279_617070_72756e_1+0 expected reference to aura_d_77356d656d6f7279_617070_696e697469616c",
+      "stage": "object",
+      "originalHash": "sha256:5d415a3a167f28642494d62a6a1b161ab5647fead715f6ce55d0da796adc1ae2",
+      "submittedHash": "sha256:94007a32b302cc56d415ceaca1a4982276463d053453c2680ae25c855d635663"
+    },
+    {
+      "name": "linked text byte",
+      "status": "Rejected",
+      "diagnostic": "MachineLinkedBytes",
+      "detail": "start.o:.text.start",
+      "stage": "elf",
+      "originalHash": "sha256:9feabd70c33ad5f7a963dc1409828a8f175df74f2fd9f04c76d9f46da81aa20d",
+      "submittedHash": "sha256:cb2211e17518f3bdc49012596518bdb1cf6586e1da032319969ff87a2d3f52ed"
+    },
+    {
+      "name": "linked constant byte",
+      "status": "Rejected",
+      "diagnostic": "MachineLinkedBytes",
+      "detail": "unit0000.o:.rodata",
+      "stage": "elf",
+      "originalHash": "sha256:9feabd70c33ad5f7a963dc1409828a8f175df74f2fd9f04c76d9f46da81aa20d",
+      "submittedHash": "sha256:287f36068d641b0487a57e8ed06d69ae02f12dbc87bc9d74680a88ac62a1ae68"
+    },
+    {
+      "name": "entry identity",
+      "status": "Rejected",
+      "diagnostic": "MachineEntry",
+      "detail": "_start at ET_EXEC entry",
+      "stage": "elf",
+      "originalHash": "sha256:9feabd70c33ad5f7a963dc1409828a8f175df74f2fd9f04c76d9f46da81aa20d",
+      "submittedHash": "sha256:35a97e0c48f699446ecd16db497bfe7358e5c3b02de21bcce7a38c16c91a998b"
+    },
+    {
+      "name": "segment kind",
+      "status": "Rejected",
+      "diagnostic": "MachinePermissions",
+      "detail": "RX code, R constants and RW GNU stack only",
+      "stage": "elf",
+      "originalHash": "sha256:9feabd70c33ad5f7a963dc1409828a8f175df74f2fd9f04c76d9f46da81aa20d",
+      "submittedHash": "sha256:526fdeb0a6edce26f0b96999ee5f7453fb636532ad8aea118a10be7e01566d61"
+    },
+    {
+      "name": "segment access",
+      "status": "Rejected",
+      "diagnostic": "MachinePermissions",
+      "detail": "RX code, R constants and RW GNU stack only",
+      "stage": "elf",
+      "originalHash": "sha256:9feabd70c33ad5f7a963dc1409828a8f175df74f2fd9f04c76d9f46da81aa20d",
+      "submittedHash": "sha256:de20776ab407147cbac6620f34ddf23e6f8edbb9a7daa81db94d9f18f505b5c2"
+    },
+    {
+      "name": "segment offset",
+      "status": "Rejected",
+      "diagnostic": "MachineSegments",
+      "detail": "exact loadable section and page layout",
+      "stage": "elf",
+      "originalHash": "sha256:9feabd70c33ad5f7a963dc1409828a8f175df74f2fd9f04c76d9f46da81aa20d",
+      "submittedHash": "sha256:b2f6a5df1436a9336d20aeadfd3b6c83b2d782429507394ce0325666c911707f"
+    },
+    {
+      "name": "assembly register",
+      "status": "Rejected",
+      "diagnostic": "AssemblyInstruction",
+      "detail": "ordered functions, labels, machine operands and operations",
+      "stage": "assembly",
+      "originalHash": "sha256:57b25b00a629e183fcf4d45899b645e92dac9ac466277e727cc4a4a1bf5b6173",
+      "submittedHash": "sha256:2cc8da29fda14d4f675143b7cbd69da647c4590ecb08b148348cea3def1727cd"
+    }
+  ],
+  "elapsedSeconds": 24.951
+}

@@ -1,0 +1,10 @@
+{"check": "init", "host": "Linux", "machine": "x86_64", "project": "fresh temporary native directory", "revision": "R1"}
+{"check": "idle-before-input", "entries": 0, "published": 0, "serve_wrapper_pid": 1937, "tea": 1}
+{"check": "order", "id": "A", "qty": 1, "root": 1, "serial": 1, "sku": "tea", "status": "accepted"}
+{"check": "order", "id": "B", "qty": 1, "root": 2, "serial": 2, "sku": "tea", "status": "accepted"}
+{"check": "last-unit", "notices": {"A": "paid", "B": "sold-out"}, "orders": {"A": "paid", "B": "sold-out"}, "published": 5, "stock_tea": 0}
+{"check": "stop", "exit_code": 0, "generation": 1, "published": 5, "serve_wrapper_pid": 1937}
+{"check": "resume", "result": {"status": "running"}, "state_preserved": true}
+{"admission": "accepted", "causal_routes": [["order", "charge", "notice"], ["order", "notice"], ["order", "charge", "notice"]], "check": "third-order-after-restart", "id": "C", "orders": {"A": "paid", "B": "sold-out", "C": "paid"}, "serial": 3, "serve_wrapper_pid": 1959, "sku": "cup", "stock": {"cup": 3, "kit": 2, "tea": 0}}
+{"check": "stop", "exit_code": 0, "generation": 2, "published": 8, "serve_wrapper_pid": 1959}
+{"check": "replay", "computed_state_sha256": "754f786b6c55c8ded86a967e59719c4f5af1663782f52260ad70165c012337bc", "match": true, "result": "match app=shop segment=1 published=8 state-sha256=754f786b6c55c8ded86a967e59719c4f5af1663782f52260ad70165c012337bc"}

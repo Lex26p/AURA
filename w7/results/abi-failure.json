@@ -1,0 +1,1 @@
+{"code":"LLVMGoldenDisagreement","detail":{"bytes":"d1e0","expected":["shl",["eax","1"]],"index":61,"llvm":["shl",["eax"]]},"status":"Rejected"}

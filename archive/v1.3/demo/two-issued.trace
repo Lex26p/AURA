@@ -1,0 +1,7 @@
+IN supply 0
+IN order 0
+IN order 1
+DELIVER Orders ask 0
+DELIVER Orders ask 1
+DELIVER Warehouse grant 0
+DELIVER Warehouse grant 1

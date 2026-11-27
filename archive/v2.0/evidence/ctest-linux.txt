@@ -1,0 +1,29 @@
+Test project /home/sansa/.cache/aura20-1795171399895/build
+      Start 10: acceptance
+      Start  2: operators
+ 1/12 Test  #2: operators ........................   Passed    2.31 sec
+      Start 11: worker_overlap
+ 2/12 Test #11: worker_overlap ...................   Passed    1.28 sec
+      Start  6: development
+ 3/12 Test  #6: development ......................   Passed    0.60 sec
+      Start  5: validation
+ 4/12 Test  #5: validation .......................   Passed    0.74 sec
+      Start 12: worker_protocol
+ 5/12 Test #12: worker_protocol ..................   Passed    0.38 sec
+      Start  1: engine
+ 6/12 Test  #1: engine ...........................   Passed    0.04 sec
+      Start  4: plans
+ 7/12 Test  #4: plans ............................   Passed    0.03 sec
+      Start  3: catalog
+ 8/12 Test  #3: catalog ..........................   Passed    0.01 sec
+      Start  7: parallel_limits
+ 9/12 Test #10: acceptance .......................   Passed    5.62 sec
+      Start  8: orders_parallel
+10/12 Test  #7: parallel_limits ..................   Passed    0.71 sec
+      Start  9: orders_author
+11/12 Test  #9: orders_author ....................   Passed    0.92 sec
+12/12 Test  #8: orders_parallel ..................   Passed    9.03 sec
+
+100% tests passed, 0 tests failed out of 12
+
+Total Test time (real) =  14.67 sec

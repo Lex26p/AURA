@@ -1,0 +1,1 @@
+match segments=2 match app=shop segment=2 published=3 state-sha256=0d1a4d9fe203edaa63cde66ff72fe5ab3997aecbbbe1b483f5bb0cf6a8d1875c

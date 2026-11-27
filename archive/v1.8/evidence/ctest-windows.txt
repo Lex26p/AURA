@@ -1,0 +1,23 @@
+Test project C:/Users/pereverworkki/AppData/Local/Temp/aura18-build-1795098516421
+    Start 8: acceptance
+    Start 4: development
+    Start 5: capabilities
+1/9 Test #5: capabilities .....................   Passed    3.21 sec
+    Start 6: authority
+2/9 Test #4: development ......................   Passed    4.27 sec
+    Start 7: adapter_protocol
+3/9 Test #6: authority ........................   Passed    2.94 sec
+    Start 3: validation
+4/9 Test #8: acceptance .......................   Passed    6.66 sec
+    Start 2: operators
+5/9 Test #7: adapter_protocol .................   Passed    3.38 sec
+    Start 9: ai_replay
+6/9 Test #2: operators ........................   Passed    1.25 sec
+    Start 1: engine
+7/9 Test #1: engine ...........................   Passed    0.06 sec
+8/9 Test #3: validation .......................   Passed    1.84 sec
+9/9 Test #9: ai_replay ........................   Passed    1.55 sec
+
+100% tests passed, 0 tests failed out of 9
+
+Total Test time (real) =   9.25 sec

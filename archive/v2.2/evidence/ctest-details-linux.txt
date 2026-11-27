@@ -1,0 +1,375 @@
+Start testing: Nov 20 16:33 MSK
+----------------------------------------------------------
+1/18 Testing: engine
+1/18 Test: engine
+Command: "/home/sansa/.cache/aura22-1795180757289/build/aura_engine_tests"
+Directory: /home/sansa/.cache/aura22-1795180757289/build
+"engine" start time: Nov 20 16:33 MSK
+Output:
+----------------------------------------------------------
+48 low-level checks passed
+<end of output>
+Test time =   0.07 sec
+----------------------------------------------------------
+Test Passed.
+"engine" end time: Nov 20 16:33 MSK
+"engine" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/18 Testing: catalog
+3/18 Test: catalog
+Command: "/home/sansa/.cache/aura22-1795180757289/build/aura_catalog_tests"
+Directory: /home/sansa/.cache/aura22-1795180757289/build
+"catalog" start time: Nov 20 16:33 MSK
+Output:
+----------------------------------------------------------
+36 generic descriptor, authority and wire-outcome checks passed
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"catalog" end time: Nov 20 16:33 MSK
+"catalog" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/18 Testing: plans
+4/18 Test: plans
+Command: "/home/sansa/.cache/aura22-1795180757289/build/aura_plans_tests"
+Directory: /home/sansa/.cache/aura22-1795180757289/build
+"plans" start time: Nov 20 16:33 MSK
+Output:
+----------------------------------------------------------
+1296 two-resource plans, 7336 legal physical orders preserved observations
+49 parallel plan validation checks passed
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"plans" end time: Nov 20 16:33 MSK
+"plans" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/18 Testing: service_model
+5/18 Test: service_model
+Command: "/home/sansa/.cache/aura22-1795180757289/build/aura_service_model_tests"
+Directory: /home/sansa/.cache/aura22-1795180757289/build
+"service_model" start time: Nov 20 16:33 MSK
+Output:
+----------------------------------------------------------
+64 route DAGs, 721 conditional task trees fit their exact upper bound
+281 service model checks passed
+<end of output>
+Test time =   0.03 sec
+----------------------------------------------------------
+Test Passed.
+"service_model" end time: Nov 20 16:33 MSK
+"service_model" time elapsed: 00:00:00
+----------------------------------------------------------
+
+6/18 Testing: lifecycle_integrity
+6/18 Test: lifecycle_integrity
+Command: "/home/sansa/.cache/aura22-1795180757289/build/aura_lifecycle_integrity_tests"
+Directory: /home/sansa/.cache/aura22-1795180757289/build
+"lifecycle_integrity" start time: Nov 20 16:33 MSK
+Output:
+----------------------------------------------------------
+PASS AI event identity binds the producing session and rejects substitution by an existing session
+PASS 256 publications, bounded history, duplicate and conflict semantics, stable sequence after rotation, 257th update
+PASS offline chain verifies checkpoint and rejects changed state, parent seal and publication
+PASS optional nonnegative invariants: referenced fields, types, uniqueness and initial values validated; an unseen negative stock rolls back state and emit together and replays exactly
+<end of output>
+Test time =   1.75 sec
+----------------------------------------------------------
+Test Passed.
+"lifecycle_integrity" end time: Nov 20 16:34 MSK
+"lifecycle_integrity" time elapsed: 00:00:01
+----------------------------------------------------------
+
+7/18 Testing: obligation_integrity
+7/18 Test: obligation_integrity
+Command: "/home/sansa/.cache/aura22-1795180757289/build/aura_obligation_integrity_tests"
+Directory: /home/sansa/.cache/aura22-1795180757289/build
+"obligation_integrity" start time: Nov 20 16:34 MSK
+Output:
+----------------------------------------------------------
+PASS confirmed payment preserves sku, quantity, amount, extra order fields and other orders
+PASS business guards reject duplicate releases, mismatched receipts, premature releases and unrelated stock changes
+PASS independent audit reconstructs stock and rejects an invalid balance, repeated action, invalid intent or missing causal records
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"obligation_integrity" end time: Nov 20 16:34 MSK
+"obligation_integrity" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/18 Testing: operators
+2/18 Test: operators
+Command: "/home/sansa/.cache/aura22-1795180757289/build/aura_operators_tests"
+Directory: /home/sansa/.cache/aura22-1795180757289/build
+"operators" start time: Nov 20 16:33 MSK
+Output:
+----------------------------------------------------------
+44 V2.2 operator checks passed
+<end of output>
+Test time =   2.17 sec
+----------------------------------------------------------
+Test Passed.
+"operators" end time: Nov 20 16:34 MSK
+"operators" time elapsed: 00:00:02
+----------------------------------------------------------
+
+8/18 Testing: validation
+8/18 Test: validation
+Command: "/usr/bin/python3" "/mnt/c/Projects/AURA/v2.2/tests/validation.py" "/home/sansa/.cache/aura22-1795180757289/build/aura"
+Directory: /home/sansa/.cache/aura22-1795180757289/build
+"validation" start time: Nov 20 16:34 MSK
+Output:
+----------------------------------------------------------
+PASS Predicate precedes bound, negative bound is a domain error; rollback holds
+PASS Insufficient local bound produces a resource outcome and preserves state
+PASS Unexpected resource refusal produces a counterexample
+PASS Unknown limit type
+PASS Predicate must be Bool
+PASS Accumulator type invariant
+PASS Initializer is outside binder
+PASS Limit is outside binder
+PASS Both lazy disjunction operands checked
+PASS Quotient operand type
+PASS Remainder operand type
+PASS Fallback branch checked even on success
+PASS Invalid recover code 'resource-limit'
+PASS Invalid recover code 'iteration-limit'
+PASS Invalid recover code 'input-type'
+PASS Invalid recover code 'reject:'
+PASS Invalid recover code 'reject:a\x00b'
+PASS Malformed iterate
+PASS No arbitrary contract error strings
+PASS Type-correct wrong body is rejected by owner examples
+PASS Exact domain recovery leaves a resource refusal visible
+PASS Handled divide-by-zero and lazy fallback
+PASS Unmatched error remains a domain failure
+PASS Unexecuted nested loop in unused function is still checked
+PASS Global budget wins before a huge local bound
+Passed 25 V2.2 validation checks.
+<end of output>
+Test time =   1.13 sec
+----------------------------------------------------------
+Test Passed.
+"validation" end time: Nov 20 16:34 MSK
+"validation" time elapsed: 00:00:01
+----------------------------------------------------------
+
+9/18 Testing: development
+9/18 Test: development
+Command: "/usr/bin/python3" "/mnt/c/Projects/AURA/v2.2/tests/development.py" "/home/sansa/.cache/aura22-1795180757289/build/aura"
+Directory: /home/sansa/.cache/aura22-1795180757289/build
+"development" start time: Nov 20 16:34 MSK
+Output:
+----------------------------------------------------------
+PASS guide, empty baseline, direct nested dependencies and literal list
+PASS invalid MARK, exact trace length range, DRAFT and admission guard
+PASS malformed DEFINE retains READY; signature edit preserves body, invalidates verdict and permits repair
+PASS first output and state differences, preserved READY hash and owner admission
+<end of output>
+Test time =   1.12 sec
+----------------------------------------------------------
+Test Passed.
+"development" end time: Nov 20 16:34 MSK
+"development" time elapsed: 00:00:01
+----------------------------------------------------------
+
+10/18 Testing: parallel_limits
+10/18 Test: parallel_limits
+Command: "/usr/bin/python3" "/mnt/c/Projects/AURA/v2.2/tests/parallel_limits.py" "/home/sansa/.cache/aura22-1795180757289/build/aura"
+Directory: /home/sansa/.cache/aura22-1795180757289/build
+"parallel_limits" start time: Nov 20 16:34 MSK
+Output:
+----------------------------------------------------------
+PASS computed size, node count and error text limits; oversized reducer rolls back atomically
+PASS exact 8192-byte output, seven publications, repeat execute/show/replay
+<end of output>
+Test time =   0.78 sec
+----------------------------------------------------------
+Test Passed.
+"parallel_limits" end time: Nov 20 16:34 MSK
+"parallel_limits" time elapsed: 00:00:00
+----------------------------------------------------------
+
+12/18 Testing: shop_service
+12/18 Test: shop_service
+Command: "/usr/bin/python3" "/mnt/c/Projects/AURA/v2.2/tests/shop_service.py" "/home/sansa/.cache/aura22-1795180757289/build/aura" "/home/sansa/.cache/aura22-1795180757289/build/adapters/aura-payment" "/home/sansa/.cache/aura22-1795180757289/build/adapters/aura-payment-stall" "/home/sansa/.cache/aura22-1795180757289/build/adapters/aura-payment-before"
+Directory: /home/sansa/.cache/aura22-1795180757289/build
+"shop_service" start time: Nov 20 16:34 MSK
+Output:
+----------------------------------------------------------
+PASS 01/02 daemon stayed alive while idle and accepted later orders; pause/resume kept its PID
+PASS 03/04 typed order -> payment receipt -> notification, IDs and parent links retained
+PASS 06/07/10 last unit allocated once, duplicates and altered redelivery distinguished, bad order isolated
+PASS 14 offline deterministic replay with payment ledger removed
+PASS 05 independent event computations overlap; exclusive publication protects inventory
+PASS 08/09/11/12 queue-full left serial reusable, queued cancellation never started, persisted queue resumed
+PASS 13 host killed after commit: new process queried the same operation ID; absent receipt stayed unknown
+logical-bytes=15868 sha256=8db8031d4832c39231ea77d517c4fc08419db05caa2df8ed2be5eae7bf3edc87
+<end of output>
+Test time =   2.75 sec
+----------------------------------------------------------
+Test Passed.
+"shop_service" end time: Nov 20 16:34 MSK
+"shop_service" time elapsed: 00:00:02
+----------------------------------------------------------
+
+11/18 Testing: service_workers
+11/18 Test: service_workers
+Command: "/usr/bin/python3" "/mnt/c/Projects/AURA/v2.2/tests/service_workers.py" "/home/sansa/.cache/aura22-1795180757289/build/aura" "/home/sansa/.cache/aura22-1795180757289/build/adapters/aura-file-slow" "/home/sansa/.cache/aura22-1795180757289/build/adapters/aura-record-db"
+Directory: /home/sansa/.cache/aura22-1795180757289/build
+"service_workers" start time: Nov 20 16:34 MSK
+Output:
+----------------------------------------------------------
+PASS dynamic sibling shared-read limit=2, physical-overlap=True
+PASS younger root observed a write emitted by an earlier input
+PASS dynamic sibling shared-read limit=1, physical-overlap=False
+<end of output>
+Test time =   4.68 sec
+----------------------------------------------------------
+Test Passed.
+"service_workers" end time: Nov 20 16:34 MSK
+"service_workers" time elapsed: 00:00:04
+----------------------------------------------------------
+
+13/18 Testing: obligation_author
+13/18 Test: obligation_author
+Command: "/usr/bin/python3" "/mnt/c/Projects/AURA/v2.2/tests/obligation_author.py" "/home/sansa/.cache/aura22-1795180757289/build/aura" "/home/sansa/.cache/aura22-1795180757289/build/adapters/aura-payment"
+Directory: /home/sansa/.cache/aura22-1795180757289/build
+"obligation_author" start time: Nov 20 16:34 MSK
+Output:
+----------------------------------------------------------
+PASS 16 native AI broker, independent counterexamples, admissions, live payment and compensation
+{"create":{"candidate":"70f40b1e73d5976498c32e0da228207d8ee2eeb47d05cf365fe78c18c7a48ed6","requests":41},"fixture":{"candidate":"a9a9b8f8ff21411bbb436654e66edd72418a809f54caa3f920362f64cb3dcafd","requests":8},"orders":{"publish-fault":"paid","release-fault":"declined"},"replay":"match app=shop segment=1 published=6 state-sha256=7ed41cb1f61d2ce53c21f999f2b018c7acdda637701ce2551de71e458633b02c","stock":{"cup":3,"kit":2,"tea":1}}
+public-report-sha256=6c8d809ecc5e96a8e509fad98386eaf9d94c7e87b4f0311c7e1a90692c785817
+<end of output>
+Test time =   2.35 sec
+----------------------------------------------------------
+Test Passed.
+"obligation_author" end time: Nov 20 16:34 MSK
+"obligation_author" time elapsed: 00:00:02
+----------------------------------------------------------
+
+14/18 Testing: obligations
+14/18 Test: obligations
+Command: "/usr/bin/python3" "/mnt/c/Projects/AURA/v2.2/tests/obligations.py" "/home/sansa/.cache/aura22-1795180757289/build/aura" "/home/sansa/.cache/aura22-1795180757289/build/adapters/aura-payment" "/home/sansa/.cache/aura22-1795180757289/build/adapters/aura-payment-stall" "/home/sansa/.cache/aura22-1795180757289/build/adapters/aura-payment-before"
+Directory: /home/sansa/.cache/aura22-1795180757289/build
+"obligations" start time: Nov 20 16:34 MSK
+Output:
+----------------------------------------------------------
+PASS 01 02 08 09 definitive refusal, one release, durable result and compensation deduplication
+PASS 03 cancelled after reservation, before external send
+PASS 10 revoked after reservation, before external send
+PASS 04 05 post-intent cancellation denied, restarted host found original receipt through read-only query
+PASS 10 post-intent revocation: retained stock and review
+PASS 06 durable confirmation survived failed publication; repair did not dispatch again
+PASS 07 11 12 process exit 81 before replacement during release; final balance restored
+PASS 07 11 12 process exit 82 after replacement during release; final balance restored
+PASS 13 14 multiple orders balance, portable offline replay and independent detection of altered stock
+business-scenarios=12 bytes=49016 SHA-256=e9456ece602a86ac2e310b3247952f4efefe744f28dabe1b87f042398903d494
+<end of output>
+Test time =   5.70 sec
+----------------------------------------------------------
+Test Passed.
+"obligations" end time: Nov 20 16:34 MSK
+"obligations" time elapsed: 00:00:05
+----------------------------------------------------------
+
+16/18 Testing: acceptance
+16/18 Test: acceptance
+Command: "/usr/bin/python3" "/mnt/c/Projects/AURA/v2.2/tests/acceptance.py" "/home/sansa/.cache/aura22-1795180757289/build/aura" "/home/sansa/.cache/aura22-1795180757289/build/adapters/aura-record-db" "/home/sansa/.cache/aura22-1795180757289/build/adapters/aura-file-reader" "/home/sansa/.cache/aura22-1795180757289/build/adapters/aura-db-crash" "/home/sansa/.cache/aura22-1795180757289/build/adapters/aura-db-timeout" "/home/sansa/.cache/aura22-1795180757289/build/adapters/aura-isolation-check"
+Directory: /home/sansa/.cache/aura22-1795180757289/build
+"acceptance" start time: Nov 20 16:34 MSK
+Output:
+----------------------------------------------------------
+PASS 01 installed a new worker into a running-format project; unchanged core SHA-256 f745da673a8b4ac473c877e1cf7e09259a8cabc255b417638d60610b4b8a5a04
+PASS 02 identity pin and advertised descriptor checked before registration
+PASS 03 exact supported operations, schemas, budgets and retry rules discovered
+PASS 05 undeclared operation rejected by independent Validation
+PASS 06 no action without a grant; read-only resource cannot grant add
+PASS 04 granted add, lookup, list, count and recorded file content
+PASS 07 revoked grant and new generation both block the stale prepared action
+PASS 12 offline replay with both worker images, input document and database removed
+PASS replay matches a genuine absent receipt and rejects a journal with only its status changed
+PASS 09 crash after commit: 0.017s, unknown, no held worker lock
+PASS 10/11 crash: new authenticated process recovered same ID, one durable record
+PASS 08 timeout after commit: 2.212s, unknown, no held worker lock
+PASS 10/11 timeout: new authenticated process recovered same ID, one durable record
+PASS child observed both OS isolation controls in its own process
+logical-bytes=31814 sha256=944e2c5bc5e5e606cf5f5dd88046d1c91ed1d1692e1b3e8fd07f97ebfed38807
+<end of output>
+Test time =   4.05 sec
+----------------------------------------------------------
+Test Passed.
+"acceptance" end time: Nov 20 16:34 MSK
+"acceptance" time elapsed: 00:00:04
+----------------------------------------------------------
+
+15/18 Testing: orders_parallel
+15/18 Test: orders_parallel
+Command: "/usr/bin/python3" "/mnt/c/Projects/AURA/v2.2/tests/parallel_acceptance.py" "/home/sansa/.cache/aura22-1795180757289/build/aura" "--db" "/home/sansa/.cache/aura22-1795180757289/build/adapters/aura-record-db" "--file" "/home/sansa/.cache/aura22-1795180757289/build/adapters/aura-file-reader" "--slowdb" "/home/sansa/.cache/aura22-1795180757289/build/adapters/aura-db-slow" "--slowfile" "/home/sansa/.cache/aura22-1795180757289/build/adapters/aura-file-slow" "--crash" "/home/sansa/.cache/aura22-1795180757289/build/adapters/aura-db-crash" "--timeout" "/home/sansa/.cache/aura22-1795180757289/build/adapters/aura-db-timeout"
+Directory: /home/sansa/.cache/aura22-1795180757289/build
+"orders_parallel" start time: Nov 20 16:34 MSK
+Output:
+----------------------------------------------------------
+PASS 01 two independent real 35000-iteration computations physically overlapped
+PASS 02/03/04/05 separate adapters and shared database readers overlapped; writes serialized; A won the last unit
+PASS offline replay rejects an impossible wave, a conflicting wave, a changed resource class and a changed publication
+PASS 11 offline replay after removing database and policy file; exported project cannot start work
+PASS 06 forced opposite physical completion orders; all public logical fields identical
+PASS 07/08 adapter crash and timeout stayed local; separate policy read completed and dependent work was blocked
+PASS 09 in-flight read kept its grant; prepared operation rejected after regrant; cancelled operation never launched
+PASS 10 host killed after database commit; durable peer preserved and ambiguous write was not relaunched
+PASS resource profile: owner allows two, private installation allows one, database reads serialize
+logical-bytes=22201 sha256=ba31e50d4ca84fcc36231ae708b90da564d875e61a43da18ac74fbfb76ad3dc9
+<end of output>
+Test time =   9.85 sec
+----------------------------------------------------------
+Test Passed.
+"orders_parallel" end time: Nov 20 16:34 MSK
+"orders_parallel" time elapsed: 00:00:09
+----------------------------------------------------------
+
+17/18 Testing: worker_overlap
+17/18 Test: worker_overlap
+Command: "/home/sansa/.cache/aura22-1795180757289/build/adapters/aura_worker_overlap_tests" "/home/sansa/.cache/aura22-1795180757289/build/adapters/aura-file-slow" "/home/sansa/.cache/aura22-1795180757289/build/adapters/aura-db-slow" "/home/sansa/.cache/aura22-1795180757289/build/adapters/aura-budget-check"
+Directory: /home/sansa/.cache/aura22-1795180757289/build/adapters
+"worker_overlap" start time: Nov 20 16:34 MSK
+Output:
+----------------------------------------------------------
+PASS simultaneous live workers, shared file reads, exclusive writer and released locks
+PASS actual child OS limits: 48 MiB and 2 CPU seconds; invalid profiles rejected
+<end of output>
+Test time =   1.24 sec
+----------------------------------------------------------
+Test Passed.
+"worker_overlap" end time: Nov 20 16:34 MSK
+"worker_overlap" time elapsed: 00:00:01
+----------------------------------------------------------
+
+18/18 Testing: worker_protocol
+18/18 Test: worker_protocol
+Command: "/usr/bin/python3" "/mnt/c/Projects/AURA/v2.2/adapters/../tests/worker_protocol.py" "/home/sansa/.cache/aura22-1795180757289/build/adapters/aura-record-db" "/home/sansa/.cache/aura22-1795180757289/build/adapters/aura-file-reader" "/home/sansa/.cache/aura22-1795180757289/build/adapters/aura-db-crash" "/home/sansa/.cache/aura22-1795180757289/build/adapters/aura-db-crash-before"
+Directory: /home/sansa/.cache/aura22-1795180757289/build/adapters
+"worker_protocol" start time: Nov 20 16:34 MSK
+Output:
+----------------------------------------------------------
+PASS direct handshake, exact descriptor, version and framing, graceful shutdown
+PASS independent process restart, retained grant-scoped receipt, ID conflict and duplicate-key refusal
+PASS durable before/after crash, lookup of uncertain operation, all four database operations
+PASS interrupted tail recovery and refusal to alter inconsistent committed data
+PASS second implementation: exact UTF-8 read, metadata and typed refusal
+<end of output>
+Test time =   0.24 sec
+----------------------------------------------------------
+Test Passed.
+"worker_protocol" end time: Nov 20 16:34 MSK
+"worker_protocol" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Nov 20 16:34 MSK

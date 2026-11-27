@@ -1,0 +1,17 @@
+AURA-APP 1
+ROOT observation-table-1
+RESOURCE level Latch 0 1
+COMP Latch ready level
+STATE Latch ready
+INPUT Latch set switch.set
+S Latch set ready 0 ready 1 -
+S Latch set ready 1 ready 1 -
+C Latch set ready 0 ready 1 -
+C Latch set ready 1 ready 1 -
+IN set Latch set
+SHOWRESOURCE level level
+ROOT-INITIAL level=0
+ROOT-EDGE level=0 IN set 0 level=1
+ROOT-EDGE level=0 IN set 1 level=1
+ROOT-EDGE level=1 IN set 0 level=1
+ROOT-EDGE level=1 IN set 1 level=1

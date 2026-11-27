@@ -1,0 +1,383 @@
+{
+  "properties": [],
+  "cases": [
+    {
+      "name": "last-unit-and-receipt",
+      "steps": [
+        {
+          "event": "price",
+          "input": {
+            "id": "A",
+            "sku": "tea",
+            "qty": 1
+          },
+          "expect": {
+            "id": "A",
+            "sku": "tea",
+            "qty": 1,
+            "total": 75
+          }
+        },
+        {
+          "event": "reserve",
+          "input": {
+            "id": "A",
+            "sku": "tea",
+            "qty": 1,
+            "total": 75
+          },
+          "expect": {
+            "charges": [
+              {
+                "order": "A",
+                "amount": 75
+              }
+            ],
+            "notes": []
+          },
+          "state": [
+            {
+              "path": [
+                "stock",
+                "tea"
+              ],
+              "equals": 0
+            },
+            {
+              "path": [
+                "orders",
+                "A"
+              ],
+              "equals": {
+                "sku": "tea",
+                "qty": 1,
+                "total": 75,
+                "status": "reserved"
+              }
+            }
+          ]
+        },
+        {
+          "event": "reserve",
+          "input": {
+            "id": "B",
+            "sku": "tea",
+            "qty": 1,
+            "total": 75
+          },
+          "expect": {
+            "charges": [],
+            "notes": [
+              {
+                "order": "B",
+                "message": "sold-out"
+              }
+            ]
+          },
+          "state": [
+            {
+              "path": [
+                "stock",
+                "tea"
+              ],
+              "equals": 0
+            },
+            {
+              "path": [
+                "orders",
+                "B"
+              ],
+              "equals": {
+                "sku": "tea",
+                "qty": 1,
+                "total": 75,
+                "status": "sold-out"
+              }
+            }
+          ]
+        },
+        {
+          "event": "reserve",
+          "input": {
+            "id": "A",
+            "sku": "tea",
+            "qty": 1,
+            "total": 75
+          },
+          "expect": {
+            "charges": [],
+            "notes": []
+          },
+          "state": [
+            {
+              "path": [
+                "stock",
+                "tea"
+              ],
+              "equals": 0
+            }
+          ]
+        },
+        {
+          "event": "settle",
+          "input": {
+            "operation": "unit-id",
+            "status": "success",
+            "request": {
+              "order": "A",
+              "amount": 75
+            },
+            "result": {
+              "code": "ok",
+              "order": "A",
+              "amount": 75
+            }
+          },
+          "expect": {
+            "notes": [
+              {
+                "order": "A",
+                "message": "receipt-ready"
+              }
+            ]
+          },
+          "state": [
+            {
+              "path": [
+                "orders",
+                "A",
+                "status"
+              ],
+              "equals": "paid"
+            },
+            {
+              "path": [
+                "stock",
+                "tea"
+              ],
+              "equals": 0
+            }
+          ]
+        },
+        {
+          "event": "notify",
+          "input": {
+            "order": "A",
+            "message": "receipt-ready"
+          },
+          "expect": {},
+          "state": [
+            {
+              "path": [
+                "notices",
+                "A"
+              ],
+              "equals": "receipt-ready"
+            }
+          ]
+        },
+        {
+          "event": "close",
+          "input": "A",
+          "expect": {},
+          "state": [
+            {
+              "path": [
+                "orders"
+              ],
+              "equals": {
+                "B": {
+                  "sku": "tea",
+                  "qty": 1,
+                  "total": 75,
+                  "status": "sold-out"
+                }
+              }
+            },
+            {
+              "path": [
+                "notices"
+              ],
+              "equals": {}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "refusal-restocks",
+      "steps": [
+        {
+          "event": "reserve",
+          "input": {
+            "id": "K",
+            "sku": "kit",
+            "qty": 1,
+            "total": 1200
+          },
+          "expect": {
+            "charges": [
+              {
+                "order": "K",
+                "amount": 1200
+              }
+            ],
+            "notes": []
+          },
+          "state": [
+            {
+              "path": [
+                "stock",
+                "kit"
+              ],
+              "equals": 1
+            }
+          ]
+        },
+        {
+          "event": "settle",
+          "input": {
+            "operation": "unit-id",
+            "status": "refused",
+            "request": {
+              "order": "K",
+              "amount": 1200
+            },
+            "result": {
+              "code": "declined",
+              "order": "",
+              "amount": 0
+            }
+          },
+          "expect": {
+            "notes": [
+              {
+                "order": "K",
+                "message": "declined"
+              }
+            ]
+          },
+          "state": [
+            {
+              "path": [
+                "stock",
+                "kit"
+              ],
+              "equals": 2
+            },
+            {
+              "path": [
+                "orders",
+                "K",
+                "status"
+              ],
+              "equals": "declined"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "unknown-holds-stock",
+      "steps": [
+        {
+          "event": "reserve",
+          "input": {
+            "id": "C",
+            "sku": "cup",
+            "qty": 2,
+            "total": 180
+          },
+          "expect": {
+            "charges": [
+              {
+                "order": "C",
+                "amount": 180
+              }
+            ],
+            "notes": []
+          },
+          "state": [
+            {
+              "path": [
+                "stock",
+                "cup"
+              ],
+              "equals": 2
+            }
+          ]
+        },
+        {
+          "event": "settle",
+          "input": {
+            "operation": "unit-id",
+            "status": "unknown",
+            "request": {
+              "order": "C",
+              "amount": 180
+            },
+            "result": {
+              "code": "unknown",
+              "order": "",
+              "amount": 0
+            }
+          },
+          "expect": {
+            "notes": [
+              {
+                "order": "C",
+                "message": "review"
+              }
+            ]
+          },
+          "state": [
+            {
+              "path": [
+                "orders",
+                "C",
+                "status"
+              ],
+              "equals": "review"
+            },
+            {
+              "path": [
+                "stock",
+                "cup"
+              ],
+              "equals": 2
+            }
+          ]
+        },
+        {
+          "event": "close",
+          "input": "C",
+          "expect": {},
+          "state": [
+            {
+              "path": [
+                "orders",
+                "C",
+                "status"
+              ],
+              "equals": "review"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "invalid-order",
+      "steps": [
+        {
+          "event": "price",
+          "input": {
+            "id": "X",
+            "sku": "cup",
+            "qty": 0
+          },
+          "error": "reject:quantity"
+        }
+      ]
+    }
+  ]
+}

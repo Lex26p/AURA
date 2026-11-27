@@ -1,0 +1,56 @@
+{
+  "platform": "Windows-11-10.0.26200-SP0",
+  "architecture": "AMD64",
+  "batchSize": 4000,
+  "benchmarkSha256": "07533f077b4567f014b26c7379a5357830faca4c8aea6620d7d2099dae558be3",
+  "measurements": [
+    {
+      "auditModelUs": 2725,
+      "createUs": 24137,
+      "filterMatches": 107,
+      "filterUs": 61,
+      "peakRssBytes": 10031104,
+      "projectBytes": 126127,
+      "read100Us": 443,
+      "records": 1000,
+      "search100Us": 501,
+      "sequence": 9,
+      "sortUs": 953,
+      "tx2RowsUs": 11997,
+      "coldAuditUs": 102736,
+      "coldStateHash": "4015757ebb7b4cf3d81df69cd5c4b4f6a08a1027cb392128caa79b7d805f1bba"
+    },
+    {
+      "auditModelUs": 22737,
+      "createUs": 246197,
+      "filterMatches": 1077,
+      "filterUs": 905,
+      "peakRssBytes": 29523968,
+      "projectBytes": 1261721,
+      "read100Us": 447,
+      "records": 10000,
+      "search100Us": 510,
+      "sequence": 11,
+      "sortUs": 19388,
+      "tx2RowsUs": 42100,
+      "coldAuditUs": 277919,
+      "coldStateHash": "9c6d0e4aecab1cda941ce1b4b92fe10ba0767855018737031accfd7c31b02b34"
+    },
+    {
+      "auditModelUs": 463814,
+      "createUs": 6355014,
+      "filterMatches": 10769,
+      "filterUs": 19934,
+      "peakRssBytes": 176525312,
+      "projectBytes": 12888018,
+      "read100Us": 631,
+      "records": 100000,
+      "search100Us": 557,
+      "sequence": 33,
+      "sortUs": 657821,
+      "tx2RowsUs": 367457,
+      "coldAuditUs": 2241871,
+      "coldStateHash": "21f378b81dd4d163b5bc5d6dc50ad90b891a1d606a2ad3b45ceded834c1a2cfa"
+    }
+  ]
+}

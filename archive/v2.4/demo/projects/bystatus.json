@@ -1,0 +1,16 @@
+{
+  "from": "Tasks",
+  "where": [
+    "eq",
+    "project",
+    "p-atlas"
+  ],
+  "group": {
+    "by": [
+      "status"
+    ],
+    "sum": [
+      "priority"
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+AURA V1 development request
+Task fill base R1 profile=1 source-model=9fd8aece35e757c83d8f18c0727f6c33de3bf98974f3ea6cb55f407af5b5397b
+Allowed key q=1 event=2
+Base model rows S(q,e,o,next):
+Q=0,1,2 E=0,1,2 O=0,1,2 initial=0
+S 0 0 1 1
+S 0 1 0 0
+S 0 2 0 0
+S 1 0 1 2
+S 1 1 1 0
+S 1 2 0 1
+S 2 0 0 2
+S 2 1 1 1
+S 2 2 2 0
+Owner-approved target contract C(q,e,o,next):
+allowed-initial=0
+C 0 0 1 1
+C 0 1 0 0
+C 0 2 0 0
+C 1 0 1 2
+C 1 1 1 0
+C 1 2 1 0
+C 2 0 0 2
+C 2 1 1 1
+C 2 2 2 0
+Rejected candidate and shortest witness:
+invalid states=2 edges=6 profile=1 model=f727fd57756af6302f9856b1aa8f9c873cbb4f91b0fa24a50125d31fa4148e0b contract=df137bf1ece8d0a264a6d8c64d3f6f78cbd142c37bcd8e9fccee5a465471eec2 witness=0,2 q=1 event=2 output=2 state=0 reason=transition outside contract candidate=bad task=fill base=R1
+Return only the updated strategy proposal relative to the base.
+AURA-PATCH 1
+task <task> base <base>
+replace <q> <e> <old-o> <old-next> <new-o> <new-next>

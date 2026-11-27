@@ -1,0 +1,8 @@
+PASS 01/02 daemon stayed alive while idle and accepted later orders; pause/resume kept its PID
+PASS 03/04 typed order -> payment receipt -> notification, IDs and parent links retained
+PASS 06/07/10 last unit allocated once, duplicates and altered redelivery distinguished, bad order isolated
+PASS 14 offline deterministic replay with payment ledger removed
+PASS 05 independent event computations overlap; exclusive publication protects inventory
+PASS 08/09/11/12 queue-full left serial reusable, queued cancellation never started, persisted queue resumed
+PASS 13 host killed after commit: new process queried the same operation ID; absent receipt stayed unknown
+logical-bytes=15868 sha256=5bf277de2a8e8579c60b1336dd01f38ce79ad123b59a61cb2fe4538ea947e335

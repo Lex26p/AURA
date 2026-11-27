@@ -1,0 +1,7 @@
+platform=Windows AMD64 core-sha256=2f53762ab775c4c9a87fa20cb54ab422f3b63a1b23691b1e0a2a34766576e551
+PASS paid and compensated obligations archived; state and watermarks preserved
+match segments=2 match app=shop segment=2 published=0 state-sha256=595fb261a68289247da999eb0c57599bac3ed5f55bbbf9663500986c4d0a52c9
+PASS unknown payment retained its unit; review survives transfer and replay
+match segments=2 match app=shop segment=2 published=0 state-sha256=ad05357f0030839c9170549a0b09c1a2742f0fd101735227d428d0e448922711
+PASS two held kits; attempts 1 and 2 stayed bounded; independent cup order paid
+match segments=2 match app=shop segment=2 published=0 state-sha256=f7abc6d7685e2ea8492b85749e1cbc9074be8dd2a68e0958892b18141550a7ca

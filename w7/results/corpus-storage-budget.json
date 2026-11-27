@@ -1,0 +1,32 @@
+{
+  "currentOracle": "sha256:0f0b95822d23a5527ddcd51623708edf41a5b9f0fb3ce755b27933dfd8373bbe",
+  "large": {
+    "budget": 50000,
+    "currentStatus": "Unknown",
+    "previousExecuted": false,
+    "reason": "oracle aggregate budget"
+  },
+  "leafCount": 68719476736,
+  "machinePayloadBytes": 0,
+  "mirHash": "sha256:66f204d73e09ba76083f0ddd20c55fa5fe27c68fc825b17ab2a631ff6a2adc9b",
+  "normativeType": "[4096][4096][4096]Unit",
+  "oirHash": "sha256:c2b8a1d01ff101d9c9c9f497b296a1ce2ea5af1e718f8c2732475b633ca22444",
+  "publicEvidence": "artifacts/corpus/limits/large-stop/program.w7.json",
+  "publicVerdict": "Unknown",
+  "revision": "sha256:6c54f8fcc39f110a598c9b1301555ca8a4b6d626c099380f192a19ecb265952b",
+  "sirHash": "sha256:4b324c18d1efd6d4824828288741c1f8d1585ead261219bdb7bbc08b5dc5fca6",
+  "smallControl": {
+    "budget": 65,
+    "currentReason": "oracle aggregate budget",
+    "currentStatus": "Unknown",
+    "dimensions": [
+      64,
+      64
+    ],
+    "previousFreezeID": "sha256:b8cfb41ec925252234352816fe09c1fcea603c33ae960f6f437aae3b6756bd3d",
+    "previousNodesAllocated": 4161,
+    "previousOracle": "sha256:40f6f5c6a47d7f58e82bee592c48e9f28064799876923e02fbed27f0ad56f0fe"
+  },
+  "status": "Accepted",
+  "validationID": "sha256:1d3ee3aa30ed26f87c427bc130afc887da820c07f6de35ddc2dd2b4b7ae3aff8"
+}

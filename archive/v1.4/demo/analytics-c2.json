@@ -1,0 +1,58 @@
+{
+  "cases": [
+    {
+      "name": "positive-successor-product",
+      "steps": [
+        {
+          "event": "score",
+          "input": [
+            -3,
+            0,
+            2,
+            5
+          ],
+          "expect": 36,
+          "state": [
+            {
+              "path": [
+                "processed"
+              ],
+              "equals": 1
+            }
+          ]
+        },
+        {
+          "event": "score",
+          "input": [],
+          "expect": 0,
+          "state": [
+            {
+              "path": [
+                "processed"
+              ],
+              "equals": 2
+            }
+          ]
+        },
+        {
+          "event": "score",
+          "input": [
+            -4,
+            5,
+            5
+          ],
+          "expect": 60,
+          "state": [
+            {
+              "path": [
+                "processed"
+              ],
+              "equals": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "properties": []
+}

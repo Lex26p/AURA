@@ -1,0 +1,1577 @@
+{
+    "capabilities": {
+        "payment": {
+            "adapter": "pay-v1",
+            "limits": {
+                "maxBytes": 4096
+            },
+            "operation": "charge",
+            "request": "Payment",
+            "result": "Receipt",
+            "resultEvent": "settle"
+        }
+    },
+    "contract": {
+        "cases": [
+            {
+                "name": "last-unit-and-receipt",
+                "steps": [
+                    {
+                        "event": "price",
+                        "expect": {
+                            "id": "A",
+                            "qty": 1,
+                            "sku": "tea",
+                            "total": 75
+                        },
+                        "input": {
+                            "id": "A",
+                            "qty": 1,
+                            "sku": "tea"
+                        }
+                    },
+                    {
+                        "event": "reserve",
+                        "expect": {
+                            "charges": [
+                                {
+                                    "amount": 75,
+                                    "order": "A"
+                                }
+                            ],
+                            "notes": []
+                        },
+                        "input": {
+                            "id": "A",
+                            "qty": 1,
+                            "sku": "tea",
+                            "total": 75
+                        },
+                        "state": [
+                            {
+                                "equals": 0,
+                                "path": [
+                                    "stock",
+                                    "tea"
+                                ]
+                            },
+                            {
+                                "equals": {
+                                    "qty": 1,
+                                    "sku": "tea",
+                                    "status": "reserved",
+                                    "total": 75
+                                },
+                                "path": [
+                                    "orders",
+                                    "A"
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "event": "reserve",
+                        "expect": {
+                            "charges": [],
+                            "notes": [
+                                {
+                                    "message": "sold-out",
+                                    "order": "B"
+                                }
+                            ]
+                        },
+                        "input": {
+                            "id": "B",
+                            "qty": 1,
+                            "sku": "tea",
+                            "total": 75
+                        },
+                        "state": [
+                            {
+                                "equals": 0,
+                                "path": [
+                                    "stock",
+                                    "tea"
+                                ]
+                            },
+                            {
+                                "equals": {
+                                    "qty": 1,
+                                    "sku": "tea",
+                                    "status": "sold-out",
+                                    "total": 75
+                                },
+                                "path": [
+                                    "orders",
+                                    "B"
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "event": "reserve",
+                        "expect": {
+                            "charges": [],
+                            "notes": []
+                        },
+                        "input": {
+                            "id": "A",
+                            "qty": 1,
+                            "sku": "tea",
+                            "total": 75
+                        },
+                        "state": [
+                            {
+                                "equals": 0,
+                                "path": [
+                                    "stock",
+                                    "tea"
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "event": "settle",
+                        "expect": {
+                            "notes": [
+                                {
+                                    "message": "paid",
+                                    "order": "A"
+                                }
+                            ]
+                        },
+                        "input": {
+                            "operation": "unit-id",
+                            "request": {
+                                "amount": 75,
+                                "order": "A"
+                            },
+                            "result": {
+                                "amount": 75,
+                                "code": "ok",
+                                "order": "A"
+                            },
+                            "status": "success"
+                        },
+                        "state": [
+                            {
+                                "equals": "paid",
+                                "path": [
+                                    "orders",
+                                    "A",
+                                    "status"
+                                ]
+                            },
+                            {
+                                "equals": 0,
+                                "path": [
+                                    "stock",
+                                    "tea"
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "event": "notify",
+                        "expect": {},
+                        "input": {
+                            "message": "paid",
+                            "order": "A"
+                        },
+                        "state": [
+                            {
+                                "equals": "paid",
+                                "path": [
+                                    "notices",
+                                    "A"
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "event": "close",
+                        "expect": {},
+                        "input": "A",
+                        "state": [
+                            {
+                                "equals": {
+                                    "B": {
+                                        "qty": 1,
+                                        "sku": "tea",
+                                        "status": "sold-out",
+                                        "total": 75
+                                    }
+                                },
+                                "path": [
+                                    "orders"
+                                ]
+                            },
+                            {
+                                "equals": {},
+                                "path": [
+                                    "notices"
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "name": "refusal-restocks",
+                "steps": [
+                    {
+                        "event": "reserve",
+                        "expect": {
+                            "charges": [
+                                {
+                                    "amount": 1200,
+                                    "order": "K"
+                                }
+                            ],
+                            "notes": []
+                        },
+                        "input": {
+                            "id": "K",
+                            "qty": 1,
+                            "sku": "kit",
+                            "total": 1200
+                        },
+                        "state": [
+                            {
+                                "equals": 1,
+                                "path": [
+                                    "stock",
+                                    "kit"
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "event": "settle",
+                        "expect": {
+                            "notes": [
+                                {
+                                    "message": "declined",
+                                    "order": "K"
+                                }
+                            ]
+                        },
+                        "input": {
+                            "operation": "unit-id",
+                            "request": {
+                                "amount": 1200,
+                                "order": "K"
+                            },
+                            "result": {
+                                "amount": 0,
+                                "code": "declined",
+                                "order": ""
+                            },
+                            "status": "refused"
+                        },
+                        "state": [
+                            {
+                                "equals": 2,
+                                "path": [
+                                    "stock",
+                                    "kit"
+                                ]
+                            },
+                            {
+                                "equals": "declined",
+                                "path": [
+                                    "orders",
+                                    "K",
+                                    "status"
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "name": "unknown-holds-stock",
+                "steps": [
+                    {
+                        "event": "reserve",
+                        "expect": {
+                            "charges": [
+                                {
+                                    "amount": 180,
+                                    "order": "C"
+                                }
+                            ],
+                            "notes": []
+                        },
+                        "input": {
+                            "id": "C",
+                            "qty": 2,
+                            "sku": "cup",
+                            "total": 180
+                        },
+                        "state": [
+                            {
+                                "equals": 2,
+                                "path": [
+                                    "stock",
+                                    "cup"
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "event": "settle",
+                        "expect": {
+                            "notes": [
+                                {
+                                    "message": "review",
+                                    "order": "C"
+                                }
+                            ]
+                        },
+                        "input": {
+                            "operation": "unit-id",
+                            "request": {
+                                "amount": 180,
+                                "order": "C"
+                            },
+                            "result": {
+                                "amount": 0,
+                                "code": "unknown",
+                                "order": ""
+                            },
+                            "status": "unknown"
+                        },
+                        "state": [
+                            {
+                                "equals": "review",
+                                "path": [
+                                    "orders",
+                                    "C",
+                                    "status"
+                                ]
+                            },
+                            {
+                                "equals": 2,
+                                "path": [
+                                    "stock",
+                                    "cup"
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "event": "close",
+                        "expect": {},
+                        "input": "C",
+                        "state": [
+                            {
+                                "equals": "review",
+                                "path": [
+                                    "orders",
+                                    "C",
+                                    "status"
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "name": "invalid-order",
+                "steps": [
+                    {
+                        "error": "reject:quantity",
+                        "event": "price",
+                        "input": {
+                            "id": "X",
+                            "qty": 0,
+                            "sku": "cup"
+                        }
+                    }
+                ]
+            }
+        ],
+        "properties": []
+    },
+    "events": {
+        "close": {
+            "input": "Text",
+            "next": [
+                "if",
+                [
+                    "call",
+                    "finished",
+                    [
+                        "get",
+                        [
+                            "var",
+                            "state"
+                        ],
+                        "orders"
+                    ],
+                    [
+                        "var",
+                        "input"
+                    ]
+                ],
+                [
+                    "with",
+                    [
+                        "with",
+                        [
+                            "var",
+                            "state"
+                        ],
+                        "orders",
+                        [
+                            "erase",
+                            [
+                                "get",
+                                [
+                                    "var",
+                                    "state"
+                                ],
+                                "orders"
+                            ],
+                            [
+                                "var",
+                                "input"
+                            ]
+                        ]
+                    ],
+                    "notices",
+                    [
+                        "erase",
+                        [
+                            "get",
+                            [
+                                "var",
+                                "state"
+                            ],
+                            "notices"
+                        ],
+                        [
+                            "var",
+                            "input"
+                        ]
+                    ]
+                ],
+                [
+                    "var",
+                    "state"
+                ]
+            ],
+            "out": [
+                "record",
+                "Empty",
+                {}
+            ],
+            "result": "Empty"
+        },
+        "copyId": {
+            "input": "Text",
+            "next": [
+                "var",
+                "state"
+            ],
+            "out": [
+                "var",
+                "input"
+            ],
+            "result": "Text"
+        },
+        "copyNote": {
+            "input": "Note",
+            "next": [
+                "var",
+                "state"
+            ],
+            "out": [
+                "var",
+                "input"
+            ],
+            "result": "Note"
+        },
+        "notify": {
+            "input": "Note",
+            "next": [
+                "with",
+                [
+                    "var",
+                    "state"
+                ],
+                "notices",
+                [
+                    "put",
+                    [
+                        "get",
+                        [
+                            "var",
+                            "state"
+                        ],
+                        "notices"
+                    ],
+                    [
+                        "get",
+                        [
+                            "var",
+                            "input"
+                        ],
+                        "order"
+                    ],
+                    [
+                        "get",
+                        [
+                            "var",
+                            "input"
+                        ],
+                        "message"
+                    ]
+                ]
+            ],
+            "out": [
+                "record",
+                "Empty",
+                {}
+            ],
+            "result": "Empty"
+        },
+        "price": {
+            "input": "Order",
+            "next": [
+                "var",
+                "state"
+            ],
+            "out": [
+                "require",
+                [
+                    "lt",
+                    [
+                        "lit",
+                        "Int",
+                        0
+                    ],
+                    [
+                        "get",
+                        [
+                            "var",
+                            "input"
+                        ],
+                        "qty"
+                    ]
+                ],
+                "quantity",
+                [
+                    "record",
+                    "Quote",
+                    {
+                        "id": [
+                            "get",
+                            [
+                                "var",
+                                "input"
+                            ],
+                            "id"
+                        ],
+                        "qty": [
+                            "get",
+                            [
+                                "var",
+                                "input"
+                            ],
+                            "qty"
+                        ],
+                        "sku": [
+                            "get",
+                            [
+                                "var",
+                                "input"
+                            ],
+                            "sku"
+                        ],
+                        "total": [
+                            "mul",
+                            [
+                                "lookup",
+                                [
+                                    "get",
+                                    [
+                                        "var",
+                                        "state"
+                                    ],
+                                    "prices"
+                                ],
+                                [
+                                    "get",
+                                    [
+                                        "var",
+                                        "input"
+                                    ],
+                                    "sku"
+                                ]
+                            ],
+                            [
+                                "get",
+                                [
+                                    "var",
+                                    "input"
+                                ],
+                                "qty"
+                            ]
+                        ]
+                    }
+                ]
+            ],
+            "result": "Quote"
+        },
+        "reserve": {
+            "input": "Quote",
+            "next": [
+                "if",
+                [
+                    "has",
+                    [
+                        "get",
+                        [
+                            "var",
+                            "state"
+                        ],
+                        "orders"
+                    ],
+                    [
+                        "get",
+                        [
+                            "var",
+                            "input"
+                        ],
+                        "id"
+                    ]
+                ],
+                [
+                    "var",
+                    "state"
+                ],
+                [
+                    "let",
+                    "ok",
+                    [
+                        "call",
+                        "inStock",
+                        [
+                            "get",
+                            [
+                                "var",
+                                "state"
+                            ],
+                            "stock"
+                        ],
+                        [
+                            "var",
+                            "input"
+                        ]
+                    ],
+                    [
+                        "with",
+                        [
+                            "if",
+                            [
+                                "var",
+                                "ok"
+                            ],
+                            [
+                                "with",
+                                [
+                                    "var",
+                                    "state"
+                                ],
+                                "stock",
+                                [
+                                    "put",
+                                    [
+                                        "get",
+                                        [
+                                            "var",
+                                            "state"
+                                        ],
+                                        "stock"
+                                    ],
+                                    [
+                                        "get",
+                                        [
+                                            "var",
+                                            "input"
+                                        ],
+                                        "sku"
+                                    ],
+                                    [
+                                        "sub",
+                                        [
+                                            "lookup",
+                                            [
+                                                "get",
+                                                [
+                                                    "var",
+                                                    "state"
+                                                ],
+                                                "stock"
+                                            ],
+                                            [
+                                                "get",
+                                                [
+                                                    "var",
+                                                    "input"
+                                                ],
+                                                "sku"
+                                            ]
+                                        ],
+                                        [
+                                            "get",
+                                            [
+                                                "var",
+                                                "input"
+                                            ],
+                                            "qty"
+                                        ]
+                                    ]
+                                ]
+                            ],
+                            [
+                                "var",
+                                "state"
+                            ]
+                        ],
+                        "orders",
+                        [
+                            "put",
+                            [
+                                "get",
+                                [
+                                    "var",
+                                    "state"
+                                ],
+                                "orders"
+                            ],
+                            [
+                                "get",
+                                [
+                                    "var",
+                                    "input"
+                                ],
+                                "id"
+                            ],
+                            [
+                                "call",
+                                "entryFrom",
+                                [
+                                    "var",
+                                    "input"
+                                ],
+                                [
+                                    "if",
+                                    [
+                                        "var",
+                                        "ok"
+                                    ],
+                                    [
+                                        "lit",
+                                        "Text",
+                                        "reserved"
+                                    ],
+                                    [
+                                        "lit",
+                                        "Text",
+                                        "sold-out"
+                                    ]
+                                ]
+                            ]
+                        ]
+                    ]
+                ]
+            ],
+            "out": [
+                "if",
+                [
+                    "has",
+                    [
+                        "get",
+                        [
+                            "var",
+                            "state"
+                        ],
+                        "orders"
+                    ],
+                    [
+                        "get",
+                        [
+                            "var",
+                            "input"
+                        ],
+                        "id"
+                    ]
+                ],
+                [
+                    "record",
+                    "Decision",
+                    {
+                        "charges": [
+                            "list",
+                            "Payment"
+                        ],
+                        "notes": [
+                            "list",
+                            "Note"
+                        ]
+                    }
+                ],
+                [
+                    "if",
+                    [
+                        "call",
+                        "inStock",
+                        [
+                            "get",
+                            [
+                                "var",
+                                "state"
+                            ],
+                            "stock"
+                        ],
+                        [
+                            "var",
+                            "input"
+                        ]
+                    ],
+                    [
+                        "record",
+                        "Decision",
+                        {
+                            "charges": [
+                                "list",
+                                "Payment",
+                                [
+                                    "record",
+                                    "Payment",
+                                    {
+                                        "amount": [
+                                            "get",
+                                            [
+                                                "var",
+                                                "input"
+                                            ],
+                                            "total"
+                                        ],
+                                        "order": [
+                                            "get",
+                                            [
+                                                "var",
+                                                "input"
+                                            ],
+                                            "id"
+                                        ]
+                                    }
+                                ]
+                            ],
+                            "notes": [
+                                "list",
+                                "Note"
+                            ]
+                        }
+                    ],
+                    [
+                        "record",
+                        "Decision",
+                        {
+                            "charges": [
+                                "list",
+                                "Payment"
+                            ],
+                            "notes": [
+                                "list",
+                                "Note",
+                                [
+                                    "record",
+                                    "Note",
+                                    {
+                                        "message": [
+                                            "lit",
+                                            "Text",
+                                            "sold-out"
+                                        ],
+                                        "order": [
+                                            "get",
+                                            [
+                                                "var",
+                                                "input"
+                                            ],
+                                            "id"
+                                        ]
+                                    }
+                                ]
+                            ]
+                        }
+                    ]
+                ]
+            ],
+            "result": "Decision"
+        },
+        "settle": {
+            "input": "PaymentNotice",
+            "next": [
+                "if",
+                [
+                    "call",
+                    "reserved",
+                    [
+                        "get",
+                        [
+                            "var",
+                            "state"
+                        ],
+                        "orders"
+                    ],
+                    [
+                        "get",
+                        [
+                            "get",
+                            [
+                                "var",
+                                "input"
+                            ],
+                            "request"
+                        ],
+                        "order"
+                    ]
+                ],
+                [
+                    "let",
+                    "entry",
+                    [
+                        "lookup",
+                        [
+                            "get",
+                            [
+                                "var",
+                                "state"
+                            ],
+                            "orders"
+                        ],
+                        [
+                            "get",
+                            [
+                                "get",
+                                [
+                                    "var",
+                                    "input"
+                                ],
+                                "request"
+                            ],
+                            "order"
+                        ]
+                    ],
+                    [
+                        "with",
+                        [
+                            "if",
+                            [
+                                "eq",
+                                [
+                                    "get",
+                                    [
+                                        "var",
+                                        "input"
+                                    ],
+                                    "status"
+                                ],
+                                [
+                                    "lit",
+                                    "Text",
+                                    "refused"
+                                ]
+                            ],
+                            [
+                                "with",
+                                [
+                                    "var",
+                                    "state"
+                                ],
+                                "stock",
+                                [
+                                    "put",
+                                    [
+                                        "get",
+                                        [
+                                            "var",
+                                            "state"
+                                        ],
+                                        "stock"
+                                    ],
+                                    [
+                                        "get",
+                                        [
+                                            "var",
+                                            "entry"
+                                        ],
+                                        "sku"
+                                    ],
+                                    [
+                                        "add",
+                                        [
+                                            "lookup",
+                                            [
+                                                "get",
+                                                [
+                                                    "var",
+                                                    "state"
+                                                ],
+                                                "stock"
+                                            ],
+                                            [
+                                                "get",
+                                                [
+                                                    "var",
+                                                    "entry"
+                                                ],
+                                                "sku"
+                                            ]
+                                        ],
+                                        [
+                                            "get",
+                                            [
+                                                "var",
+                                                "entry"
+                                            ],
+                                            "qty"
+                                        ]
+                                    ]
+                                ]
+                            ],
+                            [
+                                "var",
+                                "state"
+                            ]
+                        ],
+                        "orders",
+                        [
+                            "put",
+                            [
+                                "get",
+                                [
+                                    "var",
+                                    "state"
+                                ],
+                                "orders"
+                            ],
+                            [
+                                "get",
+                                [
+                                    "get",
+                                    [
+                                        "var",
+                                        "input"
+                                    ],
+                                    "request"
+                                ],
+                                "order"
+                            ],
+                            [
+                                "with",
+                                [
+                                    "var",
+                                    "entry"
+                                ],
+                                "status",
+                                [
+                                    "call",
+                                    "receiptStatus",
+                                    [
+                                        "get",
+                                        [
+                                            "var",
+                                            "input"
+                                        ],
+                                        "status"
+                                    ]
+                                ]
+                            ]
+                        ]
+                    ]
+                ],
+                [
+                    "var",
+                    "state"
+                ]
+            ],
+            "out": [
+                "record",
+                "Delivery",
+                {
+                    "notes": [
+                        "if",
+                        [
+                            "call",
+                            "reserved",
+                            [
+                                "get",
+                                [
+                                    "var",
+                                    "state"
+                                ],
+                                "orders"
+                            ],
+                            [
+                                "get",
+                                [
+                                    "get",
+                                    [
+                                        "var",
+                                        "input"
+                                    ],
+                                    "request"
+                                ],
+                                "order"
+                            ]
+                        ],
+                        [
+                            "list",
+                            "Note",
+                            [
+                                "record",
+                                "Note",
+                                {
+                                    "message": [
+                                        "call",
+                                        "receiptStatus",
+                                        [
+                                            "get",
+                                            [
+                                                "var",
+                                                "input"
+                                            ],
+                                            "status"
+                                        ]
+                                    ],
+                                    "order": [
+                                        "get",
+                                        [
+                                            "get",
+                                            [
+                                                "var",
+                                                "input"
+                                            ],
+                                            "request"
+                                        ],
+                                        "order"
+                                    ]
+                                }
+                            ]
+                        ],
+                        [
+                            "list",
+                            "Note"
+                        ]
+                    ]
+                }
+            ],
+            "result": "Delivery"
+        }
+    },
+    "format": "AURA23",
+    "functions": {
+        "entryFrom": {
+            "body": [
+                "record",
+                "Entry",
+                {
+                    "qty": [
+                        "get",
+                        [
+                            "var",
+                            "quote"
+                        ],
+                        "qty"
+                    ],
+                    "sku": [
+                        "get",
+                        [
+                            "var",
+                            "quote"
+                        ],
+                        "sku"
+                    ],
+                    "status": [
+                        "var",
+                        "status"
+                    ],
+                    "total": [
+                        "get",
+                        [
+                            "var",
+                            "quote"
+                        ],
+                        "total"
+                    ]
+                }
+            ],
+            "params": [
+                [
+                    "quote",
+                    "Quote"
+                ],
+                [
+                    "status",
+                    "Text"
+                ]
+            ],
+            "returns": "Entry"
+        },
+        "finished": {
+            "body": [
+                "if",
+                [
+                    "has",
+                    [
+                        "var",
+                        "entries"
+                    ],
+                    [
+                        "var",
+                        "order"
+                    ]
+                ],
+                [
+                    "let",
+                    "status",
+                    [
+                        "get",
+                        [
+                            "lookup",
+                            [
+                                "var",
+                                "entries"
+                            ],
+                            [
+                                "var",
+                                "order"
+                            ]
+                        ],
+                        "status"
+                    ],
+                    [
+                        "or",
+                        [
+                            "eq",
+                            [
+                                "var",
+                                "status"
+                            ],
+                            [
+                                "lit",
+                                "Text",
+                                "paid"
+                            ]
+                        ],
+                        [
+                            "or",
+                            [
+                                "eq",
+                                [
+                                    "var",
+                                    "status"
+                                ],
+                                [
+                                    "lit",
+                                    "Text",
+                                    "declined"
+                                ]
+                            ],
+                            [
+                                "eq",
+                                [
+                                    "var",
+                                    "status"
+                                ],
+                                [
+                                    "lit",
+                                    "Text",
+                                    "sold-out"
+                                ]
+                            ]
+                        ]
+                    ]
+                ],
+                [
+                    "lit",
+                    "Bool",
+                    false
+                ]
+            ],
+            "params": [
+                [
+                    "entries",
+                    "Map:Entry"
+                ],
+                [
+                    "order",
+                    "Text"
+                ]
+            ],
+            "returns": "Bool"
+        },
+        "inStock": {
+            "body": [
+                "le",
+                [
+                    "get",
+                    [
+                        "var",
+                        "quote"
+                    ],
+                    "qty"
+                ],
+                [
+                    "lookup",
+                    [
+                        "var",
+                        "available"
+                    ],
+                    [
+                        "get",
+                        [
+                            "var",
+                            "quote"
+                        ],
+                        "sku"
+                    ]
+                ]
+            ],
+            "params": [
+                [
+                    "available",
+                    "Map:Int"
+                ],
+                [
+                    "quote",
+                    "Quote"
+                ]
+            ],
+            "returns": "Bool"
+        },
+        "receiptStatus": {
+            "body": [
+                "if",
+                [
+                    "eq",
+                    [
+                        "var",
+                        "status"
+                    ],
+                    [
+                        "lit",
+                        "Text",
+                        "success"
+                    ]
+                ],
+                [
+                    "lit",
+                    "Text",
+                    "paid"
+                ],
+                [
+                    "if",
+                    [
+                        "eq",
+                        [
+                            "var",
+                            "status"
+                        ],
+                        [
+                            "lit",
+                            "Text",
+                            "refused"
+                        ]
+                    ],
+                    [
+                        "lit",
+                        "Text",
+                        "declined"
+                    ],
+                    [
+                        "lit",
+                        "Text",
+                        "review"
+                    ]
+                ]
+            ],
+            "params": [
+                [
+                    "status",
+                    "Text"
+                ]
+            ],
+            "returns": "Text"
+        },
+        "reserved": {
+            "body": [
+                "if",
+                [
+                    "has",
+                    [
+                        "var",
+                        "entries"
+                    ],
+                    [
+                        "var",
+                        "order"
+                    ]
+                ],
+                [
+                    "eq",
+                    [
+                        "get",
+                        [
+                            "lookup",
+                            [
+                                "var",
+                                "entries"
+                            ],
+                            [
+                                "var",
+                                "order"
+                            ]
+                        ],
+                        "status"
+                    ],
+                    [
+                        "lit",
+                        "Text",
+                        "reserved"
+                    ]
+                ],
+                [
+                    "lit",
+                    "Bool",
+                    false
+                ]
+            ],
+            "params": [
+                [
+                    "entries",
+                    "Map:Entry"
+                ],
+                [
+                    "order",
+                    "Text"
+                ]
+            ],
+            "returns": "Bool"
+        }
+    },
+    "initial": {
+        "notices": {},
+        "orders": {},
+        "prices": {
+            "cup": 90,
+            "kit": 1200,
+            "tea": 75
+        },
+        "stock": {
+            "cup": 4,
+            "kit": 2,
+            "tea": 1
+        }
+    },
+    "service": {
+        "adapterLimits": {
+            "pay-v1": 1
+        },
+        "ingress": {
+            "archive": "Text",
+            "order": "Order"
+        },
+        "maxEvents": 3,
+        "maxTasks": 4,
+        "pending": 12,
+        "routes": {
+            "archive": {
+                "compute": "copyId",
+                "emit": {},
+                "publish": "close"
+            },
+            "charge": {
+                "call": "payment",
+                "emit": {
+                    "notes": "notice"
+                }
+            },
+            "notice": {
+                "compute": "copyNote",
+                "emit": {},
+                "publish": "notify"
+            },
+            "order": {
+                "compute": "price",
+                "emit": {
+                    "charges": "charge",
+                    "notes": "notice"
+                },
+                "publish": "reserve"
+            }
+        },
+        "sharedReads": [],
+        "workers": 4
+    },
+    "stateType": "State",
+    "types": {
+        "Decision": {
+            "charges": "List:Payment",
+            "notes": "List:Note"
+        },
+        "Delivery": {
+            "notes": "List:Note"
+        },
+        "Empty": {},
+        "Entry": {
+            "qty": "Int",
+            "sku": "Text",
+            "status": "Text",
+            "total": "Int"
+        },
+        "Note": {
+            "message": "Text",
+            "order": "Text"
+        },
+        "Order": {
+            "id": "Text",
+            "qty": "Int",
+            "sku": "Text"
+        },
+        "Payment": {
+            "amount": "Int",
+            "order": "Text"
+        },
+        "PaymentNotice": {
+            "operation": "Text",
+            "request": "Payment",
+            "result": "Receipt",
+            "status": "Text"
+        },
+        "Quote": {
+            "id": "Text",
+            "qty": "Int",
+            "sku": "Text",
+            "total": "Int"
+        },
+        "Receipt": {
+            "amount": "Int",
+            "code": "Text",
+            "order": "Text"
+        },
+        "State": {
+            "notices": "Map:Text",
+            "orders": "Map:Entry",
+            "prices": "Map:Int",
+            "stock": "Map:Int"
+        }
+    }
+}

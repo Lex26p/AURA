@@ -1,0 +1,205 @@
+{
+  "status": "Accepted",
+  "sqliteVersion": "3.46.1",
+  "journal": "delete",
+  "synchronous": "EXTRA",
+  "scope": "local Linux filesystem; process death, recovery and CAS; no power-loss test",
+  "cases": [
+    {
+      "case": "immutable-cj1-and-projections",
+      "pin": {
+        "project": "w7chain2",
+        "revision": "sha256:fdf6ae5a14e5eab42417ec455b35dc111cb271240ddcd29d2b1550d5f38dfdca",
+        "root": "sha256:91777e8b7cf7e4eccec5934772cfb5215c1d2bd907ba3021ef213ba3f032d366",
+        "generation": 1
+      },
+      "signature": {
+        "effects": [
+          {
+            "kind": "Emit",
+            "port": "stdout"
+          }
+        ],
+        "ensures": [],
+        "parameters": [],
+        "regions": [],
+        "requires": [],
+        "result": "U8"
+      },
+      "moduleHash": "sha256:cef20064c3d291fc7351a5637c3e87936d0a6d3ca4f7f69d630de8617016fa11"
+    },
+    {
+      "case": "partial-edit-preserves-hidden-fields-ids-independent-module-and-interface",
+      "pin": {
+        "project": "w7chain2",
+        "revision": "sha256:235b8ccd2b1e9135c6f3b14c5ae415fe47ffde727a9cf0de11ea9261221736ba",
+        "root": "sha256:8fc8489eed499b083d570194d732e9c26e86be6043827c3d2db05cf2fbe46528",
+        "generation": 2
+      },
+      "interfaceHash": "sha256:578e78fff700bbf5be04e316e35866c3c44c2b9b80d5ce719cc00dbb86f9e29d"
+    },
+    {
+      "case": "publish-during-actual-build-pinned-R1-and-reopen",
+      "r1": "sha256:e110330c35d03177621a893ace914358e4cca9070c6915c9a102226a02bcc5d4",
+      "reopenedR1": "sha256:e110330c35d03177621a893ace914358e4cca9070c6915c9a102226a02bcc5d4",
+      "r2": "sha256:ea43c010aad3d47899e5088f65cd8d16bc2249ae67458f9becb04de00e91b814",
+      "observed": [
+        71,
+        72
+      ]
+    },
+    {
+      "case": "reject-stale-base",
+      "diagnostic": {
+        "version": 1,
+        "stage": "store",
+        "revision": "sha256:3dccad5436bda828b47d844c58c0d6c7915508abf6f99c851d133bffdef82260",
+        "module": null,
+        "definition": null,
+        "node": null,
+        "field": null,
+        "route": [],
+        "code": "StaleBase",
+        "rule": "expected HEAD revision, root and generation",
+        "expected": null,
+        "actual": null
+      }
+    },
+    {
+      "case": "reject-reused-request",
+      "diagnostic": {
+        "version": 1,
+        "stage": "store",
+        "revision": "sha256:3854d6aa198198bfe98ef772244808d364dfb956b9620a2017f4df77a2ac57a0",
+        "module": null,
+        "definition": null,
+        "node": null,
+        "field": null,
+        "route": [],
+        "code": "RequestReuse",
+        "rule": "request ID binds its original candidate and base",
+        "expected": null,
+        "actual": null
+      }
+    },
+    {
+      "case": "reject-stale-record-hash",
+      "diagnostic": {
+        "version": 1,
+        "stage": "store",
+        "revision": "sha256:235b8ccd2b1e9135c6f3b14c5ae415fe47ffde727a9cf0de11ea9261221736ba",
+        "module": "leaf",
+        "definition": "secret",
+        "node": "done",
+        "field": null,
+        "route": [],
+        "code": "StaleBase",
+        "rule": "expected old canonical module hash",
+        "expected": null,
+        "actual": null
+      }
+    },
+    {
+      "case": "atomic-rejection-rollback-object-and-head",
+      "diagnostic": {
+        "version": 1,
+        "stage": "type",
+        "revision": "sha256:14e949d2dbe2757b475834678a009e7bad799175e1e26f991c04855adcf9ef43",
+        "module": "leaf",
+        "definition": "secret",
+        "node": "done",
+        "field": "/modules/1/definitions/1/body/blocks/0/terminator",
+        "route": [],
+        "code": "TypeMismatch",
+        "rule": "declared return type",
+        "expected": "U8",
+        "actual": "Bool"
+      }
+    },
+    {
+      "case": "reject-independent-rebirth",
+      "diagnostic": {
+        "version": 1,
+        "stage": "store",
+        "revision": "sha256:7bf820905051ab2fb0d81ea69e80b48535d79029b23d3d4383f890ac53de3d90",
+        "module": null,
+        "definition": null,
+        "node": null,
+        "field": null,
+        "route": [],
+        "code": "IdentityCollision",
+        "rule": "retain every previous birth, including tombstones",
+        "expected": null,
+        "actual": null
+      }
+    },
+    {
+      "case": "tombstone-remains-reserved",
+      "diagnostic": {
+        "version": 1,
+        "stage": "store",
+        "revision": "sha256:a7df0e9673692b50124ee8a45efe9e8b2ba31f63b69ee0e6228978a769040a13",
+        "module": null,
+        "definition": null,
+        "node": null,
+        "field": null,
+        "route": [],
+        "code": "IdentityCollision",
+        "rule": "retain every previous birth, including tombstones",
+        "expected": null,
+        "actual": null
+      }
+    },
+    {
+      "case": "concurrent-writers-CAS",
+      "decisions": [
+        "Published",
+        "StaleBase"
+      ]
+    },
+    {
+      "case": "process-death-before-commit",
+      "childExit": 82,
+      "receiptCount": 0,
+      "head": "sha256:70d172c0684238cad7c51f54197b6bbdf4fa62648eaf48e170c30af5fe64d5c1"
+    },
+    {
+      "case": "process-death-after-commit",
+      "childExit": 83,
+      "receiptCount": 1,
+      "head": "sha256:eb39e26636c9e5d9dc1d4d5e3be1b99df4a46b41f3ff4dd86a9b1e83a41d0775"
+    },
+    {
+      "case": "corrupt-object-fails-closed-verified-repair-and-index-recovery",
+      "corruption": {
+        "version": 1,
+        "stage": "integrity",
+        "revision": "sha256:eb39e26636c9e5d9dc1d4d5e3be1b99df4a46b41f3ff4dd86a9b1e83a41d0775",
+        "module": "leaf",
+        "definition": null,
+        "node": null,
+        "field": "/modules/leaf",
+        "route": [],
+        "code": "Integrity",
+        "rule": "content-addressed object bytes",
+        "expected": "sha256:f824c2caa3f072c3dda717c5fdcd76c9de0738053dcd23ca281ca1fa76daf5d4",
+        "actual": "sha256:7b24723930708dba641746ac7097104ceb3dd6df76417ab019bade09c77da8d2"
+      },
+      "wrongBackup": {
+        "version": 1,
+        "stage": "store",
+        "revision": null,
+        "module": null,
+        "definition": null,
+        "node": null,
+        "field": null,
+        "route": [],
+        "code": "Integrity",
+        "rule": "backup must match selected CJ1 address",
+        "expected": null,
+        "actual": null
+      },
+      "restoredAddress": "sha256:f824c2caa3f072c3dda717c5fdcd76c9de0738053dcd23ca281ca1fa76daf5d4"
+    }
+  ]
+}

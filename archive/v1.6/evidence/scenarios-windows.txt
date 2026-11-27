@@ -1,0 +1,5 @@
+24fe645d545c9d890c6a8d18563b0ce15ef5afc49b93528cd3ef8702a3ce6cb1  v1.6/bin/windows/aura.exe
+PASS analytics: 100000 runtime numbers, two runs and two full replays, {"large": {"count": 13504, "max": 1000, "mean": 550, "min": 100, "sum": 7434120}, "negative": {"count": 15033, "max": -2, "mean": -500, "min": -1000, "sum": -7526768}, "small": {"count": 1483, "max": 98, "mean": 50, "min": 2, "sum": 74383}}
+PASS orders: atomic shortage, iteration-limit, recovery 81/82, gross=588 paid=302, Int64 maximum price
+PASS mutations: wrong logic produced a counterexample, wrong operand rejected by typing; global event budget aborted the long iteration
+Observation report SHA-256 58a599a7973270adaa0b41950f5d7708fa7aa0f09f790037a6a6238083aaf704

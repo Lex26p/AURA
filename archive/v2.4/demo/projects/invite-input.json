@@ -1,0 +1,7 @@
+{
+  "request": "introduce-user",
+  "base": 4,
+  "key": "u-chen",
+  "name": "Chen",
+  "email": "chen@example.test"
+}

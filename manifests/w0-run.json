@@ -1,0 +1,189 @@
+{
+  "stage": "W0",
+  "criteriaVersion": 1,
+  "inputRevision": "sha256:51e9fade70f5a80ce0f537f896c0e55f76b97684698698aca85a534741280f4f",
+  "baseline": "sha256:038c22fcf16d3d2b4e3bb29b6d963d071a28775019beb2e344370fec4aaf3686",
+  "externalPinMatched": false,
+  "checks": {
+    "core": {
+      "status": "Accepted",
+      "details": {
+        "families": 9,
+        "resultForms": 10
+      }
+    },
+    "schemas": {
+      "status": "Accepted",
+      "details": [
+        "Project",
+        "Module",
+        "Definition",
+        "Function",
+        "Contract",
+        "Type",
+        "Block",
+        "Operation",
+        "Import",
+        "Export",
+        "Effect",
+        "Snapshot",
+        "Revision"
+      ]
+    },
+    "catalog": {
+      "status": "Accepted",
+      "details": {
+        "opcodes": 47,
+        "shapeChecks": 94,
+        "diagnosticCodes": 49
+      }
+    },
+    "codecs": {
+      "status": "Accepted",
+      "details": {
+        "forms": 10,
+        "decoded": 1063
+      }
+    },
+    "numeric": {
+      "status": "Accepted",
+      "details": {
+        "allU8": 256,
+        "u32AndConversions": 13,
+        "numericOpcodes": 20,
+        "boundaries": {
+          "0": {
+            "err": "Underflow",
+            "at": "sub"
+          },
+          "1": {
+            "ok": 1
+          },
+          "127": {
+            "ok": 253
+          },
+          "128": {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          "255": {
+            "err": "Overflow",
+            "at": "mul"
+          }
+        }
+      }
+    },
+    "cj1": {
+      "status": "Accepted",
+      "details": {
+        "historicalBytes": 536,
+        "currentBytes": 2659,
+        "writers": [
+          "CPython",
+          "Node.js"
+        ]
+      }
+    },
+    "pin": {
+      "status": "Accepted",
+      "details": {
+        "revision": "sha256:51e9fade70f5a80ce0f537f896c0e55f76b97684698698aca85a534741280f4f",
+        "root": "sha256:c3c3197ec7d82d9acdf5e00eb0b1ff7b303e2f5b5a785f28947dbfc665f1ea54"
+      }
+    },
+    "legacy": {
+      "status": "Accepted",
+      "details": {
+        "adapter": "034.native/1",
+        "manifest": "sha256:e3c0e5bf7ac43583a2b63cb3ef8618bd03fed123e4d3dcb1316d11f07cfb22c0",
+        "artifact": "sha256:be8c536d0e4b6e4c94aad59999bede2d2354b2d691e1848dd9b621a930e9b069",
+        "revision": "sha256:51e9fade70f5a80ce0f537f896c0e55f76b97684698698aca85a534741280f4f"
+      }
+    },
+    "positive": {
+      "status": "Accepted",
+      "details": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "P11"
+      ]
+    },
+    "negative": {
+      "status": "Accepted",
+      "details": {
+        "N01": "DuplicateID",
+        "N02": "MissingImport",
+        "N03": "PrivateAccess",
+        "N04": "UnknownRequiredOp",
+        "N05": "TypeMismatch",
+        "N06": "LiteralOutOfRange",
+        "N07": "MissingRead",
+        "N08": "IllegalWrite",
+        "N09": "UseAfterMove",
+        "N10": "BadTarget",
+        "N11": "BadTerminator",
+        "N12": "IncompleteMatch",
+        "N13": "Integrity",
+        "N14": "DuplicateKey",
+        "N15": "UnsupportedProfile",
+        "N16": "MissingRead",
+        "N17": "UnknownRequiredOp",
+        "N18": "ClosedExport",
+        "N19": "AmbiguousLiteral",
+        "N20": "ObservationMismatch",
+        "N21": "MissingTarget"
+      }
+    },
+    "platform": {
+      "status": "Accepted",
+      "details": {
+        "os": "Ubuntu 26.04.1 LTS",
+        "kernel": "6.18.40.1-microsoft-standard-WSL2",
+        "arch": "x86_64",
+        "python": "3.14.4",
+        "as": "GNU assembler (GNU Binutils for Ubuntu) 2.46",
+        "ld": "GNU ld (GNU Binutils for Ubuntu) 2.46",
+        "node": "v24.20.0",
+        "jsonschema": "4.19.2"
+      }
+    },
+    "trace": {
+      "status": "Accepted",
+      "details": {
+        "sealedFiles": 42,
+        "criteria": 17,
+        "stages": 9,
+        "wrongExternalPin": "Rejected"
+      }
+    }
+  },
+  "criteria": {
+    "core": "Accepted",
+    "op": "Accepted",
+    "errors": "Accepted",
+    "numeric": "Accepted",
+    "effects": "Accepted",
+    "modules": "Accepted",
+    "profile": "Accepted",
+    "cj1": "Accepted",
+    "schema": "Accepted",
+    "positive": "Accepted",
+    "negative": "Accepted",
+    "u8": "Accepted",
+    "u32": "Accepted",
+    "adapter": "Accepted",
+    "platform": "Accepted",
+    "trace": "Accepted",
+    "w1": "Accepted"
+  },
+  "technicalVerdict": "Accepted",
+  "ownerDecision": "Unknown"
+}

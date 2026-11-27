@@ -1,0 +1,1 @@
+Modify the accepted shop without changing the route graph, stock, prices or payment decisions. For successful payment, change the notification text from paid to receipt-ready. Keep the order status paid. Preserve refusal and unknown messages. Independently CHECK the new owner contract.

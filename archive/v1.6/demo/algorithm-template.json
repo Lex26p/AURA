@@ -1,0 +1,226 @@
+{
+  "format": "AURA16",
+  "types": {
+    "Pair": {
+      "left": "Int",
+      "right": "Int"
+    },
+    "Batch": {
+      "enabled": "Bool",
+      "pairs": "List:Pair"
+    },
+    "Job": {
+      "batches": "List:Batch",
+      "maxSteps": "Int"
+    },
+    "Summary": {
+      "gcdSum": "Int",
+      "nonzero": "Int"
+    },
+    "Ledger": {
+      "processed": "Int"
+    }
+  },
+  "stateType": "Ledger",
+  "initial": {
+    "processed": 0
+  },
+  "functions": {},
+  "events": {
+    "aggregate": {
+      "input": "Job",
+      "result": "Summary"
+    }
+  },
+  "contract": {
+    "properties": [],
+    "cases": [
+      {
+        "name": "ordinary",
+        "steps": [
+          {
+            "event": "aggregate",
+            "input": {
+              "maxSteps": 12,
+              "batches": [
+                {
+                  "enabled": true,
+                  "pairs": [
+                    {
+                      "left": 48,
+                      "right": 18
+                    },
+                    {
+                      "left": 14,
+                      "right": 21
+                    }
+                  ]
+                }
+              ]
+            },
+            "expect": {
+              "gcdSum": 13,
+              "nonzero": 2
+            },
+            "state": [
+              {
+                "path": [
+                  "processed"
+                ],
+                "equals": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "boundaries",
+        "steps": [
+          {
+            "event": "aggregate",
+            "input": {
+              "maxSteps": 12,
+              "batches": [
+                {
+                  "enabled": true,
+                  "pairs": [
+                    {
+                      "left": 0,
+                      "right": 7
+                    },
+                    {
+                      "left": 0,
+                      "right": 0
+                    }
+                  ]
+                },
+                {
+                  "enabled": false,
+                  "pairs": [
+                    {
+                      "left": -4,
+                      "right": -6
+                    }
+                  ]
+                },
+                {
+                  "enabled": true,
+                  "pairs": [
+                    {
+                      "left": 42,
+                      "right": 0
+                    }
+                  ]
+                }
+              ]
+            },
+            "expect": {
+              "gcdSum": 49,
+              "nonzero": 2
+            },
+            "state": [
+              {
+                "path": [
+                  "processed"
+                ],
+                "equals": 1
+              }
+            ]
+          },
+          {
+            "event": "aggregate",
+            "input": {
+              "maxSteps": 0,
+              "batches": []
+            },
+            "expect": {
+              "gcdSum": 0,
+              "nonzero": 0
+            },
+            "state": [
+              {
+                "path": [
+                  "processed"
+                ],
+                "equals": 2
+              }
+            ]
+          },
+          {
+            "event": "aggregate",
+            "input": {
+              "maxSteps": 10,
+              "batches": [
+                {
+                  "enabled": true,
+                  "pairs": [
+                    {
+                      "left": -4,
+                      "right": 8
+                    }
+                  ]
+                }
+              ]
+            },
+            "error": "reject:negative"
+          },
+          {
+            "event": "aggregate",
+            "input": {
+              "maxSteps": 1,
+              "batches": [
+                {
+                  "enabled": true,
+                  "pairs": [
+                    {
+                      "left": 10,
+                      "right": 6
+                    }
+                  ]
+                }
+              ]
+            },
+            "error": "iteration-limit"
+          },
+          {
+            "event": "aggregate",
+            "input": {
+              "maxSteps": 0,
+              "batches": [
+                {
+                  "enabled": true,
+                  "pairs": [
+                    {
+                      "left": 11,
+                      "right": 0
+                    }
+                  ]
+                }
+              ]
+            },
+            "expect": {
+              "gcdSum": 11,
+              "nonzero": 1
+            },
+            "state": [
+              {
+                "path": [
+                  "processed"
+                ],
+                "equals": 3
+              }
+            ]
+          },
+          {
+            "event": "aggregate",
+            "input": {
+              "maxSteps": -1,
+              "batches": []
+            },
+            "error": "reject:negative-budget"
+          }
+        ]
+      }
+    ]
+  }
+}

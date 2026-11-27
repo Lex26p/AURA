@@ -1,0 +1,27 @@
+Windows x64 PE SHA-256 24FE645D545C9D890C6A8D18563B0CE15EF5AFC49B93528CD3EF8702A3CE6CB1
+PASS Predicate precedes bound, negative bound is a domain error; rollback holds
+PASS Insufficient local bound produces a resource outcome and preserves state
+PASS Unexpected resource refusal produces a counterexample
+PASS Unknown limit type
+PASS Predicate must be Bool
+PASS Accumulator type invariant
+PASS Initializer is outside binder
+PASS Limit is outside binder
+PASS Both lazy disjunction operands checked
+PASS Quotient operand type
+PASS Remainder operand type
+PASS Fallback branch checked even on success
+PASS Invalid recover code 'resource-limit'
+PASS Invalid recover code 'iteration-limit'
+PASS Invalid recover code 'input-type'
+PASS Invalid recover code 'reject:'
+PASS Invalid recover code 'reject:a\x00b'
+PASS Malformed iterate
+PASS No arbitrary contract error strings
+PASS Type-correct wrong body is rejected by owner examples
+PASS Exact domain recovery leaves a resource refusal visible
+PASS Handled divide-by-zero and lazy fallback
+PASS Unmatched error remains a domain failure
+PASS Unexecuted nested loop in unused function is still checked
+PASS Global budget wins before a huge local bound
+Passed 25 V1.6 validation checks.

@@ -1,0 +1,7 @@
+PASS 01 04 05 06 all five entities, related reads, compound filters, stable pagination, group/sum and indexed lookup
+PASS 02 07 08 09 10 atomic multi-row commit/rollback, uniqueness, typed references, restrict and cascade deletion
+PASS 11 12 concurrent native writers, rejected stale record, idempotent retry, explicit retry using new revision
+PASS 13 rejected then authorized schema migration, addition of fields/entity, mapped enum and one-to-one relationship
+PASS 14 15 process killed before and after commit, restart, duplicate receipt, fresh independent audit and replay
+PASS 03 1,200 newly created rows in one transaction and one-candidate indexed lookup
+data acceptance report: 1631 bytes, SHA-256 f1ef8977b6dca21d9cc7630bedd81b6b9afe0762796dd1e5ee038e353b4c1cd1

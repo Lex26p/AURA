@@ -1,0 +1,5 @@
+AURA V1.6 linux x86_64; SHA-256 C5280AF7894735557EC611B5027294028FE514593BFC9DBEC5713663A38C90B0
+PASS guide, empty baseline, direct nested dependencies and literal list
+PASS invalid MARK, exact trace length range, DRAFT and admission guard
+PASS malformed DEFINE retains READY; signature edit preserves body, invalidates verdict and permits repair
+PASS first output and state differences, preserved READY hash and owner admission

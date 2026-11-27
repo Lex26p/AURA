@@ -1,0 +1,6 @@
+match run=inventory revision=R1 steps=6 state-sha256=68801aeb04c9f3d769d258a50d5ddd5f357fa04925c17c48e0e69b94a9663338
+match run=orders revision=R1 steps=6 state-sha256=93db31a51b143574e40a8debfd2c313b0289f20ab340c9e0fec5a4dadce925f4
+match run=numbers revision=R1 steps=2 state-sha256=8b47257f748d4b2e2bc30f822ad8fc3648297c00adebd282f00e152472d5776f
+match run=unicode revision=R1 steps=5 state-sha256=c6c09789404508e9f11123fec5e6296ccb6fc377340f0b6efdb66ce66019dcd6
+PASS 19 step receipts and 19 canonical checkpoints; identical closed images sha256=fdf53dd89ce14b4b4e90ad4994c8fe2099f37703baa255288cd9d937a18afe3c
+PASS Windows -> Linux continuation -> Windows replay; match run=unicode revision=R1 steps=6 state-sha256=c6c09789404508e9f11123fec5e6296ccb6fc377340f0b6efdb66ce66019dcd6

@@ -1,0 +1,31 @@
+{
+  "status": "Accepted",
+  "distro": "Ubuntu 26.04.1 LTS",
+  "architecture": "x86_64",
+  "source": "w2/examples/numeric.cj1",
+  "sourceSHA256": "dae70dd487db62bc5679bd9103bba507357d0a1894db86a410a9fcc309d2de20",
+  "revision": "sha256:ecbc8f29978b1554720bc3f633187838b468debb326418a83e17c92b17990ec0",
+  "oirHash": "sha256:f1789fffa9ea384e4e55a2cf6e199361b1992fe5a92e95f6500c40086168674e",
+  "mirHash": "sha256:30c3f9f5f5a1a7a72368641dc1014283a8ea68983d4a1fadf97e4409c5f2f735",
+  "assemblySHA256": "c2b54454a8329ee9a3bae29bc955137e936fea6d2a34f1dd63b4db4ebf325eec",
+  "order": "a=0..255, then b=0..255; little-endian bytes per operation",
+  "orderedPairs": 65536,
+  "nativeCalls": 196608,
+  "operations": {
+    "add": {
+      "ok": 32896,
+      "errors": 32640,
+      "rawResultsSHA256": "035dd7f9895d068f8274d38face3f7f47b855db7757d3aeeb42cca89571ee618"
+    },
+    "mul": {
+      "ok": 1968,
+      "errors": 63568,
+      "rawResultsSHA256": "4898c7f25baa9585a8921a86882936e273f0c1b76c82456c065357d04aaf91ed"
+    },
+    "sub": {
+      "ok": 32896,
+      "errors": 32640,
+      "rawResultsSHA256": "d22bac8d22272ce9459974fd5cae0e3b810ba0e4a77e772cc9ec8e80399effbf"
+    }
+  }
+}

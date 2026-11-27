@@ -1,0 +1,1144 @@
+{
+  "format": "AURA.W4.artifacts/1",
+  "project": "relay",
+  "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+  "snapshotRoot": "sha256:c4efc832f5044b52fad485095b5958630f765e12c775451eeb46b818eb93533f",
+  "sirHash": "sha256:a2eb7a65e38b4087ca461184be0b6b6effcdb19c05bb092689fd33403f03f262",
+  "oirHash": "sha256:040ddd40304ebe2201225ae2aed7bc64001a26238ce49913eb9a6f6a4460e289",
+  "mirHash": "sha256:281ab943e98d1e74636b38d170521de9b461cd9dcc7eec3967b6eb536c98cd5a",
+  "targetProfile": "linux-x64/1",
+  "isa": "x86-64.core0-int/1",
+  "abi": "linux-sysv-amd64.aura/1",
+  "backend": "aura.amd64/1",
+  "filesSHA256": {
+    "w3/examples/relay.oir": "c7c5de7ed06a49a7759343d737bdbdbdd6afd6c6119b5e919b505fa0829b8c60",
+    "w4/examples/relay.mir": "9761913e7d2d94655f5ec69e89546388ba3a39031dce87d8df98cacc30f0c9c3",
+    "w4/examples/relay.s": "f878ac25c9eb1d1d529704e293ebc3a227184c30fed1c79a4e2e937c1be825d4",
+    "w4/examples/relay.disasm.txt": "d83022ab9cc7b4102d2ae5a3b2bdc9663d8d99f7bb516d6ed05bb08c662e7ff1"
+  },
+  "lowering": "Accepted",
+  "decodedObject": {
+    "status": "Accepted",
+    "mirHash": "sha256:281ab943e98d1e74636b38d170521de9b461cd9dcc7eec3967b6eb536c98cd5a",
+    "instructions": 56,
+    "textBytes": 157,
+    "textHash": "cf14ec6ec807888fa0b6e5c13c2c52374958d58818eadcf789e6aa4aee8f7af6",
+    "objectHash": "77bbfd804bca1a2248f5eb651159f2fcd37d6bf1e0cef31223542dbb12f36b18",
+    "assemblyHash": "f878ac25c9eb1d1d529704e293ebc3a227184c30fed1c79a4e2e937c1be825d4",
+    "relocations": 2,
+    "tools": [
+      "GNU as",
+      "GNU objdump",
+      "llvm-objdump-21"
+    ]
+  },
+  "instructionOrigins": [
+    {
+      "offset": 0,
+      "bytes": 1,
+      "mirNode": ".Laura_f_72656c6179_617070_72656c6179_0.0",
+      "origin": {
+        "definition": "relay",
+        "machineOp": "X64.004",
+        "mirNode": ".Laura_f_72656c6179_617070_72656c6179_0.0",
+        "module": "app",
+        "oirNode": null,
+        "project": "relay",
+        "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+        "role": "prologue",
+        "root": "sha256:c4efc832f5044b52fad485095b5958630f765e12c775451eeb46b818eb93533f",
+        "sourceBlock": null,
+        "sourceNode": null,
+        "sourceOp": null
+      }
+    },
+    {
+      "offset": 1,
+      "bytes": 3,
+      "mirNode": ".Laura_f_72656c6179_617070_72656c6179_0.1",
+      "origin": {
+        "definition": "relay",
+        "machineOp": "X64.001",
+        "mirNode": ".Laura_f_72656c6179_617070_72656c6179_0.1",
+        "module": "app",
+        "oirNode": null,
+        "project": "relay",
+        "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+        "role": "prologue",
+        "root": "sha256:c4efc832f5044b52fad485095b5958630f765e12c775451eeb46b818eb93533f",
+        "sourceBlock": null,
+        "sourceNode": null,
+        "sourceOp": null
+      }
+    },
+    {
+      "offset": 4,
+      "bytes": 4,
+      "mirNode": ".Laura_f_72656c6179_617070_72656c6179_0.2",
+      "origin": {
+        "definition": "relay",
+        "machineOp": "X64.007",
+        "mirNode": ".Laura_f_72656c6179_617070_72656c6179_0.2",
+        "module": "app",
+        "oirNode": null,
+        "project": "relay",
+        "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+        "role": "prologue",
+        "root": "sha256:c4efc832f5044b52fad485095b5958630f765e12c775451eeb46b818eb93533f",
+        "sourceBlock": null,
+        "sourceNode": null,
+        "sourceOp": null
+      }
+    },
+    {
+      "offset": 8,
+      "bytes": 4,
+      "mirNode": ".Laura_f_72656c6179_617070_72656c6179_0.3",
+      "origin": {
+        "definition": "relay",
+        "machineOp": "X64.001",
+        "mirNode": ".Laura_f_72656c6179_617070_72656c6179_0.3",
+        "module": "app",
+        "oirNode": null,
+        "project": "relay",
+        "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+        "role": "prologue",
+        "root": "sha256:c4efc832f5044b52fad485095b5958630f765e12c775451eeb46b818eb93533f",
+        "sourceBlock": null,
+        "sourceNode": null,
+        "sourceOp": null
+      }
+    },
+    {
+      "offset": 12,
+      "bytes": 3,
+      "mirNode": ".Laura_f_72656c6179_617070_72656c6179_0.4",
+      "origin": {
+        "definition": "relay",
+        "machineOp": "X64.001",
+        "mirNode": ".Laura_f_72656c6179_617070_72656c6179_0.4",
+        "module": "app",
+        "oirNode": null,
+        "project": "relay",
+        "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+        "role": "prologue",
+        "root": "sha256:c4efc832f5044b52fad485095b5958630f765e12c775451eeb46b818eb93533f",
+        "sourceBlock": null,
+        "sourceNode": null,
+        "sourceOp": null
+      }
+    },
+    {
+      "offset": 15,
+      "bytes": 3,
+      "mirNode": ".Laura_f_72656c6179_617070_72656c6179_0.5",
+      "origin": {
+        "definition": "relay",
+        "machineOp": "X64.001",
+        "mirNode": ".Laura_f_72656c6179_617070_72656c6179_0.5",
+        "module": "app",
+        "oirNode": null,
+        "project": "relay",
+        "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+        "role": "prologue",
+        "root": "sha256:c4efc832f5044b52fad485095b5958630f765e12c775451eeb46b818eb93533f",
+        "sourceBlock": null,
+        "sourceNode": null,
+        "sourceOp": null
+      }
+    },
+    {
+      "offset": 18,
+      "bytes": 2,
+      "mirNode": ".Laura_f_72656c6179_617070_72656c6179_0.6",
+      "origin": {
+        "definition": "relay",
+        "machineOp": "X64.030",
+        "mirNode": ".Laura_f_72656c6179_617070_72656c6179_0.6",
+        "module": "app",
+        "oirNode": null,
+        "project": "relay",
+        "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+        "role": "prologue",
+        "root": "sha256:c4efc832f5044b52fad485095b5958630f765e12c775451eeb46b818eb93533f",
+        "sourceBlock": null,
+        "sourceNode": null,
+        "sourceOp": null
+      }
+    },
+    {
+      "offset": 20,
+      "bytes": 3,
+      "mirNode": ".Laura_f_72656c6179_617070_72656c6179_1.0",
+      "origin": {
+        "definition": "relay",
+        "machineOp": "X64.001",
+        "mirNode": ".Laura_f_72656c6179_617070_72656c6179_1.0",
+        "module": "app",
+        "oirNode": "op:delegate",
+        "project": "relay",
+        "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+        "role": "operation",
+        "root": "sha256:c4efc832f5044b52fad485095b5958630f765e12c775451eeb46b818eb93533f",
+        "sourceBlock": "entry",
+        "sourceNode": "delegate",
+        "sourceOp": "call"
+      }
+    },
+    {
+      "offset": 23,
+      "bytes": 5,
+      "mirNode": ".Laura_f_72656c6179_617070_72656c6179_1.1",
+      "origin": {
+        "definition": "relay",
+        "machineOp": "X64.031",
+        "mirNode": ".Laura_f_72656c6179_617070_72656c6179_1.1",
+        "module": "app",
+        "oirNode": "op:delegate",
+        "project": "relay",
+        "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+        "role": "operation",
+        "root": "sha256:c4efc832f5044b52fad485095b5958630f765e12c775451eeb46b818eb93533f",
+        "sourceBlock": "entry",
+        "sourceNode": "delegate",
+        "sourceOp": "call"
+      }
+    },
+    {
+      "offset": 28,
+      "bytes": 2,
+      "mirNode": ".Laura_f_72656c6179_617070_72656c6179_1.2",
+      "origin": {
+        "definition": "relay",
+        "machineOp": "X64.001",
+        "mirNode": ".Laura_f_72656c6179_617070_72656c6179_1.2",
+        "module": "app",
+        "oirNode": "op:delegate",
+        "project": "relay",
+        "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+        "role": "operation",
+        "root": "sha256:c4efc832f5044b52fad485095b5958630f765e12c775451eeb46b818eb93533f",
+        "sourceBlock": "entry",
+        "sourceNode": "delegate",
+        "sourceOp": "call"
+      }
+    },
+    {
+      "offset": 30,
+      "bytes": 2,
+      "mirNode": ".Laura_f_72656c6179_617070_72656c6179_1.3",
+      "origin": {
+        "definition": "relay",
+        "machineOp": "X64.001",
+        "mirNode": ".Laura_f_72656c6179_617070_72656c6179_1.3",
+        "module": "app",
+        "oirNode": "op:done",
+        "project": "relay",
+        "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+        "role": "operation",
+        "root": "sha256:c4efc832f5044b52fad485095b5958630f765e12c775451eeb46b818eb93533f",
+        "sourceBlock": "entry",
+        "sourceNode": "done",
+        "sourceOp": "return"
+      }
+    },
+    {
+      "offset": 32,
+      "bytes": 2,
+      "mirNode": ".Laura_f_72656c6179_617070_72656c6179_1.4",
+      "origin": {
+        "definition": "relay",
+        "machineOp": "X64.030",
+        "mirNode": ".Laura_f_72656c6179_617070_72656c6179_1.4",
+        "module": "app",
+        "oirNode": "op:done",
+        "project": "relay",
+        "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+        "role": "operation",
+        "root": "sha256:c4efc832f5044b52fad485095b5958630f765e12c775451eeb46b818eb93533f",
+        "sourceBlock": "entry",
+        "sourceNode": "done",
+        "sourceOp": "return"
+      }
+    },
+    {
+      "offset": 34,
+      "bytes": 4,
+      "mirNode": ".Laura_f_72656c6179_617070_72656c6179_2.0",
+      "origin": {
+        "definition": "relay",
+        "machineOp": "X64.001",
+        "mirNode": ".Laura_f_72656c6179_617070_72656c6179_2.0",
+        "module": "app",
+        "oirNode": null,
+        "project": "relay",
+        "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+        "role": "epilogue",
+        "root": "sha256:c4efc832f5044b52fad485095b5958630f765e12c775451eeb46b818eb93533f",
+        "sourceBlock": null,
+        "sourceNode": null,
+        "sourceOp": null
+      }
+    },
+    {
+      "offset": 38,
+      "bytes": 3,
+      "mirNode": ".Laura_f_72656c6179_617070_72656c6179_2.1",
+      "origin": {
+        "definition": "relay",
+        "machineOp": "X64.001",
+        "mirNode": ".Laura_f_72656c6179_617070_72656c6179_2.1",
+        "module": "app",
+        "oirNode": null,
+        "project": "relay",
+        "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+        "role": "epilogue",
+        "root": "sha256:c4efc832f5044b52fad485095b5958630f765e12c775451eeb46b818eb93533f",
+        "sourceBlock": null,
+        "sourceNode": null,
+        "sourceOp": null
+      }
+    },
+    {
+      "offset": 41,
+      "bytes": 1,
+      "mirNode": ".Laura_f_72656c6179_617070_72656c6179_2.2",
+      "origin": {
+        "definition": "relay",
+        "machineOp": "X64.005",
+        "mirNode": ".Laura_f_72656c6179_617070_72656c6179_2.2",
+        "module": "app",
+        "oirNode": null,
+        "project": "relay",
+        "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+        "role": "epilogue",
+        "root": "sha256:c4efc832f5044b52fad485095b5958630f765e12c775451eeb46b818eb93533f",
+        "sourceBlock": null,
+        "sourceNode": null,
+        "sourceOp": null
+      }
+    },
+    {
+      "offset": 42,
+      "bytes": 1,
+      "mirNode": ".Laura_f_72656c6179_617070_72656c6179_2.3",
+      "origin": {
+        "definition": "relay",
+        "machineOp": "X64.032",
+        "mirNode": ".Laura_f_72656c6179_617070_72656c6179_2.3",
+        "module": "app",
+        "oirNode": null,
+        "project": "relay",
+        "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+        "role": "epilogue",
+        "root": "sha256:c4efc832f5044b52fad485095b5958630f765e12c775451eeb46b818eb93533f",
+        "sourceBlock": null,
+        "sourceNode": null,
+        "sourceOp": null
+      }
+    },
+    {
+      "offset": 43,
+      "bytes": 1,
+      "mirNode": ".Laura_f_72656c6179_617070_72756e_0.0",
+      "origin": {
+        "definition": "run",
+        "machineOp": "X64.004",
+        "mirNode": ".Laura_f_72656c6179_617070_72756e_0.0",
+        "module": "app",
+        "oirNode": null,
+        "project": "relay",
+        "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+        "role": "prologue",
+        "root": "sha256:c4efc832f5044b52fad485095b5958630f765e12c775451eeb46b818eb93533f",
+        "sourceBlock": null,
+        "sourceNode": null,
+        "sourceOp": null
+      }
+    },
+    {
+      "offset": 44,
+      "bytes": 3,
+      "mirNode": ".Laura_f_72656c6179_617070_72756e_0.1",
+      "origin": {
+        "definition": "run",
+        "machineOp": "X64.001",
+        "mirNode": ".Laura_f_72656c6179_617070_72756e_0.1",
+        "module": "app",
+        "oirNode": null,
+        "project": "relay",
+        "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+        "role": "prologue",
+        "root": "sha256:c4efc832f5044b52fad485095b5958630f765e12c775451eeb46b818eb93533f",
+        "sourceBlock": null,
+        "sourceNode": null,
+        "sourceOp": null
+      }
+    },
+    {
+      "offset": 47,
+      "bytes": 4,
+      "mirNode": ".Laura_f_72656c6179_617070_72756e_0.2",
+      "origin": {
+        "definition": "run",
+        "machineOp": "X64.007",
+        "mirNode": ".Laura_f_72656c6179_617070_72756e_0.2",
+        "module": "app",
+        "oirNode": null,
+        "project": "relay",
+        "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+        "role": "prologue",
+        "root": "sha256:c4efc832f5044b52fad485095b5958630f765e12c775451eeb46b818eb93533f",
+        "sourceBlock": null,
+        "sourceNode": null,
+        "sourceOp": null
+      }
+    },
+    {
+      "offset": 51,
+      "bytes": 4,
+      "mirNode": ".Laura_f_72656c6179_617070_72756e_0.3",
+      "origin": {
+        "definition": "run",
+        "machineOp": "X64.001",
+        "mirNode": ".Laura_f_72656c6179_617070_72756e_0.3",
+        "module": "app",
+        "oirNode": null,
+        "project": "relay",
+        "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+        "role": "prologue",
+        "root": "sha256:c4efc832f5044b52fad485095b5958630f765e12c775451eeb46b818eb93533f",
+        "sourceBlock": null,
+        "sourceNode": null,
+        "sourceOp": null
+      }
+    },
+    {
+      "offset": 55,
+      "bytes": 3,
+      "mirNode": ".Laura_f_72656c6179_617070_72756e_0.4",
+      "origin": {
+        "definition": "run",
+        "machineOp": "X64.001",
+        "mirNode": ".Laura_f_72656c6179_617070_72756e_0.4",
+        "module": "app",
+        "oirNode": null,
+        "project": "relay",
+        "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+        "role": "prologue",
+        "root": "sha256:c4efc832f5044b52fad485095b5958630f765e12c775451eeb46b818eb93533f",
+        "sourceBlock": null,
+        "sourceNode": null,
+        "sourceOp": null
+      }
+    },
+    {
+      "offset": 58,
+      "bytes": 3,
+      "mirNode": ".Laura_f_72656c6179_617070_72756e_0.5",
+      "origin": {
+        "definition": "run",
+        "machineOp": "X64.001",
+        "mirNode": ".Laura_f_72656c6179_617070_72756e_0.5",
+        "module": "app",
+        "oirNode": null,
+        "project": "relay",
+        "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+        "role": "prologue",
+        "root": "sha256:c4efc832f5044b52fad485095b5958630f765e12c775451eeb46b818eb93533f",
+        "sourceBlock": null,
+        "sourceNode": null,
+        "sourceOp": null
+      }
+    },
+    {
+      "offset": 61,
+      "bytes": 2,
+      "mirNode": ".Laura_f_72656c6179_617070_72756e_0.6",
+      "origin": {
+        "definition": "run",
+        "machineOp": "X64.030",
+        "mirNode": ".Laura_f_72656c6179_617070_72756e_0.6",
+        "module": "app",
+        "oirNode": null,
+        "project": "relay",
+        "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+        "role": "prologue",
+        "root": "sha256:c4efc832f5044b52fad485095b5958630f765e12c775451eeb46b818eb93533f",
+        "sourceBlock": null,
+        "sourceNode": null,
+        "sourceOp": null
+      }
+    },
+    {
+      "offset": 63,
+      "bytes": 3,
+      "mirNode": ".Laura_f_72656c6179_617070_72756e_1.0",
+      "origin": {
+        "definition": "run",
+        "machineOp": "X64.001",
+        "mirNode": ".Laura_f_72656c6179_617070_72756e_1.0",
+        "module": "app",
+        "oirNode": "op:request",
+        "project": "relay",
+        "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+        "role": "operation",
+        "root": "sha256:c4efc832f5044b52fad485095b5958630f765e12c775451eeb46b818eb93533f",
+        "sourceBlock": "entry",
+        "sourceNode": "request",
+        "sourceOp": "call"
+      }
+    },
+    {
+      "offset": 66,
+      "bytes": 5,
+      "mirNode": ".Laura_f_72656c6179_617070_72756e_1.1",
+      "origin": {
+        "definition": "run",
+        "machineOp": "X64.031",
+        "mirNode": ".Laura_f_72656c6179_617070_72756e_1.1",
+        "module": "app",
+        "oirNode": "op:request",
+        "project": "relay",
+        "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+        "role": "operation",
+        "root": "sha256:c4efc832f5044b52fad485095b5958630f765e12c775451eeb46b818eb93533f",
+        "sourceBlock": "entry",
+        "sourceNode": "request",
+        "sourceOp": "call"
+      }
+    },
+    {
+      "offset": 71,
+      "bytes": 2,
+      "mirNode": ".Laura_f_72656c6179_617070_72756e_1.2",
+      "origin": {
+        "definition": "run",
+        "machineOp": "X64.001",
+        "mirNode": ".Laura_f_72656c6179_617070_72756e_1.2",
+        "module": "app",
+        "oirNode": "op:request",
+        "project": "relay",
+        "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+        "role": "operation",
+        "root": "sha256:c4efc832f5044b52fad485095b5958630f765e12c775451eeb46b818eb93533f",
+        "sourceBlock": "entry",
+        "sourceNode": "request",
+        "sourceOp": "call"
+      }
+    },
+    {
+      "offset": 73,
+      "bytes": 2,
+      "mirNode": ".Laura_f_72656c6179_617070_72756e_1.3",
+      "origin": {
+        "definition": "run",
+        "machineOp": "X64.001",
+        "mirNode": ".Laura_f_72656c6179_617070_72756e_1.3",
+        "module": "app",
+        "oirNode": "op:done",
+        "project": "relay",
+        "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+        "role": "operation",
+        "root": "sha256:c4efc832f5044b52fad485095b5958630f765e12c775451eeb46b818eb93533f",
+        "sourceBlock": "entry",
+        "sourceNode": "done",
+        "sourceOp": "return"
+      }
+    },
+    {
+      "offset": 75,
+      "bytes": 2,
+      "mirNode": ".Laura_f_72656c6179_617070_72756e_1.4",
+      "origin": {
+        "definition": "run",
+        "machineOp": "X64.030",
+        "mirNode": ".Laura_f_72656c6179_617070_72756e_1.4",
+        "module": "app",
+        "oirNode": "op:done",
+        "project": "relay",
+        "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+        "role": "operation",
+        "root": "sha256:c4efc832f5044b52fad485095b5958630f765e12c775451eeb46b818eb93533f",
+        "sourceBlock": "entry",
+        "sourceNode": "done",
+        "sourceOp": "return"
+      }
+    },
+    {
+      "offset": 77,
+      "bytes": 4,
+      "mirNode": ".Laura_f_72656c6179_617070_72756e_2.0",
+      "origin": {
+        "definition": "run",
+        "machineOp": "X64.001",
+        "mirNode": ".Laura_f_72656c6179_617070_72756e_2.0",
+        "module": "app",
+        "oirNode": null,
+        "project": "relay",
+        "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+        "role": "epilogue",
+        "root": "sha256:c4efc832f5044b52fad485095b5958630f765e12c775451eeb46b818eb93533f",
+        "sourceBlock": null,
+        "sourceNode": null,
+        "sourceOp": null
+      }
+    },
+    {
+      "offset": 81,
+      "bytes": 3,
+      "mirNode": ".Laura_f_72656c6179_617070_72756e_2.1",
+      "origin": {
+        "definition": "run",
+        "machineOp": "X64.001",
+        "mirNode": ".Laura_f_72656c6179_617070_72756e_2.1",
+        "module": "app",
+        "oirNode": null,
+        "project": "relay",
+        "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+        "role": "epilogue",
+        "root": "sha256:c4efc832f5044b52fad485095b5958630f765e12c775451eeb46b818eb93533f",
+        "sourceBlock": null,
+        "sourceNode": null,
+        "sourceOp": null
+      }
+    },
+    {
+      "offset": 84,
+      "bytes": 1,
+      "mirNode": ".Laura_f_72656c6179_617070_72756e_2.2",
+      "origin": {
+        "definition": "run",
+        "machineOp": "X64.005",
+        "mirNode": ".Laura_f_72656c6179_617070_72756e_2.2",
+        "module": "app",
+        "oirNode": null,
+        "project": "relay",
+        "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+        "role": "epilogue",
+        "root": "sha256:c4efc832f5044b52fad485095b5958630f765e12c775451eeb46b818eb93533f",
+        "sourceBlock": null,
+        "sourceNode": null,
+        "sourceOp": null
+      }
+    },
+    {
+      "offset": 85,
+      "bytes": 1,
+      "mirNode": ".Laura_f_72656c6179_617070_72756e_2.3",
+      "origin": {
+        "definition": "run",
+        "machineOp": "X64.032",
+        "mirNode": ".Laura_f_72656c6179_617070_72756e_2.3",
+        "module": "app",
+        "oirNode": null,
+        "project": "relay",
+        "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+        "role": "epilogue",
+        "root": "sha256:c4efc832f5044b52fad485095b5958630f765e12c775451eeb46b818eb93533f",
+        "sourceBlock": null,
+        "sourceNode": null,
+        "sourceOp": null
+      }
+    },
+    {
+      "offset": 86,
+      "bytes": 1,
+      "mirNode": ".Laura_f_72656c6179_73656e736f72_746f756368_0.0",
+      "origin": {
+        "definition": "touch",
+        "machineOp": "X64.004",
+        "mirNode": ".Laura_f_72656c6179_73656e736f72_746f756368_0.0",
+        "module": "sensor",
+        "oirNode": null,
+        "project": "relay",
+        "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+        "role": "prologue",
+        "root": "sha256:c4efc832f5044b52fad485095b5958630f765e12c775451eeb46b818eb93533f",
+        "sourceBlock": null,
+        "sourceNode": null,
+        "sourceOp": null
+      }
+    },
+    {
+      "offset": 87,
+      "bytes": 3,
+      "mirNode": ".Laura_f_72656c6179_73656e736f72_746f756368_0.1",
+      "origin": {
+        "definition": "touch",
+        "machineOp": "X64.001",
+        "mirNode": ".Laura_f_72656c6179_73656e736f72_746f756368_0.1",
+        "module": "sensor",
+        "oirNode": null,
+        "project": "relay",
+        "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+        "role": "prologue",
+        "root": "sha256:c4efc832f5044b52fad485095b5958630f765e12c775451eeb46b818eb93533f",
+        "sourceBlock": null,
+        "sourceNode": null,
+        "sourceOp": null
+      }
+    },
+    {
+      "offset": 90,
+      "bytes": 4,
+      "mirNode": ".Laura_f_72656c6179_73656e736f72_746f756368_0.2",
+      "origin": {
+        "definition": "touch",
+        "machineOp": "X64.007",
+        "mirNode": ".Laura_f_72656c6179_73656e736f72_746f756368_0.2",
+        "module": "sensor",
+        "oirNode": null,
+        "project": "relay",
+        "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+        "role": "prologue",
+        "root": "sha256:c4efc832f5044b52fad485095b5958630f765e12c775451eeb46b818eb93533f",
+        "sourceBlock": null,
+        "sourceNode": null,
+        "sourceOp": null
+      }
+    },
+    {
+      "offset": 94,
+      "bytes": 4,
+      "mirNode": ".Laura_f_72656c6179_73656e736f72_746f756368_0.3",
+      "origin": {
+        "definition": "touch",
+        "machineOp": "X64.001",
+        "mirNode": ".Laura_f_72656c6179_73656e736f72_746f756368_0.3",
+        "module": "sensor",
+        "oirNode": null,
+        "project": "relay",
+        "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+        "role": "prologue",
+        "root": "sha256:c4efc832f5044b52fad485095b5958630f765e12c775451eeb46b818eb93533f",
+        "sourceBlock": null,
+        "sourceNode": null,
+        "sourceOp": null
+      }
+    },
+    {
+      "offset": 98,
+      "bytes": 4,
+      "mirNode": ".Laura_f_72656c6179_73656e736f72_746f756368_0.4",
+      "origin": {
+        "definition": "touch",
+        "machineOp": "X64.001",
+        "mirNode": ".Laura_f_72656c6179_73656e736f72_746f756368_0.4",
+        "module": "sensor",
+        "oirNode": null,
+        "project": "relay",
+        "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+        "role": "prologue",
+        "root": "sha256:c4efc832f5044b52fad485095b5958630f765e12c775451eeb46b818eb93533f",
+        "sourceBlock": null,
+        "sourceNode": null,
+        "sourceOp": null
+      }
+    },
+    {
+      "offset": 102,
+      "bytes": 3,
+      "mirNode": ".Laura_f_72656c6179_73656e736f72_746f756368_0.5",
+      "origin": {
+        "definition": "touch",
+        "machineOp": "X64.001",
+        "mirNode": ".Laura_f_72656c6179_73656e736f72_746f756368_0.5",
+        "module": "sensor",
+        "oirNode": null,
+        "project": "relay",
+        "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+        "role": "prologue",
+        "root": "sha256:c4efc832f5044b52fad485095b5958630f765e12c775451eeb46b818eb93533f",
+        "sourceBlock": null,
+        "sourceNode": null,
+        "sourceOp": null
+      }
+    },
+    {
+      "offset": 105,
+      "bytes": 3,
+      "mirNode": ".Laura_f_72656c6179_73656e736f72_746f756368_0.6",
+      "origin": {
+        "definition": "touch",
+        "machineOp": "X64.001",
+        "mirNode": ".Laura_f_72656c6179_73656e736f72_746f756368_0.6",
+        "module": "sensor",
+        "oirNode": null,
+        "project": "relay",
+        "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+        "role": "prologue",
+        "root": "sha256:c4efc832f5044b52fad485095b5958630f765e12c775451eeb46b818eb93533f",
+        "sourceBlock": null,
+        "sourceNode": null,
+        "sourceOp": null
+      }
+    },
+    {
+      "offset": 108,
+      "bytes": 2,
+      "mirNode": ".Laura_f_72656c6179_73656e736f72_746f756368_0.7",
+      "origin": {
+        "definition": "touch",
+        "machineOp": "X64.030",
+        "mirNode": ".Laura_f_72656c6179_73656e736f72_746f756368_0.7",
+        "module": "sensor",
+        "oirNode": null,
+        "project": "relay",
+        "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+        "role": "prologue",
+        "root": "sha256:c4efc832f5044b52fad485095b5958630f765e12c775451eeb46b818eb93533f",
+        "sourceBlock": null,
+        "sourceNode": null,
+        "sourceOp": null
+      }
+    },
+    {
+      "offset": 110,
+      "bytes": 3,
+      "mirNode": ".Laura_f_72656c6179_73656e736f72_746f756368_1.0",
+      "origin": {
+        "definition": "touch",
+        "machineOp": "X64.001",
+        "mirNode": ".Laura_f_72656c6179_73656e736f72_746f756368_1.0",
+        "module": "sensor",
+        "oirNode": "op:before",
+        "project": "relay",
+        "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+        "role": "operation",
+        "root": "sha256:c4efc832f5044b52fad485095b5958630f765e12c775451eeb46b818eb93533f",
+        "sourceBlock": "entry",
+        "sourceNode": "before",
+        "sourceOp": "ref.load"
+      }
+    },
+    {
+      "offset": 113,
+      "bytes": 4,
+      "mirNode": ".Laura_f_72656c6179_73656e736f72_746f756368_1.1",
+      "origin": {
+        "definition": "touch",
+        "machineOp": "X64.002",
+        "mirNode": ".Laura_f_72656c6179_73656e736f72_746f756368_1.1",
+        "module": "sensor",
+        "oirNode": "op:before",
+        "project": "relay",
+        "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+        "role": "operation",
+        "root": "sha256:c4efc832f5044b52fad485095b5958630f765e12c775451eeb46b818eb93533f",
+        "sourceBlock": "entry",
+        "sourceNode": "before",
+        "sourceOp": "ref.load"
+      }
+    },
+    {
+      "offset": 117,
+      "bytes": 3,
+      "mirNode": ".Laura_f_72656c6179_73656e736f72_746f756368_1.2",
+      "origin": {
+        "definition": "touch",
+        "machineOp": "X64.001",
+        "mirNode": ".Laura_f_72656c6179_73656e736f72_746f756368_1.2",
+        "module": "sensor",
+        "oirNode": "op:before",
+        "project": "relay",
+        "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+        "role": "operation",
+        "root": "sha256:c4efc832f5044b52fad485095b5958630f765e12c775451eeb46b818eb93533f",
+        "sourceBlock": "entry",
+        "sourceNode": "before",
+        "sourceOp": "ref.load"
+      }
+    },
+    {
+      "offset": 120,
+      "bytes": 3,
+      "mirNode": ".Laura_f_72656c6179_73656e736f72_746f756368_1.3",
+      "origin": {
+        "definition": "touch",
+        "machineOp": "X64.001",
+        "mirNode": ".Laura_f_72656c6179_73656e736f72_746f756368_1.3",
+        "module": "sensor",
+        "oirNode": "op:update",
+        "project": "relay",
+        "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+        "role": "operation",
+        "root": "sha256:c4efc832f5044b52fad485095b5958630f765e12c775451eeb46b818eb93533f",
+        "sourceBlock": "entry",
+        "sourceNode": "update",
+        "sourceOp": "ref.store"
+      }
+    },
+    {
+      "offset": 123,
+      "bytes": 5,
+      "mirNode": ".Laura_f_72656c6179_73656e736f72_746f756368_1.4",
+      "origin": {
+        "definition": "touch",
+        "machineOp": "X64.001",
+        "mirNode": ".Laura_f_72656c6179_73656e736f72_746f756368_1.4",
+        "module": "sensor",
+        "oirNode": "op:update",
+        "project": "relay",
+        "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+        "role": "operation",
+        "root": "sha256:c4efc832f5044b52fad485095b5958630f765e12c775451eeb46b818eb93533f",
+        "sourceBlock": "entry",
+        "sourceNode": "update",
+        "sourceOp": "ref.store"
+      }
+    },
+    {
+      "offset": 128,
+      "bytes": 3,
+      "mirNode": ".Laura_f_72656c6179_73656e736f72_746f756368_1.5",
+      "origin": {
+        "definition": "touch",
+        "machineOp": "X64.001",
+        "mirNode": ".Laura_f_72656c6179_73656e736f72_746f756368_1.5",
+        "module": "sensor",
+        "oirNode": "op:update",
+        "project": "relay",
+        "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+        "role": "operation",
+        "root": "sha256:c4efc832f5044b52fad485095b5958630f765e12c775451eeb46b818eb93533f",
+        "sourceBlock": "entry",
+        "sourceNode": "update",
+        "sourceOp": "ref.store"
+      }
+    },
+    {
+      "offset": 131,
+      "bytes": 3,
+      "mirNode": ".Laura_f_72656c6179_73656e736f72_746f756368_1.6",
+      "origin": {
+        "definition": "touch",
+        "machineOp": "X64.001",
+        "mirNode": ".Laura_f_72656c6179_73656e736f72_746f756368_1.6",
+        "module": "sensor",
+        "oirNode": "op:after",
+        "project": "relay",
+        "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+        "role": "operation",
+        "root": "sha256:c4efc832f5044b52fad485095b5958630f765e12c775451eeb46b818eb93533f",
+        "sourceBlock": "entry",
+        "sourceNode": "after",
+        "sourceOp": "ref.load"
+      }
+    },
+    {
+      "offset": 134,
+      "bytes": 4,
+      "mirNode": ".Laura_f_72656c6179_73656e736f72_746f756368_1.7",
+      "origin": {
+        "definition": "touch",
+        "machineOp": "X64.002",
+        "mirNode": ".Laura_f_72656c6179_73656e736f72_746f756368_1.7",
+        "module": "sensor",
+        "oirNode": "op:after",
+        "project": "relay",
+        "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+        "role": "operation",
+        "root": "sha256:c4efc832f5044b52fad485095b5958630f765e12c775451eeb46b818eb93533f",
+        "sourceBlock": "entry",
+        "sourceNode": "after",
+        "sourceOp": "ref.load"
+      }
+    },
+    {
+      "offset": 138,
+      "bytes": 2,
+      "mirNode": ".Laura_f_72656c6179_73656e736f72_746f756368_1.8",
+      "origin": {
+        "definition": "touch",
+        "machineOp": "X64.001",
+        "mirNode": ".Laura_f_72656c6179_73656e736f72_746f756368_1.8",
+        "module": "sensor",
+        "oirNode": "op:after",
+        "project": "relay",
+        "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+        "role": "operation",
+        "root": "sha256:c4efc832f5044b52fad485095b5958630f765e12c775451eeb46b818eb93533f",
+        "sourceBlock": "entry",
+        "sourceNode": "after",
+        "sourceOp": "ref.load"
+      }
+    },
+    {
+      "offset": 140,
+      "bytes": 2,
+      "mirNode": ".Laura_f_72656c6179_73656e736f72_746f756368_1.9",
+      "origin": {
+        "definition": "touch",
+        "machineOp": "X64.001",
+        "mirNode": ".Laura_f_72656c6179_73656e736f72_746f756368_1.9",
+        "module": "sensor",
+        "oirNode": "op:done",
+        "project": "relay",
+        "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+        "role": "operation",
+        "root": "sha256:c4efc832f5044b52fad485095b5958630f765e12c775451eeb46b818eb93533f",
+        "sourceBlock": "entry",
+        "sourceNode": "done",
+        "sourceOp": "return"
+      }
+    },
+    {
+      "offset": 142,
+      "bytes": 2,
+      "mirNode": ".Laura_f_72656c6179_73656e736f72_746f756368_1.10",
+      "origin": {
+        "definition": "touch",
+        "machineOp": "X64.030",
+        "mirNode": ".Laura_f_72656c6179_73656e736f72_746f756368_1.10",
+        "module": "sensor",
+        "oirNode": "op:done",
+        "project": "relay",
+        "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+        "role": "operation",
+        "root": "sha256:c4efc832f5044b52fad485095b5958630f765e12c775451eeb46b818eb93533f",
+        "sourceBlock": "entry",
+        "sourceNode": "done",
+        "sourceOp": "return"
+      }
+    },
+    {
+      "offset": 144,
+      "bytes": 4,
+      "mirNode": ".Laura_f_72656c6179_73656e736f72_746f756368_2.0",
+      "origin": {
+        "definition": "touch",
+        "machineOp": "X64.001",
+        "mirNode": ".Laura_f_72656c6179_73656e736f72_746f756368_2.0",
+        "module": "sensor",
+        "oirNode": null,
+        "project": "relay",
+        "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+        "role": "epilogue",
+        "root": "sha256:c4efc832f5044b52fad485095b5958630f765e12c775451eeb46b818eb93533f",
+        "sourceBlock": null,
+        "sourceNode": null,
+        "sourceOp": null
+      }
+    },
+    {
+      "offset": 148,
+      "bytes": 4,
+      "mirNode": ".Laura_f_72656c6179_73656e736f72_746f756368_2.1",
+      "origin": {
+        "definition": "touch",
+        "machineOp": "X64.001",
+        "mirNode": ".Laura_f_72656c6179_73656e736f72_746f756368_2.1",
+        "module": "sensor",
+        "oirNode": null,
+        "project": "relay",
+        "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+        "role": "epilogue",
+        "root": "sha256:c4efc832f5044b52fad485095b5958630f765e12c775451eeb46b818eb93533f",
+        "sourceBlock": null,
+        "sourceNode": null,
+        "sourceOp": null
+      }
+    },
+    {
+      "offset": 152,
+      "bytes": 3,
+      "mirNode": ".Laura_f_72656c6179_73656e736f72_746f756368_2.2",
+      "origin": {
+        "definition": "touch",
+        "machineOp": "X64.001",
+        "mirNode": ".Laura_f_72656c6179_73656e736f72_746f756368_2.2",
+        "module": "sensor",
+        "oirNode": null,
+        "project": "relay",
+        "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+        "role": "epilogue",
+        "root": "sha256:c4efc832f5044b52fad485095b5958630f765e12c775451eeb46b818eb93533f",
+        "sourceBlock": null,
+        "sourceNode": null,
+        "sourceOp": null
+      }
+    },
+    {
+      "offset": 155,
+      "bytes": 1,
+      "mirNode": ".Laura_f_72656c6179_73656e736f72_746f756368_2.3",
+      "origin": {
+        "definition": "touch",
+        "machineOp": "X64.005",
+        "mirNode": ".Laura_f_72656c6179_73656e736f72_746f756368_2.3",
+        "module": "sensor",
+        "oirNode": null,
+        "project": "relay",
+        "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+        "role": "epilogue",
+        "root": "sha256:c4efc832f5044b52fad485095b5958630f765e12c775451eeb46b818eb93533f",
+        "sourceBlock": null,
+        "sourceNode": null,
+        "sourceOp": null
+      }
+    },
+    {
+      "offset": 156,
+      "bytes": 1,
+      "mirNode": ".Laura_f_72656c6179_73656e736f72_746f756368_2.4",
+      "origin": {
+        "definition": "touch",
+        "machineOp": "X64.032",
+        "mirNode": ".Laura_f_72656c6179_73656e736f72_746f756368_2.4",
+        "module": "sensor",
+        "oirNode": null,
+        "project": "relay",
+        "revision": "sha256:fda2e7be98e9307f195f5f66ee2d6637fc87c950021398e4136dae79471d3dea",
+        "role": "epilogue",
+        "root": "sha256:c4efc832f5044b52fad485095b5958630f765e12c775451eeb46b818eb93533f",
+        "sourceBlock": null,
+        "sourceNode": null,
+        "sourceOp": null
+      }
+    }
+  ],
+  "symbolDefinitions": {
+    "aura_f_72656c6179_617070_72656c6179": {
+      "binding": "global",
+      "section": ".text",
+      "source": [
+        "relay",
+        "app",
+        "relay"
+      ]
+    },
+    "aura_f_72656c6179_617070_72756e": {
+      "binding": "global",
+      "section": ".text",
+      "source": [
+        "relay",
+        "app",
+        "run"
+      ]
+    },
+    "aura_f_72656c6179_73656e736f72_746f756368": {
+      "binding": "global",
+      "section": ".text",
+      "source": [
+        "relay",
+        "sensor",
+        "touch"
+      ]
+    }
+  },
+  "relocations": [
+    {
+      "addend": -4,
+      "kind": "call-pcrel32",
+      "node": ".Laura_f_72656c6179_617070_72656c6179_1.1",
+      "symbol": "aura_f_72656c6179_73656e736f72_746f756368"
+    },
+    {
+      "addend": -4,
+      "kind": "call-pcrel32",
+      "node": ".Laura_f_72656c6179_617070_72756e_1.1",
+      "symbol": "aura_f_72656c6179_617070_72656c6179"
+    }
+  ]
+}

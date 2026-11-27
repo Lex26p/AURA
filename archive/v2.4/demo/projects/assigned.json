@@ -1,0 +1,27 @@
+{
+  "from": "Tasks",
+  "where": [
+    "and",
+    [
+      "eq",
+      "project",
+      "p-atlas"
+    ],
+    [
+      "eq",
+      "status",
+      "doing"
+    ],
+    [
+      "eq",
+      "assignee",
+      "u-ada"
+    ]
+  ],
+  "select": [
+    "id",
+    "title",
+    "assignee.name",
+    "project.title"
+  ]
+}

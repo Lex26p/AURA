@@ -1,0 +1,592 @@
+{
+  "format": "AURA18",
+  "types": {
+    "FileRef": {
+      "path": "Text"
+    },
+    "FileData": {
+      "code": "Text",
+      "content": "Text",
+      "size": "Int"
+    },
+    "Charge": {
+      "order": "Text",
+      "amount": "Int"
+    },
+    "PayData": {
+      "code": "Text",
+      "receipt": "Text"
+    },
+    "FileNotice": {
+      "operation": "Text",
+      "request": "FileRef",
+      "result": "FileData",
+      "status": "Text"
+    },
+    "PayNotice": {
+      "operation": "Text",
+      "request": "Charge",
+      "result": "PayData",
+      "status": "Text"
+    },
+    "Desk": {
+      "source": "Text",
+      "document": "Text",
+      "bytes": "Int",
+      "payment": "Text",
+      "receipt": "Text"
+    }
+  },
+  "stateType": "Desk",
+  "initial": {
+    "source": "",
+    "document": "",
+    "bytes": 0,
+    "payment": "",
+    "receipt": ""
+  },
+  "capabilities": {
+    "documents": {
+      "adapter": "file-v1",
+      "operation": "read",
+      "request": "FileRef",
+      "result": "FileData",
+      "resultEvent": "loaded",
+      "limits": {
+        "maxBytes": 128
+      }
+    },
+    "sizes": {
+      "adapter": "file-v1",
+      "operation": "stat",
+      "request": "FileRef",
+      "result": "FileData",
+      "resultEvent": "measured",
+      "limits": {
+        "maxBytes": 128
+      }
+    },
+    "billing": {
+      "adapter": "payment-v1",
+      "operation": "charge",
+      "request": "Charge",
+      "result": "PayData",
+      "resultEvent": "settled",
+      "limits": {
+        "maxAmount": 250
+      }
+    }
+  },
+  "events": {
+    "load": {
+      "input": "FileRef",
+      "result": "Text",
+      "choices": [
+        "sizes",
+        "documents"
+      ]
+    },
+    "measure": {
+      "input": "FileRef",
+      "result": "Text",
+      "choices": [
+        "documents",
+        "sizes"
+      ]
+    },
+    "buy": {
+      "input": "Charge",
+      "result": "Int",
+      "choices": [
+        "billing"
+      ]
+    },
+    "loaded": {
+      "input": "FileNotice",
+      "result": "Text"
+    },
+    "measured": {
+      "input": "FileNotice",
+      "result": "Int"
+    },
+    "settled": {
+      "input": "PayNotice",
+      "result": "Text"
+    }
+  },
+  "functions": {},
+  "contract": {
+    "cases": [
+      {
+        "name": "approval-and-payment",
+        "steps": [
+          {
+            "event": "buy",
+            "input": {
+              "order": "demo-18",
+              "amount": 65
+            },
+            "error": "reject:approval"
+          },
+          {
+            "event": "load",
+            "input": {
+              "path": "policy.txt"
+            },
+            "via": "documents",
+            "expect": "policy.txt",
+            "intents": [
+              {
+                "path": "policy.txt"
+              }
+            ],
+            "state": [
+              {
+                "path": [
+                  "source"
+                ],
+                "equals": "policy.txt"
+              },
+              {
+                "path": [
+                  "document"
+                ],
+                "equals": ""
+              }
+            ]
+          },
+          {
+            "event": "loaded",
+            "input": {
+              "operation": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "request": {
+                "path": "policy.txt"
+              },
+              "status": "success",
+              "result": {
+                "code": "ok",
+                "content": "approved\n",
+                "size": 9
+              }
+            },
+            "expect": "ok",
+            "state": [
+              {
+                "path": [
+                  "document"
+                ],
+                "equals": "approved\n"
+              },
+              {
+                "path": [
+                  "source"
+                ],
+                "equals": "policy.txt"
+              }
+            ]
+          },
+          {
+            "event": "measure",
+            "input": {
+              "path": "policy.txt"
+            },
+            "via": "sizes",
+            "expect": "policy.txt",
+            "intents": [
+              {
+                "path": "policy.txt"
+              }
+            ],
+            "state": []
+          },
+          {
+            "event": "measured",
+            "input": {
+              "operation": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "request": {
+                "path": "policy.txt"
+              },
+              "status": "success",
+              "result": {
+                "code": "ok",
+                "content": "",
+                "size": 9
+              }
+            },
+            "expect": 9,
+            "state": [
+              {
+                "path": [
+                  "bytes"
+                ],
+                "equals": 9
+              }
+            ]
+          },
+          {
+            "event": "buy",
+            "input": {
+              "order": "demo-18",
+              "amount": 65
+            },
+            "via": "billing",
+            "expect": 65,
+            "intents": [
+              {
+                "order": "demo-18",
+                "amount": 65
+              }
+            ],
+            "state": [
+              {
+                "path": [
+                  "payment"
+                ],
+                "equals": "pending"
+              },
+              {
+                "path": [
+                  "receipt"
+                ],
+                "equals": ""
+              }
+            ]
+          },
+          {
+            "event": "settled",
+            "input": {
+              "operation": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "request": {
+                "order": "demo-18",
+                "amount": 65
+              },
+              "status": "unknown",
+              "result": {
+                "code": "unknown",
+                "receipt": ""
+              }
+            },
+            "expect": "unknown",
+            "state": [
+              {
+                "path": [
+                  "payment"
+                ],
+                "equals": "unknown"
+              },
+              {
+                "path": [
+                  "receipt"
+                ],
+                "equals": ""
+              }
+            ]
+          },
+          {
+            "event": "settled",
+            "input": {
+              "operation": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "request": {
+                "order": "demo-18",
+                "amount": 65
+              },
+              "status": "success",
+              "result": {
+                "code": "ok",
+                "receipt": "r-demo"
+              }
+            },
+            "expect": "success",
+            "state": [
+              {
+                "path": [
+                  "payment"
+                ],
+                "equals": "success"
+              },
+              {
+                "path": [
+                  "receipt"
+                ],
+                "equals": "r-demo"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "reload-clears-approval",
+        "steps": [
+          {
+            "event": "load",
+            "input": {
+              "path": "policy.txt"
+            },
+            "via": "documents",
+            "expect": "policy.txt",
+            "intents": [
+              {
+                "path": "policy.txt"
+              }
+            ],
+            "state": [
+              {
+                "path": [
+                  "source"
+                ],
+                "equals": "policy.txt"
+              },
+              {
+                "path": [
+                  "document"
+                ],
+                "equals": ""
+              }
+            ]
+          },
+          {
+            "event": "loaded",
+            "input": {
+              "operation": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "request": {
+                "path": "policy.txt"
+              },
+              "status": "success",
+              "result": {
+                "code": "ok",
+                "content": "approved\n",
+                "size": 9
+              }
+            },
+            "expect": "ok",
+            "state": [
+              {
+                "path": [
+                  "document"
+                ],
+                "equals": "approved\n"
+              },
+              {
+                "path": [
+                  "source"
+                ],
+                "equals": "policy.txt"
+              }
+            ]
+          },
+          {
+            "event": "load",
+            "input": {
+              "path": "policy.txt"
+            },
+            "via": "documents",
+            "expect": "policy.txt",
+            "intents": [
+              {
+                "path": "policy.txt"
+              }
+            ],
+            "state": [
+              {
+                "path": [
+                  "source"
+                ],
+                "equals": "policy.txt"
+              },
+              {
+                "path": [
+                  "document"
+                ],
+                "equals": ""
+              }
+            ]
+          },
+          {
+            "event": "buy",
+            "input": {
+              "order": "demo-18",
+              "amount": 65
+            },
+            "error": "reject:approval"
+          },
+          {
+            "event": "loaded",
+            "input": {
+              "operation": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "request": {
+                "path": "policy.txt"
+              },
+              "status": "refused",
+              "result": {
+                "code": "not-found",
+                "content": "",
+                "size": 0
+              }
+            },
+            "expect": "not-found",
+            "state": [
+              {
+                "path": [
+                  "source"
+                ],
+                "equals": "policy.txt"
+              },
+              {
+                "path": [
+                  "document"
+                ],
+                "equals": ""
+              }
+            ]
+          },
+          {
+            "event": "measured",
+            "input": {
+              "operation": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "request": {
+                "path": "policy.txt"
+              },
+              "status": "refused",
+              "result": {
+                "code": "denied",
+                "content": "",
+                "size": 0
+              }
+            },
+            "expect": 0,
+            "state": [
+              {
+                "path": [
+                  "bytes"
+                ],
+                "equals": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "decline",
+        "steps": [
+          {
+            "event": "load",
+            "input": {
+              "path": "policy.txt"
+            },
+            "via": "documents",
+            "expect": "policy.txt",
+            "intents": [
+              {
+                "path": "policy.txt"
+              }
+            ],
+            "state": [
+              {
+                "path": [
+                  "source"
+                ],
+                "equals": "policy.txt"
+              },
+              {
+                "path": [
+                  "document"
+                ],
+                "equals": ""
+              }
+            ]
+          },
+          {
+            "event": "loaded",
+            "input": {
+              "operation": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "request": {
+                "path": "policy.txt"
+              },
+              "status": "success",
+              "result": {
+                "code": "ok",
+                "content": "approved\n",
+                "size": 9
+              }
+            },
+            "expect": "ok",
+            "state": [
+              {
+                "path": [
+                  "document"
+                ],
+                "equals": "approved\n"
+              },
+              {
+                "path": [
+                  "source"
+                ],
+                "equals": "policy.txt"
+              }
+            ]
+          },
+          {
+            "event": "buy",
+            "input": {
+              "order": "demo-18",
+              "amount": 65
+            },
+            "via": "billing",
+            "expect": 65,
+            "intents": [
+              {
+                "order": "demo-18",
+                "amount": 65
+              }
+            ],
+            "state": [
+              {
+                "path": [
+                  "payment"
+                ],
+                "equals": "pending"
+              },
+              {
+                "path": [
+                  "receipt"
+                ],
+                "equals": ""
+              }
+            ]
+          },
+          {
+            "event": "settled",
+            "input": {
+              "operation": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "request": {
+                "order": "demo-18",
+                "amount": 65
+              },
+              "status": "refused",
+              "result": {
+                "code": "declined",
+                "receipt": "r-decline"
+              }
+            },
+            "expect": "refused",
+            "state": [
+              {
+                "path": [
+                  "payment"
+                ],
+                "equals": "refused"
+              },
+              {
+                "path": [
+                  "receipt"
+                ],
+                "equals": "r-decline"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "properties": []
+  }
+}

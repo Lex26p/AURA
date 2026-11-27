@@ -1,0 +1,42 @@
+{
+  "family": "CJ1",
+  "version": 1,
+  "encoding": "UTF-8",
+  "keyPattern": "^[A-Za-z][A-Za-z0-9_]*$",
+  "maxDocumentBytes": 16777216,
+  "maxDepth": 64,
+  "maxStringBytes": 65536,
+  "maxCollectionItems": 65535,
+  "maxClosureBytes": 67108864,
+  "sets": {
+    "modules": "id (only Package.modules)",
+    "imports": "id",
+    "exports": "id",
+    "definitions": "id",
+    "blocks": "id",
+    "effects": "CJ1 bytes",
+    "records": "id",
+    "identities": "module,def",
+    "locks": "dependency",
+    "ports": "self",
+    "requires": "self",
+    "ensures": "self",
+    "regions": "formal or region ID",
+    "cases": "tag",
+    "mappings": "from",
+    "fields": "operand field/value bindings only, by field"
+  },
+  "exceptions": [
+    "record declaration fields and enum variants retain ABI order",
+    "first revision parent retained, remaining parents sorted",
+    "parameter lists, operations, operands, edge arguments, aggregate values ordered"
+  ],
+  "null": "forbidden by all Core0 wire shapes",
+  "hashDomains": {
+    "ContentHash": "record",
+    "InterfaceHash": "interface",
+    "SnapshotRoot": "root",
+    "RevisionID": "revision",
+    "ArtifactHash": "raw SHA-256; kind carried separately"
+  }
+}

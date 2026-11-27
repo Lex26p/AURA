@@ -1,0 +1,53 @@
+Test project /home/sansa/.cache/aura23-1795182953551/build
+      Start 20: orders_parallel
+      Start 11: service_workers
+ 1/24 Test #11: service_workers ..................   Passed    4.90 sec
+      Start 21: acceptance
+ 2/24 Test #20: orders_parallel ..................   Passed   11.61 sec
+      Start 19: obligations
+ 3/24 Test #21: acceptance .......................   Passed    6.94 sec
+      Start 13: late_cases
+ 4/24 Test #13: late_cases .......................   Passed    7.09 sec
+      Start 12: shop_service
+ 5/24 Test #19: obligations ......................   Passed    8.41 sec
+      Start 22: worker_overlap
+ 6/24 Test #22: worker_overlap ...................   Passed    1.34 sec
+      Start  2: operators
+ 7/24 Test #12: shop_service .....................   Passed    3.10 sec
+      Start 18: ai_resolution
+ 8/24 Test  #2: operators ........................   Passed    2.63 sec
+      Start  6: lifecycle_integrity
+ 9/24 Test #18: ai_resolution ....................   Passed    3.75 sec
+      Start 17: resolution_integrity
+10/24 Test  #6: lifecycle_integrity ..............   Passed    2.07 sec
+      Start  9: development
+11/24 Test  #9: development ......................   Passed    1.79 sec
+      Start  8: validation
+12/24 Test #17: resolution_integrity .............   Passed    3.24 sec
+      Start 10: parallel_limits
+13/24 Test  #8: validation .......................   Passed    1.84 sec
+      Start 23: receipt_protocol
+14/24 Test #10: parallel_limits ..................   Passed    1.46 sec
+      Start 24: worker_protocol
+15/24 Test #23: receipt_protocol .................   Passed    1.19 sec
+      Start  1: engine
+16/24 Test  #1: engine ...........................   Passed    0.05 sec
+      Start  4: plans
+17/24 Test  #4: plans ............................   Passed    0.04 sec
+      Start  7: obligation_integrity
+18/24 Test  #7: obligation_integrity .............   Passed    0.01 sec
+      Start  5: service_model
+19/24 Test  #5: service_model ....................   Passed    0.03 sec
+      Start  3: catalog
+20/24 Test  #3: catalog ..........................   Passed    0.01 sec
+      Start 14: long_review
+21/24 Test #24: worker_protocol ..................   Passed    0.73 sec
+      Start 15: obligation_archive
+22/24 Test #15: obligation_archive ...............   Passed    2.71 sec
+      Start 16: recovery_frontier
+23/24 Test #16: recovery_frontier ................   Passed    1.96 sec
+24/24 Test #14: long_review ......................   Passed    9.06 sec
+
+100% tests passed, 0 tests failed out of 24
+
+Total Test time (real) =  40.12 sec

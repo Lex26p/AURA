@@ -1,0 +1,51 @@
+ai-admit warehouse-live ai-e280a58228d8464161b55015a0c561fb849571ec R2
+accepted revision=R2 parent=R1 candidate=ai-e280a58228d8464161b55015a0c561fb849571ec session=warehouse-live
+valid states=3 edges=9 profile=1 model=4184910757d9a1de76c1e8eac592afec34fa50090fa57952571b54367d48d5b7 contract=df137bf1ece8d0a264a6d8c64d3f6f78cbd142c37bcd8e9fccee5a465471eec2 candidate=ai-e280a58228d8464161b55015a0c561fb849571ec task=fill base=R1
+
+ai-replay warehouse-live
+replay=match session=warehouse-live candidates=2 revisions=1
+
+compare R1 R2 inputs.txt
+comparison=declared-boundary
+position=1 left=1,1 right=1,1 different=0
+position=2 left=0,1 right=1,0 different=1
+position=3 left=1,2 right=1,1 different=1
+position=4 left=0,2 right=1,2 different=1
+position=5 left=2,0 right=2,0 different=0
+position=6 left=0,0 right=0,0 different=0
+differences=3 first=2 final=0,0
+
+inspect R2
+profile=1 revision=R2 parent=R1 initial=0
+Q=0,1,2 E=0,1,2 O=0,1,2 initial=0
+model-format=2 boundary=81c95770537c75ee0455acd67e49096820feccb3b6ef6fd95d041021908cc203
+Q 0 key=warehouse.stock.empty description="Склад пуст. Остаток — 0 единиц товара при вместимости 2 единицы."
+Q 1 key=warehouse.stock.one description="На складе 1 единица товара из 2 возможных."
+Q 2 key=warehouse.stock.full description="Склад заполнен. Остаток — 2 единицы товара."
+E 0 key=warehouse.restock.one description="Поступление: принять на склад одну единицу товара при наличии места."
+E 1 key=warehouse.withdraw.one description="Заявка на выдачу одной единицы товара со склада."
+E 2 key=warehouse.withdraw.two description="Заявка на выдачу двух единиц товара со склада."
+O 0 key=warehouse.processed.zero description="Фактически принято или выдано 0 единиц товара по текущей операции."
+O 1 key=warehouse.processed.one description="Фактически принята или выдана 1 единица товара по текущей операции."
+O 2 key=warehouse.processed.two description="Фактически приняты или выданы 2 единицы товара по текущей операции."
+S 0 0 1 1
+S 0 1 0 0
+S 0 2 0 0
+S 1 0 1 2
+S 1 1 1 0
+S 1 2 1 0
+S 2 0 0 2
+S 2 1 1 1
+S 2 2 2 0
+allowed-initial=0
+C 0 0 1 1
+C 0 1 0 0
+C 0 2 0 0
+C 1 0 1 2
+C 1 1 1 0
+C 1 2 1 0
+C 2 0 0 2
+C 2 1 1 1
+C 2 2 2 0
+valid states=3 edges=9 profile=1 model=4184910757d9a1de76c1e8eac592afec34fa50090fa57952571b54367d48d5b7 contract=df137bf1ece8d0a264a6d8c64d3f6f78cbd142c37bcd8e9fccee5a465471eec2 candidate=ai-e280a58228d8464161b55015a0c561fb849571ec task=fill base=R1 revision=R2
+session=warehouse-live provider=Codex-agent candidate=ai-e280a58228d8464161b55015a0c561fb849571ec task=fill base=R1 authority=owner

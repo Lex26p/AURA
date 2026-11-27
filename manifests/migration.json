@@ -1,0 +1,959 @@
+{
+  "format": "AURA.BootstrapMigration/1",
+  "workspaceID": "AURA.ProgrammingLanguage",
+  "stage": "W8.1",
+  "baseline": {
+    "path": "w7/release/AURA-Core0-RC1.tar.gz",
+    "archiveSHA256": "b37c635bfa42d2e21dbfc25d8b82badcff6bf42b27ce5a3bd8d16a017363d793",
+    "freezeID": "sha256:190d039963d8e25e1a962b776a4695f0c51faa608ad1664ee208a346f8c08b3e"
+  },
+  "firstComponent": "cj1-uint-token",
+  "lifecycle": [
+    "PythonOnly",
+    "AURAPrototype",
+    "AURABuilt",
+    "DifferentiallyValidated",
+    "Integrated",
+    "DefaultAURA",
+    "RetiredPython"
+  ],
+  "components": [
+    {
+      "ComponentID": "cj1-uint-token",
+      "name": "Целый токен CJ1",
+      "area": "frontend",
+      "currentImplementation": [
+        "tests/cj1.py#integer"
+      ],
+      "language": "Python",
+      "contractVersion": "AURA.CJ1.UIntToken/1",
+      "dependencies": [],
+      "portability": "candidate",
+      "migrationStatus": "PythonOnly",
+      "activeImplementation": "bootstrap",
+      "testCoverage": {
+        "path": "fixtures/migration/cj1-uint-token-v1.json",
+        "scope": "W8.1 Python callback and reference frames"
+      },
+      "ValidationID": null,
+      "acceptedRevision": "sha256:190d039963d8e25e1a962b776a4695f0c51faa608ad1664ee208a346f8c08b3e"
+    },
+    {
+      "ComponentID": "cj1-decoder",
+      "name": "Декодирование CJ1",
+      "area": "frontend",
+      "currentImplementation": [
+        "w1/wire.py#decode",
+        "tests/cj1.py#decode"
+      ],
+      "language": "Python",
+      "contractVersion": "Core0.RC1/1",
+      "dependencies": [
+        "cj1-uint-token"
+      ],
+      "portability": "partial",
+      "migrationStatus": "PythonOnly",
+      "activeImplementation": "bootstrap",
+      "testCoverage": {
+        "path": "w7/artifacts/history/F-modules/program.w7.json",
+        "scope": "RC1 program integration"
+      },
+      "ValidationID": "sha256:114b11b705bd42657cfd7fe0db046a6799de5d7d95b4fc64f9d3b7282a5d6d34",
+      "acceptedRevision": "sha256:190d039963d8e25e1a962b776a4695f0c51faa608ad1664ee208a346f8c08b3e"
+    },
+    {
+      "ComponentID": "schema-validator",
+      "name": "Проверка структурной схемы",
+      "area": "frontend",
+      "currentImplementation": [
+        "w1/wire.py#shape"
+      ],
+      "language": "Python",
+      "contractVersion": "Core0.RC1/1",
+      "dependencies": [],
+      "portability": "host",
+      "migrationStatus": "PythonOnly",
+      "activeImplementation": "bootstrap",
+      "testCoverage": {
+        "path": "w7/artifacts/history/F-modules/program.w7.json",
+        "scope": "RC1 program integration"
+      },
+      "ValidationID": "sha256:114b11b705bd42657cfd7fe0db046a6799de5d7d95b4fc64f9d3b7282a5d6d34",
+      "acceptedRevision": "sha256:190d039963d8e25e1a962b776a4695f0c51faa608ad1664ee208a346f8c08b3e"
+    },
+    {
+      "ComponentID": "canonical-reader",
+      "name": "Чтение канонических записей",
+      "area": "frontend",
+      "currentImplementation": [
+        "w1/input.py#load_project",
+        "w1/input.py#checked_object"
+      ],
+      "language": "Python",
+      "contractVersion": "Core0.RC1/1",
+      "dependencies": [
+        "cj1-decoder",
+        "schema-validator"
+      ],
+      "portability": "partial",
+      "migrationStatus": "PythonOnly",
+      "activeImplementation": "bootstrap",
+      "testCoverage": {
+        "path": "w7/artifacts/history/F-modules/program.w7.json",
+        "scope": "RC1 program integration"
+      },
+      "ValidationID": "sha256:114b11b705bd42657cfd7fe0db046a6799de5d7d95b4fc64f9d3b7282a5d6d34",
+      "acceptedRevision": "sha256:190d039963d8e25e1a962b776a4695f0c51faa608ad1664ee208a346f8c08b3e"
+    },
+    {
+      "ComponentID": "snapshot-resolver",
+      "name": "Закрепление и замыкание снимка",
+      "area": "frontend",
+      "currentImplementation": [
+        "w1/input.py#select",
+        "w1/input.py#closure"
+      ],
+      "language": "Python",
+      "contractVersion": "Core0.RC1/1",
+      "dependencies": [
+        "canonical-reader",
+        "cj1-decoder",
+        "schema-validator"
+      ],
+      "portability": "host",
+      "migrationStatus": "PythonOnly",
+      "activeImplementation": "bootstrap",
+      "testCoverage": {
+        "path": "w7/artifacts/history/F-modules/program.w7.json",
+        "scope": "RC1 program integration"
+      },
+      "ValidationID": "sha256:114b11b705bd42657cfd7fe0db046a6799de5d7d95b4fc64f9d3b7282a5d6d34",
+      "acceptedRevision": "sha256:190d039963d8e25e1a962b776a4695f0c51faa608ad1664ee208a346f8c08b3e"
+    },
+    {
+      "ComponentID": "identity-resolver",
+      "name": "Пространства устойчивых ID",
+      "area": "frontend",
+      "currentImplementation": [
+        "w1/resolve.py#Structure.__init__",
+        "w1/references.py#bind_bodies"
+      ],
+      "language": "Python",
+      "contractVersion": "Core0.RC1/1",
+      "dependencies": [
+        "snapshot-resolver"
+      ],
+      "portability": "partial",
+      "migrationStatus": "PythonOnly",
+      "activeImplementation": "bootstrap",
+      "testCoverage": {
+        "path": "w7/artifacts/history/F-modules/program.w7.json",
+        "scope": "RC1 program integration"
+      },
+      "ValidationID": "sha256:114b11b705bd42657cfd7fe0db046a6799de5d7d95b4fc64f9d3b7282a5d6d34",
+      "acceptedRevision": "sha256:190d039963d8e25e1a962b776a4695f0c51faa608ad1664ee208a346f8c08b3e"
+    },
+    {
+      "ComponentID": "module-resolver",
+      "name": "Связывание Mod/1",
+      "area": "frontend",
+      "currentImplementation": [
+        "w1/resolve.py#Structure._bind",
+        "w1/resolve.py#Structure.callee"
+      ],
+      "language": "Python",
+      "contractVersion": "Core0.RC1/1",
+      "dependencies": [
+        "identity-resolver",
+        "snapshot-resolver"
+      ],
+      "portability": "partial",
+      "migrationStatus": "PythonOnly",
+      "activeImplementation": "bootstrap",
+      "testCoverage": {
+        "path": "w7/artifacts/history/F-modules/program.w7.json",
+        "scope": "RC1 program integration"
+      },
+      "ValidationID": "sha256:114b11b705bd42657cfd7fe0db046a6799de5d7d95b4fc64f9d3b7282a5d6d34",
+      "acceptedRevision": "sha256:190d039963d8e25e1a962b776a4695f0c51faa608ad1664ee208a346f8c08b3e"
+    },
+    {
+      "ComponentID": "type-resolver",
+      "name": "Разрешение и раскладка типов",
+      "area": "semantic",
+      "currentImplementation": [
+        "w2/typing_core.py#Types.normalize",
+        "w2/typing_core.py#Types.layout"
+      ],
+      "language": "Python",
+      "contractVersion": "Core0.RC1/1",
+      "dependencies": [
+        "identity-resolver",
+        "module-resolver"
+      ],
+      "portability": "partial",
+      "migrationStatus": "PythonOnly",
+      "activeImplementation": "bootstrap",
+      "testCoverage": {
+        "path": "w7/artifacts/history/H-records/program.w7.json",
+        "scope": "RC1 program integration"
+      },
+      "ValidationID": "sha256:576b5b74ac9244f2061fdc04b1ec585459995556e1975d9106bf4e3bbcc98e4f",
+      "acceptedRevision": "sha256:190d039963d8e25e1a962b776a4695f0c51faa608ad1664ee208a346f8c08b3e"
+    },
+    {
+      "ComponentID": "type-checker",
+      "name": "Типизация операций и сигнатур",
+      "area": "semantic",
+      "currentImplementation": [
+        "w2/typing_core.py#Types.function",
+        "w2/typing_core.py#_Function.operation"
+      ],
+      "language": "Python",
+      "contractVersion": "Core0.RC1/1",
+      "dependencies": [
+        "type-resolver"
+      ],
+      "portability": "partial",
+      "migrationStatus": "PythonOnly",
+      "activeImplementation": "bootstrap",
+      "testCoverage": {
+        "path": "w7/artifacts/history/J-errors/program.w7.json",
+        "scope": "RC1 program integration"
+      },
+      "ValidationID": "sha256:b6f1ff85396b72431c7ab982076083a483df3188ab8c9ab04abae9beff4877e7",
+      "acceptedRevision": "sha256:190d039963d8e25e1a962b776a4695f0c51faa608ad1664ee208a346f8c08b3e"
+    },
+    {
+      "ComponentID": "control-flow-analyzer",
+      "name": "Достижимость и доминирование",
+      "area": "semantic",
+      "currentImplementation": [
+        "w2/flow.py#analyze"
+      ],
+      "language": "Python",
+      "contractVersion": "Core0.RC1/1",
+      "dependencies": [
+        "identity-resolver",
+        "module-resolver"
+      ],
+      "portability": "partial",
+      "migrationStatus": "PythonOnly",
+      "activeImplementation": "bootstrap",
+      "testCoverage": {
+        "path": "w7/artifacts/history/D-loop/program.w7.json",
+        "scope": "RC1 program integration"
+      },
+      "ValidationID": "sha256:ec769e91289867e29858b32c36c14b6a69071a899c739279de75c3aa57576a14",
+      "acceptedRevision": "sha256:190d039963d8e25e1a962b776a4695f0c51faa608ad1664ee208a346f8c08b3e"
+    },
+    {
+      "ComponentID": "ownership-analyzer",
+      "name": "Владение и перемещение",
+      "area": "semantic",
+      "currentImplementation": [
+        "w2/memory.py#analyze",
+        "w2/memory.py#Memory.step"
+      ],
+      "language": "Python",
+      "contractVersion": "Core0.RC1/1",
+      "dependencies": [
+        "type-checker",
+        "control-flow-analyzer"
+      ],
+      "portability": "partial",
+      "migrationStatus": "PythonOnly",
+      "activeImplementation": "bootstrap",
+      "testCoverage": {
+        "path": "w7/artifacts/history/I-ownership/program.w7.json",
+        "scope": "RC1 program integration"
+      },
+      "ValidationID": "sha256:5863fce734f5d688962bd074c02c7cf6885bbc335420d6220ba3a2e68db17c73",
+      "acceptedRevision": "sha256:190d039963d8e25e1a962b776a4695f0c51faa608ad1664ee208a346f8c08b3e"
+    },
+    {
+      "ComponentID": "borrow-checker",
+      "name": "Жизнь и совместимость займов",
+      "area": "semantic",
+      "currentImplementation": [
+        "w2/memory.py#analyze",
+        "w2/memory.py#Memory.access"
+      ],
+      "language": "Python",
+      "contractVersion": "Core0.RC1/1",
+      "dependencies": [
+        "type-checker",
+        "control-flow-analyzer"
+      ],
+      "portability": "partial",
+      "migrationStatus": "PythonOnly",
+      "activeImplementation": "bootstrap",
+      "testCoverage": {
+        "path": "w7/artifacts/history/I-ownership/program.w7.json",
+        "scope": "RC1 program integration"
+      },
+      "ValidationID": "sha256:5863fce734f5d688962bd074c02c7cf6885bbc335420d6220ba3a2e68db17c73",
+      "acceptedRevision": "sha256:190d039963d8e25e1a962b776a4695f0c51faa608ad1664ee208a346f8c08b3e"
+    },
+    {
+      "ComponentID": "initialization-analyzer",
+      "name": "Определённая инициализация",
+      "area": "semantic",
+      "currentImplementation": [
+        "w2/memory.py#analyze",
+        "w2/memory.py#Memory.initialized"
+      ],
+      "language": "Python",
+      "contractVersion": "Core0.RC1/1",
+      "dependencies": [
+        "type-checker",
+        "control-flow-analyzer"
+      ],
+      "portability": "partial",
+      "migrationStatus": "PythonOnly",
+      "activeImplementation": "bootstrap",
+      "testCoverage": {
+        "path": "w7/artifacts/history/K-memory/program.w7.json",
+        "scope": "RC1 program integration"
+      },
+      "ValidationID": "sha256:509b9f45e86c8b8a37b0eb205e4140d360eefd0670c837582abad483544db92a",
+      "acceptedRevision": "sha256:190d039963d8e25e1a962b776a4695f0c51faa608ad1664ee208a346f8c08b3e"
+    },
+    {
+      "ComponentID": "effect-analyzer",
+      "name": "Сводки эффектов и вызовов",
+      "area": "semantic",
+      "currentImplementation": [
+        "w2/effects.py#describe",
+        "w2/effects.py#callee_first"
+      ],
+      "language": "Python",
+      "contractVersion": "Core0.RC1/1",
+      "dependencies": [
+        "type-checker",
+        "control-flow-analyzer",
+        "ownership-analyzer",
+        "borrow-checker",
+        "initialization-analyzer"
+      ],
+      "portability": "partial",
+      "migrationStatus": "PythonOnly",
+      "activeImplementation": "bootstrap",
+      "testCoverage": {
+        "path": "w7/artifacts/history/L-external/program.w7.json",
+        "scope": "RC1 program integration"
+      },
+      "ValidationID": "sha256:89ef96f23100ebca54a50be29540a9a5141e56cecb41be11cd75bdff66e6a796",
+      "acceptedRevision": "sha256:190d039963d8e25e1a962b776a4695f0c51faa608ad1664ee208a346f8c08b3e"
+    },
+    {
+      "ComponentID": "sir-builder",
+      "name": "Построение кандидата SIR",
+      "area": "ir",
+      "currentImplementation": [
+        "w2/semantic.py#_candidate"
+      ],
+      "language": "Python",
+      "contractVersion": "Core0.RC1/1",
+      "dependencies": [
+        "type-resolver",
+        "type-checker",
+        "control-flow-analyzer",
+        "ownership-analyzer",
+        "borrow-checker",
+        "initialization-analyzer",
+        "effect-analyzer"
+      ],
+      "portability": "partial",
+      "migrationStatus": "PythonOnly",
+      "activeImplementation": "bootstrap",
+      "testCoverage": {
+        "path": "w7/artifacts/history/F-modules/program.w7.json",
+        "scope": "RC1 program integration"
+      },
+      "ValidationID": "sha256:114b11b705bd42657cfd7fe0db046a6799de5d7d95b4fc64f9d3b7282a5d6d34",
+      "acceptedRevision": "sha256:190d039963d8e25e1a962b776a4695f0c51faa608ad1664ee208a346f8c08b3e"
+    },
+    {
+      "ComponentID": "sir-validator",
+      "name": "Проверка SIR",
+      "area": "ir",
+      "currentImplementation": [
+        "w2/validator.py#validate_sir",
+        "w2/validator.py#check"
+      ],
+      "language": "Python",
+      "contractVersion": "Core0.RC1/1",
+      "dependencies": [
+        "type-checker",
+        "control-flow-analyzer",
+        "ownership-analyzer",
+        "borrow-checker",
+        "initialization-analyzer"
+      ],
+      "portability": "partial",
+      "migrationStatus": "PythonOnly",
+      "activeImplementation": "bootstrap",
+      "testCoverage": {
+        "path": "w7/artifacts/history/F-modules/program.w7.json",
+        "scope": "RC1 program integration"
+      },
+      "ValidationID": "sha256:114b11b705bd42657cfd7fe0db046a6799de5d7d95b4fc64f9d3b7282a5d6d34",
+      "acceptedRevision": "sha256:190d039963d8e25e1a962b776a4695f0c51faa608ad1664ee208a346f8c08b3e"
+    },
+    {
+      "ComponentID": "cfg-builder",
+      "name": "Построение рёбер и блоков OIR",
+      "area": "ir",
+      "currentImplementation": [
+        "w3/graph.py#build_function",
+        "w3/graph.py#arms"
+      ],
+      "language": "Python",
+      "contractVersion": "Core0.RC1/1",
+      "dependencies": [
+        "sir-builder",
+        "sir-validator"
+      ],
+      "portability": "partial",
+      "migrationStatus": "PythonOnly",
+      "activeImplementation": "bootstrap",
+      "testCoverage": {
+        "path": "w7/artifacts/history/D-loop/program.w7.json",
+        "scope": "RC1 program integration"
+      },
+      "ValidationID": "sha256:ec769e91289867e29858b32c36c14b6a69071a899c739279de75c3aa57576a14",
+      "acceptedRevision": "sha256:190d039963d8e25e1a962b776a4695f0c51faa608ad1664ee208a346f8c08b3e"
+    },
+    {
+      "ComponentID": "ssa-builder",
+      "name": "Определения и использования SSA",
+      "area": "ir",
+      "currentImplementation": [
+        "w3/graph.py#build_function"
+      ],
+      "language": "Python",
+      "contractVersion": "Core0.RC1/1",
+      "dependencies": [
+        "sir-builder",
+        "sir-validator"
+      ],
+      "portability": "partial",
+      "migrationStatus": "PythonOnly",
+      "activeImplementation": "bootstrap",
+      "testCoverage": {
+        "path": "w7/artifacts/history/D-loop/program.w7.json",
+        "scope": "RC1 program integration"
+      },
+      "ValidationID": "sha256:ec769e91289867e29858b32c36c14b6a69071a899c739279de75c3aa57576a14",
+      "acceptedRevision": "sha256:190d039963d8e25e1a962b776a4695f0c51faa608ad1664ee208a346f8c08b3e"
+    },
+    {
+      "ComponentID": "memory-dependency-analyzer",
+      "name": "Зависимости памяти и порядка",
+      "area": "ir",
+      "currentImplementation": [
+        "w3/dependencies.py#decorate",
+        "w3/dependencies.py#check_dependencies"
+      ],
+      "language": "Python",
+      "contractVersion": "Core0.RC1/1",
+      "dependencies": [
+        "cfg-builder",
+        "ssa-builder"
+      ],
+      "portability": "partial",
+      "migrationStatus": "PythonOnly",
+      "activeImplementation": "bootstrap",
+      "testCoverage": {
+        "path": "w7/artifacts/history/K-memory/program.w7.json",
+        "scope": "RC1 program integration"
+      },
+      "ValidationID": "sha256:509b9f45e86c8b8a37b0eb205e4140d360eefd0670c837582abad483544db92a",
+      "acceptedRevision": "sha256:190d039963d8e25e1a962b776a4695f0c51faa608ad1664ee208a346f8c08b3e"
+    },
+    {
+      "ComponentID": "oir-validator",
+      "name": "Проверка OIR",
+      "area": "ir",
+      "currentImplementation": [
+        "w3/validation.py#check_artifact",
+        "w3/ssa_check.py#verify_graph"
+      ],
+      "language": "Python",
+      "contractVersion": "Core0.RC1/1",
+      "dependencies": [
+        "sir-validator"
+      ],
+      "portability": "partial",
+      "migrationStatus": "PythonOnly",
+      "activeImplementation": "bootstrap",
+      "testCoverage": {
+        "path": "w7/artifacts/history/D-loop/program.w7.json",
+        "scope": "RC1 program integration"
+      },
+      "ValidationID": "sha256:ec769e91289867e29858b32c36c14b6a69071a899c739279de75c3aa57576a14",
+      "acceptedRevision": "sha256:190d039963d8e25e1a962b776a4695f0c51faa608ad1664ee208a346f8c08b3e"
+    },
+    {
+      "ComponentID": "oir-builder",
+      "name": "Построение квалифицированного OIR",
+      "area": "ir",
+      "currentImplementation": [
+        "w3/api.py#build"
+      ],
+      "language": "Python",
+      "contractVersion": "Core0.RC1/1",
+      "dependencies": [
+        "sir-builder",
+        "sir-validator",
+        "cfg-builder",
+        "ssa-builder",
+        "memory-dependency-analyzer",
+        "oir-validator"
+      ],
+      "portability": "partial",
+      "migrationStatus": "PythonOnly",
+      "activeImplementation": "bootstrap",
+      "testCoverage": {
+        "path": "w7/artifacts/history/F-modules/program.w7.json",
+        "scope": "RC1 program integration"
+      },
+      "ValidationID": "sha256:114b11b705bd42657cfd7fe0db046a6799de5d7d95b4fc64f9d3b7282a5d6d34",
+      "acceptedRevision": "sha256:190d039963d8e25e1a962b776a4695f0c51faa608ad1664ee208a346f8c08b3e"
+    },
+    {
+      "ComponentID": "abi-lowering",
+      "name": "Передача аргументов и результата",
+      "area": "backend",
+      "currentImplementation": [
+        "w4/layout.py#abi",
+        "w4/select_x64.py#Selection.call"
+      ],
+      "language": "Python",
+      "contractVersion": "Core0.RC1/1",
+      "dependencies": [
+        "oir-builder"
+      ],
+      "portability": "partial",
+      "migrationStatus": "PythonOnly",
+      "activeImplementation": "bootstrap",
+      "testCoverage": {
+        "path": "w7/artifacts/history/E-functions/program.w7.json",
+        "scope": "RC1 program integration"
+      },
+      "ValidationID": "sha256:57bfb2ed40d3caa78cb01ba488f18ff9989b0db52550a6d3e5d725a8a27744e6",
+      "acceptedRevision": "sha256:190d039963d8e25e1a962b776a4695f0c51faa608ad1664ee208a346f8c08b3e"
+    },
+    {
+      "ComponentID": "stack-frame-builder",
+      "name": "Размещение стека",
+      "area": "backend",
+      "currentImplementation": [
+        "w4/layout.py#allocate",
+        "w4/layout.py#check_stack_paths"
+      ],
+      "language": "Python",
+      "contractVersion": "Core0.RC1/1",
+      "dependencies": [
+        "oir-builder",
+        "abi-lowering"
+      ],
+      "portability": "partial",
+      "migrationStatus": "PythonOnly",
+      "activeImplementation": "bootstrap",
+      "testCoverage": {
+        "path": "w7/artifacts/history/K-memory/program.w7.json",
+        "scope": "RC1 program integration"
+      },
+      "ValidationID": "sha256:509b9f45e86c8b8a37b0eb205e4140d360eefd0670c837582abad483544db92a",
+      "acceptedRevision": "sha256:190d039963d8e25e1a962b776a4695f0c51faa608ad1664ee208a346f8c08b3e"
+    },
+    {
+      "ComponentID": "register-allocator",
+      "name": "Живость и назначение регистров",
+      "area": "backend",
+      "currentImplementation": [
+        "w4/layout.py#analyze",
+        "w4/layout.py#allocate"
+      ],
+      "language": "Python",
+      "contractVersion": "Core0.RC1/1",
+      "dependencies": [
+        "oir-builder",
+        "abi-lowering"
+      ],
+      "portability": "partial",
+      "migrationStatus": "PythonOnly",
+      "activeImplementation": "bootstrap",
+      "testCoverage": {
+        "path": "w7/artifacts/history/E-functions/program.w7.json",
+        "scope": "RC1 program integration"
+      },
+      "ValidationID": "sha256:57bfb2ed40d3caa78cb01ba488f18ff9989b0db52550a6d3e5d725a8a27744e6",
+      "acceptedRevision": "sha256:190d039963d8e25e1a962b776a4695f0c51faa608ad1664ee208a346f8c08b3e"
+    },
+    {
+      "ComponentID": "instruction-selector",
+      "name": "Выбор инструкций",
+      "area": "backend",
+      "currentImplementation": [
+        "w4/select_x64.py#select_function"
+      ],
+      "language": "Python",
+      "contractVersion": "Core0.RC1/1",
+      "dependencies": [
+        "register-allocator",
+        "stack-frame-builder",
+        "abi-lowering"
+      ],
+      "portability": "partial",
+      "migrationStatus": "PythonOnly",
+      "activeImplementation": "bootstrap",
+      "testCoverage": {
+        "path": "w7/artifacts/history/B-arithmetic/program.w7.json",
+        "scope": "RC1 program integration"
+      },
+      "ValidationID": "sha256:e0c276faded5572d8808bc3774e3358b5d2f41db5bc89ef39bb8a6e5cff374b6",
+      "acceptedRevision": "sha256:190d039963d8e25e1a962b776a4695f0c51faa608ad1664ee208a346f8c08b3e"
+    },
+    {
+      "ComponentID": "x64-codegen",
+      "name": "Вывод инструкций x86-64",
+      "area": "backend",
+      "currentImplementation": [
+        "w4/codegen.py#emit"
+      ],
+      "language": "Python",
+      "contractVersion": "Core0.RC1/1",
+      "dependencies": [
+        "instruction-selector"
+      ],
+      "portability": "partial",
+      "migrationStatus": "PythonOnly",
+      "activeImplementation": "bootstrap",
+      "testCoverage": {
+        "path": "w7/artifacts/history/B-arithmetic/program.w7.json",
+        "scope": "RC1 program integration"
+      },
+      "ValidationID": "sha256:e0c276faded5572d8808bc3774e3358b5d2f41db5bc89ef39bb8a6e5cff374b6",
+      "acceptedRevision": "sha256:190d039963d8e25e1a962b776a4695f0c51faa608ad1664ee208a346f8c08b3e"
+    },
+    {
+      "ComponentID": "mir-validator",
+      "name": "Проверка MIR",
+      "area": "ir",
+      "currentImplementation": [
+        "w4/validation.py#check_mir",
+        "w4/allocation_check.py#check_plan"
+      ],
+      "language": "Python",
+      "contractVersion": "Core0.RC1/1",
+      "dependencies": [
+        "oir-validator",
+        "x64-codegen"
+      ],
+      "portability": "partial",
+      "migrationStatus": "PythonOnly",
+      "activeImplementation": "bootstrap",
+      "testCoverage": {
+        "path": "w7/artifacts/history/E-functions/program.w7.json",
+        "scope": "RC1 program integration"
+      },
+      "ValidationID": "sha256:57bfb2ed40d3caa78cb01ba488f18ff9989b0db52550a6d3e5d725a8a27744e6",
+      "acceptedRevision": "sha256:190d039963d8e25e1a962b776a4695f0c51faa608ad1664ee208a346f8c08b3e"
+    },
+    {
+      "ComponentID": "mir-builder",
+      "name": "Построение квалифицированного MIR",
+      "area": "ir",
+      "currentImplementation": [
+        "w4/api.py#build"
+      ],
+      "language": "Python",
+      "contractVersion": "Core0.RC1/1",
+      "dependencies": [
+        "oir-builder",
+        "register-allocator",
+        "stack-frame-builder",
+        "abi-lowering",
+        "instruction-selector",
+        "mir-validator"
+      ],
+      "portability": "partial",
+      "migrationStatus": "PythonOnly",
+      "activeImplementation": "bootstrap",
+      "testCoverage": {
+        "path": "w7/artifacts/history/F-modules/program.w7.json",
+        "scope": "RC1 program integration"
+      },
+      "ValidationID": "sha256:114b11b705bd42657cfd7fe0db046a6799de5d7d95b4fc64f9d3b7282a5d6d34",
+      "acceptedRevision": "sha256:190d039963d8e25e1a962b776a4695f0c51faa608ad1664ee208a346f8c08b3e"
+    },
+    {
+      "ComponentID": "runtime-bootstrap",
+      "name": "Производство машинного старта",
+      "area": "toolchain",
+      "currentImplementation": [
+        "w5/driver.py#compile_into",
+        "w5/start.s.in"
+      ],
+      "language": "Python + x86-64 assembly template",
+      "contractVersion": "Core0.RC1/1",
+      "dependencies": [
+        "mir-builder"
+      ],
+      "portability": "target",
+      "migrationStatus": "PythonOnly",
+      "activeImplementation": "bootstrap",
+      "testCoverage": {
+        "path": "w7/artifacts/history/A-hello/program.w7.json",
+        "scope": "RC1 program integration"
+      },
+      "ValidationID": "sha256:a40bc4f4a3fa756582f985e73b0dd557f256cffd3b822dc14f7fb39a04a351d3",
+      "acceptedRevision": "sha256:190d039963d8e25e1a962b776a4695f0c51faa608ad1664ee208a346f8c08b3e"
+    },
+    {
+      "ComponentID": "assembler-integration",
+      "name": "Ассемблирование и приём ET_REL",
+      "area": "toolchain",
+      "currentImplementation": [
+        "w5/driver.py#compile_into",
+        "w4/codegen.py#validate_artifact"
+      ],
+      "language": "Python",
+      "contractVersion": "Core0.RC1/1",
+      "dependencies": [
+        "x64-codegen",
+        "runtime-bootstrap"
+      ],
+      "portability": "host",
+      "migrationStatus": "PythonOnly",
+      "activeImplementation": "bootstrap",
+      "testCoverage": {
+        "path": "w7/artifacts/history/A-hello/program.w7.json",
+        "scope": "RC1 program integration"
+      },
+      "ValidationID": "sha256:a40bc4f4a3fa756582f985e73b0dd557f256cffd3b822dc14f7fb39a04a351d3",
+      "acceptedRevision": "sha256:190d039963d8e25e1a962b776a4695f0c51faa608ad1664ee208a346f8c08b3e"
+    },
+    {
+      "ComponentID": "linker-integration",
+      "name": "Статическая компоновка",
+      "area": "toolchain",
+      "currentImplementation": [
+        "w5/driver.py#compile_into",
+        "w5/elf.py#verify_link"
+      ],
+      "language": "Python",
+      "contractVersion": "Core0.RC1/1",
+      "dependencies": [
+        "assembler-integration"
+      ],
+      "portability": "host",
+      "migrationStatus": "PythonOnly",
+      "activeImplementation": "bootstrap",
+      "testCoverage": {
+        "path": "w7/artifacts/history/F-modules/program.w7.json",
+        "scope": "RC1 program integration"
+      },
+      "ValidationID": "sha256:114b11b705bd42657cfd7fe0db046a6799de5d7d95b4fc64f9d3b7282a5d6d34",
+      "acceptedRevision": "sha256:190d039963d8e25e1a962b776a4695f0c51faa608ad1664ee208a346f8c08b3e"
+    },
+    {
+      "ComponentID": "elf-validator",
+      "name": "Проверка ELF",
+      "area": "toolchain",
+      "currentImplementation": [
+        "w5/elf.py#inspect_image",
+        "w6/machine.py#linked"
+      ],
+      "language": "Python",
+      "contractVersion": "Core0.RC1/1",
+      "dependencies": [
+        "provenance"
+      ],
+      "portability": "partial",
+      "migrationStatus": "PythonOnly",
+      "activeImplementation": "bootstrap",
+      "testCoverage": {
+        "path": "w7/artifacts/history/F-modules/program.w7.json",
+        "scope": "RC1 program integration"
+      },
+      "ValidationID": "sha256:114b11b705bd42657cfd7fe0db046a6799de5d7d95b4fc64f9d3b7282a5d6d34",
+      "acceptedRevision": "sha256:190d039963d8e25e1a962b776a4695f0c51faa608ad1664ee208a346f8c08b3e"
+    },
+    {
+      "ComponentID": "compiler-driver",
+      "name": "Драйвер и публикация сборки",
+      "area": "toolchain",
+      "currentImplementation": [
+        "w5/driver.py#build",
+        "w7/cli.py#worker"
+      ],
+      "language": "Python",
+      "contractVersion": "Core0.RC1/1",
+      "dependencies": [
+        "snapshot-resolver",
+        "sir-builder",
+        "sir-validator",
+        "oir-builder",
+        "mir-builder",
+        "x64-codegen",
+        "assembler-integration",
+        "linker-integration",
+        "elf-validator",
+        "differential-validation"
+      ],
+      "portability": "host",
+      "migrationStatus": "PythonOnly",
+      "activeImplementation": "bootstrap",
+      "testCoverage": {
+        "path": "w7/artifacts/history/F-modules/program.w7.json",
+        "scope": "RC1 program integration"
+      },
+      "ValidationID": "sha256:114b11b705bd42657cfd7fe0db046a6799de5d7d95b4fc64f9d3b7282a5d6d34",
+      "acceptedRevision": "sha256:190d039963d8e25e1a962b776a4695f0c51faa608ad1664ee208a346f8c08b3e"
+    },
+    {
+      "ComponentID": "reference-oracles",
+      "name": "Независимые модели наблюдений",
+      "area": "validation",
+      "currentImplementation": [
+        "w7/oracle.py#observe_layers",
+        "w6/oracle.py#checked"
+      ],
+      "language": "Python",
+      "contractVersion": "Core0.RC1/1",
+      "dependencies": [],
+      "portability": "independent",
+      "migrationStatus": "PythonOnly",
+      "activeImplementation": "bootstrap",
+      "testCoverage": {
+        "path": "w7/artifacts/history/J-errors/program.w7.json",
+        "scope": "RC1 program integration"
+      },
+      "ValidationID": "sha256:b6f1ff85396b72431c7ab982076083a483df3188ab8c9ab04abae9beff4877e7",
+      "acceptedRevision": "sha256:190d039963d8e25e1a962b776a4695f0c51faa608ad1664ee208a346f8c08b3e"
+    },
+    {
+      "ComponentID": "provenance",
+      "name": "Происхождение и идентичности",
+      "area": "validation",
+      "currentImplementation": [
+        "w6/provenance.py#trust",
+        "w6/provenance.py#bind_manifest",
+        "w6/provenance.py#profile"
+      ],
+      "language": "Python",
+      "contractVersion": "Core0.RC1/1",
+      "dependencies": [],
+      "portability": "independent",
+      "migrationStatus": "PythonOnly",
+      "activeImplementation": "bootstrap",
+      "testCoverage": {
+        "path": "w7/artifacts/history/F-modules/program.w7.json",
+        "scope": "RC1 program integration"
+      },
+      "ValidationID": "sha256:114b11b705bd42657cfd7fe0db046a6799de5d7d95b4fc64f9d3b7282a5d6d34",
+      "acceptedRevision": "sha256:190d039963d8e25e1a962b776a4695f0c51faa608ad1664ee208a346f8c08b3e"
+    },
+    {
+      "ComponentID": "differential-validation",
+      "name": "Независимый допуск и сравнение",
+      "area": "validation",
+      "currentImplementation": [
+        "w7/runner.py#validate",
+        "w6/pipeline.py#validate"
+      ],
+      "language": "Python",
+      "contractVersion": "Core0.RC1/1",
+      "dependencies": [
+        "provenance",
+        "reference-oracles",
+        "elf-validator",
+        "sir-validator",
+        "oir-validator",
+        "mir-validator"
+      ],
+      "portability": "independent",
+      "migrationStatus": "PythonOnly",
+      "activeImplementation": "bootstrap",
+      "testCoverage": {
+        "path": "w7/artifacts/history/F-modules/program.w7.json",
+        "scope": "RC1 program integration"
+      },
+      "ValidationID": "sha256:114b11b705bd42657cfd7fe0db046a6799de5d7d95b4fc64f9d3b7282a5d6d34",
+      "acceptedRevision": "sha256:190d039963d8e25e1a962b776a4695f0c51faa608ad1664ee208a346f8c08b3e"
+    },
+    {
+      "ComponentID": "program-generator",
+      "name": "Генераторы квалификационных программ",
+      "area": "validation",
+      "currentImplementation": [
+        "w7/holdout.py#recipes",
+        "w7/holdout.py#compose"
+      ],
+      "language": "Python",
+      "contractVersion": "Core0.RC1/1",
+      "dependencies": [],
+      "portability": "independent",
+      "migrationStatus": "PythonOnly",
+      "activeImplementation": "bootstrap",
+      "testCoverage": {
+        "path": "w7/results/holdout.json",
+        "scope": "RC1 campaign"
+      },
+      "ValidationID": null,
+      "acceptedRevision": "sha256:190d039963d8e25e1a962b776a4695f0c51faa608ad1664ee208a346f8c08b3e"
+    },
+    {
+      "ComponentID": "mutation-testing",
+      "name": "Содержательные мутации",
+      "area": "validation",
+      "currentImplementation": [
+        "w7/mutations.py#patches",
+        "w7/mutations.py#run"
+      ],
+      "language": "Python",
+      "contractVersion": "Core0.RC1/1",
+      "dependencies": [
+        "elf-validator"
+      ],
+      "portability": "independent",
+      "migrationStatus": "PythonOnly",
+      "activeImplementation": "bootstrap",
+      "testCoverage": {
+        "path": "w7/results/mutations.json",
+        "scope": "RC1 campaign"
+      },
+      "ValidationID": null,
+      "acceptedRevision": "sha256:190d039963d8e25e1a962b776a4695f0c51faa608ad1664ee208a346f8c08b3e"
+    },
+    {
+      "ComponentID": "reproducibility",
+      "name": "Повторная сборка и сравнение",
+      "area": "validation",
+      "currentImplementation": [
+        "w7/clean.py#main",
+        "w7/cleanenv.py#qualify"
+      ],
+      "language": "Python",
+      "contractVersion": "Core0.RC1/1",
+      "dependencies": [
+        "compiler-driver",
+        "differential-validation",
+        "provenance"
+      ],
+      "portability": "host",
+      "migrationStatus": "PythonOnly",
+      "activeImplementation": "bootstrap",
+      "testCoverage": {
+        "path": "w7/results/clean.json",
+        "scope": "RC1 campaign"
+      },
+      "ValidationID": null,
+      "acceptedRevision": "sha256:190d039963d8e25e1a962b776a4695f0c51faa608ad1664ee208a346f8c08b3e"
+    }
+  ]
+}

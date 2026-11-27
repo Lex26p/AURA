@@ -1,0 +1,40 @@
+[
+  {
+    "event": "publish",
+    "input": {
+      "sku": "leaf",
+      "price": 65,
+      "stock": 10
+    }
+  },
+  {
+    "event": "publish",
+    "input": {
+      "sku": "cup",
+      "price": 40,
+      "stock": 10
+    }
+  },
+  {
+    "event": "place",
+    "input": {
+      "id": "sample-1",
+      "member": true,
+      "coupons": 2,
+      "lines": [
+        {
+          "sku": "leaf",
+          "quantity": 3
+        },
+        {
+          "sku": "leaf",
+          "quantity": 4
+        },
+        {
+          "sku": "cup",
+          "quantity": 2
+        }
+      ]
+    }
+  }
+]

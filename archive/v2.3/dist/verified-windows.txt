@@ -1,0 +1,11 @@
+verified 184 hashes
+{"compensated":0,"operations":2,"ownerRequired":0,"paid":0,"pending":2,"publications":0,"review":2,"status":"consistent","stock":{"cup":0,"kit":2,"tea":0}}
+match segments=3 match app=shop segment=3 published=0 state-sha256=340d074666330522ef29b389db30cc84b52b91d9ae47e0ed423f7b2198e454a0
+PASS 03 04 05 06 absent and mismatched amount, payment ID, adapter, order and attempt retained the original reservation
+PASS 01 02 13 14 successful and refused late receipts, one payment and one release
+PASS 07 08 09 signed denial, evidence and loss retain the external fact; altered, wrong-key and stale decisions refused
+PASS 10 11 12 15 open evidence survives two rotations, new orders and native restart; old case closes using original receipt
+cases-report 42469 bytes SHA-256 b720ac06061ea0b6ee37b943765f789aacac2355659684c0b32b1cb2dc3ed625
+PASS 17 AI-native broker, scoped owner delegation, actual late receipt, deduplication, audit and replay
+{"attempts":[["query","first-look","ai/investigator","absent"],["query","receipt-ready","ai/investigator","success"]],"audit":"consistent","brokerCrash":"interrupted; owner confirmed","charges":2,"orders":{"codex-order":"paid","other-buyer":"review"},"replay":"match","stock":{"cup":3,"kit":2,"tea":0}}
+public-report-sha256=fcbc2bb8b2642bdc375f0b4d14715de5bc9704e20d9bd44237376da5b3b2fae1

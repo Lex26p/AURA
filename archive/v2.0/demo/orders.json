@@ -1,0 +1,1129 @@
+{
+    "capabilities": {
+        "inventory": {
+            "adapter": "record-db-v1",
+            "limits": {
+                "maxBytes": 4096
+            },
+            "operation": "get",
+            "request": "Key",
+            "result": "Got",
+            "resultEvent": "onAvailability"
+        },
+        "policyFile": {
+            "adapter": "file-v1",
+            "limits": {
+                "maxBytes": 4096
+            },
+            "operation": "read",
+            "request": "Empty",
+            "result": "Document",
+            "resultEvent": "onPolicy"
+        },
+        "seed": {
+            "adapter": "record-db-v1",
+            "limits": {
+                "maxBytes": 4096
+            },
+            "operation": "add",
+            "request": "Item",
+            "result": "Added",
+            "resultEvent": "onAdded"
+        }
+    },
+    "contract": {
+        "cases": [
+            {
+                "name": "last-unit",
+                "steps": [
+                    {
+                        "event": "price",
+                        "expect": {
+                            "id": "A",
+                            "quantity": 1,
+                            "total": 75
+                        },
+                        "input": {
+                            "id": "A",
+                            "quantity": 1,
+                            "unitPrice": 75
+                        },
+                        "state": [
+                            {
+                                "equals": {
+                                    "accepted": {},
+                                    "available": false,
+                                    "declined": {},
+                                    "policy": false,
+                                    "stock": 1
+                                },
+                                "path": []
+                            }
+                        ]
+                    },
+                    {
+                        "event": "price",
+                        "expect": {
+                            "id": "B",
+                            "quantity": 1,
+                            "total": 90
+                        },
+                        "input": {
+                            "id": "B",
+                            "quantity": 1,
+                            "unitPrice": 90
+                        },
+                        "state": [
+                            {
+                                "equals": {
+                                    "accepted": {},
+                                    "available": false,
+                                    "declined": {},
+                                    "policy": false,
+                                    "stock": 1
+                                },
+                                "path": []
+                            }
+                        ]
+                    },
+                    {
+                        "event": "onPolicy",
+                        "expect": true,
+                        "input": {
+                            "operation": "0000000000000000000000000000000000000000000000000000000000000000",
+                            "request": {},
+                            "result": {
+                                "code": "ok",
+                                "content": "OPEN",
+                                "size": 4
+                            },
+                            "status": "success"
+                        },
+                        "state": [
+                            {
+                                "equals": {
+                                    "accepted": {},
+                                    "available": false,
+                                    "declined": {},
+                                    "policy": true,
+                                    "stock": 1
+                                },
+                                "path": []
+                            }
+                        ]
+                    },
+                    {
+                        "event": "onAvailability",
+                        "expect": true,
+                        "input": {
+                            "operation": "0000000000000000000000000000000000000000000000000000000000000000",
+                            "request": {
+                                "key": "SKU-RED"
+                            },
+                            "result": {
+                                "code": "ok",
+                                "key": "SKU-RED",
+                                "value": "available"
+                            },
+                            "status": "success"
+                        },
+                        "state": [
+                            {
+                                "equals": {
+                                    "accepted": {},
+                                    "available": true,
+                                    "declined": {},
+                                    "policy": true,
+                                    "stock": 1
+                                },
+                                "path": []
+                            }
+                        ]
+                    },
+                    {
+                        "event": "reserve",
+                        "expect": true,
+                        "input": {
+                            "id": "A",
+                            "quantity": 1,
+                            "total": 75
+                        },
+                        "state": [
+                            {
+                                "equals": {
+                                    "accepted": {
+                                        "A": 75
+                                    },
+                                    "available": true,
+                                    "declined": {},
+                                    "policy": true,
+                                    "stock": 0
+                                },
+                                "path": []
+                            }
+                        ]
+                    },
+                    {
+                        "event": "reserve",
+                        "expect": false,
+                        "input": {
+                            "id": "B",
+                            "quantity": 1,
+                            "total": 90
+                        },
+                        "state": [
+                            {
+                                "equals": {
+                                    "accepted": {
+                                        "A": 75
+                                    },
+                                    "available": true,
+                                    "declined": {
+                                        "B": 90
+                                    },
+                                    "policy": true,
+                                    "stock": 0
+                                },
+                                "path": []
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "name": "closed-policy",
+                "steps": [
+                    {
+                        "event": "onAvailability",
+                        "expect": true,
+                        "input": {
+                            "operation": "0000000000000000000000000000000000000000000000000000000000000000",
+                            "request": {
+                                "key": "SKU-RED"
+                            },
+                            "result": {
+                                "code": "ok",
+                                "key": "SKU-RED",
+                                "value": "available"
+                            },
+                            "status": "success"
+                        },
+                        "state": [
+                            {
+                                "equals": {
+                                    "accepted": {},
+                                    "available": true,
+                                    "declined": {},
+                                    "policy": false,
+                                    "stock": 1
+                                },
+                                "path": []
+                            }
+                        ]
+                    },
+                    {
+                        "event": "reserve",
+                        "expect": false,
+                        "input": {
+                            "id": "A",
+                            "quantity": 1,
+                            "total": 75
+                        },
+                        "state": [
+                            {
+                                "equals": {
+                                    "accepted": {},
+                                    "available": true,
+                                    "declined": {
+                                        "A": 75
+                                    },
+                                    "policy": false,
+                                    "stock": 1
+                                },
+                                "path": []
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "name": "missing-catalog",
+                "steps": [
+                    {
+                        "event": "onPolicy",
+                        "expect": true,
+                        "input": {
+                            "operation": "0000000000000000000000000000000000000000000000000000000000000000",
+                            "request": {},
+                            "result": {
+                                "code": "ok",
+                                "content": "OPEN",
+                                "size": 4
+                            },
+                            "status": "success"
+                        },
+                        "state": [
+                            {
+                                "equals": {
+                                    "accepted": {},
+                                    "available": false,
+                                    "declined": {},
+                                    "policy": true,
+                                    "stock": 1
+                                },
+                                "path": []
+                            }
+                        ]
+                    },
+                    {
+                        "event": "onAvailability",
+                        "expect": false,
+                        "input": {
+                            "operation": "0000000000000000000000000000000000000000000000000000000000000000",
+                            "request": {
+                                "key": "SKU-RED"
+                            },
+                            "result": {
+                                "code": "not-found",
+                                "key": "",
+                                "value": ""
+                            },
+                            "status": "refused"
+                        },
+                        "state": [
+                            {
+                                "equals": {
+                                    "accepted": {},
+                                    "available": false,
+                                    "declined": {},
+                                    "policy": true,
+                                    "stock": 1
+                                },
+                                "path": []
+                            }
+                        ]
+                    },
+                    {
+                        "event": "reserve",
+                        "expect": false,
+                        "input": {
+                            "id": "B",
+                            "quantity": 1,
+                            "total": 90
+                        },
+                        "state": [
+                            {
+                                "equals": {
+                                    "accepted": {},
+                                    "available": false,
+                                    "declined": {
+                                        "B": 90
+                                    },
+                                    "policy": true,
+                                    "stock": 1
+                                },
+                                "path": []
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "name": "price-and-quantity",
+                "steps": [
+                    {
+                        "event": "price",
+                        "expect": {
+                            "id": "C",
+                            "quantity": 3,
+                            "total": 36
+                        },
+                        "input": {
+                            "id": "C",
+                            "quantity": 3,
+                            "unitPrice": 12
+                        },
+                        "state": [
+                            {
+                                "equals": {
+                                    "accepted": {},
+                                    "available": false,
+                                    "declined": {},
+                                    "policy": false,
+                                    "stock": 1
+                                },
+                                "path": []
+                            }
+                        ]
+                    },
+                    {
+                        "event": "onPolicy",
+                        "expect": true,
+                        "input": {
+                            "operation": "0000000000000000000000000000000000000000000000000000000000000000",
+                            "request": {},
+                            "result": {
+                                "code": "ok",
+                                "content": "OPEN",
+                                "size": 4
+                            },
+                            "status": "success"
+                        }
+                    },
+                    {
+                        "event": "onAvailability",
+                        "expect": true,
+                        "input": {
+                            "operation": "0000000000000000000000000000000000000000000000000000000000000000",
+                            "request": {
+                                "key": "SKU-RED"
+                            },
+                            "result": {
+                                "code": "ok",
+                                "key": "SKU-RED",
+                                "value": "available"
+                            },
+                            "status": "success"
+                        }
+                    },
+                    {
+                        "event": "reserve",
+                        "expect": false,
+                        "input": {
+                            "id": "C",
+                            "quantity": 3,
+                            "total": 36
+                        },
+                        "state": [
+                            {
+                                "equals": {
+                                    "accepted": {},
+                                    "available": true,
+                                    "declined": {
+                                        "C": 36
+                                    },
+                                    "policy": true,
+                                    "stock": 1
+                                },
+                                "path": []
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "properties": []
+    },
+    "events": {
+        "onAdded": {
+            "input": "seedNotice",
+            "next": [
+                "var",
+                "state"
+            ],
+            "out": [
+                "eq",
+                [
+                    "get",
+                    [
+                        "var",
+                        "input"
+                    ],
+                    "status"
+                ],
+                [
+                    "lit",
+                    "Text",
+                    "success"
+                ]
+            ],
+            "result": "Bool"
+        },
+        "onAvailability": {
+            "input": "inventoryNotice",
+            "next": [
+                "with",
+                [
+                    "var",
+                    "state"
+                ],
+                "available",
+                [
+                    "call",
+                    "isInventoryAvailable",
+                    [
+                        "var",
+                        "input"
+                    ]
+                ]
+            ],
+            "out": [
+                "call",
+                "isInventoryAvailable",
+                [
+                    "var",
+                    "input"
+                ]
+            ],
+            "result": "Bool"
+        },
+        "onPolicy": {
+            "input": "policyFileNotice",
+            "next": [
+                "with",
+                [
+                    "var",
+                    "state"
+                ],
+                "policy",
+                [
+                    "call",
+                    "policyIsOpen",
+                    [
+                        "var",
+                        "input"
+                    ]
+                ]
+            ],
+            "out": [
+                "call",
+                "policyIsOpen",
+                [
+                    "var",
+                    "input"
+                ]
+            ],
+            "result": "Bool"
+        },
+        "price": {
+            "input": "Order",
+            "next": [
+                "var",
+                "state"
+            ],
+            "out": [
+                "call",
+                "quoteOrder",
+                [
+                    "var",
+                    "input"
+                ]
+            ],
+            "result": "Quote"
+        },
+        "reserve": {
+            "input": "Quote",
+            "next": [
+                "if",
+                [
+                    "call",
+                    "canReserve",
+                    [
+                        "var",
+                        "state"
+                    ],
+                    [
+                        "var",
+                        "input"
+                    ]
+                ],
+                [
+                    "with",
+                    [
+                        "with",
+                        [
+                            "var",
+                            "state"
+                        ],
+                        "stock",
+                        [
+                            "sub",
+                            [
+                                "get",
+                                [
+                                    "var",
+                                    "state"
+                                ],
+                                "stock"
+                            ],
+                            [
+                                "get",
+                                [
+                                    "var",
+                                    "input"
+                                ],
+                                "quantity"
+                            ]
+                        ]
+                    ],
+                    "accepted",
+                    [
+                        "put",
+                        [
+                            "get",
+                            [
+                                "var",
+                                "state"
+                            ],
+                            "accepted"
+                        ],
+                        [
+                            "get",
+                            [
+                                "var",
+                                "input"
+                            ],
+                            "id"
+                        ],
+                        [
+                            "get",
+                            [
+                                "var",
+                                "input"
+                            ],
+                            "total"
+                        ]
+                    ]
+                ],
+                [
+                    "with",
+                    [
+                        "var",
+                        "state"
+                    ],
+                    "declined",
+                    [
+                        "put",
+                        [
+                            "get",
+                            [
+                                "var",
+                                "state"
+                            ],
+                            "declined"
+                        ],
+                        [
+                            "get",
+                            [
+                                "var",
+                                "input"
+                            ],
+                            "id"
+                        ],
+                        [
+                            "get",
+                            [
+                                "var",
+                                "input"
+                            ],
+                            "total"
+                        ]
+                    ]
+                ]
+            ],
+            "out": [
+                "call",
+                "canReserve",
+                [
+                    "var",
+                    "state"
+                ],
+                [
+                    "var",
+                    "input"
+                ]
+            ],
+            "result": "Bool"
+        }
+    },
+    "format": "AURA20",
+    "functions": {
+        "canReserve": {
+            "body": [
+                "and",
+                [
+                    "and",
+                    [
+                        "and",
+                        [
+                            "get",
+                            [
+                                "var",
+                                "ledger"
+                            ],
+                            "policy"
+                        ],
+                        [
+                            "get",
+                            [
+                                "var",
+                                "ledger"
+                            ],
+                            "available"
+                        ]
+                    ],
+                    [
+                        "lt",
+                        [
+                            "lit",
+                            "Int",
+                            0
+                        ],
+                        [
+                            "get",
+                            [
+                                "var",
+                                "quote"
+                            ],
+                            "quantity"
+                        ]
+                    ]
+                ],
+                [
+                    "le",
+                    [
+                        "get",
+                        [
+                            "var",
+                            "quote"
+                        ],
+                        "quantity"
+                    ],
+                    [
+                        "get",
+                        [
+                            "var",
+                            "ledger"
+                        ],
+                        "stock"
+                    ]
+                ]
+            ],
+            "params": [
+                [
+                    "ledger",
+                    "State"
+                ],
+                [
+                    "quote",
+                    "Quote"
+                ]
+            ],
+            "returns": "Bool"
+        },
+        "isInventoryAvailable": {
+            "body": [
+                "and",
+                [
+                    "and",
+                    [
+                        "and",
+                        [
+                            "and",
+                            [
+                                "eq",
+                                [
+                                    "get",
+                                    [
+                                        "var",
+                                        "notice"
+                                    ],
+                                    "status"
+                                ],
+                                [
+                                    "lit",
+                                    "Text",
+                                    "success"
+                                ]
+                            ],
+                            [
+                                "eq",
+                                [
+                                    "get",
+                                    [
+                                        "get",
+                                        [
+                                            "var",
+                                            "notice"
+                                        ],
+                                        "result"
+                                    ],
+                                    "code"
+                                ],
+                                [
+                                    "lit",
+                                    "Text",
+                                    "ok"
+                                ]
+                            ]
+                        ],
+                        [
+                            "eq",
+                            [
+                                "get",
+                                [
+                                    "get",
+                                    [
+                                        "var",
+                                        "notice"
+                                    ],
+                                    "request"
+                                ],
+                                "key"
+                            ],
+                            [
+                                "lit",
+                                "Text",
+                                "SKU-RED"
+                            ]
+                        ]
+                    ],
+                    [
+                        "eq",
+                        [
+                            "get",
+                            [
+                                "get",
+                                [
+                                    "var",
+                                    "notice"
+                                ],
+                                "result"
+                            ],
+                            "key"
+                        ],
+                        [
+                            "get",
+                            [
+                                "get",
+                                [
+                                    "var",
+                                    "notice"
+                                ],
+                                "request"
+                            ],
+                            "key"
+                        ]
+                    ]
+                ],
+                [
+                    "eq",
+                    [
+                        "get",
+                        [
+                            "get",
+                            [
+                                "var",
+                                "notice"
+                            ],
+                            "result"
+                        ],
+                        "value"
+                    ],
+                    [
+                        "lit",
+                        "Text",
+                        "available"
+                    ]
+                ]
+            ],
+            "params": [
+                [
+                    "notice",
+                    "inventoryNotice"
+                ]
+            ],
+            "returns": "Bool"
+        },
+        "policyIsOpen": {
+            "body": [
+                "and",
+                [
+                    "and",
+                    [
+                        "eq",
+                        [
+                            "get",
+                            [
+                                "var",
+                                "notice"
+                            ],
+                            "status"
+                        ],
+                        [
+                            "lit",
+                            "Text",
+                            "success"
+                        ]
+                    ],
+                    [
+                        "eq",
+                        [
+                            "get",
+                            [
+                                "get",
+                                [
+                                    "var",
+                                    "notice"
+                                ],
+                                "result"
+                            ],
+                            "code"
+                        ],
+                        [
+                            "lit",
+                            "Text",
+                            "ok"
+                        ]
+                    ]
+                ],
+                [
+                    "eq",
+                    [
+                        "get",
+                        [
+                            "get",
+                            [
+                                "var",
+                                "notice"
+                            ],
+                            "result"
+                        ],
+                        "content"
+                    ],
+                    [
+                        "lit",
+                        "Text",
+                        "OPEN"
+                    ]
+                ]
+            ],
+            "params": [
+                [
+                    "notice",
+                    "policyFileNotice"
+                ]
+            ],
+            "returns": "Bool"
+        },
+        "quoteOrder": {
+            "body": [
+                "record",
+                "Quote",
+                {
+                    "id": [
+                        "get",
+                        [
+                            "var",
+                            "order"
+                        ],
+                        "id"
+                    ],
+                    "quantity": [
+                        "get",
+                        [
+                            "var",
+                            "order"
+                        ],
+                        "quantity"
+                    ],
+                    "total": [
+                        "mul",
+                        [
+                            "get",
+                            [
+                                "var",
+                                "order"
+                            ],
+                            "quantity"
+                        ],
+                        [
+                            "get",
+                            [
+                                "var",
+                                "order"
+                            ],
+                            "unitPrice"
+                        ]
+                    ]
+                }
+            ],
+            "params": [
+                [
+                    "order",
+                    "Order"
+                ]
+            ],
+            "returns": "Quote"
+        }
+    },
+    "initial": {
+        "accepted": {},
+        "available": false,
+        "declined": {},
+        "policy": false,
+        "stock": 1
+    },
+    "parallel": {
+        "adapterLimits": {
+            "file-v1": 1,
+            "record-db-v1": 2
+        },
+        "expected": {
+            "state": {
+                "accepted": {
+                    "A": 75
+                },
+                "available": true,
+                "declined": {
+                    "B": 90
+                },
+                "policy": true,
+                "stock": 0
+            }
+        },
+        "pending": 32,
+        "sharedReads": [
+            "inventory"
+        ],
+        "tasks": [
+            {
+                "after": [],
+                "call": "seed",
+                "id": "seedSku",
+                "input": {
+                    "key": "SKU-RED",
+                    "value": "available"
+                }
+            },
+            {
+                "after": [],
+                "call": "seed",
+                "id": "seedNote",
+                "input": {
+                    "key": "NOTE",
+                    "value": "demo"
+                }
+            },
+            {
+                "after": [],
+                "call": "policyFile",
+                "id": "readPolicy",
+                "input": {}
+            },
+            {
+                "after": [
+                    "seedSku",
+                    "seedNote"
+                ],
+                "call": "inventory",
+                "id": "lookupA",
+                "input": {
+                    "key": "SKU-RED"
+                }
+            },
+            {
+                "after": [
+                    "seedSku",
+                    "seedNote"
+                ],
+                "call": "inventory",
+                "id": "lookupB",
+                "input": {
+                    "key": "SKU-RED"
+                }
+            },
+            {
+                "after": [
+                    "lookupA",
+                    "lookupB",
+                    "readPolicy"
+                ],
+                "compute": "price",
+                "id": "quoteA",
+                "input": {
+                    "id": "A",
+                    "quantity": 1,
+                    "unitPrice": 75
+                },
+                "publish": "reserve"
+            },
+            {
+                "after": [
+                    "lookupA",
+                    "lookupB",
+                    "readPolicy"
+                ],
+                "compute": "price",
+                "id": "quoteB",
+                "input": {
+                    "id": "B",
+                    "quantity": 1,
+                    "unitPrice": 90
+                },
+                "publish": "reserve"
+            }
+        ],
+        "workers": 4
+    },
+    "stateType": "State",
+    "types": {
+        "Added": {
+            "code": "Text",
+            "key": "Text"
+        },
+        "Document": {
+            "code": "Text",
+            "content": "Text",
+            "size": "Int"
+        },
+        "Empty": {},
+        "Got": {
+            "code": "Text",
+            "key": "Text",
+            "value": "Text"
+        },
+        "Item": {
+            "key": "Text",
+            "value": "Text"
+        },
+        "Key": {
+            "key": "Text"
+        },
+        "Order": {
+            "id": "Text",
+            "quantity": "Int",
+            "unitPrice": "Int"
+        },
+        "Quote": {
+            "id": "Text",
+            "quantity": "Int",
+            "total": "Int"
+        },
+        "State": {
+            "accepted": "Map:Int",
+            "available": "Bool",
+            "declined": "Map:Int",
+            "policy": "Bool",
+            "stock": "Int"
+        },
+        "inventoryNotice": {
+            "operation": "Text",
+            "request": "Key",
+            "result": "Got",
+            "status": "Text"
+        },
+        "policyFileNotice": {
+            "operation": "Text",
+            "request": "Empty",
+            "result": "Document",
+            "status": "Text"
+        },
+        "seedNotice": {
+            "operation": "Text",
+            "request": "Item",
+            "result": "Added",
+            "status": "Text"
+        }
+    }
+}

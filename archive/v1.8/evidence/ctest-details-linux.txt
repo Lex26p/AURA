@@ -1,0 +1,248 @@
+Start testing: Nov 19 17:38 MSK
+----------------------------------------------------------
+2/9 Testing: operators
+2/9 Test: operators
+Command: "/home/sansa/.cache/aura-v18.FEQwDWtf/aura_operators_tests"
+Directory: /home/sansa/.cache/aura-v18.FEQwDWtf
+"operators" start time: Nov 19 17:38 MSK
+Output:
+----------------------------------------------------------
+44 V1.8 operator checks passed
+<end of output>
+Test time =   0.66 sec
+----------------------------------------------------------
+Test Passed.
+"operators" end time: Nov 19 17:38 MSK
+"operators" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/9 Testing: validation
+3/9 Test: validation
+Command: "/usr/bin/python3" "/mnt/c/Projects/AURA/v1.8/tests/validation.py" "/home/sansa/.cache/aura-v18.FEQwDWtf/aura"
+Directory: /home/sansa/.cache/aura-v18.FEQwDWtf
+"validation" start time: Nov 19 17:38 MSK
+Output:
+----------------------------------------------------------
+PASS Predicate precedes bound, negative bound is a domain error; rollback holds
+PASS Insufficient local bound produces a resource outcome and preserves state
+PASS Unexpected resource refusal produces a counterexample
+PASS Unknown limit type
+PASS Predicate must be Bool
+PASS Accumulator type invariant
+PASS Initializer is outside binder
+PASS Limit is outside binder
+PASS Both lazy disjunction operands checked
+PASS Quotient operand type
+PASS Remainder operand type
+PASS Fallback branch checked even on success
+PASS Invalid recover code 'resource-limit'
+PASS Invalid recover code 'iteration-limit'
+PASS Invalid recover code 'input-type'
+PASS Invalid recover code 'reject:'
+PASS Invalid recover code 'reject:a\x00b'
+PASS Malformed iterate
+PASS No arbitrary contract error strings
+PASS Type-correct wrong body is rejected by owner examples
+PASS Exact domain recovery leaves a resource refusal visible
+PASS Handled divide-by-zero and lazy fallback
+PASS Unmatched error remains a domain failure
+PASS Unexecuted nested loop in unused function is still checked
+PASS Global budget wins before a huge local bound
+Passed 25 V1.8 validation checks.
+<end of output>
+Test time =   0.51 sec
+----------------------------------------------------------
+Test Passed.
+"validation" end time: Nov 19 17:38 MSK
+"validation" time elapsed: 00:00:00
+----------------------------------------------------------
+
+7/9 Testing: adapter_protocol
+7/9 Test: adapter_protocol
+Command: "/usr/bin/python3" "/mnt/c/Projects/AURA/v1.8/tests/adapter_protocol.py" "/home/sansa/.cache/aura-v18.FEQwDWtf/aura"
+Directory: /home/sansa/.cache/aura-v18.FEQwDWtf
+"adapter_protocol" start time: Nov 19 17:38 MSK
+Output:
+----------------------------------------------------------
+created owner grant configuration
+PASS two nonces, client and server proofs, authenticated result and parameter conflict
+PASS native manual uncertainty blocks dispatch and resolves only by authenticated query
+PASS echoed ledger identity without its key receives no application payload
+PASS exact case, directory and multiply-linked object refusals, available special-file fixtures
+<end of output>
+Test time =   1.20 sec
+----------------------------------------------------------
+Test Passed.
+"adapter_protocol" end time: Nov 19 17:38 MSK
+"adapter_protocol" time elapsed: 00:00:01
+----------------------------------------------------------
+
+6/9 Testing: authority
+6/9 Test: authority
+Command: "/usr/bin/python3" "/mnt/c/Projects/AURA/v1.8/tests/authority.py" "/home/sansa/.cache/aura-v18.FEQwDWtf/aura"
+Directory: /home/sansa/.cache/aura-v18.FEQwDWtf
+"authority" start time: Nov 19 17:38 MSK
+Output:
+----------------------------------------------------------
+PASS empty permissions, undeclared capability, scope denial, atomic batches and reserved callback
+PASS regrant does not restore dispatch authority on old obligations
+PASS revoke closes interrupted dispatch locally, records unknown and releases unrelated inputs
+PASS replay of completed and uncertain file operations after revocation and root deletion
+PASS same-content R2 does not inherit R1 grant; AI can inspect scope but cannot issue authority
+<end of output>
+Test time =   0.40 sec
+----------------------------------------------------------
+Test Passed.
+"authority" end time: Nov 19 17:38 MSK
+"authority" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/9 Testing: development
+4/9 Test: development
+Command: "/usr/bin/python3" "/mnt/c/Projects/AURA/v1.8/tests/development.py" "/home/sansa/.cache/aura-v18.FEQwDWtf/aura"
+Directory: /home/sansa/.cache/aura-v18.FEQwDWtf
+"development" start time: Nov 19 17:38 MSK
+Output:
+----------------------------------------------------------
+PASS guide, empty baseline, direct nested dependencies and literal list
+PASS invalid MARK, exact trace length range, DRAFT and admission guard
+PASS malformed DEFINE retains READY; signature edit preserves body, invalidates verdict and permits repair
+PASS first output and state differences, preserved READY hash and owner admission
+<end of output>
+Test time =   0.47 sec
+----------------------------------------------------------
+Test Passed.
+"development" end time: Nov 19 17:38 MSK
+"development" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/9 Testing: capabilities
+5/9 Test: capabilities
+Command: "/usr/bin/python3" "/mnt/c/Projects/AURA/v1.8/tests/capabilities.py" "/home/sansa/.cache/aura-v18.FEQwDWtf/aura"
+Directory: /home/sansa/.cache/aura-v18.FEQwDWtf
+"capabilities" start time: Nov 19 17:38 MSK
+Output:
+----------------------------------------------------------
+PASS two descriptors, three operations, nominal aliases, fixed and selected capabilities
+PASS reject descriptor adapter=custom
+PASS reject descriptor operation=write
+PASS reject descriptor operation=charge
+PASS reject descriptor limits={'maxBytes': 0}
+PASS reject descriptor limits={'maxBytes': 65537}
+PASS reject descriptor limits={'maxBytes': True}
+PASS reject descriptor limits={'maxBytes': 8, 'path': '/'}
+PASS reject descriptor resultEvent=absent
+PASS reject descriptor resultEvent=sizeDone
+PASS nominal result required
+PASS nominal request required
+PASS reject extra authority channel in File
+PASS reject extra authority channel in Data
+PASS reject extra authority channel in cashDone
+PASS cannot emit using undeclared alias
+PASS invalid event choices []
+PASS invalid event choices ['ghost']
+PASS invalid event choices ['size']
+PASS invalid event choices ['browse', 'browse']
+PASS same record bound to another operation is observable
+PASS contract must specify selected operation
+PASS oracle cannot name unauthorized alternative
+PASS empty intent must omit its operation
+PASS missing emission observed
+PASS pure event may emit nothing
+PASS all intention branches checked
+PASS reserved callback is a non-authoring event
+PASS invalid portable name '../x'
+PASS invalid portable name 'hello/world'
+PASS invalid portable name 'a\\b'
+PASS invalid portable name 'C:ledger'
+PASS invalid portable name 'foo.'
+PASS invalid portable name '.'
+PASS invalid portable name 'CON.txt'
+PASS invalid portable name 'nUL'
+PASS invalid portable name 'LPT2.log'
+PASS invalid portable name '.prefix'
+PASS invalid portable name ''
+PASS invalid portable name 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'
+PASS valid portable name 'report-1.txt'
+PASS valid portable name '_'
+PASS valid portable name 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+PASS payment cap rejects 0
+PASS payment cap rejects 10
+PASS reject inconsistent callback 2 success ok
+PASS reject inconsistent callback 2 success ok
+PASS reject inconsistent callback 2 refused denied
+PASS reject inconsistent callback 2 unknown ok
+PASS reject inconsistent callback 4 success ok
+PASS reject inconsistent callback 3 refused declined
+PASS reject inconsistent callback 3 success ok
+PASS reject inconsistent callback 3 unknown unknown
+PASS reject inconsistent callback 3 other unknown
+Passed 54 V1.8 capability checks.
+<end of output>
+Test time =   0.26 sec
+----------------------------------------------------------
+Test Passed.
+"capabilities" end time: Nov 19 17:38 MSK
+"capabilities" time elapsed: 00:00:00
+----------------------------------------------------------
+
+1/9 Testing: engine
+1/9 Test: engine
+Command: "/home/sansa/.cache/aura-v18.FEQwDWtf/aura_engine_tests"
+Directory: /home/sansa/.cache/aura-v18.FEQwDWtf
+"engine" start time: Nov 19 17:38 MSK
+Output:
+----------------------------------------------------------
+48 low-level checks passed
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"engine" end time: Nov 19 17:38 MSK
+"engine" time elapsed: 00:00:00
+----------------------------------------------------------
+
+9/9 Testing: ai_replay
+9/9 Test: ai_replay
+Command: "/usr/bin/python3" "/mnt/c/Projects/AURA/v1.8/tests/ai_replay.py" "/home/sansa/.cache/aura-v18.FEQwDWtf/aura"
+Directory: /home/sansa/.cache/aura-v18.FEQwDWtf
+"ai_replay" start time: Nov 19 17:38 MSK
+Output:
+----------------------------------------------------------
+PASS 12 replayed 23 author calls, exact checked candidate 424a7f7f65eff5d1611d2f5da3791918a1063205ec56162d454f20c922a1c40b
+<end of output>
+Test time =   0.32 sec
+----------------------------------------------------------
+Test Passed.
+"ai_replay" end time: Nov 19 17:38 MSK
+"ai_replay" time elapsed: 00:00:00
+----------------------------------------------------------
+
+8/9 Testing: acceptance
+8/9 Test: acceptance
+Command: "/usr/bin/python3" "/mnt/c/Projects/AURA/v1.8/tests/acceptance.py" "/home/sansa/.cache/aura-v18.FEQwDWtf/aura"
+Directory: /home/sansa/.cache/aura-v18.FEQwDWtf
+"acceptance" start time: Nov 19 17:38 MSK
+Output:
+----------------------------------------------------------
+PASS 03 undeclared adapter rejected
+PASS 04 declaration alone does not grant access
+PASS 01 two adapter types, three separately granted operations
+PASS 02 read, stat and charge share intent/dispatch/observation and update one application
+PASS 10 lost reply after debit, authenticated reconciliation, one debit
+PASS 06 exact allowlist, file read and bounded metadata
+PASS 07 outside path and unlisted leaf rejected
+PASS 08 missing file, invalid UTF-8 and size violations are explicit recorded results
+PASS 05 revocation and regrant do not revive prepared work
+PASS binding pins resist key and directory substitution
+PASS 09 replay after removing both file roots and key, revoking all grants and stopping provider
+logical-bytes=25389 sha256=5dd99be91d2cb172f7676fed362285588bff6b41ea14b937a0c60da7a463bf5f
+<end of output>
+Test time =   3.01 sec
+----------------------------------------------------------
+Test Passed.
+"acceptance" end time: Nov 19 17:38 MSK
+"acceptance" time elapsed: 00:00:03
+----------------------------------------------------------
+
+End testing: Nov 19 17:38 MSK

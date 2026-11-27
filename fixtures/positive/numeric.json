@@ -1,0 +1,223 @@
+{
+ "project": {
+  "id": "numbers",
+  "schema": 1,
+  "profile": "Core0",
+  "modules": "Mod/1",
+  "cj1": 1,
+  "operations": 1,
+  "numeric": 1,
+  "codecs": 1,
+  "platform": "linux-x64/1",
+  "entry": {
+   "module": "number",
+   "def": "checked"
+  },
+  "ports": []
+ },
+ "modules": [
+  {
+   "id": "number",
+   "imports": [],
+   "exports": [
+    {
+     "id": "checked",
+     "view": "public",
+     "target": "checked"
+    },
+    {
+     "id": "unpack",
+     "view": "public",
+     "target": "unpack"
+    }
+   ],
+   "definitions": [
+    {
+     "id": "checked",
+     "name": "checked",
+     "kind": "function",
+     "visibility": "public",
+     "body": {
+      "contract": {
+       "parameters": [
+        {
+         "id": "p",
+         "type": "U32"
+        }
+       ],
+       "result": {
+        "result": "U32.Overflow"
+       },
+       "effects": [],
+       "regions": [],
+       "requires": [],
+       "ensures": []
+      },
+      "entry": "entry",
+      "blocks": [
+       {
+        "id": "entry",
+        "parameters": [],
+        "operations": [
+         {
+          "id": "x",
+          "op": "u32.mul.checked",
+          "version": 1,
+          "args": [
+           {
+            "param": "p"
+           },
+           {
+            "u32": 65536
+           }
+          ]
+         }
+        ],
+        "terminator": {
+         "id": "ret",
+         "op": "return",
+         "version": 1,
+         "args": [
+          {
+           "node": "x",
+           "slot": 0
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    {
+     "id": "unpack",
+     "name": "unpack",
+     "kind": "function",
+     "visibility": "public",
+     "body": {
+      "contract": {
+       "parameters": [
+        {
+         "id": "p",
+         "type": {
+          "result": "U8.Overflow"
+         }
+        }
+       ],
+       "result": "U8",
+       "effects": [],
+       "regions": [],
+       "requires": [],
+       "ensures": []
+      },
+      "entry": "entry",
+      "blocks": [
+       {
+        "id": "entry",
+        "parameters": [],
+        "operations": [],
+        "terminator": {
+         "id": "split",
+         "op": "matchResult",
+         "version": 1,
+         "args": [
+          {
+           "param": "p"
+          },
+          [
+           {
+            "tag": "Ok",
+            "edge": {
+             "target": "good",
+             "args": []
+            }
+           },
+           {
+            "tag": "Overflow",
+            "edge": {
+             "target": "bad",
+             "args": []
+            }
+           }
+          ]
+         ]
+        }
+       },
+       {
+        "id": "good",
+        "parameters": [
+         {
+          "id": "x",
+          "type": "U8"
+         }
+        ],
+        "operations": [],
+        "terminator": {
+         "id": "rg",
+         "op": "return",
+         "version": 1,
+         "args": [
+          {
+           "block": "good",
+           "param": "x"
+          }
+         ]
+        }
+       },
+       {
+        "id": "bad",
+        "parameters": [],
+        "operations": [],
+        "terminator": {
+         "id": "rb",
+         "op": "return",
+         "version": 1,
+         "args": [
+          {
+           "u8": 0
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "snapshot": {
+  "project": "sha256:f6592ff066db77247583eb8202c7abff0115de7d591afd3bfb438a204c6f32e4",
+  "records": [
+   {
+    "id": "number",
+    "hash": "sha256:88fb415aefa4ccab6173b537270476e99b95db3e1ee6f5bb9c9a0b519a904f3b"
+   }
+  ],
+  "identities": [
+   {
+    "module": "number",
+    "def": "checked",
+    "birth": "initial",
+    "live": true
+   },
+   {
+    "module": "number",
+    "def": "unpack",
+    "birth": "initial",
+    "live": true
+   },
+   {
+    "module": "number",
+    "birth": "initial",
+    "live": true
+   }
+  ],
+  "locks": []
+ },
+ "revision": {
+  "project": "numbers",
+  "root": "sha256:194afb4851e42dcfd39d279dd6b7dad931188aae95675d7f0f88b96a116e97cd",
+  "parents": [],
+  "changeID": "initial"
+ },
+ "revisionID": "sha256:9855e5cbd57990d585e2e6f0262e32ad194b7aef6e7371dca2d89a338be84868"
+}

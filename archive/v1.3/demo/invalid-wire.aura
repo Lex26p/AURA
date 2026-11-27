@@ -1,0 +1,95 @@
+AURA-APP 1
+ROOT warehouse-orders-1
+ROLE warehouse Warehouse
+ROLE orders Orders
+ROLE stock stock
+RESOURCE stock Warehouse 0 2
+COMP Warehouse fresh stock
+STATE Warehouse fresh
+STATE Warehouse granted
+STATE Warehouse denied
+INPUT Warehouse supply stock.supply2
+INPUT Warehouse ask stock.request1
+OUTPUT Warehouse grant stock.issued1
+OUTPUT Warehouse deny stock.refused
+COMP Orders new -
+STATE Orders new
+STATE Orders pending
+STATE Orders done
+STATE Orders failed
+INPUT Orders order order.create
+INPUT Orders grant stock.issued1
+INPUT Orders deny stock.refused
+OUTPUT Orders ask stock.request1
+WIRE Orders ask Warehouse ask
+WIRE Warehouse grant Orders deny
+WIRE Warehouse deny Orders deny
+IN supply Warehouse supply
+IN order Orders order
+SHOWSTATE order Orders
+SHOWRESOURCE stock stock
+S Warehouse supply fresh 0 fresh 1 -
+C Warehouse supply fresh 0 fresh 1 -
+C Warehouse supply fresh 0 fresh 2 -
+C Warehouse ask fresh 0 denied 0 deny
+S Warehouse ask fresh 0 denied 0 deny
+S Warehouse supply fresh 1 fresh 2 -
+C Warehouse supply fresh 1 fresh 2 -
+C Warehouse ask fresh 1 denied 1 deny
+C Warehouse ask fresh 1 granted 0 grant
+S Warehouse ask fresh 1 granted 0 grant
+S Warehouse supply fresh 2 fresh 2 -
+C Warehouse supply fresh 2 fresh 2 -
+C Warehouse ask fresh 2 denied 2 deny
+C Warehouse ask fresh 2 granted 1 grant
+S Warehouse ask fresh 2 granted 1 grant
+S Warehouse supply granted 0 granted 1 -
+C Warehouse supply granted 0 granted 1 -
+C Warehouse supply granted 0 granted 2 -
+C Warehouse ask granted 0 granted 0 grant
+S Warehouse ask granted 0 granted 0 grant
+S Warehouse supply granted 1 granted 2 -
+C Warehouse supply granted 1 granted 2 -
+C Warehouse ask granted 1 granted 1 grant
+S Warehouse ask granted 1 granted 1 grant
+S Warehouse supply granted 2 granted 2 -
+C Warehouse supply granted 2 granted 2 -
+C Warehouse ask granted 2 granted 2 grant
+S Warehouse ask granted 2 granted 2 grant
+S Warehouse supply denied 0 denied 1 -
+C Warehouse supply denied 0 denied 1 -
+C Warehouse supply denied 0 denied 2 -
+C Warehouse ask denied 0 denied 0 deny
+S Warehouse ask denied 0 denied 0 deny
+S Warehouse supply denied 1 denied 2 -
+C Warehouse supply denied 1 denied 2 -
+C Warehouse ask denied 1 denied 1 deny
+S Warehouse ask denied 1 denied 1 deny
+S Warehouse supply denied 2 denied 2 -
+C Warehouse supply denied 2 denied 2 -
+C Warehouse ask denied 2 denied 2 deny
+S Warehouse ask denied 2 denied 2 deny
+C Orders order new 0 pending 0 ask
+S Orders order new 0 pending 0 ask
+C Orders grant new 0 new 0 -
+S Orders grant new 0 new 0 -
+C Orders deny new 0 new 0 -
+S Orders deny new 0 new 0 -
+C Orders order pending 0 pending 0 -
+S Orders order pending 0 pending 0 -
+C Orders grant pending 0 done 0 -
+S Orders grant pending 0 done 0 -
+C Orders deny pending 0 failed 0 -
+S Orders deny pending 0 failed 0 -
+C Orders order done 0 done 0 -
+S Orders order done 0 done 0 -
+C Orders grant done 0 done 0 -
+S Orders grant done 0 done 0 -
+C Orders deny done 0 done 0 -
+S Orders deny done 0 done 0 -
+C Orders order failed 0 failed 0 -
+S Orders order failed 0 failed 0 -
+C Orders grant failed 0 failed 0 -
+S Orders grant failed 0 failed 0 -
+C Orders deny failed 0 failed 0 -
+S Orders deny failed 0 failed 0 -

@@ -1,0 +1,74 @@
+{
+ "version": 1,
+ "id": "linux-x64/1",
+ "target": {
+  "distribution": "Ubuntu",
+  "version": "26.04",
+  "architecture": "x86_64",
+  "abi": "System V AMD64",
+  "elfClass": 64,
+  "endian": "little"
+ },
+ "tools": {
+  "python": "3.14.4",
+  "assembler": "GNU as 2.46",
+  "linker": "GNU ld 2.46",
+  "role": "temporary B0 tools"
+ },
+ "scalar": {
+  "Unit": {
+   "size": 0,
+   "align": 1
+  },
+  "Bool": {
+   "size": 1,
+   "align": 1,
+   "valid": [
+    0,
+    1
+   ]
+  },
+  "U8": {
+   "size": 1,
+   "align": 1
+  },
+  "U32": {
+   "size": 4,
+   "align": 4
+  },
+  "Ref": {
+   "size": 8,
+   "align": 8
+  }
+ },
+ "args": [
+  "RDI",
+  "RSI",
+  "RDX",
+  "RCX",
+  "R8",
+  "R9"
+ ],
+ "returns": "Unit has no payload; U8/Bool zero-extended EAX; U32 in EAX; no Ref return in Core0; registered codecs for Result",
+ "preserve": [
+  "RBX",
+  "RBP",
+  "R12",
+  "R13",
+  "R14",
+  "R15",
+  "RSP"
+ ],
+ "stack": "RSP % 16 == 0 immediately before call; callee entry RSP%16=8; no red zone in B0",
+ "aggregate": "ordered fields: align_up(start,field.align); round final size to max alignment (empty=1); padding outside value. Array stride sizeof(T). Enum ordinal U32 in declaration order.",
+ "physical": "aggregate parameter via typed pointer; aggregate/out8 return first hidden RDI slot; remaining arguments shift. Unit contributes no register. Extra integer/address arguments occupy 8-byte stack slots in declaration order at entry RSP+8,+16,...; precall alignment padding after last stack argument.",
+ "limits": {
+  "maxFrameBytes": 1048576,
+  "maxStackPathBytes": 8388608,
+  "maxObjectBytes": 4294967295
+ },
+ "objects": "ELFCLASS64/ELFDATA2LSB/EM_X86_64, ET_REL to static ET_EXEC; _start, no PT_INTERP, no executable stack",
+ "syscall": "Linux x86-64 syscall uses RAX=number, args RDI RSI RDX R10 R8 R9; RCX/R11 clobbered; separate from AURA calls",
+ "qualification": "W0 checks environment and data codecs. Native qualification W4-W7.",
+ "entry": "hosted _start calls main() → U8, forwards 0..255 as process status. Laboratory vertical snapshot has separate driver entry app.sample."
+}

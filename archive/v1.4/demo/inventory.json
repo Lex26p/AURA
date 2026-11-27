@@ -1,0 +1,8 @@
+[
+  {"event":"create","input":{"id":"test/green","name":"Green tea","category":"grocery","price":18}},
+  {"event":"receive","input":{"id":"test/green","qty":13}},
+  {"event":"issue","input":{"id":"test/green","qty":5}},
+  {"event":"edit","input":{"id":"test/green","name":"Green tea XL","category":"grocery","price":23}},
+  {"event":"find","input":"grocery"},
+  {"event":"total","input":0}
+]

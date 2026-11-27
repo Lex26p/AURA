@@ -1,0 +1,37 @@
+{
+  "status": "Accepted",
+  "programSHA256": "sha256:97373212d1c09ece8eb4adaa9f5b1cc9815b10f56f6476817888d8ec84ab9373",
+  "executionDirectoryFiles": [
+    "app"
+  ],
+  "environment": {},
+  "good": {
+    "exit": 43,
+    "stdoutHex": "4f0055004200",
+    "stderrHex": ""
+  },
+  "closedStdout": {
+    "exit": 74,
+    "stdoutHex": "",
+    "stderrHex": ""
+  },
+  "w4WithoutSecondDecoder": {
+    "status": "Unknown",
+    "severity": "error",
+    "reason": "independent LLVM x86 decoder missing",
+    "diagnostic": {
+      "version": 1,
+      "stage": "validation",
+      "revision": null,
+      "module": null,
+      "definition": null,
+      "node": null,
+      "field": "/decoder",
+      "route": [],
+      "code": "InvalidEvidence",
+      "rule": "independent LLVM x86 decoder missing",
+      "expected": null,
+      "actual": null
+    }
+  }
+}

@@ -1,0 +1,5 @@
+PASS 03 04 05 06 absent and mismatched amount, payment ID, adapter, order and attempt retained the original reservation
+PASS 01 02 13 14 successful and refused late receipts, one payment and one release
+PASS 07 08 09 signed denial, evidence and loss retain the external fact; altered, wrong-key and stale decisions refused
+PASS 10 11 12 15 open evidence survives two rotations, new orders and native restart; old case closes using original receipt
+cases-report 42469 bytes SHA-256 e89e77041d13dbeaa84af9c7ae9549b337bdacb3346039e1d87931e12f991053

@@ -1,0 +1,2 @@
+Ubuntu clang version 21.1.8 (6ubuntu1)
+44 V1.6 operator checks passed

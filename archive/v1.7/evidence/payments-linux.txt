@@ -1,0 +1,13 @@
+PASS 01 success and order state
+PASS 02 definitive refusal
+PASS 03 lost request before execution
+PASS 04 committed debit and lost response
+PASS 05 same-key retry and terminal duplicate
+PASS 06 changed parameters rejected
+PASS 07 process exit after durable intent, before dispatch
+PASS 08 native process killed after provider commit, before receiving reply
+PASS 09 recover unknown using read-only query
+PASS 10 replay online/offline, provider counters unchanged (idempotent)
+PASS manual policy, read-only recovery and ambiguous absence
+PASS 10 replay online/offline, provider counters unchanged (manual)
+logical-sha256=9549ece186e3bbce7cf31532d8fb8c11cb57bb63ec2bf3d1edaa047b1aa0c7a4

@@ -1,0 +1,77 @@
+{
+  "format": "AURA14",
+  "types": {
+    "Ledger": {
+      "processed": "Int"
+    }
+  },
+  "stateType": "Ledger",
+  "initial": {
+    "processed": 0
+  },
+  "functions": {},
+  "events": {
+    "score": {
+      "input": "List:Int",
+      "result": "Int"
+    }
+  },
+  "contract": {
+    "cases": [
+      {
+        "name": "positive-squares",
+        "steps": [
+          {
+            "event": "score",
+            "input": [
+              -3,
+              0,
+              2,
+              5
+            ],
+            "expect": 29,
+            "state": [
+              {
+                "path": [
+                  "processed"
+                ],
+                "equals": 1
+              }
+            ]
+          },
+          {
+            "event": "score",
+            "input": [],
+            "expect": 0,
+            "state": [
+              {
+                "path": [
+                  "processed"
+                ],
+                "equals": 2
+              }
+            ]
+          },
+          {
+            "event": "score",
+            "input": [
+              -4,
+              5,
+              5
+            ],
+            "expect": 50,
+            "state": [
+              {
+                "path": [
+                  "processed"
+                ],
+                "equals": 3
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "properties": []
+  }
+}

@@ -1,0 +1,23 @@
+Test project C:/Users/pereverworkki/AppData/Local/Temp/aura-v17-BWHk097W
+    Start 3: payment_service
+    Start 5: development
+    Start 7: journal_integrity
+1/9 Test #5: development ......................   Passed    3.00 sec
+    Start 6: capabilities
+2/9 Test #7: journal_integrity ................   Passed    3.13 sec
+    Start 1: engine
+3/9 Test #1: engine ...........................   Passed    0.48 sec
+    Start 2: operators
+4/9 Test #6: capabilities .....................   Passed    1.48 sec
+    Start 4: validation
+5/9 Test #2: operators ........................   Passed    1.69 sec
+    Start 8: payments
+6/9 Test #3: payment_service ..................   Passed    5.60 sec
+    Start 9: ai_replay
+7/9 Test #4: validation .......................   Passed    1.26 sec
+8/9 Test #9: ai_replay ........................   Passed    1.97 sec
+9/9 Test #8: payments .........................   Passed   16.13 sec
+
+100% tests passed, 0 tests failed out of 9
+
+Total Test time (real) =  21.52 sec

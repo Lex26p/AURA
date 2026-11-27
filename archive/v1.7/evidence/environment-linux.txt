@@ -1,0 +1,29 @@
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+NAME="Ubuntu"
+VERSION_ID="26.04"
+VERSION="26.04.1 LTS (Resolute Raccoon)"
+VERSION_CODENAME=resolute
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=resolute
+LOGO=ubuntu-logo
+Linux 6.18.40.1-microsoft-standard-WSL2 x86_64 GNU/Linux
+gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+cmake version 4.2.3
+1.13.2
+Python 3.14.4
+bin/linux/aura: ELF 64-bit LSB pie executable, x86-64, version 1 (GNU/Linux), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=a08714123510f43e50e0f0b6f3cd3897ee490fa5, for GNU/Linux 3.2.0, not stripped
+	linux-vdso.so.1 (0x00007ddbdc3ec000)
+	libcrypto.so.3 => /usr/lib/x86_64-linux-gnu/libcrypto.so.3 (0x00007ddbdbc00000)
+	libstdc++.so.6 => /usr/lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007ddbdb800000)
+	libgcc_s.so.1 => /usr/lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007ddbdc30b000)
+	libc.so.6 => /usr/lib/x86_64-linux-gnu/libc.so.6 (0x00007ddbdb400000)
+	libz.so.1 => /usr/lib/x86_64-linux-gnu/libz.so.1 (0x00007ddbdc2ed000)
+	libzstd.so.1 => /usr/lib/x86_64-linux-gnu/libzstd.so.1 (0x00007ddbdc228000)
+	libm.so.6 => /usr/lib/x86_64-linux-gnu/libm.so.6 (0x00007ddbdbada000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007ddbdc3ee000)
+62b1c4aeab88718ad14f9c6767b139ea39b4231334b5120b273c6eed435765ae  bin/linux/aura

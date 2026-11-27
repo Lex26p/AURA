@@ -1,0 +1,616 @@
+[main] init <fixtures>\warehouse.aurm <v1>\fixtures\warehouse-c1.aurc | exit=0
+accepted revision=R1
+valid states=3 edges=9 profile=1 model=9151ae090d07f2b8b80735d62ed7c9c2fe1e0d8980a3acca213fef8fef58bea7 contract=76f291171d8263ab793c0ee687ba50409cd1af856b583e5f497c600a10879e35
+[main] task fill R1 <v1>\fixtures\warehouse-c2.aurc 1 2 | exit=0
+task=fill base=R1 contract=df137bf1ece8d0a264a6d8c64d3f6f78cbd142c37bcd8e9fccee5a465471eec2
+[main] brief fill | exit=0
+AURA V1 development request
+Task fill base R1 profile=1 source-model=9151ae090d07f2b8b80735d62ed7c9c2fe1e0d8980a3acca213fef8fef58bea7
+Allowed key q=1 event=2
+Base model rows S(q,e,o,next):
+Q=0,1,2 E=0,1,2 O=0,1,2 initial=0
+model-format=2 boundary=81c95770537c75ee0455acd67e49096820feccb3b6ef6fd95d041021908cc203
+Q 0 key=warehouse.stock.empty description="Склад пуст. Остаток — 0 единиц товара при вместимости 2 единицы."
+Q 1 key=warehouse.stock.one description="На складе 1 единица товара из 2 возможных."
+Q 2 key=warehouse.stock.full description="Склад заполнен. Остаток — 2 единицы товара."
+E 0 key=warehouse.restock.one description="Поступление: принять на склад одну единицу товара при наличии места."
+E 1 key=warehouse.withdraw.one description="Заявка на выдачу одной единицы товара со склада."
+E 2 key=warehouse.withdraw.two description="Заявка на выдачу двух единиц товара со склада."
+O 0 key=warehouse.processed.zero description="Фактически принято или выдано 0 единиц товара по текущей операции."
+O 1 key=warehouse.processed.one description="Фактически принята или выдана 1 единица товара по текущей операции."
+O 2 key=warehouse.processed.two description="Фактически приняты или выданы 2 единицы товара по текущей операции."
+S 0 0 1 1
+S 0 1 0 0
+S 0 2 0 0
+S 1 0 1 2
+S 1 1 1 0
+S 1 2 0 1
+S 2 0 0 2
+S 2 1 1 1
+S 2 2 2 0
+Owner-approved target contract C(q,e,o,next):
+allowed-initial=0
+C 0 0 1 1
+C 0 1 0 0
+C 0 2 0 0
+C 1 0 1 2
+C 1 1 1 0
+C 1 2 1 0
+C 2 0 0 2
+C 2 1 1 1
+C 2 2 2 0
+Return only the updated strategy proposal relative to the base.
+AURA-PATCH 2
+task fill base R1 boundary 81c95770537c75ee0455acd67e49096820feccb3b6ef6fd95d041021908cc203
+replace <q> <e> <old-o> <old-next> <new-o> <new-next>
+[main] inspect R1 | exit=0
+profile=1 revision=R1 parent=- initial=0
+Q=0,1,2 E=0,1,2 O=0,1,2 initial=0
+model-format=2 boundary=81c95770537c75ee0455acd67e49096820feccb3b6ef6fd95d041021908cc203
+Q 0 key=warehouse.stock.empty description="Склад пуст. Остаток — 0 единиц товара при вместимости 2 единицы."
+Q 1 key=warehouse.stock.one description="На складе 1 единица товара из 2 возможных."
+Q 2 key=warehouse.stock.full description="Склад заполнен. Остаток — 2 единицы товара."
+E 0 key=warehouse.restock.one description="Поступление: принять на склад одну единицу товара при наличии места."
+E 1 key=warehouse.withdraw.one description="Заявка на выдачу одной единицы товара со склада."
+E 2 key=warehouse.withdraw.two description="Заявка на выдачу двух единиц товара со склада."
+O 0 key=warehouse.processed.zero description="Фактически принято или выдано 0 единиц товара по текущей операции."
+O 1 key=warehouse.processed.one description="Фактически принята или выдана 1 единица товара по текущей операции."
+O 2 key=warehouse.processed.two description="Фактически приняты или выданы 2 единицы товара по текущей операции."
+S 0 0 1 1
+S 0 1 0 0
+S 0 2 0 0
+S 1 0 1 2
+S 1 1 1 0
+S 1 2 0 1
+S 2 0 0 2
+S 2 1 1 1
+S 2 2 2 0
+allowed-initial=0
+C 0 0 1 1
+C 0 1 0 0
+C 0 2 0 0
+C 1 0 1 2
+C 1 1 1 0
+C 1 2 0 1
+C 1 2 1 0
+C 2 0 0 2
+C 2 1 1 1
+C 2 2 2 0
+valid states=3 edges=9 profile=1 model=9151ae090d07f2b8b80735d62ed7c9c2fe1e0d8980a3acca213fef8fef58bea7 contract=76f291171d8263ab793c0ee687ba50409cd1af856b583e5f497c600a10879e35 revision=R1
+[main] verify <work>\missing-field.aurm <v1>\fixtures\warehouse-c1.aurc | exit=1
+error: truncated boundary field
+[main] verify <work>\bad-utf8.aurm <v1>\fixtures\warehouse-c1.aurc | exit=1
+error: invalid UTF-8 in boundary description
+[main] verify <work>\duplicate-key.aurm <v1>\fixtures\warehouse-c1.aurc | exit=1
+error: duplicate boundary key in domain
+[main] verify <work>\bad-key.aurm <v1>\fixtures\warehouse-c1.aurc | exit=1
+error: invalid boundary key
+[main] verify <work>\empty-meaning.aurm <v1>\fixtures\warehouse-c1.aurc | exit=1
+error: boundary description must contain 1..512 bytes
+[main] verify <work>\trailing.aurm <v1>\fixtures\warehouse-c1.aurc | exit=1
+error: trailing V1 data
+[main] propose old <work>\old.patch | exit=1
+error: proposal version does not match base model format
+[main] propose wrong-boundary <work>\wrong-boundary.patch | exit=1
+error: proposal boundary digest mismatch
+[main] propose try-contract <work>\try-contract.patch | exit=1
+error: unexpected proposal field
+[main] propose try-boundary <work>\try-boundary.patch | exit=1
+error: unexpected proposal field
+[main] propose bad <work>\bad.patch | exit=0
+candidate=bad
+[main] check bad | exit=2
+invalid states=2 edges=6 profile=1 model=eef305925d72b936ab1a7f63afab1cc4dc9d5f8ad7416db874cd499fedd5e535 contract=df137bf1ece8d0a264a6d8c64d3f6f78cbd142c37bcd8e9fccee5a465471eec2 witness=0,2 q=1 event=2 output=2 state=0 reason=transition outside contract candidate=bad task=fill base=R1
+[main] admit bad Incorrect | exit=1
+error: candidate violates target contract: invalid states=2 edges=6 profile=1 model=eef305925d72b936ab1a7f63afab1cc4dc9d5f8ad7416db874cd499fedd5e535 contract=df137bf1ece8d0a264a6d8c64d3f6f78cbd142c37bcd8e9fccee5a465471eec2 witness=0,2 q=1 event=2 output=2 state=0 reason=transition outside contract candidate=bad task=fill base=R1
+[main] challenge bad | exit=0
+AURA V1 development request
+Task fill base R1 profile=1 source-model=9151ae090d07f2b8b80735d62ed7c9c2fe1e0d8980a3acca213fef8fef58bea7
+Allowed key q=1 event=2
+Base model rows S(q,e,o,next):
+Q=0,1,2 E=0,1,2 O=0,1,2 initial=0
+model-format=2 boundary=81c95770537c75ee0455acd67e49096820feccb3b6ef6fd95d041021908cc203
+Q 0 key=warehouse.stock.empty description="Склад пуст. Остаток — 0 единиц товара при вместимости 2 единицы."
+Q 1 key=warehouse.stock.one description="На складе 1 единица товара из 2 возможных."
+Q 2 key=warehouse.stock.full description="Склад заполнен. Остаток — 2 единицы товара."
+E 0 key=warehouse.restock.one description="Поступление: принять на склад одну единицу товара при наличии места."
+E 1 key=warehouse.withdraw.one description="Заявка на выдачу одной единицы товара со склада."
+E 2 key=warehouse.withdraw.two description="Заявка на выдачу двух единиц товара со склада."
+O 0 key=warehouse.processed.zero description="Фактически принято или выдано 0 единиц товара по текущей операции."
+O 1 key=warehouse.processed.one description="Фактически принята или выдана 1 единица товара по текущей операции."
+O 2 key=warehouse.processed.two description="Фактически приняты или выданы 2 единицы товара по текущей операции."
+S 0 0 1 1
+S 0 1 0 0
+S 0 2 0 0
+S 1 0 1 2
+S 1 1 1 0
+S 1 2 0 1
+S 2 0 0 2
+S 2 1 1 1
+S 2 2 2 0
+Owner-approved target contract C(q,e,o,next):
+allowed-initial=0
+C 0 0 1 1
+C 0 1 0 0
+C 0 2 0 0
+C 1 0 1 2
+C 1 1 1 0
+C 1 2 1 0
+C 2 0 0 2
+C 2 1 1 1
+C 2 2 2 0
+Rejected candidate and shortest witness:
+invalid states=2 edges=6 profile=1 model=eef305925d72b936ab1a7f63afab1cc4dc9d5f8ad7416db874cd499fedd5e535 contract=df137bf1ece8d0a264a6d8c64d3f6f78cbd142c37bcd8e9fccee5a465471eec2 witness=0,2 q=1 event=2 output=2 state=0 reason=transition outside contract candidate=bad task=fill base=R1
+Return only the updated strategy proposal relative to the base.
+AURA-PATCH 2
+task fill base R1 boundary 81c95770537c75ee0455acd67e49096820feccb3b6ef6fd95d041021908cc203
+replace <q> <e> <old-o> <old-next> <new-o> <new-next>
+[main] propose good C:\Projects\AURA\v1.1\evidence\semantics\ai-response.txt | exit=0
+candidate=good
+[main] check good | exit=0
+valid states=3 edges=9 profile=1 model=4184910757d9a1de76c1e8eac592afec34fa50090fa57952571b54367d48d5b7 contract=df137bf1ece8d0a264a6d8c64d3f6f78cbd142c37bcd8e9fccee5a465471eec2 candidate=good task=fill base=R1
+[main] admit good R2 | exit=0
+accepted revision=R2 parent=R1
+valid states=3 edges=9 profile=1 model=4184910757d9a1de76c1e8eac592afec34fa50090fa57952571b54367d48d5b7 contract=df137bf1ece8d0a264a6d8c64d3f6f78cbd142c37bcd8e9fccee5a465471eec2 candidate=good task=fill base=R1
+[main] inspect R2 | exit=0
+profile=1 revision=R2 parent=R1 initial=0
+Q=0,1,2 E=0,1,2 O=0,1,2 initial=0
+model-format=2 boundary=81c95770537c75ee0455acd67e49096820feccb3b6ef6fd95d041021908cc203
+Q 0 key=warehouse.stock.empty description="Склад пуст. Остаток — 0 единиц товара при вместимости 2 единицы."
+Q 1 key=warehouse.stock.one description="На складе 1 единица товара из 2 возможных."
+Q 2 key=warehouse.stock.full description="Склад заполнен. Остаток — 2 единицы товара."
+E 0 key=warehouse.restock.one description="Поступление: принять на склад одну единицу товара при наличии места."
+E 1 key=warehouse.withdraw.one description="Заявка на выдачу одной единицы товара со склада."
+E 2 key=warehouse.withdraw.two description="Заявка на выдачу двух единиц товара со склада."
+O 0 key=warehouse.processed.zero description="Фактически принято или выдано 0 единиц товара по текущей операции."
+O 1 key=warehouse.processed.one description="Фактически принята или выдана 1 единица товара по текущей операции."
+O 2 key=warehouse.processed.two description="Фактически приняты или выданы 2 единицы товара по текущей операции."
+S 0 0 1 1
+S 0 1 0 0
+S 0 2 0 0
+S 1 0 1 2
+S 1 1 1 0
+S 1 2 1 0
+S 2 0 0 2
+S 2 1 1 1
+S 2 2 2 0
+allowed-initial=0
+C 0 0 1 1
+C 0 1 0 0
+C 0 2 0 0
+C 1 0 1 2
+C 1 1 1 0
+C 1 2 1 0
+C 2 0 0 2
+C 2 1 1 1
+C 2 2 2 0
+valid states=3 edges=9 profile=1 model=4184910757d9a1de76c1e8eac592afec34fa50090fa57952571b54367d48d5b7 contract=df137bf1ece8d0a264a6d8c64d3f6f78cbd142c37bcd8e9fccee5a465471eec2 candidate=good task=fill base=R1 revision=R2
+[main] inspect R1 | exit=0
+profile=1 revision=R1 parent=- initial=0
+Q=0,1,2 E=0,1,2 O=0,1,2 initial=0
+model-format=2 boundary=81c95770537c75ee0455acd67e49096820feccb3b6ef6fd95d041021908cc203
+Q 0 key=warehouse.stock.empty description="Склад пуст. Остаток — 0 единиц товара при вместимости 2 единицы."
+Q 1 key=warehouse.stock.one description="На складе 1 единица товара из 2 возможных."
+Q 2 key=warehouse.stock.full description="Склад заполнен. Остаток — 2 единицы товара."
+E 0 key=warehouse.restock.one description="Поступление: принять на склад одну единицу товара при наличии места."
+E 1 key=warehouse.withdraw.one description="Заявка на выдачу одной единицы товара со склада."
+E 2 key=warehouse.withdraw.two description="Заявка на выдачу двух единиц товара со склада."
+O 0 key=warehouse.processed.zero description="Фактически принято или выдано 0 единиц товара по текущей операции."
+O 1 key=warehouse.processed.one description="Фактически принята или выдана 1 единица товара по текущей операции."
+O 2 key=warehouse.processed.two description="Фактически приняты или выданы 2 единицы товара по текущей операции."
+S 0 0 1 1
+S 0 1 0 0
+S 0 2 0 0
+S 1 0 1 2
+S 1 1 1 0
+S 1 2 0 1
+S 2 0 0 2
+S 2 1 1 1
+S 2 2 2 0
+allowed-initial=0
+C 0 0 1 1
+C 0 1 0 0
+C 0 2 0 0
+C 1 0 1 2
+C 1 1 1 0
+C 1 2 0 1
+C 1 2 1 0
+C 2 0 0 2
+C 2 1 1 1
+C 2 2 2 0
+valid states=3 edges=9 profile=1 model=9151ae090d07f2b8b80735d62ed7c9c2fe1e0d8980a3acca213fef8fef58bea7 contract=76f291171d8263ab793c0ee687ba50409cd1af856b583e5f497c600a10879e35 revision=R1
+[main] start old R1 | exit=0
+started run=old revision=R1
+[main] step old R1 1 0 | exit=0
+position=1 event=0 output=1 state=1
+[main] step old R1 2 2 | exit=0
+position=2 event=2 output=0 state=1
+[main] step old R1 3 0 | exit=0
+position=3 event=0 output=1 state=2
+[main] step old R1 4 0 | exit=0
+position=4 event=0 output=0 state=2
+[main] step old R1 5 2 | exit=0
+position=5 event=2 output=2 state=0
+[main] step old R1 6 1 | exit=0
+position=6 event=1 output=0 state=0
+[main] start new R2 | exit=0
+started run=new revision=R2
+[main] step new R2 1 0 | exit=0
+position=1 event=0 output=1 state=1
+[main] step new R2 2 2 | exit=0
+position=2 event=2 output=1 state=0
+[main] step new R2 3 0 | exit=0
+position=3 event=0 output=1 state=1
+[main] step new R2 4 0 | exit=0
+position=4 event=0 output=1 state=2
+[main] step new R2 5 2 | exit=0
+position=5 event=2 output=2 state=0
+[main] step new R2 6 1 | exit=0
+position=6 event=1 output=0 state=0
+[main] replay old | exit=0
+match count=6 revision=R1 profile=1
+[main] replay new | exit=0
+match count=6 revision=R2 profile=1
+[main] compare R1 R2 <v1>\fixtures\inputs.txt | exit=0
+comparison=declared-boundary
+position=1 left=1,1 right=1,1 different=0
+position=2 left=0,1 right=1,0 different=1
+position=3 left=1,2 right=1,1 different=1
+position=4 left=0,2 right=1,2 different=1
+position=5 left=2,0 right=2,0 different=0
+position=6 left=0,0 right=0,0 different=0
+differences=3 first=2 final=0,0
+[variant-state] init <fixtures>\warehouse.aurm <v1>\fixtures\warehouse-c1.aurc | exit=0
+accepted revision=R1
+valid states=3 edges=9 profile=1 model=9151ae090d07f2b8b80735d62ed7c9c2fe1e0d8980a3acca213fef8fef58bea7 contract=76f291171d8263ab793c0ee687ba50409cd1af856b583e5f497c600a10879e35
+[variant-state] boundary-review R1 Renamed <fixtures>\changed-state.aurm <v1>\fixtures\warehouse-c1.aurc | exit=0
+AURA boundary review 1
+base=R1
+old-format=2 old-boundary=81c95770537c75ee0455acd67e49096820feccb3b6ef6fd95d041021908cc203 old-model=9151ae090d07f2b8b80735d62ed7c9c2fe1e0d8980a3acca213fef8fef58bea7 old-contract=76f291171d8263ab793c0ee687ba50409cd1af856b583e5f497c600a10879e35
+new-format=2 new-boundary=7c928b1852e1c54784f35b645d3fce249875c48809a42151ceaed998d7fe5c6c new-model=72ebaf391d4902b9262434b323bd13dc62d8413b8b3f5d42a89d7d24338f1435 new-contract=76f291171d8263ab793c0ee687ba50409cd1af856b583e5f497c600a10879e35
+Q 1 old: key=warehouse.stock.one description="На складе 1 единица товара из 2 возможных."
+Q 1 new: key=warehouse.stock.one description="На складе одна коробка из десяти единиц товара."
+contract-tuples=unchanged
+target=Renamed
+valid states=3 edges=9 profile=1 model=72ebaf391d4902b9262434b323bd13dc62d8413b8b3f5d42a89d7d24338f1435 contract=76f291171d8263ab793c0ee687ba50409cd1af856b583e5f497c600a10879e35
+approval=30beea0583d74de76ca8e58d87de5e4ab8c08a459a7a972d4248ac70a696d1b6
+[variant-state] boundary-approve R1 Renamed <fixtures>\changed-state.aurm <v1>\fixtures\warehouse-c1.aurc 0000000000000000000000000000000000000000000000000000000000000000 | exit=1
+error: approval does not match reviewed change
+[variant-state] boundary-approve R1 Renamed <fixtures>\changed-input.aurm <v1>\fixtures\warehouse-c1.aurc 30beea0583d74de76ca8e58d87de5e4ab8c08a459a7a972d4248ac70a696d1b6 | exit=1
+error: approval does not match reviewed change
+[variant-state] boundary-approve R1 DifferentName <fixtures>\changed-state.aurm <v1>\fixtures\warehouse-c1.aurc 30beea0583d74de76ca8e58d87de5e4ab8c08a459a7a972d4248ac70a696d1b6 | exit=1
+error: approval does not match reviewed change
+[variant-state] boundary-approve R1 Renamed <fixtures>\changed-state.aurm <v1>\fixtures\warehouse-c2.aurc 30beea0583d74de76ca8e58d87de5e4ab8c08a459a7a972d4248ac70a696d1b6 | exit=1
+error: approval does not match reviewed change
+[variant-state] boundary-approve R1 Renamed <fixtures>\changed-state.aurm <v1>\fixtures\warehouse-c1.aurc 30beea0583d74de76ca8e58d87de5e4ab8c08a459a7a972d4248ac70a696d1b6 | exit=0
+accepted revision=Renamed parent=R1 approval=30beea0583d74de76ca8e58d87de5e4ab8c08a459a7a972d4248ac70a696d1b6
+valid states=3 edges=9 profile=1 model=72ebaf391d4902b9262434b323bd13dc62d8413b8b3f5d42a89d7d24338f1435 contract=76f291171d8263ab793c0ee687ba50409cd1af856b583e5f497c600a10879e35
+[variant-state] inspect Renamed | exit=0
+profile=1 revision=Renamed parent=R1 initial=0
+Q=0,1,2 E=0,1,2 O=0,1,2 initial=0
+model-format=2 boundary=7c928b1852e1c54784f35b645d3fce249875c48809a42151ceaed998d7fe5c6c
+Q 0 key=warehouse.stock.empty description="Склад пуст. Остаток — 0 единиц товара при вместимости 2 единицы."
+Q 1 key=warehouse.stock.one description="На складе одна коробка из десяти единиц товара."
+Q 2 key=warehouse.stock.full description="Склад заполнен. Остаток — 2 единицы товара."
+E 0 key=warehouse.restock.one description="Поступление: принять на склад одну единицу товара при наличии места."
+E 1 key=warehouse.withdraw.one description="Заявка на выдачу одной единицы товара со склада."
+E 2 key=warehouse.withdraw.two description="Заявка на выдачу двух единиц товара со склада."
+O 0 key=warehouse.processed.zero description="Фактически принято или выдано 0 единиц товара по текущей операции."
+O 1 key=warehouse.processed.one description="Фактически принята или выдана 1 единица товара по текущей операции."
+O 2 key=warehouse.processed.two description="Фактически приняты или выданы 2 единицы товара по текущей операции."
+S 0 0 1 1
+S 0 1 0 0
+S 0 2 0 0
+S 1 0 1 2
+S 1 1 1 0
+S 1 2 0 1
+S 2 0 0 2
+S 2 1 1 1
+S 2 2 2 0
+allowed-initial=0
+C 0 0 1 1
+C 0 1 0 0
+C 0 2 0 0
+C 1 0 1 2
+C 1 1 1 0
+C 1 2 0 1
+C 1 2 1 0
+C 2 0 0 2
+C 2 1 1 1
+C 2 2 2 0
+valid states=3 edges=9 profile=1 model=72ebaf391d4902b9262434b323bd13dc62d8413b8b3f5d42a89d7d24338f1435 contract=76f291171d8263ab793c0ee687ba50409cd1af856b583e5f497c600a10879e35 revision=Renamed
+approval=30beea0583d74de76ca8e58d87de5e4ab8c08a459a7a972d4248ac70a696d1b6
+AURA boundary review 1
+base=R1
+old-format=2 old-boundary=81c95770537c75ee0455acd67e49096820feccb3b6ef6fd95d041021908cc203 old-model=9151ae090d07f2b8b80735d62ed7c9c2fe1e0d8980a3acca213fef8fef58bea7 old-contract=76f291171d8263ab793c0ee687ba50409cd1af856b583e5f497c600a10879e35
+new-format=2 new-boundary=7c928b1852e1c54784f35b645d3fce249875c48809a42151ceaed998d7fe5c6c new-model=72ebaf391d4902b9262434b323bd13dc62d8413b8b3f5d42a89d7d24338f1435 new-contract=76f291171d8263ab793c0ee687ba50409cd1af856b583e5f497c600a10879e35
+Q 1 old: key=warehouse.stock.one description="На складе 1 единица товара из 2 возможных."
+Q 1 new: key=warehouse.stock.one description="На складе одна коробка из десяти единиц товара."
+contract-tuples=unchanged
+target=Renamed
+[variant-state] compare R1 Renamed <v1>\fixtures\inputs.txt | exit=1
+error: incompatible boundary semantics
+[variant-state] compare Renamed Renamed <v1>\fixtures\inputs.txt | exit=0
+comparison=declared-boundary
+position=1 left=1,1 right=1,1 different=0
+position=2 left=0,1 right=0,1 different=0
+position=3 left=1,2 right=1,2 different=0
+position=4 left=0,2 right=0,2 different=0
+position=5 left=2,0 right=2,0 different=0
+position=6 left=0,0 right=0,0 different=0
+differences=0 first=0 final=0,0
+[variant-state] boundary-approve R1 Renamed <fixtures>\changed-state.aurm <v1>\fixtures\warehouse-c1.aurc 30beea0583d74de76ca8e58d87de5e4ab8c08a459a7a972d4248ac70a696d1b6 | exit=1
+error: stale base
+[variant-state] head | exit=0
+head=Renamed
+[variant-input] init <fixtures>\warehouse.aurm <v1>\fixtures\warehouse-c1.aurc | exit=0
+accepted revision=R1
+valid states=3 edges=9 profile=1 model=9151ae090d07f2b8b80735d62ed7c9c2fe1e0d8980a3acca213fef8fef58bea7 contract=76f291171d8263ab793c0ee687ba50409cd1af856b583e5f497c600a10879e35
+[variant-input] boundary-review R1 Renamed <fixtures>\changed-input.aurm <v1>\fixtures\warehouse-c1.aurc | exit=0
+AURA boundary review 1
+base=R1
+old-format=2 old-boundary=81c95770537c75ee0455acd67e49096820feccb3b6ef6fd95d041021908cc203 old-model=9151ae090d07f2b8b80735d62ed7c9c2fe1e0d8980a3acca213fef8fef58bea7 old-contract=76f291171d8263ab793c0ee687ba50409cd1af856b583e5f497c600a10879e35
+new-format=2 new-boundary=138d9ccc326853fae04e6a8ecf564ea24b87a616c3e525c270c3e9fb8e9c1acf new-model=7e4fc245583565441c1bf0214d1829547f014af576ed486e4aa32602181f5aec new-contract=76f291171d8263ab793c0ee687ba50409cd1af856b583e5f497c600a10879e35
+E 2 old: key=warehouse.withdraw.two description="Заявка на выдачу двух единиц товара со склада."
+E 2 new: key=warehouse.withdraw.two description="Заявка на списание двух единиц бракованного товара."
+contract-tuples=unchanged
+target=Renamed
+valid states=3 edges=9 profile=1 model=7e4fc245583565441c1bf0214d1829547f014af576ed486e4aa32602181f5aec contract=76f291171d8263ab793c0ee687ba50409cd1af856b583e5f497c600a10879e35
+approval=bb4973d1158650f49800eaf694d058c2e3ebcff43f689b2858c3e018f065b405
+[variant-input] boundary-approve R1 Renamed <fixtures>\changed-input.aurm <v1>\fixtures\warehouse-c1.aurc 0000000000000000000000000000000000000000000000000000000000000000 | exit=1
+error: approval does not match reviewed change
+[variant-input] boundary-approve R1 Renamed <fixtures>\changed-state.aurm <v1>\fixtures\warehouse-c1.aurc bb4973d1158650f49800eaf694d058c2e3ebcff43f689b2858c3e018f065b405 | exit=1
+error: approval does not match reviewed change
+[variant-input] boundary-approve R1 DifferentName <fixtures>\changed-input.aurm <v1>\fixtures\warehouse-c1.aurc bb4973d1158650f49800eaf694d058c2e3ebcff43f689b2858c3e018f065b405 | exit=1
+error: approval does not match reviewed change
+[variant-input] boundary-approve R1 Renamed <fixtures>\changed-input.aurm <v1>\fixtures\warehouse-c2.aurc bb4973d1158650f49800eaf694d058c2e3ebcff43f689b2858c3e018f065b405 | exit=1
+error: approval does not match reviewed change
+[variant-input] boundary-approve R1 Renamed <fixtures>\changed-input.aurm <v1>\fixtures\warehouse-c1.aurc bb4973d1158650f49800eaf694d058c2e3ebcff43f689b2858c3e018f065b405 | exit=0
+accepted revision=Renamed parent=R1 approval=bb4973d1158650f49800eaf694d058c2e3ebcff43f689b2858c3e018f065b405
+valid states=3 edges=9 profile=1 model=7e4fc245583565441c1bf0214d1829547f014af576ed486e4aa32602181f5aec contract=76f291171d8263ab793c0ee687ba50409cd1af856b583e5f497c600a10879e35
+[variant-input] inspect Renamed | exit=0
+profile=1 revision=Renamed parent=R1 initial=0
+Q=0,1,2 E=0,1,2 O=0,1,2 initial=0
+model-format=2 boundary=138d9ccc326853fae04e6a8ecf564ea24b87a616c3e525c270c3e9fb8e9c1acf
+Q 0 key=warehouse.stock.empty description="Склад пуст. Остаток — 0 единиц товара при вместимости 2 единицы."
+Q 1 key=warehouse.stock.one description="На складе 1 единица товара из 2 возможных."
+Q 2 key=warehouse.stock.full description="Склад заполнен. Остаток — 2 единицы товара."
+E 0 key=warehouse.restock.one description="Поступление: принять на склад одну единицу товара при наличии места."
+E 1 key=warehouse.withdraw.one description="Заявка на выдачу одной единицы товара со склада."
+E 2 key=warehouse.withdraw.two description="Заявка на списание двух единиц бракованного товара."
+O 0 key=warehouse.processed.zero description="Фактически принято или выдано 0 единиц товара по текущей операции."
+O 1 key=warehouse.processed.one description="Фактически принята или выдана 1 единица товара по текущей операции."
+O 2 key=warehouse.processed.two description="Фактически приняты или выданы 2 единицы товара по текущей операции."
+S 0 0 1 1
+S 0 1 0 0
+S 0 2 0 0
+S 1 0 1 2
+S 1 1 1 0
+S 1 2 0 1
+S 2 0 0 2
+S 2 1 1 1
+S 2 2 2 0
+allowed-initial=0
+C 0 0 1 1
+C 0 1 0 0
+C 0 2 0 0
+C 1 0 1 2
+C 1 1 1 0
+C 1 2 0 1
+C 1 2 1 0
+C 2 0 0 2
+C 2 1 1 1
+C 2 2 2 0
+valid states=3 edges=9 profile=1 model=7e4fc245583565441c1bf0214d1829547f014af576ed486e4aa32602181f5aec contract=76f291171d8263ab793c0ee687ba50409cd1af856b583e5f497c600a10879e35 revision=Renamed
+approval=bb4973d1158650f49800eaf694d058c2e3ebcff43f689b2858c3e018f065b405
+AURA boundary review 1
+base=R1
+old-format=2 old-boundary=81c95770537c75ee0455acd67e49096820feccb3b6ef6fd95d041021908cc203 old-model=9151ae090d07f2b8b80735d62ed7c9c2fe1e0d8980a3acca213fef8fef58bea7 old-contract=76f291171d8263ab793c0ee687ba50409cd1af856b583e5f497c600a10879e35
+new-format=2 new-boundary=138d9ccc326853fae04e6a8ecf564ea24b87a616c3e525c270c3e9fb8e9c1acf new-model=7e4fc245583565441c1bf0214d1829547f014af576ed486e4aa32602181f5aec new-contract=76f291171d8263ab793c0ee687ba50409cd1af856b583e5f497c600a10879e35
+E 2 old: key=warehouse.withdraw.two description="Заявка на выдачу двух единиц товара со склада."
+E 2 new: key=warehouse.withdraw.two description="Заявка на списание двух единиц бракованного товара."
+contract-tuples=unchanged
+target=Renamed
+[variant-input] compare R1 Renamed <v1>\fixtures\inputs.txt | exit=1
+error: incompatible boundary semantics
+[variant-input] compare Renamed Renamed <v1>\fixtures\inputs.txt | exit=0
+comparison=declared-boundary
+position=1 left=1,1 right=1,1 different=0
+position=2 left=0,1 right=0,1 different=0
+position=3 left=1,2 right=1,2 different=0
+position=4 left=0,2 right=0,2 different=0
+position=5 left=2,0 right=2,0 different=0
+position=6 left=0,0 right=0,0 different=0
+differences=0 first=0 final=0,0
+[variant-input] boundary-approve R1 Renamed <fixtures>\changed-input.aurm <v1>\fixtures\warehouse-c1.aurc bb4973d1158650f49800eaf694d058c2e3ebcff43f689b2858c3e018f065b405 | exit=1
+error: stale base
+[variant-input] head | exit=0
+head=Renamed
+[variant-result] init <fixtures>\warehouse.aurm <v1>\fixtures\warehouse-c1.aurc | exit=0
+accepted revision=R1
+valid states=3 edges=9 profile=1 model=9151ae090d07f2b8b80735d62ed7c9c2fe1e0d8980a3acca213fef8fef58bea7 contract=76f291171d8263ab793c0ee687ba50409cd1af856b583e5f497c600a10879e35
+[variant-result] boundary-review R1 Renamed <fixtures>\changed-result.aurm <v1>\fixtures\warehouse-c1.aurc | exit=0
+AURA boundary review 1
+base=R1
+old-format=2 old-boundary=81c95770537c75ee0455acd67e49096820feccb3b6ef6fd95d041021908cc203 old-model=9151ae090d07f2b8b80735d62ed7c9c2fe1e0d8980a3acca213fef8fef58bea7 old-contract=76f291171d8263ab793c0ee687ba50409cd1af856b583e5f497c600a10879e35
+new-format=2 new-boundary=1e5eeb368f31684f53523a5605d4d27ac5b18f25e057b9e209ea594bbd8583d9 new-model=ecb219005f25fa2063f2c6f609a5525425a1384815d0bcb826b98cf2f0f24a79 new-contract=76f291171d8263ab793c0ee687ba50409cd1af856b583e5f497c600a10879e35
+O 1 old: key=warehouse.processed.one description="Фактически принята или выдана 1 единица товара по текущей операции."
+O 1 new: key=warehouse.processed.one description="Одна единица товара зарезервирована до следующей операции."
+contract-tuples=unchanged
+target=Renamed
+valid states=3 edges=9 profile=1 model=ecb219005f25fa2063f2c6f609a5525425a1384815d0bcb826b98cf2f0f24a79 contract=76f291171d8263ab793c0ee687ba50409cd1af856b583e5f497c600a10879e35
+approval=1aadd87a3213aa4016a1013ea2dc24d71c236c9080330b4d8f37add7dc2f1d21
+[variant-result] boundary-approve R1 Renamed <fixtures>\changed-result.aurm <v1>\fixtures\warehouse-c1.aurc 0000000000000000000000000000000000000000000000000000000000000000 | exit=1
+error: approval does not match reviewed change
+[variant-result] boundary-approve R1 Renamed <fixtures>\changed-state.aurm <v1>\fixtures\warehouse-c1.aurc 1aadd87a3213aa4016a1013ea2dc24d71c236c9080330b4d8f37add7dc2f1d21 | exit=1
+error: approval does not match reviewed change
+[variant-result] boundary-approve R1 DifferentName <fixtures>\changed-result.aurm <v1>\fixtures\warehouse-c1.aurc 1aadd87a3213aa4016a1013ea2dc24d71c236c9080330b4d8f37add7dc2f1d21 | exit=1
+error: approval does not match reviewed change
+[variant-result] boundary-approve R1 Renamed <fixtures>\changed-result.aurm <v1>\fixtures\warehouse-c2.aurc 1aadd87a3213aa4016a1013ea2dc24d71c236c9080330b4d8f37add7dc2f1d21 | exit=1
+error: approval does not match reviewed change
+[variant-result] boundary-approve R1 Renamed <fixtures>\changed-result.aurm <v1>\fixtures\warehouse-c1.aurc 1aadd87a3213aa4016a1013ea2dc24d71c236c9080330b4d8f37add7dc2f1d21 | exit=0
+accepted revision=Renamed parent=R1 approval=1aadd87a3213aa4016a1013ea2dc24d71c236c9080330b4d8f37add7dc2f1d21
+valid states=3 edges=9 profile=1 model=ecb219005f25fa2063f2c6f609a5525425a1384815d0bcb826b98cf2f0f24a79 contract=76f291171d8263ab793c0ee687ba50409cd1af856b583e5f497c600a10879e35
+[variant-result] inspect Renamed | exit=0
+profile=1 revision=Renamed parent=R1 initial=0
+Q=0,1,2 E=0,1,2 O=0,1,2 initial=0
+model-format=2 boundary=1e5eeb368f31684f53523a5605d4d27ac5b18f25e057b9e209ea594bbd8583d9
+Q 0 key=warehouse.stock.empty description="Склад пуст. Остаток — 0 единиц товара при вместимости 2 единицы."
+Q 1 key=warehouse.stock.one description="На складе 1 единица товара из 2 возможных."
+Q 2 key=warehouse.stock.full description="Склад заполнен. Остаток — 2 единицы товара."
+E 0 key=warehouse.restock.one description="Поступление: принять на склад одну единицу товара при наличии места."
+E 1 key=warehouse.withdraw.one description="Заявка на выдачу одной единицы товара со склада."
+E 2 key=warehouse.withdraw.two description="Заявка на выдачу двух единиц товара со склада."
+O 0 key=warehouse.processed.zero description="Фактически принято или выдано 0 единиц товара по текущей операции."
+O 1 key=warehouse.processed.one description="Одна единица товара зарезервирована до следующей операции."
+O 2 key=warehouse.processed.two description="Фактически приняты или выданы 2 единицы товара по текущей операции."
+S 0 0 1 1
+S 0 1 0 0
+S 0 2 0 0
+S 1 0 1 2
+S 1 1 1 0
+S 1 2 0 1
+S 2 0 0 2
+S 2 1 1 1
+S 2 2 2 0
+allowed-initial=0
+C 0 0 1 1
+C 0 1 0 0
+C 0 2 0 0
+C 1 0 1 2
+C 1 1 1 0
+C 1 2 0 1
+C 1 2 1 0
+C 2 0 0 2
+C 2 1 1 1
+C 2 2 2 0
+valid states=3 edges=9 profile=1 model=ecb219005f25fa2063f2c6f609a5525425a1384815d0bcb826b98cf2f0f24a79 contract=76f291171d8263ab793c0ee687ba50409cd1af856b583e5f497c600a10879e35 revision=Renamed
+approval=1aadd87a3213aa4016a1013ea2dc24d71c236c9080330b4d8f37add7dc2f1d21
+AURA boundary review 1
+base=R1
+old-format=2 old-boundary=81c95770537c75ee0455acd67e49096820feccb3b6ef6fd95d041021908cc203 old-model=9151ae090d07f2b8b80735d62ed7c9c2fe1e0d8980a3acca213fef8fef58bea7 old-contract=76f291171d8263ab793c0ee687ba50409cd1af856b583e5f497c600a10879e35
+new-format=2 new-boundary=1e5eeb368f31684f53523a5605d4d27ac5b18f25e057b9e209ea594bbd8583d9 new-model=ecb219005f25fa2063f2c6f609a5525425a1384815d0bcb826b98cf2f0f24a79 new-contract=76f291171d8263ab793c0ee687ba50409cd1af856b583e5f497c600a10879e35
+O 1 old: key=warehouse.processed.one description="Фактически принята или выдана 1 единица товара по текущей операции."
+O 1 new: key=warehouse.processed.one description="Одна единица товара зарезервирована до следующей операции."
+contract-tuples=unchanged
+target=Renamed
+[variant-result] compare R1 Renamed <v1>\fixtures\inputs.txt | exit=1
+error: incompatible boundary semantics
+[variant-result] compare Renamed Renamed <v1>\fixtures\inputs.txt | exit=0
+comparison=declared-boundary
+position=1 left=1,1 right=1,1 different=0
+position=2 left=0,1 right=0,1 different=0
+position=3 left=1,2 right=1,2 different=0
+position=4 left=0,2 right=0,2 different=0
+position=5 left=2,0 right=2,0 different=0
+position=6 left=0,0 right=0,0 different=0
+differences=0 first=0 final=0,0
+[variant-result] boundary-approve R1 Renamed <fixtures>\changed-result.aurm <v1>\fixtures\warehouse-c1.aurc 1aadd87a3213aa4016a1013ea2dc24d71c236c9080330b4d8f37add7dc2f1d21 | exit=1
+error: stale base
+[variant-result] head | exit=0
+head=Renamed
+[same-ids-other-boundary] init <fixtures>\changed-result.aurm <v1>\fixtures\warehouse-c1.aurc | exit=0
+accepted revision=R1
+valid states=3 edges=9 profile=1 model=ecb219005f25fa2063f2c6f609a5525425a1384815d0bcb826b98cf2f0f24a79 contract=76f291171d8263ab793c0ee687ba50409cd1af856b583e5f497c600a10879e35
+[same-ids-other-boundary] task fill R1 <v1>\fixtures\warehouse-c2.aurc 1 2 | exit=0
+task=fill base=R1 contract=df137bf1ece8d0a264a6d8c64d3f6f78cbd142c37bcd8e9fccee5a465471eec2
+[same-ids-other-boundary] propose foreign-proposal C:\Projects\AURA\v1.1\evidence\semantics\ai-response.txt | exit=1
+error: proposal boundary digest mismatch
+[same-ids-other-boundary] head | exit=0
+head=R1
+[owner-gate] init <fixtures>\warehouse.aurm <v1>\fixtures\warehouse-c1.aurc | exit=0
+accepted revision=R1
+valid states=3 edges=9 profile=1 model=9151ae090d07f2b8b80735d62ed7c9c2fe1e0d8980a3acca213fef8fef58bea7 contract=76f291171d8263ab793c0ee687ba50409cd1af856b583e5f497c600a10879e35
+[main] boundary-review R2 Mix <fixtures>\changed-input.aurm <v1>\fixtures\warehouse-c2.aurc | exit=1
+error: boundary review cannot change strategy or initial state
+[owner-gate] boundary-review R1 Noop <fixtures>\warehouse.aurm <v1>\fixtures\warehouse-c1.aurc | exit=1
+error: unchanged boundary
+[owner-gate] boundary-review R1 Invalid <fixtures>\changed-input.aurm <v1>\fixtures\warehouse-c2.aurc | exit=2
+AURA boundary review 1
+base=R1
+old-format=2 old-boundary=81c95770537c75ee0455acd67e49096820feccb3b6ef6fd95d041021908cc203 old-model=9151ae090d07f2b8b80735d62ed7c9c2fe1e0d8980a3acca213fef8fef58bea7 old-contract=76f291171d8263ab793c0ee687ba50409cd1af856b583e5f497c600a10879e35
+new-format=2 new-boundary=138d9ccc326853fae04e6a8ecf564ea24b87a616c3e525c270c3e9fb8e9c1acf new-model=7e4fc245583565441c1bf0214d1829547f014af576ed486e4aa32602181f5aec new-contract=df137bf1ece8d0a264a6d8c64d3f6f78cbd142c37bcd8e9fccee5a465471eec2
+E 2 old: key=warehouse.withdraw.two description="Заявка на выдачу двух единиц товара со склада."
+E 2 new: key=warehouse.withdraw.two description="Заявка на списание двух единиц бракованного товара."
+contract-data=changed
+removed-C 1 2 0 1
+target=Invalid
+invalid states=2 edges=6 profile=1 model=7e4fc245583565441c1bf0214d1829547f014af576ed486e4aa32602181f5aec contract=df137bf1ece8d0a264a6d8c64d3f6f78cbd142c37bcd8e9fccee5a465471eec2 witness=0,2 q=1 event=2 output=0 state=1 reason=transition outside contract
+[owner-gate] boundary-approve R1 Invalid <fixtures>\changed-input.aurm <v1>\fixtures\warehouse-c2.aurc 1d71792983c554fe79c6a350e049ae920d692bd0c11e6c8c144cf63b4f2861f1 | exit=2
+AURA boundary review 1
+base=R1
+old-format=2 old-boundary=81c95770537c75ee0455acd67e49096820feccb3b6ef6fd95d041021908cc203 old-model=9151ae090d07f2b8b80735d62ed7c9c2fe1e0d8980a3acca213fef8fef58bea7 old-contract=76f291171d8263ab793c0ee687ba50409cd1af856b583e5f497c600a10879e35
+new-format=2 new-boundary=138d9ccc326853fae04e6a8ecf564ea24b87a616c3e525c270c3e9fb8e9c1acf new-model=7e4fc245583565441c1bf0214d1829547f014af576ed486e4aa32602181f5aec new-contract=df137bf1ece8d0a264a6d8c64d3f6f78cbd142c37bcd8e9fccee5a465471eec2
+E 2 old: key=warehouse.withdraw.two description="Заявка на выдачу двух единиц товара со склада."
+E 2 new: key=warehouse.withdraw.two description="Заявка на списание двух единиц бракованного товара."
+contract-data=changed
+removed-C 1 2 0 1
+target=Invalid
+invalid states=2 edges=6 profile=1 model=7e4fc245583565441c1bf0214d1829547f014af576ed486e4aa32602181f5aec contract=df137bf1ece8d0a264a6d8c64d3f6f78cbd142c37bcd8e9fccee5a465471eec2 witness=0,2 q=1 event=2 output=0 state=1 reason=transition outside contract
+[owner-gate] head | exit=0
+head=R1
+[legacy-archive] replay resume | exit=0
+match count=6 revision=R1 profile=1
+[legacy-archive] replay resume | exit=0
+match count=6 revision=R1 profile=1
+[legacy-archive] replay revised | exit=0
+match count=6 revision=R2 profile=1
+[legacy-archive] replay revised | exit=0
+match count=6 revision=R2 profile=1
+[legacy-archive] compare R1 R2 <v1>\fixtures\inputs.txt | exit=0
+comparison=legacy-lineage meanings=undeclared
+position=1 left=1,1 right=1,1 different=0
+position=2 left=0,1 right=1,0 different=1
+position=3 left=1,2 right=1,1 different=1
+position=4 left=0,2 right=1,2 different=1
+position=5 left=2,0 right=2,0 different=0
+position=6 left=0,0 right=0,0 different=0
+differences=3 first=2 final=0,0
+[legacy-approval] init <v1>\fixtures\warehouse-r1.aurm <v1>\fixtures\warehouse-c1.aurc | exit=0
+accepted revision=R1
+valid states=3 edges=9 profile=1 model=9fd8aece35e757c83d8f18c0727f6c33de3bf98974f3ea6cb55f407af5b5397b contract=76f291171d8263ab793c0ee687ba50409cd1af856b583e5f497c600a10879e35
+[legacy-approval] start older R1 | exit=0
+started run=older revision=R1
+[legacy-approval] step older R1 1 0 | exit=0
+position=1 event=0 output=1 state=1
+[legacy-approval] boundary-review R1 Described <fixtures>\warehouse.aurm <v1>\fixtures\warehouse-c1.aurc | exit=0
+AURA boundary review 1
+base=R1
+old-format=1 old-boundary=24ba6d42b7c1f70276269b896adabbda67966849c0d590a66cee3210608684f4 old-model=9fd8aece35e757c83d8f18c0727f6c33de3bf98974f3ea6cb55f407af5b5397b old-contract=76f291171d8263ab793c0ee687ba50409cd1af856b583e5f497c600a10879e35
+new-format=2 new-boundary=81c95770537c75ee0455acd67e49096820feccb3b6ef6fd95d041021908cc203 new-model=9151ae090d07f2b8b80735d62ed7c9c2fe1e0d8980a3acca213fef8fef58bea7 new-contract=76f291171d8263ab793c0ee687ba50409cd1af856b583e5f497c600a10879e35
+legacy-meanings=undeclared
+Q 0 old: undeclared
+Q 0 new: key=warehouse.stock.empty description="Склад пуст. Остаток — 0 единиц товара при вместимости 2 единицы."
+Q 1 old: undeclared
+Q 1 new: key=warehouse.stock.one description="На складе 1 единица товара из 2 возможных."
+Q 2 old: undeclared
+Q 2 new: key=warehouse.stock.full description="Склад заполнен. Остаток — 2 единицы товара."
+E 0 old: undeclared
+E 0 new: key=warehouse.restock.one description="Поступление: принять на склад одну единицу товара при наличии места."
+E 1 old: undeclared
+E 1 new: key=warehouse.withdraw.one description="Заявка на выдачу одной единицы товара со склада."
+E 2 old: undeclared
+E 2 new: key=warehouse.withdraw.two description="Заявка на выдачу двух единиц товара со склада."
+O 0 old: undeclared
+O 0 new: key=warehouse.processed.zero description="Фактически принято или выдано 0 единиц товара по текущей операции."
+O 1 old: undeclared
+O 1 new: key=warehouse.processed.one description="Фактически принята или выдана 1 единица товара по текущей операции."
+O 2 old: undeclared
+O 2 new: key=warehouse.processed.two description="Фактически приняты или выданы 2 единицы товара по текущей операции."
+contract-tuples=unchanged
+target=Described
+valid states=3 edges=9 profile=1 model=9151ae090d07f2b8b80735d62ed7c9c2fe1e0d8980a3acca213fef8fef58bea7 contract=76f291171d8263ab793c0ee687ba50409cd1af856b583e5f497c600a10879e35
+approval=43515b11043ccd61f08c0f26d2a0cba050c5e8f793d39d157ba85b62fc54a353
+[legacy-approval] boundary-approve R1 Described <fixtures>\warehouse.aurm <v1>\fixtures\warehouse-c1.aurc 43515b11043ccd61f08c0f26d2a0cba050c5e8f793d39d157ba85b62fc54a353 | exit=0
+accepted revision=Described parent=R1 approval=43515b11043ccd61f08c0f26d2a0cba050c5e8f793d39d157ba85b62fc54a353
+valid states=3 edges=9 profile=1 model=9151ae090d07f2b8b80735d62ed7c9c2fe1e0d8980a3acca213fef8fef58bea7 contract=76f291171d8263ab793c0ee687ba50409cd1af856b583e5f497c600a10879e35
+[legacy-approval] compare R1 Described <v1>\fixtures\inputs.txt | exit=1
+error: incompatible boundary semantics
+[legacy-approval] boundary-review Described Erased <v1>\fixtures\warehouse-r1.aurm <v1>\fixtures\warehouse-c1.aurc | exit=1
+error: target must declare boundary meanings in model format 2
+[legacy-approval] replay older | exit=0
+match count=1 revision=R1 profile=1
+[legacy-approval] step older R1 2 2 | exit=0
+position=2 event=2 output=0 state=1
+[legacy-approval] head | exit=1
+error: unknown project image format

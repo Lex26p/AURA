@@ -1,0 +1,45 @@
+{
+  "protocol": "AURA-ADAPTER/1",
+  "adapter": "file-v1",
+  "operations": {
+    "read": {
+      "requestFields": {},
+      "resultFields": {
+        "code": "Text",
+        "content": "Text",
+        "size": "Int"
+      },
+      "access": "read",
+      "retry": "read-only",
+      "query": false,
+      "errors": [
+        "invalid-utf8",
+        "too-large",
+        "io-error",
+        "changed",
+        "denied"
+      ],
+      "maxRequestBytes": 16384,
+      "maxResultBytes": 65536
+    },
+    "stat": {
+      "requestFields": {},
+      "resultFields": {
+        "code": "Text",
+        "content": "Text",
+        "size": "Int"
+      },
+      "access": "read",
+      "retry": "read-only",
+      "query": false,
+      "errors": [
+        "too-large",
+        "io-error",
+        "changed",
+        "denied"
+      ],
+      "maxRequestBytes": 16384,
+      "maxResultBytes": 65536
+    }
+  }
+}

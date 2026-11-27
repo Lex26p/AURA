@@ -1,0 +1,37 @@
+Test project /home/sansa/.cache/aura21-1795173592689/build
+      Start 13: orders_parallel
+      Start 14: acceptance
+ 1/16 Test #14: acceptance .......................   Passed    4.83 sec
+      Start 10: service_workers
+ 2/16 Test #10: service_workers ..................   Passed    4.28 sec
+      Start 11: shop_service
+ 3/16 Test #13: orders_parallel ..................   Passed    9.46 sec
+      Start  2: operators
+ 4/16 Test  #2: operators ........................   Passed    1.48 sec
+      Start 12: shop_author
+ 5/16 Test #11: shop_service .....................   Passed    1.91 sec
+      Start  6: lifecycle_integrity
+ 6/16 Test  #6: lifecycle_integrity ..............   Passed    1.94 sec
+      Start  8: development
+ 7/16 Test #12: shop_author ......................   Passed    3.55 sec
+      Start  7: validation
+ 8/16 Test  #8: development ......................   Passed    1.76 sec
+      Start 15: worker_overlap
+ 9/16 Test  #7: validation .......................   Passed    1.14 sec
+      Start  9: parallel_limits
+10/16 Test #15: worker_overlap ...................   Passed    1.30 sec
+      Start 16: worker_protocol
+11/16 Test  #9: parallel_limits ..................   Passed    0.70 sec
+      Start  1: engine
+12/16 Test  #1: engine ...........................   Passed    0.04 sec
+      Start  4: plans
+13/16 Test  #4: plans ............................   Passed    0.03 sec
+      Start  5: service_model
+14/16 Test  #5: service_model ....................   Passed    0.02 sec
+      Start  3: catalog
+15/16 Test  #3: catalog ..........................   Passed    0.01 sec
+16/16 Test #16: worker_protocol ..................   Passed    0.47 sec
+
+100% tests passed, 0 tests failed out of 16
+
+Total Test time (real) =  16.49 sec

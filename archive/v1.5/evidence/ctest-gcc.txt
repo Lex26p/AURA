@@ -1,0 +1,128 @@
+UpdateCTestConfiguration  from :/home/sansa/.cache/aura-v15.5vfaxzvL/gcc/DartConfiguration.tcl
+Parse Config file:/home/sansa/.cache/aura-v15.5vfaxzvL/gcc/DartConfiguration.tcl
+Test project /home/sansa/.cache/aura-v15.5vfaxzvL/gcc
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: engine-v14
+
+1: Test command: /home/sansa/.cache/aura-v15.5vfaxzvL/gcc/aura_engine_tests
+1: Working Directory: /home/sansa/.cache/aura-v15.5vfaxzvL/gcc
+1: Test timeout computed to be: 1500
+test 2
+    Start 2: linux-integration
+
+2: Test command: /usr/bin/python3 "/mnt/c/Projects/AURA/v1.5/tests/linux_integration.py" "/home/sansa/.cache/aura-v15.5vfaxzvL/gcc/aura"
+2: Working Directory: /home/sansa/.cache/aura-v15.5vfaxzvL/gcc
+2: Test timeout computed to be: 1500
+test 3
+    Start 3: linux-channel-lifecycle
+
+3: Test command: /usr/bin/python3 "/mnt/c/Projects/AURA/v1.5/tests/channel_lifecycle.py" "/home/sansa/.cache/aura-v15.5vfaxzvL/gcc/aura" "/mnt/c/Projects/AURA/v1.5/../v1.4/demo/analytics-template.json"
+3: Working Directory: /home/sansa/.cache/aura-v15.5vfaxzvL/gcc
+3: Test timeout computed to be: 1500
+1: 48 low-level checks passed
+1/8 Test #1: engine-v14 .......................   Passed    0.01 sec
+test 4
+    Start 4: acceptance-v14
+
+4: Test command: /home/sansa/.cache/aura-v15.5vfaxzvL/pwsh/pwsh "-NoLogo" "-NoProfile" "-NonInteractive" "-File" "/mnt/c/Projects/AURA/v1.5/../v1.4/test.ps1" "-Exe" "/home/sansa/.cache/aura-v15.5vfaxzvL/gcc/aura" "-EvidenceDirectory" "/home/sansa/.cache/aura-v15.5vfaxzvL/gcc/acceptance"
+4: Working Directory: /home/sansa/.cache/aura-v15.5vfaxzvL/gcc
+4: Test timeout computed to be: 1500
+3: PASS existing endpoint serves project context; broker terminated by SIGKILL
+3: PASS old endpoint closed when the broker process died
+3: PASS same session reopens with a new endpoint; old endpoint stays closed
+2/8 Test #3: linux-channel-lifecycle ..........   Passed    0.24 sec
+test 5
+    Start 5: validation-v14
+
+5: Test command: /home/sansa/.cache/aura-v15.5vfaxzvL/pwsh/pwsh "-NoLogo" "-NoProfile" "-NonInteractive" "-File" "/mnt/c/Projects/AURA/v1.5/../v1.4/tests/validation.ps1" "-Exe" "/home/sansa/.cache/aura-v15.5vfaxzvL/gcc/aura"
+5: Working Directory: /home/sansa/.cache/aura-v15.5vfaxzvL/gcc
+5: Test timeout computed to be: 1500
+2: Executable SHA-256 e398b32aeefaec7a3dfde9cc88e7b3bf5c63fe53d9628aedb58debbaf0439bf0
+2: PASS inventory: Windows receipt matches exactly; position=6 status=ok output=8 state-sha256=68801aeb04c9f3d769d258a50d5ddd5f357fa04925c17c48e0e69b94a9663338
+2: PASS orders: Windows receipt matches exactly; position=6 status=ok output=170 state-sha256=93db31a51b143574e40a8debfd2c313b0289f20ab340c9e0fec5a4dadce925f4
+2: PASS numbers: Windows receipt matches exactly; position=2 status=ok output=1010 state-sha256=8b47257f748d4b2e2bc30f822ad8fc3648297c00adebd282f00e152472d5776f
+2: PASS 128 generated Unicode product IDs, 257 events, total 8256; two fresh runs and replays agree
+2: PASS pre/post-publication crashes (81/82), conflict and receipt retry, flock exclusion/release, CRC refusal
+2: PASS Windows archive read/replayed; Linux replay of recorded AI proposals, rejection, correction, approvals and runs reproduced every reply and the complete byte-identical project
+2: Windows = Linux project.aura: 13510 bytes; SHA-256 4ab4452d6f0d8c476daa5c761a26ccb237aad7f42396a438eb75e32a7febe5e1
+2: PASS Linux integration
+3/8 Test #2: linux-integration ................   Passed    1.00 sec
+test 6
+    Start 6: recovery-v14
+
+6: Test command: /home/sansa/.cache/aura-v15.5vfaxzvL/pwsh/pwsh "-NoLogo" "-NoProfile" "-NonInteractive" "-File" "/mnt/c/Projects/AURA/v1.5/../v1.4/tests/recovery.ps1" "-Exe" "/home/sansa/.cache/aura-v15.5vfaxzvL/gcc/aura"
+6: Working Directory: /home/sansa/.cache/aura-v15.5vfaxzvL/gcc
+6: Test timeout computed to be: 1500
+5: PASS static proof, unknown, exact overflow and atomic refusal
+5: PASS unrecognized preservation argument stays unknown
+5: PASS unexecuted branch has incompatible type
+5: PASS unused declaration has unbound variable
+5: PASS fold body and accumulator disagree
+4: 1 PASS  Новая карточка sku-3911690e15004e0c9c0949de182fa90a создана, отредактирована и найдена по категории с ценой 13.
+5: PASS fold binders must be distinct
+5: PASS unknown empty collection element type
+5: PASS recursive record through map
+5: PASS recursive component
+5: PASS call arity mismatch in unused branch
+5: PASS unsupported opcode
+5: PASS malformed state literal
+5: PASS incorrect owner oracle type
+5: PASS contract has unknown event
+5: PASS owner supplied both error and output
+5: PASS extra schema control field
+5: PASS empty trace is not an acceptance contract
+5: PASS wrong arithmetic produces finite counterexample
+5: PASS incorrect final output points to exact step
+5: PASS expected error code must match exactly
+5: PASS unexpected success fails a negative scenario
+5: PASS embedded NUL cannot shorten an application rejection code
+5: Passed 22 independent validation checks.
+4/8 Test #5: validation-v14 ...................   Passed    2.48 sec
+test 7
+    Start 7: ai-targets-v14
+
+7: Test command: /home/sansa/.cache/aura-v15.5vfaxzvL/pwsh/pwsh "-NoLogo" "-NoProfile" "-NonInteractive" "-File" "/mnt/c/Projects/AURA/v1.5/../v1.4/tests/ai-targets.ps1" "-Exe" "/home/sansa/.cache/aura-v15.5vfaxzvL/gcc/aura"
+7: Working Directory: /home/sansa/.cache/aura-v15.5vfaxzvL/gcc
+7: Test timeout computed to be: 1500
+4: 2 PASS  После загрузки модели сгенерированы 128 идентификаторов. Проверены каждый остаток и сумма 8256.
+4: 3 PASS  Две строки одного товара проверены совместно. Отказ сохранил заказ и запас. После поставки сумма 91, остаток 1. Для [-2,0,78,3] расчёт дал 6093.
+4: 4 PASS  Клиент AI Development Core добавил Analytics.square и включил вызов в Analytics.score через открытый сеанс. Исходная ревизия осталась доступна.
+4: 5 PASS  Контракт отверг сложение y+y. Контрпример [-3,0,2,5] дал 14 при требовании 29.
+6: PASS process termination before publish (exit 81), recovered initial checkpoint and zero events
+6: PASS process termination after publish (exit 82), recovered new product and original receipt
+6: PASS conflicting input and position gap refused; match run=durable revision=R1 steps=1 state-sha256=5b808d431ba565b08732204e1127aea5e375706b91cf1dcb3687d77a2ccbdd4a
+6: PASS positioned batch retry; match run=durable revision=R1 steps=3 state-sha256=5b808d431ba565b08732204e1127aea5e375706b91cf1dcb3687d77a2ccbdd4a
+4: 6 PASS  Независимая Validation проверила исправление до допуска R2. Отдельно отклонены неверный тип результата и отсутствие каталога событий.
+5/8 Test #6: recovery-v14 .....................   Passed    2.87 sec
+test 8
+    Start 8: archived-ai-v14
+
+8: Test command: /home/sansa/.cache/aura-v15.5vfaxzvL/pwsh/pwsh "-NoLogo" "-NoProfile" "-NonInteractive" "-File" "/mnt/c/Projects/AURA/v1.5/../v1.4/test-live.ps1" "-Exe" "/home/sansa/.cache/aura-v15.5vfaxzvL/gcc/aura"
+8: Working Directory: /home/sansa/.cache/aura-v15.5vfaxzvL/gcc
+8: Test timeout computed to be: 1500
+4: 7 PASS  Повтор воспроизвёл 12 событий, включая оба отказа и ответы. Два отдельных запуска одинаковой серии из 257 событий дали побайтно одинаковое состояние.
+4: 8 PASS  Новый процесс считал сохранённый заказ на 91 и остаток 1, выдал последнюю единицу. При остановке процесса до и после публикации повтор команды провёл поступление пяти единиц ровно один раз. В журнале 15 событий.
+4: 8/8 PASS. /home/sansa/.cache/aura-v15.5vfaxzvL/gcc/acceptance
+6/8 Test #4: acceptance-v14 ...................   Passed    6.18 sec
+7: PASS named-pipe DEFINE/BODY/NEXT/OUT with Unicode, spaces, quotation marks, backslash and long key
+7: PASS two malformed addresses leave the verified candidate unchanged
+7: PASS owner admission preserves exact event and function names
+7/8 Test #7: ai-targets-v14 ...................   Passed    6.76 sec
+8: R1 owner ADMIT aed25f1d91780c1d86ac19d0055c6df95963d564cc24a34e74238797f4585062; provider=Codex
+8: R2 owner ADMIT c1c27109a00f8878f78e234db3929fb3be34eb10ca5bddd20ad26c94ea358585; provider=Codex
+8: Rejected improve candidate: case="positive-successor-product" step=1 event="score" input=[-3,0,2,5] expected=36 actual=29
+8: Independent verification reproduced the rejected candidate and counterexample.
+8: R1 output=779 processed=1, replay match
+8: R2 output=826 processed=1, replay match
+8: PASS. Архив живого сеанса SHA-256 4AB4452D6F0D8C476DAA5C761A26CCB237AAD7F42396A438EB75E32A7FEBE5E1
+8/8 Test #8: archived-ai-v14 ..................   Passed    7.82 sec
+
+100% tests passed, 0 tests failed out of 8
+
+Total Test time (real) =  11.70 sec

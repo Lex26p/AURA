@@ -1,0 +1,91 @@
+{
+  "protocol": "AURA-ADAPTER/1",
+  "adapter": "record-db-v1",
+  "operations": {
+    "list": {
+      "requestFields": {},
+      "resultFields": {
+        "code": "Text",
+        "keys": "List:Text",
+        "values": "List:Text"
+      },
+      "access": "read",
+      "retry": "read-only",
+      "query": false,
+      "errors": [
+        "corrupt",
+        "io-error",
+        "storage-limit",
+        "too-large"
+      ],
+      "maxRequestBytes": 16384,
+      "maxResultBytes": 65536
+    },
+    "get": {
+      "requestFields": {
+        "key": "Text"
+      },
+      "resultFields": {
+        "code": "Text",
+        "key": "Text",
+        "value": "Text"
+      },
+      "access": "read",
+      "retry": "read-only",
+      "query": false,
+      "errors": [
+        "corrupt",
+        "io-error",
+        "storage-limit",
+        "too-large",
+        "invalid-key",
+        "not-found"
+      ],
+      "maxRequestBytes": 16384,
+      "maxResultBytes": 65536
+    },
+    "count": {
+      "requestFields": {},
+      "resultFields": {
+        "code": "Text",
+        "count": "Int"
+      },
+      "access": "read",
+      "retry": "read-only",
+      "query": false,
+      "errors": [
+        "corrupt",
+        "io-error",
+        "storage-limit",
+        "too-large"
+      ],
+      "maxRequestBytes": 16384,
+      "maxResultBytes": 65536
+    },
+    "add": {
+      "requestFields": {
+        "key": "Text",
+        "value": "Text"
+      },
+      "resultFields": {
+        "code": "Text",
+        "key": "Text"
+      },
+      "access": "write",
+      "retry": "deduplicated",
+      "query": true,
+      "errors": [
+        "corrupt",
+        "io-error",
+        "storage-limit",
+        "too-large",
+        "invalid-key",
+        "invalid-value",
+        "duplicate",
+        "conflict"
+      ],
+      "maxRequestBytes": 16384,
+      "maxResultBytes": 65536
+    }
+  }
+}

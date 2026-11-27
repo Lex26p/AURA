@@ -1,0 +1,2 @@
+match app=shop segment=1 published=11 state-sha256=59621665450fa97a3ee8db9f3f639698115a6e2d37c14cbd1d1b06656a411c1a
+{"compensated":1,"operations":3,"ownerRequired":0,"paid":2,"pending":0,"publications":11,"review":0,"status":"consistent","stock":{"cup":3,"kit":2,"tea":0}}

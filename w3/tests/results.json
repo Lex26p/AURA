@@ -1,0 +1,4893 @@
+{
+  "status": "Accepted",
+  "counts": {
+    "Accepted": 76
+  },
+  "distro": "Ubuntu 26.04.1 LTS",
+  "platform": "Linux-6.18.40.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "python": "3.14.4",
+  "elapsedSeconds": 11.987,
+  "criteria": [
+    {
+      "id": 1,
+      "criterion": "Versioned OIR/1 schema",
+      "status": "Accepted",
+      "cases": [
+        "wire-schema",
+        "immutable-W4-handoff"
+      ]
+    },
+    {
+      "id": 2,
+      "criterion": "Automatic lowering",
+      "status": "Accepted",
+      "cases": [
+        "new-diamond",
+        "new-counter",
+        "new-exits",
+        "new-independent",
+        "new-history",
+        "new-array",
+        "new-record",
+        "new-imports",
+        "new-notifications",
+        "new-errors",
+        "new-loop-memory",
+        "new-parallel-edges",
+        "new-held-out",
+        "registered-operations",
+        "fresh-combination",
+        "isolated-cli-processes"
+      ]
+    },
+    {
+      "id": 3,
+      "criterion": "Core0 CFG",
+      "status": "Accepted",
+      "cases": [
+        "new-diamond",
+        "new-counter",
+        "new-exits",
+        "new-independent",
+        "new-history",
+        "new-array",
+        "new-record",
+        "new-imports",
+        "new-notifications",
+        "new-errors",
+        "new-loop-memory",
+        "new-parallel-edges",
+        "new-held-out",
+        "registered-operations",
+        "cfg-ssa-diamond",
+        "cfg-ssa-counter",
+        "cfg-ssa-exits",
+        "cfg-ssa-parallel-edges",
+        "cfg-ssa-held-out",
+        "differential-diamond",
+        "differential-counter",
+        "differential-exits",
+        "differential-loop-memory",
+        "differential-parallel-edges",
+        "differential-held-out",
+        "tamper-missing-terminator",
+        "tamper-branch-target",
+        "generated-CFG-property",
+        "growing-graphs"
+      ]
+    },
+    {
+      "id": 4,
+      "criterion": "SSA and block joins",
+      "status": "Accepted",
+      "cases": [
+        "new-diamond",
+        "new-counter",
+        "new-exits",
+        "new-independent",
+        "new-history",
+        "new-array",
+        "new-record",
+        "new-imports",
+        "new-notifications",
+        "new-errors",
+        "new-loop-memory",
+        "new-parallel-edges",
+        "new-held-out",
+        "cfg-ssa-diamond",
+        "cfg-ssa-counter",
+        "cfg-ssa-exits",
+        "cfg-ssa-parallel-edges",
+        "cfg-ssa-held-out",
+        "differential-diamond",
+        "differential-counter",
+        "differential-loop-memory",
+        "differential-parallel-edges",
+        "differential-held-out",
+        "tamper-invalid-merge",
+        "fresh-combination",
+        "generated-CFG-property"
+      ]
+    },
+    {
+      "id": 5,
+      "criterion": "Dominance",
+      "status": "Accepted",
+      "cases": [
+        "cfg-ssa-diamond",
+        "cfg-ssa-counter",
+        "cfg-ssa-exits",
+        "cfg-ssa-parallel-edges",
+        "cfg-ssa-held-out",
+        "differential-counter",
+        "differential-exits",
+        "tamper-use-before-definition",
+        "tamper-non-dominating-definition",
+        "independent-reordering",
+        "generated-CFG-property"
+      ]
+    },
+    {
+      "id": 6,
+      "criterion": "Operands and results",
+      "status": "Accepted",
+      "cases": [
+        "new-diamond",
+        "new-counter",
+        "new-exits",
+        "new-independent",
+        "new-history",
+        "new-array",
+        "new-record",
+        "new-imports",
+        "new-notifications",
+        "new-errors",
+        "new-loop-memory",
+        "new-parallel-edges",
+        "new-held-out",
+        "registered-operations",
+        "cfg-ssa-diamond",
+        "cfg-ssa-counter",
+        "cfg-ssa-exits",
+        "cfg-ssa-parallel-edges",
+        "cfg-ssa-held-out",
+        "differential-independent",
+        "differential-imports",
+        "U8-all-256",
+        "U32-sealed-observations",
+        "tamper-coherent-operand-swap",
+        "tamper-operand",
+        "tamper-type",
+        "generated-CFG-property",
+        "growing-graphs"
+      ]
+    },
+    {
+      "id": 7,
+      "criterion": "Memory dependencies",
+      "status": "Accepted",
+      "cases": [
+        "dependencies-history",
+        "dependencies-record",
+        "dependencies-notifications",
+        "dependencies-independent",
+        "dependencies-relay",
+        "differential-history",
+        "differential-array",
+        "differential-record",
+        "differential-loop-memory",
+        "differential-relay",
+        "tamper-memory-edge",
+        "tamper-reaching-write",
+        "tamper-ownership-state",
+        "call-halt-memory-barriers"
+      ]
+    },
+    {
+      "id": 8,
+      "criterion": "Read and Write",
+      "status": "Accepted",
+      "cases": [
+        "dependencies-history",
+        "dependencies-record",
+        "dependencies-notifications",
+        "dependencies-independent",
+        "dependencies-relay",
+        "differential-history",
+        "differential-loop-memory",
+        "differential-relay",
+        "tamper-read",
+        "tamper-write",
+        "call-halt-memory-barriers"
+      ]
+    },
+    {
+      "id": 9,
+      "criterion": "Typed errors and first error",
+      "status": "Accepted",
+      "cases": [
+        "differential-array",
+        "differential-notifications",
+        "differential-errors",
+        "differential-ports",
+        "U8-all-256",
+        "U32-sealed-observations",
+        "tamper-error-edge",
+        "call-halt-memory-barriers"
+      ]
+    },
+    {
+      "id": 10,
+      "criterion": "External effects",
+      "status": "Accepted",
+      "cases": [
+        "dependencies-history",
+        "dependencies-record",
+        "dependencies-notifications",
+        "dependencies-independent",
+        "dependencies-relay",
+        "differential-notifications",
+        "differential-ports",
+        "tamper-external-effect",
+        "tamper-entire-port-operation",
+        "call-halt-memory-barriers"
+      ]
+    },
+    {
+      "id": 11,
+      "criterion": "Observable ordering",
+      "status": "Accepted",
+      "cases": [
+        "dependencies-history",
+        "dependencies-record",
+        "dependencies-notifications",
+        "dependencies-independent",
+        "dependencies-relay",
+        "differential-independent",
+        "differential-history",
+        "differential-record",
+        "differential-notifications",
+        "differential-errors",
+        "differential-loop-memory",
+        "differential-ports",
+        "differential-relay",
+        "tamper-dependent-order",
+        "tamper-publication-dependency",
+        "independent-reordering",
+        "call-halt-memory-barriers"
+      ]
+    },
+    {
+      "id": 12,
+      "criterion": "Source provenance",
+      "status": "Accepted",
+      "cases": [
+        "new-diamond",
+        "new-counter",
+        "new-exits",
+        "new-independent",
+        "new-history",
+        "new-array",
+        "new-record",
+        "new-imports",
+        "new-notifications",
+        "new-errors",
+        "new-loop-memory",
+        "new-parallel-edges",
+        "new-held-out",
+        "tamper-origin",
+        "pinned-handoff-boundary"
+      ]
+    },
+    {
+      "id": 13,
+      "criterion": "Independent validator",
+      "status": "Accepted",
+      "cases": [
+        "tamper-coherent-operand-swap",
+        "tamper-operand",
+        "tamper-type",
+        "tamper-missing-terminator",
+        "tamper-branch-target",
+        "tamper-memory-edge",
+        "tamper-read",
+        "tamper-write",
+        "tamper-error-edge",
+        "tamper-external-effect",
+        "tamper-origin",
+        "tamper-source-hash",
+        "tamper-revision",
+        "tamper-invalid-merge",
+        "tamper-reaching-write",
+        "tamper-snapshot-root",
+        "tamper-ownership-state",
+        "tamper-use-before-definition",
+        "tamper-non-dominating-definition",
+        "tamper-dependent-order",
+        "tamper-entire-port-operation",
+        "tamper-publication-dependency",
+        "no-pin",
+        "absent-source",
+        "insufficient-budget",
+        "independent-reordering",
+        "pinned-handoff-boundary",
+        "isolated-cli-processes"
+      ]
+    },
+    {
+      "id": 14,
+      "criterion": "Damaged OIR rejected",
+      "status": "Accepted",
+      "cases": [
+        "tamper-coherent-operand-swap",
+        "tamper-operand",
+        "tamper-type",
+        "tamper-missing-terminator",
+        "tamper-branch-target",
+        "tamper-memory-edge",
+        "tamper-read",
+        "tamper-write",
+        "tamper-error-edge",
+        "tamper-external-effect",
+        "tamper-origin",
+        "tamper-source-hash",
+        "tamper-revision",
+        "tamper-invalid-merge",
+        "tamper-reaching-write",
+        "tamper-snapshot-root",
+        "tamper-ownership-state",
+        "tamper-use-before-definition",
+        "tamper-non-dominating-definition",
+        "tamper-dependent-order",
+        "tamper-entire-port-operation",
+        "tamper-publication-dependency"
+      ]
+    },
+    {
+      "id": 15,
+      "criterion": "Verified behavior preservation",
+      "status": "Accepted",
+      "cases": [
+        "registered-operations",
+        "differential-diamond",
+        "differential-counter",
+        "differential-exits",
+        "differential-independent",
+        "differential-history",
+        "differential-array",
+        "differential-record",
+        "differential-imports",
+        "differential-notifications",
+        "differential-errors",
+        "differential-loop-memory",
+        "differential-parallel-edges",
+        "differential-held-out",
+        "differential-ports",
+        "differential-relay",
+        "U8-all-256",
+        "U32-sealed-observations",
+        "tamper-coherent-operand-swap",
+        "tamper-operand",
+        "tamper-type",
+        "tamper-missing-terminator",
+        "tamper-branch-target",
+        "tamper-memory-edge",
+        "tamper-read",
+        "tamper-write",
+        "tamper-error-edge",
+        "tamper-external-effect",
+        "tamper-origin",
+        "tamper-source-hash",
+        "tamper-revision",
+        "tamper-invalid-merge",
+        "tamper-reaching-write",
+        "tamper-snapshot-root",
+        "tamper-ownership-state",
+        "tamper-use-before-definition",
+        "tamper-non-dominating-definition",
+        "tamper-dependent-order",
+        "tamper-entire-port-operation",
+        "tamper-publication-dependency",
+        "fresh-combination",
+        "independent-reordering",
+        "call-halt-memory-barriers",
+        "pinned-handoff-boundary"
+      ]
+    },
+    {
+      "id": 16,
+      "criterion": "New programs",
+      "status": "Accepted",
+      "cases": [
+        "new-diamond",
+        "new-counter",
+        "new-exits",
+        "new-independent",
+        "new-history",
+        "new-array",
+        "new-record",
+        "new-imports",
+        "new-notifications",
+        "new-errors",
+        "new-loop-memory",
+        "new-parallel-edges",
+        "new-held-out",
+        "differential-held-out",
+        "fresh-combination",
+        "generated-CFG-property"
+      ]
+    },
+    {
+      "id": 17,
+      "criterion": "Determinism",
+      "status": "Accepted",
+      "cases": [
+        "pinned-handoff-boundary",
+        "isolated-cli-processes"
+      ]
+    },
+    {
+      "id": 18,
+      "criterion": "Exact input pin",
+      "status": "Accepted",
+      "cases": [
+        "new-diamond",
+        "new-counter",
+        "new-exits",
+        "new-independent",
+        "new-history",
+        "new-array",
+        "new-record",
+        "new-imports",
+        "new-notifications",
+        "new-errors",
+        "new-loop-memory",
+        "new-parallel-edges",
+        "new-held-out",
+        "tamper-source-hash",
+        "tamper-revision",
+        "tamper-snapshot-root",
+        "no-pin",
+        "absent-source",
+        "insufficient-budget",
+        "pinned-handoff-boundary",
+        "immutable-W4-handoff",
+        "isolated-cli-processes"
+      ]
+    },
+    {
+      "id": 19,
+      "criterion": "Positive tests",
+      "status": "Accepted",
+      "cases": [
+        "frozen-baselines",
+        "new-diamond",
+        "new-counter",
+        "new-exits",
+        "new-independent",
+        "new-history",
+        "new-array",
+        "new-record",
+        "new-imports",
+        "new-notifications",
+        "new-errors",
+        "new-loop-memory",
+        "new-parallel-edges",
+        "new-held-out",
+        "registered-operations",
+        "cfg-ssa-diamond",
+        "cfg-ssa-counter",
+        "cfg-ssa-exits",
+        "cfg-ssa-parallel-edges",
+        "cfg-ssa-held-out",
+        "dependencies-history",
+        "dependencies-record",
+        "dependencies-notifications",
+        "dependencies-independent",
+        "dependencies-relay",
+        "differential-diamond",
+        "differential-counter",
+        "differential-exits",
+        "differential-independent",
+        "differential-history",
+        "differential-array",
+        "differential-record",
+        "differential-imports",
+        "differential-notifications",
+        "differential-errors",
+        "differential-loop-memory",
+        "differential-parallel-edges",
+        "differential-held-out",
+        "differential-ports",
+        "differential-relay",
+        "U8-all-256",
+        "U32-sealed-observations",
+        "wire-schema",
+        "fresh-combination",
+        "independent-reordering",
+        "call-halt-memory-barriers",
+        "pinned-handoff-boundary",
+        "generated-CFG-property",
+        "immutable-W4-handoff",
+        "isolated-cli-processes",
+        "growing-graphs"
+      ]
+    },
+    {
+      "id": 20,
+      "criterion": "Negative tests",
+      "status": "Accepted",
+      "cases": [
+        "tamper-coherent-operand-swap",
+        "tamper-operand",
+        "tamper-type",
+        "tamper-missing-terminator",
+        "tamper-branch-target",
+        "tamper-memory-edge",
+        "tamper-read",
+        "tamper-write",
+        "tamper-error-edge",
+        "tamper-external-effect",
+        "tamper-origin",
+        "tamper-source-hash",
+        "tamper-revision",
+        "tamper-invalid-merge",
+        "tamper-reaching-write",
+        "tamper-snapshot-root",
+        "tamper-ownership-state",
+        "tamper-use-before-definition",
+        "tamper-non-dominating-definition",
+        "tamper-dependent-order",
+        "tamper-entire-port-operation",
+        "tamper-publication-dependency",
+        "no-pin",
+        "absent-source",
+        "insufficient-budget"
+      ]
+    },
+    {
+      "id": 21,
+      "criterion": "Frozen W0, W1, W2",
+      "status": "Accepted",
+      "cases": [
+        "frozen-baselines",
+        "pinned-handoff-boundary"
+      ]
+    },
+    {
+      "id": 22,
+      "criterion": "Immutable handoff to W4",
+      "status": "Accepted",
+      "cases": [
+        "new-diamond",
+        "new-counter",
+        "new-exits",
+        "new-independent",
+        "new-history",
+        "new-array",
+        "new-record",
+        "new-imports",
+        "new-notifications",
+        "new-errors",
+        "new-loop-memory",
+        "new-parallel-edges",
+        "new-held-out",
+        "wire-schema",
+        "no-pin",
+        "absent-source",
+        "insufficient-budget",
+        "pinned-handoff-boundary",
+        "immutable-W4-handoff",
+        "isolated-cli-processes",
+        "growing-graphs"
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "case": "frozen-baselines",
+      "kind": "positive",
+      "criteria": [
+        19,
+        21
+      ],
+      "evidence": {
+        "W0": "038c22fcf16d3d2b4e3bb29b6d963d071a28775019beb2e344370fec4aaf3686",
+        "w1": {
+          "__init__.py": "29882e3ec90b1f7b69120452feeb36ad347a9024973a2bf4b0ab4646c46d1a29",
+          "accept.py": "e5d2f92638506af0237589c7af56318c591114b2002d0116ca29b75dce9d2ccb",
+          "aura.py": "7b6f21c0a626ba81169919e45e99cc8003efc1698167882c336d7e080d9d6f8b",
+          "frontend.py": "786eda3edbf34f11c4a3d6e25a69aee2b53e30f41119736ca56603940923058e",
+          "input.py": "aa92b96ba23ccdb7399fdb56fcc5991e291173723922f8aee9317f265c95fac2",
+          "references.py": "4932ae8febd406cec281460da76972de151b07ff8a1fdc9642a5475bdf9acdc6",
+          "resolve.py": "6be7b02f8d7d7194ad647bebadfb94cafe381940798801028d54bff615a06943",
+          "testdata.py": "bc8d7a9b90427b9780234d2c451366c000c38bcf5820dea1d6fe27b56228cf38",
+          "wire.py": "2b945db49db3deb325db29294763ab7d652273f3c107108215fad8ca6914a116"
+        },
+        "w2": {
+          "w2/__init__.py": "4660d07fd4149540b6ee7fdbd295fbd8531a07a454809d75e958573a48fa5bc5",
+          "w2/artifact.py": "6e77b32c354bb491ad0d426a0d2a23ccd9c9041db2ad093b53297517215742f0",
+          "w2/aura.py": "fd2aacdf9531f852582c2466f447ac1f15e6744b13d8cfba0d7e0d419ca86dca",
+          "w2/certificates.py": "29b9fbca402a92b54998f01214b20f9da4ae3409721998c168ebf2fa6a1bd37a",
+          "w2/effects.py": "0fbcf50d1806966ddd037058ac0698b6933f5adeb442674e387107ca15c07ab1",
+          "w2/flow.py": "cf458b58c3152810546dc36ec460b7377217c1186b47e43e337a52848b1b0a72",
+          "w2/memory.py": "73b3a7959c67eb1cadf4a27e7c60bb3f5753655828279a0131170bc52b092882",
+          "w2/numeric.py": "0f835cef72bd5512458c40756b83ec0daba4590c25739b03e8aa13206c1f287d",
+          "w2/semantic.py": "b082ff4c956bea99780250f111289c12d5a49e3142e3b5f4fc3444202ff95dfe",
+          "w2/tests/accept.py": "29bcd22237628027255455e881ed402ce723b7b7a055ad795ee1d541f99846c7",
+          "w2/tests/assertions.py": "fc4d383ba849209f0a3e67776e24761423bbe19e17ef32bce091369bc2ac9d63",
+          "w2/tests/extended.py": "1ef1d78563f376d0c195ffcbafc9964749b0992d6a6af9fb97c524c74eb06dfa",
+          "w2/tests/programs.py": "975bdc48908c13d3b0ca6fbbc87e69e62cdb8757ae52ac8fff48c56c3346c1d9",
+          "w2/typing_core.py": "f32e200d76ea228b891afd85660942f5f82b0df256e21bf66752f83dd47ee45b",
+          "w2/validator.py": "f4de110da9c3843bf2c52612c746b188e060947d67c8c95a794c6b71c5b5ede5"
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "new-diamond",
+      "kind": "positive",
+      "criteria": [
+        2,
+        3,
+        4,
+        6,
+        12,
+        16,
+        18,
+        19,
+        22
+      ],
+      "evidence": {
+        "revision": "sha256:a0290924d63b86df012f69fbd71849e62735c09a574efc2b9dd624c559e61b68",
+        "root": "sha256:e8096853976429d89731dfe38ae6407c21e3e9af3374bbc28e6754d417cb9c91",
+        "sirHash": "sha256:d904811d51a7692d49e1650a62acbc08a9766cd183443867ec879fce5996de33",
+        "oirHash": "sha256:4af7afac049664703785f49b72c82234ef3a734b94773387446ff559681585d6",
+        "functions": 1,
+        "blocks": 4,
+        "nodes": 7,
+        "artifactBytes": 12507
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "new-counter",
+      "kind": "positive",
+      "criteria": [
+        2,
+        3,
+        4,
+        6,
+        12,
+        16,
+        18,
+        19,
+        22
+      ],
+      "evidence": {
+        "revision": "sha256:bfa7e8f148922075a1b63d73769a876d1f159aff4add901afef54b7603fc8b64",
+        "root": "sha256:6bf1421ca521bd64ab734a207f37a7a747c98685ff6f6aec72f4c4c3ffb2bec9",
+        "sirHash": "sha256:b8385084a7e06a643ff75a8fe4c33c100c8b27e0a5341be786ee570caa732ffe",
+        "oirHash": "sha256:c278a04763cec67b9d31cdd2fed3643d8cb9994d2adebd857ba224e8ad19c443",
+        "functions": 1,
+        "blocks": 6,
+        "nodes": 8,
+        "artifactBytes": 16287
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "new-exits",
+      "kind": "positive",
+      "criteria": [
+        2,
+        3,
+        4,
+        6,
+        12,
+        16,
+        18,
+        19,
+        22
+      ],
+      "evidence": {
+        "revision": "sha256:8d3befc1a72b63fabce10b942bd96f96c0b10a2030d721c79a514cfb22af987c",
+        "root": "sha256:5e21f53398e6d9827aafe75dd808173a9e3cb457c9251f3afde9ffb186b38231",
+        "sirHash": "sha256:1b59385f46127f98a45c2a341353c17aa39d9ff662f41618a1f10e7dc29b8346",
+        "oirHash": "sha256:25ccf7e03efe2b05e5af9d9432f6cd2feb91034aacb3d619fc096ca758fe3cb8",
+        "functions": 1,
+        "blocks": 4,
+        "nodes": 5,
+        "artifactBytes": 9074
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "new-independent",
+      "kind": "positive",
+      "criteria": [
+        2,
+        3,
+        4,
+        6,
+        12,
+        16,
+        18,
+        19,
+        22
+      ],
+      "evidence": {
+        "revision": "sha256:d472f537d0b0d06170bae300adbd7c23f19d62aa5b6cf86e024e3c1b039be1fa",
+        "root": "sha256:fe1b95f48e7613e4eff2e6227f6863e3bdafbb2f80c31d039f9f6e0daa7ba810",
+        "sirHash": "sha256:70da859c080d5d425a7b53d6caf653ab763da8b3edf85757306a3c90ed43f738",
+        "oirHash": "sha256:6bf4d1375630175531926c1d94914364150d7ab81438aea473c225d11791f68d",
+        "functions": 1,
+        "blocks": 1,
+        "nodes": 4,
+        "artifactBytes": 7172
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "new-history",
+      "kind": "positive",
+      "criteria": [
+        2,
+        3,
+        4,
+        6,
+        12,
+        16,
+        18,
+        19,
+        22
+      ],
+      "evidence": {
+        "revision": "sha256:eddcb1b5d10c0f95a98d6594b9eb6dd3beeeaea981eea2102d83b06b8c3125e2",
+        "root": "sha256:8cd9232ae895673bfdae1322fb9cfa6b59bb6ea4acef31679c4ffb42009cedee",
+        "sirHash": "sha256:e9742f29a7a5c934e469a84f8f251ae2715de2ff7d482ec9bce791939b88fd4e",
+        "oirHash": "sha256:ec49dad59118b87cf5f44eb36e937540a06b74973a5f54a3e27aceb8dc5729a6",
+        "functions": 1,
+        "blocks": 1,
+        "nodes": 6,
+        "artifactBytes": 13212
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "new-array",
+      "kind": "positive",
+      "criteria": [
+        2,
+        3,
+        4,
+        6,
+        12,
+        16,
+        18,
+        19,
+        22
+      ],
+      "evidence": {
+        "revision": "sha256:08b393022e8c89790630bc5595d8ea64a6fdb9de3b85ab7201b9c3ac2815e9bb",
+        "root": "sha256:cd141dca84070953dac3eee0cb926042f2c8429efb3300eed1e4ef2b55f0cc70",
+        "sirHash": "sha256:d619ff3c882662620e69814d8e7c70a1528095feb9ff68c3dd3040bbdcbe8dde",
+        "oirHash": "sha256:db314ec9e872ecc0717225a425d76561e4ef01fac4c69a91d8bc0ca1001af72a",
+        "functions": 1,
+        "blocks": 4,
+        "nodes": 7,
+        "artifactBytes": 17420
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "new-record",
+      "kind": "positive",
+      "criteria": [
+        2,
+        3,
+        4,
+        6,
+        12,
+        16,
+        18,
+        19,
+        22
+      ],
+      "evidence": {
+        "revision": "sha256:5c2a7e7f75dd99a86989ce1179793a4396568134cd8364770806e5fe21956bd9",
+        "root": "sha256:e93bc501d97848f5895289cf062c8624fb7c72e2750e204d786712fd4fc4331a",
+        "sirHash": "sha256:3c265fbecc89ed4857268da38eb40efd6bb539fdd89729c95cc947456f3598ee",
+        "oirHash": "sha256:b4dd6bfd821381a47b26eb4dcddc145e61c6fb6e64166b67ef4a923319716bdd",
+        "functions": 1,
+        "blocks": 1,
+        "nodes": 10,
+        "artifactBytes": 21395
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "new-imports",
+      "kind": "positive",
+      "criteria": [
+        2,
+        3,
+        4,
+        6,
+        12,
+        16,
+        18,
+        19,
+        22
+      ],
+      "evidence": {
+        "revision": "sha256:9a862193eb305110a51394f24a73f34ceacb9853ebf1daeacfe96bf49f90fa49",
+        "root": "sha256:37d8941a0cc8f586b20623f19ab20803f0a270a4a52ceaa63c4dd55f664a2a7c",
+        "sirHash": "sha256:9534990b177704c58006840f3dec1be6f2cf7208de455730aab122ee1bd29fc6",
+        "oirHash": "sha256:cdd2705d9529d20d5143eda592c3045d7a4167a4402eb84f31586d7f0cdef832",
+        "functions": 2,
+        "blocks": 2,
+        "nodes": 6,
+        "artifactBytes": 11380
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "new-notifications",
+      "kind": "positive",
+      "criteria": [
+        2,
+        3,
+        4,
+        6,
+        12,
+        16,
+        18,
+        19,
+        22
+      ],
+      "evidence": {
+        "revision": "sha256:5d524276fb0fd376395a6018a27eb2d6c1233e894c817e732e1de64758e6ec49",
+        "root": "sha256:bf5f9e9ea97526df70858e1edf409410e69455a7b2a321e12d83ac15efa802ca",
+        "sirHash": "sha256:e3bab7a7421b10d77c525174e02e4ed3d3998a4be058cf03f3f59153f8ec5151",
+        "oirHash": "sha256:13c12b585e294e94f02847d0c986401d238c54c15fb14f9756b9beed6ceefad4",
+        "functions": 1,
+        "blocks": 1,
+        "nodes": 5,
+        "artifactBytes": 9895
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "new-errors",
+      "kind": "positive",
+      "criteria": [
+        2,
+        3,
+        4,
+        6,
+        12,
+        16,
+        18,
+        19,
+        22
+      ],
+      "evidence": {
+        "revision": "sha256:b36070967bc353db933485eec9d6f37577533320094f9411f924967999761c6f",
+        "root": "sha256:49b036ed57e275db159fd43f72de496c4a36f2a15d1bb601fd54b5a0325d6605",
+        "sirHash": "sha256:8c290cb52a8099ef92d87a349b94f0e843d6948dc01d312ad9477875117114b7",
+        "oirHash": "sha256:777f1cf816f8dbda4dacfb060ced87237d0a0f093eaf9128d96bc717bd173d73",
+        "functions": 1,
+        "blocks": 3,
+        "nodes": 6,
+        "artifactBytes": 13572
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "new-loop-memory",
+      "kind": "positive",
+      "criteria": [
+        2,
+        3,
+        4,
+        6,
+        12,
+        16,
+        18,
+        19,
+        22
+      ],
+      "evidence": {
+        "revision": "sha256:1a91b060a42fc840e4ea17a9516a7b1de5526344176a48697fb98bc6ab26bc5f",
+        "root": "sha256:961e24a842d8fc9b2d21df333ec5395cb514cb6510d3acfd918d9ce64da1bcef",
+        "sirHash": "sha256:3bc462a561eb3b2e85f6ac293ca4a21b0151520e65003b6dedde90eda0f9ad2f",
+        "oirHash": "sha256:394efbb0d25afbb06d2b5b94441ba9ce58d1915bfacf1c58f3857fa336bd4045",
+        "functions": 1,
+        "blocks": 4,
+        "nodes": 6,
+        "artifactBytes": 15670
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "new-parallel-edges",
+      "kind": "positive",
+      "criteria": [
+        2,
+        3,
+        4,
+        6,
+        12,
+        16,
+        18,
+        19,
+        22
+      ],
+      "evidence": {
+        "revision": "sha256:778c03639d7ad8755ca99cf4801309393958b93d9e1cf7d81c2b3a03b5f9b517",
+        "root": "sha256:60f95a914e98c09bb2e76c017f68aca5e76894d5ce69434984c47f78757d17d0",
+        "sirHash": "sha256:622b7b9d0e8f543e6df728fe8a802e96b2d5ab3022d92e6ae5b8238e18ad0c30",
+        "oirHash": "sha256:b453d3d89a38259fc6e2be026f238ac248bdf7c4093e592740c3e7dd8f969daa",
+        "functions": 1,
+        "blocks": 2,
+        "nodes": 2,
+        "artifactBytes": 6109
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "new-held-out",
+      "kind": "positive",
+      "criteria": [
+        2,
+        3,
+        4,
+        6,
+        12,
+        16,
+        18,
+        19,
+        22
+      ],
+      "evidence": {
+        "revision": "sha256:eacba3addf0bf439d74a6b8bcc1ef2527106070def800639569988034e472c9a",
+        "root": "sha256:837d18ff07db9a9fe4f24f7dde5a0fcc1a040fdfd48ff262e470b4741eb251db",
+        "sirHash": "sha256:2cb7b6fd6952952f2ff44edb91bcf13f5a50a31b718243ebe16e61956e1f4a6f",
+        "oirHash": "sha256:0afbbe3ef816c1cbf325fde91b1b9e1e114904c6825433f4a1aecb115763e1f0",
+        "functions": 1,
+        "blocks": 5,
+        "nodes": 9,
+        "artifactBytes": 16383
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "registered-operations",
+      "kind": "positive",
+      "criteria": [
+        2,
+        3,
+        6,
+        15,
+        19
+      ],
+      "evidence": [
+        "array.make",
+        "array.read",
+        "array.write",
+        "borrow.end",
+        "borrow.read",
+        "borrow.write",
+        "br",
+        "call",
+        "condbr",
+        "copy",
+        "enum.make",
+        "enum.match",
+        "matchResult",
+        "move",
+        "port.emit034",
+        "port.write",
+        "record.field",
+        "record.make",
+        "ref.load",
+        "ref.store",
+        "result.err",
+        "result.ok",
+        "result.propagate",
+        "return",
+        "return.unit",
+        "stack.place",
+        "static.place",
+        "u32.add.checked",
+        "u32.convert.exact",
+        "u32.eq",
+        "u32.ge",
+        "u32.gt",
+        "u32.le",
+        "u32.lt",
+        "u32.mul.checked",
+        "u32.ne",
+        "u32.sub.checked",
+        "u8.add.checked",
+        "u8.eq",
+        "u8.ge",
+        "u8.gt",
+        "u8.le",
+        "u8.lt",
+        "u8.mul.checked",
+        "u8.ne",
+        "u8.sub.checked",
+        "u8.widen"
+      ],
+      "status": "Accepted"
+    },
+    {
+      "case": "cfg-ssa-diamond",
+      "kind": "positive",
+      "criteria": [
+        3,
+        4,
+        5,
+        6,
+        19
+      ],
+      "evidence": [
+        [
+          "fire",
+          [
+            "v:takefire"
+          ]
+        ],
+        [
+          "ice",
+          [
+            "v:takeice"
+          ]
+        ]
+      ],
+      "status": "Accepted"
+    },
+    {
+      "case": "cfg-ssa-counter",
+      "kind": "positive",
+      "criteria": [
+        3,
+        4,
+        5,
+        6,
+        19
+      ],
+      "evidence": {
+        "arguments": [
+          "arg:next:updated"
+        ],
+        "arm": "jump",
+        "backedge": true,
+        "from": "next",
+        "id": "edge:back:jump",
+        "to": "test"
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "cfg-ssa-exits",
+      "kind": "positive",
+      "criteria": [
+        3,
+        4,
+        5,
+        6,
+        19
+      ],
+      "evidence": {
+        "large": "op:high",
+        "orphan": "op:unseen",
+        "small": "op:low"
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "cfg-ssa-parallel-edges",
+      "kind": "positive",
+      "criteria": [
+        3,
+        4,
+        5,
+        6,
+        19
+      ],
+      "evidence": [
+        [
+          "true",
+          "selected",
+          [
+            "lit:u8:13"
+          ]
+        ],
+        [
+          "false",
+          "selected",
+          [
+            "lit:u8:7"
+          ]
+        ]
+      ],
+      "status": "Accepted"
+    },
+    {
+      "case": "cfg-ssa-held-out",
+      "kind": "positive",
+      "criteria": [
+        3,
+        4,
+        5,
+        6,
+        19
+      ],
+      "evidence": [
+        "edge:outalpha:jump",
+        "edge:outbeta:jump",
+        "edge:outgamma:jump"
+      ],
+      "status": "Accepted"
+    },
+    {
+      "case": "dependencies-history",
+      "kind": "positive",
+      "criteria": [
+        7,
+        8,
+        10,
+        11,
+        19
+      ],
+      "evidence": {
+        "first": [
+          {
+            "from": "$entry",
+            "kind": "region-entry",
+            "resource": "outside",
+            "span": "entry"
+          }
+        ],
+        "again": [
+          {
+            "from": "$entry",
+            "kind": "region-entry",
+            "resource": "outside",
+            "span": "entry"
+          }
+        ],
+        "change": [
+          {
+            "from": "$entry",
+            "kind": "region-entry",
+            "resource": "outside",
+            "span": "entry"
+          },
+          {
+            "from": "op:again",
+            "kind": "write-after-read",
+            "resource": "outside",
+            "span": "block"
+          },
+          {
+            "from": "op:first",
+            "kind": "write-after-read",
+            "resource": "outside",
+            "span": "block"
+          }
+        ],
+        "latest": [
+          {
+            "from": "$entry",
+            "kind": "region-entry",
+            "resource": "outside",
+            "span": "entry"
+          },
+          {
+            "from": "op:change",
+            "kind": "reaching-write",
+            "resource": "outside",
+            "span": "block"
+          },
+          {
+            "from": "op:change",
+            "kind": "read-after-write",
+            "resource": "outside",
+            "span": "block"
+          }
+        ]
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "dependencies-record",
+      "kind": "positive",
+      "criteria": [
+        7,
+        8,
+        10,
+        11,
+        19
+      ],
+      "evidence": {
+        "setHi": [
+          {
+            "mode": "right-use",
+            "range": [
+              "1",
+              "2"
+            ],
+            "region": "@pair",
+            "root": "node:pair",
+            "when": "always"
+          },
+          {
+            "mode": "write",
+            "range": [
+              "1",
+              "2"
+            ],
+            "region": "@pair",
+            "root": "node:pair",
+            "when": "always"
+          }
+        ],
+        "setLo": [
+          {
+            "mode": "right-use",
+            "range": [
+              "0",
+              "1"
+            ],
+            "region": "@pair",
+            "root": "node:pair",
+            "when": "always"
+          },
+          {
+            "mode": "write",
+            "range": [
+              "0",
+              "1"
+            ],
+            "region": "@pair",
+            "root": "node:pair",
+            "when": "always"
+          }
+        ],
+        "view": [
+          {
+            "mode": "borrow-read",
+            "range": [
+              "0",
+              "1"
+            ],
+            "region": "@pair",
+            "root": "node:pair",
+            "when": "always"
+          },
+          {
+            "mode": "right-use",
+            "range": [
+              "0",
+              "1"
+            ],
+            "region": "@pair",
+            "root": "node:pair",
+            "when": "always"
+          }
+        ],
+        "close": [
+          {
+            "mode": "release",
+            "range": [
+              "0",
+              "1"
+            ],
+            "region": "@pair",
+            "root": "node:pair",
+            "when": "always"
+          },
+          {
+            "mode": "right-use",
+            "range": [
+              "0",
+              "1"
+            ],
+            "region": "@pair",
+            "root": "node:pair",
+            "when": "always"
+          }
+        ],
+        "transfer": [
+          {
+            "mode": "move",
+            "range": null,
+            "region": "@copyLo",
+            "root": "node:copyLo",
+            "when": "always"
+          },
+          {
+            "mode": "use",
+            "range": null,
+            "region": "@copyLo",
+            "root": "node:copyLo",
+            "when": "always"
+          }
+        ]
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "dependencies-notifications",
+      "kind": "positive",
+      "criteria": [
+        7,
+        8,
+        10,
+        11,
+        19
+      ],
+      "evidence": [
+        {
+          "from": "$entry",
+          "kind": "port-entry",
+          "resource": "stdout",
+          "span": "entry"
+        },
+        {
+          "from": "op:publishA",
+          "kind": "observable-order",
+          "resource": "boundary",
+          "span": "block"
+        },
+        {
+          "from": "op:publishA",
+          "kind": "port-order",
+          "resource": "stdout",
+          "span": "block"
+        }
+      ],
+      "status": "Accepted"
+    },
+    {
+      "case": "dependencies-independent",
+      "kind": "positive",
+      "criteria": [
+        7,
+        8,
+        10,
+        11,
+        19
+      ],
+      "evidence": {
+        "north": {
+          "control": {
+            "block": "entry",
+            "incoming": []
+          },
+          "data": [
+            "p:a"
+          ],
+          "effect": [],
+          "error": [],
+          "memory": [],
+          "publication": []
+        },
+        "south": {
+          "control": {
+            "block": "entry",
+            "incoming": []
+          },
+          "data": [
+            "p:b"
+          ],
+          "effect": [],
+          "error": [],
+          "memory": [],
+          "publication": []
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "dependencies-relay",
+      "kind": "positive",
+      "criteria": [
+        7,
+        8,
+        10,
+        11,
+        19
+      ],
+      "evidence": [
+        {
+          "kind": "Read",
+          "region": "output"
+        },
+        {
+          "kind": "Write",
+          "region": "output"
+        }
+      ],
+      "status": "Accepted"
+    },
+    {
+      "case": "differential-diamond",
+      "kind": "positive",
+      "criteria": [
+        3,
+        4,
+        15,
+        19
+      ],
+      "evidence": [
+        {
+          "termination": {
+            "return": 71
+          },
+          "events": [],
+          "errors": [],
+          "memory": {}
+        },
+        {
+          "termination": {
+            "return": 93
+          },
+          "events": [],
+          "errors": [],
+          "memory": {}
+        }
+      ],
+      "status": "Accepted"
+    },
+    {
+      "case": "differential-counter",
+      "kind": "positive",
+      "criteria": [
+        3,
+        4,
+        5,
+        15,
+        19
+      ],
+      "evidence": [
+        {
+          "termination": {
+            "return": 0
+          },
+          "events": [],
+          "errors": [],
+          "memory": {}
+        },
+        {
+          "termination": {
+            "return": 5
+          },
+          "events": [],
+          "errors": [],
+          "memory": {}
+        },
+        {
+          "termination": {
+            "return": 128
+          },
+          "events": [],
+          "errors": [],
+          "memory": {}
+        },
+        {
+          "termination": {
+            "return": 255
+          },
+          "events": [],
+          "errors": [],
+          "memory": {}
+        }
+      ],
+      "status": "Accepted"
+    },
+    {
+      "case": "differential-exits",
+      "kind": "positive",
+      "criteria": [
+        3,
+        5,
+        15,
+        19
+      ],
+      "evidence": [
+        {
+          "termination": {
+            "return": 10
+          },
+          "events": [],
+          "errors": [],
+          "memory": {}
+        },
+        {
+          "termination": {
+            "return": 901
+          },
+          "events": [],
+          "errors": [],
+          "memory": {}
+        }
+      ],
+      "status": "Accepted"
+    },
+    {
+      "case": "differential-independent",
+      "kind": "positive",
+      "criteria": [
+        6,
+        11,
+        15,
+        19
+      ],
+      "evidence": [
+        {
+          "termination": {
+            "return": false
+          },
+          "events": [],
+          "errors": [],
+          "memory": {}
+        },
+        {
+          "termination": {
+            "return": true
+          },
+          "events": [],
+          "errors": [],
+          "memory": {}
+        }
+      ],
+      "status": "Accepted"
+    },
+    {
+      "case": "differential-history",
+      "kind": "positive",
+      "criteria": [
+        7,
+        8,
+        11,
+        15,
+        19
+      ],
+      "evidence": {
+        "termination": {
+          "return": false
+        },
+        "events": [
+          [
+            "read",
+            "bank",
+            7
+          ],
+          [
+            "read",
+            "bank",
+            7
+          ],
+          [
+            "write",
+            "bank",
+            19
+          ],
+          [
+            "read",
+            "bank",
+            19
+          ]
+        ],
+        "errors": [],
+        "memory": {
+          "bank": 19
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "differential-array",
+      "kind": "positive",
+      "criteria": [
+        7,
+        9,
+        15,
+        19
+      ],
+      "evidence": [
+        {
+          "termination": {
+            "return": 34
+          },
+          "events": [
+            [
+              "write",
+              "arrayChoice.app.run.store",
+              [
+                8,
+                13,
+                21
+              ]
+            ],
+            [
+              "write-element",
+              "arrayChoice.app.run.store",
+              0,
+              34
+            ],
+            [
+              "read-element",
+              "arrayChoice.app.run.store",
+              0,
+              34
+            ]
+          ],
+          "errors": [],
+          "memory": {
+            "arrayChoice.app.run.store": [
+              34,
+              13,
+              21
+            ]
+          }
+        },
+        {
+          "termination": {
+            "return": 34
+          },
+          "events": [
+            [
+              "write",
+              "arrayChoice.app.run.store",
+              [
+                8,
+                13,
+                21
+              ]
+            ],
+            [
+              "write-element",
+              "arrayChoice.app.run.store",
+              2,
+              34
+            ],
+            [
+              "read-element",
+              "arrayChoice.app.run.store",
+              2,
+              34
+            ]
+          ],
+          "errors": [],
+          "memory": {
+            "arrayChoice.app.run.store": [
+              8,
+              13,
+              34
+            ]
+          }
+        },
+        {
+          "termination": {
+            "return": 55
+          },
+          "events": [
+            [
+              "write",
+              "arrayChoice.app.run.store",
+              [
+                8,
+                13,
+                21
+              ]
+            ]
+          ],
+          "errors": [
+            [
+              "alter",
+              "array.write",
+              "Bounds"
+            ]
+          ],
+          "memory": {
+            "arrayChoice.app.run.store": [
+              8,
+              13,
+              21
+            ]
+          }
+        },
+        {
+          "termination": {
+            "return": 55
+          },
+          "events": [
+            [
+              "write",
+              "arrayChoice.app.run.store",
+              [
+                8,
+                13,
+                21
+              ]
+            ]
+          ],
+          "errors": [
+            [
+              "alter",
+              "array.write",
+              "Bounds"
+            ]
+          ],
+          "memory": {
+            "arrayChoice.app.run.store": [
+              8,
+              13,
+              21
+            ]
+          }
+        }
+      ],
+      "status": "Accepted"
+    },
+    {
+      "case": "differential-record",
+      "kind": "positive",
+      "criteria": [
+        7,
+        11,
+        15,
+        19
+      ],
+      "evidence": {
+        "termination": {
+          "return": 11
+        },
+        "events": [
+          [
+            "write",
+            "recordWindow.app.run.pair.upper",
+            29
+          ],
+          [
+            "write",
+            "recordWindow.app.run.pair.lower",
+            11
+          ],
+          [
+            "borrow.read",
+            "recordWindow.app.run.pair.lower"
+          ],
+          [
+            "read",
+            "recordWindow.app.run.pair.lower",
+            11
+          ],
+          [
+            "borrow.end",
+            "recordWindow.app.run.pair.lower"
+          ],
+          [
+            "move",
+            "transfer"
+          ]
+        ],
+        "errors": [],
+        "memory": {
+          "recordWindow.app.run.pair.upper": 29,
+          "recordWindow.app.run.pair.lower": 11
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "differential-imports",
+      "kind": "positive",
+      "criteria": [
+        6,
+        15,
+        19
+      ],
+      "evidence": [
+        {
+          "termination": {
+            "return": false
+          },
+          "events": [],
+          "errors": [],
+          "memory": {}
+        },
+        {
+          "termination": {
+            "return": true
+          },
+          "events": [],
+          "errors": [],
+          "memory": {}
+        }
+      ],
+      "status": "Accepted"
+    },
+    {
+      "case": "differential-notifications",
+      "kind": "positive",
+      "criteria": [
+        9,
+        10,
+        11,
+        15,
+        19
+      ],
+      "evidence": [
+        {
+          "termination": {
+            "return": 5
+          },
+          "events": [
+            [
+              "external",
+              "publishA",
+              [
+                65,
+                10
+              ],
+              [
+                65,
+                10
+              ],
+              2
+            ],
+            [
+              "external",
+              "publishB",
+              [
+                66,
+                10
+              ],
+              [
+                66,
+                10
+              ],
+              2
+            ]
+          ],
+          "errors": [],
+          "memory": {}
+        },
+        {
+          "termination": {
+            "return": 5
+          },
+          "events": [
+            [
+              "external",
+              "publishA",
+              [
+                65,
+                10
+              ],
+              [
+                65
+              ],
+              1
+            ],
+            [
+              "external",
+              "publishB",
+              [
+                66,
+                10
+              ],
+              [
+                66,
+                10
+              ],
+              2
+            ]
+          ],
+          "errors": [
+            [
+              "publishA",
+              "port.write",
+              "ShortWrite"
+            ]
+          ],
+          "memory": {}
+        },
+        {
+          "termination": {
+            "return": 5
+          },
+          "events": [
+            [
+              "external",
+              "publishA",
+              [
+                65,
+                10
+              ],
+              [],
+              -1
+            ],
+            [
+              "external",
+              "publishB",
+              [
+                66,
+                10
+              ],
+              [],
+              0
+            ]
+          ],
+          "errors": [
+            [
+              "publishA",
+              "port.write",
+              "WriteFailure"
+            ],
+            [
+              "publishB",
+              "port.write",
+              "ShortWrite"
+            ]
+          ],
+          "memory": {}
+        }
+      ],
+      "status": "Accepted"
+    },
+    {
+      "case": "differential-errors",
+      "kind": "positive",
+      "criteria": [
+        9,
+        11,
+        15,
+        19
+      ],
+      "evidence": [
+        {
+          "termination": {
+            "return": {
+              "err": "Underflow"
+            }
+          },
+          "events": [],
+          "errors": [
+            [
+              "minusTen",
+              "u8.sub.checked",
+              "Underflow"
+            ]
+          ],
+          "memory": {}
+        },
+        {
+          "termination": {
+            "return": {
+              "err": "Underflow"
+            }
+          },
+          "events": [],
+          "errors": [
+            [
+              "minusTen",
+              "u8.sub.checked",
+              "Underflow"
+            ]
+          ],
+          "memory": {}
+        },
+        {
+          "termination": {
+            "return": {
+              "ok": 2
+            }
+          },
+          "events": [],
+          "errors": [],
+          "memory": {}
+        },
+        {
+          "termination": {
+            "return": {
+              "ok": 245
+            }
+          },
+          "events": [],
+          "errors": [],
+          "memory": {}
+        },
+        {
+          "termination": {
+            "return": {
+              "err": "Overflow"
+            }
+          },
+          "events": [],
+          "errors": [
+            [
+              "timesThree",
+              "u8.mul.checked",
+              "Overflow"
+            ]
+          ],
+          "memory": {}
+        },
+        {
+          "termination": {
+            "return": {
+              "err": "Overflow"
+            }
+          },
+          "events": [],
+          "errors": [
+            [
+              "timesThree",
+              "u8.mul.checked",
+              "Overflow"
+            ]
+          ],
+          "memory": {}
+        }
+      ],
+      "status": "Accepted"
+    },
+    {
+      "case": "differential-loop-memory",
+      "kind": "positive",
+      "criteria": [
+        3,
+        4,
+        7,
+        8,
+        11,
+        15,
+        19
+      ],
+      "evidence": {
+        "executions": [
+          {
+            "termination": {
+              "return": 27
+            },
+            "events": [
+              [
+                "read",
+                "meter",
+                27
+              ]
+            ],
+            "errors": [],
+            "memory": {
+              "meter": 27
+            }
+          },
+          {
+            "termination": {
+              "return": 61
+            },
+            "events": [
+              [
+                "read",
+                "meter",
+                27
+              ],
+              [
+                "write",
+                "meter",
+                61
+              ],
+              [
+                "read",
+                "meter",
+                61
+              ]
+            ],
+            "errors": [],
+            "memory": {
+              "meter": 61
+            }
+          }
+        ],
+        "loopDependencies": [
+          {
+            "from": "$entry",
+            "kind": "region-entry",
+            "resource": "loopRegion",
+            "span": "entry"
+          },
+          {
+            "from": "op:replace",
+            "kind": "reaching-write",
+            "resource": "loopRegion",
+            "span": "path"
+          },
+          {
+            "from": "op:replace",
+            "kind": "read-after-write",
+            "resource": "loopRegion",
+            "span": "path"
+          }
+        ]
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "differential-parallel-edges",
+      "kind": "positive",
+      "criteria": [
+        3,
+        4,
+        15,
+        19
+      ],
+      "evidence": [
+        {
+          "termination": {
+            "return": 13
+          },
+          "events": [],
+          "errors": [],
+          "memory": {}
+        },
+        {
+          "termination": {
+            "return": 7
+          },
+          "events": [],
+          "errors": [],
+          "memory": {}
+        }
+      ],
+      "status": "Accepted"
+    },
+    {
+      "case": "differential-held-out",
+      "kind": "positive",
+      "criteria": [
+        3,
+        4,
+        15,
+        16,
+        19
+      ],
+      "evidence": [
+        {
+          "termination": {
+            "return": 37
+          },
+          "events": [],
+          "errors": [],
+          "memory": {}
+        },
+        {
+          "termination": {
+            "return": 38
+          },
+          "events": [],
+          "errors": [],
+          "memory": {}
+        },
+        {
+          "termination": {
+            "return": 39
+          },
+          "events": [],
+          "errors": [],
+          "memory": {}
+        }
+      ],
+      "status": "Accepted"
+    },
+    {
+      "case": "differential-ports",
+      "kind": "positive",
+      "criteria": [
+        9,
+        10,
+        11,
+        15,
+        19
+      ],
+      "evidence": [
+        {
+          "termination": {
+            "return": {
+              "ok": 2
+            }
+          },
+          "events": [
+            [
+              "external",
+              "reply",
+              [
+                65,
+                10
+              ],
+              [
+                65,
+                10
+              ],
+              2
+            ],
+            [
+              "external",
+              "notify",
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                1
+              ],
+              2
+            ]
+          ],
+          "errors": [
+            [
+              "status",
+              "result.err",
+              "Overflow"
+            ]
+          ],
+          "memory": {}
+        },
+        {
+          "termination": {
+            "halt": 74
+          },
+          "events": [
+            [
+              "external",
+              "reply",
+              [
+                65,
+                10
+              ],
+              [
+                65
+              ],
+              1
+            ],
+            [
+              "external",
+              "notify",
+              [
+                0,
+                1
+              ],
+              [
+                0
+              ],
+              1
+            ]
+          ],
+          "errors": [
+            [
+              "reply",
+              "port.write",
+              "ShortWrite"
+            ],
+            [
+              "status",
+              "result.err",
+              "Overflow"
+            ]
+          ],
+          "memory": {}
+        },
+        {
+          "termination": {
+            "halt": 74
+          },
+          "events": [
+            [
+              "external",
+              "reply",
+              [
+                65,
+                10
+              ],
+              [],
+              -1
+            ],
+            [
+              "external",
+              "notify",
+              [
+                0,
+                1
+              ],
+              [],
+              -1
+            ]
+          ],
+          "errors": [
+            [
+              "reply",
+              "port.write",
+              "WriteFailure"
+            ],
+            [
+              "status",
+              "result.err",
+              "Overflow"
+            ]
+          ],
+          "memory": {}
+        }
+      ],
+      "status": "Accepted"
+    },
+    {
+      "case": "differential-relay",
+      "kind": "positive",
+      "criteria": [
+        7,
+        8,
+        11,
+        15,
+        19
+      ],
+      "evidence": {
+        "termination": {
+          "return": 17
+        },
+        "events": [
+          [
+            "read",
+            "shelf",
+            32
+          ],
+          [
+            "write",
+            "shelf",
+            17
+          ],
+          [
+            "read",
+            "shelf",
+            17
+          ]
+        ],
+        "errors": [],
+        "memory": {
+          "shelf": 17
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "U8-all-256",
+      "kind": "positive",
+      "criteria": [
+        6,
+        9,
+        15,
+        19
+      ],
+      "evidence": {
+        "observations": [
+          {
+            "err": "Underflow",
+            "at": "sub"
+          },
+          {
+            "ok": 1
+          },
+          {
+            "ok": 3
+          },
+          {
+            "ok": 5
+          },
+          {
+            "ok": 7
+          },
+          {
+            "ok": 9
+          },
+          {
+            "ok": 11
+          },
+          {
+            "ok": 13
+          },
+          {
+            "ok": 15
+          },
+          {
+            "ok": 17
+          },
+          {
+            "ok": 19
+          },
+          {
+            "ok": 21
+          },
+          {
+            "ok": 23
+          },
+          {
+            "ok": 25
+          },
+          {
+            "ok": 27
+          },
+          {
+            "ok": 29
+          },
+          {
+            "ok": 31
+          },
+          {
+            "ok": 33
+          },
+          {
+            "ok": 35
+          },
+          {
+            "ok": 37
+          },
+          {
+            "ok": 39
+          },
+          {
+            "ok": 41
+          },
+          {
+            "ok": 43
+          },
+          {
+            "ok": 45
+          },
+          {
+            "ok": 47
+          },
+          {
+            "ok": 49
+          },
+          {
+            "ok": 51
+          },
+          {
+            "ok": 53
+          },
+          {
+            "ok": 55
+          },
+          {
+            "ok": 57
+          },
+          {
+            "ok": 59
+          },
+          {
+            "ok": 61
+          },
+          {
+            "ok": 63
+          },
+          {
+            "ok": 65
+          },
+          {
+            "ok": 67
+          },
+          {
+            "ok": 69
+          },
+          {
+            "ok": 71
+          },
+          {
+            "ok": 73
+          },
+          {
+            "ok": 75
+          },
+          {
+            "ok": 77
+          },
+          {
+            "ok": 79
+          },
+          {
+            "ok": 81
+          },
+          {
+            "ok": 83
+          },
+          {
+            "ok": 85
+          },
+          {
+            "ok": 87
+          },
+          {
+            "ok": 89
+          },
+          {
+            "ok": 91
+          },
+          {
+            "ok": 93
+          },
+          {
+            "ok": 95
+          },
+          {
+            "ok": 97
+          },
+          {
+            "ok": 99
+          },
+          {
+            "ok": 101
+          },
+          {
+            "ok": 103
+          },
+          {
+            "ok": 105
+          },
+          {
+            "ok": 107
+          },
+          {
+            "ok": 109
+          },
+          {
+            "ok": 111
+          },
+          {
+            "ok": 113
+          },
+          {
+            "ok": 115
+          },
+          {
+            "ok": 117
+          },
+          {
+            "ok": 119
+          },
+          {
+            "ok": 121
+          },
+          {
+            "ok": 123
+          },
+          {
+            "ok": 125
+          },
+          {
+            "ok": 127
+          },
+          {
+            "ok": 129
+          },
+          {
+            "ok": 131
+          },
+          {
+            "ok": 133
+          },
+          {
+            "ok": 135
+          },
+          {
+            "ok": 137
+          },
+          {
+            "ok": 139
+          },
+          {
+            "ok": 141
+          },
+          {
+            "ok": 143
+          },
+          {
+            "ok": 145
+          },
+          {
+            "ok": 147
+          },
+          {
+            "ok": 149
+          },
+          {
+            "ok": 151
+          },
+          {
+            "ok": 153
+          },
+          {
+            "ok": 155
+          },
+          {
+            "ok": 157
+          },
+          {
+            "ok": 159
+          },
+          {
+            "ok": 161
+          },
+          {
+            "ok": 163
+          },
+          {
+            "ok": 165
+          },
+          {
+            "ok": 167
+          },
+          {
+            "ok": 169
+          },
+          {
+            "ok": 171
+          },
+          {
+            "ok": 173
+          },
+          {
+            "ok": 175
+          },
+          {
+            "ok": 177
+          },
+          {
+            "ok": 179
+          },
+          {
+            "ok": 181
+          },
+          {
+            "ok": 183
+          },
+          {
+            "ok": 185
+          },
+          {
+            "ok": 187
+          },
+          {
+            "ok": 189
+          },
+          {
+            "ok": 191
+          },
+          {
+            "ok": 193
+          },
+          {
+            "ok": 195
+          },
+          {
+            "ok": 197
+          },
+          {
+            "ok": 199
+          },
+          {
+            "ok": 201
+          },
+          {
+            "ok": 203
+          },
+          {
+            "ok": 205
+          },
+          {
+            "ok": 207
+          },
+          {
+            "ok": 209
+          },
+          {
+            "ok": 211
+          },
+          {
+            "ok": 213
+          },
+          {
+            "ok": 215
+          },
+          {
+            "ok": 217
+          },
+          {
+            "ok": 219
+          },
+          {
+            "ok": 221
+          },
+          {
+            "ok": 223
+          },
+          {
+            "ok": 225
+          },
+          {
+            "ok": 227
+          },
+          {
+            "ok": 229
+          },
+          {
+            "ok": 231
+          },
+          {
+            "ok": 233
+          },
+          {
+            "ok": 235
+          },
+          {
+            "ok": 237
+          },
+          {
+            "ok": 239
+          },
+          {
+            "ok": 241
+          },
+          {
+            "ok": 243
+          },
+          {
+            "ok": 245
+          },
+          {
+            "ok": 247
+          },
+          {
+            "ok": 249
+          },
+          {
+            "ok": 251
+          },
+          {
+            "ok": 253
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          },
+          {
+            "err": "Overflow",
+            "at": "mul"
+          }
+        ],
+        "vectors": 256
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "U32-sealed-observations",
+      "kind": "positive",
+      "criteria": [
+        6,
+        9,
+        15,
+        19
+      ],
+      "evidence": [
+        {
+          "op": "u32.add.checked",
+          "args": [
+            0,
+            0
+          ],
+          "expected": {
+            "ok": 0
+          },
+          "observed": {
+            "return": {
+              "ok": 0
+            }
+          }
+        },
+        {
+          "op": "u32.add.checked",
+          "args": [
+            0,
+            1
+          ],
+          "expected": {
+            "ok": 1
+          },
+          "observed": {
+            "return": {
+              "ok": 1
+            }
+          }
+        },
+        {
+          "op": "u32.add.checked",
+          "args": [
+            4294967295,
+            0
+          ],
+          "expected": {
+            "ok": 4294967295
+          },
+          "observed": {
+            "return": {
+              "ok": 4294967295
+            }
+          }
+        },
+        {
+          "op": "u32.add.checked",
+          "args": [
+            4294967295,
+            1
+          ],
+          "expected": {
+            "err": "Overflow"
+          },
+          "observed": {
+            "return": {
+              "err": "Overflow"
+            }
+          }
+        },
+        {
+          "op": "u32.mul.checked",
+          "args": [
+            65535,
+            65537
+          ],
+          "expected": {
+            "ok": 4294967295
+          },
+          "observed": {
+            "return": {
+              "ok": 4294967295
+            }
+          }
+        },
+        {
+          "op": "u32.mul.checked",
+          "args": [
+            65536,
+            65536
+          ],
+          "expected": {
+            "err": "Overflow"
+          },
+          "observed": {
+            "return": {
+              "err": "Overflow"
+            }
+          }
+        },
+        {
+          "op": "u32.sub.checked",
+          "args": [
+            0,
+            1
+          ],
+          "expected": {
+            "err": "Underflow"
+          },
+          "observed": {
+            "return": {
+              "err": "Underflow"
+            }
+          }
+        },
+        {
+          "op": "u32.sub.checked",
+          "args": [
+            4294967295,
+            4294967295
+          ],
+          "expected": {
+            "ok": 0
+          },
+          "observed": {
+            "return": {
+              "ok": 0
+            }
+          }
+        },
+        {
+          "op": "u32.convert.exact",
+          "args": [
+            0
+          ],
+          "expected": {
+            "ok": 0
+          },
+          "observed": {
+            "return": {
+              "ok": 0
+            }
+          }
+        },
+        {
+          "op": "u32.convert.exact",
+          "args": [
+            255
+          ],
+          "expected": {
+            "ok": 255
+          },
+          "observed": {
+            "return": {
+              "ok": 255
+            }
+          }
+        },
+        {
+          "op": "u32.convert.exact",
+          "args": [
+            256
+          ],
+          "expected": {
+            "err": "OutOfRange"
+          },
+          "observed": {
+            "return": {
+              "err": "OutOfRange"
+            }
+          }
+        },
+        {
+          "op": "u32.convert.exact",
+          "args": [
+            4294967295
+          ],
+          "expected": {
+            "err": "OutOfRange"
+          },
+          "observed": {
+            "return": {
+              "err": "OutOfRange"
+            }
+          }
+        },
+        {
+          "op": "u8.widen",
+          "args": [
+            255
+          ],
+          "expected": 255,
+          "observed": {
+            "return": 255
+          }
+        }
+      ],
+      "status": "Accepted"
+    },
+    {
+      "case": "tamper-coherent-operand-swap",
+      "kind": "negative",
+      "criteria": [
+        6,
+        13,
+        14,
+        15,
+        20
+      ],
+      "evidence": {
+        "artifactHash": "sha256:6c023d296d99ca8a4b48a39dce0d3f96898b59d317e75a9fcf63ce1943a84a8c",
+        "originalHash": "sha256:6bf4d1375630175531926c1d94914364150d7ab81438aea473c225d11791f68d",
+        "expectedCode": "LoweringMismatch",
+        "validate": {
+          "code": "LoweringMismatch",
+          "rule": "preserve source args",
+          "field": "/functions/independentValues/app/run/blocks/entry/op:compare/args"
+        },
+        "verify": {
+          "code": "LoweringMismatch",
+          "rule": "preserve source args",
+          "field": "/functions/independentValues/app/run/blocks/entry/op:compare/args"
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "tamper-operand",
+      "kind": "negative",
+      "criteria": [
+        6,
+        13,
+        14,
+        15,
+        20
+      ],
+      "evidence": {
+        "artifactHash": "sha256:c554d26ed6b6410f83f60d4e2e73ce8534972bcebd96531f5e1084f1f3674cab",
+        "originalHash": "sha256:6bf4d1375630175531926c1d94914364150d7ab81438aea473c225d11791f68d",
+        "expectedCode": "InvalidSSA",
+        "validate": {
+          "code": "InvalidSSA",
+          "rule": "resolved operand",
+          "field": "/functions/independentValues/app/run/blocks/entry/op:compare"
+        },
+        "verify": {
+          "code": "InvalidSSA",
+          "rule": "resolved operand",
+          "field": "/functions/independentValues/app/run/blocks/entry/op:compare"
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "tamper-type",
+      "kind": "negative",
+      "criteria": [
+        6,
+        13,
+        14,
+        15,
+        20
+      ],
+      "evidence": {
+        "artifactHash": "sha256:a4ad3d2ed7cb2a468b104bdf7d88d0753d0b3bbeb5f5079ff3a56fb038b9afe1",
+        "originalHash": "sha256:ec49dad59118b87cf5f44eb36e937540a06b74973a5f54a3e27aceb8dc5729a6",
+        "expectedCode": "TypeMismatch",
+        "validate": {
+          "code": "TypeMismatch",
+          "rule": "SSA definition type",
+          "field": "/functions/readingHistory/app/run/blocks/entry/op:latest"
+        },
+        "verify": {
+          "code": "TypeMismatch",
+          "rule": "SSA definition type",
+          "field": "/functions/readingHistory/app/run/blocks/entry/op:latest"
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "tamper-missing-terminator",
+      "kind": "negative",
+      "criteria": [
+        3,
+        13,
+        14,
+        15,
+        20
+      ],
+      "evidence": {
+        "artifactHash": "sha256:9dded02979a5e3b36e9f101055ce3478d66c543e627df32c826a249a79f75619",
+        "originalHash": "sha256:4af7afac049664703785f49b72c82234ef3a734b94773387446ff559681585d6",
+        "expectedCode": "InvalidCFG",
+        "validate": {
+          "code": "InvalidCFG",
+          "rule": "block must have a terminator",
+          "field": "/blocks/fire/terminator"
+        },
+        "verify": {
+          "code": "InvalidCFG",
+          "rule": "block must have a terminator",
+          "field": "/blocks/fire/terminator"
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "tamper-branch-target",
+      "kind": "negative",
+      "criteria": [
+        3,
+        13,
+        14,
+        15,
+        20
+      ],
+      "evidence": {
+        "artifactHash": "sha256:28ef6100c6a7e2b020186fff32efce62482a69f72584b599fba256eacfe18830",
+        "originalHash": "sha256:4af7afac049664703785f49b72c82234ef3a734b94773387446ff559681585d6",
+        "expectedCode": "InvalidCFG",
+        "validate": {
+          "code": "InvalidCFG",
+          "rule": "edge corresponds to terminator arm",
+          "field": "/functions/branchChoice/app/run/blocks/begin"
+        },
+        "verify": {
+          "code": "InvalidCFG",
+          "rule": "edge corresponds to terminator arm",
+          "field": "/functions/branchChoice/app/run/blocks/begin"
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "tamper-memory-edge",
+      "kind": "negative",
+      "criteria": [
+        7,
+        13,
+        14,
+        15,
+        20
+      ],
+      "evidence": {
+        "artifactHash": "sha256:1353f4b9de9ff1eaee956ea98eb256ffcfbbf47269737d72b29084b27d5c0530",
+        "originalHash": "sha256:ec49dad59118b87cf5f44eb36e937540a06b74973a5f54a3e27aceb8dc5729a6",
+        "expectedCode": "InvalidMemoryDependency",
+        "validate": {
+          "code": "InvalidMemoryDependency",
+          "rule": "required path-relative memory edge",
+          "field": "/functions/readingHistory/app/run/nodes/op:change/dependencies/memory"
+        },
+        "verify": {
+          "code": "InvalidMemoryDependency",
+          "rule": "required path-relative memory edge",
+          "field": "/functions/readingHistory/app/run/nodes/op:change/dependencies/memory"
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "tamper-read",
+      "kind": "negative",
+      "criteria": [
+        8,
+        13,
+        14,
+        15,
+        20
+      ],
+      "evidence": {
+        "artifactHash": "sha256:489b41b1417feaf4d86a01f17878afa3d319322b91ab8a523838af10c1c4ba6a",
+        "originalHash": "sha256:ec49dad59118b87cf5f44eb36e937540a06b74973a5f54a3e27aceb8dc5729a6",
+        "expectedCode": "EffectMismatch",
+        "validate": {
+          "code": "EffectMismatch",
+          "rule": "preserve source effects",
+          "field": "/functions/readingHistory/app/run/blocks/entry/op:first/effects"
+        },
+        "verify": {
+          "code": "EffectMismatch",
+          "rule": "preserve source effects",
+          "field": "/functions/readingHistory/app/run/blocks/entry/op:first/effects"
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "tamper-write",
+      "kind": "negative",
+      "criteria": [
+        8,
+        13,
+        14,
+        15,
+        20
+      ],
+      "evidence": {
+        "artifactHash": "sha256:554969ef312d5136e2d9b3b6f75af7542ee616d5a62f97c30143eefedc25d3ef",
+        "originalHash": "sha256:ec49dad59118b87cf5f44eb36e937540a06b74973a5f54a3e27aceb8dc5729a6",
+        "expectedCode": "EffectMismatch",
+        "validate": {
+          "code": "EffectMismatch",
+          "rule": "preserve source effects",
+          "field": "/functions/readingHistory/app/run/blocks/entry/op:change/effects"
+        },
+        "verify": {
+          "code": "EffectMismatch",
+          "rule": "preserve source effects",
+          "field": "/functions/readingHistory/app/run/blocks/entry/op:change/effects"
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "tamper-error-edge",
+      "kind": "negative",
+      "criteria": [
+        9,
+        13,
+        14,
+        15,
+        20
+      ],
+      "evidence": {
+        "artifactHash": "sha256:c865df7aaeda810b8da72fedac6b2901f55e92c5eaf02f05037022ac60b1d91c",
+        "originalHash": "sha256:777f1cf816f8dbda4dacfb060ced87237d0a0f093eaf9128d96bc717bd173d73",
+        "expectedCode": "InvalidErrorDependency",
+        "validate": {
+          "code": "InvalidErrorDependency",
+          "rule": "required path-relative error edge",
+          "field": "/functions/errorsInOrder/app/run/nodes/op:timesThree/dependencies/error"
+        },
+        "verify": {
+          "code": "InvalidErrorDependency",
+          "rule": "required path-relative error edge",
+          "field": "/functions/errorsInOrder/app/run/nodes/op:timesThree/dependencies/error"
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "tamper-external-effect",
+      "kind": "negative",
+      "criteria": [
+        10,
+        13,
+        14,
+        15,
+        20
+      ],
+      "evidence": {
+        "artifactHash": "sha256:ffe5009b5789ed885848957a7a7dd932016ec913620dbbf68e6861d0c31f1a64",
+        "originalHash": "sha256:13c12b585e294e94f02847d0c986401d238c54c15fb14f9756b9beed6ceefad4",
+        "expectedCode": "InvalidEffectDependency",
+        "validate": {
+          "code": "InvalidEffectDependency",
+          "rule": "required path-relative effect edge",
+          "field": "/functions/notifications/app/run/nodes/op:publishA/dependencies/effect"
+        },
+        "verify": {
+          "code": "InvalidEffectDependency",
+          "rule": "required path-relative effect edge",
+          "field": "/functions/notifications/app/run/nodes/op:publishA/dependencies/effect"
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "tamper-origin",
+      "kind": "negative",
+      "criteria": [
+        12,
+        13,
+        14,
+        15,
+        20
+      ],
+      "evidence": {
+        "artifactHash": "sha256:fde6464632a839e0a759c311517935e5800b3267a28d1c62c60dd0553a1317bf",
+        "originalHash": "sha256:4af7afac049664703785f49b72c82234ef3a734b94773387446ff559681585d6",
+        "expectedCode": "InvalidOrigin",
+        "validate": {
+          "code": "InvalidOrigin",
+          "rule": "origin belongs to this source occurrence",
+          "field": "/nodes/op:wide/origin"
+        },
+        "verify": {
+          "code": "InvalidOrigin",
+          "rule": "origin belongs to this source occurrence",
+          "field": "/nodes/op:wide/origin"
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "tamper-source-hash",
+      "kind": "negative",
+      "criteria": [
+        13,
+        14,
+        15,
+        18,
+        20
+      ],
+      "evidence": {
+        "artifactHash": "sha256:8983abb2f8ae7d62ffa316f7877a25a2bf4eab8b7817713515e1047cc0187610",
+        "originalHash": "sha256:ec49dad59118b87cf5f44eb36e937540a06b74973a5f54a3e27aceb8dc5729a6",
+        "expectedCode": "SnapshotMismatch",
+        "validate": {
+          "code": "SnapshotMismatch",
+          "rule": "artifact names the selected semantic input",
+          "field": "/sirHash"
+        },
+        "verify": {
+          "code": "SnapshotMismatch",
+          "rule": "artifact names the selected semantic input",
+          "field": "/sirHash"
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "tamper-revision",
+      "kind": "negative",
+      "criteria": [
+        13,
+        14,
+        15,
+        18,
+        20
+      ],
+      "evidence": {
+        "artifactHash": "sha256:a52f0b086774fa2fcd059863de19dec95f3cbfe274ab63ebca07ee5e79360d0e",
+        "originalHash": "sha256:4af7afac049664703785f49b72c82234ef3a734b94773387446ff559681585d6",
+        "expectedCode": "SnapshotMismatch",
+        "validate": {
+          "code": "SnapshotMismatch",
+          "rule": "separately selected semantic input",
+          "field": "/revision"
+        },
+        "verify": {
+          "code": "SnapshotMismatch",
+          "rule": "separately selected semantic input",
+          "field": "/revision"
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "tamper-invalid-merge",
+      "kind": "negative",
+      "criteria": [
+        4,
+        13,
+        14,
+        15,
+        20
+      ],
+      "evidence": {
+        "artifactHash": "sha256:0cc924767e978fcb9e6c07bbf53821238b06eec6ec357fe77b4dea6d9685a63d",
+        "originalHash": "sha256:c278a04763cec67b9d31cdd2fed3643d8cb9994d2adebd857ba224e8ad19c443",
+        "expectedCode": "InvalidSSA",
+        "validate": {
+          "code": "InvalidSSA",
+          "rule": "ordered merge arguments incl. edge-specific payload",
+          "field": "/functions/countToBound/app/run/blocks/next"
+        },
+        "verify": {
+          "code": "InvalidSSA",
+          "rule": "ordered merge arguments incl. edge-specific payload",
+          "field": "/functions/countToBound/app/run/blocks/next"
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "tamper-reaching-write",
+      "kind": "negative",
+      "criteria": [
+        7,
+        13,
+        14,
+        15,
+        20
+      ],
+      "evidence": {
+        "artifactHash": "sha256:1bd3378209bce326870fcd7c62d4af54a6838e1ee165f8cdb43ed5be566220ba",
+        "originalHash": "sha256:ec49dad59118b87cf5f44eb36e937540a06b74973a5f54a3e27aceb8dc5729a6",
+        "expectedCode": "InvalidMemoryDependency",
+        "validate": {
+          "code": "InvalidMemoryDependency",
+          "rule": "required path-relative memory edge",
+          "field": "/functions/readingHistory/app/run/nodes/op:latest/dependencies/memory"
+        },
+        "verify": {
+          "code": "InvalidMemoryDependency",
+          "rule": "required path-relative memory edge",
+          "field": "/functions/readingHistory/app/run/nodes/op:latest/dependencies/memory"
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "tamper-snapshot-root",
+      "kind": "negative",
+      "criteria": [
+        13,
+        14,
+        15,
+        18,
+        20
+      ],
+      "evidence": {
+        "artifactHash": "sha256:d4000b3504cabadff2b6a629eec4bb212d5c72c11fe56e103720d722fa0d9818",
+        "originalHash": "sha256:4af7afac049664703785f49b72c82234ef3a734b94773387446ff559681585d6",
+        "expectedCode": "SnapshotMismatch",
+        "validate": {
+          "code": "SnapshotMismatch",
+          "rule": "separately selected semantic input",
+          "field": "/root"
+        },
+        "verify": {
+          "code": "SnapshotMismatch",
+          "rule": "separately selected semantic input",
+          "field": "/root"
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "tamper-ownership-state",
+      "kind": "negative",
+      "criteria": [
+        7,
+        13,
+        14,
+        15,
+        20
+      ],
+      "evidence": {
+        "artifactHash": "sha256:2355829a2d37049c1687e13ed654d7f2181be8cce8acb8ecb328a69dddba6fd2",
+        "originalHash": "sha256:b4dd6bfd821381a47b26eb4dcddc145e61c6fb6e64166b67ef4a923319716bdd",
+        "expectedCode": "InvalidSIR",
+        "validate": {
+          "code": "InvalidSIR",
+          "rule": "consecutive program points compose",
+          "field": "/blocks/entry"
+        },
+        "verify": {
+          "code": "InvalidSIR",
+          "rule": "consecutive program points compose",
+          "field": "/blocks/entry"
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "tamper-use-before-definition",
+      "kind": "negative",
+      "criteria": [
+        5,
+        13,
+        14,
+        15,
+        20
+      ],
+      "evidence": {
+        "artifactHash": "sha256:54b717ace9ca81fcee258017fd9875bbfff2adc31117b319492ddc1d743eb891",
+        "originalHash": "sha256:6bf4d1375630175531926c1d94914364150d7ab81438aea473c225d11791f68d",
+        "expectedCode": "InvalidSSA",
+        "validate": {
+          "code": "InvalidSSA",
+          "rule": "definition dominates every reachable use",
+          "field": "/functions/independentValues/app/run/values/v:north"
+        },
+        "verify": {
+          "code": "InvalidSSA",
+          "rule": "definition dominates every reachable use",
+          "field": "/functions/independentValues/app/run/values/v:north"
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "tamper-non-dominating-definition",
+      "kind": "negative",
+      "criteria": [
+        5,
+        13,
+        14,
+        15,
+        20
+      ],
+      "evidence": {
+        "artifactHash": "sha256:9623e96b43c7f55789a2d1e2d2f1850c36948133f9dc4c65c82ad3a953d68676",
+        "originalHash": "sha256:4af7afac049664703785f49b72c82234ef3a734b94773387446ff559681585d6",
+        "expectedCode": "InvalidSSA",
+        "validate": {
+          "code": "InvalidSSA",
+          "rule": "ordered merge arguments incl. edge-specific payload",
+          "field": "/functions/branchChoice/app/run/blocks/ice"
+        },
+        "verify": {
+          "code": "InvalidSSA",
+          "rule": "ordered merge arguments incl. edge-specific payload",
+          "field": "/functions/branchChoice/app/run/blocks/ice"
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "tamper-dependent-order",
+      "kind": "negative",
+      "criteria": [
+        11,
+        13,
+        14,
+        15,
+        20
+      ],
+      "evidence": {
+        "artifactHash": "sha256:899aafe5c0cfb37893bc1bfd9557e7a06db5e77d6615d1d93ec8b54ef1c85950",
+        "originalHash": "sha256:ec49dad59118b87cf5f44eb36e937540a06b74973a5f54a3e27aceb8dc5729a6",
+        "expectedCode": "InvalidMemoryDependency",
+        "validate": {
+          "code": "InvalidMemoryDependency",
+          "rule": "W2 reaching writer has no feasible occurrence",
+          "field": "/functions/readingHistory/app/run/nodes/op:latest/dependencies"
+        },
+        "verify": {
+          "code": "InvalidMemoryDependency",
+          "rule": "W2 reaching writer has no feasible occurrence",
+          "field": "/functions/readingHistory/app/run/nodes/op:latest/dependencies"
+        },
+        "counterexample": {
+          "inputs": [
+            "bin",
+            21
+          ],
+          "initialMemory": {
+            "bin": 7
+          },
+          "original": {
+            "termination": {
+              "return": false
+            },
+            "events": [
+              [
+                "read",
+                "bin",
+                7
+              ],
+              [
+                "read",
+                "bin",
+                7
+              ],
+              [
+                "write",
+                "bin",
+                21
+              ],
+              [
+                "read",
+                "bin",
+                21
+              ]
+            ],
+            "errors": [],
+            "memory": {
+              "bin": 21
+            }
+          },
+          "damaged": {
+            "termination": {
+              "return": true
+            },
+            "events": [
+              [
+                "read",
+                "bin",
+                7
+              ],
+              [
+                "read",
+                "bin",
+                7
+              ],
+              [
+                "read",
+                "bin",
+                7
+              ],
+              [
+                "write",
+                "bin",
+                21
+              ]
+            ],
+            "errors": [],
+            "memory": {
+              "bin": 21
+            }
+          }
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "tamper-entire-port-operation",
+      "kind": "negative",
+      "criteria": [
+        10,
+        13,
+        14,
+        15,
+        20
+      ],
+      "evidence": {
+        "artifactHash": "sha256:bdb693e9c2d96362e512757dec4300ef5b86d8c007a8f1d62fa0e52b6acc4d9d",
+        "originalHash": "sha256:13c12b585e294e94f02847d0c986401d238c54c15fb14f9756b9beed6ceefad4",
+        "expectedCode": "InvalidSSA",
+        "validate": {
+          "code": "InvalidSSA",
+          "rule": "closed SSA definition table",
+          "field": "/functions/notifications/app/run"
+        },
+        "verify": {
+          "code": "InvalidSSA",
+          "rule": "closed SSA definition table",
+          "field": "/functions/notifications/app/run"
+        },
+        "counterexample": {
+          "inputs": [],
+          "initialMemory": {},
+          "original": {
+            "termination": {
+              "return": 5
+            },
+            "events": [
+              [
+                "external",
+                "publishA",
+                [
+                  65,
+                  10
+                ],
+                [
+                  65,
+                  10
+                ],
+                2
+              ],
+              [
+                "external",
+                "publishB",
+                [
+                  66,
+                  10
+                ],
+                [
+                  66,
+                  10
+                ],
+                2
+              ]
+            ],
+            "errors": [],
+            "memory": {}
+          },
+          "damaged": {
+            "termination": {
+              "return": 5
+            },
+            "events": [
+              [
+                "external",
+                "publishB",
+                [
+                  66,
+                  10
+                ],
+                [
+                  66,
+                  10
+                ],
+                2
+              ]
+            ],
+            "errors": [],
+            "memory": {}
+          }
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "tamper-publication-dependency",
+      "kind": "negative",
+      "criteria": [
+        11,
+        13,
+        14,
+        15,
+        20
+      ],
+      "evidence": {
+        "artifactHash": "sha256:3a0972091a2785cd9cd83e4587c8ba70647ef8e7c7573c2b8993c46c67101f24",
+        "originalHash": "sha256:13c12b585e294e94f02847d0c986401d238c54c15fb14f9756b9beed6ceefad4",
+        "expectedCode": "InvalidPublicationDependency",
+        "validate": {
+          "code": "InvalidPublicationDependency",
+          "rule": "required path-relative publication edge",
+          "field": "/functions/notifications/app/run/nodes/op:done/dependencies/publication"
+        },
+        "verify": {
+          "code": "InvalidPublicationDependency",
+          "rule": "required path-relative publication edge",
+          "field": "/functions/notifications/app/run/nodes/op:done/dependencies/publication"
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "wire-schema",
+      "kind": "positive",
+      "criteria": [
+        1,
+        19,
+        22
+      ],
+      "evidence": {
+        "id": "urn:aura:oir:1",
+        "digest": "97050d2c6f11e3caefa9f3fc4cfe73180aeeb73997bf8f62f3cff1c9321522d1"
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "no-pin",
+      "kind": "negative",
+      "criteria": [
+        13,
+        18,
+        20,
+        22
+      ],
+      "evidence": {
+        "status": "Unknown",
+        "severity": "error",
+        "reason": "source-relative obligations require an accepted pinned SIR",
+        "diagnostic": {
+          "version": 1,
+          "stage": "validation",
+          "revision": null,
+          "module": null,
+          "definition": null,
+          "node": null,
+          "field": "/sirHash",
+          "route": [],
+          "code": "InvalidEvidence",
+          "rule": "source-relative obligations require an accepted pinned SIR",
+          "expected": null,
+          "actual": null
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "absent-source",
+      "kind": "negative",
+      "criteria": [
+        13,
+        18,
+        20,
+        22
+      ],
+      "evidence": {
+        "status": "Unknown",
+        "severity": "error",
+        "reason": "source-relative obligations require an accepted pinned SIR",
+        "diagnostic": {
+          "version": 1,
+          "stage": "validation",
+          "revision": null,
+          "module": null,
+          "definition": null,
+          "node": null,
+          "field": "/sirHash",
+          "route": [],
+          "code": "InvalidEvidence",
+          "rule": "source-relative obligations require an accepted pinned SIR",
+          "expected": null,
+          "actual": null
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "insufficient-budget",
+      "kind": "negative",
+      "criteria": [
+        13,
+        18,
+        20,
+        22
+      ],
+      "evidence": {
+        "status": "Unknown",
+        "severity": "error",
+        "reason": "control-flow and state certificate budget",
+        "diagnostic": {
+          "version": 1,
+          "stage": "validation",
+          "revision": null,
+          "module": null,
+          "definition": null,
+          "node": null,
+          "field": null,
+          "route": [],
+          "code": "ResourceLimit",
+          "rule": "control-flow and state certificate budget",
+          "expected": null,
+          "actual": null
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "fresh-combination",
+      "kind": "positive",
+      "criteria": [
+        2,
+        4,
+        15,
+        16,
+        19
+      ],
+      "evidence": {
+        "revision": "sha256:d57fedcb374359c0782dd09565a3ab777f05e3d4cb07649665cba32502750be1",
+        "oirHash": "sha256:04260e7cfe6fcaaa03df3fe4d83843d67208e0899caca671b5f39e719b027148",
+        "observation": {
+          "termination": {
+            "return": 175
+          },
+          "events": [],
+          "errors": [],
+          "memory": {}
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "independent-reordering",
+      "kind": "positive",
+      "criteria": [
+        5,
+        11,
+        13,
+        15,
+        19
+      ],
+      "evidence": {
+        "original": "sha256:6bf4d1375630175531926c1d94914364150d7ab81438aea473c225d11791f68d",
+        "swapped": "sha256:a28b96a2f4f025373e168e6f4d676af633a8136c07b5d4808f81ece30e88297d",
+        "traces": [
+          {
+            "termination": {
+              "return": false
+            },
+            "events": [],
+            "errors": [],
+            "memory": {}
+          },
+          {
+            "termination": {
+              "return": true
+            },
+            "events": [],
+            "errors": [],
+            "memory": {}
+          }
+        ]
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "call-halt-memory-barriers",
+      "kind": "positive",
+      "criteria": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        15,
+        19
+      ],
+      "evidence": {
+        "prefixEdges": [
+          [
+            "before",
+            "enter",
+            "error",
+            "read-at-possible-stop"
+          ],
+          [
+            "enter",
+            "between",
+            "error",
+            "read-at-possible-stop"
+          ],
+          [
+            "seed",
+            "enter",
+            "publication",
+            "state-at-possible-stop"
+          ],
+          [
+            "loan",
+            "enter",
+            "publication",
+            "state-at-possible-stop"
+          ],
+          [
+            "enter",
+            "close",
+            "publication",
+            "state-at-possible-stop"
+          ],
+          [
+            "checkedBefore",
+            "enter",
+            "error",
+            "outcome-order"
+          ],
+          [
+            "enter",
+            "checkedAfter",
+            "error",
+            "outcome-order"
+          ],
+          [
+            "between",
+            "report",
+            "effect",
+            "read-at-port"
+          ],
+          [
+            "report",
+            "last",
+            "effect",
+            "read-at-port"
+          ],
+          [
+            "report",
+            "overwrite",
+            "publication",
+            "state-at-possible-stop"
+          ]
+        ],
+        "reorderedRead": "InvalidLowering",
+        "field": "/functions/prefixAtExit/app/run/nodes/op:before/dependencies/error",
+        "totalCalls": {
+          "calls": {
+            "op:first": {
+              "mayNotReturn": false,
+              "errors": []
+            },
+            "op:second": {
+              "mayNotReturn": false,
+              "errors": []
+            },
+            "op:possibleError": {
+              "mayNotReturn": false,
+              "errors": [
+                "Overflow"
+              ]
+            },
+            "op:output": {
+              "mayNotReturn": true,
+              "errors": [
+                "ShortWrite",
+                "WriteFailure"
+              ]
+            }
+          },
+          "reordered": [
+            "op:second",
+            "op:first"
+          ],
+          "forged": "InvalidCallBoundary"
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "pinned-handoff-boundary",
+      "kind": "positive",
+      "criteria": [
+        12,
+        13,
+        15,
+        17,
+        18,
+        19,
+        21,
+        22
+      ],
+      "evidence": {
+        "projects": {
+          "provider": {
+            "root": "sha256:c26504613a61888f0ccbae22b9162b0cff03725558d44dee8947e11e95c23a10",
+            "revision": "sha256:1a437e618262e426e517dd79cf5796ea404513d56501daa590d78d8d735afacf"
+          },
+          "client": {
+            "root": "sha256:aeac74094deb4eb6416ba9c538dd7864a8bbb8b176e4eb05427c6ee9a5078b33",
+            "revision": "sha256:c1f64cf882502312db557207502dbca7aef171db47c397e53bf918094c04a422"
+          }
+        },
+        "newHead": "sha256:8d49b93ade2e8c084efdbd944c5eeb79716803ae35c7c1535514272c88f96cf5",
+        "removedOriginalStore": true,
+        "disabledBuilder": {
+          "status": "Accepted",
+          "revision": "sha256:c1f64cf882502312db557207502dbca7aef171db47c397e53bf918094c04a422",
+          "root": "sha256:aeac74094deb4eb6416ba9c538dd7864a8bbb8b176e4eb05427c6ee9a5078b33",
+          "sirHash": "sha256:cebfc312411c9d179102e5b29eebfa3023f42f7bffd9857562ecf091077fa84e",
+          "oirHash": "sha256:4739f1d0c34ea1e916f504c4065363fcfac752a723a520bdc61b9f9895e6aec6",
+          "witness": {
+            "rule": "Core0.SIR1-OIR1/1",
+            "functions": 3,
+            "sourceOccurrences": 8,
+            "obligations": [
+              "control-and-guards",
+              "SSA-and-edge-payloads",
+              "typed-results",
+              "memory-and-rights",
+              "first-error-and-halt",
+              "external-actions",
+              "publication-order",
+              "source-provenance"
+            ]
+          }
+        },
+        "foreignOrigin": {
+          "status": "Rejected",
+          "severity": "error",
+          "reason": "origin belongs to this source occurrence",
+          "diagnostic": {
+            "version": 1,
+            "stage": "validation",
+            "revision": "sha256:1a437e618262e426e517dd79cf5796ea404513d56501daa590d78d8d735afacf",
+            "module": "sensor",
+            "definition": "touch",
+            "node": null,
+            "field": "/nodes/op:done/origin",
+            "route": [],
+            "code": "InvalidOrigin",
+            "rule": "origin belongs to this source occurrence",
+            "expected": [
+              "provider",
+              "sensor",
+              "touch",
+              "entry",
+              "sha256:1a437e618262e426e517dd79cf5796ea404513d56501daa590d78d8d735afacf",
+              "sha256:c26504613a61888f0ccbae22b9162b0cff03725558d44dee8947e11e95c23a10",
+              "done",
+              "return",
+              1
+            ],
+            "actual": [
+              "provider",
+              "sensor",
+              "touch",
+              "entry",
+              "sha256:1a437e618262e426e517dd79cf5796ea404513d56501daa590d78d8d735afacf",
+              "sha256:aeac74094deb4eb6416ba9c538dd7864a8bbb8b176e4eb05427c6ee9a5078b33",
+              "done",
+              "return",
+              1
+            ]
+          }
+        },
+        "forgedHandle": {
+          "status": "Rejected",
+          "severity": "error",
+          "reason": "W2 handle snapshot",
+          "diagnostic": {
+            "version": 1,
+            "stage": "validation",
+            "revision": null,
+            "module": null,
+            "definition": null,
+            "node": null,
+            "field": "/root",
+            "route": [],
+            "code": "SnapshotMismatch",
+            "rule": "W2 handle snapshot",
+            "expected": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+            "actual": "sha256:aeac74094deb4eb6416ba9c538dd7864a8bbb8b176e4eb05427c6ee9a5078b33"
+          }
+        },
+        "unknownOp": {
+          "status": "Rejected",
+          "severity": "error",
+          "reason": "no W3 rule for this required opcode/version",
+          "diagnostic": {
+            "version": 1,
+            "stage": "validation",
+            "revision": null,
+            "module": null,
+            "definition": null,
+            "node": null,
+            "field": "/functions/client/app/relay/done",
+            "route": [],
+            "code": "UnknownRequiredOp",
+            "rule": "no W3 rule for this required opcode/version",
+            "expected": null,
+            "actual": [
+              "unknown.next",
+              1
+            ]
+          }
+        },
+        "noncanonicalFile": {
+          "status": "Rejected",
+          "severity": "error",
+          "reason": "canonical UTF-8 OIR/1 object required",
+          "diagnostic": {
+            "version": 1,
+            "stage": "validation",
+            "revision": null,
+            "module": null,
+            "definition": null,
+            "node": null,
+            "field": null,
+            "route": [],
+            "code": "InvalidOIR",
+            "rule": "canonical UTF-8 OIR/1 object required",
+            "expected": null,
+            "actual": null
+          }
+        },
+        "badGraphWithoutPin": {
+          "status": "Rejected",
+          "severity": "error",
+          "reason": "origin belongs to this source occurrence",
+          "diagnostic": {
+            "version": 1,
+            "stage": "validation",
+            "revision": "sha256:1a437e618262e426e517dd79cf5796ea404513d56501daa590d78d8d735afacf",
+            "module": "sensor",
+            "definition": "touch",
+            "node": null,
+            "field": "/nodes/op:done/origin",
+            "route": [],
+            "code": "InvalidOrigin",
+            "rule": "origin belongs to this source occurrence",
+            "expected": [
+              "provider",
+              "sensor",
+              "touch",
+              "entry",
+              "sha256:1a437e618262e426e517dd79cf5796ea404513d56501daa590d78d8d735afacf",
+              "sha256:c26504613a61888f0ccbae22b9162b0cff03725558d44dee8947e11e95c23a10",
+              "done",
+              "return",
+              1
+            ],
+            "actual": [
+              "provider",
+              "sensor",
+              "touch",
+              "entry",
+              "sha256:1a437e618262e426e517dd79cf5796ea404513d56501daa590d78d8d735afacf",
+              "sha256:aeac74094deb4eb6416ba9c538dd7864a8bbb8b176e4eb05427c6ee9a5078b33",
+              "done",
+              "return",
+              1
+            ]
+          }
+        },
+        "wrongDigestWithoutSource": {
+          "status": "Rejected",
+          "severity": "error",
+          "reason": "artifact names the selected semantic input",
+          "diagnostic": {
+            "version": 1,
+            "stage": "validation",
+            "revision": null,
+            "module": null,
+            "definition": null,
+            "node": null,
+            "field": "/sirHash",
+            "route": [],
+            "code": "SnapshotMismatch",
+            "rule": "artifact names the selected semantic input",
+            "expected": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+            "actual": "sha256:cebfc312411c9d179102e5b29eebfa3023f42f7bffd9857562ecf091077fa84e"
+          }
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "generated-CFG-property",
+      "kind": "positive",
+      "criteria": [
+        3,
+        4,
+        5,
+        6,
+        16,
+        19
+      ],
+      "evidence": {
+        "seedRange": [
+          0,
+          39
+        ],
+        "programs": 40,
+        "blocks": 315,
+        "edges": 510,
+        "backedges": 157,
+        "strictWireMutationsRejected": 3,
+        "unreachablePredecessorVerified": true
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "immutable-W4-handoff",
+      "kind": "positive",
+      "criteria": [
+        1,
+        18,
+        19,
+        22
+      ],
+      "evidence": {
+        "oirHash": "sha256:cdd2705d9529d20d5143eda592c3045d7a4167a4402eb84f31586d7f0cdef832",
+        "format": "AURA.OIR/1"
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "isolated-cli-processes",
+      "kind": "positive",
+      "criteria": [
+        2,
+        13,
+        17,
+        18,
+        19,
+        22
+      ],
+      "evidence": {
+        "processSeeds": [
+          0,
+          31,
+          271
+        ],
+        "sha256": "353be908dc3a10b7c99fabd3cbc4b83b11eda439a1c40a150b14f5df5e47374a",
+        "size": 13212,
+        "actions": {
+          "validate": {
+            "oirHash": "sha256:ec49dad59118b87cf5f44eb36e937540a06b74973a5f54a3e27aceb8dc5729a6",
+            "revision": "sha256:eddcb1b5d10c0f95a98d6594b9eb6dd3beeeaea981eea2102d83b06b8c3125e2",
+            "root": "sha256:8cd9232ae895673bfdae1322fb9cfa6b59bb6ea4acef31679c4ffb42009cedee",
+            "sirHash": "sha256:e9742f29a7a5c934e469a84f8f251ae2715de2ff7d482ec9bce791939b88fd4e",
+            "status": "Accepted",
+            "witness": {
+              "functions": 1,
+              "obligations": [
+                "control-and-guards",
+                "SSA-and-edge-payloads",
+                "typed-results",
+                "memory-and-rights",
+                "first-error-and-halt",
+                "external-actions",
+                "publication-order",
+                "source-provenance"
+              ],
+              "rule": "Core0.SIR1-OIR1/1",
+              "sourceOccurrences": 6
+            }
+          },
+          "inspect": {
+            "format": "AURA.OIR/1",
+            "functions": [
+              {
+                "blocks": 1,
+                "edges": 0,
+                "id": [
+                  "readingHistory",
+                  "app",
+                  "run"
+                ],
+                "values": 7
+              }
+            ],
+            "oirHash": "sha256:ec49dad59118b87cf5f44eb36e937540a06b74973a5f54a3e27aceb8dc5729a6",
+            "revision": "sha256:eddcb1b5d10c0f95a98d6594b9eb6dd3beeeaea981eea2102d83b06b8c3125e2",
+            "root": "sha256:8cd9232ae895673bfdae1322fb9cfa6b59bb6ea4acef31679c4ffb42009cedee",
+            "sirHash": "sha256:e9742f29a7a5c934e469a84f8f251ae2715de2ff7d482ec9bce791939b88fd4e",
+            "validation": {
+              "diagnostic": {
+                "actual": null,
+                "code": "InvalidEvidence",
+                "definition": null,
+                "expected": null,
+                "field": "/sirHash",
+                "module": null,
+                "node": null,
+                "revision": null,
+                "route": [],
+                "rule": "source-relative obligations require an accepted pinned SIR",
+                "stage": "validation",
+                "version": 1
+              },
+              "reason": "source-relative obligations require an accepted pinned SIR",
+              "severity": "error",
+              "status": "Unknown"
+            }
+          },
+          "verify": {
+            "oirHash": "sha256:ec49dad59118b87cf5f44eb36e937540a06b74973a5f54a3e27aceb8dc5729a6",
+            "revision": "sha256:eddcb1b5d10c0f95a98d6594b9eb6dd3beeeaea981eea2102d83b06b8c3125e2",
+            "root": "sha256:8cd9232ae895673bfdae1322fb9cfa6b59bb6ea4acef31679c4ffb42009cedee",
+            "sirHash": "sha256:e9742f29a7a5c934e469a84f8f251ae2715de2ff7d482ec9bce791939b88fd4e",
+            "status": "Accepted",
+            "witness": {
+              "functions": 1,
+              "obligations": [
+                "control-and-guards",
+                "SSA-and-edge-payloads",
+                "typed-results",
+                "memory-and-rights",
+                "first-error-and-halt",
+                "external-actions",
+                "publication-order",
+                "source-provenance"
+              ],
+              "rule": "Core0.SIR1-OIR1/1",
+              "sourceOccurrences": 6
+            }
+          }
+        },
+        "unknown": {
+          "diagnostic": {
+            "actual": null,
+            "code": "InvalidEvidence",
+            "definition": null,
+            "expected": null,
+            "field": "/sirHash",
+            "module": null,
+            "node": null,
+            "revision": null,
+            "route": [],
+            "rule": "source-relative obligations require an accepted pinned SIR",
+            "stage": "validation",
+            "version": 1
+          },
+          "reason": "source-relative obligations require an accepted pinned SIR",
+          "severity": "error",
+          "status": "Unknown"
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "growing-graphs",
+      "kind": "positive",
+      "criteria": [
+        3,
+        6,
+        19,
+        22
+      ],
+      "evidence": [
+        {
+          "functions": 2,
+          "blocks": 6,
+          "operations": 6,
+          "bytes": 11628,
+          "W1W2Ms": 6.974,
+          "W3WithValidationMs": 5.595,
+          "validateMs": 4.51
+        },
+        {
+          "functions": 4,
+          "blocks": 20,
+          "operations": 20,
+          "bytes": 33922,
+          "W1W2Ms": 18.34,
+          "W3WithValidationMs": 12.786,
+          "validateMs": 11.886
+        },
+        {
+          "functions": 8,
+          "blocks": 72,
+          "operations": 72,
+          "bytes": 113694,
+          "W1W2Ms": 66.434,
+          "W3WithValidationMs": 41.309,
+          "validateMs": 37.633
+        }
+      ],
+      "status": "Accepted"
+    }
+  ]
+}

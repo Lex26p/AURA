@@ -1,0 +1,31 @@
+2026-11-19T13:47:44+00:00
+Linux 6.18.40.1-microsoft-standard-WSL2 x86_64
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+cmake version 4.2.3
+g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+1.13.2
+OpenSSL 3.5.5 27 Jan 2026 (Library: OpenSSL 3.5.5 27 Jan 2026)
+Python 3.14.4
+bin/linux/aura:       ELF 64-bit LSB pie executable, x86-64, version 1 (GNU/Linux), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=3c5bd7575d6786914384046829705de753f9a73f, for GNU/Linux 3.2.0, not stripped
+bin/windows/aura.exe: PE32+ executable for MS Windows 6.00 (console), x86-64, 7 sections
+c5280af7894735557ec611b5027294028fe514593bfc9dbec5713663a38c90b0  bin/linux/aura
+24fe645d545c9d890c6a8d18563b0ce15ef5afc49b93528cd3ef8702a3ce6cb1  bin/windows/aura.exe
+ 0x0000000000000001 (NEEDED)             Shared library: [libcrypto.so.3]
+ 0x0000000000000001 (NEEDED)             Shared library: [libstdc++.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+	linux-vdso.so.1 (0x00007f33978d5000)
+	libcrypto.so.3 => /usr/lib/x86_64-linux-gnu/libcrypto.so.3 (0x00007f3397200000)
+	libstdc++.so.6 => /usr/lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007f3396e00000)
+	libgcc_s.so.1 => /usr/lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007f33971d2000)
+	libc.so.6 => /usr/lib/x86_64-linux-gnu/libc.so.6 (0x00007f3396a00000)
+	libz.so.1 => /usr/lib/x86_64-linux-gnu/libz.so.1 (0x00007f339781a000)
+	libzstd.so.1 => /usr/lib/x86_64-linux-gnu/libzstd.so.1 (0x00007f339710d000)
+	libm.so.6 => /usr/lib/x86_64-linux-gnu/libm.so.6 (0x00007f3396cda000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007f33978d7000)
+MSVC 19.52.37025, Windows SDK 10.0.26100.0, Visual Studio 18 2026 x64 Release /MT
+ 9727 evidence/scenarios-linux.json
+ 9727 evidence/scenarios-windows.json
+19454 total
+58a599a7973270adaa0b41950f5d7708fa7aa0f09f790037a6a6238083aaf704  evidence/scenarios-linux.json
+58a599a7973270adaa0b41950f5d7708fa7aa0f09f790037a6a6238083aaf704  evidence/scenarios-windows.json

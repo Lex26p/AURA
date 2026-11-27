@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "types": [
+    {
+      "type": "Unit",
+      "identity": "builtin",
+      "values": "one unit",
+      "create": "unit operand or empty return",
+      "operations": "copy, return",
+      "restriction": "not a condition",
+      "diagnostic": "TypeMismatch"
+    },
+    {
+      "type": "Bool",
+      "identity": "builtin",
+      "values": "false, true",
+      "create": "bool operand or comparison",
+      "operations": "copy, condbr",
+      "restriction": "numeric coercion forbidden",
+      "diagnostic": "TypeMismatch"
+    },
+    {
+      "type": "U8",
+      "identity": "builtin",
+      "values": "0..255",
+      "create": "context or u8 operand",
+      "operations": "checked arithmetic, six comparisons, widen, copy",
+      "restriction": "unsigned exact intermediates",
+      "diagnostic": "LiteralOutOfRange"
+    },
+    {
+      "type": "U32",
+      "identity": "builtin",
+      "values": "0..4294967295",
+      "create": "context or u32 operand",
+      "operations": "checked arithmetic, six comparisons, convert.exact, index, copy",
+      "restriction": "no mixed-width implicit operations",
+      "diagnostic": "LiteralOutOfRange"
+    },
+    {
+      "type": "record",
+      "identity": "(project,origin module,DefID)",
+      "values": "one value for each ordered FieldID",
+      "create": "record.make",
+      "operations": "record.field; copy iff all fields copy; move",
+      "restriction": "no recursive layout; field equality by ID",
+      "diagnostic": "BadField"
+    },
+    {
+      "type": "enum",
+      "identity": "(project,origin module,DefID)",
+      "values": "one declared VariantID",
+      "create": "enum.make",
+      "operations": "enum.match, copy",
+      "restriction": "no user payload; distinct origins never unify",
+      "diagnostic": "BadVariant"
+    },
+    {
+      "type": "array",
+      "identity": "(N,T)",
+      "values": "ordered N copiable elements",
+      "create": "array.make",
+      "operations": "array.read, array.write, copy",
+      "restriction": "U32 index; Bounds before memory; length/stride overflow is static",
+      "diagnostic": "Bounds"
+    },
+    {
+      "type": "Result",
+      "identity": "registry form ID/version",
+      "values": "Ok(T) or a listed Err",
+      "create": "result.ok/err or checked op",
+      "operations": "matchResult, result.propagate; copy when payload copy",
+      "restriction": "no unchecked tag, implicit throw or partial match",
+      "diagnostic": "IncompleteMatch"
+    },
+    {
+      "type": "Ref",
+      "identity": "(region,mode,T)",
+      "values": "live borrowed access to authorized place/range",
+      "create": "parameter or borrow.read/write",
+      "operations": "ref.load, ref.store, reborrow, borrow.end",
+      "restriction": "read shared; write exclusive; no extension past source; write ref cannot be freely copied",
+      "diagnostic": "IllegalWrite"
+    }
+  ],
+  "predicates": {
+    "initialized": "all readable parameter places initialized at entry",
+    "live": "all input references valid for use during call",
+    "preservePrefix": "emitted prefix remains observable on every exit",
+    "releaseLocalLoans": "all locally created loans closed on every exit"
+  }
+}

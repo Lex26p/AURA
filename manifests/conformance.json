@@ -1,0 +1,278 @@
+{
+  "version": 1,
+  "criteria": [
+    {
+      "id": "core",
+      "obligation": "Core0 и границы профиля",
+      "source": "037 §4; W0 §4",
+      "checks": [
+        "schemas",
+        "catalog",
+        "core"
+      ],
+      "mandatory": true,
+      "scope": "W0 specification and reference fixtures"
+    },
+    {
+      "id": "op",
+      "obligation": "OpID и семантическая версия",
+      "source": "037 §4, §10; W0 §6",
+      "checks": [
+        "catalog",
+        "negative"
+      ],
+      "mandatory": true,
+      "scope": "W0 specification and reference fixtures"
+    },
+    {
+      "id": "errors",
+      "obligation": "Коды и конкретные кодеки",
+      "source": "037 §4.1, §6; W0 §7",
+      "checks": [
+        "codecs",
+        "catalog"
+      ],
+      "mandatory": true,
+      "scope": "W0 specification and reference fixtures"
+    },
+    {
+      "id": "numeric",
+      "obligation": "Числа и первая ошибка",
+      "source": "035; 037 §4.2",
+      "checks": [
+        "numeric",
+        "negative"
+      ],
+      "mandatory": true,
+      "scope": "W0 specification and reference fixtures"
+    },
+    {
+      "id": "effects",
+      "obligation": "Права и наблюдаемые эффекты",
+      "source": "032; 037 §4.3",
+      "checks": [
+        "positive",
+        "negative"
+      ],
+      "mandatory": true,
+      "scope": "W0 specification and reference fixtures"
+    },
+    {
+      "id": "modules",
+      "obligation": "Прямой импорт Mod/1",
+      "source": "037 §4.4; 036 §2",
+      "checks": [
+        "positive",
+        "negative",
+        "legacy"
+      ],
+      "mandatory": true,
+      "scope": "W0 specification and reference fixtures"
+    },
+    {
+      "id": "profile",
+      "obligation": "Исключение Mod/2",
+      "source": "037 §4.4",
+      "checks": [
+        "negative"
+      ],
+      "mandatory": true,
+      "scope": "W0 specification and reference fixtures"
+    },
+    {
+      "id": "cj1",
+      "obligation": "Канонические байты",
+      "source": "036 §4; 037 §5",
+      "checks": [
+        "cj1",
+        "pin"
+      ],
+      "mandatory": true,
+      "scope": "W0 specification and reference fixtures"
+    },
+    {
+      "id": "schema",
+      "obligation": "Единый источник типов и фактов",
+      "source": "037 §5; W0 §5",
+      "checks": [
+        "schemas",
+        "catalog"
+      ],
+      "mandatory": true,
+      "scope": "W0 specification and reference fixtures"
+    },
+    {
+      "id": "positive",
+      "obligation": "Положительные фикстуры",
+      "source": "W0 §11",
+      "checks": [
+        "positive"
+      ],
+      "mandatory": true,
+      "scope": "W0 specification and reference fixtures"
+    },
+    {
+      "id": "negative",
+      "obligation": "Отрицательные фикстуры",
+      "source": "W0 §11",
+      "checks": [
+        "negative"
+      ],
+      "mandatory": true,
+      "scope": "W0 specification and reference fixtures"
+    },
+    {
+      "id": "u8",
+      "obligation": "Полный диапазон U8",
+      "source": "035; 037 §4.2; W0 §12",
+      "checks": [
+        "numeric"
+      ],
+      "mandatory": true,
+      "scope": "W0 specification and reference fixtures"
+    },
+    {
+      "id": "u32",
+      "obligation": "Границы U32",
+      "source": "035; 037 §4.2; W0 §12",
+      "checks": [
+        "numeric"
+      ],
+      "mandatory": true,
+      "scope": "W0 specification and reference fixtures"
+    },
+    {
+      "id": "adapter",
+      "obligation": "Адаптер типизированного №034",
+      "source": "034 native.py; 037 §5; решение владельца W0",
+      "checks": [
+        "legacy"
+      ],
+      "mandatory": true,
+      "scope": "W0 specification and reference fixtures"
+    },
+    {
+      "id": "platform",
+      "obligation": "Целевая среда и инструменты",
+      "source": "037 §6; W0 §10",
+      "checks": [
+        "platform"
+      ],
+      "mandatory": true,
+      "scope": "W0 specification and reference fixtures"
+    },
+    {
+      "id": "trace",
+      "obligation": "Трассировка и происхождение",
+      "source": "037 §7, §9–10; W0 §13",
+      "checks": [
+        "trace"
+      ],
+      "mandatory": true,
+      "scope": "W0 specification and reference fixtures"
+    },
+    {
+      "id": "w1",
+      "obligation": "Вход W1",
+      "source": "037 §5, §10; W0 §15",
+      "checks": [
+        "schemas",
+        "pin",
+        "legacy",
+        "trace"
+      ],
+      "mandatory": true,
+      "scope": "W0 specification and reference fixtures"
+    }
+  ],
+  "architecture": [
+    {
+      "area": "Каноническая модель и интерфейс ИИ",
+      "source": "№024, №036",
+      "rules": "Один снимок, долговечные ID, типизированные ссылки, адресный патч с базой",
+      "stage": "W0–W1, W6",
+      "dependency": "Схема ID, происхождение, область прав и pin",
+      "acceptance": "Переименование сохраняет ID. Закрытая или подменённая ссылка не разрешается. При смене вершины сборка читает прежний pin"
+    },
+    {
+      "area": "Система типов",
+      "source": "№025, №034",
+      "rules": "Номинальность, локальный вывод, явные сигнатуры и конечный Core0",
+      "stage": "W2, W7",
+      "dependency": "Разрешённые определения и каталог профиля",
+      "acceptance": "`Point(3,4)` принимается, `Vector` с той же раскладкой отклоняется. Неоднозначный литерал получает точную диагностику"
+    },
+    {
+      "area": "Модель памяти",
+      "source": "№026, №032, №034",
+      "rules": "Области жизни, права, инициализация, `move` и закрытие займов на всех путях",
+      "stage": "W2–W7",
+      "dependency": "Типы мест, CFG, сводки вызовов, кадр и ABI",
+      "acceptance": "Отказ при чтении после `move` и при займе за сроком. `Bounds` возникает до обращения, включая обратное ребро"
+    },
+    {
+      "area": "Вычисление и эффекты",
+      "source": "№027, №031, №032",
+      "rules": "Терминаторы, `Result`, обязательные наблюдения, `Read/Write`, сводки и порядок порта",
+      "stage": "W2–W7",
+      "dependency": "Типы, регионы, каталог операций и порты",
+      "acceptance": "На ошибочном пути нет действия успешной ветви. Удаление `Read(r)` у клиента импорта отвергается"
+    },
+    {
+      "area": "Числа",
+      "source": "№025, №032, №035",
+      "rules": "U8/U32, точные типы, checked по узлам, явная конверсия",
+      "stage": "W0–W7",
+      "dependency": "Каталог opcode, OIR ветвления, машинный флаг и кодек `Result`",
+      "acceptance": "Все 256 входов `2*n−1` совпадают с эталоном. На границах U32 производное вычисление не теряет ошибку"
+    },
+    {
+      "area": "Модульная система",
+      "source": "№029, №034, №036",
+      "rules": "`Mod/1`, ID вида/слота, видимость, фиксированный поставщик, DAG импортов Core0",
+      "stage": "W1–W7",
+      "dependency": "Ревизия, интерфейс, типы/эффекты и карта символов",
+      "acceptance": "Закрытый слот не оживает по имени. Исходный межмодульный вызов совпадает с фактически связанным"
+    },
+    {
+      "area": "Низкоуровневые возможности",
+      "source": "№028, №031, №034",
+      "rules": "В Core0 обязанности backend и ограниченного Runtime. Пользовательские ISA/MMIO/IRQ — расширения",
+      "stage": "W4–W5, W7. Расширения после Core0",
+      "dependency": "ISA, SysV ABI, раскладка и права платформы",
+      "acceptance": "Проверены ширина, clobber, выравнивание, релокации, цель и отсутствие неподдержанных инструкций"
+    },
+    {
+      "area": "Компилятор, Runtime и Bootstrap",
+      "source": "№030, №032, №034",
+      "rules": "Один вход, собственные IR, origin, версионированный старт/порты, внешние `as/ld`",
+      "stage": "W1–W8",
+      "dependency": "Все предыдущие семантические компоненты, разрешённые инструменты и среда",
+      "acceptance": "Публичный путь от двух модулей до ELF, независимая проверка stdout/exit и отклонение ложного машинного результата"
+    },
+    {
+      "area": "Validation и доверие",
+      "source": "№031, №032, №033",
+      "rules": "Защищённый критерий, независимое основание, три статуса, разные решения о версии и запуске",
+      "stage": "W0, W2–W7",
+      "dependency": "Точная ревизия, артефакт, цель, субъект, версия политики",
+      "acceptance": "Смена критерия, образа или поставщика не сохраняет прежний допуск автоматически. Обязательный `Unknown` блокирует строгий выпуск"
+    },
+    {
+      "area": "Хранение и CJ1",
+      "source": "№034, №036",
+      "rules": "Канонические байты, отдельные content/root/revision/artifact-хеши, адаптер прежнего входа, атомарная публикация",
+      "stage": "W0–W1, W6. Полный редактируемый сервис отдельно",
+      "dependency": "Версии кодека/каталогов, резервная копия и подтверждённый корень",
+      "acceptance": "Независимые writers дают те же байты. Дубликат ключа и подмена отклоняются. После сбоя видна целая подтверждённая версия"
+    },
+    {
+      "area": "Подготовка self-hosting",
+      "source": "№030, №031, №034",
+      "rules": "Явное замыкание зависимостей компилятора, независимый вход и последовательность C1–C3",
+      "stage": "W8 и следующий отдельный рубеж",
+      "dependency": "Принятый Core0, динамический ресурс и хостовые порты",
+      "acceptance": "Реальный C1 строит работающий C2 без вызова B0. Для проектного рубежа дополнительно совпадают C2/C3 и независимый корпус"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+crash: 10 journal entries, 3 operations; match run=day revision=R1 steps=7 state-sha256=be7ae375616546e66d53436d341290722866d7eacc634b656e92b7efe373c3e5
+normal: 26 journal entries, 9 operations; match run=day revision=R1 steps=18 state-sha256=8888efc264862052b5948d46301329e2fa8db7138275b20ecc2cd7a801c2e4db
+timeout: 10 journal entries, 3 operations; match run=day revision=R1 steps=7 state-sha256=be7ae375616546e66d53436d341290722866d7eacc634b656e92b7efe373c3e5
+PASS 13 byte-identical logical evidence: 31814 bytes, SHA-256 ef5d1423e0a217e67afa2725cb8df7a896b6268bf4d7db2eef9fc375981c9354

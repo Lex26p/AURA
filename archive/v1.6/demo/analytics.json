@@ -1,0 +1,155 @@
+{
+  "format": "AURA16",
+  "types": {
+    "Counters": {"batches":"Int","series":"Text"},
+    "Stats": {"count":"Int","sum":"Int","min":"Int","max":"Int","mean":"Int"}
+  },
+  "stateType": "Counters",
+  "initial": {"batches":0,"series":"observations"},
+  "functions": {
+    "Sample.selected": {
+      "params": [["x","Int"]],
+      "returns": "Bool",
+      "body": [
+        "and",
+        ["and",["le",["lit","Int",-1000],["var","x"]],["le",["var","x"],["lit","Int",1000]]],
+        [
+          "and",
+          ["not",["eq",["var","x"],["lit","Int",0]]],
+          [
+            "or",
+            ["eq",["rem",["var","x"],["lit","Int",2]],["lit","Int",0]],
+            ["eq",["rem",["var","x"],["lit","Int",5]],["lit","Int",0]]
+          ]
+        ]
+      ]
+    },
+    "Sample.group": {
+      "params": [["x","Int"]],
+      "returns": "Text",
+      "body": [
+        "if",
+        ["lt",["var","x"],["lit","Int",0]],
+        ["lit","Text","negative"],
+        ["if",["lt",["var","x"],["lit","Int",100]],["lit","Text","small"],["lit","Text","large"]]
+      ]
+    },
+    "Stats.append": {
+      "params": [["b","Stats"],["x","Int"]],
+      "returns": "Stats",
+      "body": [
+        "let",
+        "n",
+        ["add",["get",["var","b"],"count"],["lit","Int",1]],
+        [
+          "let",
+          "sum",
+          ["add",["get",["var","b"],"sum"],["var","x"]],
+          [
+            "record",
+            "Stats",
+            {
+              "count": ["var","n"],
+              "sum": ["var","sum"],
+              "min": [
+                "if",
+                ["lt",["var","x"],["get",["var","b"],"min"]],
+                ["var","x"],
+                ["get",["var","b"],"min"]
+              ],
+              "max": [
+                "if",
+                ["lt",["get",["var","b"],"max"],["var","x"]],
+                ["var","x"],
+                ["get",["var","b"],"max"]
+              ],
+              "mean": ["quot",["var","sum"],["var","n"]]
+            }
+          ]
+        ]
+      ]
+    },
+    "Stats.collect": {
+      "params": [["groups","Map:Stats"],["x","Int"]],
+      "returns": "Map:Stats",
+      "body": [
+        "if",
+        ["call","Sample.selected",["var","x"]],
+        [
+          "let",
+          "key",
+          ["call","Sample.group",["var","x"]],
+          [
+            "put",
+            ["var","groups"],
+            ["var","key"],
+            [
+              "if",
+              ["has",["var","groups"],["var","key"]],
+              ["call","Stats.append",["lookup",["var","groups"],["var","key"]],["var","x"]],
+              [
+                "record",
+                "Stats",
+                {
+                  "count": ["lit","Int",1],
+                  "sum": ["var","x"],
+                  "min": ["var","x"],
+                  "max": ["var","x"],
+                  "mean": ["var","x"]
+                }
+              ]
+            ]
+          ]
+        ],
+        ["var","groups"]
+      ]
+    },
+    "Batch.summarize": {
+      "params": [["numbers","List:Int"]],
+      "returns": "Map:Stats",
+      "body": [
+        "fold",
+        ["var","numbers"],
+        "x",
+        "groups",
+        ["lit","Map:Stats",{}],
+        ["call","Stats.collect",["var","groups"],["var","x"]]
+      ]
+    }
+  },
+  "events": {
+    "summarize": {
+      "input": "List:Int",
+      "result": "Map:Stats",
+      "next": ["with",["var","state"],"batches",["add",["get",["var","state"],"batches"],["lit","Int",1]]],
+      "out": ["call","Batch.summarize",["var","input"]]
+    }
+  },
+  "contract": {
+    "properties": [{"kind":"preserves","event":"summarize","field":"series"}],
+    "cases": [
+      {
+        "name": "mixed-groups",
+        "steps": [
+          {
+            "event": "summarize",
+            "input": [-1002,-10,-5,-3,0,2,5,3,100,105,1001],
+            "expect": {
+              "negative": {"count":2,"sum":-15,"min":-10,"max":-5,"mean":-7},
+              "small": {"count":2,"sum":7,"min":2,"max":5,"mean":3},
+              "large": {"count":2,"sum":205,"min":100,"max":105,"mean":102}
+            },
+            "state": [{"path":["batches"],"equals":1}]
+          },
+          {
+            "event": "summarize",
+            "input": [-9,-1,0,1,3,1001],
+            "expect": {},
+            "state": [{"path":["batches"],"equals":2}]
+          },
+          {"event":"summarize","input":[],"expect":{},"state":[{"path":["batches"],"equals":3}]}
+        ]
+      }
+    ]
+  }
+}

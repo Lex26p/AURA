@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "profile": "034.native/canonical-1",
+  "file": "canon.json",
+  "artifact": "sha256:be8c536d0e4b6e4c94aad59999bede2d2354b2d691e1848dd9b621a930e9b069",
+  "schema": 1,
+  "source": "034/native.py:blob(canonical(1))"
+}

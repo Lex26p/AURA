@@ -1,0 +1,1 @@
+{"attempts":[["query","first-look","ai/investigator","absent"],["query","receipt-ready","ai/investigator","success"]],"audit":"consistent","brokerCrash":"interrupted; owner confirmed","charges":2,"orders":{"codex-order":"paid","other-buyer":"review"},"replay":"match","stock":{"cup":3,"kit":2,"tea":0}}

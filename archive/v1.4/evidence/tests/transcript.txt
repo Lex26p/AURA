@@ -1,0 +1,174 @@
+<temp>\project verify <demo>/warehouse.json [exit=0; crash=]
+STRUCTURE=PASS
+TYPES=PASS
+PROVED preserves event="score" field="products"
+PROVED preserves event="find" field="orders"
+UNKNOWN business correctness outside proven properties and supplied traces
+SCENARIOS=PASS cases=5 steps=37
+<temp>\project init <demo>/warehouse.json [exit=0; crash=]
+accepted=R1
+<temp>\project inspect R1 [exit=0; crash=]
+UTF8 chars=11383 SHA256=6A33132A4AF0296AE8DDBDF97B7B1556E0EA054591CE696870EBD042D903B208
+<temp>\project start shop R1 [exit=0; crash=]
+started=shop revision=R1
+input {"price":9,"id":"sku-7e1e03bc26a74f2fb17b03d67e0762e2","category":"tea","name":"Tea first"}
+<temp>\project step shop 1 create <temp>\input.json [exit=0; crash=]
+position=1 status=ok output=true state-sha256=3fb713464f0a4548f0ee008fcb0d7b820514518995a93097f041e0bc8fe9ebf9
+input {"price":13,"id":"sku-7e1e03bc26a74f2fb17b03d67e0762e2","category":"tea","name":"Tea edited"}
+<temp>\project step shop 2 edit <temp>\input.json [exit=0; crash=]
+position=2 status=ok output=true state-sha256=aff2f0c4dd05e5aa00e809effdd38027a8c65d96f5e3fdcd33b71e171bdfbfb5
+input "tea"
+<temp>\project step shop 3 find <temp>\input.json [exit=0; crash=]
+position=3 status=ok output=[{"category":"tea","id":"sku-7e1e03bc26a74f2fb17b03d67e0762e2","name":"Tea edited","price":13,"stock":0}] state-sha256=aff2f0c4dd05e5aa00e809effdd38027a8c65d96f5e3fdcd33b71e171bdfbfb5
+<temp>\project start bulk R1 [exit=0; crash=]
+started=bulk revision=R1
+<temp>\project batch bulk <temp>\bulk.json [exit=0; crash=]
+position=256 status=ok output=true state-sha256=28e91b1ab59fd6c018d526ee6a3d06c6788f3967e79dbb2c565b2997459eee8a
+<temp>\project state bulk [exit=0; crash=]
+UTF8 chars=18118 SHA256=28E91B1AB59FD6C018D526EE6A3D06C6788F3967E79DBB2C565B2997459EEE8A
+input 0
+<temp>\project step bulk 257 total <temp>\input.json [exit=0; crash=]
+position=257 status=ok output=8256 state-sha256=28e91b1ab59fd6c018d526ee6a3d06c6788f3967e79dbb2c565b2997459eee8a
+input {"id":"sku-7e1e03bc26a74f2fb17b03d67e0762e2","qty":7}
+<temp>\project step shop 4 receive <temp>\input.json [exit=0; crash=]
+position=4 status=ok output=true state-sha256=df6926a9c77db1b2084ec8bcc619b1955451bf2560d003e6555a99b0db187c26
+input {"id":"sku-7e1e03bc26a74f2fb17b03d67e0762e2","qty":1}
+<temp>\project step shop 5 issue <temp>\input.json [exit=0; crash=]
+position=5 status=ok output=true state-sha256=1a34ffc764cf023dbe8b4a5b25337a10bc2e6b04c4860fae3ad674852cbce9e7
+input {"id":"order-7e1e03bc26a74f2fb17b03d67e0762e2","lines":[{"id":"sku-7e1e03bc26a74f2fb17b03d67e0762e2","qty":4},{"id":"sku-7e1e03bc26a74f2fb17b03d67e0762e2","qty":3}]}
+<temp>\project step shop 6 open <temp>\input.json [exit=0; crash=]
+position=6 status=ok output="pending" state-sha256=81b9e55a3d0a6765da1b16a4030ac76bd3b099fc37c2b7fd28dd8bd23f3f16a9
+<temp>\project state shop [exit=0; crash=]
+{"orders":{"order-7e1e03bc26a74f2fb17b03d67e0762e2":{"id":"order-7e1e03bc26a74f2fb17b03d67e0762e2","lines":[{"id":"sku-7e1e03bc26a74f2fb17b03d67e0762e2","qty":4},{"id":"sku-7e1e03bc26a74f2fb17b03d67e0762e2","qty":3}],"status":"pending","total":0}},"products":{"sku-7e1e03bc26a74f2fb17b03d67e0762e2":{"category":"tea","id":"sku-7e1e03bc26a74f2fb17b03d67e0762e2","name":"Tea edited","price":13,"stock":6}}}
+input "order-7e1e03bc26a74f2fb17b03d67e0762e2"
+<temp>\project step shop 7 fulfil <temp>\input.json [exit=0; crash=]
+position=7 status=error error=reject:no-stock state-sha256=81b9e55a3d0a6765da1b16a4030ac76bd3b099fc37c2b7fd28dd8bd23f3f16a9
+<temp>\project state shop [exit=0; crash=]
+{"orders":{"order-7e1e03bc26a74f2fb17b03d67e0762e2":{"id":"order-7e1e03bc26a74f2fb17b03d67e0762e2","lines":[{"id":"sku-7e1e03bc26a74f2fb17b03d67e0762e2","qty":4},{"id":"sku-7e1e03bc26a74f2fb17b03d67e0762e2","qty":3}],"status":"pending","total":0}},"products":{"sku-7e1e03bc26a74f2fb17b03d67e0762e2":{"category":"tea","id":"sku-7e1e03bc26a74f2fb17b03d67e0762e2","name":"Tea edited","price":13,"stock":6}}}
+input {"id":"sku-7e1e03bc26a74f2fb17b03d67e0762e2","qty":2}
+<temp>\project step shop 8 receive <temp>\input.json [exit=0; crash=]
+position=8 status=ok output=true state-sha256=a6fb365da711a0761f378e334c1a2c3375eed21b356d4fc46fe56159c62f58bf
+input "order-7e1e03bc26a74f2fb17b03d67e0762e2"
+<temp>\project step shop 9 fulfil <temp>\input.json [exit=0; crash=]
+position=9 status=ok output=91 state-sha256=eec81ec9dbad038d178588fe2b165f57b1c382bd303141ac600a2a6bf8325042
+input "order-7e1e03bc26a74f2fb17b03d67e0762e2"
+<temp>\project step shop 10 fulfil <temp>\input.json [exit=0; crash=]
+position=10 status=error error=reject:already-fulfilled state-sha256=eec81ec9dbad038d178588fe2b165f57b1c382bd303141ac600a2a6bf8325042
+<temp>\project state shop [exit=0; crash=]
+{"orders":{"order-7e1e03bc26a74f2fb17b03d67e0762e2":{"id":"order-7e1e03bc26a74f2fb17b03d67e0762e2","lines":[{"id":"sku-7e1e03bc26a74f2fb17b03d67e0762e2","qty":4},{"id":"sku-7e1e03bc26a74f2fb17b03d67e0762e2","qty":3}],"status":"fulfilled","total":91}},"products":{"sku-7e1e03bc26a74f2fb17b03d67e0762e2":{"category":"tea","id":"sku-7e1e03bc26a74f2fb17b03d67e0762e2","name":"Tea edited","price":13,"stock":1}}}
+input [-2,0,147,3]
+<temp>\project step shop 11 score <temp>\input.json [exit=0; crash=]
+position=11 status=ok output=21618 state-sha256=eec81ec9dbad038d178588fe2b165f57b1c382bd303141ac600a2a6bf8325042
+input {"id":"absent-id","qty":1}
+<temp>\project step shop 12 available <temp>\input.json [exit=0; crash=]
+position=12 status=ok output=false state-sha256=eec81ec9dbad038d178588fe2b165f57b1c382bd303141ac600a2a6bf8325042
+<temp>\project start inventory R1 [exit=0; crash=]
+started=inventory revision=R1
+<temp>\project batch inventory C:\Projects\AURA\v1.4\demo\inventory.json [exit=0; crash=]
+position=6 status=ok output=8 state-sha256=68801aeb04c9f3d769d258a50d5ddd5f357fa04925c17c48e0e69b94a9663338
+<temp>\project start orders R1 [exit=0; crash=]
+started=orders revision=R1
+<temp>\project batch orders C:\Projects\AURA\v1.4\demo\orders.json [exit=0; crash=]
+position=6 status=ok output=170 state-sha256=93db31a51b143574e40a8debfd2c313b0289f20ab340c9e0fec5a4dadce925f4
+<temp>\project start numbers R1 [exit=0; crash=]
+started=numbers revision=R1
+<temp>\project batch numbers C:\Projects\AURA\v1.4\demo\numbers.json [exit=0; crash=]
+position=2 status=ok output=1010 state-sha256=8b47257f748d4b2e2bc30f822ad8fc3648297c00adebd282f00e152472d5776f
+input [-17,0,6]
+<temp>\project step numbers 3 magnitudes <temp>\input.json [exit=0; crash=]
+position=3 status=ok output=[17,0,6] state-sha256=8b47257f748d4b2e2bc30f822ad8fc3648297c00adebd282f00e152472d5776f
+input [3037000500]
+<temp>\project step numbers 4 score <temp>\input.json [exit=0; crash=]
+position=4 status=error error=overflow state-sha256=8b47257f748d4b2e2bc30f822ad8fc3648297c00adebd282f00e152472d5776f
+<temp>\project session tests acceptance-client Refactor the positive-square sum [exit=0; crash=]
+session=tests base=R1
+--ai <session> GET [exit=0; crash=]
+UTF8 chars=11577 SHA256=B20DC219D97BAEEA1B1A596DE9AFF762FC05512B62B1FEE98EB7803472BDF6C1
+--ai <session> DEFINE Analytics.square {"params":[["y","Int"]],"returns":"Int"} [exit=0; crash=]
+draft=b03d4341a20704f9bf96d6ba7d7c7bf10c3de7dc59d42ac54c51f5090a55d392 status=DRAFT
+--ai <session> BODY Analytics.square ["add",["var","y"],["var","y"]] [exit=0; crash=]
+draft=f63c2d4e77fedf505b8a5102e3edafab14995dc6a54cea691acc172c187ed5e6 status=DRAFT
+--ai <session> BODY Analytics.score ["fold",["map",["filter",["var","xs"],"x",["lt",["lit","Int",0],["var","x"]]],"x",["call","Analytics.square",["var","x"]]],"v","acc",["lit","Int",0],["add",["var","acc"],["var","v"]]] [exit=0; crash=]
+draft=6c86b4c6fc81a1eefd364b5c940682082ffe4abd38e96820826ad110e38b3cf5 status=DRAFT
+--ai <session> CHECK [exit=0; crash=]
+STRUCTURE=PASS
+TYPES=PASS
+PROVED preserves event="score" field="products"
+PROVED preserves event="find" field="orders"
+UNKNOWN business correctness outside proven properties and supplied traces
+SCENARIOS=FAIL case="positive-square-reduction" step=1 event="score" input=[-3,0,2,5] expected=29 actual=14
+
+REJECTED
+--ai <session> BODY Analytics.square ["mul",["var","y"],["var","y"]] [exit=0; crash=]
+draft=96369cdf0cf3c1e8e75244c9e0bfddaa91825d8927e6645c14e6bc756de7ecb7 status=DRAFT
+--ai <session> CHECK [exit=0; crash=]
+STRUCTURE=PASS
+TYPES=PASS
+PROVED preserves event="score" field="products"
+PROVED preserves event="find" field="orders"
+UNKNOWN business correctness outside proven properties and supplied traces
+SCENARIOS=PASS cases=5 steps=37
+
+READY candidate=dd079d4fc6508f673f7f068b2e6cc846113943f25695c75c4bf1052f4869d998
+<temp>\project admit tests dd079d4fc6508f673f7f068b2e6cc846113943f25695c75c4bf1052f4869d998 R2 [exit=0; crash=]
+accepted=R2 candidate=dd079d4fc6508f673f7f068b2e6cc846113943f25695c75c4bf1052f4869d998
+<temp>\project inspect R1 [exit=0; crash=]
+UTF8 chars=11383 SHA256=6A33132A4AF0296AE8DDBDF97B7B1556E0EA054591CE696870EBD042D903B208
+<temp>\project inspect R2 [exit=0; crash=]
+UTF8 chars=11490 SHA256=96369CDF0CF3C1E8E75244C9E0BFDDAA91825D8927E6645C14E6BC756DE7ECB7
+<temp>\project start new R2 [exit=0; crash=]
+started=new revision=R2
+input [-2,0,147,3]
+<temp>\project step new 1 score <temp>\input.json [exit=0; crash=]
+position=1 status=ok output=21618 state-sha256=8b47257f748d4b2e2bc30f822ad8fc3648297c00adebd282f00e152472d5776f
+<temp>\project verify <temp>\invalid.json [exit=2; crash=]
+STRUCTURE=PASS
+TYPES=FAIL Analytics.score return expected Int, got Text
+SCENARIOS=NOT-RUN
+<temp>\project verify <temp>\invalid.json [exit=2; crash=]
+STRUCTURE=FAIL unexpected shape: manifest
+TYPES=NOT-RUN
+SCENARIOS=NOT-RUN
+<temp>\project replay shop [exit=0; crash=]
+match run=shop revision=R1 steps=12 state-sha256=eec81ec9dbad038d178588fe2b165f57b1c382bd303141ac600a2a6bf8325042
+<temp>\project replay bulk [exit=0; crash=]
+match run=bulk revision=R1 steps=257 state-sha256=28e91b1ab59fd6c018d526ee6a3d06c6788f3967e79dbb2c565b2997459eee8a
+<temp>\project start mirror R1 [exit=0; crash=]
+started=mirror revision=R1
+<temp>\project batch mirror <temp>\bulk.json [exit=0; crash=]
+position=256 status=ok output=true state-sha256=28e91b1ab59fd6c018d526ee6a3d06c6788f3967e79dbb2c565b2997459eee8a
+input 0
+<temp>\project step mirror 257 total <temp>\input.json [exit=0; crash=]
+position=257 status=ok output=8256 state-sha256=28e91b1ab59fd6c018d526ee6a3d06c6788f3967e79dbb2c565b2997459eee8a
+<temp>\project state bulk [exit=0; crash=]
+UTF8 chars=18118 SHA256=28E91B1AB59FD6C018D526EE6A3D06C6788F3967E79DBB2C565B2997459EEE8A
+<temp>\project state mirror [exit=0; crash=]
+UTF8 chars=18118 SHA256=28E91B1AB59FD6C018D526EE6A3D06C6788F3967E79DBB2C565B2997459EEE8A
+<temp>\project state shop [exit=0; crash=]
+{"orders":{"order-7e1e03bc26a74f2fb17b03d67e0762e2":{"id":"order-7e1e03bc26a74f2fb17b03d67e0762e2","lines":[{"id":"sku-7e1e03bc26a74f2fb17b03d67e0762e2","qty":4},{"id":"sku-7e1e03bc26a74f2fb17b03d67e0762e2","qty":3}],"status":"fulfilled","total":91}},"products":{"sku-7e1e03bc26a74f2fb17b03d67e0762e2":{"category":"tea","id":"sku-7e1e03bc26a74f2fb17b03d67e0762e2","name":"Tea edited","price":13,"stock":1}}}
+<temp>\project state shop [exit=0; crash=]
+{"orders":{"order-7e1e03bc26a74f2fb17b03d67e0762e2":{"id":"order-7e1e03bc26a74f2fb17b03d67e0762e2","lines":[{"id":"sku-7e1e03bc26a74f2fb17b03d67e0762e2","qty":4},{"id":"sku-7e1e03bc26a74f2fb17b03d67e0762e2","qty":3}],"status":"fulfilled","total":91}},"products":{"sku-7e1e03bc26a74f2fb17b03d67e0762e2":{"category":"tea","id":"sku-7e1e03bc26a74f2fb17b03d67e0762e2","name":"Tea edited","price":13,"stock":1}}}
+input {"id":"sku-7e1e03bc26a74f2fb17b03d67e0762e2","qty":1}
+<temp>\project step shop 13 issue <temp>\input.json [exit=0; crash=]
+position=13 status=ok output=true state-sha256=d8ffa06c4e94a6fa3c93fa51c31d47d44460e0aa5e6f035ff444e9652346f993
+input 0
+<temp>\project step shop 14 total <temp>\input.json [exit=0; crash=]
+position=14 status=ok output=0 state-sha256=d8ffa06c4e94a6fa3c93fa51c31d47d44460e0aa5e6f035ff444e9652346f993
+<temp>\project state shop [exit=0; crash=]
+{"orders":{"order-7e1e03bc26a74f2fb17b03d67e0762e2":{"id":"order-7e1e03bc26a74f2fb17b03d67e0762e2","lines":[{"id":"sku-7e1e03bc26a74f2fb17b03d67e0762e2","qty":4},{"id":"sku-7e1e03bc26a74f2fb17b03d67e0762e2","qty":3}],"status":"fulfilled","total":91}},"products":{"sku-7e1e03bc26a74f2fb17b03d67e0762e2":{"category":"tea","id":"sku-7e1e03bc26a74f2fb17b03d67e0762e2","name":"Tea edited","price":13,"stock":0}}}
+<temp>\project replay shop [exit=0; crash=]
+match run=shop revision=R1 steps=14 state-sha256=d8ffa06c4e94a6fa3c93fa51c31d47d44460e0aa5e6f035ff444e9652346f993
+<temp>\project state shop [exit=0; crash=]
+{"orders":{"order-7e1e03bc26a74f2fb17b03d67e0762e2":{"id":"order-7e1e03bc26a74f2fb17b03d67e0762e2","lines":[{"id":"sku-7e1e03bc26a74f2fb17b03d67e0762e2","qty":4},{"id":"sku-7e1e03bc26a74f2fb17b03d67e0762e2","qty":3}],"status":"fulfilled","total":91}},"products":{"sku-7e1e03bc26a74f2fb17b03d67e0762e2":{"category":"tea","id":"sku-7e1e03bc26a74f2fb17b03d67e0762e2","name":"Tea edited","price":13,"stock":0}}}
+<temp>\project step shop 15 receive <temp>\input.json [exit=81; crash=before]
+
+<temp>\project state shop [exit=0; crash=]
+{"orders":{"order-7e1e03bc26a74f2fb17b03d67e0762e2":{"id":"order-7e1e03bc26a74f2fb17b03d67e0762e2","lines":[{"id":"sku-7e1e03bc26a74f2fb17b03d67e0762e2","qty":4},{"id":"sku-7e1e03bc26a74f2fb17b03d67e0762e2","qty":3}],"status":"fulfilled","total":91}},"products":{"sku-7e1e03bc26a74f2fb17b03d67e0762e2":{"category":"tea","id":"sku-7e1e03bc26a74f2fb17b03d67e0762e2","name":"Tea edited","price":13,"stock":0}}}
+<temp>\project step shop 15 receive <temp>\input.json [exit=82; crash=after]
+
+<temp>\project step shop 15 receive <temp>\input.json [exit=0; crash=]
+position=15 status=ok output=true state-sha256=e006a227bd2104f9658dd1c6e0ad9fe4761d59e700d59235a09e2a28ba703691
+<temp>\project state shop [exit=0; crash=]
+{"orders":{"order-7e1e03bc26a74f2fb17b03d67e0762e2":{"id":"order-7e1e03bc26a74f2fb17b03d67e0762e2","lines":[{"id":"sku-7e1e03bc26a74f2fb17b03d67e0762e2","qty":4},{"id":"sku-7e1e03bc26a74f2fb17b03d67e0762e2","qty":3}],"status":"fulfilled","total":91}},"products":{"sku-7e1e03bc26a74f2fb17b03d67e0762e2":{"category":"tea","id":"sku-7e1e03bc26a74f2fb17b03d67e0762e2","name":"Tea edited","price":13,"stock":5}}}
+<temp>\project replay shop [exit=0; crash=]
+match run=shop revision=R1 steps=15 state-sha256=e006a227bd2104f9658dd1c6e0ad9fe4761d59e700d59235a09e2a28ba703691

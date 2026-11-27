@@ -1,0 +1,209 @@
+{
+ "project": {
+  "id": "piecewise",
+  "schema": 1,
+  "profile": "Core0",
+  "modules": "Mod/1",
+  "cj1": 1,
+  "operations": 1,
+  "numeric": 1,
+  "codecs": 1,
+  "platform": "linux-x64/1",
+  "entry": {
+   "module": "num",
+   "def": "twiceMinusOne"
+  },
+  "ports": []
+ },
+ "modules": [
+  {
+   "id": "num",
+   "imports": [],
+   "exports": [
+    {
+     "id": "compute",
+     "view": "public",
+     "target": "twiceMinusOne"
+    }
+   ],
+   "definitions": [
+    {
+     "id": "twiceMinusOne",
+     "name": "twiceMinusOne",
+     "kind": "function",
+     "visibility": "public",
+     "body": {
+      "contract": {
+       "regions": [],
+       "parameters": [
+        {
+         "id": "n",
+         "type": "U8"
+        }
+       ],
+       "result": {
+        "result": "U8.Overflow.Underflow"
+       },
+       "effects": [],
+       "requires": [],
+       "ensures": []
+      },
+      "entry": "entry",
+      "blocks": [
+       {
+        "id": "entry",
+        "parameters": [],
+        "operations": [
+         {
+          "id": "product",
+          "op": "u8.mul.checked",
+          "args": [
+           {
+            "u8": 2
+           },
+           {
+            "param": "n"
+           }
+          ],
+          "version": 1
+         }
+        ],
+        "terminator": {
+         "id": "checkProduct",
+         "op": "result.propagate",
+         "args": [
+          {
+           "node": "product",
+           "slot": 0
+          },
+          {
+           "target": "subtract",
+           "args": []
+          },
+          [
+           {
+            "from": "Overflow",
+            "to": "Overflow"
+           }
+          ]
+         ],
+         "version": 1
+        }
+       },
+       {
+        "id": "subtract",
+        "parameters": [
+         {
+          "id": "p",
+          "type": "U8"
+         }
+        ],
+        "operations": [
+         {
+          "id": "diff",
+          "op": "u8.sub.checked",
+          "args": [
+           {
+            "block": "subtract",
+            "param": "p"
+           },
+           {
+            "u8": 1
+           }
+          ],
+          "version": 1
+         }
+        ],
+        "terminator": {
+         "id": "checkDiff",
+         "op": "result.propagate",
+         "args": [
+          {
+           "node": "diff",
+           "slot": 0
+          },
+          {
+           "target": "success",
+           "args": []
+          },
+          [
+           {
+            "from": "Underflow",
+            "to": "Underflow"
+           }
+          ]
+         ],
+         "version": 1
+        }
+       },
+       {
+        "id": "success",
+        "parameters": [
+         {
+          "id": "z",
+          "type": "U8"
+         }
+        ],
+        "operations": [
+         {
+          "id": "wrap",
+          "op": "result.ok",
+          "args": [
+           "U8.Overflow.Underflow",
+           {
+            "block": "success",
+            "param": "z"
+           }
+          ],
+          "version": 1
+         }
+        ],
+        "terminator": {
+         "id": "finish",
+         "op": "return",
+         "args": [
+          {
+           "node": "wrap",
+           "slot": 0
+          }
+         ],
+         "version": 1
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "snapshot": {
+  "project": "sha256:ad511957dc919c01bf94cf2d14f98ba27ffd0505d2cb2905985ed0870fa8bf28",
+  "records": [
+   {
+    "id": "num",
+    "hash": "sha256:850e2c425cc784792773d98c845b1317793484a3dcbaf6e1d2f1204e5cdd6792"
+   }
+  ],
+  "identities": [
+   {
+    "module": "num",
+    "def": "twiceMinusOne",
+    "birth": "initial",
+    "live": true
+   },
+   {
+    "module": "num",
+    "birth": "initial",
+    "live": true
+   }
+  ],
+  "locks": []
+ },
+ "revision": {
+  "project": "piecewise",
+  "root": "sha256:271c7e65ea5626c6a1d08028e02ce3b7f1d8eb7f253c51dd4d805f641ac5ddf0",
+  "parents": [],
+  "changeID": "initial"
+ },
+ "revisionID": "sha256:461c121e9cace612bf8f8512ad5269f40dd703efdec59f175af16fbc2e75fbf7"
+}

@@ -1,0 +1,1263 @@
+{
+  "stage": "W1",
+  "status": "Accepted",
+  "baseline": "sha256:038c22fcf16d3d2b4e3bb29b6d963d071a28775019beb2e344370fec4aaf3686",
+  "sealedFiles": 42,
+  "os": "Ubuntu 26.04.1 LTS",
+  "kernel": "6.18.40.1-microsoft-standard-WSL2",
+  "cpu": "x86_64",
+  "python": "3.14.4",
+  "seconds": 15.2771,
+  "runnerPeakKiB": 50172,
+  "scenarios": [
+    {
+      "id": "P01",
+      "name": "load canonical program",
+      "status": "Accepted",
+      "seconds": 0.0746
+    },
+    {
+      "id": "P02",
+      "name": "math and app",
+      "status": "Accepted",
+      "seconds": 0.0003
+    },
+    {
+      "id": "P03",
+      "name": "direct import route",
+      "status": "Accepted",
+      "seconds": 0.0
+    },
+    {
+      "id": "P04",
+      "name": "public definition",
+      "status": "Accepted",
+      "seconds": 0.0
+    },
+    {
+      "id": "P05",
+      "name": "rename preserves DefID",
+      "status": "Accepted",
+      "seconds": 0.0284
+    },
+    {
+      "id": "P06",
+      "name": "new project, stable graph and declaration order",
+      "status": "Accepted",
+      "seconds": 0.126
+    },
+    {
+      "id": "P07",
+      "name": "capture revision/root/generation",
+      "status": "Accepted",
+      "seconds": 0.0018
+    },
+    {
+      "id": "P08",
+      "name": "native034 adapter",
+      "status": "Accepted",
+      "seconds": 0.0979
+    },
+    {
+      "id": "P09",
+      "name": "two input formats byte-identical",
+      "status": "Accepted",
+      "seconds": 0.1228
+    },
+    {
+      "id": "P10",
+      "name": "repeat detached load",
+      "status": "Accepted",
+      "seconds": 0.0724
+    },
+    {
+      "id": "P11",
+      "name": "CLI export",
+      "status": "Accepted",
+      "seconds": 1.7196
+    },
+    {
+      "id": "D01",
+      "name": "clean processes; shuffled files and hash seeds",
+      "status": "Accepted",
+      "observation": {
+        "digest": "sha256:b590a8509d9d2e93b6cc09c6151e11bd1e758dbb15dad7faf8e0f824c6119b30",
+        "processes": 2,
+        "generation": 1
+      },
+      "seconds": 2.6683
+    },
+    {
+      "id": "P12",
+      "name": "two further W0 models and five new revisions",
+      "status": "Accepted",
+      "seconds": 0.164
+    },
+    {
+      "id": "P13",
+      "name": "external lock closure",
+      "status": "Accepted",
+      "seconds": 0.0191
+    },
+    {
+      "id": "P14",
+      "name": "immutable result for W2",
+      "status": "Accepted",
+      "seconds": 0.0002
+    },
+    {
+      "id": "P15",
+      "name": "only pinned interface bytes needed for projection query",
+      "status": "Accepted",
+      "seconds": 2.445
+    },
+    {
+      "id": "P16",
+      "name": "all CLI actions and structured CLI failure",
+      "status": "Accepted",
+      "seconds": 5.5145
+    },
+    {
+      "id": "P17",
+      "name": "W2 type compatibility stays deferred",
+      "status": "Accepted",
+      "seconds": 0.0204
+    },
+    {
+      "id": "N01",
+      "name": "duplicate NodeID",
+      "status": "Accepted",
+      "observation": {
+        "version": 1,
+        "stage": "binding",
+        "revision": "sha256:7dea239ed458ec48b5cec5f08d691b4d48bd9a11487c217793e838448cb46970",
+        "module": "math",
+        "definition": "math.bump",
+        "node": "m1",
+        "field": "/modules/1/definitions/0/body/blocks/0/operations/1/id",
+        "route": [],
+        "code": "DuplicateID",
+        "rule": "NodeID unique within DefID",
+        "expected": null,
+        "actual": "m1"
+      },
+      "seconds": 0.0186
+    },
+    {
+      "id": "N02",
+      "name": "duplicate CJ1 key",
+      "status": "Accepted",
+      "observation": {
+        "version": 1,
+        "stage": "structure",
+        "revision": "sha256:51e9fade70f5a80ce0f537f896c0e55f76b97684698698aca85a534741280f4f",
+        "module": null,
+        "definition": null,
+        "node": null,
+        "field": "/x",
+        "route": [],
+        "code": "DuplicateKey",
+        "rule": "CJ1 §4: repeated object key",
+        "expected": "unique",
+        "actual": "x"
+      },
+      "seconds": 0.0007
+    },
+    {
+      "id": "N03",
+      "name": "missing pinned module",
+      "status": "Accepted",
+      "observation": {
+        "version": 1,
+        "stage": "open",
+        "revision": "sha256:51e9fade70f5a80ce0f537f896c0e55f76b97684698698aca85a534741280f4f",
+        "module": "math",
+        "definition": null,
+        "node": null,
+        "field": "/modules/math",
+        "route": [],
+        "code": "MissingObject",
+        "rule": "pinned object must be readable",
+        "expected": "/tmp/tmpnh3bw1jt/N03/objects/c4bf7cc6c42927041447e50c636c5649b6a0fe469a4b5b951d4745bcf8b33ca1.cj1",
+        "actual": "No such file or directory"
+      },
+      "seconds": 0.0086
+    },
+    {
+      "id": "N04",
+      "name": "wrong SnapshotRoot",
+      "status": "Accepted",
+      "observation": {
+        "version": 1,
+        "stage": "integrity",
+        "revision": "sha256:51e9fade70f5a80ce0f537f896c0e55f76b97684698698aca85a534741280f4f",
+        "module": null,
+        "definition": null,
+        "node": null,
+        "field": "/root",
+        "route": [],
+        "code": "InvalidSnapshot",
+        "rule": "selected snapshot root",
+        "expected": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "actual": "sha256:c3c3197ec7d82d9acdf5e00eb0b1ff7b303e2f5b5a785f28947dbfc665f1ea54"
+      },
+      "seconds": 0.0021
+    },
+    {
+      "id": "N05",
+      "name": "wrong artifact digest",
+      "status": "Accepted",
+      "observation": {
+        "version": 1,
+        "stage": "integrity",
+        "revision": null,
+        "module": null,
+        "definition": null,
+        "node": null,
+        "field": null,
+        "route": [],
+        "code": "Integrity",
+        "rule": "artifact SHA-256",
+        "expected": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "actual": "sha256:e3c0e5bf7ac43583a2b63cb3ef8618bd03fed123e4d3dcb1316d11f07cfb22c0"
+      },
+      "seconds": 0.038
+    },
+    {
+      "id": "N06",
+      "name": "missing provider ModuleID",
+      "status": "Accepted",
+      "observation": {
+        "version": 1,
+        "stage": "binding",
+        "revision": "sha256:f492e0b9d8217017f3cec73acc859ba74e55769c1bd9a54c53210e4f08721d34",
+        "module": "app",
+        "definition": null,
+        "node": null,
+        "field": "/modules/0/imports/i0/provider",
+        "route": [
+          "i0",
+          "public",
+          "math.bump"
+        ],
+        "code": "MissingTarget",
+        "rule": "import provider ModuleID",
+        "expected": [
+          "bootstrap",
+          "absent"
+        ],
+        "actual": "absent"
+      },
+      "seconds": 0.0184
+    },
+    {
+      "id": "N07",
+      "name": "missing export DefID",
+      "status": "Accepted",
+      "observation": {
+        "version": 1,
+        "stage": "binding",
+        "revision": "sha256:a7cab02c231d7e54cc5bd858c13e4d8351cff3d9a24288daba3f810f736bea87",
+        "module": "math",
+        "definition": null,
+        "node": null,
+        "field": "/modules/1/exports/math.bump",
+        "route": [],
+        "code": "MissingTarget",
+        "rule": "exported definition",
+        "expected": "absent",
+        "actual": "absent"
+      },
+      "seconds": 0.0162
+    },
+    {
+      "id": "N08",
+      "name": "private export",
+      "status": "Accepted",
+      "observation": {
+        "version": 1,
+        "stage": "binding",
+        "revision": "sha256:fbf9a77360db908698382ee0a2a11bb67aa87743e0328106d943785b24ea74ea",
+        "module": "math",
+        "definition": "math.bump",
+        "node": null,
+        "field": "/modules/1/exports/math.bump",
+        "route": [],
+        "code": "PrivateAccess",
+        "rule": "public export slot",
+        "expected": "public",
+        "actual": "private"
+      },
+      "seconds": 0.0135
+    },
+    {
+      "id": "N09",
+      "name": "call without declared import",
+      "status": "Accepted",
+      "observation": {
+        "version": 1,
+        "stage": "binding",
+        "revision": "sha256:9c76d58a2784a6859d1a417828f90a9057436476e230fa31e816d341cba7ee9b",
+        "module": "app",
+        "definition": "app.sample",
+        "node": "a1",
+        "field": "/modules/0/definitions/0/body/blocks/0/operations/0/args/0",
+        "route": [],
+        "code": "MissingImport",
+        "rule": "declared direct binding",
+        "expected": "i0",
+        "actual": "absent"
+      },
+      "seconds": 0.0227
+    },
+    {
+      "id": "N10",
+      "name": "call resolves to record",
+      "status": "Accepted",
+      "observation": {
+        "version": 1,
+        "stage": "binding",
+        "revision": "sha256:2a31cfb855aa99ad9861fbdac2012b45a3fd75905b91dcf7f19b1d197f75fe65",
+        "module": "consumer",
+        "definition": "run",
+        "node": "invoke",
+        "field": "/modules/0/definitions/0/body/blocks/0/operations/1/args/0",
+        "route": [],
+        "code": "InvalidReference",
+        "rule": "call references function",
+        "expected": "function",
+        "actual": "record"
+      },
+      "seconds": 0.0265
+    },
+    {
+      "id": "N11",
+      "name": "import dependency cycle",
+      "status": "Accepted",
+      "observation": {
+        "version": 1,
+        "stage": "binding",
+        "revision": "sha256:2bf667af8cea9650fe2c90ba80aa39574dc135f558be258040a176edf18569d6",
+        "module": "app",
+        "definition": null,
+        "node": null,
+        "field": "/modules/0",
+        "route": [],
+        "code": "ModuleCycle",
+        "rule": "Mod/1 import DAG",
+        "expected": "acyclic",
+        "actual": [
+          "bootstrap/app",
+          "bootstrap/math",
+          "bootstrap/app"
+        ]
+      },
+      "seconds": 0.0171
+    },
+    {
+      "id": "N12",
+      "name": "ownership cycle",
+      "status": "Accepted",
+      "observation": {
+        "version": 1,
+        "stage": "binding",
+        "revision": "sha256:4ea308e19c2cc379b43ec66df7e68de4cd58ba6430988079285cb5ee33d01e9d",
+        "module": "app",
+        "definition": null,
+        "node": null,
+        "field": "/modules/0",
+        "route": [],
+        "code": "InvalidOwnershipTree",
+        "rule": "structural ownership tree",
+        "expected": "acyclic",
+        "actual": [
+          "bootstrap/app",
+          "bootstrap/math",
+          "bootstrap/app"
+        ]
+      },
+      "seconds": 0.0148
+    },
+    {
+      "id": "N13",
+      "name": "unknown schema version",
+      "status": "Accepted",
+      "observation": {
+        "version": 1,
+        "stage": "open",
+        "revision": "sha256:286fc982d4ccfa237dbe84567e70a582ab09af13755626e33845651cf25e8495",
+        "module": null,
+        "definition": null,
+        "node": null,
+        "field": "/project/schema",
+        "route": [],
+        "code": "UnsupportedSchema",
+        "rule": "Core0/Mod/1 pinned profile",
+        "expected": 1,
+        "actual": 9
+      },
+      "seconds": 0.0045
+    },
+    {
+      "id": "N14",
+      "name": "unknown opcode",
+      "status": "Accepted",
+      "observation": {
+        "version": 1,
+        "stage": "structure",
+        "revision": "sha256:44c009fc2ebb973b576c8d485a242704391c7b39696446c56b243cafc7e31ea3",
+        "module": "math",
+        "definition": "math.bump",
+        "node": "m1",
+        "field": "/modules/1/definitions/0/body/blocks/0/operations/0/op",
+        "route": [],
+        "code": "UnknownRequiredOp",
+        "rule": "Core0.Op/1",
+        "expected": "registered OpID",
+        "actual": "new.op"
+      },
+      "seconds": 0.0087
+    },
+    {
+      "id": "N15",
+      "name": "Mod/2 rejected",
+      "status": "Accepted",
+      "observation": {
+        "version": 1,
+        "stage": "open",
+        "revision": "sha256:c133326fe2dda242d2f2b358d70b35e916b05dca6a944878d398fb3533dab97e",
+        "module": null,
+        "definition": null,
+        "node": null,
+        "field": "/project/modules",
+        "route": [],
+        "code": "UnsupportedProfile",
+        "rule": "Core0/Mod/1 pinned profile",
+        "expected": "Mod/1",
+        "actual": "Mod/2"
+      },
+      "seconds": 0.0039
+    },
+    {
+      "id": "N16",
+      "name": "untyped frontend034 historical only",
+      "status": "Accepted",
+      "observation": {
+        "version": 1,
+        "stage": "open",
+        "revision": null,
+        "module": null,
+        "definition": null,
+        "node": null,
+        "field": null,
+        "route": [],
+        "code": "HistoricalOnly",
+        "rule": "owner decision: frontend.py/034 is archival",
+        "expected": null,
+        "actual": null
+      },
+      "seconds": 0.0393
+    },
+    {
+      "id": "N17",
+      "name": "CJ1 nesting limit",
+      "status": "Accepted",
+      "observation": {
+        "version": 1,
+        "stage": "structure",
+        "revision": "sha256:51e9fade70f5a80ce0f537f896c0e55f76b97684698698aca85a534741280f4f",
+        "module": null,
+        "definition": null,
+        "node": null,
+        "field": null,
+        "route": [],
+        "code": "ResourceLimit",
+        "rule": "CJ1 depth",
+        "expected": null,
+        "actual": null
+      },
+      "seconds": 0.0005
+    },
+    {
+      "id": "D02",
+      "name": "pin R1; publish R2; fetch dependencies from R1",
+      "status": "Accepted",
+      "observation": {
+        "R1": "sha256:51e9fade70f5a80ce0f537f896c0e55f76b97684698698aca85a534741280f4f",
+        "R2": "sha256:4c9d48ad78491e5c1a0f0af5b8c3167dab6f3c564d42ea53738d9e8e9d306402",
+        "values": [
+          1,
+          2
+        ],
+        "generations": [
+          7,
+          8
+        ]
+      },
+      "seconds": 0.0808
+    },
+    {
+      "id": "N18",
+      "name": "new HEAD cannot impersonate requested R1",
+      "status": "Accepted",
+      "observation": {
+        "version": 1,
+        "stage": "integrity",
+        "revision": "sha256:51e9fade70f5a80ce0f537f896c0e55f76b97684698698aca85a534741280f4f",
+        "module": null,
+        "definition": null,
+        "node": null,
+        "field": null,
+        "route": [],
+        "code": "SnapshotChanged",
+        "rule": "requested HEAD revision",
+        "expected": "sha256:51e9fade70f5a80ce0f537f896c0e55f76b97684698698aca85a534741280f4f",
+        "actual": "sha256:4c9d48ad78491e5c1a0f0af5b8c3167dab6f3c564d42ea53738d9e8e9d306402"
+      },
+      "seconds": 0.001
+    },
+    {
+      "id": "N19",
+      "name": "pinned module changed after pin",
+      "status": "Accepted",
+      "observation": {
+        "version": 1,
+        "stage": "integrity",
+        "revision": "sha256:51e9fade70f5a80ce0f537f896c0e55f76b97684698698aca85a534741280f4f",
+        "module": "math",
+        "definition": null,
+        "node": null,
+        "field": "/modules/math",
+        "route": [],
+        "code": "Integrity",
+        "rule": "content-addressed object bytes",
+        "expected": "sha256:c4bf7cc6c42927041447e50c636c5649b6a0fe469a4b5b951d4745bcf8b33ca1",
+        "actual": "sha256:40c499f078560edb2ae41f495f4ef1e663734904814b707f7c0380c794dfd58c"
+      },
+      "seconds": 0.0126
+    },
+    {
+      "id": "N20",
+      "name": "object from R2 placed under R1 key",
+      "status": "Accepted",
+      "observation": {
+        "version": 1,
+        "stage": "integrity",
+        "revision": "sha256:51e9fade70f5a80ce0f537f896c0e55f76b97684698698aca85a534741280f4f",
+        "module": "math",
+        "definition": null,
+        "node": null,
+        "field": "/modules/math",
+        "route": [],
+        "code": "Integrity",
+        "rule": "content-addressed object bytes",
+        "expected": "sha256:c4bf7cc6c42927041447e50c636c5649b6a0fe469a4b5b951d4745bcf8b33ca1",
+        "actual": "sha256:b4f8784fcf09e3806b38e4adde6d263883c86f981e96155b38adfbe45f8c1473"
+      },
+      "seconds": 0.0097
+    },
+    {
+      "id": "N21",
+      "name": "noncanonical whitespace",
+      "status": "Accepted",
+      "observation": {
+        "version": 1,
+        "stage": "structure",
+        "revision": "sha256:51e9fade70f5a80ce0f537f896c0e55f76b97684698698aca85a534741280f4f",
+        "module": null,
+        "definition": null,
+        "node": null,
+        "field": null,
+        "route": [],
+        "code": "InvalidCJ1",
+        "rule": "exact canonical Package bytes",
+        "expected": null,
+        "actual": null
+      },
+      "seconds": 0.0184
+    },
+    {
+      "id": "N22",
+      "name": "invalid UTF-8",
+      "status": "Accepted",
+      "observation": {
+        "version": 1,
+        "stage": "structure",
+        "revision": "sha256:51e9fade70f5a80ce0f537f896c0e55f76b97684698698aca85a534741280f4f",
+        "module": null,
+        "definition": null,
+        "node": null,
+        "field": null,
+        "route": [],
+        "code": "InvalidCJ1",
+        "rule": "CJ1 §4: UTF-8, integers, scalar strings and limits",
+        "expected": "CJ1/1",
+        "actual": "'utf-8' codec can't decode byte 0xff in position 1: invalid start byte"
+      },
+      "seconds": 0.0008
+    },
+    {
+      "id": "N23",
+      "name": "invalid integer lexical form",
+      "status": "Accepted",
+      "observation": {
+        "version": 1,
+        "stage": "structure",
+        "revision": "sha256:51e9fade70f5a80ce0f537f896c0e55f76b97684698698aca85a534741280f4f",
+        "module": null,
+        "definition": null,
+        "node": null,
+        "field": null,
+        "route": [],
+        "code": "InvalidCJ1",
+        "rule": "CJ1 §4: UTF-8, integers, scalar strings and limits",
+        "expected": "CJ1/1",
+        "actual": "IntegerRange"
+      },
+      "seconds": 0.0007
+    },
+    {
+      "id": "N24",
+      "name": "isolated Unicode surrogate",
+      "status": "Accepted",
+      "observation": {
+        "version": 1,
+        "stage": "structure",
+        "revision": "sha256:51e9fade70f5a80ce0f537f896c0e55f76b97684698698aca85a534741280f4f",
+        "module": null,
+        "definition": null,
+        "node": null,
+        "field": null,
+        "route": [],
+        "code": "InvalidCJ1",
+        "rule": "CJ1 §4: UTF-8, integers, scalar strings and limits",
+        "expected": "CJ1/1",
+        "actual": "Surrogate"
+      },
+      "seconds": 0.0007
+    },
+    {
+      "id": "N25",
+      "name": "closed export slot",
+      "status": "Accepted",
+      "observation": {
+        "version": 1,
+        "stage": "binding",
+        "revision": "sha256:0792e2469ced35d6321336a707a24fba8c936b0d8357ffb3b63baa515a9b1ba7",
+        "module": "app",
+        "definition": null,
+        "node": null,
+        "field": "/modules/0/imports/i0/slot",
+        "route": [
+          "i0",
+          "public",
+          "guessByName"
+        ],
+        "code": "ClosedExport",
+        "rule": "public view and export slot",
+        "expected": [
+          "public",
+          "guessByName"
+        ],
+        "actual": "absent"
+      },
+      "seconds": 0.0225
+    },
+    {
+      "id": "N26",
+      "name": "consumer pinned wrong interface",
+      "status": "Accepted",
+      "observation": {
+        "version": 1,
+        "stage": "binding",
+        "revision": "sha256:1a376b45b204152319a2eca6ab025ce9a21c0654370fdd4ae210f54e0b1d1d13",
+        "module": "app",
+        "definition": null,
+        "node": null,
+        "field": "/modules/0/imports/i0",
+        "route": [],
+        "code": "ContractMismatch",
+        "rule": "W0 InterfaceHash",
+        "expected": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+        "actual": "sha256:cdf54f7a07291e67cae0410a964f0b40bf1c6ff1a6df5347bca6bcc14942a7ff"
+      },
+      "seconds": 0.0206
+    },
+    {
+      "id": "N27",
+      "name": "foreign node from another function",
+      "status": "Accepted",
+      "observation": {
+        "version": 1,
+        "stage": "binding",
+        "revision": "sha256:2bfd9cd081ee3f7c73212d78c646ca3a0588c6cb04fc9d5733a8c988020fde4c",
+        "module": "math",
+        "definition": "math.bump",
+        "node": "m2",
+        "field": "/modules/1/definitions/0/body/blocks/0/operations/1/args/0",
+        "route": [],
+        "code": "MissingTarget",
+        "rule": "function-local NodeID",
+        "expected": "a1",
+        "actual": "absent"
+      },
+      "seconds": 0.0178
+    },
+    {
+      "id": "N28",
+      "name": "incorrect field owner",
+      "status": "Accepted",
+      "observation": {
+        "version": 1,
+        "stage": "binding",
+        "revision": "sha256:a2439d296e18166e4d9a843ed8a5cd80319b2f93b618d008cf19cece57ef777e",
+        "module": "geometry",
+        "definition": "value",
+        "node": "field",
+        "field": "/modules/1/definitions/4/body/blocks/0/operations/0/args/1",
+        "route": [],
+        "code": "BadField",
+        "rule": "FieldID belongs to record",
+        "expected": "pair",
+        "actual": "different"
+      },
+      "seconds": 0.0173
+    },
+    {
+      "id": "N29",
+      "name": "unknown region in effect",
+      "status": "Accepted",
+      "observation": {
+        "version": 1,
+        "stage": "binding",
+        "revision": "sha256:a1b2fdf72b9c21537d21bc25803db67928adc071b1d50ce2ecb44507479aaeb6",
+        "module": "app",
+        "definition": "app.sample",
+        "node": null,
+        "field": "/modules/0/definitions/0/body/contract/effects/1",
+        "route": [],
+        "code": "MissingTarget",
+        "rule": "effect references declared region",
+        "expected": null,
+        "actual": "ghost"
+      },
+      "seconds": 0.0152
+    },
+    {
+      "id": "N30",
+      "name": "opcode version",
+      "status": "Accepted",
+      "observation": {
+        "version": 1,
+        "stage": "structure",
+        "revision": "sha256:a2d8b5b85b298d3866b4cd46f3144fad8edc6700caf08eeb59e2fe0b91836e2f",
+        "module": "math",
+        "definition": "math.bump",
+        "node": "m1",
+        "field": "/modules/1/definitions/0/body/blocks/0/operations/0/version",
+        "route": [],
+        "code": "UnknownRequiredOp",
+        "rule": "Core0.Op/1",
+        "expected": 1,
+        "actual": 2
+      },
+      "seconds": 0.0111
+    },
+    {
+      "id": "N31",
+      "name": "terminator used as instruction",
+      "status": "Accepted",
+      "observation": {
+        "version": 1,
+        "stage": "structure",
+        "revision": "sha256:4d62910374c09f8b43ef199e883cffa09ac829d56e3f315f26eb963626712748",
+        "module": "math",
+        "definition": "math.bump",
+        "node": "m1",
+        "field": "/modules/1/definitions/0/body/blocks/0/operations/0",
+        "route": [],
+        "code": "BadTerminator",
+        "rule": "one final terminator per block",
+        "expected": null,
+        "actual": null
+      },
+      "seconds": 0.0192
+    },
+    {
+      "id": "N32",
+      "name": "tombstone in active closure",
+      "status": "Accepted",
+      "observation": {
+        "version": 1,
+        "stage": "pin",
+        "revision": "sha256:8c72c2840ab660ab875a1a89a4771f9058b9b8137deb4eb4295a5675ad14fbf3",
+        "module": null,
+        "definition": null,
+        "node": null,
+        "field": "/snapshot/identities",
+        "route": [],
+        "code": "InvalidSnapshot",
+        "rule": "live birth registry exactly matches entities",
+        "expected": "('math', 'math.bump')",
+        "actual": "None"
+      },
+      "seconds": 0.0153
+    },
+    {
+      "id": "N33",
+      "name": "external slot differs from lock",
+      "status": "Accepted",
+      "observation": {
+        "version": 1,
+        "stage": "binding",
+        "revision": "sha256:be03d10b05673aaa041fd43c4dc8ae3212500f6efb7862cd5fd2ef1979ead0dc",
+        "module": "consumer",
+        "definition": null,
+        "node": null,
+        "field": "/modules/0/imports/b.pair",
+        "route": [
+          "b.pair",
+          "api",
+          "s.pair"
+        ],
+        "code": "ContractMismatch",
+        "rule": "lock binds exact provider, view, slot and interface",
+        "expected": null,
+        "actual": null
+      },
+      "seconds": 0.02
+    },
+    {
+      "id": "N34",
+      "name": "independent detached revision required",
+      "status": "Accepted",
+      "observation": {
+        "version": 1,
+        "stage": "open",
+        "revision": null,
+        "module": null,
+        "definition": null,
+        "node": null,
+        "field": null,
+        "route": [],
+        "code": "InvalidManifest",
+        "rule": "detached CJ1 requires independently selected RevisionID",
+        "expected": null,
+        "actual": null
+      },
+      "seconds": 0.0221
+    },
+    {
+      "id": "N35",
+      "name": "missing BlockID",
+      "status": "Accepted",
+      "observation": {
+        "version": 1,
+        "stage": "binding",
+        "revision": "sha256:1f1f642bf57c7e0e0093767a92d600cdffb4d9172fce3f3eb7e2acdc0e2bdf2a",
+        "module": "math",
+        "definition": "math.bump",
+        "node": null,
+        "field": "/modules/1/definitions/0/body/entry",
+        "route": [],
+        "code": "BadTarget",
+        "rule": "function entry BlockID",
+        "expected": "absent",
+        "actual": "absent"
+      },
+      "seconds": 0.0165
+    },
+    {
+      "id": "N36",
+      "name": "invalid node output slot",
+      "status": "Accepted",
+      "observation": {
+        "version": 1,
+        "stage": "structure",
+        "revision": "sha256:97419d7224ae82b49570936b550761575ebcc8d291e93fba3ba03b0f05513b9d",
+        "module": "math",
+        "definition": "math.bump",
+        "node": "m2",
+        "field": "/modules/1/definitions/0/body/blocks/0/operations/1/args/0/slot",
+        "route": [],
+        "code": "Schema",
+        "rule": "Core0/1 Module / const",
+        "expected": 0,
+        "actual": 1
+      },
+      "seconds": 0.0134
+    },
+    {
+      "id": "B01",
+      "name": "original sealed W0 mutations routed to appropriate stage",
+      "status": "Accepted",
+      "observation": {
+        "N01": "DuplicateID",
+        "N02": "MissingImport",
+        "N03": "PrivateAccess",
+        "N04": "UnknownRequiredOp",
+        "N05": "StructurallyValid",
+        "N06": "LiteralOutOfRange",
+        "N07": "StructurallyValid",
+        "N08": "StructurallyValid",
+        "N09": "StructurallyValid",
+        "N10": "BadTarget",
+        "N11": "BadTerminator",
+        "N12": "IncompleteMatch",
+        "N15": "UnsupportedProfile",
+        "N16": "StructurallyValid",
+        "N17": "UnknownRequiredOp",
+        "N18": "ClosedExport",
+        "N21": "MissingTarget"
+      },
+      "seconds": 0.4562
+    },
+    {
+      "id": "N37",
+      "name": "oversized file rejected before reading contents",
+      "status": "Accepted",
+      "observation": {
+        "version": 1,
+        "stage": "open",
+        "revision": "sha256:51e9fade70f5a80ce0f537f896c0e55f76b97684698698aca85a534741280f4f",
+        "module": null,
+        "definition": null,
+        "node": null,
+        "field": null,
+        "route": [],
+        "code": "ResourceLimit",
+        "rule": "W0 document/closure bytes",
+        "expected": 16777216,
+        "actual": 16777217
+      },
+      "seconds": 0.0005
+    },
+    {
+      "id": "N38",
+      "name": "missing pinned data cannot fall back to newer HEAD",
+      "status": "Accepted",
+      "observation": {
+        "version": 1,
+        "stage": "open",
+        "revision": "sha256:51e9fade70f5a80ce0f537f896c0e55f76b97684698698aca85a534741280f4f",
+        "module": "math",
+        "definition": null,
+        "node": null,
+        "field": "/modules/math",
+        "route": [],
+        "code": "MissingObject",
+        "rule": "pinned object must be readable",
+        "expected": "/tmp/tmpnh3bw1jt/noFallback/objects/c4bf7cc6c42927041447e50c636c5649b6a0fe469a4b5b951d4745bcf8b33ca1.cj1",
+        "actual": "No such file or directory"
+      },
+      "seconds": 0.0107
+    },
+    {
+      "id": "N39",
+      "name": "transitive projection cannot open private nominal",
+      "status": "Accepted",
+      "observation": {
+        "version": 1,
+        "stage": "binding",
+        "revision": "sha256:ace7e8ae911dff99f5d33097de0592be210e97182dd5cc98bc59cfbefcf1fbb9",
+        "module": "consumer",
+        "definition": "run",
+        "node": "projection",
+        "field": "/modules/0/definitions/0/body/blocks/0/operations/2",
+        "route": [],
+        "code": "PrivateAccess",
+        "rule": "foreign nominal declaration is public",
+        "expected": null,
+        "actual": "unrelated"
+      },
+      "seconds": 0.0208
+    },
+    {
+      "id": "N40",
+      "name": "collection cardinality before materialization",
+      "status": "Accepted",
+      "observation": {
+        "version": 1,
+        "stage": "structure",
+        "revision": "sha256:51e9fade70f5a80ce0f537f896c0e55f76b97684698698aca85a534741280f4f",
+        "module": null,
+        "definition": null,
+        "node": null,
+        "field": null,
+        "route": [],
+        "code": "ResourceLimit",
+        "rule": "CJ1 collection cardinality",
+        "expected": null,
+        "actual": null
+      },
+      "seconds": 0.0407
+    },
+    {
+      "id": "N41",
+      "name": "oversized ASCII key before schema handling",
+      "status": "Accepted",
+      "observation": {
+        "version": 1,
+        "stage": "structure",
+        "revision": "sha256:51e9fade70f5a80ce0f537f896c0e55f76b97684698698aca85a534741280f4f",
+        "module": null,
+        "definition": null,
+        "node": null,
+        "field": null,
+        "route": [],
+        "code": "ResourceLimit",
+        "rule": "CJ1 decoded string bytes",
+        "expected": 65536,
+        "actual": 65537
+      },
+      "seconds": 0.0009
+    }
+  ],
+  "criteria": [
+    {
+      "criterion": "Официальный baseline W0",
+      "evidence": [
+        "baseline"
+      ],
+      "status": "Accepted"
+    },
+    {
+      "criterion": "Компоненты Frontend",
+      "evidence": [
+        "P01",
+        "P03",
+        "P07",
+        "P08",
+        "N01",
+        "N04",
+        "N10"
+      ],
+      "status": "Accepted"
+    },
+    {
+      "criterion": "Строгий CJ1",
+      "evidence": [
+        "N02",
+        "N17",
+        "N21",
+        "N22",
+        "N23",
+        "N24",
+        "N37",
+        "N40",
+        "N41"
+      ],
+      "status": "Accepted"
+    },
+    {
+      "criterion": "Схемы Core0",
+      "evidence": [
+        "P06",
+        "P12",
+        "N13",
+        "N14",
+        "N31",
+        "N36",
+        "B01"
+      ],
+      "status": "Accepted"
+    },
+    {
+      "criterion": "Разрешение идентичности",
+      "evidence": [
+        "P04",
+        "P05",
+        "N01",
+        "N07",
+        "N28",
+        "N32"
+      ],
+      "status": "Accepted"
+    },
+    {
+      "criterion": "Обязательные ссылки",
+      "evidence": [
+        "P13",
+        "N06",
+        "N09",
+        "N10",
+        "N27",
+        "N29",
+        "N33",
+        "N35",
+        "N39"
+      ],
+      "status": "Accepted"
+    },
+    {
+      "criterion": "Mod/1",
+      "evidence": [
+        "P02",
+        "P03",
+        "P13",
+        "N08",
+        "N11",
+        "N12",
+        "N25",
+        "N26"
+      ],
+      "status": "Accepted"
+    },
+    {
+      "criterion": "Отказ Mod/2",
+      "evidence": [
+        "N15"
+      ],
+      "status": "Accepted"
+    },
+    {
+      "criterion": "Исторический вход",
+      "evidence": [
+        "N16"
+      ],
+      "status": "Accepted"
+    },
+    {
+      "criterion": "Эквивалентность двух входов",
+      "evidence": [
+        "P08",
+        "P09"
+      ],
+      "status": "Accepted"
+    },
+    {
+      "criterion": "Детерминированный граф",
+      "evidence": [
+        "P06",
+        "D01"
+      ],
+      "status": "Accepted"
+    },
+    {
+      "criterion": "Закрепление снимка",
+      "evidence": [
+        "P07",
+        "N03",
+        "N04",
+        "N18",
+        "N19",
+        "N20",
+        "N38",
+        "D02"
+      ],
+      "status": "Accepted"
+    },
+    {
+      "criterion": "Положительные сценарии",
+      "evidence": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "P11",
+        "P12",
+        "P13",
+        "P14",
+        "P15",
+        "P16",
+        "P17"
+      ],
+      "status": "Accepted"
+    },
+    {
+      "criterion": "Отрицательные сценарии",
+      "evidence": [
+        "N01",
+        "N02",
+        "N03",
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "N08",
+        "N09",
+        "N10",
+        "N11",
+        "N12",
+        "N13",
+        "N14",
+        "N15",
+        "N16",
+        "N17",
+        "N18",
+        "N19",
+        "N20",
+        "N21",
+        "N22",
+        "N23",
+        "N24",
+        "N25",
+        "N26",
+        "N27",
+        "N28",
+        "N29",
+        "N30",
+        "N31",
+        "N32",
+        "N33",
+        "N34",
+        "N35",
+        "N36",
+        "N37",
+        "N38",
+        "N39",
+        "N40",
+        "N41"
+      ],
+      "status": "Accepted"
+    },
+    {
+      "criterion": "Контекстная диагностика",
+      "evidence": [
+        "N01",
+        "N14",
+        "P16",
+        "B01"
+      ],
+      "status": "Accepted"
+    },
+    {
+      "criterion": "Публичный CLI",
+      "evidence": [
+        "P11",
+        "P15",
+        "P16"
+      ],
+      "status": "Accepted"
+    },
+    {
+      "criterion": "Передача в W2",
+      "evidence": [
+        "P11",
+        "P14",
+        "P17"
+      ],
+      "status": "Accepted"
+    },
+    {
+      "criterion": "Независимые чистые запуски",
+      "evidence": [
+        "P10",
+        "D01"
+      ],
+      "status": "Accepted"
+    }
+  ],
+  "measurement": {
+    "packages": 4,
+    "inputBytes": 10910,
+    "loadSeconds": 0.04884,
+    "processPeakKiB": 50172
+  }
+}

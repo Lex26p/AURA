@@ -1,0 +1,346 @@
+[
+ {
+  "id": "N01",
+  "base": "vertical",
+  "input": {
+   "action": "replace",
+   "path": "/modules/0/definitions/0/body/blocks/0/operations/1/id",
+   "value": "m1"
+  },
+  "expected": "Rejected",
+  "diagnostic": "DuplicateID",
+  "rule": "036 \u00a72"
+ },
+ {
+  "id": "N02",
+  "base": "vertical",
+  "input": {
+   "action": "replace",
+   "path": "/modules/1/imports",
+   "value": []
+  },
+  "expected": "Rejected",
+  "diagnostic": "MissingImport",
+  "rule": "037 \u00a74.4"
+ },
+ {
+  "id": "N03",
+  "base": "vertical",
+  "input": {
+   "action": "replace",
+   "path": "/modules/0/definitions/0/visibility",
+   "value": "private"
+  },
+  "expected": "Rejected",
+  "diagnostic": "PrivateAccess",
+  "rule": "037 \u00a74.4"
+ },
+ {
+  "id": "N04",
+  "base": "vertical",
+  "input": {
+   "action": "replace",
+   "path": "/modules/0/definitions/0/body/blocks/0/operations/1/op",
+   "value": "u8.magic"
+  },
+  "expected": "Rejected",
+  "diagnostic": "UnknownRequiredOp",
+  "rule": "037 \u00a74"
+ },
+ {
+  "id": "N05",
+  "base": "vertical",
+  "input": {
+   "action": "replace",
+   "path": "/modules/1/definitions/0/body/blocks/0/operations/0/args/2/0",
+   "value": {
+    "u8": 7
+   }
+  },
+  "expected": "Rejected",
+  "diagnostic": "TypeMismatch",
+  "rule": "037 \u00a74.3"
+ },
+ {
+  "id": "N06",
+  "base": "vertical",
+  "input": {
+   "action": "replace",
+   "path": "/modules/0/definitions/0/body/blocks/0/operations/1/args/1",
+   "value": {
+    "u8": 256
+   }
+  },
+  "expected": "Rejected",
+  "diagnostic": "LiteralOutOfRange",
+  "rule": "037 \u00a74.1"
+ },
+ {
+  "id": "N07",
+  "base": "vertical",
+  "input": {
+   "action": "replace",
+   "path": "/modules/0/definitions/0/body/contract/effects",
+   "value": []
+  },
+  "expected": "Rejected",
+  "diagnostic": "MissingRead",
+  "rule": "032; 037 \u00a74.3"
+ },
+ {
+  "id": "N08",
+  "base": "vertical",
+  "input": {
+   "action": "replace",
+   "path": "/modules/0/definitions/0/body/blocks/0/operations/0",
+   "value": {
+    "id": "m1",
+    "op": "ref.store",
+    "version": 1,
+    "args": [
+     {
+      "param": "p"
+     },
+     {
+      "u8": 1
+     }
+    ]
+   }
+  },
+  "expected": "Rejected",
+  "diagnostic": "IllegalWrite",
+  "rule": "037 \u00a74.3"
+ },
+ {
+  "id": "N09",
+  "base": "vertical",
+  "input": {
+   "action": "splice",
+   "path": "/modules/0/definitions/0/body/blocks/0/operations/0",
+   "value": [
+    {
+     "id": "cell",
+     "op": "stack.place",
+     "args": [
+      "U8"
+     ],
+     "version": 1
+    },
+    {
+     "id": "init",
+     "op": "ref.store",
+     "args": [
+      {
+       "node": "cell",
+       "slot": 0
+      },
+      {
+       "u8": 3
+      }
+     ],
+     "version": 1
+    },
+    {
+     "id": "take",
+     "op": "move",
+     "args": [
+      {
+       "node": "cell",
+       "slot": 0
+      }
+     ],
+     "version": 1
+    },
+    {
+     "id": "again",
+     "op": "ref.load",
+     "args": [
+      {
+       "node": "cell",
+       "slot": 0
+      }
+     ],
+     "version": 1
+    }
+   ]
+  },
+  "expected": "Rejected",
+  "diagnostic": "UseAfterMove",
+  "rule": "037 \u00a74.3"
+ },
+ {
+  "id": "N10",
+  "base": "numeric",
+  "input": {
+   "action": "replace",
+   "path": "/modules/0/definitions/1/body/blocks/0/terminator/args/1/0/edge/target",
+   "value": "absent"
+  },
+  "expected": "Rejected",
+  "diagnostic": "BadTarget",
+  "rule": "037 \u00a74.3"
+ },
+ {
+  "id": "N11",
+  "base": "vertical",
+  "input": {
+   "action": "insert",
+   "path": "/modules/0/definitions/0/body/blocks/0/operations/0",
+   "value": {
+    "id": "premature",
+    "op": "return.unit",
+    "version": 1,
+    "args": []
+   }
+  },
+  "expected": "Rejected",
+  "diagnostic": "BadTerminator",
+  "rule": "037 \u00a74.3"
+ },
+ {
+  "id": "N12",
+  "base": "numeric",
+  "input": {
+   "action": "replace",
+   "path": "/modules/0/definitions/1/body/blocks/0/terminator/args/1",
+   "value": [
+    {
+     "tag": "Ok",
+     "edge": {
+      "target": "good",
+      "args": []
+     }
+    }
+   ]
+  },
+  "expected": "Rejected",
+  "diagnostic": "IncompleteMatch",
+  "rule": "037 \u00a74.3"
+ },
+ {
+  "id": "N13",
+  "base": "legacy",
+  "input": {
+   "action": "replace",
+   "path": "/artifact",
+   "value": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "expected": "Rejected",
+  "diagnostic": "Integrity",
+  "rule": "034; 036 \u00a73"
+ },
+ {
+  "id": "N14",
+  "base": "raw",
+  "input": {
+   "action": "replace",
+   "path": "",
+   "value": "{\"id\":\"a\",\"id\":\"b\"}"
+  },
+  "expected": "Rejected",
+  "diagnostic": "DuplicateKey",
+  "rule": "036 \u00a74"
+ },
+ {
+  "id": "N15",
+  "base": "vertical",
+  "input": {
+   "action": "replace",
+   "path": "/project/modules",
+   "value": "Mod/2"
+  },
+  "expected": "Rejected",
+  "diagnostic": "UnsupportedProfile",
+  "rule": "037 \u00a74.4"
+ },
+ {
+  "id": "N16",
+  "base": "vertical",
+  "input": {
+   "action": "replace",
+   "path": "/modules/1/definitions/0/body/contract/effects",
+   "value": [
+    {
+     "kind": "Emit",
+     "port": "stdout"
+    }
+   ]
+  },
+  "expected": "Rejected",
+  "diagnostic": "MissingRead",
+  "rule": "032; 037 \u00a74.3"
+ },
+ {
+  "id": "N17",
+  "base": "vertical",
+  "input": {
+   "action": "replace",
+   "path": "/modules/0/definitions/0/body/blocks/0/operations/1/version",
+   "value": 2
+  },
+  "expected": "Rejected",
+  "diagnostic": "UnknownRequiredOp",
+  "rule": "037 \u00a74"
+ },
+ {
+  "id": "N18",
+  "base": "vertical",
+  "input": {
+   "action": "replace",
+   "path": "/modules/1/imports/0/slot",
+   "value": "closed"
+  },
+  "expected": "Rejected",
+  "diagnostic": "ClosedExport",
+  "rule": "037 \u00a74.4"
+ },
+ {
+  "id": "N19",
+  "base": "literal-context",
+  "input": {
+   "action": "observe",
+   "path": "",
+   "value": {
+    "spelling": "7",
+    "candidateTypes": [
+     "U8",
+     "U32"
+    ]
+   }
+  },
+  "expected": "Rejected",
+  "diagnostic": "AmbiguousLiteral",
+  "rule": "037 \u00a74.1"
+ },
+ {
+  "id": "N20",
+  "base": "observation",
+  "input": {
+   "action": "replace",
+   "path": "",
+   "value": {
+    "n": 128,
+    "observed": {
+     "ok": 255
+    }
+   }
+  },
+  "expected": "Rejected",
+  "diagnostic": "ObservationMismatch",
+  "rule": "035; 037 \u00a74.2"
+ },
+ {
+  "id": "N21",
+  "base": "vertical",
+  "input": {
+   "action": "replace",
+   "path": "/modules/0/definitions/0/body/blocks/0/operations/0/args/0",
+   "value": {
+    "param": "ghost"
+   }
+  },
+  "expected": "Rejected",
+  "diagnostic": "MissingTarget",
+  "rule": "036 \u00a72"
+ }
+]

@@ -1,0 +1,3 @@
+PASS orphaned read retained; ordinary work completed its first publication
+PASS ordinary failed release held its retry frontier; query rejected before dispatch and signed owner action preserved
+match app=shop segment=1 published=6 state-sha256=ecb032a5ffecde4edbf3f0cc37c97b922d151dc2576ee545192b1f5dc9b2ecf5

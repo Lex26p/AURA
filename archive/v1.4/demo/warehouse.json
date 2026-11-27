@@ -1,0 +1,90 @@
+{
+  "format": "AURA14",
+  "types": {
+    "Card": {"id":"Text","name":"Text","category":"Text","price":"Int"},
+    "Product": {"id":"Text","name":"Text","category":"Text","price":"Int","stock":"Int"},
+    "Item": {"id":"Text","qty":"Int"},
+    "OrderRequest": {"id":"Text","lines":"List:Item"},
+    "Order": {"id":"Text","lines":"List:Item","status":"Text","total":"Int"},
+    "Shipment": {"products":"Map:Product","total":"Int"},
+    "Store": {"products":"Map:Product","orders":"Map:Order"}
+  },
+  "stateType": "Store",
+  "initial": {"products":{},"orders":{}},
+  "functions": {
+    "Inventory.create": {"params":[["products","Map:Product"],["card","Card"]],"returns":"Map:Product","body":["require",["not",["has",["var","products"],["get",["var","card"],"id"]]],"duplicate-product",["put",["var","products"],["get",["var","card"],"id"],["require",["le",["lit","Int",0],["get",["var","card"],"price"]],"invalid-price",["record","Product",{"id":["get",["var","card"],"id"],"name":["get",["var","card"],"name"],"category":["get",["var","card"],"category"],"price":["get",["var","card"],"price"],"stock":["lit","Int",0]}]]]]},
+    "Inventory.edit": {"params":[["products","Map:Product"],["card","Card"]],"returns":"Map:Product","body":["require",["has",["var","products"],["get",["var","card"],"id"]],"unknown-product",["put",["var","products"],["get",["var","card"],"id"],["require",["le",["lit","Int",0],["get",["var","card"],"price"]],"invalid-price",["record","Product",{"id":["get",["var","card"],"id"],"name":["get",["var","card"],"name"],"category":["get",["var","card"],"category"],"price":["get",["var","card"],"price"],"stock":["get",["lookup",["var","products"],["get",["var","card"],"id"]],"stock"]}]]]]},
+    "Inventory.receive": {"params":[["products","Map:Product"],["item","Item"]],"returns":"Map:Product","body":["require",["has",["var","products"],["get",["var","item"],"id"]],"unknown-product",["require",["lt",["lit","Int",0],["get",["var","item"],"qty"]],"invalid-quantity",["let","p",["lookup",["var","products"],["get",["var","item"],"id"]],["put",["var","products"],["get",["var","item"],"id"],["with",["var","p"],"stock",["add",["get",["var","p"],"stock"],["get",["var","item"],"qty"]]]]]]]},
+    "Inventory.issue": {"params":[["products","Map:Product"],["item","Item"]],"returns":"Map:Product","body":["require",["has",["var","products"],["get",["var","item"],"id"]],"unknown-product",["require",["lt",["lit","Int",0],["get",["var","item"],"qty"]],"invalid-quantity",["let","p",["lookup",["var","products"],["get",["var","item"],"id"]],["require",["le",["get",["var","item"],"qty"],["get",["var","p"],"stock"]],"no-stock",["put",["var","products"],["get",["var","item"],"id"],["with",["var","p"],"stock",["sub",["get",["var","p"],"stock"],["get",["var","item"],"qty"]]]]]]]]},
+    "Inventory.available": {"params":[["products","Map:Product"],["item","Item"]],"returns":"Bool","body":["if",["has",["var","products"],["get",["var","item"],"id"]],["and",["lt",["lit","Int",0],["get",["var","item"],"qty"]],["le",["get",["var","item"],"qty"],["get",["lookup",["var","products"],["get",["var","item"],"id"]],"stock"]]],["lit","Bool",false]]},
+    "Inventory.find": {"params":[["products","Map:Product"],["category","Text"]],"returns":"List:Product","body":["filter",["values",["var","products"]],"p",["eq",["get",["var","p"],"category"],["var","category"]]]},
+    "Inventory.total": {"params":[["products","Map:Product"]],"returns":"Int","body":["fold",["values",["var","products"]],"p","sum",["lit","Int",0],["add",["var","sum"],["get",["var","p"],"stock"]]]},
+    "Orders.open": {"params":[["orders","Map:Order"],["request","OrderRequest"]],"returns":"Map:Order","body":["require",["not",["has",["var","orders"],["get",["var","request"],"id"]]],"duplicate-order",["require",["lt",["lit","Int",0],["size",["get",["var","request"],"lines"]]],"empty-order",["require",["fold",["get",["var","request"],"lines"],"item","valid",["lit","Bool",true],["and",["var","valid"],["lt",["lit","Int",0],["get",["var","item"],"qty"]]]],"invalid-quantity",["put",["var","orders"],["get",["var","request"],"id"],["record","Order",{"id":["get",["var","request"],"id"],"lines":["get",["var","request"],"lines"],"status":["lit","Text","pending"],"total":["lit","Int",0]}]]]]]},
+    "Orders.line": {"params":[["acc","Shipment"],["item","Item"]],"returns":"Shipment","body":["let","updated",["call","Inventory.issue",["get",["var","acc"],"products"],["var","item"]],["record","Shipment",{"products":["var","updated"],"total":["add",["get",["var","acc"],"total"],["mul",["get",["var","item"],"qty"],["get",["lookup",["get",["var","acc"],"products"],["get",["var","item"],"id"]],"price"]]]}]]},
+    "Orders.fulfil": {"params":[["saved","Store"],["id","Text"]],"returns":"Store","body":["require",["has",["get",["var","saved"],"orders"],["var","id"]],"unknown-order",["let","order",["lookup",["get",["var","saved"],"orders"],["var","id"]],["require",["eq",["get",["var","order"],"status"],["lit","Text","pending"]],"already-fulfilled",["let","ship",["fold",["get",["var","order"],"lines"],"item","acc",["record","Shipment",{"products":["get",["var","saved"],"products"],"total":["lit","Int",0]}],["call","Orders.line",["var","acc"],["var","item"]]],["record","Store",{"products":["get",["var","ship"],"products"],"orders":["put",["get",["var","saved"],"orders"],["var","id"],["with",["with",["var","order"],"status",["lit","Text","fulfilled"]],"total",["get",["var","ship"],"total"]]]}]]]]]},
+    "Analytics.magnitudes": {"params":[["xs","List:Int"]],"returns":"List:Int","body":["map",["var","xs"],"x",["if",["lt",["var","x"],["lit","Int",0]],["sub",["lit","Int",0],["var","x"]],["var","x"]]]},
+    "Analytics.score": {"params":[["xs","List:Int"]],"returns":"Int","body":["fold",["map",["filter",["var","xs"],"x",["lt",["lit","Int",0],["var","x"]]],"x",["mul",["var","x"],["var","x"]]],"y","sum",["lit","Int",0],["add",["var","sum"],["var","y"]]]}
+  },
+  "events": {
+    "create": {"input":"Card","result":"Bool","next":["with",["var","state"],"products",["call","Inventory.create",["get",["var","state"],"products"],["var","input"]]],"out":["lit","Bool",true]},
+    "edit": {"input":"Card","result":"Bool","next":["with",["var","state"],"products",["call","Inventory.edit",["get",["var","state"],"products"],["var","input"]]],"out":["lit","Bool",true]},
+    "receive": {"input":"Item","result":"Bool","next":["with",["var","state"],"products",["call","Inventory.receive",["get",["var","state"],"products"],["var","input"]]],"out":["lit","Bool",true]},
+    "issue": {"input":"Item","result":"Bool","next":["with",["var","state"],"products",["call","Inventory.issue",["get",["var","state"],"products"],["var","input"]]],"out":["lit","Bool",true]},
+    "available": {"input":"Item","result":"Bool","next":["var","state"],"out":["call","Inventory.available",["get",["var","state"],"products"],["var","input"]]},
+    "find": {"input":"Text","result":"List:Product","next":["var","state"],"out":["call","Inventory.find",["get",["var","state"],"products"],["var","input"]]},
+    "total": {"input":"Int","result":"Int","next":["var","state"],"out":["call","Inventory.total",["get",["var","state"],"products"]]},
+    "open": {"input":"OrderRequest","result":"Text","next":["with",["var","state"],"orders",["call","Orders.open",["get",["var","state"],"orders"],["var","input"]]],"out":["lit","Text","pending"]},
+    "fulfil": {"input":"Text","result":"Int","next":["call","Orders.fulfil",["var","state"],["var","input"]],"out":["get",["lookup",["get",["call","Orders.fulfil",["var","state"],["var","input"]],"orders"],["var","input"]],"total"]},
+    "magnitudes": {"input":"List:Int","result":"List:Int","next":["var","state"],"out":["call","Analytics.magnitudes",["var","input"]]},
+    "score": {"input":"List:Int","result":"Int","next":["var","state"],"out":["call","Analytics.score",["var","input"]]}
+  },
+  "contract": {"cases": [
+    {"name": "catalogue-mutation-and-search", "steps": [
+      {"event":"create","input":{"id":"tea","name":"Tea","category":"grocery","price":25},"expect":true},
+      {"event":"create","input":{"id":"tea","name":"Tea","category":"grocery","price":25},"error":"reject:duplicate-product"},
+      {"event":"receive","input":{"id":"tea","qty":9},"expect":true},
+      {"event":"issue","input":{"id":"tea","qty":3},"expect":true},
+      {"event":"create","input":{"id":"pen","name":"Pen","category":"office","price":8},"expect":true},
+      {"event":"edit","input":{"id":"tea","name":"Tea 2","category":"drinks","price":27},"expect":true,"state":[{"path":["products","tea","stock"],"equals":6}]},
+      {"event":"find","input":"drinks","expect":[{"id":"tea","name":"Tea 2","category":"drinks","price":27,"stock":6}]},
+      {"event":"find","input":"absent","expect":[]},
+      {"event":"edit","input":{"id":"none","name":"Pen","category":"office","price":8},"error":"reject:unknown-product"},
+      {"event":"receive","input":{"id":"absent","qty":1},"error":"reject:unknown-product"},
+      {"event":"issue","input":{"id":"tea","qty":7},"error":"reject:no-stock"},
+      {"event":"receive","input":{"id":"tea","qty":0},"error":"reject:invalid-quantity"},
+      {"event":"available","input":{"id":"tea","qty":5},"expect":true},
+      {"event":"available","input":{"id":"absent","qty":1},"expect":false},
+      {"event":"total","input":0,"expect":6}
+    ]},
+    {"name": "order-price-and-shared-stock", "steps": [
+      {"event":"create","input":{"id":"tea","name":"Tea","category":"grocery","price":25},"expect":true},
+      {"event":"create","input":{"id":"coffee","name":"Coffee","category":"grocery","price":45},"expect":true},
+      {"event":"receive","input":{"id":"tea","qty":6},"expect":true},
+      {"event":"receive","input":{"id":"coffee","qty":3},"expect":true},
+      {"event":"open","input":{"id":"a-9","lines":[{"id":"tea","qty":2},{"id":"tea","qty":3},{"id":"coffee","qty":1}]},"expect":"pending"},
+      {"event":"fulfil","input":"a-9","expect":170,"state":[{"path":["products","tea","stock"],"equals":1},{"path":["products","coffee","stock"],"equals":2},{"path":["orders","a-9","status"],"equals":"fulfilled"},{"path":["orders","a-9","total"],"equals":170}]},
+      {"event":"fulfil","input":"a-9","error":"reject:already-fulfilled"},
+      {"event":"total","input":0,"expect":3}
+    ]},
+    {"name": "atomic-repeated-sku-failure", "steps": [
+      {"event":"create","input":{"id":"tea","name":"Tea","category":"grocery","price":25},"expect":true},
+      {"event":"create","input":{"id":"coffee","name":"Coffee","category":"grocery","price":45},"expect":true},
+      {"event":"receive","input":{"id":"tea","qty":6},"expect":true},
+      {"event":"receive","input":{"id":"coffee","qty":3},"expect":true},
+      {"event":"open","input":{"id":"invalid","lines":[{"id":"tea","qty":4},{"id":"tea","qty":3}]},"expect":"pending"},
+      {"event":"fulfil","input":"invalid","error":"reject:no-stock"},
+      {"event":"total","input":0,"expect":9,"state":[{"path":["orders","invalid","status"],"equals":"pending"},{"path":["orders","invalid","total"],"equals":0},{"path":["products","tea","stock"],"equals":6},{"path":["products","coffee","stock"],"equals":3}]},
+      {"event":"open","input":{"id":"zero","lines":[{"id":"tea","qty":0}]},"error":"reject:invalid-quantity"},
+      {"event":"open","input":{"id":"empty","lines":[]},"error":"reject:empty-order"},
+      {"event":"fulfil","input":"missing","error":"reject:unknown-order"}
+    ]},
+    {"name": "vector-magnitudes", "steps": [
+      {"event":"magnitudes","input":[-7,0,3],"expect":[7,0,3]}
+    ]},
+    {"name": "positive-square-reduction", "steps": [
+      {"event":"score","input":[-3,0,2,5],"expect":29},
+      {"event":"score","input":[],"expect":0},
+      {"event":"score","input":[-4,5,5],"expect":50}
+    ]}
+  ], "properties": [{"kind":"preserves","event":"score","field":"products"},{"kind":"preserves","event":"find","field":"orders"}]}
+}

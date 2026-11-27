@@ -1,0 +1,8 @@
+start sample-R1  started=sample-R1 revision=R1
+step sample-R1  position=1 status=ok output=779 state-sha256=22751ab99394ebdbd23250e809f276bcdc67f24c3779f55653f9b7b70f8d26f6
+state sample-R1  {"processed":1}
+replay sample-R1  match run=sample-R1 revision=R1 steps=1 state-sha256=22751ab99394ebdbd23250e809f276bcdc67f24c3779f55653f9b7b70f8d26f6
+start sample-R2  started=sample-R2 revision=R2
+step sample-R2  position=1 status=ok output=826 state-sha256=22751ab99394ebdbd23250e809f276bcdc67f24c3779f55653f9b7b70f8d26f6
+state sample-R2  {"processed":1}
+replay sample-R2  match run=sample-R2 revision=R2 steps=1 state-sha256=22751ab99394ebdbd23250e809f276bcdc67f24c3779f55653f9b7b70f8d26f6

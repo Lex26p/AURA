@@ -1,0 +1,2 @@
+PASS 11: V1.7 and V1.8, 10 pure transitions, 22 identical observations; sha256=9453c387e758e50f73065093d65e9d701143515a80eec42617f852b1edeed894
+match run=pure revision=R1 steps=10 state-sha256=afc64a9995afbb562e39a7bdde39b1f61f3ed22cb9416f110c2303e878441c98

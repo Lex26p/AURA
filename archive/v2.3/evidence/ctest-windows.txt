@@ -1,0 +1,53 @@
+Test project C:/Users/pereverworkki/AppData/Local/Temp/aura23-1795182953551/build
+      Start 19: obligations
+      Start 20: orders_parallel
+ 1/24 Test #20: orders_parallel ..................   Passed   60.66 sec
+      Start 21: acceptance
+ 2/24 Test #19: obligations ......................   Passed   76.25 sec
+      Start 13: late_cases
+ 3/24 Test #21: acceptance .......................   Passed   25.65 sec
+      Start 11: service_workers
+ 4/24 Test #13: late_cases .......................   Passed   17.83 sec
+      Start 12: shop_service
+ 5/24 Test #11: service_workers ..................   Passed    8.58 sec
+      Start 18: ai_resolution
+ 6/24 Test #18: ai_resolution ....................   Passed    8.19 sec
+      Start 17: resolution_integrity
+ 7/24 Test #12: shop_service .....................   Passed    9.37 sec
+      Start 22: worker_overlap
+ 8/24 Test #22: worker_overlap ...................   Passed    2.49 sec
+      Start  9: development
+ 9/24 Test #17: resolution_integrity .............   Passed    6.79 sec
+      Start 24: worker_protocol
+10/24 Test  #9: development ......................   Passed    5.77 sec
+      Start  5: service_model
+11/24 Test #24: worker_protocol ..................   Passed    3.58 sec
+      Start  4: plans
+12/24 Test  #5: service_model ....................   Passed    3.04 sec
+      Start  2: operators
+13/24 Test  #4: plans ............................   Passed    2.25 sec
+      Start  6: lifecycle_integrity
+14/24 Test  #2: operators ........................   Passed    3.50 sec
+      Start  8: validation
+15/24 Test  #6: lifecycle_integrity ..............   Passed    3.56 sec
+      Start 23: receipt_protocol
+16/24 Test #23: receipt_protocol .................   Passed    1.04 sec
+      Start  1: engine
+17/24 Test  #8: validation .......................   Passed    2.73 sec
+      Start 10: parallel_limits
+18/24 Test  #1: engine ...........................   Passed    0.66 sec
+      Start  7: obligation_integrity
+19/24 Test  #7: obligation_integrity .............   Passed    0.47 sec
+      Start  3: catalog
+20/24 Test #10: parallel_limits ..................   Passed    0.86 sec
+      Start 14: long_review
+21/24 Test  #3: catalog ..........................   Passed    0.38 sec
+      Start 15: obligation_archive
+22/24 Test #15: obligation_archive ...............   Passed    7.65 sec
+      Start 16: recovery_frontier
+23/24 Test #16: recovery_frontier ................   Passed    3.17 sec
+24/24 Test #14: long_review ......................   Passed   25.45 sec
+
+100% tests passed, 0 tests failed out of 24
+
+Total Test time (real) = 147.34 sec

@@ -1,0 +1,358 @@
+{
+  "format": "AURA16",
+  "types": {
+    "Product": {"price":"Int","stock":"Int"},
+    "Offer": {"sku":"Text","price":"Int","stock":"Int"},
+    "Line": {"sku":"Text","quantity":"Int"},
+    "Request": {"id":"Text","member":"Bool","coupons":"Int","lines":"List:Line"},
+    "Receipt": {"id":"Text","gross":"Int","paid":"Int","saved":"Int","rate":"Int","status":"Text"},
+    "Shop": {"inventory":"Map:Product","orders":"Map:Receipt"},
+    "Plan": {"inventory":"Map:Product","gross":"Int"},
+    "Credit": {"left":"Int","due":"Int"}
+  },
+  "stateType": "Shop",
+  "initial": {"inventory":{},"orders":{}},
+  "functions": {
+    "Inventory.publish": {
+      "params": [["store","Shop"],["offer","Offer"]],
+      "returns": "Shop",
+      "body": [
+        "require",
+        [
+          "and",
+          ["lt",["lit","Int",0],["get",["var","offer"],"price"]],
+          ["le",["lit","Int",0],["get",["var","offer"],"stock"]]
+        ],
+        "invalid-offer",
+        [
+          "require",
+          ["not",["has",["get",["var","store"],"inventory"],["get",["var","offer"],"sku"]]],
+          "duplicate-sku",
+          [
+            "with",
+            ["var","store"],
+            "inventory",
+            [
+              "put",
+              ["get",["var","store"],"inventory"],
+              ["get",["var","offer"],"sku"],
+              [
+                "record",
+                "Product",
+                {"price":["get",["var","offer"],"price"],"stock":["get",["var","offer"],"stock"]}
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    "Basket.reserve": {
+      "params": [["acc","Plan"],["line","Line"]],
+      "returns": "Plan",
+      "body": [
+        "require",
+        ["lt",["lit","Int",0],["get",["var","line"],"quantity"]],
+        "invalid-quantity",
+        [
+          "require",
+          ["has",["get",["var","acc"],"inventory"],["get",["var","line"],"sku"]],
+          "unknown-sku",
+          [
+            "let",
+            "product",
+            ["lookup",["get",["var","acc"],"inventory"],["get",["var","line"],"sku"]],
+            [
+              "require",
+              ["le",["get",["var","line"],"quantity"],["get",["var","product"],"stock"]],
+              "no-stock",
+              [
+                "record",
+                "Plan",
+                {
+                  "inventory": [
+                    "put",
+                    ["get",["var","acc"],"inventory"],
+                    ["get",["var","line"],"sku"],
+                    [
+                      "with",
+                      ["var","product"],
+                      "stock",
+                      ["sub",["get",["var","product"],"stock"],["get",["var","line"],"quantity"]]
+                    ]
+                  ],
+                  "gross": [
+                    "add",
+                    ["get",["var","acc"],"gross"],
+                    ["mul",["get",["var","line"],"quantity"],["get",["var","product"],"price"]]
+                  ]
+                }
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    "Pricing.rate": {
+      "params": [["gross","Int"],["member","Bool"]],
+      "returns": "Int",
+      "body": [
+        "if",
+        ["var","member"],
+        [
+          "if",
+          ["le",["lit","Int",500],["var","gross"]],
+          ["lit","Int",20],
+          ["if",["le",["lit","Int",100],["var","gross"]],["lit","Int",10],["lit","Int",5]]
+        ],
+        ["if",["le",["lit","Int",500],["var","gross"]],["lit","Int",5],["lit","Int",0]]
+      ]
+    },
+    "Pricing.reduction": {
+      "params": [["due","Int"],["rate","Int"]],
+      "returns": "Int",
+      "body": [
+        "add",
+        ["mul",["quot",["var","due"],["lit","Int",100]],["var","rate"]],
+        ["quot",["mul",["rem",["var","due"],["lit","Int",100]],["var","rate"]],["lit","Int",100]]
+      ]
+    },
+    "Pricing.applyCoupons": {
+      "params": [["gross","Int"],["rate","Int"],["coupons","Int"]],
+      "returns": "Int",
+      "body": [
+        "get",
+        [
+          "iterate",
+          "credit",
+          ["record","Credit",{"due":["var","gross"],"left":["var","coupons"]}],
+          ["lit","Int",3],
+          ["lt",["lit","Int",0],["get",["var","credit"],"left"]],
+          [
+            "record",
+            "Credit",
+            {
+              "due": [
+                "sub",
+                ["get",["var","credit"],"due"],
+                ["call","Pricing.reduction",["get",["var","credit"],"due"],["var","rate"]]
+              ],
+              "left": ["sub",["get",["var","credit"],"left"],["lit","Int",1]]
+            }
+          ]
+        ],
+        "due"
+      ]
+    },
+    "Pricing.invoice": {
+      "params": [["gross","Int"],["request","Request"]],
+      "returns": "Receipt",
+      "body": [
+        "let",
+        "rate",
+        ["call","Pricing.rate",["var","gross"],["get",["var","request"],"member"]],
+        [
+          "let",
+          "due",
+          [
+            "call",
+            "Pricing.applyCoupons",
+            ["var","gross"],
+            ["var","rate"],
+            ["get",["var","request"],"coupons"]
+          ],
+          [
+            "record",
+            "Receipt",
+            {
+              "id": ["get",["var","request"],"id"],
+              "gross": ["var","gross"],
+              "paid": ["var","due"],
+              "saved": ["sub",["var","gross"],["var","due"]],
+              "rate": ["var","rate"],
+              "status": ["lit","Text","confirmed"]
+            }
+          ]
+        ]
+      ]
+    },
+    "Checkout.apply": {
+      "params": [["store","Shop"],["request","Request"]],
+      "returns": "Shop",
+      "body": [
+        "require",
+        ["not",["has",["get",["var","store"],"orders"],["get",["var","request"],"id"]]],
+        "duplicate-order",
+        [
+          "require",
+          ["lt",["lit","Int",0],["size",["get",["var","request"],"lines"]]],
+          "empty-order",
+          [
+            "require",
+            ["le",["lit","Int",0],["get",["var","request"],"coupons"]],
+            "negative-coupons",
+            [
+              "let",
+              "plan",
+              [
+                "fold",
+                ["get",["var","request"],"lines"],
+                "line",
+                "acc",
+                [
+                  "record",
+                  "Plan",
+                  {"inventory":["get",["var","store"],"inventory"],"gross":["lit","Int",0]}
+                ],
+                ["call","Basket.reserve",["var","acc"],["var","line"]]
+              ],
+              [
+                "record",
+                "Shop",
+                {
+                  "inventory": ["get",["var","plan"],"inventory"],
+                  "orders": [
+                    "put",
+                    ["get",["var","store"],"orders"],
+                    ["get",["var","request"],"id"],
+                    ["call","Pricing.invoice",["get",["var","plan"],"gross"],["var","request"]]
+                  ]
+                }
+              ]
+            ]
+          ]
+        ]
+      ]
+    }
+  },
+  "events": {
+    "publish": {
+      "input": "Offer",
+      "result": "Bool",
+      "next": ["call","Inventory.publish",["var","state"],["var","input"]],
+      "out": ["lit","Bool",true]
+    },
+    "place": {
+      "input": "Request",
+      "result": "Receipt",
+      "next": ["call","Checkout.apply",["var","state"],["var","input"]],
+      "out": [
+        "lookup",
+        ["get",["call","Checkout.apply",["var","state"],["var","input"]],"orders"],
+        ["get",["var","input"],"id"]
+      ]
+    },
+    "stock": {
+      "input": "Text",
+      "result": "Int",
+      "next": ["var","state"],
+      "out": [
+        "recover",
+        ["get",["lookup",["get",["var","state"],"inventory"],["var","input"]],"stock"],
+        "missing-key",
+        ["lit","Int",0]
+      ]
+    }
+  },
+  "contract": {
+    "properties": [{"kind":"preserves","event":"stock","field":"orders"}],
+    "cases": [
+      {
+        "name": "nested-member-rate-and-compounding",
+        "steps": [
+          {"event":"publish","input":{"sku":"tea","price":65,"stock":10},"expect":true},
+          {"event":"publish","input":{"sku":"cup","price":40,"stock":10},"expect":true},
+          {
+            "event": "place",
+            "input": {
+              "id": "A",
+              "member": true,
+              "coupons": 2,
+              "lines": [{"sku":"tea","quantity":3},{"sku":"tea","quantity":4},{"sku":"cup","quantity":2}]
+            },
+            "expect": {"id":"A","gross":535,"paid":343,"saved":192,"rate":20,"status":"confirmed"},
+            "state": [
+              {"path":["inventory","tea","stock"],"equals":3},
+              {"path":["inventory","cup","stock"],"equals":8}
+            ]
+          },
+          {
+            "event": "place",
+            "input": {"id":"A","member":true,"coupons":1,"lines":[{"sku":"tea","quantity":1}]},
+            "error": "reject:duplicate-order"
+          },
+          {"event":"stock","input":"unknown","expect":0}
+        ]
+      },
+      {
+        "name": "atomic-failure-and-recovery",
+        "steps": [
+          {"event":"publish","input":{"sku":"x","price":90,"stock":5},"expect":true},
+          {
+            "event": "place",
+            "input": {
+              "id": "X",
+              "member": true,
+              "coupons": 1,
+              "lines": [{"sku":"x","quantity":4},{"sku":"x","quantity":2}]
+            },
+            "error": "reject:no-stock"
+          },
+          {"event":"stock","input":"x","expect":5,"state":[{"path":["orders"],"equals":{}}]},
+          {
+            "event": "place",
+            "input": {"id":"too-many","member":true,"coupons":4,"lines":[{"sku":"x","quantity":1}]},
+            "error": "iteration-limit"
+          },
+          {"event":"stock","input":"x","expect":5,"state":[{"path":["orders"],"equals":{}}]},
+          {
+            "event": "place",
+            "input": {"id":"X","member":true,"coupons":1,"lines":[{"sku":"x","quantity":1}]},
+            "expect": {"id":"X","gross":90,"paid":86,"saved":4,"rate":5,"status":"confirmed"}
+          },
+          {"event":"stock","input":"x","expect":4},
+          {
+            "event": "place",
+            "input": {"id":"empty","member":false,"coupons":0,"lines":[]},
+            "error": "reject:empty-order"
+          },
+          {
+            "event": "place",
+            "input": {"id":"unknown","member":true,"coupons":1,"lines":[{"sku":"unknown","quantity":1}]},
+            "error": "reject:unknown-sku"
+          }
+        ]
+      },
+      {
+        "name": "tier-boundaries",
+        "steps": [
+          {"event":"publish","input":{"sku":"one","price":1,"stock":2000},"expect":true},
+          {
+            "event": "place",
+            "input": {"id":"B","member":true,"coupons":1,"lines":[{"sku":"one","quantity":100}]},
+            "expect": {"id":"B","gross":100,"paid":90,"saved":10,"rate":10,"status":"confirmed"}
+          },
+          {
+            "event": "place",
+            "input": {"id":"C","member":false,"coupons":1,"lines":[{"sku":"one","quantity":499}]},
+            "expect": {"id":"C","gross":499,"paid":499,"saved":0,"rate":0,"status":"confirmed"}
+          },
+          {
+            "event": "place",
+            "input": {"id":"D","member":false,"coupons":1,"lines":[{"sku":"one","quantity":500}]},
+            "expect": {"id":"D","gross":500,"paid":475,"saved":25,"rate":5,"status":"confirmed"}
+          },
+          {
+            "event": "place",
+            "input": {"id":"E","member":true,"coupons":0,"lines":[{"sku":"one","quantity":501}]},
+            "expect": {"id":"E","gross":501,"paid":501,"saved":0,"rate":20,"status":"confirmed"}
+          },
+          {
+            "event": "place",
+            "input": {"id":"F","member":false,"coupons":-1,"lines":[{"sku":"one","quantity":1}]},
+            "error": "reject:negative-coupons"
+          }
+        ]
+      }
+    ]
+  }
+}

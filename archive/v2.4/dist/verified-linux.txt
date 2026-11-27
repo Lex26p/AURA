@@ -1,0 +1,12 @@
+verified 220 file hashes
+{"head":"8636b54cc4d4aaca3513adcde965fe97f802577e2f7dc99e72496487f43270dd","records":13,"sequence":5,"stateHash":"4d99e7a11ac9eac7e3f3b1cb6863255a9f7bf4ad3b8b98e15b3a8d050856a832","status":"match"}
+PASS 01 04 05 06 all five entities, related reads, compound filters, stable pagination, group/sum and indexed lookup
+PASS 02 07 08 09 10 atomic multi-row commit/rollback, uniqueness, typed references, restrict and cascade deletion
+PASS 11 12 concurrent native writers, rejected stale record, idempotent retry, explicit retry using new revision
+PASS 13 rejected then authorized schema migration, addition of fields/entity, mapped enum and one-to-one relationship
+PASS 14 15 process killed before and after commit, restart, duplicate receipt, fresh independent audit and replay
+PASS 03 1,200 newly created rows in one transaction and one-candidate indexed lookup
+data acceptance report: 1631 bytes, SHA-256 f1ef8977b6dca21d9cc7630bedd81b6b9afe0762796dd1e5ee038e353b4c1cd1
+PASS 17 native AI data session reproduced, scoped grants, model, transaction, query, verified store and replay
+{"exchanges":24,"head":"67e06eb207b52de9a12617f9dcc5a8c1dd085fa03b32b26bc3d3f9fb94a6c908","records":12,"sequence":5,"stateHash":"e778921381c747216f528b147f1e24c0a585a2606c5bad2186d7976ea53ba8cd"}
+ai-report-sha256=2a2fdeea3f904c237eaf0b424a9ed84ff14891249777fbb02b88fd7117e20519

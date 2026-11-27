@@ -1,0 +1,87 @@
+Test project C:/Users/pereverworkki/AppData/Local/Temp/aura24-1795186777049/build
+      Start  1: engine
+      Start  2: operators
+ 1/29 Test  #1: engine ...........................   Passed    1.26 sec
+      Start  3: catalog
+ 2/29 Test  #3: catalog ..........................   Passed    0.24 sec
+      Start  4: plans
+ 3/29 Test  #2: operators ........................   Passed    1.85 sec
+      Start  5: service_model
+ 4/29 Test  #4: plans ............................   Passed    1.80 sec
+      Start  6: lifecycle_integrity
+ 5/29 Test  #5: service_model ....................   Passed    1.89 sec
+      Start  7: obligation_integrity
+ 6/29 Test  #7: obligation_integrity .............   Passed    0.32 sec
+      Start  8: validation
+ 7/29 Test  #6: lifecycle_integrity ..............   Passed    1.60 sec
+      Start  9: development
+ 8/29 Test  #8: validation .......................   Passed    1.48 sec
+      Start 10: parallel_limits
+ 9/29 Test #10: parallel_limits ..................   Passed    0.58 sec
+      Start 11: data_model
+10/29 Test #11: data_model .......................   Passed    0.55 sec
+      Start 12: data_query_tests
+11/29 Test  #9: development ......................   Passed    2.72 sec
+      Start 13: data_acceptance
+12/29 Test #12: data_query_tests .................   Passed    0.48 sec
+      Start 14: data_ai
+13/29 Test #14: data_ai ..........................   Passed    1.64 sec
+      Start 15: data_storage
+14/29 Test #15: data_storage .....................   Passed    2.22 sec
+      Start 16: service_workers
+15/29 Test #13: data_acceptance ..................   Passed    5.18 sec
+      Start 17: shop_service
+16/29 Test #16: service_workers ..................   Passed    7.49 sec
+      Start 18: late_cases
+17/29 Test #17: shop_service .....................   Passed    6.58 sec
+      Start 19: long_review
+18/29 Test #18: late_cases .......................   Passed   14.13 sec
+      Start 20: obligation_archive
+19/29 Test #20: obligation_archive ...............   Passed    7.47 sec
+      Start 21: recovery_frontier
+20/29 Test #19: long_review ......................   Passed   23.46 sec
+      Start 22: resolution_integrity
+21/29 Test #21: recovery_frontier ................   Passed    3.45 sec
+      Start 23: ai_resolution
+22/29 Test #22: resolution_integrity .............   Passed    6.86 sec
+      Start 24: obligations
+23/29 Test #23: ai_resolution ....................   Passed   10.61 sec
+      Start 25: orders_parallel
+24/29 Test #25: orders_parallel ..................***Failed   23.43 sec
+PASS 01 two independent real 35000-iteration computations physically overlapped
+PASS 02/03/04/05 separate adapters and shared database readers overlapped; writes serialized; A won the last unit
+PASS offline replay rejects an impossible wave, a conflicting wave, a changed resource class and a changed publication
+PASS 11 offline replay after removing database and policy file; exported project cannot start work
+PASS 06 forced opposite physical completion orders; all public logical fields identical
+PASS 07/08 adapter crash and timeout stayed local; separate policy read completed and dependent work was blocked
+PASS 09 in-flight read kept its grant; prepared operation rejected after regrant; cancelled operation never launched
+Traceback (most recent call last):
+  File "C:\Projects\AURA\v2.4\tests\parallel_acceptance.py", line 258, in <module>
+    evidence["recovery"]=recovery(a,base/"restart",model)
+                         ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\AURA\v2.4\tests\parallel_acceptance.py", line 216, in recovery
+    before=(base/"inventory.bin").read_bytes()
+  File "C:\Users\pereverworkki\AppData\Local\Programs\Python\Python313\Lib\pathlib\_abc.py", line 625, in read_bytes
+    with self.open(mode='rb') as f:
+         ~~~~~~~~~^^^^^^^^^^^
+  File "C:\Users\pereverworkki\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: 'C:\\Users\\PEREVE~1\\AppData\\Local\\Temp\\aura20-check-n0rate9x\\restart\\inventory.bin'
+
+      Start 26: acceptance
+25/29 Test #24: obligations ......................   Passed   31.51 sec
+      Start 27: worker_overlap
+26/29 Test #27: worker_overlap ...................   Passed    2.38 sec
+      Start 28: receipt_protocol
+27/29 Test #28: receipt_protocol .................   Passed    0.94 sec
+      Start 29: worker_protocol
+28/29 Test #29: worker_protocol ..................   Passed    1.56 sec
+29/29 Test #26: acceptance .......................   Passed   17.45 sec
+
+97% tests passed, 1 tests failed out of 29
+
+Total Test time (real) =  95.59 sec
+
+The following tests FAILED:
+	 25 - orders_parallel (Failed)

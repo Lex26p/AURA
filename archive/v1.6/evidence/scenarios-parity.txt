@@ -1,0 +1,4 @@
+PASS observations byte-for-byte, 9727 bytes, SHA-256 58a599a7973270adaa0b41950f5d7708fa7aa0f09f790037a6a6238083aaf704
+analytics: receipts/checkpoints=4 replays=2 project.aura-sha256=bce114566faeb7ab555e3b18a963104af086d1259ffb5f7a80c124bc22b71fb4
+negative: receipts/checkpoints=2 replays=1 project.aura-sha256=003ffec6a1484210df5aa536aa2e1468fc559f74f2ff415b35dec72c11504495
+orders: receipts/checkpoints=9 replays=2 project.aura-sha256=2e194f94f7259da2b2b1987b7b6234f477d698d22ded2a61954e3372f8f4d2ed

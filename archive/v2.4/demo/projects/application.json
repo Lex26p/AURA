@@ -1,0 +1,230 @@
+{
+  "format": "AURA23",
+  "types": {
+    "View": {
+      "from": "Text",
+      "where": "List:Text",
+      "select": "List:Text"
+    },
+    "Invite": {
+      "request": "Text",
+      "base": "Int",
+      "key": "Text",
+      "name": "Text",
+      "email": "Text"
+    },
+    "NewUser": {
+      "name": "Text",
+      "email": "Text"
+    },
+    "CreateUser": {
+      "op": "Text",
+      "entity": "Text",
+      "id": "Text",
+      "values": "NewUser"
+    },
+    "DataTx": {
+      "id": "Text",
+      "base": "Int",
+      "actions": "List:CreateUser"
+    }
+  },
+  "stateType": "Int",
+  "initial": 0,
+  "functions": {},
+  "events": {
+    "projectTasks": {
+      "input": "Text",
+      "result": "View",
+      "next": [
+        "var",
+        "state"
+      ],
+      "out": [
+        "record",
+        "View",
+        {
+          "from": [
+            "lit",
+            "Text",
+            "Tasks"
+          ],
+          "where": [
+            "list",
+            "Text",
+            [
+              "lit",
+              "Text",
+              "eq"
+            ],
+            [
+              "lit",
+              "Text",
+              "project"
+            ],
+            [
+              "var",
+              "input"
+            ]
+          ],
+          "select": [
+            "list",
+            "Text",
+            [
+              "lit",
+              "Text",
+              "id"
+            ],
+            [
+              "lit",
+              "Text",
+              "title"
+            ],
+            [
+              "lit",
+              "Text",
+              "project.title"
+            ]
+          ]
+        }
+      ]
+    },
+    "inviteMember": {
+      "input": "Invite",
+      "result": "DataTx",
+      "next": [
+        "var",
+        "state"
+      ],
+      "out": [
+        "record",
+        "DataTx",
+        {
+          "id": [
+            "get",
+            [
+              "var",
+              "input"
+            ],
+            "request"
+          ],
+          "base": [
+            "get",
+            [
+              "var",
+              "input"
+            ],
+            "base"
+          ],
+          "actions": [
+            "list",
+            "CreateUser",
+            [
+              "record",
+              "CreateUser",
+              {
+                "op": [
+                  "lit",
+                  "Text",
+                  "create"
+                ],
+                "entity": [
+                  "lit",
+                  "Text",
+                  "Users"
+                ],
+                "id": [
+                  "get",
+                  [
+                    "var",
+                    "input"
+                  ],
+                  "key"
+                ],
+                "values": [
+                  "record",
+                  "NewUser",
+                  {
+                    "name": [
+                      "get",
+                      [
+                        "var",
+                        "input"
+                      ],
+                      "name"
+                    ],
+                    "email": [
+                      "get",
+                      [
+                        "var",
+                        "input"
+                      ],
+                      "email"
+                    ]
+                  }
+                ]
+              }
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "contract": {
+    "cases": [
+      {
+        "name": "typed-project-read",
+        "steps": [
+          {
+            "event": "projectTasks",
+            "input": "p-atlas",
+            "expect": {
+              "from": "Tasks",
+              "where": [
+                "eq",
+                "project",
+                "p-atlas"
+              ],
+              "select": [
+                "id",
+                "title",
+                "project.title"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "typed-user-write",
+        "steps": [
+          {
+            "event": "inviteMember",
+            "input": {
+              "request": "introduce-user",
+              "base": 4,
+              "key": "u-chen",
+              "name": "Chen",
+              "email": "chen@example.test"
+            },
+            "expect": {
+              "id": "introduce-user",
+              "base": 4,
+              "actions": [
+                {
+                  "op": "create",
+                  "entity": "Users",
+                  "id": "u-chen",
+                  "values": {
+                    "name": "Chen",
+                    "email": "chen@example.test"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "properties": []
+  }
+}

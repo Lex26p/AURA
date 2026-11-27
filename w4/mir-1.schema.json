@@ -1,0 +1,431 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aura:mir:1",
+  "title": "AURA Machine IR/1",
+  "type": "object",
+  "required": [
+    "format",
+    "backend",
+    "isa",
+    "abi",
+    "project",
+    "revision",
+    "root",
+    "sirHash",
+    "oirHash",
+    "mirHash",
+    "targetProfile",
+    "languageProfile",
+    "schemaVersions",
+    "projects",
+    "modules",
+    "functions",
+    "codecs",
+    "statics",
+    "symbols",
+    "relocations"
+  ],
+  "properties": {
+    "format": {
+      "const": "AURA.MIR/1"
+    },
+    "backend": {
+      "const": "aura.amd64/1"
+    },
+    "isa": {
+      "const": "x86-64.core0-int/1"
+    },
+    "abi": {
+      "const": "linux-sysv-amd64.aura/1"
+    },
+    "project": {
+      "type": "string"
+    },
+    "revision": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "root": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "sirHash": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "oirHash": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "mirHash": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "targetProfile": {
+      "const": "linux-x64/1"
+    },
+    "languageProfile": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "schemaVersions": {
+      "type": "object"
+    },
+    "projects": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "modules": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "functions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/function"
+      }
+    },
+    "codecs": {
+      "type": "object"
+    },
+    "statics": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "symbols": {
+      "type": "object"
+    },
+    "relocations": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "function": {
+      "type": "object",
+      "required": [
+        "id",
+        "symbol",
+        "signature",
+        "plan",
+        "effects",
+        "blocks",
+        "dependencyMap",
+        "stackPathBytes"
+      ],
+      "properties": {
+        "id": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "symbol": {
+          "type": "string"
+        },
+        "signature": {
+          "type": "object"
+        },
+        "plan": {
+          "type": "object"
+        },
+        "effects": {
+          "type": "object"
+        },
+        "blocks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/block"
+          }
+        },
+        "dependencyMap": {
+          "type": "object"
+        },
+        "stackPathBytes": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "block": {
+      "type": "object",
+      "required": [
+        "id",
+        "label",
+        "sourceBlock",
+        "role",
+        "edge",
+        "anchors",
+        "instructions",
+        "successors",
+        "terminator",
+        "predecessors"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "sourceBlock": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "role": {
+          "type": "string"
+        },
+        "edge": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "anchors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "oirNode",
+              "at"
+            ],
+            "properties": {
+              "oirNode": {
+                "type": "string"
+              },
+              "at": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "instructions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/instruction"
+          }
+        },
+        "successors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "terminator": {
+          "type": "string"
+        },
+        "predecessors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "instruction": {
+      "type": "object",
+      "required": [
+        "id",
+        "mnemonic",
+        "operands",
+        "opID",
+        "version",
+        "operandTypes",
+        "widths",
+        "sources",
+        "results",
+        "reads",
+        "writes",
+        "flagsRead",
+        "flagsClobbered",
+        "memory",
+        "condition",
+        "dependencyRef",
+        "origin"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "mnemonic": {
+          "type": "string"
+        },
+        "operands": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "opID": {
+          "type": "string",
+          "pattern": "^X64\\.[0-9]{3}$"
+        },
+        "version": {
+          "const": 1
+        },
+        "operandTypes": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "widths": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "results": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "reads": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "writes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "flagsRead": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "flagsClobbered": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "memory": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "condition": {
+          "type": "string"
+        },
+        "dependencyRef": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "origin": {
+          "$ref": "#/$defs/origin"
+        }
+      },
+      "additionalProperties": false
+    },
+    "origin": {
+      "type": "object",
+      "required": [
+        "project",
+        "revision",
+        "root",
+        "module",
+        "definition",
+        "sourceBlock",
+        "oirNode",
+        "sourceNode",
+        "sourceOp",
+        "mirNode",
+        "machineOp",
+        "role"
+      ],
+      "properties": {
+        "project": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "root": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "module": {
+          "type": "string"
+        },
+        "definition": {
+          "type": "string"
+        },
+        "sourceBlock": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "oirNode": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sourceNode": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sourceOp": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "mirNode": {
+          "type": "string"
+        },
+        "machineOp": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

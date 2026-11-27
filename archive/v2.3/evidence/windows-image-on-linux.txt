@@ -1,0 +1,2 @@
+match segments=3 match app=shop segment=3 published=0 state-sha256=340d074666330522ef29b389db30cc84b52b91d9ae47e0ed423f7b2198e454a0
+{"compensated":0,"operations":2,"ownerRequired":0,"paid":0,"pending":2,"publications":0,"review":2,"status":"consistent","stock":{"cup":0,"kit":2,"tea":0}}

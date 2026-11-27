@@ -1,0 +1,21 @@
+Test project /home/sansa/.cache/aura-v19.u7yuraD4/all
+    Start 2: operators
+    Start 5: development
+1/8 Test #5: development ......................   Passed    0.69 sec
+    Start 4: validation
+2/8 Test #2: operators ........................   Passed    1.06 sec
+    Start 8: worker_protocol
+3/8 Test #8: worker_protocol ..................   Passed    0.48 sec
+    Start 1: engine
+4/8 Test #1: engine ...........................   Passed    0.07 sec
+    Start 3: catalog
+5/8 Test #3: catalog ..........................   Passed    0.02 sec
+    Start 6: acceptance
+6/8 Test #4: validation .......................   Passed    1.02 sec
+    Start 7: ai_replay
+7/8 Test #7: ai_replay ........................   Passed    1.00 sec
+8/8 Test #6: acceptance .......................   Passed    3.94 sec
+
+100% tests passed, 0 tests failed out of 8
+
+Total Test time (real) =   5.57 sec

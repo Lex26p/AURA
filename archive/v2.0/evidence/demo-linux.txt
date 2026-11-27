@@ -1,0 +1,19 @@
+seedSku success {"output": true, "status": "ok"}
+seedNote success {"output": true, "status": "ok"}
+readPolicy success {"output": true, "status": "ok"}
+lookupA success {"output": true, "status": "ok"}
+lookupB success {"output": true, "status": "ok"}
+quoteA success {"output": true, "status": "ok"}
+quoteB success {"output": false, "status": "ok"}
+{
+  "accepted": {
+    "A": 75
+  },
+  "available": true,
+  "declined": {
+    "B": 90
+  },
+  "policy": true,
+  "stock": 0
+}
+match run=batch revision=R1 published=7 state-sha256=7a6bb7dc943a2a6861a9570206a1c5095a49f1a145a56298936041e1dd87844f oracle=pass

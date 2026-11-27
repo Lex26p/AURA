@@ -1,0 +1,63 @@
+Test project C:/Users/pereverworkki/AppData/Local/Temp/aura24-1795186777049/build
+      Start 25: orders_parallel
+      Start 24: obligations
+ 1/29 Test #25: orders_parallel ..................   Passed   20.19 sec
+      Start 19: long_review
+ 2/29 Test #24: obligations ......................   Passed   20.33 sec
+      Start 26: acceptance
+ 3/29 Test #26: acceptance .......................   Passed   16.96 sec
+      Start 18: late_cases
+ 4/29 Test #19: long_review ......................   Passed   21.87 sec
+      Start 23: ai_resolution
+ 5/29 Test #23: ai_resolution ....................   Passed    5.79 sec
+      Start 16: service_workers
+ 6/29 Test #18: late_cases .......................   Passed   26.73 sec
+      Start 20: obligation_archive
+ 7/29 Test #16: service_workers ..................   Passed   17.53 sec
+      Start 22: resolution_integrity
+ 8/29 Test #22: resolution_integrity .............   Passed   18.06 sec
+      Start 17: shop_service
+ 9/29 Test #20: obligation_archive ...............   Passed   27.22 sec
+      Start 13: data_acceptance
+10/29 Test #17: shop_service .....................   Passed   19.26 sec
+      Start 21: recovery_frontier
+11/29 Test #13: data_acceptance ..................   Passed   14.16 sec
+      Start  9: development
+12/29 Test #21: recovery_frontier ................   Passed    5.63 sec
+      Start 27: worker_overlap
+13/29 Test  #9: development ......................   Passed    4.85 sec
+      Start 15: data_storage
+14/29 Test #27: worker_overlap ...................   Passed    2.47 sec
+      Start  5: service_model
+15/29 Test  #5: service_model ....................   Passed    0.08 sec
+      Start  2: operators
+16/29 Test  #2: operators ........................   Passed    1.97 sec
+      Start  4: plans
+17/29 Test  #4: plans ............................   Passed    0.15 sec
+      Start 14: data_ai
+18/29 Test #15: data_storage .....................   Passed    4.57 sec
+      Start  6: lifecycle_integrity
+19/29 Test #14: data_ai ..........................   Passed    4.00 sec
+      Start 29: worker_protocol
+20/29 Test  #6: lifecycle_integrity ..............   Passed    2.49 sec
+      Start  8: validation
+21/29 Test #29: worker_protocol ..................   Passed    2.14 sec
+      Start  1: engine
+22/29 Test  #1: engine ...........................   Passed    0.13 sec
+      Start 28: receipt_protocol
+23/29 Test  #8: validation .......................   Passed    2.84 sec
+      Start 10: parallel_limits
+24/29 Test #28: receipt_protocol .................   Passed    1.23 sec
+      Start 11: data_model
+25/29 Test #11: data_model .......................   Passed    0.07 sec
+      Start 12: data_query_tests
+26/29 Test #12: data_query_tests .................   Passed    0.06 sec
+      Start  7: obligation_integrity
+27/29 Test  #7: obligation_integrity .............   Passed    0.08 sec
+      Start  3: catalog
+28/29 Test  #3: catalog ..........................   Passed    0.09 sec
+29/29 Test #10: parallel_limits ..................   Passed    0.96 sec
+
+100% tests passed, 0 tests failed out of 29
+
+Total Test time (real) = 121.27 sec

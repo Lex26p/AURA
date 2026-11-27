@@ -1,0 +1,177 @@
+Start testing: Nov 19 18:09 RTZ 2 (çèìà)
+----------------------------------------------------------
+8/8 Testing: worker_protocol
+8/8 Test: worker_protocol
+Command: "C:/Users/pereverworkki/AppData/Local/Programs/Python/Python313/python.exe" "C:/Projects/AURA/v1.9/adapters/../tests/worker_protocol.py" "C:/Users/pereverworkki/AppData/Local/Temp/aura19-1795099799928/adapters/Release/aura-record-db.exe" "C:/Users/pereverworkki/AppData/Local/Temp/aura19-1795099799928/adapters/Release/aura-file-reader.exe" "C:/Users/pereverworkki/AppData/Local/Temp/aura19-1795099799928/adapters/Release/aura-db-crash.exe" "C:/Users/pereverworkki/AppData/Local/Temp/aura19-1795099799928/adapters/Release/aura-db-crash-before.exe"
+Directory: C:/Users/pereverworkki/AppData/Local/Temp/aura19-1795099799928/adapters
+"worker_protocol" start time: Nov 19 18:09 RTZ 2 (çèìà)
+Output:
+----------------------------------------------------------
+PASS direct handshake, exact descriptor, version and framing, graceful shutdown
+PASS independent process restart, retained grant-scoped receipt, ID conflict and duplicate-key refusal
+PASS durable before/after crash, lookup of uncertain operation, all four database operations
+PASS interrupted tail recovery and refusal to alter inconsistent committed data
+PASS second implementation: exact UTF-8 read, metadata and typed refusal
+<end of output>
+Test time =   1.72 sec
+----------------------------------------------------------
+Test Passed.
+"worker_protocol" end time: Nov 19 18:09 RTZ 2 (çèìà)
+"worker_protocol" time elapsed: 00:00:01
+----------------------------------------------------------
+
+5/8 Testing: development
+5/8 Test: development
+Command: "C:/Users/pereverworkki/AppData/Local/Programs/Python/Python313/python.exe" "C:/Projects/AURA/v1.9/tests/development.py" "C:/Users/pereverworkki/AppData/Local/Temp/aura19-1795099799928/Release/aura.exe"
+Directory: C:/Users/pereverworkki/AppData/Local/Temp/aura19-1795099799928
+"development" start time: Nov 19 18:09 RTZ 2 (çèìà)
+Output:
+----------------------------------------------------------
+PASS guide, empty baseline, direct nested dependencies and literal list
+PASS invalid MARK, exact trace length range, DRAFT and admission guard
+PASS malformed DEFINE retains READY; signature edit preserves body, invalidates verdict and permits repair
+PASS first output and state differences, preserved READY hash and owner admission
+<end of output>
+Test time =   3.96 sec
+----------------------------------------------------------
+Test Passed.
+"development" end time: Nov 19 18:09 RTZ 2 (çèìà)
+"development" time elapsed: 00:00:03
+----------------------------------------------------------
+
+4/8 Testing: validation
+4/8 Test: validation
+Command: "C:/Users/pereverworkki/AppData/Local/Programs/Python/Python313/python.exe" "C:/Projects/AURA/v1.9/tests/validation.py" "C:/Users/pereverworkki/AppData/Local/Temp/aura19-1795099799928/Release/aura.exe"
+Directory: C:/Users/pereverworkki/AppData/Local/Temp/aura19-1795099799928
+"validation" start time: Nov 19 18:09 RTZ 2 (çèìà)
+Output:
+----------------------------------------------------------
+PASS Predicate precedes bound, negative bound is a domain error; rollback holds
+PASS Insufficient local bound produces a resource outcome and preserves state
+PASS Unexpected resource refusal produces a counterexample
+PASS Unknown limit type
+PASS Predicate must be Bool
+PASS Accumulator type invariant
+PASS Initializer is outside binder
+PASS Limit is outside binder
+PASS Both lazy disjunction operands checked
+PASS Quotient operand type
+PASS Remainder operand type
+PASS Fallback branch checked even on success
+PASS Invalid recover code 'resource-limit'
+PASS Invalid recover code 'iteration-limit'
+PASS Invalid recover code 'input-type'
+PASS Invalid recover code 'reject:'
+PASS Invalid recover code 'reject:a\x00b'
+PASS Malformed iterate
+PASS No arbitrary contract error strings
+PASS Type-correct wrong body is rejected by owner examples
+PASS Exact domain recovery leaves a resource refusal visible
+PASS Handled divide-by-zero and lazy fallback
+PASS Unmatched error remains a domain failure
+PASS Unexecuted nested loop in unused function is still checked
+PASS Global budget wins before a huge local bound
+Passed 25 V1.9 validation checks.
+<end of output>
+Test time =   3.19 sec
+----------------------------------------------------------
+Test Passed.
+"validation" end time: Nov 19 18:09 RTZ 2 (çèìà)
+"validation" time elapsed: 00:00:03
+----------------------------------------------------------
+
+1/8 Testing: engine
+1/8 Test: engine
+Command: "C:/Users/pereverworkki/AppData/Local/Temp/aura19-1795099799928/Release/aura_engine_tests.exe"
+Directory: C:/Users/pereverworkki/AppData/Local/Temp/aura19-1795099799928
+"engine" start time: Nov 19 18:09 RTZ 2 (çèìà)
+Output:
+----------------------------------------------------------
+48 low-level checks passed
+<end of output>
+Test time =   0.58 sec
+----------------------------------------------------------
+Test Passed.
+"engine" end time: Nov 19 18:09 RTZ 2 (çèìà)
+"engine" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/8 Testing: catalog
+3/8 Test: catalog
+Command: "C:/Users/pereverworkki/AppData/Local/Temp/aura19-1795099799928/Release/aura_catalog_tests.exe"
+Directory: C:/Users/pereverworkki/AppData/Local/Temp/aura19-1795099799928
+"catalog" start time: Nov 19 18:09 RTZ 2 (çèìà)
+Output:
+----------------------------------------------------------
+36 generic descriptor, authority and wire-outcome checks passed
+<end of output>
+Test time =   0.34 sec
+----------------------------------------------------------
+Test Passed.
+"catalog" end time: Nov 19 18:09 RTZ 2 (çèìà)
+"catalog" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/8 Testing: operators
+2/8 Test: operators
+Command: "C:/Users/pereverworkki/AppData/Local/Temp/aura19-1795099799928/Release/aura_operators_tests.exe"
+Directory: C:/Users/pereverworkki/AppData/Local/Temp/aura19-1795099799928
+"operators" start time: Nov 19 18:09 RTZ 2 (çèìà)
+Output:
+----------------------------------------------------------
+44 V1.9 operator checks passed
+<end of output>
+Test time =   2.11 sec
+----------------------------------------------------------
+Test Passed.
+"operators" end time: Nov 19 18:09 RTZ 2 (çèìà)
+"operators" time elapsed: 00:00:02
+----------------------------------------------------------
+
+7/8 Testing: ai_replay
+7/8 Test: ai_replay
+Command: "C:/Users/pereverworkki/AppData/Local/Programs/Python/Python313/python.exe" "C:/Projects/AURA/v1.9/tests/ai_replay.py" "C:/Users/pereverworkki/AppData/Local/Temp/aura19-1795099799928/Release/aura.exe" "C:/Users/pereverworkki/AppData/Local/Temp/aura19-1795099799928/adapters/Release/aura-record-db.exe" "C:/Users/pereverworkki/AppData/Local/Temp/aura19-1795099799928/adapters/Release/aura-file-reader.exe" "C:/Users/pereverworkki/AppData/Local/Temp/aura19-1795099799928/adapters/Release/aura-db-crash.exe" "C:/Users/pereverworkki/AppData/Local/Temp/aura19-1795099799928/adapters/Release/aura-db-timeout.exe" "C:/Users/pereverworkki/AppData/Local/Temp/aura19-1795099799928/adapters/Release/aura-isolation-check.exe"
+Directory: C:/Users/pereverworkki/AppData/Local/Temp/aura19-1795099799928
+"ai_replay" start time: Nov 19 18:09 RTZ 2 (çèìà)
+Output:
+----------------------------------------------------------
+PASS 14 actual AI discovery and authorship replayed: 42 calls, R1 candidate=d6be0ca1ae433215436cac709fbc2d301fe2e833c41ecbf48b64bb7cf2293116
+<end of output>
+Test time =   4.01 sec
+----------------------------------------------------------
+Test Passed.
+"ai_replay" end time: Nov 19 18:09 RTZ 2 (çèìà)
+"ai_replay" time elapsed: 00:00:04
+----------------------------------------------------------
+
+6/8 Testing: acceptance
+6/8 Test: acceptance
+Command: "C:/Users/pereverworkki/AppData/Local/Programs/Python/Python313/python.exe" "C:/Projects/AURA/v1.9/tests/acceptance.py" "C:/Users/pereverworkki/AppData/Local/Temp/aura19-1795099799928/Release/aura.exe" "C:/Users/pereverworkki/AppData/Local/Temp/aura19-1795099799928/adapters/Release/aura-record-db.exe" "C:/Users/pereverworkki/AppData/Local/Temp/aura19-1795099799928/adapters/Release/aura-file-reader.exe" "C:/Users/pereverworkki/AppData/Local/Temp/aura19-1795099799928/adapters/Release/aura-db-crash.exe" "C:/Users/pereverworkki/AppData/Local/Temp/aura19-1795099799928/adapters/Release/aura-db-timeout.exe" "C:/Users/pereverworkki/AppData/Local/Temp/aura19-1795099799928/adapters/Release/aura-isolation-check.exe"
+Directory: C:/Users/pereverworkki/AppData/Local/Temp/aura19-1795099799928
+"acceptance" start time: Nov 19 18:09 RTZ 2 (çèìà)
+Output:
+----------------------------------------------------------
+PASS 01 installed a new worker into a running-format project; unchanged core SHA-256 99d8b6f259dd0b739805c3496f152d874d4af493542bfbde60f2928e1c5a3a1f
+PASS 02 identity pin and advertised descriptor checked before registration
+PASS 03 exact supported operations, schemas, budgets and retry rules discovered
+PASS 05 undeclared operation rejected by independent Validation
+PASS 06 no action without a grant; read-only resource cannot grant add
+PASS 04 granted add, lookup, list, count and recorded file content
+PASS 07 revoked grant and new generation both block the stale prepared action
+PASS 12 offline replay with both worker images, input document and database removed
+PASS replay matches a genuine absent receipt and rejects a journal with only its status changed
+PASS 09 crash after commit: 0.395s, unknown, no held worker lock
+PASS 10/11 crash: new authenticated process recovered same ID, one durable record
+PASS 08 timeout after commit: 2.333s, unknown, no held worker lock
+PASS 10/11 timeout: new authenticated process recovered same ID, one durable record
+PASS child observed both OS isolation controls in its own process
+logical-bytes=31814 sha256=ef5d1423e0a217e67afa2725cb8df7a896b6268bf4d7db2eef9fc375981c9354
+<end of output>
+Test time =  20.57 sec
+----------------------------------------------------------
+Test Passed.
+"acceptance" end time: Nov 19 18:09 RTZ 2 (çèìà)
+"acceptance" time elapsed: 00:00:20
+----------------------------------------------------------
+
+End testing: Nov 19 18:09 RTZ 2 (çèìà)

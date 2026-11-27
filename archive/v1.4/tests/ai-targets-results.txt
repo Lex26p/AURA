@@ -1,0 +1,8 @@
+AURA V1.4 ai-targets
+UTC 2026-11-19T12:42:32Z
+Executable SHA256 447F0A9E7A07D7243B94A30E573EAEF72ED41B115394CB3CC3476F67315938D3
+Command .\v1.4\tests\ai-targets.ps1
+
+PASS named-pipe DEFINE/BODY/NEXT/OUT with Unicode, spaces, quotation marks, backslash and long key
+PASS two malformed addresses leave the verified candidate unchanged
+PASS owner admission preserves exact event and function names

@@ -1,0 +1,10 @@
+WSL2 Ubuntu: Linux AF_UNIX broker lifecycle integration
+Command: python3 v1.5/tests/channel_lifecycle.py <linux-aura> v1.4/demo/analytics-template.json
+gcc ELF SHA-256 e398b32aeefaec7a3dfde9cc88e7b3bf5c63fe53d9628aedb58debbaf0439bf0
+PASS existing endpoint serves project context; broker terminated by SIGKILL
+PASS old endpoint closed when the broker process died
+PASS same session reopens with a new endpoint; old endpoint stays closed
+clang ELF SHA-256 e624e3c64349a155b9dcbac659187d7b88da158e04a9b8af81bc8b703382df32
+PASS existing endpoint serves project context; broker terminated by SIGKILL
+PASS old endpoint closed when the broker process died
+PASS same session reopens with a new endpoint; old endpoint stays closed

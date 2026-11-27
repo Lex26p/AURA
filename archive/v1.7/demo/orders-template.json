@@ -1,0 +1,703 @@
+{
+  "format": "AURA17",
+  "types": {
+    "Line": {
+      "unit": "Int",
+      "qty": "Int"
+    },
+    "OrderInput": {
+      "order": "Text",
+      "lines": "List:Line"
+    },
+    "Charge": {
+      "order": "Text",
+      "amount": "Int"
+    },
+    "PaymentResult": {
+      "operation": "Text",
+      "order": "Text",
+      "amount": "Int",
+      "status": "Text",
+      "receipt": "Text"
+    },
+    "Ticket": {
+      "amount": "Int",
+      "status": "Text",
+      "operation": "Text",
+      "receipt": "Text"
+    },
+    "Shop": {
+      "orders": "Map:Ticket"
+    }
+  },
+  "stateType": "Shop",
+  "initial": {
+    "orders": {}
+  },
+  "capabilities": {
+    "payment": {
+      "adapter": "test-payment-v1",
+      "request": "Charge",
+      "resultEvent": "paymentResult",
+      "minAmount": 1,
+      "maxAmount": 1000000
+    }
+  },
+  "functions": {},
+  "events": {
+    "place": {
+      "input": "OrderInput",
+      "result": "Int",
+      "capability": "payment"
+    },
+    "paymentResult": {
+      "input": "PaymentResult",
+      "result": "Text"
+    }
+  },
+  "contract": {
+    "properties": [],
+    "cases": [
+      {
+        "name": "two-lines-paid",
+        "steps": [
+          {
+            "event": "place",
+            "input": {
+              "order": "A",
+              "lines": [
+                {
+                  "unit": 80,
+                  "qty": 2
+                },
+                {
+                  "unit": 7,
+                  "qty": 3
+                }
+              ]
+            },
+            "expect": 181,
+            "intents": [
+              {
+                "order": "A",
+                "amount": 181
+              }
+            ],
+            "state": [
+              {
+                "path": [
+                  "orders",
+                  "A",
+                  "status"
+                ],
+                "equals": "awaiting"
+              },
+              {
+                "path": [
+                  "orders",
+                  "A",
+                  "amount"
+                ],
+                "equals": 181
+              },
+              {
+                "path": [
+                  "orders",
+                  "A",
+                  "operation"
+                ],
+                "equals": ""
+              },
+              {
+                "path": [
+                  "orders",
+                  "A",
+                  "receipt"
+                ],
+                "equals": ""
+              }
+            ]
+          },
+          {
+            "event": "paymentResult",
+            "input": {
+              "order": "A",
+              "amount": 181,
+              "status": "success",
+              "operation": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "receipt": "test-A"
+            },
+            "expect": "paid",
+            "state": [
+              {
+                "path": [
+                  "orders",
+                  "A",
+                  "status"
+                ],
+                "equals": "paid"
+              },
+              {
+                "path": [
+                  "orders",
+                  "A",
+                  "amount"
+                ],
+                "equals": 181
+              },
+              {
+                "path": [
+                  "orders",
+                  "A",
+                  "operation"
+                ],
+                "equals": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              {
+                "path": [
+                  "orders",
+                  "A",
+                  "receipt"
+                ],
+                "equals": "test-A"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "decline",
+        "steps": [
+          {
+            "event": "place",
+            "input": {
+              "order": "B",
+              "lines": [
+                {
+                  "unit": 52,
+                  "qty": 1
+                }
+              ]
+            },
+            "expect": 52,
+            "intents": [
+              {
+                "order": "B",
+                "amount": 52
+              }
+            ],
+            "state": [
+              {
+                "path": [
+                  "orders",
+                  "B",
+                  "status"
+                ],
+                "equals": "awaiting"
+              },
+              {
+                "path": [
+                  "orders",
+                  "B",
+                  "amount"
+                ],
+                "equals": 52
+              },
+              {
+                "path": [
+                  "orders",
+                  "B",
+                  "operation"
+                ],
+                "equals": ""
+              },
+              {
+                "path": [
+                  "orders",
+                  "B",
+                  "receipt"
+                ],
+                "equals": ""
+              }
+            ]
+          },
+          {
+            "event": "paymentResult",
+            "input": {
+              "order": "B",
+              "amount": 52,
+              "status": "refused",
+              "operation": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "receipt": "test-B"
+            },
+            "expect": "declined",
+            "state": [
+              {
+                "path": [
+                  "orders",
+                  "B",
+                  "status"
+                ],
+                "equals": "declined"
+              },
+              {
+                "path": [
+                  "orders",
+                  "B",
+                  "amount"
+                ],
+                "equals": 52
+              },
+              {
+                "path": [
+                  "orders",
+                  "B",
+                  "operation"
+                ],
+                "equals": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              {
+                "path": [
+                  "orders",
+                  "B",
+                  "receipt"
+                ],
+                "equals": "test-B"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "resolve-unknown",
+        "steps": [
+          {
+            "event": "place",
+            "input": {
+              "order": "C",
+              "lines": [
+                {
+                  "unit": 15,
+                  "qty": 2
+                }
+              ]
+            },
+            "expect": 30,
+            "intents": [
+              {
+                "order": "C",
+                "amount": 30
+              }
+            ],
+            "state": [
+              {
+                "path": [
+                  "orders",
+                  "C",
+                  "status"
+                ],
+                "equals": "awaiting"
+              },
+              {
+                "path": [
+                  "orders",
+                  "C",
+                  "amount"
+                ],
+                "equals": 30
+              },
+              {
+                "path": [
+                  "orders",
+                  "C",
+                  "operation"
+                ],
+                "equals": ""
+              },
+              {
+                "path": [
+                  "orders",
+                  "C",
+                  "receipt"
+                ],
+                "equals": ""
+              }
+            ]
+          },
+          {
+            "event": "paymentResult",
+            "input": {
+              "order": "C",
+              "amount": 30,
+              "status": "unknown",
+              "operation": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "receipt": ""
+            },
+            "expect": "unknown",
+            "state": [
+              {
+                "path": [
+                  "orders",
+                  "C",
+                  "status"
+                ],
+                "equals": "unknown"
+              },
+              {
+                "path": [
+                  "orders",
+                  "C",
+                  "amount"
+                ],
+                "equals": 30
+              },
+              {
+                "path": [
+                  "orders",
+                  "C",
+                  "operation"
+                ],
+                "equals": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              {
+                "path": [
+                  "orders",
+                  "C",
+                  "receipt"
+                ],
+                "equals": ""
+              }
+            ]
+          },
+          {
+            "event": "paymentResult",
+            "input": {
+              "order": "C",
+              "amount": 30,
+              "status": "success",
+              "operation": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "receipt": "test-C"
+            },
+            "expect": "paid",
+            "state": [
+              {
+                "path": [
+                  "orders",
+                  "C",
+                  "status"
+                ],
+                "equals": "paid"
+              },
+              {
+                "path": [
+                  "orders",
+                  "C",
+                  "amount"
+                ],
+                "equals": 30
+              },
+              {
+                "path": [
+                  "orders",
+                  "C",
+                  "operation"
+                ],
+                "equals": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              {
+                "path": [
+                  "orders",
+                  "C",
+                  "receipt"
+                ],
+                "equals": "test-C"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "threshold",
+        "steps": [
+          {
+            "event": "place",
+            "input": {
+              "order": "edge",
+              "lines": [
+                {
+                  "unit": 100,
+                  "qty": 5
+                }
+              ]
+            },
+            "expect": 500,
+            "intents": [
+              {
+                "order": "edge",
+                "amount": 500
+              }
+            ],
+            "state": [
+              {
+                "path": [
+                  "orders",
+                  "edge",
+                  "status"
+                ],
+                "equals": "awaiting"
+              },
+              {
+                "path": [
+                  "orders",
+                  "edge",
+                  "amount"
+                ],
+                "equals": 500
+              },
+              {
+                "path": [
+                  "orders",
+                  "edge",
+                  "operation"
+                ],
+                "equals": ""
+              },
+              {
+                "path": [
+                  "orders",
+                  "edge",
+                  "receipt"
+                ],
+                "equals": ""
+              }
+            ]
+          },
+          {
+            "event": "place",
+            "input": {
+              "order": "over",
+              "lines": [
+                {
+                  "unit": 501,
+                  "qty": 1
+                }
+              ]
+            },
+            "expect": 501,
+            "intents": [
+              {
+                "order": "over",
+                "amount": 501
+              }
+            ],
+            "state": [
+              {
+                "path": [
+                  "orders",
+                  "over",
+                  "status"
+                ],
+                "equals": "awaiting"
+              },
+              {
+                "path": [
+                  "orders",
+                  "over",
+                  "amount"
+                ],
+                "equals": 501
+              },
+              {
+                "path": [
+                  "orders",
+                  "over",
+                  "operation"
+                ],
+                "equals": ""
+              },
+              {
+                "path": [
+                  "orders",
+                  "over",
+                  "receipt"
+                ],
+                "equals": ""
+              }
+            ]
+          },
+          {
+            "event": "place",
+            "input": {
+              "order": "large",
+              "lines": [
+                {
+                  "unit": 65,
+                  "qty": 10
+                }
+              ]
+            },
+            "expect": 650,
+            "intents": [
+              {
+                "order": "large",
+                "amount": 650
+              }
+            ],
+            "state": [
+              {
+                "path": [
+                  "orders",
+                  "large",
+                  "status"
+                ],
+                "equals": "awaiting"
+              },
+              {
+                "path": [
+                  "orders",
+                  "large",
+                  "amount"
+                ],
+                "equals": 650
+              },
+              {
+                "path": [
+                  "orders",
+                  "large",
+                  "operation"
+                ],
+                "equals": ""
+              },
+              {
+                "path": [
+                  "orders",
+                  "large",
+                  "receipt"
+                ],
+                "equals": ""
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "invalid",
+        "steps": [
+          {
+            "event": "place",
+            "input": {
+              "order": "",
+              "lines": [
+                {
+                  "unit": 2,
+                  "qty": 1
+                }
+              ]
+            },
+            "error": "reject:invalid-order"
+          },
+          {
+            "event": "place",
+            "input": {
+              "order": "bad",
+              "lines": []
+            },
+            "error": "reject:invalid-order"
+          },
+          {
+            "event": "place",
+            "input": {
+              "order": "negative",
+              "lines": [
+                {
+                  "unit": -1,
+                  "qty": 1
+                }
+              ]
+            },
+            "error": "reject:invalid-order"
+          },
+          {
+            "event": "place",
+            "input": {
+              "order": "zero",
+              "lines": [
+                {
+                  "unit": 5,
+                  "qty": 0
+                }
+              ]
+            },
+            "error": "reject:invalid-order"
+          },
+          {
+            "event": "place",
+            "input": {
+              "order": "dup",
+              "lines": [
+                {
+                  "unit": 20,
+                  "qty": 1
+                }
+              ]
+            },
+            "expect": 20,
+            "intents": [
+              {
+                "order": "dup",
+                "amount": 20
+              }
+            ],
+            "state": [
+              {
+                "path": [
+                  "orders",
+                  "dup",
+                  "status"
+                ],
+                "equals": "awaiting"
+              },
+              {
+                "path": [
+                  "orders",
+                  "dup",
+                  "amount"
+                ],
+                "equals": 20
+              },
+              {
+                "path": [
+                  "orders",
+                  "dup",
+                  "operation"
+                ],
+                "equals": ""
+              },
+              {
+                "path": [
+                  "orders",
+                  "dup",
+                  "receipt"
+                ],
+                "equals": ""
+              }
+            ]
+          },
+          {
+            "event": "place",
+            "input": {
+              "order": "dup",
+              "lines": [
+                {
+                  "unit": 10,
+                  "qty": 1
+                }
+              ]
+            },
+            "error": "reject:duplicate"
+          }
+        ]
+      }
+    ]
+  }
+}

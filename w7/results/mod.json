@@ -1,0 +1,533 @@
+{
+  "status": "Accepted",
+  "cases": [
+    {
+      "case": "two",
+      "revision": "sha256:fdf6ae5a14e5eab42417ec455b35dc111cb271240ddcd29d2b1550d5f38dfdca",
+      "artifactHash": "sha256:e110330c35d03177621a893ace914358e4cca9070c6915c9a102226a02bcc5d4",
+      "units": {
+        "unit0000": [
+          "w7chain2",
+          "app"
+        ],
+        "unit0001": [
+          "w7chain2",
+          "leaf"
+        ]
+      },
+      "importEdges": [
+        {
+          "binding": "b.read",
+          "definition": "read",
+          "from": [
+            "w7chain2",
+            "app"
+          ],
+          "kind": "directImport",
+          "slot": "s.read",
+          "to": [
+            "w7chain2",
+            "leaf"
+          ],
+          "view": "api"
+        }
+      ],
+      "resolvedCalls": [
+        {
+          "from": [
+            "w7chain2",
+            "app",
+            "run"
+          ],
+          "to": [
+            "w7chain2",
+            "leaf",
+            "read"
+          ]
+        },
+        {
+          "from": [
+            "w7chain2",
+            "leaf",
+            "read"
+          ],
+          "to": [
+            "w7chain2",
+            "leaf",
+            "secret"
+          ]
+        }
+      ],
+      "observed": {
+        "exitCode": 71,
+        "stdoutHex": "4700",
+        "stderrHex": "",
+        "packetsHex": [
+          "4700"
+        ]
+      },
+      "stages": {
+        "frontend": "Accepted",
+        "sir": "Accepted",
+        "oir": "Accepted",
+        "mir": "Accepted",
+        "assembly": "Accepted",
+        "object": "Accepted",
+        "elf": "Accepted",
+        "execution": "Accepted"
+      },
+      "packages": [
+        [
+          "w7chain2",
+          "sha256:fdf6ae5a14e5eab42417ec455b35dc111cb271240ddcd29d2b1550d5f38dfdca"
+        ]
+      ]
+    },
+    {
+      "case": "nested",
+      "revision": "sha256:21222167c2774efe1583968bad6edfc8ce71a4a360ecab9935bc56d93eefc684",
+      "artifactHash": "sha256:77c24c02803baaf35714dff6133bbf524da97f5f2ae2c562bec1b03c7ab7f3ef",
+      "units": {
+        "unit0000": [
+          "w7chain3",
+          "app"
+        ],
+        "unit0001": [
+          "w7chain3",
+          "leaf"
+        ],
+        "unit0002": [
+          "w7chain3",
+          "middle"
+        ]
+      },
+      "importEdges": [
+        {
+          "binding": "b.forward",
+          "definition": "forward",
+          "from": [
+            "w7chain3",
+            "app"
+          ],
+          "kind": "directImport",
+          "slot": "s.forward",
+          "to": [
+            "w7chain3",
+            "middle"
+          ],
+          "view": "api"
+        },
+        {
+          "binding": "b.read",
+          "definition": "read",
+          "from": [
+            "w7chain3",
+            "middle"
+          ],
+          "kind": "directImport",
+          "slot": "s.read",
+          "to": [
+            "w7chain3",
+            "leaf"
+          ],
+          "view": "api"
+        }
+      ],
+      "resolvedCalls": [
+        {
+          "from": [
+            "w7chain3",
+            "app",
+            "run"
+          ],
+          "to": [
+            "w7chain3",
+            "middle",
+            "forward"
+          ]
+        },
+        {
+          "from": [
+            "w7chain3",
+            "leaf",
+            "read"
+          ],
+          "to": [
+            "w7chain3",
+            "leaf",
+            "secret"
+          ]
+        },
+        {
+          "from": [
+            "w7chain3",
+            "middle",
+            "forward"
+          ],
+          "to": [
+            "w7chain3",
+            "leaf",
+            "read"
+          ]
+        }
+      ],
+      "observed": {
+        "exitCode": 71,
+        "stdoutHex": "4700",
+        "stderrHex": "",
+        "packetsHex": [
+          "4700"
+        ]
+      },
+      "stages": {
+        "frontend": "Accepted",
+        "sir": "Accepted",
+        "oir": "Accepted",
+        "mir": "Accepted",
+        "assembly": "Accepted",
+        "object": "Accepted",
+        "elf": "Accepted",
+        "execution": "Accepted"
+      },
+      "packages": [
+        [
+          "w7chain3",
+          "sha256:21222167c2774efe1583968bad6edfc8ce71a4a360ecab9935bc56d93eefc684"
+        ]
+      ]
+    },
+    {
+      "case": "external",
+      "revision": "sha256:70938de7a57cf451c44f1d98d27fe81c677fdc5a0e7b72c5c9c9e8b04e51f233",
+      "artifactHash": "sha256:9b315280599bf74b00c7ee43875b9dcc54d6c1a355d0caa6b1a67374e3f61071",
+      "units": {
+        "unit0000": [
+          "w7external",
+          "app"
+        ],
+        "unit0001": [
+          "w7external",
+          "middle"
+        ],
+        "unit0002": [
+          "w7provider",
+          "leaf"
+        ]
+      },
+      "importEdges": [
+        {
+          "binding": "b.forward",
+          "definition": "forward",
+          "from": [
+            "w7external",
+            "app"
+          ],
+          "kind": "directImport",
+          "slot": "s.forward",
+          "to": [
+            "w7external",
+            "middle"
+          ],
+          "view": "api"
+        },
+        {
+          "binding": "b.read",
+          "definition": "read",
+          "from": [
+            "w7external",
+            "middle"
+          ],
+          "kind": "directImport",
+          "slot": "s.read",
+          "to": [
+            "w7provider",
+            "leaf"
+          ],
+          "view": "api"
+        }
+      ],
+      "resolvedCalls": [
+        {
+          "from": [
+            "w7external",
+            "app",
+            "run"
+          ],
+          "to": [
+            "w7external",
+            "middle",
+            "forward"
+          ]
+        },
+        {
+          "from": [
+            "w7external",
+            "middle",
+            "forward"
+          ],
+          "to": [
+            "w7provider",
+            "leaf",
+            "read"
+          ]
+        },
+        {
+          "from": [
+            "w7provider",
+            "leaf",
+            "read"
+          ],
+          "to": [
+            "w7provider",
+            "leaf",
+            "secret"
+          ]
+        }
+      ],
+      "observed": {
+        "exitCode": 71,
+        "stdoutHex": "4700",
+        "stderrHex": "",
+        "packetsHex": [
+          "4700"
+        ]
+      },
+      "stages": {
+        "frontend": "Accepted",
+        "sir": "Accepted",
+        "oir": "Accepted",
+        "mir": "Accepted",
+        "assembly": "Accepted",
+        "object": "Accepted",
+        "elf": "Accepted",
+        "execution": "Accepted"
+      },
+      "packages": [
+        [
+          "w7external",
+          "sha256:70938de7a57cf451c44f1d98d27fe81c677fdc5a0e7b72c5c9c9e8b04e51f233"
+        ],
+        [
+          "w7provider",
+          "sha256:9aa4d77a9d6d152d02f9dd13763d70463369c7bd70ac11163f7dac95cc88ade3"
+        ]
+      ]
+    },
+    {
+      "case": "without-import",
+      "status": "Rejected",
+      "diagnostic": {
+        "version": 1,
+        "stage": "binding",
+        "revision": "sha256:1277752d4bd4b04211d03ce766468b80cd97260655a1c2d8b61f4afd172629a6",
+        "module": "app",
+        "definition": "run",
+        "node": "received",
+        "field": "/modules/0/definitions/0/body/blocks/0/operations/0/args/0",
+        "route": [],
+        "code": "MissingImport",
+        "rule": "declared direct binding",
+        "expected": "b.forward",
+        "actual": "absent"
+      }
+    },
+    {
+      "case": "transitive-only",
+      "status": "Rejected",
+      "diagnostic": {
+        "version": 1,
+        "stage": "binding",
+        "revision": "sha256:208912be88a30720b9976c2fbdc3699bdcad9f4556ce2be7fd055ecb898e6e04",
+        "module": "app",
+        "definition": "run",
+        "node": "received",
+        "field": "/modules/0/definitions/0/body/blocks/0/operations/0/args/0",
+        "route": [],
+        "code": "MissingImport",
+        "rule": "declared direct binding",
+        "expected": "b.read",
+        "actual": "absent"
+      }
+    },
+    {
+      "case": "private-export",
+      "status": "Rejected",
+      "diagnostic": {
+        "version": 1,
+        "stage": "binding",
+        "revision": "sha256:e051bbc6d89307330a9d022eb66ccdf95776c2e717b1699b33ed68aa8c09b40f",
+        "module": "leaf",
+        "definition": "secret",
+        "node": null,
+        "field": "/modules/1/exports/s.read",
+        "route": [],
+        "code": "PrivateAccess",
+        "rule": "public export slot",
+        "expected": "public",
+        "actual": "private"
+      }
+    },
+    {
+      "case": "stale-defid",
+      "status": "Rejected",
+      "diagnostic": {
+        "version": 1,
+        "stage": "binding",
+        "revision": "sha256:7d324c383de41853e937279e9f05391aa9ccc9704fd5efc287f5a3523ef32f99",
+        "module": "middle",
+        "definition": null,
+        "node": null,
+        "field": "/modules/2/imports/b.read/expected",
+        "route": [
+          "b.read",
+          "api",
+          "s.read"
+        ],
+        "code": "MissingTarget",
+        "rule": "exact imported definition",
+        "expected": {
+          "def": "secret",
+          "module": "leaf"
+        },
+        "actual": "read"
+      }
+    },
+    {
+      "case": "closed-slot",
+      "status": "Rejected",
+      "diagnostic": {
+        "version": 1,
+        "stage": "binding",
+        "revision": "sha256:44b8e6ec2ca2738158c1bf549f4eba13aff6409eea5ff66b7ec69f15d971116b",
+        "module": "middle",
+        "definition": null,
+        "node": null,
+        "field": "/modules/2/imports/b.read/slot",
+        "route": [
+          "b.read",
+          "api",
+          "s.hidden"
+        ],
+        "code": "ClosedExport",
+        "rule": "public view and export slot",
+        "expected": [
+          "api",
+          "s.hidden"
+        ],
+        "actual": "absent"
+      }
+    },
+    {
+      "case": "arg-signature",
+      "status": "Rejected",
+      "diagnostic": {
+        "version": 1,
+        "stage": "binding",
+        "revision": "sha256:9caeddbd5a266144f0da03dc3f8efe96d7e0b48c04502e510376a433fe412712",
+        "module": "middle",
+        "definition": "forward",
+        "node": "fromLeaf",
+        "field": "/modules/2/definitions/0/body/blocks/0/operations/0/args/2",
+        "route": [],
+        "code": "InvalidReference",
+        "rule": "call argument count",
+        "expected": 0,
+        "actual": 1
+      }
+    },
+    {
+      "case": "argument-type",
+      "status": "Rejected",
+      "diagnostic": {
+        "version": 1,
+        "stage": "type",
+        "revision": "sha256:675dde277c6799a275bd5b8e9c81ff86e1527c9351c4eac8af77614182c51449",
+        "module": "leaf",
+        "definition": "read",
+        "node": "getPrivate",
+        "field": "/modules/1/definitions/0/body/blocks/0/operations/0/args/2/0",
+        "route": [],
+        "code": "TypeMismatch",
+        "rule": "ordered call argument type",
+        "expected": "U8",
+        "actual": "Bool"
+      }
+    },
+    {
+      "case": "public-contract",
+      "status": "Rejected",
+      "diagnostic": {
+        "version": 1,
+        "stage": "binding",
+        "revision": "sha256:b1405b8bb56d844fd237effeeb34c2c849079434a07ccbc990d9c30070b1edb5",
+        "module": "middle",
+        "definition": null,
+        "node": null,
+        "field": "/modules/2/imports/b.read",
+        "route": [],
+        "code": "ContractMismatch",
+        "rule": "W0 InterfaceHash",
+        "expected": "sha256:16cb6c2f0a43810ce078d2fe82cff27b8653082aceaff2b04f66aa7d3b91b49d",
+        "actual": "sha256:55730c95f12e0ff8ed02e41f811da885152c8f31bd9ca4ffc64c09b601ec80cf"
+      }
+    },
+    {
+      "case": "cycle",
+      "status": "Rejected",
+      "diagnostic": {
+        "version": 1,
+        "stage": "binding",
+        "revision": "sha256:0ed0227d36105d6f34f98c4dd68e4a1e302bbef36ae9fef0c4cfad0f8a2d6a83",
+        "module": "middle",
+        "definition": null,
+        "node": null,
+        "field": "/modules/2",
+        "route": [],
+        "code": "ModuleCycle",
+        "rule": "Mod/1 import DAG",
+        "expected": "acyclic",
+        "actual": [
+          "w7chain3/middle",
+          "w7chain3/leaf",
+          "w7chain3/middle"
+        ]
+      }
+    },
+    {
+      "case": "wrong-kind",
+      "status": "Rejected",
+      "diagnostic": {
+        "version": 1,
+        "stage": "binding",
+        "revision": "sha256:22d9d22b4a9ab81be63ecf7b9f58d823d0729a87c81b0d4b1e60c3254a4fe6a8",
+        "module": "leaf",
+        "definition": "read",
+        "node": "getPrivate",
+        "field": "/modules/1/definitions/0/body/blocks/0/operations/0/args/0",
+        "route": [],
+        "code": "InvalidReference",
+        "rule": "call references function",
+        "expected": "function",
+        "actual": "static"
+      }
+    },
+    {
+      "case": "missing-pinned-provider",
+      "status": "Rejected",
+      "diagnostic": {
+        "version": 1,
+        "stage": "store",
+        "revision": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "module": null,
+        "definition": null,
+        "node": null,
+        "field": "/revision",
+        "route": [],
+        "code": "MissingObject",
+        "rule": "missing pinned CJ1 object sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "expected": null,
+        "actual": null
+      }
+    }
+  ]
+}

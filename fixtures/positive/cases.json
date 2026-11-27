@@ -1,0 +1,90 @@
+[
+ {
+  "id": "P01",
+  "base": "vertical",
+  "input": "module-pair",
+  "rule": "037 §6",
+  "expected": "Accepted",
+  "diagnostic": null
+ },
+ {
+  "id": "P02",
+  "base": "vertical",
+  "input": "import",
+  "rule": "037 §4.4",
+  "expected": "Accepted",
+  "diagnostic": null
+ },
+ {
+  "id": "P03",
+  "base": "vertical",
+  "input": "export",
+  "rule": "037 §4.4",
+  "expected": "Accepted",
+  "diagnostic": null
+ },
+ {
+  "id": "P04",
+  "base": "vertical",
+  "input": "function-u8",
+  "rule": "037 §6",
+  "expected": "Accepted",
+  "diagnostic": null
+ },
+ {
+  "id": "P05",
+  "base": "numeric",
+  "input": "function-u32",
+  "rule": "037 §4.2",
+  "expected": "Accepted",
+  "diagnostic": null
+ },
+ {
+  "id": "P06",
+  "base": "numeric",
+  "input": "checked",
+  "rule": "035",
+  "expected": "Accepted",
+  "diagnostic": null
+ },
+ {
+  "id": "P07",
+  "base": "numeric",
+  "input": "result-match",
+  "rule": "037 §4.3",
+  "expected": "Accepted",
+  "diagnostic": null
+ },
+ {
+  "id": "P08",
+  "base": "vertical",
+  "input": "foreign-read",
+  "rule": "032",
+  "expected": "Accepted",
+  "diagnostic": null
+ },
+ {
+  "id": "P09",
+  "base": "vertical",
+  "input": "cj1",
+  "rule": "036 §4",
+  "expected": "Accepted",
+  "diagnostic": null
+ },
+ {
+  "id": "P10",
+  "base": "vertical",
+  "input": "pinned",
+  "rule": "036 §7",
+  "expected": "Accepted",
+  "diagnostic": null
+ },
+ {
+  "id": "P11",
+  "base": "piecewise",
+  "input": "piecewise",
+  "rule": "035; 037 §4.2 §10.1",
+  "expected": "Accepted",
+  "diagnostic": null
+ }
+]

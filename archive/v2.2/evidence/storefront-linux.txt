@@ -1,0 +1,8 @@
+{"catalog": 200, "check": "loopback-catalog", "host": "Linux", "machine": "x86_64", "unknown_order": 404, "utc": "2026-11-20T13:30:49.388534+00:00"}
+{"admissions": [{"id": "A", "root": 1, "status": "accepted"}, {"id": "B", "root": 2, "status": "accepted"}], "check": "concurrent-last-unit", "notices": {"A": "paid", "B": "sold-out"}, "orders": {"A": "paid", "B": "sold-out"}}
+{"check": "browser-form", "location": "/orders/C", "redirect": 303, "status": "paid"}
+{"accepted_roots": 3, "check": "gateway-restart", "conflicting_retry": 409, "remaining_tea": 0, "retry": 200, "watermarks": {"ai": 0, "component": 3, "user": 0}}
+{"check": "unpublished-order", "duplicate": 200, "final_status": "paid", "first_status": "pending", "notification": "paid"}
+{"check": "declined-payment", "duplicate": 200, "notice": "declined", "order": "D"}
+{"check": "business-audit", "compensated": 1, "operations": 4, "ownerRequired": 0, "paid": 3, "pending": 0, "publications": 14, "review": 0, "status": "consistent", "stock": {"cup": 2, "kit": 2, "tea": 0}}
+{"check": "core-replay", "result": "match app=shop segment=1 published=14 state-sha256=2c3ed42ffd3b3ed41709357ac52f52117daf70c9d213ecfccb09793930b21a2d"}

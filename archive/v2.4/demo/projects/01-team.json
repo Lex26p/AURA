@@ -1,0 +1,43 @@
+{
+  "id": "team",
+  "base": 1,
+  "actions": [
+    {
+      "op": "create",
+      "entity": "Users",
+      "id": "u-ada",
+      "values": {
+        "name": "Ada",
+        "email": "ada@example.test"
+      }
+    },
+    {
+      "op": "create",
+      "entity": "Users",
+      "id": "u-boris",
+      "values": {
+        "name": "Boris",
+        "email": "boris@example.test"
+      }
+    },
+    {
+      "op": "create",
+      "entity": "Projects",
+      "id": "p-atlas",
+      "values": {
+        "title": "Atlas",
+        "description": "Data services",
+        "owner": "u-ada"
+      }
+    },
+    {
+      "op": "create",
+      "entity": "Projects",
+      "id": "p-orbit",
+      "values": {
+        "title": "Orbit",
+        "owner": "u-boris"
+      }
+    }
+  ]
+}

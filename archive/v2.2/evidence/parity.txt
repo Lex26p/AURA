@@ -1,0 +1,3 @@
+business: 49016 identical bytes, SHA-256 e9456ece602a86ac2e310b3247952f4efefe744f28dabe1b87f042398903d494
+author: 431 identical bytes, SHA-256 6c8d809ecc5e96a8e509fad98386eaf9d94c7e87b4f0311c7e1a90692c785817
+PASS 15 native Windows/Linux business parity

@@ -1,0 +1,420 @@
+{
+  "Bool": {
+    "accepted": true,
+    "comparison": "no generic equality or numeric comparison; destructuring/predicate per catalog",
+    "conversion": "no numeric conversion",
+    "exampleIDs": [
+      "type-Bool-ok"
+    ],
+    "tested": [
+      "value construction",
+      "echo(T) -> T",
+      "field in record",
+      "fixed array element",
+      "stack store/load",
+      "typed CFG payload",
+      "canonical bytes",
+      "SIR",
+      "OIR",
+      "MIR",
+      "ELF"
+    ]
+  },
+  "Ref.read": {
+    "contract": "synchronous read reference, shared while live; return and aggregate storage forbidden",
+    "reject": [
+      "nominal-ref-parameter",
+      "ref-return",
+      "ref-in-record",
+      "ref-in-array"
+    ],
+    "witnesses": [
+      "ref-to-nominal",
+      "memory-regions",
+      "memory-nested-read",
+      "memory-shared"
+    ]
+  },
+  "Ref.write": {
+    "contract": "exclusive intersecting range; stack-frame slot and move allowed; general copy, return and aggregate storage forbidden",
+    "reject": [
+      "ref-return",
+      "ref-in-record",
+      "ref-in-array",
+      "write-ref-copy"
+    ],
+    "witnesses": [
+      "ref-frame-transfer",
+      "memory-regions",
+      "memory-nested-write",
+      "memory-loop"
+    ]
+  },
+  "U32": {
+    "accepted": true,
+    "comparison": "six unsigned numeric comparisons permitted",
+    "conversion": "checked exact U32 to U8",
+    "exampleIDs": [
+      "type-U32-ok"
+    ],
+    "tested": [
+      "value construction",
+      "echo(T) -> T",
+      "field in record",
+      "fixed array element",
+      "stack store/load",
+      "typed CFG payload",
+      "canonical bytes",
+      "SIR",
+      "OIR",
+      "MIR",
+      "ELF"
+    ]
+  },
+  "U32.Bounds": {
+    "accepted": true,
+    "comparison": "no generic equality or numeric comparison; destructuring/predicate per catalog",
+    "conversion": "no numeric conversion",
+    "exampleIDs": [
+      "type-U32-Bounds-ok",
+      "type-U32-Bounds-error"
+    ],
+    "tested": [
+      "value construction",
+      "echo(T) -> T",
+      "field in record",
+      "fixed array element",
+      "stack store/load",
+      "typed CFG payload",
+      "canonical bytes",
+      "SIR",
+      "OIR",
+      "MIR",
+      "ELF"
+    ]
+  },
+  "U32.Overflow": {
+    "accepted": true,
+    "comparison": "no generic equality or numeric comparison; destructuring/predicate per catalog",
+    "conversion": "no numeric conversion",
+    "exampleIDs": [
+      "type-U32-Overflow-ok",
+      "type-U32-Overflow-error"
+    ],
+    "tested": [
+      "value construction",
+      "echo(T) -> T",
+      "field in record",
+      "fixed array element",
+      "stack store/load",
+      "typed CFG payload",
+      "canonical bytes",
+      "SIR",
+      "OIR",
+      "MIR",
+      "ELF"
+    ]
+  },
+  "U32.Overflow.Underflow": {
+    "accepted": true,
+    "comparison": "no generic equality or numeric comparison; destructuring/predicate per catalog",
+    "conversion": "no numeric conversion",
+    "exampleIDs": [
+      "type-U32-Overflow-Underflow-error",
+      "type-U32-Overflow-Underflow-ok"
+    ],
+    "tested": [
+      "value construction",
+      "echo(T) -> T",
+      "field in record",
+      "fixed array element",
+      "stack store/load",
+      "typed CFG payload",
+      "canonical bytes",
+      "SIR",
+      "OIR",
+      "MIR",
+      "ELF"
+    ]
+  },
+  "U32.ShortWrite.WriteFailure": {
+    "accepted": true,
+    "comparison": "no generic equality or numeric comparison; destructuring/predicate per catalog",
+    "conversion": "no numeric conversion",
+    "exampleIDs": [
+      "type-U32-ShortWrite-WriteFailure-ok",
+      "type-U32-ShortWrite-WriteFailure-error"
+    ],
+    "tested": [
+      "value construction",
+      "echo(T) -> T",
+      "field in record",
+      "fixed array element",
+      "stack store/load",
+      "typed CFG payload",
+      "canonical bytes",
+      "SIR",
+      "OIR",
+      "MIR",
+      "ELF"
+    ]
+  },
+  "U32.Underflow": {
+    "accepted": true,
+    "comparison": "no generic equality or numeric comparison; destructuring/predicate per catalog",
+    "conversion": "no numeric conversion",
+    "exampleIDs": [
+      "type-U32-Underflow-error",
+      "type-U32-Underflow-ok"
+    ],
+    "tested": [
+      "value construction",
+      "echo(T) -> T",
+      "field in record",
+      "fixed array element",
+      "stack store/load",
+      "typed CFG payload",
+      "canonical bytes",
+      "SIR",
+      "OIR",
+      "MIR",
+      "ELF"
+    ]
+  },
+  "U8": {
+    "accepted": true,
+    "comparison": "six unsigned numeric comparisons permitted",
+    "conversion": "widen U8 to U32",
+    "exampleIDs": [
+      "type-U8-ok"
+    ],
+    "tested": [
+      "value construction",
+      "echo(T) -> T",
+      "field in record",
+      "fixed array element",
+      "stack store/load",
+      "typed CFG payload",
+      "canonical bytes",
+      "SIR",
+      "OIR",
+      "MIR",
+      "ELF"
+    ]
+  },
+  "U8.OutOfRange": {
+    "accepted": true,
+    "comparison": "no generic equality or numeric comparison; destructuring/predicate per catalog",
+    "conversion": "no numeric conversion",
+    "exampleIDs": [
+      "type-U8-OutOfRange-ok",
+      "type-U8-OutOfRange-error"
+    ],
+    "tested": [
+      "value construction",
+      "echo(T) -> T",
+      "field in record",
+      "fixed array element",
+      "stack store/load",
+      "typed CFG payload",
+      "canonical bytes",
+      "SIR",
+      "OIR",
+      "MIR",
+      "ELF"
+    ]
+  },
+  "U8.Overflow": {
+    "accepted": true,
+    "comparison": "no generic equality or numeric comparison; destructuring/predicate per catalog",
+    "conversion": "no numeric conversion",
+    "exampleIDs": [
+      "type-U8-Overflow-ok",
+      "type-U8-Overflow-error"
+    ],
+    "tested": [
+      "value construction",
+      "echo(T) -> T",
+      "field in record",
+      "fixed array element",
+      "stack store/load",
+      "typed CFG payload",
+      "canonical bytes",
+      "SIR",
+      "OIR",
+      "MIR",
+      "ELF"
+    ]
+  },
+  "U8.Overflow.Underflow": {
+    "accepted": true,
+    "comparison": "no generic equality or numeric comparison; destructuring/predicate per catalog",
+    "conversion": "no numeric conversion",
+    "exampleIDs": [
+      "type-U8-Overflow-Underflow-ok",
+      "type-U8-Overflow-Underflow-error"
+    ],
+    "tested": [
+      "value construction",
+      "echo(T) -> T",
+      "field in record",
+      "fixed array element",
+      "stack store/load",
+      "typed CFG payload",
+      "canonical bytes",
+      "SIR",
+      "OIR",
+      "MIR",
+      "ELF"
+    ]
+  },
+  "U8.Underflow": {
+    "accepted": true,
+    "comparison": "no generic equality or numeric comparison; destructuring/predicate per catalog",
+    "conversion": "no numeric conversion",
+    "exampleIDs": [
+      "type-U8-Underflow-ok",
+      "type-U8-Underflow-error"
+    ],
+    "tested": [
+      "value construction",
+      "echo(T) -> T",
+      "field in record",
+      "fixed array element",
+      "stack store/load",
+      "typed CFG payload",
+      "canonical bytes",
+      "SIR",
+      "OIR",
+      "MIR",
+      "ELF"
+    ]
+  },
+  "Unit": {
+    "accepted": true,
+    "comparison": "no generic equality or numeric comparison; destructuring/predicate per catalog",
+    "conversion": "no numeric conversion",
+    "exampleIDs": [
+      "type-Unit-ok"
+    ],
+    "tested": [
+      "value construction",
+      "echo(T) -> T",
+      "field in record",
+      "fixed array element",
+      "stack store/load",
+      "typed CFG payload",
+      "canonical bytes",
+      "SIR",
+      "OIR",
+      "MIR",
+      "ELF"
+    ]
+  },
+  "Unit.Bounds": {
+    "accepted": true,
+    "comparison": "no generic equality or numeric comparison; destructuring/predicate per catalog",
+    "conversion": "no numeric conversion",
+    "exampleIDs": [
+      "type-Unit-Bounds-ok",
+      "type-Unit-Bounds-error"
+    ],
+    "tested": [
+      "value construction",
+      "echo(T) -> T",
+      "field in record",
+      "fixed array element",
+      "stack store/load",
+      "typed CFG payload",
+      "canonical bytes",
+      "SIR",
+      "OIR",
+      "MIR",
+      "ELF"
+    ]
+  },
+  "array": {
+    "accepted": true,
+    "comparison": "no generic equality or numeric comparison; destructuring/predicate per catalog",
+    "conversion": "no numeric conversion",
+    "exampleIDs": [
+      "type-array-ok"
+    ],
+    "tested": [
+      "value construction",
+      "echo(T) -> T",
+      "field in record",
+      "fixed array element",
+      "stack store/load",
+      "typed CFG payload",
+      "canonical bytes",
+      "SIR",
+      "OIR",
+      "MIR",
+      "ELF"
+    ]
+  },
+  "empty-array": {
+    "accepted": true,
+    "comparison": "no generic equality or numeric comparison; destructuring/predicate per catalog",
+    "conversion": "no numeric conversion",
+    "exampleIDs": [
+      "type-empty-array-ok"
+    ],
+    "tested": [
+      "value construction",
+      "echo(T) -> T",
+      "field in record",
+      "fixed array element",
+      "stack store/load",
+      "typed CFG payload",
+      "canonical bytes",
+      "SIR",
+      "OIR",
+      "MIR",
+      "ELF"
+    ]
+  },
+  "enum": {
+    "accepted": true,
+    "comparison": "no generic equality or numeric comparison; destructuring/predicate per catalog",
+    "conversion": "no numeric conversion",
+    "exampleIDs": [
+      "type-enum-ok"
+    ],
+    "tested": [
+      "value construction",
+      "echo(T) -> T",
+      "field in record",
+      "fixed array element",
+      "stack store/load",
+      "typed CFG payload",
+      "canonical bytes",
+      "SIR",
+      "OIR",
+      "MIR",
+      "ELF"
+    ]
+  },
+  "record": {
+    "accepted": true,
+    "comparison": "no generic equality or numeric comparison; destructuring/predicate per catalog",
+    "conversion": "no numeric conversion",
+    "exampleIDs": [
+      "type-record-ok"
+    ],
+    "tested": [
+      "value construction",
+      "echo(T) -> T",
+      "field in record",
+      "fixed array element",
+      "stack store/load",
+      "typed CFG payload",
+      "canonical bytes",
+      "SIR",
+      "OIR",
+      "MIR",
+      "ELF"
+    ]
+  }
+}

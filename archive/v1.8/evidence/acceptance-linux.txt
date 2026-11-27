@@ -1,0 +1,12 @@
+PASS 03 undeclared adapter rejected
+PASS 04 declaration alone does not grant access
+PASS 01 two adapter types, three separately granted operations
+PASS 02 read, stat and charge share intent/dispatch/observation and update one application
+PASS 10 lost reply after debit, authenticated reconciliation, one debit
+PASS 06 exact allowlist, file read and bounded metadata
+PASS 07 outside path and unlisted leaf rejected
+PASS 08 missing file, invalid UTF-8 and size violations are explicit recorded results
+PASS 05 revocation and regrant do not revive prepared work
+PASS binding pins resist key and directory substitution
+PASS 09 replay after removing both file roots and key, revoking all grants and stopping provider
+logical-bytes=25389 sha256=5dd99be91d2cb172f7676fed362285588bff6b41ea14b937a0c60da7a463bf5f

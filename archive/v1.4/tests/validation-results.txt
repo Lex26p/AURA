@@ -1,0 +1,28 @@
+AURA V1.4 validation
+UTC 2026-11-19T12:42:32Z
+Executable SHA256 447F0A9E7A07D7243B94A30E573EAEF72ED41B115394CB3CC3476F67315938D3
+Command .\v1.4\tests\validation.ps1
+
+PASS static proof, unknown, exact overflow and atomic refusal
+PASS unrecognized preservation argument stays unknown
+PASS unexecuted branch has incompatible type
+PASS unused declaration has unbound variable
+PASS fold body and accumulator disagree
+PASS fold binders must be distinct
+PASS unknown empty collection element type
+PASS recursive record through map
+PASS recursive component
+PASS call arity mismatch in unused branch
+PASS unsupported opcode
+PASS malformed state literal
+PASS incorrect owner oracle type
+PASS contract has unknown event
+PASS owner supplied both error and output
+PASS extra schema control field
+PASS empty trace is not an acceptance contract
+PASS wrong arithmetic produces finite counterexample
+PASS incorrect final output points to exact step
+PASS expected error code must match exactly
+PASS unexpected success fails a negative scenario
+PASS embedded NUL cannot shorten an application rejection code
+Passed 22 independent validation checks.

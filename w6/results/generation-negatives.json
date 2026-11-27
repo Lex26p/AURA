@@ -1,0 +1,151 @@
+{
+  "cases": {
+    "effects": {
+      "diagnostic": {
+        "code": "EffectMismatch",
+        "detail": {
+          "actual": [
+            {
+              "kind": "Emit",
+              "port": "stdout"
+            }
+          ],
+          "code": "EffectMismatch",
+          "definition": "run",
+          "expected": [],
+          "field": "/modules/0/definitions/4/blocks/entry",
+          "module": "app",
+          "node": "hidden",
+          "revision": "sha256:bc4de13255d5a3bc11334e45f7437995b8e6a2d76c0a288cb4eda179d5e40a2c",
+          "route": [],
+          "rule": "reachable effects must fit declared contract (including substituted callees)",
+          "stage": "type",
+          "version": 1
+        },
+        "stage": "W1-W4",
+        "status": "Rejected"
+      },
+      "expectedCode": "EffectMismatch",
+      "source": "effects.cj1"
+    },
+    "memory": {
+      "diagnostic": {
+        "code": "UseAfterMove",
+        "detail": {
+          "actual": {
+            "holder": null,
+            "mode": "owner",
+            "range": [
+              "0",
+              "1"
+            ],
+            "region": "@v",
+            "root": "node:v",
+            "via": []
+          },
+          "code": "UseAfterMove",
+          "definition": "run",
+          "expected": "initialized live value",
+          "field": "/modules/0/definitions/4/body/blocks/0/terminator",
+          "module": "app",
+          "node": "done",
+          "revision": "sha256:ab9986c78fb1b6b2a9363707659de75962ca33973848b5dfd11885870cf853f5",
+          "route": [],
+          "rule": "value or component was moved on an incoming path",
+          "stage": "type",
+          "version": 1
+        },
+        "stage": "W1-W4",
+        "status": "Rejected"
+      },
+      "expectedCode": "UseAfterMove",
+      "source": "memory.cj1"
+    },
+    "structure": {
+      "diagnostic": {
+        "code": "BadTarget",
+        "detail": {
+          "actual": "absent",
+          "code": "BadTarget",
+          "definition": "run",
+          "expected": "absent",
+          "field": "/modules/0/definitions/4/body/blocks/0/terminator/args/0/target",
+          "module": "app",
+          "node": "wander",
+          "revision": "sha256:2435f27a4c84cfbe8f513d5b217aacb7decee634d7befc5322d494d97820d076",
+          "route": [],
+          "rule": "block in this function",
+          "stage": "binding",
+          "version": 1
+        },
+        "stage": "W1-W4",
+        "status": "Rejected"
+      },
+      "expectedCode": "BadTarget",
+      "source": "structure.cj1"
+    },
+    "type": {
+      "diagnostic": {
+        "code": "TypeMismatch",
+        "detail": {
+          "actual": "Bool",
+          "code": "TypeMismatch",
+          "definition": "run",
+          "expected": "U8",
+          "field": "/modules/0/definitions/4/body/blocks/0/terminator",
+          "module": "app",
+          "node": "done",
+          "revision": "sha256:1a56eadea3d3bb4c7090a31ad2e2e29feb207dd14b7c2d65974a184103070f39",
+          "route": [],
+          "rule": "declared return type",
+          "stage": "type",
+          "version": 1
+        },
+        "stage": "W1-W4",
+        "status": "Rejected"
+      },
+      "expectedCode": "TypeMismatch",
+      "source": "type.cj1"
+    }
+  },
+  "minimization": {
+    "acceptedReductions": 4,
+    "afterBytes": 1298,
+    "algorithm": "one-deletion fixed point for declarations, operations and non-entry blocks; budget 48",
+    "attempts": 14,
+    "beforeBytes": 2850,
+    "code": "UseAfterMove",
+    "elapsedSeconds": 132.675033,
+    "reduced": "memory-minimal.cj1",
+    "replayed": {
+      "code": "UseAfterMove",
+      "detail": {
+        "actual": {
+          "holder": null,
+          "mode": "owner",
+          "range": [
+            "0",
+            "1"
+          ],
+          "region": "@v",
+          "root": "node:v",
+          "via": []
+        },
+        "code": "UseAfterMove",
+        "definition": "run",
+        "expected": "initialized live value",
+        "field": "/modules/0/definitions/0/body/blocks/0/terminator",
+        "module": "app",
+        "node": "done",
+        "revision": "sha256:7ee496bbe1187dc300c5c60fa9a79227d6aad02c9466b724653a75c123722e60",
+        "route": [],
+        "rule": "value or component was moved on an incoming path",
+        "stage": "type",
+        "version": 1
+      },
+      "stage": "W1-W4",
+      "status": "Rejected"
+    },
+    "source": "memory.cj1"
+  }
+}

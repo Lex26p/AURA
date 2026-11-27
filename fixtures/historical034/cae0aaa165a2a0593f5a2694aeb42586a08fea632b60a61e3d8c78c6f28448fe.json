@@ -1,0 +1,1 @@
+{"defs":[["D3",{"effects":["Read(r)"],"kind":"fn","name":"wrap","ops":[["o4","call","lib","D1"]],"param":"ref","public":true}],["D4",{"effects":[],"kind":"fn","name":"identity","ops":[],"param":"U8","public":false}]],"id":"app","imports":[["lib","D1"]]}

@@ -1,0 +1,5 @@
+AURA V1.6 windows x86_64; SHA-256 24FE645D545C9D890C6A8D18563B0CE15EF5AFC49B93528CD3EF8702A3CE6CB1
+PASS guide, empty baseline, direct nested dependencies and literal list
+PASS invalid MARK, exact trace length range, DRAFT and admission guard
+PASS malformed DEFINE retains READY; signature edit preserves body, invalidates verdict and permits repair
+PASS first output and state differences, preserved READY hash and owner admission

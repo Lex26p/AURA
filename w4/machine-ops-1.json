@@ -1,0 +1,423 @@
+{
+  "profile": "x86-64.core0-int/1",
+  "version": 1,
+  "mode": "AMD64 long mode, integer baseline, little endian",
+  "registers": "GPR64, обращения к младшим 32/16/8 битам",
+  "addressing": "base64+disp32 либо статический символ относительно RIP",
+  "operands": "rW is a GP register of W bits; mW is typed memory. At most one explicit memory operand. Effective address forms and arguments are rechecked by the machine contract, assembler and decoders.",
+  "gprWrites": "32-bit writes zero the high half; 8/16-bit writes preserve the other lanes. RIP is implicit for control transfers.",
+  "flagsClobbered": "MIR lists the conservative invalidation set. The flags field below distinguishes defined, unchanged and undefined bits.",
+  "operations": [
+    {
+      "id": "X64.001",
+      "mnemonic": "mov",
+      "version": 1,
+      "forms": [
+        "rW,rW/mW/imm",
+        "mW,rW/imm"
+      ],
+      "encodingFamily": "88–8B, B0–BF, C6/C7",
+      "reads": "src, base",
+      "writes": "dst",
+      "flags": "unchanged",
+      "memory": "read source or write destination",
+      "rule": "W=8,16,32,64; imm64 only to r64; imm to m64 sign-extends imm32"
+    },
+    {
+      "id": "X64.002",
+      "mnemonic": "movzx",
+      "version": 1,
+      "forms": [
+        "r16/32/64,r8/m8",
+        "r32/64,r16/m16"
+      ],
+      "encodingFamily": "0F B6/B7",
+      "reads": "src, base",
+      "writes": "dst",
+      "flags": "unchanged",
+      "memory": "read source",
+      "rule": "unsigned widening"
+    },
+    {
+      "id": "X64.003",
+      "mnemonic": "lea",
+      "version": 1,
+      "forms": [
+        "r64,address"
+      ],
+      "encodingFamily": "8D",
+      "reads": "base",
+      "writes": "dst",
+      "flags": "unchanged",
+      "memory": "none",
+      "rule": "forms an address without dereferencing"
+    },
+    {
+      "id": "X64.004",
+      "mnemonic": "push",
+      "version": 1,
+      "forms": [
+        "r64"
+      ],
+      "encodingFamily": "50+rd",
+      "reads": "r64, rsp",
+      "writes": "rsp",
+      "flags": "unchanged",
+      "memory": "write 8 at new rsp",
+      "rule": "push source and subtract 8"
+    },
+    {
+      "id": "X64.005",
+      "mnemonic": "pop",
+      "version": 1,
+      "forms": [
+        "r64"
+      ],
+      "encodingFamily": "58+rd",
+      "reads": "rsp",
+      "writes": "r64, rsp",
+      "flags": "unchanged",
+      "memory": "read 8 at old rsp",
+      "rule": "pop and add 8"
+    },
+    {
+      "id": "X64.006",
+      "mnemonic": "add",
+      "version": 1,
+      "forms": [
+        "rW,rW/mW/imm",
+        "mW,rW/imm"
+      ],
+      "encodingFamily": "00–05, 80/81/83 /0",
+      "reads": "dst, src, base",
+      "writes": "dst",
+      "flags": "CF/PF/AF/ZF/SF/OF from operation",
+      "memory": "read operands, write memory destination when present",
+      "rule": "W=8,16,32,64; encodable immediate; no memory-to-memory"
+    },
+    {
+      "id": "X64.007",
+      "mnemonic": "sub",
+      "version": 1,
+      "forms": [
+        "rW,rW/mW/imm",
+        "mW,rW/imm"
+      ],
+      "encodingFamily": "28–2D, 80/81/83 /5",
+      "reads": "dst, src, base",
+      "writes": "dst",
+      "flags": "CF/PF/AF/ZF/SF/OF from operation",
+      "memory": "read operands, write memory destination when present",
+      "rule": "W=8,16,32,64; encodable immediate; no memory-to-memory"
+    },
+    {
+      "id": "X64.008",
+      "mnemonic": "imul",
+      "version": 1,
+      "forms": [
+        "rW,rW/mW",
+        "rW,rW/mW,imm",
+        "rW,imm (tied source)"
+      ],
+      "encodingFamily": "0F AF, 69/6B",
+      "reads": "src; old dst for tied form",
+      "writes": "dst",
+      "flags": "CF/OF reflect signed fit; other arithmetic flags undefined",
+      "memory": "read source",
+      "rule": "W=16,32,64; low W bits multiply. Unsigned Core0 overflow checked separately"
+    },
+    {
+      "id": "X64.009",
+      "mnemonic": "cmp",
+      "version": 1,
+      "forms": [
+        "rW,rW/mW/imm",
+        "mW,rW/imm"
+      ],
+      "encodingFamily": "38–3D, 80/81/83 /7",
+      "reads": "dst, src, base",
+      "writes": "none",
+      "flags": "CF/PF/AF/ZF/SF/OF from operation",
+      "memory": "read memory operands",
+      "rule": "W=8,16,32,64; encodable immediate; no memory-to-memory"
+    },
+    {
+      "id": "X64.010",
+      "mnemonic": "test",
+      "version": 1,
+      "forms": [
+        "rW/mW,rW",
+        "rW/mW,imm"
+      ],
+      "encodingFamily": "84/85, A8/A9, F6/F7 /0",
+      "reads": "dst, src, base",
+      "writes": "none",
+      "flags": "CF=OF=0; SF/ZF/PF from result; AF undefined",
+      "memory": "read memory operands",
+      "rule": "W=8,16,32,64; encodable immediate; no memory-to-memory"
+    },
+    {
+      "id": "X64.011",
+      "mnemonic": "xor",
+      "version": 1,
+      "forms": [
+        "rW,rW/mW/imm",
+        "mW,rW/imm"
+      ],
+      "encodingFamily": "30–35, 80/81/83 /6",
+      "reads": "dst, src, base",
+      "writes": "dst",
+      "flags": "CF=OF=0; SF/ZF/PF from result; AF undefined",
+      "memory": "read operands, write memory destination when present",
+      "rule": "W=8,16,32,64; encodable immediate; no memory-to-memory"
+    },
+    {
+      "id": "X64.014",
+      "mnemonic": "shl",
+      "version": 1,
+      "forms": [
+        "rW/mW,imm8",
+        "rW/mW,cl"
+      ],
+      "encodingFamily": "C0/C1/D0–D3 /4",
+      "reads": "dst, count, base",
+      "writes": "dst",
+      "flags": "count 0 preserves flags; CF last shifted bit when defined, OF defined only at 1, AF undefined, SF/ZF/PF from result",
+      "memory": "read/write if memory destination",
+      "rule": "x86 count mask 5 bits (6 for W64); profile emits 64-bit shift by 32"
+    },
+    {
+      "id": "X64.015",
+      "mnemonic": "shr",
+      "version": 1,
+      "forms": [
+        "rW/mW,imm8",
+        "rW/mW,cl"
+      ],
+      "encodingFamily": "C0/C1/D0–D3 /5",
+      "reads": "dst, count, base",
+      "writes": "dst",
+      "flags": "count 0 preserves flags; CF last shifted bit when defined, OF defined only at 1, AF undefined, SF/ZF/PF from result",
+      "memory": "read/write if memory destination",
+      "rule": "x86 count mask 5 bits (6 for W64); profile emits 64-bit shift by 32"
+    },
+    {
+      "id": "X64.016",
+      "mnemonic": "sete",
+      "version": 1,
+      "forms": [
+        "r8/m8"
+      ],
+      "encodingFamily": "0F 94",
+      "reads": "condition, base",
+      "writes": "dst",
+      "flags": "read ZF=1",
+      "memory": "write if memory destination",
+      "rule": "write canonical Bool byte 0 or 1"
+    },
+    {
+      "id": "X64.017",
+      "mnemonic": "setne",
+      "version": 1,
+      "forms": [
+        "r8/m8"
+      ],
+      "encodingFamily": "0F 95",
+      "reads": "condition, base",
+      "writes": "dst",
+      "flags": "read ZF=0",
+      "memory": "write if memory destination",
+      "rule": "write canonical Bool byte 0 or 1"
+    },
+    {
+      "id": "X64.018",
+      "mnemonic": "setb",
+      "version": 1,
+      "forms": [
+        "r8/m8"
+      ],
+      "encodingFamily": "0F 92",
+      "reads": "condition, base",
+      "writes": "dst",
+      "flags": "read CF=1",
+      "memory": "write if memory destination",
+      "rule": "write canonical Bool byte 0 or 1"
+    },
+    {
+      "id": "X64.019",
+      "mnemonic": "setbe",
+      "version": 1,
+      "forms": [
+        "r8/m8"
+      ],
+      "encodingFamily": "0F 96",
+      "reads": "condition, base",
+      "writes": "dst",
+      "flags": "read CF=1 or ZF=1",
+      "memory": "write if memory destination",
+      "rule": "write canonical Bool byte 0 or 1"
+    },
+    {
+      "id": "X64.020",
+      "mnemonic": "seta",
+      "version": 1,
+      "forms": [
+        "r8/m8"
+      ],
+      "encodingFamily": "0F 97",
+      "reads": "condition, base",
+      "writes": "dst",
+      "flags": "read CF=0 and ZF=0",
+      "memory": "write if memory destination",
+      "rule": "write canonical Bool byte 0 or 1"
+    },
+    {
+      "id": "X64.021",
+      "mnemonic": "setae",
+      "version": 1,
+      "forms": [
+        "r8/m8"
+      ],
+      "encodingFamily": "0F 93",
+      "reads": "condition, base",
+      "writes": "dst",
+      "flags": "read CF=0",
+      "memory": "write if memory destination",
+      "rule": "write canonical Bool byte 0 or 1"
+    },
+    {
+      "id": "X64.022",
+      "mnemonic": "je",
+      "version": 1,
+      "forms": [
+        "local label"
+      ],
+      "encodingFamily": "74 or 0F 84",
+      "reads": "condition",
+      "writes": "rip",
+      "flags": "read ZF=1",
+      "memory": "none",
+      "rule": "direct signed disp8/disp32; JS used only for negative syscall outcome"
+    },
+    {
+      "id": "X64.023",
+      "mnemonic": "jne",
+      "version": 1,
+      "forms": [
+        "local label"
+      ],
+      "encodingFamily": "75 or 0F 85",
+      "reads": "condition",
+      "writes": "rip",
+      "flags": "read ZF=0",
+      "memory": "none",
+      "rule": "direct signed disp8/disp32; JS used only for negative syscall outcome"
+    },
+    {
+      "id": "X64.024",
+      "mnemonic": "jb",
+      "version": 1,
+      "forms": [
+        "local label"
+      ],
+      "encodingFamily": "72 or 0F 82",
+      "reads": "condition",
+      "writes": "rip",
+      "flags": "read CF=1",
+      "memory": "none",
+      "rule": "direct signed disp8/disp32; JS used only for negative syscall outcome"
+    },
+    {
+      "id": "X64.026",
+      "mnemonic": "ja",
+      "version": 1,
+      "forms": [
+        "local label"
+      ],
+      "encodingFamily": "77 or 0F 87",
+      "reads": "condition",
+      "writes": "rip",
+      "flags": "read CF=0 and ZF=0",
+      "memory": "none",
+      "rule": "direct signed disp8/disp32; JS used only for negative syscall outcome"
+    },
+    {
+      "id": "X64.028",
+      "mnemonic": "js",
+      "version": 1,
+      "forms": [
+        "local label"
+      ],
+      "encodingFamily": "78 or 0F 88",
+      "reads": "condition",
+      "writes": "rip",
+      "flags": "read SF=1",
+      "memory": "none",
+      "rule": "direct signed disp8/disp32; JS used only for negative syscall outcome"
+    },
+    {
+      "id": "X64.030",
+      "mnemonic": "jmp",
+      "version": 1,
+      "forms": [
+        "local label"
+      ],
+      "encodingFamily": "EB/E9",
+      "reads": "target",
+      "writes": "rip",
+      "flags": "unchanged",
+      "memory": "none",
+      "rule": "direct disp8/disp32"
+    },
+    {
+      "id": "X64.031",
+      "mnemonic": "call",
+      "version": 1,
+      "forms": [
+        "declared function symbol"
+      ],
+      "encodingFamily": "E8",
+      "reads": "rsp, maximum of six ABI argument GPRs; exact formals in plan",
+      "writes": "rsp, rip; caller-saved GPRs at return",
+      "flags": "callee clobber",
+      "memory": "push 8-byte return address; callee effects from OIR",
+      "rule": "direct rel32; caller stack aligned to 16"
+    },
+    {
+      "id": "X64.032",
+      "mnemonic": "ret",
+      "version": 1,
+      "forms": [],
+      "encodingFamily": "C3",
+      "reads": "rsp; ABI result channel when present",
+      "writes": "rsp, rip",
+      "flags": "unchanged",
+      "memory": "read 8-byte return address",
+      "rule": "restore caller stack and callee-saved GPRs before RET"
+    },
+    {
+      "id": "X64.033",
+      "mnemonic": "syscall",
+      "version": 1,
+      "forms": [],
+      "encodingFamily": "0F 05",
+      "reads": "rax, rdi, rsi, rdx (max for permitted services)",
+      "writes": "rax, rcx, r11",
+      "flags": "no condition carried over this boundary",
+      "memory": "external; write reads buffer",
+      "rule": "Linux x86-64 write(1) or lab exit(60) only; allowed by source OIR rights"
+    },
+    {
+      "id": "X64.034",
+      "mnemonic": "rep movsb",
+      "version": 1,
+      "forms": [],
+      "encodingFamily": "F3 A4",
+      "reads": "rsi, rdi, rcx, DF",
+      "writes": "rsi, rdi, rcx",
+      "flags": "read DF",
+      "memory": "read [rsi] and write [rdi] for each of rcx bytes",
+      "rule": "ABI DF=0; aggregate copy including declared representation"
+    }
+  ]
+}

@@ -1,0 +1,355 @@
+<temp>\app init <demo>\warehouse-orders.aura  [exit=0]
+accepted=R1 active=R1
+<temp>\app local R1 Orders  [exit=0]
+PROVED contract=local.Orders component=Orders rows=12 coverage=all-local-inputs
+<temp>\app local R1 Warehouse  [exit=0]
+PROVED contract=local.Warehouse component=Warehouse rows=18 coverage=all-local-inputs
+<temp>\app local-file <demo>\invalid-local.aura Orders  [exit=2]
+VIOLATION contract=local.Orders component=Orders chain=B.Orders>S.Orders>C.Orders witness=LOCAL Orders initial-state=new initial-amount=0 input=order expected=[C for order/new/0 permits pending,0,ask] actual=[S for order/new/0 gives done,0,-]
+<temp>\app verify-file <demo>\extra-observation.aura  [exit=3]
+INCONCLUSIVE contract=warehouse-orders-1 reason=unsupported-public-observation supported=[state:order resource:stock]
+<temp>\app validate R1  [exit=0]
+PROVED contract=warehouse-orders-1 states=108 transitions=756 schedules=all-finite-prefixes keys=2 service=two-milestones-under-eventual-delivery
+<temp>\app validate R1 1  [exit=3]
+INCONCLUSIVE contract=warehouse-orders-1 reason=state-limit states=1 transitions=1 limit=1
+<temp>\app local-file <demo>\local-ok-root-fails.aura Orders  [exit=0]
+PROVED contract=local.Orders component=Orders rows=12 coverage=all-local-inputs
+<temp>\app local-file <demo>\local-ok-root-fails.aura Warehouse  [exit=0]
+PROVED contract=local.Warehouse component=Warehouse rows=18 coverage=all-local-inputs
+<temp>\app verify-file <demo>\local-ok-root-fails.aura  [exit=2]
+VIOLATION contract=root.positive-service component=Warehouse chain=Orders.ask>Warehouse.ask>resource:stock>root.positive-service witness=IN order 0 | IN supply 0 | DELIVER Orders ask 0 expected=[issue exactly one, stock=0 and publish grant(0)] actual=[stock=1 order0=pending order1=new durable=Orders.ask(0) Warehouse.deny(0) ]
+<temp>\app run-file <demo>\local-ok-root-fails.aura <temp>\counterexample.trace  [exit=0]
+step=1 action=[IN order 0] observation=[order[0]=pending order[1]=new stock=0]
+step=2 action=[IN supply 0] observation=[order[0]=pending order[1]=new stock=1]
+step=3 action=[DELIVER Orders ask 0] observation=[order[0]=pending order[1]=new stock=1]
+<temp>\app run-file <demo>\warehouse-orders.aura <temp>\counterexample.trace  [exit=0]
+step=1 action=[IN order 0] observation=[order[0]=pending order[1]=new stock=0]
+step=2 action=[IN supply 0] observation=[order[0]=pending order[1]=new stock=1]
+step=3 action=[DELIVER Orders ask 0] observation=[order[0]=pending order[1]=new stock=0]
+<temp>\app verify-file <demo>\observable-warehouse.aura  [exit=0]
+PROVED contract=observation-table-1 states=108 transitions=756 schedules=all-finite-prefixes keys=2 property=observable-safety
+<temp>\app verify-file <demo>\latch.aura  [exit=0]
+PROVED contract=observation-table-1 states=2 transitions=4 schedules=all-finite-prefixes keys=2 property=observable-safety
+<temp>\app verify-file <demo>\missing-service-edge.aura  [exit=2]
+VIOLATION contract=root.table.transition component=Warehouse chain=IN supply 0>Warehouse.supply>root.table.transition witness=IN supply 0 expected=[before=stock=0 event=IN supply 0 allowed=no transition authorized by table] actual=[after=stock=1]
+<temp>\app verify-file <demo>\observable-warehouse.aura 1  [exit=3]
+INCONCLUSIVE contract=observation-table-1 reason=state-limit states=1 transitions=1 limit=1
+<temp>\new-definition init-empty <temp>\empty-latch.aura  [exit=0]
+accepted=- active=-
+<temp>\new-definition session build test-provider Create the entire component for this owner-defined latch  [exit=0]
+session=build base=-
+ai-serve build  endpoint=<scoped-session>
+--ai <scoped-session> DEFINE Latch ready level  [exit=0]
+draft=9a11bf7a9f8ab663038733c4a8b875639cfb488ea25cbf2155d0b0a6b7380e2a operation=DEFINE
+--ai <scoped-session> STATE Latch ready  [exit=0]
+draft=94850904f638c95aa2d9ff74b2a1947f408c2ef64f72678b70cf21af6cfad4dc operation=STATE
+--ai <scoped-session> INPUT Latch set switch.set  [exit=0]
+draft=d4af9e85c4c27a113875c09fdba2922939b39945727bca5db818a55b0e02cbdd operation=INPUT
+--ai <scoped-session> ALLOW Latch set ready 0 ready 1 -  [exit=0]
+draft=96004d1b73e606945f55a18286a0e550cee3d4be4421b8950fd16f148e27f89d operation=ALLOW
+--ai <scoped-session> ALLOW Latch set ready 1 ready 1 -  [exit=0]
+draft=b14dacab536894e4311bcd20e2ad738839471389757a0bccf262120854b7520f operation=ALLOW
+--ai <scoped-session> DERIVE Latch  [exit=0]
+draft=6542edcfefb50c70ea468509ea48b55c5ec69f24ae4c4fa1b61466c692e5ebd1 operation=DERIVE
+--ai <scoped-session> ROOT-EDGE level=0 IN set 0 level=0  [exit=0]
+ERROR unsupported development request
+--ai <scoped-session> owner-admit none fake  [exit=0]
+ERROR unsupported development request
+--ai <scoped-session> CHECK  [exit=0]
+candidate=49451ccb8cd77695aba02c58ddf0d1dfc693b5b24513d45b1bbe61d987bb52ad
+PROVED contract=observation-table-1 states=2 transitions=4 schedules=all-finite-prefixes keys=2 property=observable-safety
+<temp>\new-definition admit build 49451ccb8cd77695aba02c58ddf0d1dfc693b5b24513d45b1bbe61d987bb52ad Latch1  [exit=0]
+accepted=Latch1 active=- parent=-
+<temp>\new-definition activate Latch1  [exit=0]
+active=Latch1
+<temp>\new-definition owner-review Latch1 Policy2 <temp>\owner-policy.aura  [exit=0]
+change=root-relation
+obligation=root.table.initial
+obligation=root.table.transition
+
+application=4929bafb43304a1fad53dd5c32035f592da915a4d7163a6db53e14c8c090b919
+connections=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 resources=2022a47ea80c8cce11bdca97d6b87432736717b2c5b291bd92d4522bb9f19289 root-contract=06b8820ccdd1de1a8cdeda989e2e00505a68f885ff51f4b213becc92d2539b17
+component=Latch version=76d4242429ea46b93ccc22831a1f50a62b11eb80ee07ca4f3c04fb736a6dcbf2 B=1cf3c3d77beeab2abb0ee13964b872460d55d495fc89aed6d122393efb4cf666 S=99d68dcd6287923b9d288ece031290565e6641d9501b0e1f8869372c9cdf20d0 C=ec2acd8be6fd106f99653222eab341572293d3c071d86d66ffab882828de53a9
+PROVED contract=observation-table-1 states=2 transitions=4 schedules=all-finite-prefixes keys=2 property=observable-safety
+approval=1297d4dc51eb622c0fa68d5b1246d04b0d67c03e71ef5ff7ad07f9a60a911bda
+<temp>\new-definition owner-admit Latch1 Policy2 <temp>\owner-policy.aura ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff  [exit=1]
+ERROR approval mismatch
+<temp>\new-definition heads  [exit=0]
+accepted=Latch1 active=Latch1
+<temp>\new-definition owner-admit Latch1 Policy2 <temp>\owner-policy.aura 1297d4dc51eb622c0fa68d5b1246d04b0d67c03e71ef5ff7ad07f9a60a911bda  [exit=0]
+accepted=Policy2 active=Latch1
+<temp>\new-definition heads  [exit=0]
+accepted=Policy2 active=Latch1
+<temp>\app verify-file <demo>\invalid-wire.aura  [exit=2]
+VIOLATION contract=connection.type component=Orders chain=Warehouse.grant>Orders.deny witness=epsilon expected=[stock.refused] actual=[stock.issued1]
+<temp>\app run R1 <demo>\duplicate.trace  [exit=0]
+step=1 action=[IN supply 0] observation=[order[0]=new order[1]=new stock=1]
+step=2 action=[IN order 0] observation=[order[0]=pending order[1]=new stock=1]
+step=3 action=[IN order 0] observation=[order[0]=pending order[1]=new stock=1]
+step=4 action=[DELIVER Orders ask 0] observation=[order[0]=pending order[1]=new stock=0]
+step=5 action=[DELIVER Orders ask 0] observation=[order[0]=pending order[1]=new stock=0]
+step=6 action=[DELIVER Warehouse grant 0] observation=[order[0]=done order[1]=new stock=0]
+step=7 action=[DELIVER Warehouse grant 0] observation=[order[0]=done order[1]=new stock=0]
+step=8 action=[IN order 0] observation=[order[0]=done order[1]=new stock=0]
+<temp>\app impact-file <demo>\warehouse-orders.aura <demo>\changed-supply.aura  [exit=0]
+change=strategy component=Warehouse
+affected=Orders
+affected=Warehouse
+recheck-contract=Orders
+recheck-contract=Warehouse
+resource=stock
+obligation=root.confirmation
+obligation=root.duplicate-order
+obligation=root.duplicate-request
+obligation=root.duplicate-result
+obligation=root.observation
+obligation=root.positive-service
+obligation=root.replenishment
+obligation=root.request
+<temp>\app verify-file <demo>\reader-graph.aura  [exit=0]
+PROVED contract=warehouse-orders-1 states=432 transitions=4320 schedules=all-finite-prefixes keys=2 service=two-milestones-under-eventual-delivery
+<temp>\app deps-file <demo>\reader-graph.aura  [exit=0]
+component:Downstream -> contract:Downstream
+component:Orders -> contract:Orders
+component:Orders -> root:root.confirmation
+component:Orders -> root:root.duplicate-order
+component:Orders -> root:root.duplicate-result
+component:Orders -> root:root.observation
+component:Orders -> root:root.positive-service
+component:Orders -> root:root.request
+component:Reader -> contract:Reader
+component:Warehouse -> contract:Warehouse
+component:Warehouse -> resource:stock
+component:Warehouse -> root:root.duplicate-request
+component:Warehouse -> root:root.positive-service
+component:Warehouse -> root:root.replenishment
+contract:Orders -> wire:Orders.ask>Warehouse.ask
+contract:Reader -> wire:Reader.seen>Downstream.seen
+contract:Warehouse -> wire:Warehouse.deny>Orders.deny
+contract:Warehouse -> wire:Warehouse.grant>Orders.grant
+ingress:order -> component:Orders
+ingress:sample -> component:Reader
+ingress:supply -> component:Warehouse
+resource:stock -> component:Reader
+resource:stock -> component:Warehouse
+resource:stock -> root:root.duplicate-request
+resource:stock -> root:root.observation
+resource:stock -> root:root.positive-service
+resource:stock -> root:root.replenishment
+wire:Orders.ask>Warehouse.ask -> component:Warehouse
+wire:Reader.seen>Downstream.seen -> component:Downstream
+wire:Warehouse.deny>Orders.deny -> component:Orders
+wire:Warehouse.grant>Orders.grant -> component:Orders
+<temp>\app impact-file <demo>\reader-graph.aura <demo>\changed-reader-graph.aura  [exit=0]
+change=strategy component=Warehouse
+affected=Downstream
+affected=Orders
+affected=Reader
+affected=Warehouse
+recheck-contract=Downstream
+recheck-contract=Orders
+recheck-contract=Reader
+recheck-contract=Warehouse
+resource=stock
+obligation=root.confirmation
+obligation=root.duplicate-order
+obligation=root.duplicate-request
+obligation=root.duplicate-result
+obligation=root.observation
+obligation=root.positive-service
+obligation=root.replenishment
+obligation=root.request
+<temp>\app verify-file <demo>\conflicting-owner.aura  [exit=2]
+VIOLATION contract=resource.write component=Reader chain=Reader>resource:stock witness=LOCAL Reader initial-state=idle initial-amount=1 input=sample expected=[only resource owner may change value] actual=[idle,0,seen]
+<temp>\app run R1 <demo>\forward.trace  [exit=0]
+step=1 action=[IN supply 0] observation=[order[0]=new order[1]=new stock=1]
+step=2 action=[IN order 0] observation=[order[0]=pending order[1]=new stock=1]
+step=3 action=[IN order 1] observation=[order[0]=pending order[1]=pending stock=1]
+step=4 action=[DELIVER Orders ask 0] observation=[order[0]=pending order[1]=pending stock=0]
+step=5 action=[DELIVER Orders ask 1] observation=[order[0]=pending order[1]=pending stock=0]
+step=6 action=[DELIVER Warehouse deny 1] observation=[order[0]=pending order[1]=failed stock=0]
+step=7 action=[DELIVER Warehouse grant 0] observation=[order[0]=done order[1]=failed stock=0]
+<temp>\app run R1 <demo>\reverse.trace  [exit=0]
+step=1 action=[IN supply 0] observation=[order[0]=new order[1]=new stock=1]
+step=2 action=[IN order 0] observation=[order[0]=pending order[1]=new stock=1]
+step=3 action=[IN order 1] observation=[order[0]=pending order[1]=pending stock=1]
+step=4 action=[DELIVER Orders ask 1] observation=[order[0]=pending order[1]=pending stock=0]
+step=5 action=[DELIVER Orders ask 0] observation=[order[0]=pending order[1]=pending stock=0]
+step=6 action=[DELIVER Warehouse deny 0] observation=[order[0]=failed order[1]=pending stock=0]
+step=7 action=[DELIVER Warehouse grant 1] observation=[order[0]=failed order[1]=done stock=0]
+<temp>\app run R1 <demo>\forward.trace  [exit=0]
+step=1 action=[IN supply 0] observation=[order[0]=new order[1]=new stock=1]
+step=2 action=[IN order 0] observation=[order[0]=pending order[1]=new stock=1]
+step=3 action=[IN order 1] observation=[order[0]=pending order[1]=pending stock=1]
+step=4 action=[DELIVER Orders ask 0] observation=[order[0]=pending order[1]=pending stock=0]
+step=5 action=[DELIVER Orders ask 1] observation=[order[0]=pending order[1]=pending stock=0]
+step=6 action=[DELIVER Warehouse deny 1] observation=[order[0]=pending order[1]=failed stock=0]
+step=7 action=[DELIVER Warehouse grant 0] observation=[order[0]=done order[1]=failed stock=0]
+<temp>\app run R1 <demo>\duplicate.trace  [exit=0]
+step=1 action=[IN supply 0] observation=[order[0]=new order[1]=new stock=1]
+step=2 action=[IN order 0] observation=[order[0]=pending order[1]=new stock=1]
+step=3 action=[IN order 0] observation=[order[0]=pending order[1]=new stock=1]
+step=4 action=[DELIVER Orders ask 0] observation=[order[0]=pending order[1]=new stock=0]
+step=5 action=[DELIVER Orders ask 0] observation=[order[0]=pending order[1]=new stock=0]
+step=6 action=[DELIVER Warehouse grant 0] observation=[order[0]=done order[1]=new stock=0]
+step=7 action=[DELIVER Warehouse grant 0] observation=[order[0]=done order[1]=new stock=0]
+step=8 action=[IN order 0] observation=[order[0]=done order[1]=new stock=0]
+<temp>\app start pinned  [exit=0]
+started=pinned revision=R1
+<temp>\app step pinned IN supply 0  [exit=0]
+step=1 action=[IN supply 0] observation=[order[0]=new order[1]=new stock=1]
+<temp>\app step pinned IN order 0  [exit=0]
+step=2 action=[IN order 0] observation=[order[0]=pending order[1]=new stock=1]
+<temp>\app step pinned IN order 1  [exit=0]
+step=3 action=[IN order 1] observation=[order[0]=pending order[1]=pending stock=1]
+<temp>\app step pinned DELIVER Orders ask 0  [exit=0]
+step=4 action=[DELIVER Orders ask 0] observation=[order[0]=pending order[1]=pending stock=0]
+<temp>\app step pinned DELIVER Orders ask 1  [exit=0]
+step=5 action=[DELIVER Orders ask 1] observation=[order[0]=pending order[1]=pending stock=0]
+<temp>\app step pinned DELIVER Warehouse deny 1  [exit=0]
+step=6 action=[DELIVER Warehouse deny 1] observation=[order[0]=pending order[1]=failed stock=0]
+<temp>\app step pinned DELIVER Warehouse grant 0  [exit=0]
+step=7 action=[DELIVER Warehouse grant 0] observation=[order[0]=done order[1]=failed stock=0]
+<temp>\app replay pinned  [exit=0]
+match run=pinned revision=R1 steps=7
+<temp>\app session first test-provider Maximize the accepted supply batch for free stock  [exit=0]
+session=first base=R1
+ai-serve first  endpoint=<scoped-session>
+--ai <scoped-session> RULE Warehouse supply fresh 0 fresh 2 -  [exit=0]
+draft=7414bf28dfd8c55e7003407532749a846a246df124a1a507345814915c764c24 operation=RULE
+--ai <scoped-session> CHECK  [exit=0]
+candidate=cc4ab48aff6b54028659de1b0e62756b1dfba2af396e4352b9955f7bc70da192
+PROVED contract=warehouse-orders-1 states=96 transitions=684 schedules=all-finite-prefixes keys=2 service=two-milestones-under-eventual-delivery
+<temp>\app session late test-provider Maximize the accepted supply batch for free stock  [exit=0]
+session=late base=R1
+ai-serve late  endpoint=<scoped-session>
+--ai <scoped-session> RULE Warehouse supply fresh 0 fresh 2 -  [exit=0]
+draft=7414bf28dfd8c55e7003407532749a846a246df124a1a507345814915c764c24 operation=RULE
+--ai <scoped-session> CHECK  [exit=0]
+candidate=cc4ab48aff6b54028659de1b0e62756b1dfba2af396e4352b9955f7bc70da192
+PROVED contract=warehouse-orders-1 states=96 transitions=684 schedules=all-finite-prefixes keys=2 service=two-milestones-under-eventual-delivery
+<temp>\app admit first cc4ab48aff6b54028659de1b0e62756b1dfba2af396e4352b9955f7bc70da192 R2  [exit=0]
+accepted=R2 active=R1 parent=R1
+<temp>\app heads  [exit=0]
+accepted=R2 active=R1
+<temp>\app admit late cc4ab48aff6b54028659de1b0e62756b1dfba2af396e4352b9955f7bc70da192 Rlate  [exit=1]
+ERROR stale base
+<temp>\app impact R1 R2  [exit=0]
+change=strategy component=Warehouse
+affected=Orders
+affected=Warehouse
+recheck-contract=Orders
+recheck-contract=Warehouse
+resource=stock
+obligation=root.confirmation
+obligation=root.duplicate-order
+obligation=root.duplicate-request
+obligation=root.duplicate-result
+obligation=root.observation
+obligation=root.positive-service
+obligation=root.replenishment
+obligation=root.request
+<temp>\app compare R1 R2 <demo>\compare.trace  [exit=0]
+change=strategy component=Warehouse
+affected=Orders
+affected=Warehouse
+recheck-contract=Orders
+recheck-contract=Warehouse
+resource=stock
+obligation=root.confirmation
+obligation=root.duplicate-order
+obligation=root.duplicate-request
+obligation=root.duplicate-result
+obligation=root.observation
+obligation=root.positive-service
+obligation=root.replenishment
+obligation=root.request
+
+left-proof=PROVED contract=warehouse-orders-1 states=108 transitions=756 schedules=all-finite-prefixes keys=2 service=two-milestones-under-eventual-delivery
+right-proof=PROVED contract=warehouse-orders-1 states=96 transitions=684 schedules=all-finite-prefixes keys=2 service=two-milestones-under-eventual-delivery
+step=1 left=[order[0]=new order[1]=new stock=1] right=[order[0]=new order[1]=new stock=2] different=1
+step=2 left=[order[0]=pending order[1]=new stock=1] right=[order[0]=pending order[1]=new stock=2] different=1
+step=3 left=[order[0]=pending order[1]=pending stock=1] right=[order[0]=pending order[1]=pending stock=2] different=1
+step=4 left=[order[0]=pending order[1]=pending stock=0] right=[order[0]=pending order[1]=pending stock=1] different=1
+step=5 left=[order[0]=pending order[1]=pending stock=0] right=[order[0]=pending order[1]=pending stock=0] different=0
+step=6 left=[order[0]=done order[1]=pending stock=0] right=[order[0]=done order[1]=pending stock=0] different=0
+differences=4 first=1 first-observation=1 steps=6
+<temp>\app run R2 <demo>\two-issued.trace  [exit=0]
+step=1 action=[IN supply 0] observation=[order[0]=new order[1]=new stock=2]
+step=2 action=[IN order 0] observation=[order[0]=pending order[1]=new stock=2]
+step=3 action=[IN order 1] observation=[order[0]=pending order[1]=pending stock=2]
+step=4 action=[DELIVER Orders ask 0] observation=[order[0]=pending order[1]=pending stock=1]
+step=5 action=[DELIVER Orders ask 1] observation=[order[0]=pending order[1]=pending stock=0]
+step=6 action=[DELIVER Warehouse grant 0] observation=[order[0]=done order[1]=pending stock=0]
+step=7 action=[DELIVER Warehouse grant 1] observation=[order[0]=done order[1]=done stock=0]
+<temp>\app activate R2  [exit=0]
+active=R2
+<temp>\app heads  [exit=0]
+accepted=R2 active=R2
+<temp>\app step pinned IN supply 0  [exit=0]
+step=8 action=[IN supply 0] observation=[order[0]=done order[1]=failed stock=1]
+<temp>\app replay pinned  [exit=0]
+match run=pinned revision=R1 steps=8
+<temp>\app start activated  [exit=0]
+started=activated revision=R2
+<temp>\app step activated IN supply 0  [exit=0]
+step=1 action=[IN supply 0] observation=[order[0]=new order[1]=new stock=2]
+<temp>\app replay activated  [exit=0]
+match run=activated revision=R2 steps=1
+<temp>\parallel init <demo>\parallel-policy.aura  [exit=0]
+accepted=R1 active=R1
+<temp>\parallel session wh-worker integration-test Integrate the component edits against the same base  [exit=0]
+session=wh-worker base=R1
+<temp>\parallel session order-worker integration-test Integrate the component edits against the same base  [exit=0]
+session=order-worker base=R1
+<temp>\parallel session integration integration-test Integrate the component edits against the same base  [exit=0]
+session=integration base=R1
+ai-serve wh-worker  endpoint=<scoped-session>
+ai-serve order-worker  endpoint=<scoped-session>
+ai-serve integration  endpoint=<scoped-session>
+--ai <scoped-session> RULE Warehouse supply fresh 0 fresh 2 -  [exit=0]
+draft=83e4a82ed24daec9a9afaef1a4bfb9e0905f88592b427b4076c8a6135defa13e operation=RULE
+--ai <scoped-session> CHECK  [exit=0]
+candidate=0687c72cd62166e30a85cda3d159b2b39530ec78f866301ad21822f11b16d2b0
+PROVED contract=warehouse-orders-1 states=96 transitions=684 schedules=all-finite-prefixes keys=2 service=two-milestones-under-eventual-delivery
+--ai <scoped-session> RULE Orders order pending 0 pending 0 ask  [exit=0]
+draft=15610154073d09a20eb8c543d6ef6da7c821d7c43c53e9941973f9833529f791 operation=RULE
+--ai <scoped-session> CHECK  [exit=0]
+candidate=901427d44db5de03e3e3ad21c75916c364a86c4006bd29433cb99dc2b068ac5e
+PROVED contract=warehouse-orders-1 states=108 transitions=756 schedules=all-finite-prefixes keys=2 service=two-milestones-under-eventual-delivery
+--ai <scoped-session> MERGE 0687c72cd62166e30a85cda3d159b2b39530ec78f866301ad21822f11b16d2b0 Warehouse  [exit=0]
+draft=83e4a82ed24daec9a9afaef1a4bfb9e0905f88592b427b4076c8a6135defa13e operation=MERGE
+--ai <scoped-session> MERGE 901427d44db5de03e3e3ad21c75916c364a86c4006bd29433cb99dc2b068ac5e Orders  [exit=0]
+draft=5eecbfaca9e04eae65c378eaafae025bd07b812d2dd052b8d0c8aaa9d1ca98b2 operation=MERGE
+<temp>\parallel admit integration 0687c72cd62166e30a85cda3d159b2b39530ec78f866301ad21822f11b16d2b0 Unchecked  [exit=1]
+ERROR no checked candidate for this session
+--ai <scoped-session> RULE Warehouse ask fresh 1 denied 1 deny  [exit=0]
+draft=66b8a9a909a6aa22fc4187c1b0224fb664372d74923d2d88471fad32e704d3e4 operation=RULE
+--ai <scoped-session> CHECK  [exit=0]
+candidate=dc12dfad544b8bcef9706d0443d158aca6fc659c3b7f157c267fbe0e24d0762f
+VIOLATION contract=root.positive-service component=Warehouse chain=Orders.ask>Warehouse.ask>resource:stock>root.positive-service witness=IN order 0 | IN order 1 | IN supply 0 | DELIVER Orders ask 0 | DELIVER Orders ask 1 expected=[issue exactly one, stock=0 and publish grant(1)] actual=[stock=1 order0=pending order1=pending durable=Orders.ask(0) Orders.ask(1) Warehouse.deny(1) Warehouse.grant(0) ]
+--ai <scoped-session> MERGE dc12dfad544b8bcef9706d0443d158aca6fc659c3b7f157c267fbe0e24d0762f Warehouse  [exit=0]
+ERROR component merge conflict
+--ai <scoped-session> IMPACT  [exit=0]
+change=strategy component=Orders
+change=strategy component=Warehouse
+affected=Orders
+affected=Warehouse
+recheck-contract=Orders
+recheck-contract=Warehouse
+resource=stock
+obligation=root.confirmation
+obligation=root.duplicate-order
+obligation=root.duplicate-request
+obligation=root.duplicate-result
+obligation=root.observation
+obligation=root.positive-service
+obligation=root.replenishment
+obligation=root.request
+--ai <scoped-session> CHECK  [exit=0]
+candidate=ff892359f316f33d6888e901dbf5cd3e3298028a7fd0c7338d924ec9d1a25301
+PROVED contract=warehouse-orders-1 states=96 transitions=684 schedules=all-finite-prefixes keys=2 service=two-milestones-under-eventual-delivery
+<temp>\parallel admit integration ff892359f316f33d6888e901dbf5cd3e3298028a7fd0c7338d924ec9d1a25301 Combined  [exit=0]
+accepted=Combined active=R1 parent=R1
+<temp>\parallel heads  [exit=0]
+accepted=Combined active=R1

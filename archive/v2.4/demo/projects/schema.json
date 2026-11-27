@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "entities": {
+    "Users": {
+      "fields": {
+        "name": {
+          "type": "Text"
+        },
+        "email": {
+          "type": "Text",
+          "unique": true
+        },
+        "status": {
+          "type": "Text",
+          "enum": [
+            "active",
+            "inactive"
+          ],
+          "default": "active"
+        }
+      }
+    },
+    "Projects": {
+      "fields": {
+        "title": {
+          "type": "Text"
+        },
+        "description": {
+          "type": "Text",
+          "required": false
+        },
+        "owner": {
+          "type": "Ref",
+          "target": "Users",
+          "onDelete": "restrict"
+        }
+      }
+    },
+    "Tasks": {
+      "fields": {
+        "title": {
+          "type": "Text"
+        },
+        "description": {
+          "type": "Text",
+          "required": false
+        },
+        "status": {
+          "type": "Text",
+          "enum": [
+            "todo",
+            "doing",
+            "done"
+          ],
+          "default": "todo",
+          "index": true
+        },
+        "priority": {
+          "type": "Int",
+          "default": 1
+        },
+        "assignee": {
+          "type": "Ref",
+          "target": "Users",
+          "onDelete": "restrict",
+          "required": false
+        },
+        "project": {
+          "type": "Ref",
+          "target": "Projects",
+          "onDelete": "restrict"
+        },
+        "due": {
+          "type": "Text"
+        }
+      }
+    },
+    "Comments": {
+      "fields": {
+        "task": {
+          "type": "Ref",
+          "target": "Tasks",
+          "onDelete": "cascade"
+        },
+        "author": {
+          "type": "Ref",
+          "target": "Users",
+          "onDelete": "restrict"
+        },
+        "text": {
+          "type": "Text"
+        },
+        "created": {
+          "type": "Text"
+        }
+      }
+    },
+    "TaskRelations": {
+      "fields": {
+        "source": {
+          "type": "Ref",
+          "target": "Tasks",
+          "onDelete": "cascade"
+        },
+        "target": {
+          "type": "Ref",
+          "target": "Tasks",
+          "onDelete": "cascade"
+        },
+        "kind": {
+          "type": "Text",
+          "enum": [
+            "blocks",
+            "relates"
+          ]
+        }
+      },
+      "unique": [
+        [
+          "source",
+          "target",
+          "kind"
+        ]
+      ]
+    }
+  }
+}

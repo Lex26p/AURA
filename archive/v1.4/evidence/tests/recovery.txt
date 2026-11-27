@@ -1,0 +1,4 @@
+PASS process termination before publish (exit 81), recovered initial checkpoint and zero events
+PASS process termination after publish (exit 82), recovered new product and original receipt
+PASS conflicting input and position gap refused; match run=durable revision=R1 steps=1 state-sha256=5b808d431ba565b08732204e1127aea5e375706b91cf1dcb3687d77a2ccbdd4a
+PASS positioned batch retry; match run=durable revision=R1 steps=3 state-sha256=5b808d431ba565b08732204e1127aea5e375706b91cf1dcb3687d77a2ccbdd4a

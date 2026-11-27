@@ -1,0 +1,10 @@
+{
+  "source": "№036 codec036.py/suite",
+  "hex": "7b2261223a22c3a92f65cc812f5c75303030315c625c745c6e5c665c725c225c5cf09f9fa2222c227a223a307d",
+  "input": {
+    "z": 0,
+    "a": "é/é/\u0001\b\t\n\f\r\"\\🟢"
+  },
+  "historicalBytes": 536,
+  "historicalDigest": "44567c9b298a0bece8269e8b311735cb6e89dcb16ff627bd22f6452ce15c7b3d"
+}

@@ -1,0 +1,584 @@
+{
+  "status": "Accepted",
+  "platform": "Linux-6.18.40.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "distro": "Ubuntu 26.04.1 LTS",
+  "u32Coverage": "13 frozen W0 vectors and selected boundaries",
+  "projects": [
+    {
+      "name": "pairs",
+      "status": "Accepted",
+      "independentRebuild": {
+        "status": "Accepted",
+        "buildID": "sha256:da13d3eda327e3a476b6f44ab7ad4b6db070c18e26b1659f8be0a53caf1d2d0a",
+        "revision": "sha256:32dcdcfd42378c5fc2dab5983ce41eae7a24a59f1ac32ea299678fa450b86e59",
+        "artifactHash": "sha256:82f6c5623bd693d5d6f3587968b8c2caa7707bdcaca2429e1f01d734dc4ff46e",
+        "recompiled": true,
+        "linkedBytes": 1167
+      },
+      "source": "w5/examples/numeric/pairs.cj1",
+      "elf": "w5/artifacts/numeric/pairs/program",
+      "elfSHA256": "82f6c5623bd693d5d6f3587968b8c2caa7707bdcaca2429e1f01d734dc4ff46e",
+      "sourceSHA256": "9bc857a975aecb34e5ced8ec98a06edd6adb90733108db72fde15e9fdeae4688",
+      "revision": "sha256:32dcdcfd42378c5fc2dab5983ce41eae7a24a59f1ac32ea299678fa450b86e59",
+      "root": "sha256:107e64d11650381df05f1b13cdc668641022fb61ad866c140138068e7f969e50",
+      "sirHash": "sha256:1db94df97be29605bd935439b1d3b7230878b77a43a6d5e70d78909cc1543eb3",
+      "oirHash": "sha256:e10bf698191453195c45021b0854e39c5b7b1c96f39c9972eda2049eb051eac1",
+      "mirHash": "sha256:7386e2673a4a03576e355ae8916272a90a4f0b78b80676f0849d8325b0b44cf4",
+      "buildID": "sha256:da13d3eda327e3a476b6f44ab7ad4b6db070c18e26b1659f8be0a53caf1d2d0a",
+      "exitCode": 0,
+      "stderrHex": "",
+      "environment": {},
+      "stdout": "w5/artifacts/numeric/pairs/stdout.bin",
+      "stdoutBytes": 1179648,
+      "stdoutSHA256": "ac8d01fb2833f6327aff002f8b6febbccd65ae10ea6ee8d40ac288e026afcd6a",
+      "cases": 196608,
+      "format": "[a,b,operation,firstFailureSite,errorTag,payload]; ordered a,b,operation",
+      "operationSites": {
+        "add": 1,
+        "sub": 2,
+        "mul": 3
+      },
+      "counts": {
+        "add": {
+          "ok": 32896,
+          "errors": 32640
+        },
+        "sub": {
+          "ok": 32896,
+          "errors": 32640
+        },
+        "mul": {
+          "ok": 1968,
+          "errors": 63568
+        }
+      }
+    },
+    {
+      "name": "first",
+      "status": "Accepted",
+      "independentRebuild": {
+        "status": "Accepted",
+        "buildID": "sha256:d9850c326d12069827fecd4805430f4bf2670bf5375ec15e794e094f60a9f4eb",
+        "revision": "sha256:a706a82ff0288eab374f8c40708ffc6b52664b647d3568f11ea813c507ee7e92",
+        "artifactHash": "sha256:ac5dc7907038137136923e28435abe6b3a4f68b99361d43c6bc03a2ade9a753c",
+        "recompiled": true,
+        "linkedBytes": 1138
+      },
+      "source": "w5/examples/numeric/first.cj1",
+      "elf": "w5/artifacts/numeric/first/program",
+      "elfSHA256": "ac5dc7907038137136923e28435abe6b3a4f68b99361d43c6bc03a2ade9a753c",
+      "sourceSHA256": "cf236a4bb050a2499a9bdccb6fbbc30dc05c686ca479892e78bff97fd2f95317",
+      "revision": "sha256:a706a82ff0288eab374f8c40708ffc6b52664b647d3568f11ea813c507ee7e92",
+      "root": "sha256:ac5ebd2454c242b6e635dcc291ab1256ccb1a2aff485dce13bffd0c8b85ee290",
+      "sirHash": "sha256:08c8c5eec6a258ea66a1b4763f1c013f8114f34c4d0926f182206fad9e26b664",
+      "oirHash": "sha256:d0eaab8c9475003209de812bb591a0af55ea25c6af1a687416b2d2ecf65c311c",
+      "mirHash": "sha256:9759c4f109264c4f3ca3f857af813bd66e0bf7042339b3eb73d220b9147ac1db",
+      "buildID": "sha256:d9850c326d12069827fecd4805430f4bf2670bf5375ec15e794e094f60a9f4eb",
+      "exitCode": 0,
+      "stderrHex": "",
+      "environment": {},
+      "stdout": "w5/artifacts/numeric/first/stdout.bin",
+      "stdoutBytes": 2560,
+      "stdoutSHA256": "06ecb91f4780f3ddb014633dfe12c38b19271e226391d0dcccd6b7558a401f86",
+      "cases": 256,
+      "counts": {
+        "ok": 127,
+        "mul": 128,
+        "sub": 1
+      },
+      "firstFailureSites": {
+        "product": 1,
+        "diff": 2
+      },
+      "oracle": "oracle/u8.json",
+      "oracleSHA256": "4a4387ade37bdf946ad9e61057ed6e78bb2c98d16921a25d91dcea533d006955",
+      "format": "For each n: [n,0,0,tag,payload] from frozen function; [n,1,site,tag,payload] from source with distinct observable failure edges.",
+      "scope": "First site is an explicit source-edge observation in trace(n). The unchanged W0 function exposes only its returned Result."
+    },
+    {
+      "name": "words",
+      "status": "Accepted",
+      "independentRebuild": {
+        "status": "Accepted",
+        "buildID": "sha256:004a1c71ca6f4c40b64db248e7d7332741a9d7ea1af740a39e4987d2005b6d1b",
+        "revision": "sha256:f82a0ff885340a946895e4ee9d1911b5b6a8e427ee9fd6db038963ed8ef5bc64",
+        "artifactHash": "sha256:8edbdf63e608ff5d0f1e944fcc194d21edf5a6ba4fa6f7439f0104792a95a180",
+        "recompiled": true,
+        "linkedBytes": 2483
+      },
+      "source": "w5/examples/numeric/words.cj1",
+      "elf": "w5/artifacts/numeric/words/program",
+      "elfSHA256": "8edbdf63e608ff5d0f1e944fcc194d21edf5a6ba4fa6f7439f0104792a95a180",
+      "sourceSHA256": "d2264eae2d59605236749bf4bf1472012ab73cdaf9fed2422362415b7df03e4d",
+      "revision": "sha256:f82a0ff885340a946895e4ee9d1911b5b6a8e427ee9fd6db038963ed8ef5bc64",
+      "root": "sha256:9d81be88fe2a15edffc3df5893f13e633dc9fa5839108d288e67a748fd72fdb4",
+      "sirHash": "sha256:b16867c040c0434424b5f8c65648d79d257f0fec0181b9c6bb2c9f9d4790836e",
+      "oirHash": "sha256:c28554619f6afea1ea0b237f8126c1ce4b546a50f272a1c03671e7a034297384",
+      "mirHash": "sha256:6d3726b3279788803a084a2df0556259e50c19b41d9ce28cf5c30a0ce32748b1",
+      "buildID": "sha256:004a1c71ca6f4c40b64db248e7d7332741a9d7ea1af740a39e4987d2005b6d1b",
+      "exitCode": 0,
+      "stderrHex": "",
+      "environment": {},
+      "stdout": "w5/artifacts/numeric/words/stdout.bin",
+      "stdoutBytes": 1188,
+      "stdoutSHA256": "a45e53ab637fc4fb837d4c8392ee35393a0d265d6be3363d057b323cdbd205b5",
+      "w0Vectors": 13,
+      "sampledAdditional": 20,
+      "oracle": "oracle/u32.json",
+      "oracleSHA256": "6c22230e2caec170161c8253ad68fd9c56dea1c44f2ec38a4ae206f8d22e12d5",
+      "format": "[case,operation,firstFailureSite,errorTag] followed by 32 bytes of binary digits, MSB first",
+      "vectors": [
+        {
+          "case": 0,
+          "op": "u32.add.checked",
+          "args": [
+            0,
+            0
+          ],
+          "result": {
+            "ok": 0
+          },
+          "observedSite": 0,
+          "observedTag": 0,
+          "observedWord": 0
+        },
+        {
+          "case": 1,
+          "op": "u32.add.checked",
+          "args": [
+            0,
+            1
+          ],
+          "result": {
+            "ok": 1
+          },
+          "observedSite": 0,
+          "observedTag": 0,
+          "observedWord": 1
+        },
+        {
+          "case": 2,
+          "op": "u32.add.checked",
+          "args": [
+            4294967295,
+            0
+          ],
+          "result": {
+            "ok": 4294967295
+          },
+          "observedSite": 0,
+          "observedTag": 0,
+          "observedWord": 4294967295
+        },
+        {
+          "case": 3,
+          "op": "u32.add.checked",
+          "args": [
+            4294967295,
+            1
+          ],
+          "result": {
+            "err": "Overflow"
+          },
+          "observedSite": 1,
+          "observedTag": 1,
+          "observedWord": 0
+        },
+        {
+          "case": 4,
+          "op": "u32.mul.checked",
+          "args": [
+            65535,
+            65537
+          ],
+          "result": {
+            "ok": 4294967295
+          },
+          "observedSite": 0,
+          "observedTag": 0,
+          "observedWord": 4294967295
+        },
+        {
+          "case": 5,
+          "op": "u32.mul.checked",
+          "args": [
+            65536,
+            65536
+          ],
+          "result": {
+            "err": "Overflow"
+          },
+          "observedSite": 3,
+          "observedTag": 1,
+          "observedWord": 0
+        },
+        {
+          "case": 6,
+          "op": "u32.sub.checked",
+          "args": [
+            0,
+            1
+          ],
+          "result": {
+            "err": "Underflow"
+          },
+          "observedSite": 2,
+          "observedTag": 2,
+          "observedWord": 0
+        },
+        {
+          "case": 7,
+          "op": "u32.sub.checked",
+          "args": [
+            4294967295,
+            4294967295
+          ],
+          "result": {
+            "ok": 0
+          },
+          "observedSite": 0,
+          "observedTag": 0,
+          "observedWord": 0
+        },
+        {
+          "case": 8,
+          "op": "u32.convert.exact",
+          "args": [
+            0
+          ],
+          "result": {
+            "ok": 0
+          },
+          "observedSite": 0,
+          "observedTag": 0,
+          "observedWord": 0
+        },
+        {
+          "case": 9,
+          "op": "u32.convert.exact",
+          "args": [
+            255
+          ],
+          "result": {
+            "ok": 255
+          },
+          "observedSite": 0,
+          "observedTag": 0,
+          "observedWord": 255
+        },
+        {
+          "case": 10,
+          "op": "u32.convert.exact",
+          "args": [
+            256
+          ],
+          "result": {
+            "err": "OutOfRange"
+          },
+          "observedSite": 4,
+          "observedTag": 3,
+          "observedWord": 0
+        },
+        {
+          "case": 11,
+          "op": "u32.convert.exact",
+          "args": [
+            4294967295
+          ],
+          "result": {
+            "err": "OutOfRange"
+          },
+          "observedSite": 4,
+          "observedTag": 3,
+          "observedWord": 0
+        },
+        {
+          "case": 12,
+          "op": "u8.widen",
+          "args": [
+            255
+          ],
+          "result": {
+            "ok": 255
+          },
+          "observedSite": 0,
+          "observedTag": 0,
+          "observedWord": 255
+        },
+        {
+          "case": 13,
+          "op": "u32.add.checked",
+          "args": [
+            1,
+            4294967294
+          ],
+          "result": {
+            "ok": 4294967295
+          },
+          "observedSite": 0,
+          "observedTag": 0,
+          "observedWord": 4294967295
+        },
+        {
+          "case": 14,
+          "op": "u32.add.checked",
+          "args": [
+            4294967294,
+            2
+          ],
+          "result": {
+            "err": "Overflow"
+          },
+          "observedSite": 1,
+          "observedTag": 1,
+          "observedWord": 0
+        },
+        {
+          "case": 15,
+          "op": "u32.add.checked",
+          "args": [
+            2147483648,
+            2147483648
+          ],
+          "result": {
+            "err": "Overflow"
+          },
+          "observedSite": 1,
+          "observedTag": 1,
+          "observedWord": 0
+        },
+        {
+          "case": 16,
+          "op": "u32.add.checked",
+          "args": [
+            1,
+            0
+          ],
+          "result": {
+            "ok": 1
+          },
+          "observedSite": 0,
+          "observedTag": 0,
+          "observedWord": 1
+        },
+        {
+          "case": 17,
+          "op": "u32.sub.checked",
+          "args": [
+            0,
+            0
+          ],
+          "result": {
+            "ok": 0
+          },
+          "observedSite": 0,
+          "observedTag": 0,
+          "observedWord": 0
+        },
+        {
+          "case": 18,
+          "op": "u32.sub.checked",
+          "args": [
+            1,
+            0
+          ],
+          "result": {
+            "ok": 1
+          },
+          "observedSite": 0,
+          "observedTag": 0,
+          "observedWord": 1
+        },
+        {
+          "case": 19,
+          "op": "u32.sub.checked",
+          "args": [
+            4294967294,
+            4294967295
+          ],
+          "result": {
+            "err": "Underflow"
+          },
+          "observedSite": 2,
+          "observedTag": 2,
+          "observedWord": 0
+        },
+        {
+          "case": 20,
+          "op": "u32.sub.checked",
+          "args": [
+            2147483648,
+            1
+          ],
+          "result": {
+            "ok": 2147483647
+          },
+          "observedSite": 0,
+          "observedTag": 0,
+          "observedWord": 2147483647
+        },
+        {
+          "case": 21,
+          "op": "u32.mul.checked",
+          "args": [
+            0,
+            4294967295
+          ],
+          "result": {
+            "ok": 0
+          },
+          "observedSite": 0,
+          "observedTag": 0,
+          "observedWord": 0
+        },
+        {
+          "case": 22,
+          "op": "u32.mul.checked",
+          "args": [
+            1,
+            4294967295
+          ],
+          "result": {
+            "ok": 4294967295
+          },
+          "observedSite": 0,
+          "observedTag": 0,
+          "observedWord": 4294967295
+        },
+        {
+          "case": 23,
+          "op": "u32.mul.checked",
+          "args": [
+            65535,
+            65535
+          ],
+          "result": {
+            "ok": 4294836225
+          },
+          "observedSite": 0,
+          "observedTag": 0,
+          "observedWord": 4294836225
+        },
+        {
+          "case": 24,
+          "op": "u32.mul.checked",
+          "args": [
+            65537,
+            65536
+          ],
+          "result": {
+            "err": "Overflow"
+          },
+          "observedSite": 3,
+          "observedTag": 1,
+          "observedWord": 0
+        },
+        {
+          "case": 25,
+          "op": "u32.mul.checked",
+          "args": [
+            4294967295,
+            2
+          ],
+          "result": {
+            "err": "Overflow"
+          },
+          "observedSite": 3,
+          "observedTag": 1,
+          "observedWord": 0
+        },
+        {
+          "case": 26,
+          "op": "u32.convert.exact",
+          "args": [
+            1
+          ],
+          "result": {
+            "ok": 1
+          },
+          "observedSite": 0,
+          "observedTag": 0,
+          "observedWord": 1
+        },
+        {
+          "case": 27,
+          "op": "u32.convert.exact",
+          "args": [
+            254
+          ],
+          "result": {
+            "ok": 254
+          },
+          "observedSite": 0,
+          "observedTag": 0,
+          "observedWord": 254
+        },
+        {
+          "case": 28,
+          "op": "u32.convert.exact",
+          "args": [
+            257
+          ],
+          "result": {
+            "err": "OutOfRange"
+          },
+          "observedSite": 4,
+          "observedTag": 3,
+          "observedWord": 0
+        },
+        {
+          "case": 29,
+          "op": "u32.convert.exact",
+          "args": [
+            2147483648
+          ],
+          "result": {
+            "err": "OutOfRange"
+          },
+          "observedSite": 4,
+          "observedTag": 3,
+          "observedWord": 0
+        },
+        {
+          "case": 30,
+          "op": "u8.widen",
+          "args": [
+            0
+          ],
+          "result": {
+            "ok": 0
+          },
+          "observedSite": 0,
+          "observedTag": 0,
+          "observedWord": 0
+        },
+        {
+          "case": 31,
+          "op": "u8.widen",
+          "args": [
+            1
+          ],
+          "result": {
+            "ok": 1
+          },
+          "observedSite": 0,
+          "observedTag": 0,
+          "observedWord": 1
+        },
+        {
+          "case": 32,
+          "op": "u8.widen",
+          "args": [
+            254
+          ],
+          "result": {
+            "ok": 254
+          },
+          "observedSite": 0,
+          "observedTag": 0,
+          "observedWord": 254
+        }
+      ]
+    }
+  ]
+}

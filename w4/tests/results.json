@@ -1,0 +1,4489 @@
+{
+  "status": "Accepted",
+  "counts": {
+    "Accepted": 63
+  },
+  "elapsedSeconds": 24.477,
+  "platform": "Linux-6.18.40.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "distro": "Ubuntu 26.04.1 LTS",
+  "python": "3.14.4",
+  "tools": {
+    "as": "GNU assembler (GNU Binutils for Ubuntu) 2.46",
+    "ld": "GNU ld (GNU Binutils for Ubuntu) 2.46",
+    "objdump": "GNU objdump (GNU Binutils for Ubuntu) 2.46",
+    "gcc": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0"
+  },
+  "criteria": [
+    {
+      "id": 1,
+      "criterion": "Versioned MIR/1 schema",
+      "status": "Accepted",
+      "cases": [
+        "new-pressure",
+        "new-arguments",
+        "new-swap",
+        "new-records",
+        "new-indexed",
+        "new-history",
+        "new-borrowed",
+        "new-imported",
+        "new-arithmetic",
+        "new-port",
+        "new-notify",
+        "new-enum",
+        "MIR-schema"
+      ]
+    },
+    {
+      "id": 2,
+      "criterion": "Automatic OIR lowering",
+      "status": "Accepted",
+      "cases": [
+        "new-pressure",
+        "new-arguments",
+        "new-swap",
+        "new-records",
+        "new-indexed",
+        "new-history",
+        "new-borrowed",
+        "new-imported",
+        "new-arithmetic",
+        "new-port",
+        "new-notify",
+        "new-enum",
+        "damage-oir-hash",
+        "damage-snapshot",
+        "unknown-source",
+        "unknown-pin",
+        "unknown-budget"
+      ]
+    },
+    {
+      "id": 3,
+      "criterion": "Core0 instruction selection",
+      "status": "Accepted",
+      "cases": [
+        "new-pressure",
+        "new-arguments",
+        "new-swap",
+        "new-records",
+        "new-indexed",
+        "new-history",
+        "new-borrowed",
+        "new-imported",
+        "new-arithmetic",
+        "new-port",
+        "new-notify",
+        "new-enum",
+        "all-registered-opcodes",
+        "damage-operand-size",
+        "damage-unknown-opcode",
+        "damage-unsupported-isa"
+      ]
+    },
+    {
+      "id": 4,
+      "criterion": "U8/U32 machine operations",
+      "status": "Accepted",
+      "cases": [
+        "native-arithmetic",
+        "all-U8-first-failure",
+        "U32-oracle-and-unsigned-comparisons"
+      ]
+    },
+    {
+      "id": 5,
+      "criterion": "First checked failure",
+      "status": "Accepted",
+      "cases": [
+        "native-arithmetic",
+        "all-U8-first-failure",
+        "damage-missing-overflow-check"
+      ]
+    },
+    {
+      "id": 6,
+      "criterion": "Frozen numeric oracle",
+      "status": "Accepted",
+      "cases": [
+        "all-U8-first-failure",
+        "U32-oracle-and-unsigned-comparisons"
+      ]
+    },
+    {
+      "id": 7,
+      "criterion": "Register allocation",
+      "status": "Accepted",
+      "cases": [
+        "native-pressure",
+        "native-arguments",
+        "allocation-witness",
+        "register-reuse",
+        "damage-wrong-register",
+        "damage-interference",
+        "growth-and-register-pressure"
+      ]
+    },
+    {
+      "id": 8,
+      "criterion": "Spill and reload",
+      "status": "Accepted",
+      "cases": [
+        "native-pressure",
+        "allocation-witness",
+        "register-reuse",
+        "damage-stack-slot",
+        "growth-and-register-pressure"
+      ]
+    },
+    {
+      "id": 9,
+      "criterion": "Frames",
+      "status": "Accepted",
+      "cases": [
+        "native-pressure",
+        "native-arguments",
+        "native-swap",
+        "native-records",
+        "empty-frame-and-readonly-static",
+        "allocation-witness",
+        "damage-stack-alignment",
+        "damage-stack-slot"
+      ]
+    },
+    {
+      "id": 10,
+      "criterion": "System V calling convention",
+      "status": "Accepted",
+      "cases": [
+        "native-pressure",
+        "native-arguments",
+        "native-records",
+        "native-imported",
+        "empty-frame-and-readonly-static",
+        "damage-stack-alignment"
+      ]
+    },
+    {
+      "id": 11,
+      "criterion": "CALL and RET",
+      "status": "Accepted",
+      "cases": [
+        "native-pressure",
+        "native-arguments",
+        "native-records",
+        "native-borrowed",
+        "native-imported",
+        "empty-frame-and-readonly-static",
+        "allocation-witness",
+        "damage-bad-call",
+        "damage-bad-ret"
+      ]
+    },
+    {
+      "id": 12,
+      "criterion": "Machine blocks match OIR",
+      "status": "Accepted",
+      "cases": [
+        "new-pressure",
+        "new-arguments",
+        "new-swap",
+        "native-swap",
+        "new-records",
+        "new-indexed",
+        "new-history",
+        "new-borrowed",
+        "new-imported",
+        "native-imported",
+        "new-arithmetic",
+        "new-port",
+        "new-notify",
+        "new-enum",
+        "native-enum",
+        "all-registered-opcodes",
+        "damage-branch-target",
+        "damage-machine-block-roles"
+      ]
+    },
+    {
+      "id": 13,
+      "criterion": "MemoryDependencies",
+      "status": "Accepted",
+      "cases": [
+        "native-indexed",
+        "native-history",
+        "native-borrowed",
+        "empty-frame-and-readonly-static",
+        "damage-dependent-order",
+        "damage-removed-memory-dependency"
+      ]
+    },
+    {
+      "id": 14,
+      "criterion": "EffectDependencies",
+      "status": "Accepted",
+      "cases": [
+        "native-port",
+        "native-notify",
+        "damage-missing-external-effect",
+        "damage-removed-effect-dependency"
+      ]
+    },
+    {
+      "id": 15,
+      "criterion": "ErrorDependencies",
+      "status": "Accepted",
+      "cases": [
+        "native-indexed",
+        "native-arithmetic",
+        "all-U8-first-failure",
+        "damage-missing-overflow-check",
+        "damage-removed-error-dependency"
+      ]
+    },
+    {
+      "id": 16,
+      "criterion": "Result codecs",
+      "status": "Accepted",
+      "cases": [
+        "native-arithmetic",
+        "native-port",
+        "all-U8-first-failure",
+        "U32-oracle-and-unsigned-comparisons",
+        "damage-result-codec"
+      ]
+    },
+    {
+      "id": 17,
+      "criterion": "Instruction provenance",
+      "status": "Accepted",
+      "cases": [
+        "new-pressure",
+        "new-arguments",
+        "new-swap",
+        "new-records",
+        "new-indexed",
+        "new-history",
+        "new-borrowed",
+        "new-imported",
+        "new-arithmetic",
+        "new-port",
+        "new-notify",
+        "new-enum",
+        "damage-origin",
+        "damage-machine-block-roles",
+        "independent-validator-and-immutable-handoff"
+      ]
+    },
+    {
+      "id": 18,
+      "criterion": "Deterministic backend",
+      "status": "Accepted",
+      "cases": [
+        "isolated-determinism-and-cli",
+        "growth-and-register-pressure"
+      ]
+    },
+    {
+      "id": 19,
+      "criterion": "Assembly artifact",
+      "status": "Accepted",
+      "cases": [
+        "native-pressure",
+        "native-arguments",
+        "native-swap",
+        "native-records",
+        "native-indexed",
+        "native-history",
+        "native-borrowed",
+        "native-imported",
+        "native-arithmetic",
+        "native-port",
+        "native-notify",
+        "native-enum",
+        "all-registered-opcodes",
+        "empty-frame-and-readonly-static",
+        "damage-machine-artifact",
+        "damage-object-text-byte",
+        "isolated-determinism-and-cli",
+        "growth-and-register-pressure"
+      ]
+    },
+    {
+      "id": 20,
+      "criterion": "Independent instruction decoding",
+      "status": "Accepted",
+      "cases": [
+        "native-pressure",
+        "native-arguments",
+        "native-swap",
+        "native-records",
+        "native-indexed",
+        "native-history",
+        "native-borrowed",
+        "native-imported",
+        "native-arithmetic",
+        "native-port",
+        "native-notify",
+        "native-enum",
+        "all-registered-opcodes",
+        "empty-frame-and-readonly-static",
+        "damage-machine-artifact",
+        "damage-object-text-byte",
+        "unknown-independent-decoder",
+        "isolated-determinism-and-cli"
+      ]
+    },
+    {
+      "id": 21,
+      "criterion": "Independent validator",
+      "status": "Accepted",
+      "cases": [
+        "damage-wrong-register",
+        "damage-interference",
+        "damage-operand-size",
+        "damage-unknown-opcode",
+        "damage-unsupported-isa",
+        "damage-stack-alignment",
+        "damage-stack-slot",
+        "damage-bad-call",
+        "damage-bad-ret",
+        "damage-missing-overflow-check",
+        "damage-missing-external-effect",
+        "damage-dependent-order",
+        "damage-branch-target",
+        "damage-origin",
+        "damage-oir-hash",
+        "damage-snapshot",
+        "damage-result-codec",
+        "damage-coherent-wrong-immediate",
+        "damage-removed-memory-dependency",
+        "damage-removed-error-dependency",
+        "damage-removed-effect-dependency",
+        "damage-machine-block-roles",
+        "unknown-independent-decoder",
+        "independent-validator-and-immutable-handoff",
+        "unknown-source",
+        "unknown-pin",
+        "unknown-budget"
+      ]
+    },
+    {
+      "id": 22,
+      "criterion": "MIR corruption rejected",
+      "status": "Accepted",
+      "cases": [
+        "damage-wrong-register",
+        "damage-interference",
+        "damage-operand-size",
+        "damage-unknown-opcode",
+        "damage-unsupported-isa",
+        "damage-stack-alignment",
+        "damage-stack-slot",
+        "damage-bad-call",
+        "damage-bad-ret",
+        "damage-missing-overflow-check",
+        "damage-missing-external-effect",
+        "damage-dependent-order",
+        "damage-branch-target",
+        "damage-origin",
+        "damage-oir-hash",
+        "damage-snapshot",
+        "damage-result-codec",
+        "damage-coherent-wrong-immediate",
+        "damage-removed-memory-dependency",
+        "damage-removed-error-dependency",
+        "damage-removed-effect-dependency",
+        "damage-machine-block-roles",
+        "damage-machine-artifact",
+        "damage-object-text-byte"
+      ]
+    },
+    {
+      "id": 23,
+      "criterion": "Preserved observations",
+      "status": "Accepted",
+      "cases": [
+        "native-pressure",
+        "native-arguments",
+        "native-swap",
+        "native-records",
+        "native-indexed",
+        "native-history",
+        "native-borrowed",
+        "native-imported",
+        "native-arithmetic",
+        "native-port",
+        "native-notify",
+        "native-enum",
+        "all-U8-first-failure",
+        "U32-oracle-and-unsigned-comparisons",
+        "empty-frame-and-readonly-static",
+        "damage-dependent-order",
+        "damage-coherent-wrong-immediate",
+        "independent-validator-and-immutable-handoff"
+      ]
+    },
+    {
+      "id": 24,
+      "criterion": "New general programs",
+      "status": "Accepted",
+      "cases": [
+        "new-pressure",
+        "new-arguments",
+        "new-swap",
+        "new-records",
+        "new-indexed",
+        "new-history",
+        "new-borrowed",
+        "new-imported",
+        "new-arithmetic",
+        "new-port",
+        "new-notify",
+        "new-enum"
+      ]
+    },
+    {
+      "id": 25,
+      "criterion": "Positive acceptance",
+      "status": "Accepted",
+      "cases": [
+        "sealed-baselines",
+        "new-pressure",
+        "native-pressure",
+        "new-arguments",
+        "native-arguments",
+        "new-swap",
+        "native-swap",
+        "new-records",
+        "native-records",
+        "new-indexed",
+        "native-indexed",
+        "new-history",
+        "native-history",
+        "new-borrowed",
+        "native-borrowed",
+        "new-imported",
+        "native-imported",
+        "new-arithmetic",
+        "native-arithmetic",
+        "new-port",
+        "native-port",
+        "new-notify",
+        "native-notify",
+        "new-enum",
+        "native-enum",
+        "all-registered-opcodes",
+        "all-U8-first-failure",
+        "U32-oracle-and-unsigned-comparisons",
+        "empty-frame-and-readonly-static",
+        "allocation-witness",
+        "register-reuse",
+        "MIR-schema",
+        "independent-validator-and-immutable-handoff",
+        "isolated-determinism-and-cli",
+        "growth-and-register-pressure"
+      ]
+    },
+    {
+      "id": 26,
+      "criterion": "Negative acceptance",
+      "status": "Accepted",
+      "cases": [
+        "damage-wrong-register",
+        "damage-interference",
+        "damage-operand-size",
+        "damage-unknown-opcode",
+        "damage-unsupported-isa",
+        "damage-stack-alignment",
+        "damage-stack-slot",
+        "damage-bad-call",
+        "damage-bad-ret",
+        "damage-missing-overflow-check",
+        "damage-missing-external-effect",
+        "damage-dependent-order",
+        "damage-branch-target",
+        "damage-origin",
+        "damage-oir-hash",
+        "damage-snapshot",
+        "damage-result-codec",
+        "damage-coherent-wrong-immediate",
+        "damage-removed-memory-dependency",
+        "damage-removed-error-dependency",
+        "damage-removed-effect-dependency",
+        "damage-machine-block-roles",
+        "damage-machine-artifact",
+        "damage-object-text-byte",
+        "unknown-independent-decoder",
+        "unknown-source",
+        "unknown-pin",
+        "unknown-budget"
+      ]
+    },
+    {
+      "id": 27,
+      "criterion": "Preserved W0–W3",
+      "status": "Accepted",
+      "cases": [
+        "sealed-baselines"
+      ]
+    },
+    {
+      "id": 28,
+      "criterion": "W5 handoff",
+      "status": "Accepted",
+      "cases": [
+        "new-pressure",
+        "new-arguments",
+        "new-swap",
+        "new-records",
+        "new-indexed",
+        "new-history",
+        "new-borrowed",
+        "new-imported",
+        "new-arithmetic",
+        "new-port",
+        "new-notify",
+        "new-enum",
+        "MIR-schema",
+        "independent-validator-and-immutable-handoff",
+        "unknown-source",
+        "unknown-pin",
+        "unknown-budget",
+        "isolated-determinism-and-cli"
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "case": "sealed-baselines",
+      "kind": "positive",
+      "criteria": [
+        25,
+        27
+      ],
+      "evidence": {
+        "W0": "038c22fcf16d3d2b4e3bb29b6d963d071a28775019beb2e344370fec4aaf3686",
+        "w1": {
+          "__init__.py": "29882e3ec90b1f7b69120452feeb36ad347a9024973a2bf4b0ab4646c46d1a29",
+          "accept.py": "e5d2f92638506af0237589c7af56318c591114b2002d0116ca29b75dce9d2ccb",
+          "aura.py": "7b6f21c0a626ba81169919e45e99cc8003efc1698167882c336d7e080d9d6f8b",
+          "frontend.py": "786eda3edbf34f11c4a3d6e25a69aee2b53e30f41119736ca56603940923058e",
+          "input.py": "aa92b96ba23ccdb7399fdb56fcc5991e291173723922f8aee9317f265c95fac2",
+          "references.py": "4932ae8febd406cec281460da76972de151b07ff8a1fdc9642a5475bdf9acdc6",
+          "resolve.py": "6be7b02f8d7d7194ad647bebadfb94cafe381940798801028d54bff615a06943",
+          "testdata.py": "bc8d7a9b90427b9780234d2c451366c000c38bcf5820dea1d6fe27b56228cf38",
+          "wire.py": "2b945db49db3deb325db29294763ab7d652273f3c107108215fad8ca6914a116"
+        },
+        "w2": {
+          "w2/__init__.py": "4660d07fd4149540b6ee7fdbd295fbd8531a07a454809d75e958573a48fa5bc5",
+          "w2/artifact.py": "6e77b32c354bb491ad0d426a0d2a23ccd9c9041db2ad093b53297517215742f0",
+          "w2/aura.py": "fd2aacdf9531f852582c2466f447ac1f15e6744b13d8cfba0d7e0d419ca86dca",
+          "w2/certificates.py": "29b9fbca402a92b54998f01214b20f9da4ae3409721998c168ebf2fa6a1bd37a",
+          "w2/effects.py": "0fbcf50d1806966ddd037058ac0698b6933f5adeb442674e387107ca15c07ab1",
+          "w2/flow.py": "cf458b58c3152810546dc36ec460b7377217c1186b47e43e337a52848b1b0a72",
+          "w2/memory.py": "73b3a7959c67eb1cadf4a27e7c60bb3f5753655828279a0131170bc52b092882",
+          "w2/numeric.py": "0f835cef72bd5512458c40756b83ec0daba4590c25739b03e8aa13206c1f287d",
+          "w2/semantic.py": "b082ff4c956bea99780250f111289c12d5a49e3142e3b5f4fc3444202ff95dfe",
+          "w2/tests/accept.py": "29bcd22237628027255455e881ed402ce723b7b7a055ad795ee1d541f99846c7",
+          "w2/tests/assertions.py": "fc4d383ba849209f0a3e67776e24761423bbe19e17ef32bce091369bc2ac9d63",
+          "w2/tests/extended.py": "1ef1d78563f376d0c195ffcbafc9964749b0992d6a6af9fb97c524c74eb06dfa",
+          "w2/tests/programs.py": "975bdc48908c13d3b0ca6fbbc87e69e62cdb8757ae52ac8fff48c56c3346c1d9",
+          "w2/typing_core.py": "f32e200d76ea228b891afd85660942f5f82b0df256e21bf66752f83dd47ee45b",
+          "w2/validator.py": "f4de110da9c3843bf2c52612c746b188e060947d67c8c95a794c6b71c5b5ede5"
+        },
+        "w3": {
+          "w3/__init__.py": "995a0f8464fbaf0b892916400c802642f49f650b3d2c3769c21783570be035af",
+          "w3/api.py": "bbbbc099a363ec123f58aefbe0b0463e2bdce7ef71bb2e3d1b3e9fca0458f5e6",
+          "w3/aura.py": "78839467350826347a36b70d2b90d97ff2667456369024962ea6e6d4d9e61c02",
+          "w3/calls.py": "c081182890abcc722b7c4db33c3440d5eb9ba261440616547c861b48d75af82f",
+          "w3/dependencies.py": "0c523309511485a0d4f234551c8a089cb167f20ec2428536a9ea3de7620d8d0e",
+          "w3/graph.py": "f71ff4d835735b279930ed5a748b8fa81b8da7b7a5eb0725d384e634a3191022",
+          "w3/lowering.py": "6365e586c0bb571f28fc0aa95709d55a0b32528274c60068194d233c8b0586dc",
+          "w3/oir-1.schema.json": "97050d2c6f11e3caefa9f3fc4cfe73180aeeb73997bf8f62f3cff1c9321522d1",
+          "w3/source.py": "b3070c251d6d15e3cff1d88519f05b82e77b3ec04d654bacfd56df8f22933eb4",
+          "w3/ssa_check.py": "1382bf29626060db3847a52d589d2dfa34fc72c929df0c3eb2cfe824317f333f",
+          "w3/tests/accept.py": "b4097508059430601df59f0aea10b76e21b07c5c80d89fb4c23c48a1f013d020",
+          "w3/tests/cfg_property.py": "fe0eb5c3ac13101b0b97d8a54bcb8f42637c18988535ba136f8078b04ebf5d43",
+          "w3/tests/checks.py": "6ba98bae8e0dda991aae1ac9d4f07cb143ee6d90bafada969015d3036f9d6aed",
+          "w3/tests/dependency_boundaries.py": "150e4f8d19595a5bf85f61667e785360ae5f173f0a003d617e21a70ea7ef0cfd",
+          "w3/tests/handoff.py": "a753e46f3ba73fd9f3e09584e66b1297a39420994cd242bc2e4f342b82ddf67e",
+          "w3/tests/observations.py": "ba9a39c24a2bbdb15b3118cc8bf4dde90e79a0e1b803241a84db46c3132a82ec",
+          "w3/tests/programs.py": "2f91b91ac1ef1d349d90d114f6353f5b8ece014be5096692bafa344b125ffdee",
+          "w3/validation.py": "fef9e061a4264409a81a113c811e9b8cc24aa3cec07aaa9b33ca56c5f6356933",
+          "w3/wire.py": "c02e665c12ff8644e3bc4ee18f6f1f64ac2076fb92a8201a1c0475f4822bca1b"
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "new-pressure",
+      "kind": "positive",
+      "criteria": [
+        1,
+        2,
+        3,
+        12,
+        17,
+        24,
+        25,
+        28
+      ],
+      "evidence": {
+        "revision": "sha256:3729446e2129ffcbeb76d7eb2181a8d531949318a48c2ac496a2bd2b1525f88a",
+        "root": "sha256:14832fb761c376c84c937d0ebfb729f3751c10d2e1bcfd394b1068cbec82dadc",
+        "oirHash": "sha256:f2a7e62f3b628cf0d76adf10f72d5932d9cf5841acbcbdc618909138b99a930d",
+        "mirHash": "sha256:efb93162a510caf1b4aff4d3c1d58f5a042398d572ba8be2eafe1cda3d533321",
+        "functions": 2,
+        "machineBlocks": 6,
+        "instructions": 109,
+        "MIRBytes": 125123,
+        "asmBytes": 4278
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "native-pressure",
+      "kind": "positive",
+      "criteria": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        19,
+        20,
+        23,
+        25
+      ],
+      "evidence": {
+        "arguments": [
+          211,
+          204,
+          197,
+          190,
+          183,
+          176,
+          169,
+          162,
+          155,
+          148,
+          141
+        ],
+        "valuesAfterCall": [
+          211,
+          204,
+          197,
+          190,
+          183,
+          176,
+          169,
+          162,
+          155,
+          148,
+          141,
+          211
+        ]
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "new-arguments",
+      "kind": "positive",
+      "criteria": [
+        1,
+        2,
+        3,
+        12,
+        17,
+        24,
+        25,
+        28
+      ],
+      "evidence": {
+        "revision": "sha256:1f6b88ef6d677a861fb606951905a6ed0fd02de1e1d944581861a31064bbe22e",
+        "root": "sha256:9004135bb651a493115518b618fdef9aade34c6ee45a03f9a5b25aebd15081be",
+        "oirHash": "sha256:7a876927b6b21b84494ee3f2ce2fc297516df78ff587db0ee14df05c17dabc43",
+        "mirHash": "sha256:f5b2b47dd9e8e05efe29ce164e5c26d1c9f88c6b2efec0adb937de2d2966f845",
+        "functions": 4,
+        "machineBlocks": 12,
+        "instructions": 132,
+        "MIRBytes": 139817,
+        "asmBytes": 5747
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "native-arguments",
+      "kind": "positive",
+      "criteria": [
+        7,
+        9,
+        10,
+        11,
+        19,
+        20,
+        23,
+        25
+      ],
+      "evidence": {
+        "externalC": 4276992664,
+        "regOrStack": {
+          "1": 2147487744,
+          "6": 2147487749,
+          "9": 2147487752
+        },
+        "calleePreserved": [
+          "rbp",
+          "rbx",
+          "r12",
+          "r13",
+          "r14",
+          "r15"
+        ],
+        "rspRestored": true
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "new-swap",
+      "kind": "positive",
+      "criteria": [
+        1,
+        2,
+        3,
+        12,
+        17,
+        24,
+        25,
+        28
+      ],
+      "evidence": {
+        "revision": "sha256:99fd5f2e4c7538b7a21b9b14aff8bbc65aa7a9a5ea21b57cb23939092caac5a9",
+        "root": "sha256:37eceabfcdaac9c8a087f0f91f692abaa06e90d67a4b2f5beb0f04f774a2aaff",
+        "oirHash": "sha256:128145625ff7ff05d3b49a6e0c75c1c781d96afd344e6863f8d0dea933492598",
+        "mirHash": "sha256:3f7845656f6412d23065b5611a2c668e395be9ff758e92300f8edaf730a5b8c7",
+        "functions": 1,
+        "machineBlocks": 10,
+        "instructions": 67,
+        "MIRBytes": 71770,
+        "asmBytes": 3008
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "native-swap",
+      "kind": "positive",
+      "criteria": [
+        9,
+        12,
+        19,
+        20,
+        23,
+        25
+      ],
+      "evidence": {
+        "inputs": [
+          [
+            4294967040,
+            17,
+            0
+          ],
+          [
+            4294967040,
+            17,
+            1
+          ]
+        ],
+        "observed": [
+          4294967040,
+          17
+        ]
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "new-records",
+      "kind": "positive",
+      "criteria": [
+        1,
+        2,
+        3,
+        12,
+        17,
+        24,
+        25,
+        28
+      ],
+      "evidence": {
+        "revision": "sha256:eb2d090a39570b3134bce5bbc143ea1c07ee9cd7be527e3c814d080bda5bc975",
+        "root": "sha256:21b38d663af049a8cd85480d2962b8a4dc43d4274638072814caabc696f84f16",
+        "oirHash": "sha256:1702a48465bce8bcbbab942c2198ffd6848f51a145ed3e0d5c8c315c019db5a1",
+        "mirHash": "sha256:f08f4eb9f07543800d642b9268c691a165d9cfb8e42bc7e05099c5737766a30d",
+        "functions": 3,
+        "machineBlocks": 9,
+        "instructions": 78,
+        "MIRBytes": 85670,
+        "asmBytes": 3498
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "native-records",
+      "kind": "positive",
+      "criteria": [
+        9,
+        10,
+        11,
+        19,
+        20,
+        23,
+        25
+      ],
+      "evidence": {
+        "size": 12,
+        "massOffset": 4,
+        "mass": 3405695742
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "new-indexed",
+      "kind": "positive",
+      "criteria": [
+        1,
+        2,
+        3,
+        12,
+        17,
+        24,
+        25,
+        28
+      ],
+      "evidence": {
+        "revision": "sha256:b883523c64070de0bd40dfddcf13b20985f6b43044aead0bb9620a64ef607b37",
+        "root": "sha256:2461788a0527e7115c40b5bdabf153f3508423f1169a4c4dddda61d53683f003",
+        "oirHash": "sha256:97db149d2124ff249b076635b27cf118e496ee0bf23037a6dd279a3cf193054a",
+        "mirHash": "sha256:369bfebfac222483a2c44ebaf765a713389bdf4e452810b702396b87564e9844",
+        "functions": 1,
+        "machineBlocks": 12,
+        "instructions": 55,
+        "MIRBytes": 64796,
+        "asmBytes": 3035
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "native-indexed",
+      "kind": "positive",
+      "criteria": [
+        13,
+        15,
+        19,
+        20,
+        23,
+        25
+      ],
+      "evidence": [
+        {
+          "index": 0,
+          "result": 4294901765,
+          "memory": [
+            4294901765,
+            3,
+            10,
+            59
+          ]
+        },
+        {
+          "index": 3,
+          "result": 4294901765,
+          "memory": [
+            8,
+            3,
+            10,
+            4294901765
+          ]
+        },
+        {
+          "index": 4,
+          "result": 4294967295,
+          "memory": [
+            8,
+            3,
+            10,
+            59
+          ]
+        },
+        {
+          "index": 4294967295,
+          "result": 4294967295,
+          "memory": [
+            8,
+            3,
+            10,
+            59
+          ]
+        }
+      ],
+      "status": "Accepted"
+    },
+    {
+      "case": "new-history",
+      "kind": "positive",
+      "criteria": [
+        1,
+        2,
+        3,
+        12,
+        17,
+        24,
+        25,
+        28
+      ],
+      "evidence": {
+        "revision": "sha256:c3a4eee977af5521b164be3690dad2141c9fe83de76da60ebbdfc260a82b47e6",
+        "root": "sha256:81a7b2addf9d1405f1477acec933194d8270aa508c99baa76db8ca8d3c557faa",
+        "oirHash": "sha256:720b9ecdb31bf374d0099c6563c1b3691085331e4df1aad78ccb827165ca140c",
+        "mirHash": "sha256:df6b9df9277e4206247cd46e2150c2728e148f35e0f1247a65e88197b8c52f79",
+        "functions": 1,
+        "machineBlocks": 3,
+        "instructions": 34,
+        "MIRBytes": 41982,
+        "asmBytes": 1557
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "native-history",
+      "kind": "positive",
+      "criteria": [
+        13,
+        19,
+        20,
+        23,
+        25
+      ],
+      "evidence": [
+        {
+          "before": 4294967295,
+          "after": 1,
+          "result": 0,
+          "oirEvents": [
+            [
+              "read",
+              "cell",
+              4294967295
+            ],
+            [
+              "write",
+              "cell",
+              1
+            ],
+            [
+              "read",
+              "cell",
+              1
+            ]
+          ]
+        },
+        {
+          "before": 1,
+          "after": 4294967295,
+          "result": 1,
+          "oirEvents": [
+            [
+              "read",
+              "cell",
+              1
+            ],
+            [
+              "write",
+              "cell",
+              4294967295
+            ],
+            [
+              "read",
+              "cell",
+              4294967295
+            ]
+          ]
+        },
+        {
+          "before": 6,
+          "after": 6,
+          "result": 0,
+          "oirEvents": [
+            [
+              "read",
+              "cell",
+              6
+            ],
+            [
+              "write",
+              "cell",
+              6
+            ],
+            [
+              "read",
+              "cell",
+              6
+            ]
+          ]
+        }
+      ],
+      "status": "Accepted"
+    },
+    {
+      "case": "new-borrowed",
+      "kind": "positive",
+      "criteria": [
+        1,
+        2,
+        3,
+        12,
+        17,
+        24,
+        25,
+        28
+      ],
+      "evidence": {
+        "revision": "sha256:15173e198b43931abf529e72df15f79354cd6754f1b3d3a234b1467287ea630c",
+        "root": "sha256:8fba615eb2ca04c2bf96687edf3eaaf651c971c78cb150fcfe7c559f4bf0b2a2",
+        "oirHash": "sha256:d7e3060a30d8f8ffb1087ba15e5e044fd5cb98ddb20a5523b8db7dd49b9854e1",
+        "mirHash": "sha256:b0f4519617ef79d4836d3708196a26af12f8ee6f264688b7fdd41f8dab882f95",
+        "functions": 2,
+        "machineBlocks": 6,
+        "instructions": 43,
+        "MIRBytes": 55380,
+        "asmBytes": 2290
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "native-borrowed",
+      "kind": "positive",
+      "criteria": [
+        11,
+        13,
+        19,
+        20,
+        23,
+        25
+      ],
+      "evidence": {
+        "inputs": [
+          [
+            0
+          ],
+          [
+            4275878552
+          ]
+        ],
+        "observed": [
+          0,
+          4275878552
+        ]
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "new-imported",
+      "kind": "positive",
+      "criteria": [
+        1,
+        2,
+        3,
+        12,
+        17,
+        24,
+        25,
+        28
+      ],
+      "evidence": {
+        "revision": "sha256:948f862346df982857e237c13fede1e2045ec15c97f122ee9a7fc3287f7112c6",
+        "root": "sha256:bfec162cc2e2d0957c3711d03aaff691f1bd5b35d692494d3c2b31c566c29c97",
+        "oirHash": "sha256:80e4bbff43f5d807efb1595f351eab4158720105835b5de3b0fb8fa901c20504",
+        "mirHash": "sha256:7baa2de34505da6cc27e74b18d2244265c32c9790e94491c5973666558fca602",
+        "functions": 2,
+        "machineBlocks": 10,
+        "instructions": 43,
+        "MIRBytes": 50929,
+        "asmBytes": 2482
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "native-imported",
+      "kind": "positive",
+      "criteria": [
+        10,
+        11,
+        12,
+        19,
+        20,
+        23,
+        25
+      ],
+      "evidence": {
+        "inputs": [
+          [
+            0
+          ],
+          [
+            2147483657
+          ],
+          [
+            2147483658
+          ],
+          [
+            4294967295
+          ]
+        ],
+        "observed": [
+          178,
+          178,
+          247,
+          247
+        ]
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "new-arithmetic",
+      "kind": "positive",
+      "criteria": [
+        1,
+        2,
+        3,
+        12,
+        17,
+        24,
+        25,
+        28
+      ],
+      "evidence": {
+        "revision": "sha256:600b0295c7bb40984478a078baf7773d2b78e01bb3b5fe35032ff28a9d07b5b0",
+        "root": "sha256:ac08e1df1704c0fe1cf513d12bd04c7041b6fcb1a8b5c36fcfd15ca923336d93",
+        "oirHash": "sha256:fb3ed741ae2975f643bbbb0d1e9f65c71358c93bd90c58cb44dc1b0cbdac2add",
+        "mirHash": "sha256:117a0e111b462227a861f3d4548e71e3d7c425440745ebef5a670e1d14987646",
+        "functions": 1,
+        "machineBlocks": 19,
+        "instructions": 83,
+        "MIRBytes": 92211,
+        "asmBytes": 4238
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "native-arithmetic",
+      "kind": "positive",
+      "criteria": [
+        4,
+        5,
+        15,
+        16,
+        19,
+        20,
+        23,
+        25
+      ],
+      "evidence": [
+        {
+          "n": 0,
+          "observed": "0200000000000000"
+        },
+        {
+          "n": 1,
+          "observed": "0000000002000000"
+        },
+        {
+          "n": 50,
+          "observed": "00000000f7000000"
+        },
+        {
+          "n": 51,
+          "observed": "00000000fc000000"
+        },
+        {
+          "n": 52,
+          "observed": "0100000000000000"
+        },
+        {
+          "n": 255,
+          "observed": "0100000000000000"
+        }
+      ],
+      "status": "Accepted"
+    },
+    {
+      "case": "new-port",
+      "kind": "positive",
+      "criteria": [
+        1,
+        2,
+        3,
+        12,
+        17,
+        24,
+        25,
+        28
+      ],
+      "evidence": {
+        "revision": "sha256:0885453dee4a7f79a7dc01ff1821a88fdd9370e86ec23355b4f100fb225f12ae",
+        "root": "sha256:654565382f4685437a86fbc2b316449be89cd340e523354f832eec75a6bb89fb",
+        "oirHash": "sha256:272c53e10309f4765d9e2a28b101df85ae0ea8572ddf767d6e13f35e42a7c8ba",
+        "mirHash": "sha256:1c00613dd765c9db81d9e8d3a1d66fbffbaea916bba4c4df5751e04ede996b2d",
+        "functions": 1,
+        "machineBlocks": 8,
+        "instructions": 38,
+        "MIRBytes": 43471,
+        "asmBytes": 2097
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "native-port",
+      "kind": "positive",
+      "criteria": [
+        14,
+        16,
+        19,
+        20,
+        23,
+        25
+      ],
+      "evidence": {
+        "requestBytes": 8192,
+        "success": "0000000000200000",
+        "short": "0500000000000000",
+        "prefixLength": 4096,
+        "error": "0600000000000000"
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "new-notify",
+      "kind": "positive",
+      "criteria": [
+        1,
+        2,
+        3,
+        12,
+        17,
+        24,
+        25,
+        28
+      ],
+      "evidence": {
+        "revision": "sha256:6afe845a6b7d4ff5b790d4a5acde84df0d05a962e7c55ad6ab195cd0a57c97ba",
+        "root": "sha256:7f3efbee5de66618d9beaeb98d8a2144fcb005e80bd74302c6758bdc8e241a6d",
+        "oirHash": "sha256:7d8da5c27c3fbf56deef9619795de275431c7367930d3ae8b898a9cf2ace7507",
+        "mirHash": "sha256:118efea352b2f6442d5b3b0e8dc6ffa685cea47d425445c8b58db1cad9fc2636",
+        "functions": 1,
+        "machineBlocks": 9,
+        "instructions": 45,
+        "MIRBytes": 54331,
+        "asmBytes": 2525
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "native-notify",
+      "kind": "positive",
+      "criteria": [
+        14,
+        19,
+        20,
+        23,
+        25
+      ],
+      "evidence": {
+        "return": 39,
+        "requests": [
+          [
+            87,
+            0
+          ],
+          [
+            52,
+            0
+          ]
+        ],
+        "hardStop": 74
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "new-enum",
+      "kind": "positive",
+      "criteria": [
+        1,
+        2,
+        3,
+        12,
+        17,
+        24,
+        25,
+        28
+      ],
+      "evidence": {
+        "revision": "sha256:e74e8d7f2d7fe16f9748d40a5df5fe71fefe4bef49b34d58cfe0df8b02f5bc23",
+        "root": "sha256:ace65687d9747a91c8ecddfca3d4c6ab6f23f896de7abba40443805e2f040d10",
+        "oirHash": "sha256:7ad71c98ffa048b0bcfa171391bc5926581d34b89cc6b3dc54615fa7e0effe23",
+        "mirHash": "sha256:d2534b6def60de91c919e4aaf1c8d2ac76cb72cb644294a7ff462f16849fdb2c",
+        "functions": 1,
+        "machineBlocks": 9,
+        "instructions": 42,
+        "MIRBytes": 45893,
+        "asmBytes": 2082
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "native-enum",
+      "kind": "positive",
+      "criteria": [
+        12,
+        19,
+        20,
+        23,
+        25
+      ],
+      "evidence": {
+        "inputs": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        "observed": [
+          2147483648,
+          17,
+          4294967295
+        ]
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "all-registered-opcodes",
+      "kind": "positive",
+      "criteria": [
+        3,
+        12,
+        19,
+        20,
+        25
+      ],
+      "evidence": {
+        "opIDs": [
+          "array.make",
+          "array.read",
+          "array.write",
+          "borrow.end",
+          "borrow.read",
+          "borrow.write",
+          "br",
+          "call",
+          "condbr",
+          "copy",
+          "enum.make",
+          "enum.match",
+          "matchResult",
+          "move",
+          "port.emit034",
+          "port.write",
+          "record.field",
+          "record.make",
+          "ref.load",
+          "ref.store",
+          "result.err",
+          "result.ok",
+          "result.propagate",
+          "return",
+          "return.unit",
+          "stack.place",
+          "static.place",
+          "u32.add.checked",
+          "u32.convert.exact",
+          "u32.eq",
+          "u32.ge",
+          "u32.gt",
+          "u32.le",
+          "u32.lt",
+          "u32.mul.checked",
+          "u32.ne",
+          "u32.sub.checked",
+          "u8.add.checked",
+          "u8.eq",
+          "u8.ge",
+          "u8.gt",
+          "u8.le",
+          "u8.lt",
+          "u8.mul.checked",
+          "u8.ne",
+          "u8.sub.checked",
+          "u8.widen"
+        ],
+        "machineOpIDs": [
+          "X64.001",
+          "X64.002",
+          "X64.003",
+          "X64.004",
+          "X64.005",
+          "X64.006",
+          "X64.007",
+          "X64.008",
+          "X64.009",
+          "X64.010",
+          "X64.014",
+          "X64.016",
+          "X64.017",
+          "X64.018",
+          "X64.019",
+          "X64.020",
+          "X64.021",
+          "X64.022",
+          "X64.023",
+          "X64.024",
+          "X64.026",
+          "X64.028",
+          "X64.030",
+          "X64.031",
+          "X64.032",
+          "X64.033",
+          "X64.034"
+        ],
+        "decodedET_REL": 10
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "all-U8-first-failure",
+      "kind": "positive",
+      "criteria": [
+        4,
+        5,
+        6,
+        15,
+        16,
+        23,
+        25
+      ],
+      "evidence": {
+        "count": 256,
+        "observations": [
+          {
+            "n": 0,
+            "raw": "0200000000000000",
+            "expected": {
+              "err": "Underflow",
+              "at": "sub"
+            }
+          },
+          {
+            "n": 1,
+            "raw": "0000000001000000",
+            "expected": {
+              "ok": 1
+            }
+          },
+          {
+            "n": 2,
+            "raw": "0000000003000000",
+            "expected": {
+              "ok": 3
+            }
+          },
+          {
+            "n": 3,
+            "raw": "0000000005000000",
+            "expected": {
+              "ok": 5
+            }
+          },
+          {
+            "n": 4,
+            "raw": "0000000007000000",
+            "expected": {
+              "ok": 7
+            }
+          },
+          {
+            "n": 5,
+            "raw": "0000000009000000",
+            "expected": {
+              "ok": 9
+            }
+          },
+          {
+            "n": 6,
+            "raw": "000000000b000000",
+            "expected": {
+              "ok": 11
+            }
+          },
+          {
+            "n": 7,
+            "raw": "000000000d000000",
+            "expected": {
+              "ok": 13
+            }
+          },
+          {
+            "n": 8,
+            "raw": "000000000f000000",
+            "expected": {
+              "ok": 15
+            }
+          },
+          {
+            "n": 9,
+            "raw": "0000000011000000",
+            "expected": {
+              "ok": 17
+            }
+          },
+          {
+            "n": 10,
+            "raw": "0000000013000000",
+            "expected": {
+              "ok": 19
+            }
+          },
+          {
+            "n": 11,
+            "raw": "0000000015000000",
+            "expected": {
+              "ok": 21
+            }
+          },
+          {
+            "n": 12,
+            "raw": "0000000017000000",
+            "expected": {
+              "ok": 23
+            }
+          },
+          {
+            "n": 13,
+            "raw": "0000000019000000",
+            "expected": {
+              "ok": 25
+            }
+          },
+          {
+            "n": 14,
+            "raw": "000000001b000000",
+            "expected": {
+              "ok": 27
+            }
+          },
+          {
+            "n": 15,
+            "raw": "000000001d000000",
+            "expected": {
+              "ok": 29
+            }
+          },
+          {
+            "n": 16,
+            "raw": "000000001f000000",
+            "expected": {
+              "ok": 31
+            }
+          },
+          {
+            "n": 17,
+            "raw": "0000000021000000",
+            "expected": {
+              "ok": 33
+            }
+          },
+          {
+            "n": 18,
+            "raw": "0000000023000000",
+            "expected": {
+              "ok": 35
+            }
+          },
+          {
+            "n": 19,
+            "raw": "0000000025000000",
+            "expected": {
+              "ok": 37
+            }
+          },
+          {
+            "n": 20,
+            "raw": "0000000027000000",
+            "expected": {
+              "ok": 39
+            }
+          },
+          {
+            "n": 21,
+            "raw": "0000000029000000",
+            "expected": {
+              "ok": 41
+            }
+          },
+          {
+            "n": 22,
+            "raw": "000000002b000000",
+            "expected": {
+              "ok": 43
+            }
+          },
+          {
+            "n": 23,
+            "raw": "000000002d000000",
+            "expected": {
+              "ok": 45
+            }
+          },
+          {
+            "n": 24,
+            "raw": "000000002f000000",
+            "expected": {
+              "ok": 47
+            }
+          },
+          {
+            "n": 25,
+            "raw": "0000000031000000",
+            "expected": {
+              "ok": 49
+            }
+          },
+          {
+            "n": 26,
+            "raw": "0000000033000000",
+            "expected": {
+              "ok": 51
+            }
+          },
+          {
+            "n": 27,
+            "raw": "0000000035000000",
+            "expected": {
+              "ok": 53
+            }
+          },
+          {
+            "n": 28,
+            "raw": "0000000037000000",
+            "expected": {
+              "ok": 55
+            }
+          },
+          {
+            "n": 29,
+            "raw": "0000000039000000",
+            "expected": {
+              "ok": 57
+            }
+          },
+          {
+            "n": 30,
+            "raw": "000000003b000000",
+            "expected": {
+              "ok": 59
+            }
+          },
+          {
+            "n": 31,
+            "raw": "000000003d000000",
+            "expected": {
+              "ok": 61
+            }
+          },
+          {
+            "n": 32,
+            "raw": "000000003f000000",
+            "expected": {
+              "ok": 63
+            }
+          },
+          {
+            "n": 33,
+            "raw": "0000000041000000",
+            "expected": {
+              "ok": 65
+            }
+          },
+          {
+            "n": 34,
+            "raw": "0000000043000000",
+            "expected": {
+              "ok": 67
+            }
+          },
+          {
+            "n": 35,
+            "raw": "0000000045000000",
+            "expected": {
+              "ok": 69
+            }
+          },
+          {
+            "n": 36,
+            "raw": "0000000047000000",
+            "expected": {
+              "ok": 71
+            }
+          },
+          {
+            "n": 37,
+            "raw": "0000000049000000",
+            "expected": {
+              "ok": 73
+            }
+          },
+          {
+            "n": 38,
+            "raw": "000000004b000000",
+            "expected": {
+              "ok": 75
+            }
+          },
+          {
+            "n": 39,
+            "raw": "000000004d000000",
+            "expected": {
+              "ok": 77
+            }
+          },
+          {
+            "n": 40,
+            "raw": "000000004f000000",
+            "expected": {
+              "ok": 79
+            }
+          },
+          {
+            "n": 41,
+            "raw": "0000000051000000",
+            "expected": {
+              "ok": 81
+            }
+          },
+          {
+            "n": 42,
+            "raw": "0000000053000000",
+            "expected": {
+              "ok": 83
+            }
+          },
+          {
+            "n": 43,
+            "raw": "0000000055000000",
+            "expected": {
+              "ok": 85
+            }
+          },
+          {
+            "n": 44,
+            "raw": "0000000057000000",
+            "expected": {
+              "ok": 87
+            }
+          },
+          {
+            "n": 45,
+            "raw": "0000000059000000",
+            "expected": {
+              "ok": 89
+            }
+          },
+          {
+            "n": 46,
+            "raw": "000000005b000000",
+            "expected": {
+              "ok": 91
+            }
+          },
+          {
+            "n": 47,
+            "raw": "000000005d000000",
+            "expected": {
+              "ok": 93
+            }
+          },
+          {
+            "n": 48,
+            "raw": "000000005f000000",
+            "expected": {
+              "ok": 95
+            }
+          },
+          {
+            "n": 49,
+            "raw": "0000000061000000",
+            "expected": {
+              "ok": 97
+            }
+          },
+          {
+            "n": 50,
+            "raw": "0000000063000000",
+            "expected": {
+              "ok": 99
+            }
+          },
+          {
+            "n": 51,
+            "raw": "0000000065000000",
+            "expected": {
+              "ok": 101
+            }
+          },
+          {
+            "n": 52,
+            "raw": "0000000067000000",
+            "expected": {
+              "ok": 103
+            }
+          },
+          {
+            "n": 53,
+            "raw": "0000000069000000",
+            "expected": {
+              "ok": 105
+            }
+          },
+          {
+            "n": 54,
+            "raw": "000000006b000000",
+            "expected": {
+              "ok": 107
+            }
+          },
+          {
+            "n": 55,
+            "raw": "000000006d000000",
+            "expected": {
+              "ok": 109
+            }
+          },
+          {
+            "n": 56,
+            "raw": "000000006f000000",
+            "expected": {
+              "ok": 111
+            }
+          },
+          {
+            "n": 57,
+            "raw": "0000000071000000",
+            "expected": {
+              "ok": 113
+            }
+          },
+          {
+            "n": 58,
+            "raw": "0000000073000000",
+            "expected": {
+              "ok": 115
+            }
+          },
+          {
+            "n": 59,
+            "raw": "0000000075000000",
+            "expected": {
+              "ok": 117
+            }
+          },
+          {
+            "n": 60,
+            "raw": "0000000077000000",
+            "expected": {
+              "ok": 119
+            }
+          },
+          {
+            "n": 61,
+            "raw": "0000000079000000",
+            "expected": {
+              "ok": 121
+            }
+          },
+          {
+            "n": 62,
+            "raw": "000000007b000000",
+            "expected": {
+              "ok": 123
+            }
+          },
+          {
+            "n": 63,
+            "raw": "000000007d000000",
+            "expected": {
+              "ok": 125
+            }
+          },
+          {
+            "n": 64,
+            "raw": "000000007f000000",
+            "expected": {
+              "ok": 127
+            }
+          },
+          {
+            "n": 65,
+            "raw": "0000000081000000",
+            "expected": {
+              "ok": 129
+            }
+          },
+          {
+            "n": 66,
+            "raw": "0000000083000000",
+            "expected": {
+              "ok": 131
+            }
+          },
+          {
+            "n": 67,
+            "raw": "0000000085000000",
+            "expected": {
+              "ok": 133
+            }
+          },
+          {
+            "n": 68,
+            "raw": "0000000087000000",
+            "expected": {
+              "ok": 135
+            }
+          },
+          {
+            "n": 69,
+            "raw": "0000000089000000",
+            "expected": {
+              "ok": 137
+            }
+          },
+          {
+            "n": 70,
+            "raw": "000000008b000000",
+            "expected": {
+              "ok": 139
+            }
+          },
+          {
+            "n": 71,
+            "raw": "000000008d000000",
+            "expected": {
+              "ok": 141
+            }
+          },
+          {
+            "n": 72,
+            "raw": "000000008f000000",
+            "expected": {
+              "ok": 143
+            }
+          },
+          {
+            "n": 73,
+            "raw": "0000000091000000",
+            "expected": {
+              "ok": 145
+            }
+          },
+          {
+            "n": 74,
+            "raw": "0000000093000000",
+            "expected": {
+              "ok": 147
+            }
+          },
+          {
+            "n": 75,
+            "raw": "0000000095000000",
+            "expected": {
+              "ok": 149
+            }
+          },
+          {
+            "n": 76,
+            "raw": "0000000097000000",
+            "expected": {
+              "ok": 151
+            }
+          },
+          {
+            "n": 77,
+            "raw": "0000000099000000",
+            "expected": {
+              "ok": 153
+            }
+          },
+          {
+            "n": 78,
+            "raw": "000000009b000000",
+            "expected": {
+              "ok": 155
+            }
+          },
+          {
+            "n": 79,
+            "raw": "000000009d000000",
+            "expected": {
+              "ok": 157
+            }
+          },
+          {
+            "n": 80,
+            "raw": "000000009f000000",
+            "expected": {
+              "ok": 159
+            }
+          },
+          {
+            "n": 81,
+            "raw": "00000000a1000000",
+            "expected": {
+              "ok": 161
+            }
+          },
+          {
+            "n": 82,
+            "raw": "00000000a3000000",
+            "expected": {
+              "ok": 163
+            }
+          },
+          {
+            "n": 83,
+            "raw": "00000000a5000000",
+            "expected": {
+              "ok": 165
+            }
+          },
+          {
+            "n": 84,
+            "raw": "00000000a7000000",
+            "expected": {
+              "ok": 167
+            }
+          },
+          {
+            "n": 85,
+            "raw": "00000000a9000000",
+            "expected": {
+              "ok": 169
+            }
+          },
+          {
+            "n": 86,
+            "raw": "00000000ab000000",
+            "expected": {
+              "ok": 171
+            }
+          },
+          {
+            "n": 87,
+            "raw": "00000000ad000000",
+            "expected": {
+              "ok": 173
+            }
+          },
+          {
+            "n": 88,
+            "raw": "00000000af000000",
+            "expected": {
+              "ok": 175
+            }
+          },
+          {
+            "n": 89,
+            "raw": "00000000b1000000",
+            "expected": {
+              "ok": 177
+            }
+          },
+          {
+            "n": 90,
+            "raw": "00000000b3000000",
+            "expected": {
+              "ok": 179
+            }
+          },
+          {
+            "n": 91,
+            "raw": "00000000b5000000",
+            "expected": {
+              "ok": 181
+            }
+          },
+          {
+            "n": 92,
+            "raw": "00000000b7000000",
+            "expected": {
+              "ok": 183
+            }
+          },
+          {
+            "n": 93,
+            "raw": "00000000b9000000",
+            "expected": {
+              "ok": 185
+            }
+          },
+          {
+            "n": 94,
+            "raw": "00000000bb000000",
+            "expected": {
+              "ok": 187
+            }
+          },
+          {
+            "n": 95,
+            "raw": "00000000bd000000",
+            "expected": {
+              "ok": 189
+            }
+          },
+          {
+            "n": 96,
+            "raw": "00000000bf000000",
+            "expected": {
+              "ok": 191
+            }
+          },
+          {
+            "n": 97,
+            "raw": "00000000c1000000",
+            "expected": {
+              "ok": 193
+            }
+          },
+          {
+            "n": 98,
+            "raw": "00000000c3000000",
+            "expected": {
+              "ok": 195
+            }
+          },
+          {
+            "n": 99,
+            "raw": "00000000c5000000",
+            "expected": {
+              "ok": 197
+            }
+          },
+          {
+            "n": 100,
+            "raw": "00000000c7000000",
+            "expected": {
+              "ok": 199
+            }
+          },
+          {
+            "n": 101,
+            "raw": "00000000c9000000",
+            "expected": {
+              "ok": 201
+            }
+          },
+          {
+            "n": 102,
+            "raw": "00000000cb000000",
+            "expected": {
+              "ok": 203
+            }
+          },
+          {
+            "n": 103,
+            "raw": "00000000cd000000",
+            "expected": {
+              "ok": 205
+            }
+          },
+          {
+            "n": 104,
+            "raw": "00000000cf000000",
+            "expected": {
+              "ok": 207
+            }
+          },
+          {
+            "n": 105,
+            "raw": "00000000d1000000",
+            "expected": {
+              "ok": 209
+            }
+          },
+          {
+            "n": 106,
+            "raw": "00000000d3000000",
+            "expected": {
+              "ok": 211
+            }
+          },
+          {
+            "n": 107,
+            "raw": "00000000d5000000",
+            "expected": {
+              "ok": 213
+            }
+          },
+          {
+            "n": 108,
+            "raw": "00000000d7000000",
+            "expected": {
+              "ok": 215
+            }
+          },
+          {
+            "n": 109,
+            "raw": "00000000d9000000",
+            "expected": {
+              "ok": 217
+            }
+          },
+          {
+            "n": 110,
+            "raw": "00000000db000000",
+            "expected": {
+              "ok": 219
+            }
+          },
+          {
+            "n": 111,
+            "raw": "00000000dd000000",
+            "expected": {
+              "ok": 221
+            }
+          },
+          {
+            "n": 112,
+            "raw": "00000000df000000",
+            "expected": {
+              "ok": 223
+            }
+          },
+          {
+            "n": 113,
+            "raw": "00000000e1000000",
+            "expected": {
+              "ok": 225
+            }
+          },
+          {
+            "n": 114,
+            "raw": "00000000e3000000",
+            "expected": {
+              "ok": 227
+            }
+          },
+          {
+            "n": 115,
+            "raw": "00000000e5000000",
+            "expected": {
+              "ok": 229
+            }
+          },
+          {
+            "n": 116,
+            "raw": "00000000e7000000",
+            "expected": {
+              "ok": 231
+            }
+          },
+          {
+            "n": 117,
+            "raw": "00000000e9000000",
+            "expected": {
+              "ok": 233
+            }
+          },
+          {
+            "n": 118,
+            "raw": "00000000eb000000",
+            "expected": {
+              "ok": 235
+            }
+          },
+          {
+            "n": 119,
+            "raw": "00000000ed000000",
+            "expected": {
+              "ok": 237
+            }
+          },
+          {
+            "n": 120,
+            "raw": "00000000ef000000",
+            "expected": {
+              "ok": 239
+            }
+          },
+          {
+            "n": 121,
+            "raw": "00000000f1000000",
+            "expected": {
+              "ok": 241
+            }
+          },
+          {
+            "n": 122,
+            "raw": "00000000f3000000",
+            "expected": {
+              "ok": 243
+            }
+          },
+          {
+            "n": 123,
+            "raw": "00000000f5000000",
+            "expected": {
+              "ok": 245
+            }
+          },
+          {
+            "n": 124,
+            "raw": "00000000f7000000",
+            "expected": {
+              "ok": 247
+            }
+          },
+          {
+            "n": 125,
+            "raw": "00000000f9000000",
+            "expected": {
+              "ok": 249
+            }
+          },
+          {
+            "n": 126,
+            "raw": "00000000fb000000",
+            "expected": {
+              "ok": 251
+            }
+          },
+          {
+            "n": 127,
+            "raw": "00000000fd000000",
+            "expected": {
+              "ok": 253
+            }
+          },
+          {
+            "n": 128,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 129,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 130,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 131,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 132,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 133,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 134,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 135,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 136,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 137,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 138,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 139,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 140,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 141,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 142,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 143,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 144,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 145,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 146,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 147,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 148,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 149,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 150,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 151,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 152,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 153,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 154,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 155,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 156,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 157,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 158,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 159,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 160,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 161,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 162,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 163,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 164,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 165,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 166,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 167,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 168,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 169,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 170,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 171,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 172,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 173,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 174,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 175,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 176,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 177,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 178,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 179,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 180,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 181,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 182,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 183,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 184,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 185,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 186,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 187,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 188,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 189,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 190,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 191,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 192,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 193,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 194,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 195,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 196,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 197,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 198,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 199,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 200,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 201,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 202,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 203,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 204,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 205,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 206,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 207,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 208,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 209,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 210,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 211,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 212,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 213,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 214,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 215,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 216,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 217,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 218,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 219,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 220,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 221,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 222,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 223,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 224,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 225,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 226,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 227,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 228,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 229,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 230,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 231,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 232,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 233,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 234,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 235,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 236,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 237,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 238,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 239,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 240,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 241,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 242,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 243,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 244,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 245,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 246,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 247,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 248,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 249,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 250,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 251,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 252,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 253,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 254,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          },
+          {
+            "n": 255,
+            "raw": "0100000000000000",
+            "expected": {
+              "err": "Overflow",
+              "at": "mul"
+            }
+          }
+        ]
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "U32-oracle-and-unsigned-comparisons",
+      "kind": "positive",
+      "criteria": [
+        4,
+        6,
+        16,
+        23,
+        25
+      ],
+      "evidence": {
+        "vectors": [
+          {
+            "op": "u32.add.checked",
+            "args": [
+              0,
+              0
+            ],
+            "expected": {
+              "ok": 0
+            },
+            "observed": "0000000000000000"
+          },
+          {
+            "op": "u32.add.checked",
+            "args": [
+              0,
+              1
+            ],
+            "expected": {
+              "ok": 1
+            },
+            "observed": "0000000001000000"
+          },
+          {
+            "op": "u32.add.checked",
+            "args": [
+              4294967295,
+              0
+            ],
+            "expected": {
+              "ok": 4294967295
+            },
+            "observed": "00000000ffffffff"
+          },
+          {
+            "op": "u32.add.checked",
+            "args": [
+              4294967295,
+              1
+            ],
+            "expected": {
+              "err": "Overflow"
+            },
+            "observed": "0100000000000000"
+          },
+          {
+            "op": "u32.mul.checked",
+            "args": [
+              65535,
+              65537
+            ],
+            "expected": {
+              "ok": 4294967295
+            },
+            "observed": "00000000ffffffff"
+          },
+          {
+            "op": "u32.mul.checked",
+            "args": [
+              65536,
+              65536
+            ],
+            "expected": {
+              "err": "Overflow"
+            },
+            "observed": "0100000000000000"
+          },
+          {
+            "op": "u32.sub.checked",
+            "args": [
+              0,
+              1
+            ],
+            "expected": {
+              "err": "Underflow"
+            },
+            "observed": "0200000000000000"
+          },
+          {
+            "op": "u32.sub.checked",
+            "args": [
+              4294967295,
+              4294967295
+            ],
+            "expected": {
+              "ok": 0
+            },
+            "observed": "0000000000000000"
+          },
+          {
+            "op": "u32.convert.exact",
+            "args": [
+              0
+            ],
+            "expected": {
+              "ok": 0
+            },
+            "observed": "0000000000000000"
+          },
+          {
+            "op": "u32.convert.exact",
+            "args": [
+              255
+            ],
+            "expected": {
+              "ok": 255
+            },
+            "observed": "00000000ff000000"
+          },
+          {
+            "op": "u32.convert.exact",
+            "args": [
+              256
+            ],
+            "expected": {
+              "err": "OutOfRange"
+            },
+            "observed": "0300000000000000"
+          },
+          {
+            "op": "u32.convert.exact",
+            "args": [
+              4294967295
+            ],
+            "expected": {
+              "err": "OutOfRange"
+            },
+            "observed": "0300000000000000"
+          },
+          {
+            "op": "u8.widen",
+            "args": [
+              255
+            ],
+            "expected": 255,
+            "observed": 255
+          }
+        ],
+        "unsignedComparisons": 48,
+        "u8Eax": [
+          255,
+          256,
+          256
+        ],
+        "exhaustiveU8BinaryCalls": 196608,
+        "registeredCodecs": {
+          "U8.Overflow": [
+            0,
+            255,
+            256
+          ],
+          "U8.Underflow": [
+            "00000000d7000000",
+            "0200000000000000"
+          ],
+          "U8.OutOfRange": [
+            "00000000d7000000",
+            "0300000000000000"
+          ],
+          "U8.Overflow.Underflow": [
+            "00000000d7000000",
+            "0100000000000000",
+            "0200000000000000"
+          ],
+          "U32.Overflow": [
+            "00000000221100ff",
+            "0100000000000000"
+          ],
+          "U32.Underflow": [
+            "00000000221100ff",
+            "0200000000000000"
+          ],
+          "U32.Overflow.Underflow": [
+            "00000000221100ff",
+            "0100000000000000",
+            "0200000000000000"
+          ],
+          "U32.Bounds": [
+            "00000000221100ff",
+            "0400000000000000"
+          ],
+          "Unit.Bounds": [
+            "0000000000000000",
+            "0400000000000000"
+          ],
+          "U32.ShortWrite.WriteFailure": [
+            "00000000221100ff",
+            "0500000000000000",
+            "0600000000000000"
+          ]
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "empty-frame-and-readonly-static",
+      "kind": "positive",
+      "criteria": [
+        9,
+        10,
+        11,
+        13,
+        19,
+        20,
+        23,
+        25
+      ],
+      "evidence": {
+        "oirHash": "sha256:010918e999c2fb7a4f69335249d11dec580d30aeb8dd4e5bd0ed236b63e89593",
+        "mirHash": "sha256:03106ecf1e22327ef41b4b11a0032c48589ec1576d2e8c5d96532d41579f0514",
+        "frameBytes": 0,
+        "staticBytes": "3ac806f1",
+        "dataRelocation": {
+          "addend": -4,
+          "kind": "data-pcrel32",
+          "node": ".Laura_f_656d7074794672616d65416e64537461746963_617070_72756e_1.1",
+          "symbol": "aura_d_656d7074794672616d65416e64537461746963_617070_776f7264"
+        },
+        "callCount": 2,
+        "observedNativeU32": 4043753530
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "allocation-witness",
+      "kind": "positive",
+      "criteria": [
+        7,
+        8,
+        9,
+        11,
+        25
+      ],
+      "evidence": {
+        "registerHomes": {
+          "p:a0": "rbx",
+          "p:a1": "r13",
+          "p:a10": "r12",
+          "p:a2": "r15",
+          "p:a9": "r14",
+          "v:late": "r12",
+          "v:wide0": "rbx",
+          "v:wide1": "r13",
+          "v:wide2": "r15",
+          "v:wide9": "r14"
+        },
+        "acrossCalls": {
+          "op:late": [
+            "v:wide0",
+            "v:wide1",
+            "v:wide10",
+            "v:wide2",
+            "v:wide3",
+            "v:wide4",
+            "v:wide5",
+            "v:wide6",
+            "v:wide7",
+            "v:wide8",
+            "v:wide9"
+          ]
+        },
+        "spillSlots": {
+          "v:wide10": "home:v:wide10",
+          "v:wide3": "home:v:wide3",
+          "v:wide4": "home:v:wide4",
+          "v:wide5": "home:v:wide5",
+          "v:wide6": "home:v:wide6",
+          "v:wide7": "home:v:wide7",
+          "v:wide8": "home:v:wide8"
+        },
+        "savedAt": [
+          [
+            "v:wide10",
+            ".Laura_f_6c6976654163726f737343616c6c3131_617070_72756e_1.21"
+          ],
+          [
+            "v:wide3",
+            ".Laura_f_6c6976654163726f737343616c6c3131_617070_72756e_1.7"
+          ],
+          [
+            "v:wide4",
+            ".Laura_f_6c6976654163726f737343616c6c3131_617070_72756e_1.9"
+          ],
+          [
+            "v:wide5",
+            ".Laura_f_6c6976654163726f737343616c6c3131_617070_72756e_1.11"
+          ],
+          [
+            "v:wide6",
+            ".Laura_f_6c6976654163726f737343616c6c3131_617070_72756e_1.13"
+          ],
+          [
+            "v:wide7",
+            ".Laura_f_6c6976654163726f737343616c6c3131_617070_72756e_1.15"
+          ],
+          [
+            "v:wide8",
+            ".Laura_f_6c6976654163726f737343616c6c3131_617070_72756e_1.17"
+          ]
+        ],
+        "reloadedAt": [
+          [
+            "v:wide10",
+            ".Laura_f_6c6976654163726f737343616c6c3131_617070_72756e_1.46"
+          ],
+          [
+            "v:wide3",
+            ".Laura_f_6c6976654163726f737343616c6c3131_617070_72756e_1.32"
+          ],
+          [
+            "v:wide4",
+            ".Laura_f_6c6976654163726f737343616c6c3131_617070_72756e_1.34"
+          ],
+          [
+            "v:wide5",
+            ".Laura_f_6c6976654163726f737343616c6c3131_617070_72756e_1.36"
+          ],
+          [
+            "v:wide6",
+            ".Laura_f_6c6976654163726f737343616c6c3131_617070_72756e_1.38"
+          ],
+          [
+            "v:wide7",
+            ".Laura_f_6c6976654163726f737343616c6c3131_617070_72756e_1.40"
+          ],
+          [
+            "v:wide8",
+            ".Laura_f_6c6976654163726f737343616c6c3131_617070_72756e_1.42"
+          ]
+        ],
+        "nonvolatileSaves": {
+          "r12": "save:r12",
+          "r13": "save:r13",
+          "r14": "save:r14",
+          "r15": "save:r15",
+          "rbx": "save:rbx"
+        },
+        "frameBytes": 160,
+        "outgoingBytes": 0
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "register-reuse",
+      "kind": "positive",
+      "criteria": [
+        7,
+        8,
+        25
+      ],
+      "evidence": [
+        {
+          "function": [
+            "checkedRecipe",
+            "app",
+            "run"
+          ],
+          "register": "rbx",
+          "values": [
+            "arg:done:usable",
+            "arg:offset:scaled"
+          ]
+        }
+      ],
+      "status": "Accepted"
+    },
+    {
+      "case": "damage-wrong-register",
+      "kind": "negative",
+      "criteria": [
+        7,
+        21,
+        22,
+        26
+      ],
+      "evidence": {
+        "code": "InvalidTransfer",
+        "rule": "physical value, memory width, address and destination",
+        "field": "/operations/op:write",
+        "mirHash": "sha256:305c44b2744ae046d543465f3ec3e6b23dc6c0fb7727f0a1e9b34a13ee038452"
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "damage-interference",
+      "kind": "negative",
+      "criteria": [
+        7,
+        21,
+        22,
+        26
+      ],
+      "evidence": {
+        "code": "InvalidAllocation",
+        "rule": "interfering values cannot occupy the same physical register",
+        "field": "/functions/liveAcrossCall11/app/run/plan/values/p:a0",
+        "mirHash": "sha256:b5c7bfd6dd2d99fd0913249ad6712dce7b6453b6f2fb7d9730d65a7560988d40"
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "damage-operand-size",
+      "kind": "negative",
+      "criteria": [
+        3,
+        21,
+        22,
+        26
+      ],
+      "evidence": {
+        "code": "InvalidMachineOp",
+        "rule": "registered machine semantics: widths",
+        "field": ".Laura_f_6f6273657276654d75746174696f6e_617070_72756e_0.0/widths",
+        "mirHash": "sha256:e841809bba6053ca5f5a6e3760ec206d484da09f669759ff502847dd5a2c57af"
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "damage-unknown-opcode",
+      "kind": "negative",
+      "criteria": [
+        3,
+        21,
+        22,
+        26
+      ],
+      "evidence": {
+        "code": "InvalidMachineOp",
+        "rule": "registered machine semantics: opID",
+        "field": ".Laura_f_6f6273657276654d75746174696f6e_617070_72756e_0.0/opID",
+        "mirHash": "sha256:db0bc79239c7ff5acc3cf8bee111cf81be432c4c2bb971741b94952182b9bb82"
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "damage-unsupported-isa",
+      "kind": "negative",
+      "criteria": [
+        3,
+        21,
+        22,
+        26
+      ],
+      "evidence": {
+        "code": "UnsupportedISA",
+        "rule": "instruction outside x86-64 Core0",
+        "field": null,
+        "mirHash": "sha256:870404014422ca13a7b1c18ba45b2363267eca873ecca49e95a45084df0b53e3"
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "damage-stack-alignment",
+      "kind": "negative",
+      "criteria": [
+        9,
+        10,
+        21,
+        22,
+        26
+      ],
+      "evidence": {
+        "code": "InvalidFrame",
+        "rule": "16-byte aligned frame in target bounds",
+        "field": "/functions/registerAndStack/app/run/plan/frameBytes",
+        "mirHash": "sha256:d9b841021afd8be2c40751ed9ed048183873c74187c207f06a34276a3d918a71"
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "damage-stack-slot",
+      "kind": "negative",
+      "criteria": [
+        8,
+        9,
+        21,
+        22,
+        26
+      ],
+      "evidence": {
+        "code": "InvalidStackSlot",
+        "rule": "positive aligned private slot above outgoing area",
+        "field": "/functions/liveAcrossCall11/app/run/plan/slots/home:p:a3",
+        "mirHash": "sha256:4fc9c7e8cf7b2fc1486d5fc1dcd00cb2389c849600e49994d5a16e04f1473fdc"
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "damage-bad-call",
+      "kind": "negative",
+      "criteria": [
+        11,
+        21,
+        22,
+        26
+      ],
+      "evidence": {
+        "code": "InvalidCall",
+        "rule": "call names resolved qualified symbol",
+        "field": "/functions/registerAndStack/app/run/blocks/op:permute",
+        "mirHash": "sha256:efd45a9349b3658f5e7baacc2705b00ebf146e0a8d106717566f1bd1fe6b8b5d"
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "damage-bad-ret",
+      "kind": "negative",
+      "criteria": [
+        11,
+        21,
+        22,
+        26
+      ],
+      "evidence": {
+        "code": "InvalidTransition",
+        "rule": "registered machine terminator required",
+        "field": ".Laura_f_7265676973746572416e64537461636b_617070_72756e_2",
+        "mirHash": "sha256:e460ac62baa5da19238b14b20c07bbb8691c29e1a07be68ea1f93fe55357adec"
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "damage-missing-overflow-check",
+      "kind": "negative",
+      "criteria": [
+        5,
+        15,
+        21,
+        22,
+        26
+      ],
+      "evidence": {
+        "code": "NumericLowering",
+        "rule": "instruction does not establish the OIR contract at group index 3",
+        "field": "/functions/checkedRecipe/app/run/nodes/op:scale",
+        "mirHash": "sha256:afbf139cb56003ee68a47e37d69f5e54b064e743e114f2be7ffe3a588688f090"
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "damage-missing-external-effect",
+      "kind": "negative",
+      "criteria": [
+        14,
+        21,
+        22,
+        26
+      ],
+      "evidence": {
+        "code": "InvalidExternalEffect",
+        "rule": "instruction does not establish the OIR contract at group index 6",
+        "field": "/functions/separateNotifications/app/run/nodes/op:emit0",
+        "mirHash": "sha256:acef7033dda731507d46056f0d0cf2a1d5955c94e8357532af46ba9e09e05680"
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "damage-dependent-order",
+      "kind": "negative",
+      "criteria": [
+        13,
+        21,
+        22,
+        23,
+        26
+      ],
+      "evidence": {
+        "code": "InvalidObservationOrder",
+        "rule": "machine instruction belongs to current OIR operation",
+        "field": ".Laura_f_6f6273657276654d75746174696f6e_617070_72756e_1.3",
+        "mirHash": "sha256:76b2433f9f40564554fbfe00a62d753a5620655fe2f96f1a2e46e6d98459b9a1"
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "damage-branch-target",
+      "kind": "negative",
+      "criteria": [
+        12,
+        21,
+        22,
+        26
+      ],
+      "evidence": {
+        "code": "InvalidTransition",
+        "rule": "successors from encoded transfer directions",
+        "field": ".Laura_f_7377617041744261636b65646765_617070_72756e_0",
+        "mirHash": "sha256:d161763a23db6e9ddfc25e08d1ba8adb0ceb70df70b42da61a8a887a4b8ed575"
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "damage-origin",
+      "kind": "negative",
+      "criteria": [
+        17,
+        21,
+        22,
+        26
+      ],
+      "evidence": {
+        "code": "InvalidOrigin",
+        "rule": "qualified origin at machine instruction",
+        "field": ".Laura_f_6f6273657276654d75746174696f6e_617070_72756e_1.0",
+        "mirHash": "sha256:558f013983d882fd0bda9a965d5503bbd239a8c86937b08a7ee4ab07e86791fd"
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "damage-oir-hash",
+      "kind": "negative",
+      "criteria": [
+        2,
+        21,
+        22,
+        26
+      ],
+      "evidence": {
+        "code": "SnapshotMismatch",
+        "rule": "exact operational identity and profile",
+        "field": "/oirHash",
+        "mirHash": "sha256:5fa3a9fea2b1ec5bb378c8327a2298b6950988bb4bd3d9b6f182bc9723788f97"
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "damage-snapshot",
+      "kind": "negative",
+      "criteria": [
+        2,
+        21,
+        22,
+        26
+      ],
+      "evidence": {
+        "code": "SnapshotMismatch",
+        "rule": "exact operational identity and profile",
+        "field": "/root",
+        "mirHash": "sha256:672064e1b52730dc4478391e27649ea9fe314e56bd41db6cf49ef7d0788a76b7"
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "damage-result-codec",
+      "kind": "negative",
+      "criteria": [
+        16,
+        21,
+        22,
+        26
+      ],
+      "evidence": {
+        "code": "InvalidResultCodec",
+        "rule": "frozen W0 Result register/out8 codes, widths and alignment",
+        "field": "/codecs",
+        "mirHash": "sha256:2331f8b029c2efb17fc62e90b8e0b1b8bfc118cd9bb8db59c9591029973930c6"
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "damage-coherent-wrong-immediate",
+      "kind": "negative",
+      "criteria": [
+        21,
+        22,
+        23,
+        26
+      ],
+      "evidence": {
+        "code": "InvalidReturn",
+        "rule": "zero-extended scalar in RAX",
+        "field": "/functions/classifier/app/run/blocks/op:b",
+        "mirHash": "sha256:29f1f7003ffd4b683e4b209cec9a5a634ba26ee8e5d82f112cad36d6e088c79a"
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "damage-removed-memory-dependency",
+      "kind": "negative",
+      "criteria": [
+        13,
+        21,
+        22,
+        26
+      ],
+      "evidence": {
+        "code": "DependencyMismatch",
+        "rule": "machine obligation retains typed OIR effects/rights/order",
+        "field": "/functions/observeMutation/app/run/op:after",
+        "mirHash": "sha256:0d107b2d3bf976fa0e67295899f370759145a659b655036ebe78b11c8dd8af39"
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "damage-removed-error-dependency",
+      "kind": "negative",
+      "criteria": [
+        15,
+        21,
+        22,
+        26
+      ],
+      "evidence": {
+        "code": "DependencyMismatch",
+        "rule": "machine obligation retains typed OIR effects/rights/order",
+        "field": "/functions/checkedRecipe/app/run/op:m",
+        "mirHash": "sha256:d4932d67b8f649c897b75145975a5d9c3e19eea91996e88669b48d87a9a560e9"
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "damage-removed-effect-dependency",
+      "kind": "negative",
+      "criteria": [
+        14,
+        21,
+        22,
+        26
+      ],
+      "evidence": {
+        "code": "DependencyMismatch",
+        "rule": "machine obligation retains typed OIR effects/rights/order",
+        "field": "/functions/separateNotifications/app/run/op:emit0",
+        "mirHash": "sha256:9d002c6778b8478e2f9c6759bda782a65d642841a627bd0eb95a38a1c44c8cfc"
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "damage-machine-block-roles",
+      "kind": "negative",
+      "criteria": [
+        12,
+        17,
+        21,
+        22,
+        26
+      ],
+      "evidence": [
+        {
+          "fault": "duplicate-edge",
+          "mirHash": "sha256:cff39d803374f31c85700d235407deb2b244a7f1bce11f83c14522685e5d2ddf",
+          "code": "InvalidTransition",
+          "rule": "one machine edge block per OIR arm"
+        },
+        {
+          "fault": "duplicate-source",
+          "mirHash": "sha256:8e407d8b1ed02a27d67dd247ca206de5b2470bdd8c2b812f8758ccc8604e707e",
+          "code": "InvalidTransition",
+          "rule": "one machine entry per OIR block"
+        },
+        {
+          "fault": "frame-claims-edge",
+          "mirHash": "sha256:fe385e887766306a9fb7f2a17086b7460eb1b48887e4c350cb18efff8816c572",
+          "code": "InvalidTransition",
+          "rule": "only edge blocks carry an OIR arm identity"
+        },
+        {
+          "fault": "source-claims-edge",
+          "mirHash": "sha256:c1bb5a1629afb8f946ed8379a4fa38b773540beeab361d08dabd9db5ec3cb08d",
+          "code": "InvalidTransition",
+          "rule": "only edge blocks carry an OIR arm identity"
+        }
+      ],
+      "status": "Accepted"
+    },
+    {
+      "case": "damage-machine-artifact",
+      "kind": "negative",
+      "criteria": [
+        19,
+        20,
+        22,
+        26
+      ],
+      "evidence": {
+        "diagnostic": {
+          "version": 1,
+          "stage": "validation",
+          "revision": null,
+          "module": null,
+          "definition": null,
+          "node": null,
+          "field": "/assembly",
+          "route": [],
+          "code": "ArtifactMismatch",
+          "rule": "assembly differs from selected MIR",
+          "expected": null,
+          "actual": null
+        },
+        "original": "6ff6b07f2c13134a3e6d8c4a0f6c546b9465f48a0c78742a8425516807d4e4d6",
+        "damaged": "21f3771ad60fe64ee86dd8bc6352cd05b268b4ec738bc7e05eba6a6101c2de9d"
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "damage-object-text-byte",
+      "kind": "negative",
+      "criteria": [
+        19,
+        20,
+        22,
+        26
+      ],
+      "evidence": {
+        "selectedOffset": 64,
+        "old": 85,
+        "new": 84,
+        "validObject": "701e82f0d60293194625e04ff57f9d42ac98f3330cd93402d29fbd0d9ab3f3e0",
+        "diagnostic": {
+          "version": 1,
+          "stage": "validation",
+          "revision": null,
+          "module": null,
+          "definition": null,
+          "node": null,
+          "field": "/object",
+          "route": [],
+          "code": "ArtifactMismatch",
+          "rule": "object differs from independently assembled MIR",
+          "expected": null,
+          "actual": null
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "unknown-independent-decoder",
+      "kind": "negative",
+      "criteria": [
+        20,
+        21,
+        26
+      ],
+      "evidence": {
+        "version": 1,
+        "stage": "validation",
+        "revision": null,
+        "module": null,
+        "definition": null,
+        "node": null,
+        "field": "/decoder",
+        "route": [],
+        "code": "InvalidEvidence",
+        "rule": "independent LLVM x86 decoder missing",
+        "expected": null,
+        "actual": null
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "MIR-schema",
+      "kind": "positive",
+      "criteria": [
+        1,
+        25,
+        28
+      ],
+      "evidence": {
+        "id": "urn:aura:mir:1",
+        "schemaSHA256": "82637be1665c93014e12638f8f79893983bb5b665a2be3b7d2fe8eabb2700cb7"
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "independent-validator-and-immutable-handoff",
+      "kind": "positive",
+      "criteria": [
+        17,
+        21,
+        23,
+        25,
+        28
+      ],
+      "evidence": {
+        "status": "Accepted",
+        "MIRHash": "sha256:df6b9df9277e4206247cd46e2150c2728e148f35e0f1247a65e88197b8c52f79"
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "unknown-source",
+      "kind": "negative",
+      "criteria": [
+        2,
+        21,
+        26,
+        28
+      ],
+      "evidence": {
+        "version": 1,
+        "stage": "validation",
+        "revision": null,
+        "module": null,
+        "definition": null,
+        "node": null,
+        "field": "/oirHash",
+        "route": [],
+        "code": "InvalidEvidence",
+        "rule": "source-relative machine admission requires previously accepted OIR",
+        "expected": null,
+        "actual": null
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "unknown-pin",
+      "kind": "negative",
+      "criteria": [
+        2,
+        21,
+        26,
+        28
+      ],
+      "evidence": {
+        "version": 1,
+        "stage": "validation",
+        "revision": null,
+        "module": null,
+        "definition": null,
+        "node": null,
+        "field": "/oirHash",
+        "route": [],
+        "code": "InvalidEvidence",
+        "rule": "source-relative machine admission requires previously accepted OIR",
+        "expected": null,
+        "actual": null
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "unknown-budget",
+      "kind": "negative",
+      "criteria": [
+        2,
+        21,
+        26,
+        28
+      ],
+      "evidence": {
+        "version": 1,
+        "stage": "validation",
+        "revision": null,
+        "module": null,
+        "definition": null,
+        "node": null,
+        "field": "/functions",
+        "route": [],
+        "code": "ResourceLimit",
+        "rule": "total operational graph budget",
+        "expected": 1,
+        "actual": 21
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "isolated-determinism-and-cli",
+      "kind": "positive",
+      "criteria": [
+        18,
+        19,
+        20,
+        25,
+        28
+      ],
+      "evidence": {
+        "PYTHONHASHSEED": [
+          5,
+          37,
+          587
+        ],
+        "differentPublisherOrder": true,
+        "minimumSignedRbpOffset": -8,
+        "MIRHash": "sha256:7baa2de34505da6cc27e74b18d2244265c32c9790e94491c5973666558fca602",
+        "assemblySHA256": "84996b8b92b4b928873d86d719af4fac88856b09c5c87f1015abf3bbcdf41f49",
+        "operations": [
+          "inspect",
+          "validate",
+          "verify",
+          "validate"
+        ]
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "growth-and-register-pressure",
+      "kind": "positive",
+      "criteria": [
+        7,
+        8,
+        18,
+        19,
+        25
+      ],
+      "evidence": [
+        {
+          "family": "cfg",
+          "functions": 2,
+          "blocks": 14,
+          "instructions": 24,
+          "inputAndFirstBuildMs": 89.154,
+          "MIRWithValidationMs": 37.563,
+          "asmBytes": 1947,
+          "mirBytes": 33007,
+          "mirHash": "sha256:89f703f510980bc66ac447253657513bad8072123ca6c9d4d4f3d1aafd722323"
+        },
+        {
+          "family": "cfg",
+          "functions": 6,
+          "blocks": 90,
+          "instructions": 120,
+          "inputAndFirstBuildMs": 242.726,
+          "MIRWithValidationMs": 92.672,
+          "asmBytes": 9123,
+          "mirBytes": 155581,
+          "mirHash": "sha256:8b8e9adaf27da56408dbde0265b88df9dde09847d7ce316b150cebb1865f60c1"
+        },
+        {
+          "family": "cfg",
+          "functions": 12,
+          "blocks": 324,
+          "instructions": 384,
+          "inputAndFirstBuildMs": 706.527,
+          "MIRWithValidationMs": 245.384,
+          "asmBytes": 30109,
+          "mirBytes": 507631,
+          "mirHash": "sha256:8054cd9452651aac38ade003917f0757448433f9ee49f8f513f8a4d34ddf96bc"
+        },
+        {
+          "family": "live",
+          "liveInputs": 4,
+          "MIRWithValidationMs": 53.202,
+          "frameBytes": 80,
+          "values": 10,
+          "mirBytes": 75003,
+          "asmBytes": 2917
+        },
+        {
+          "family": "live",
+          "liveInputs": 11,
+          "MIRWithValidationMs": 75.554,
+          "frameBytes": 160,
+          "values": 24,
+          "mirBytes": 125123,
+          "asmBytes": 4278
+        },
+        {
+          "family": "live",
+          "liveInputs": 24,
+          "MIRWithValidationMs": 113.451,
+          "frameBytes": 304,
+          "values": 50,
+          "mirBytes": 225940,
+          "asmBytes": 6861
+        },
+        {
+          "family": "calls",
+          "calls": 6,
+          "mirBytes": 53675,
+          "asmBytes": 2285,
+          "MIRWithValidationMs": 47.592
+        },
+        {
+          "family": "calls",
+          "calls": 24,
+          "mirBytes": 120892,
+          "asmBytes": 3975,
+          "MIRWithValidationMs": 75.526
+        }
+      ],
+      "status": "Accepted"
+    }
+  ]
+}

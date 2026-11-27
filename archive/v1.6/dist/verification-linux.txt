@@ -1,0 +1,45 @@
+c5280af7894735557ec611b5027294028fe514593bfc9dbec5713663a38c90b0  bin/linux/aura
+24fe645d545c9d890c6a8d18563b0ce15ef5afc49b93528cd3ef8702a3ce6cb1  bin/windows/aura.exe
+AURA V1.6
+aura PROJECT verify MODEL | init MODEL | init-empty TEMPLATE | inspect REV | head
+aura PROJECT start RUN REV | state RUN | step RUN POSITION EVENT INPUTFILE
+aura PROJECT batch RUN EVENTSFILE [FIRST_POSITION] | replay RUN
+aura PROJECT session SID PROVIDER GOAL [OWNER_CONTRACT_FILE] | ai-serve SID
+aura --ai ENDPOINT REQUEST | --ai-batch ENDPOINT REQUEST ...
+aura PROJECT history SID | admit SID CANDIDATE_HASH NEW_REV
+PASS real author transcript reconstructed; counterexample, correction, comparison and immutable admission
+candidate=1c5d6de62253d240e15738ba3186ded03664a46ccc234d2ac07eb80c4b59a603 archive-sha256=9173a32dc864926294955c22d4b69af062bb57cab15f45790e414ec8d3cc0145
+PASS 255 fresh input pairs; independent gcd oracle {"gcdSum":1354,"nonzero":187}
+position=1 status=ok output={"gcdSum":1354,"nonzero":187} state-sha256=22751ab99394ebdbd23250e809f276bcdc67f24c3779f55653f9b7b70f8d26f6
+position=2 status=error error=iteration-limit state-sha256=22751ab99394ebdbd23250e809f276bcdc67f24c3779f55653f9b7b70f8d26f6
+position=3 status=error error=reject:negative state-sha256=22751ab99394ebdbd23250e809f276bcdc67f24c3779f55653f9b7b70f8d26f6
+position=4 status=ok output={"gcdSum":0,"nonzero":0} state-sha256=ac313006111f1881071f10e8df87463f956a09c6875cca6014677886a9148cb1
+match run=unseen revision=R1 steps=4 state-sha256=ac313006111f1881071f10e8df87463f956a09c6875cca6014677886a9148cb1
+-- The CXX compiler identification is GNU 15.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.5.5") found components: Crypto
+-- Found Python3: /usr/bin/python3 (found suitable version "3.14.4", minimum required is "3.9") found components: Interpreter
+-- Configuring done (6.4s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/sansa/.cache/aura-v16.CFXKB08k/pack-build
+Test project /home/sansa/.cache/aura-v16.CFXKB08k/pack-build
+    Start 1: engine
+    Start 2: operators
+1/6 Test #1: engine ...........................   Passed    0.01 sec
+    Start 3: validation
+2/6 Test #3: validation .......................   Passed    0.25 sec
+    Start 4: scenarios
+3/6 Test #2: operators ........................   Passed    0.47 sec
+    Start 5: development
+4/6 Test #5: development ......................   Passed    0.67 sec
+    Start 6: ai_replay
+5/6 Test #6: ai_replay ........................   Passed    0.48 sec
+6/6 Test #4: scenarios ........................   Passed    1.56 sec
+
+100% tests passed, 0 tests failed out of 6
+
+Total Test time (real) =   1.84 sec

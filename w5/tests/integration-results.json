@@ -1,0 +1,292 @@
+{
+  "baseline": {
+    "w0": "038c22fcf16d3d2b4e3bb29b6d963d071a28775019beb2e344370fec4aaf3686",
+    "w4": "75b329ac082421c916b3582cdde61ed9cf15a48c98d776f93a35569da7925ae4",
+    "sourceClosure": "sha256:7b733081d12b8fb7e1974fe4da53d6099a27872f2da04b370dbd231a100e9a3c"
+  },
+  "reproducibility": {
+    "tests": [
+      "clean directory",
+      "removed intermediates",
+      "three fresh compiler processes",
+      "two store publication orders",
+      "separate output directories",
+      "verified run via CLI",
+      "actual reversed ld arguments"
+    ],
+    "seeds": [
+      5,
+      37,
+      587
+    ],
+    "allThreeIdentical": {
+      "core0.ld": "sha256:3a4aeb29ccd58037fed623eef0494a121d806c1b5699be51f4f91f6de118d845",
+      "disassembly.txt": "sha256:6c9fc8e4c964801eda9dbc6581d648f8cca694b8eb17dab3dc76e04225005a03",
+      "elf-validation.json": "sha256:8c740cb790ddab477e938d56106965f8b394e7d3773509d51098d422a6f03780",
+      "link.map": "sha256:e2d18eb5fe614aebd19f9d5a67f472c401a0a1fedd628e1635249648ab4bd7f5",
+      "module.mir": "sha256:5bf31ed4934b65f2a66dfabaa501076a9849f1b189bc4be47f7a0764f73b3138",
+      "module.o": "sha256:6185010ffea32cd359799a42099c68835f73f9a496925cd7426ee1884de8eb8b",
+      "module.oir": "sha256:ff5eff5e7046bd11236a6a6a8b4053d8b7332429f2d587eb8048bd4f46974b28",
+      "module.s": "sha256:849c18fb23c6dc7a9a39c21fb2dae0c952196de1b00662bc5bd8ac77de21d758",
+      "module.sir": "sha256:deb0c20301cc71ad531f0cf849892409300a6963c30912662780d3bf8a57f2da",
+      "readelf.txt": "sha256:2bc0c5f8357d67315ef423dd2929cf795113bc1ea4febd72b602435adbf38838",
+      "sources.json": "sha256:d632607f1fd2220c694c244ae992b1d28c28f396dbd4092b3744ee41670ddab5",
+      "start.o": "sha256:b0b88df6ba3d7277baaeaacf74d832a1b1498557c0cd49d9846433744da996c7",
+      "start.s": "sha256:739dc8f3d90ae3c30cc934efc4541192c8704eb52447c4b8c4ebeca273c98b06",
+      "unit0000.o": "sha256:e5d0ea35be922d343a49f8dc810e141ed3a0142c647e77dd4abdf4c5dd6d017f",
+      "unit0000.s": "sha256:90c3c3a53cad5eb49db39a5f644a21128e840ac26ff094bf5c5d03b96f062bd7",
+      "unit0001.o": "sha256:175811d90ac072f1fd3dce0530f80cf1d8ce37a9a7119b32d3d778c48bc232c7",
+      "unit0001.s": "sha256:dd516e960c450ae53d3232901a9f73e50af38e0f629f3605711c7fc24efdceaf",
+      "ELF": "sha256:66b577962cb9d3cc8ccd3df56796786c5fb4f2dc272fc30b15d269bd268f0625",
+      "manifest": "sha256:a46515f3c42f9ada1ccb5e1dfbd24a6d90488a14ef20a1ffd68d113f856d4ccd"
+    },
+    "buildID": "sha256:5d146b02277322c3203fca386af542f3ae194b560ebb4f59f1cc145a7811cc3d",
+    "verified": {
+      "status": "Accepted",
+      "buildID": "sha256:5d146b02277322c3203fca386af542f3ae194b560ebb4f59f1cc145a7811cc3d",
+      "revision": "sha256:509fed46689955443cabc8e4bb5db0dc1e4ed7663a7eaa28137545961e81938b",
+      "artifactHash": "sha256:66b577962cb9d3cc8ccd3df56796786c5fb4f2dc272fc30b15d269bd268f0625",
+      "recompiled": true,
+      "linkedBytes": 450
+    },
+    "reversedLd": {
+      "order": [
+        "unit0001.o",
+        "unit0000.o",
+        "start.o"
+      ],
+      "normalOrder": [
+        "start.o",
+        "unit0000.o",
+        "unit0001.o"
+      ],
+      "sameByFile": {
+        "core0.ld": true,
+        "disassembly.txt": false,
+        "elf-validation.json": false,
+        "link.map": false,
+        "module.mir": true,
+        "module.o": true,
+        "module.oir": true,
+        "module.s": true,
+        "module.sir": true,
+        "readelf.txt": false,
+        "sources.json": true,
+        "start.o": false,
+        "start.s": false,
+        "unit0000.o": true,
+        "unit0000.s": true,
+        "unit0001.o": true,
+        "unit0001.s": true,
+        "ELF": false,
+        "manifest": false
+      },
+      "exitCode": 109,
+      "stdoutHex": "",
+      "stderrHex": ""
+    }
+  },
+  "damage": {
+    "cases": [
+      {
+        "id": 1,
+        "case": "magic",
+        "expected": "ELFMagic",
+        "diagnostic": "ELFMagic",
+        "detail": "ELF signature"
+      },
+      {
+        "id": 2,
+        "case": "class",
+        "expected": "ELFClass",
+        "diagnostic": "ELFClass",
+        "detail": "ELFCLASS64 required"
+      },
+      {
+        "id": 3,
+        "case": "machine",
+        "expected": "ELFMachine",
+        "diagnostic": "ELFMachine",
+        "detail": "EM_X86_64 required"
+      },
+      {
+        "id": 4,
+        "case": "entry",
+        "expected": "ELFEntry",
+        "diagnostic": "ELFEntry",
+        "detail": "e_entry must name the first byte of _start"
+      },
+      {
+        "id": 5,
+        "case": "load-header",
+        "expected": "ELFSegment",
+        "diagnostic": "ELFSegment",
+        "detail": "expected a static PT_LOAD"
+      },
+      {
+        "id": 6,
+        "case": "load-size",
+        "expected": "ELFSegmentSize",
+        "diagnostic": "ELFSegmentSize",
+        "detail": "file and memory extents"
+      },
+      {
+        "id": 7,
+        "case": "load-permissions",
+        "expected": "ELFPermissions",
+        "diagnostic": "ELFPermissions",
+        "detail": "code RX and constants R"
+      },
+      {
+        "id": 8,
+        "case": "section-header-table",
+        "expected": "ELFSectionTable",
+        "diagnostic": "ELFSectionTable",
+        "detail": "section table outside file"
+      },
+      {
+        "id": 9,
+        "case": "resolved-relocation",
+        "expected": "ELFRelocation",
+        "diagnostic": "ELFRelocation",
+        "detail": "start.o:.text.start+8 does not encode S+A-P for aura_f_77356d656d6f7279_617070_72756e"
+      },
+      {
+        "id": 10,
+        "case": "text-byte",
+        "expected": "ELFTextMismatch",
+        "diagnostic": "ELFTextMismatch",
+        "detail": "start.o:.text.start offsets 0..8 differ"
+      },
+      {
+        "id": 11,
+        "case": "rodata-byte",
+        "expected": "ELFRodataMismatch",
+        "diagnostic": "ELFRodataMismatch",
+        "detail": "unit0000.o:.rodata offsets 0..1 differ"
+      },
+      {
+        "id": 12,
+        "case": "manifest-revision",
+        "diagnostic": "ProvenanceMismatch",
+        "detail": "primary revision missing from source closure",
+        "status": "Rejected"
+      },
+      {
+        "id": 13,
+        "case": "artifact-hash",
+        "diagnostic": "ArtifactHashMismatch",
+        "detail": "ELF bytes and manifest",
+        "status": "Rejected"
+      },
+      {
+        "id": 14,
+        "case": "mandatory-symbol",
+        "expected": "ELFMissingSymbol",
+        "diagnostic": "ELFMissingSymbol",
+        "detail": "_start"
+      }
+    ],
+    "partition": [
+      {
+        "case": "split-rodata",
+        "expected": "ELFPartitionBytes",
+        "diagnostic": "ELFPartitionBytes",
+        "detail": "definition bytes changed: aura_d_77356d656d6f7279_617070_696e697469616c"
+      },
+      {
+        "case": "object-addend",
+        "expected": "ELFRelocation",
+        "diagnostic": "ELFRelocation",
+        "detail": "unsupported relocation kind, address, addend or symbol"
+      },
+      {
+        "case": "split-relocation-target",
+        "expected": "ELFPartitionRelocation",
+        "diagnostic": "ELFPartitionRelocation",
+        "detail": "call/static relocations differ from accepted W4"
+      }
+    ],
+    "additional": {
+      "wrong-machine-object": {
+        "diagnostic": "ELFMachine",
+        "detail": "EM_X86_64 required",
+        "status": "Rejected"
+      },
+      "missing-symbol": {
+        "exit": 1,
+        "stderr": "/usr/bin/x86_64-linux-gnu-ld.bfd: start.o: in function `_start':\n(.text.start+0x8): undefined reference to `aura_f_77356d656d6f7279_617070_72756e'"
+      },
+      "duplicate-symbol": {
+        "exit": 1,
+        "stderr": "/usr/bin/x86_64-linux-gnu-ld.bfd: start.o: in function `_start':\n(.text.start+0x0): multiple definition of `_start'; start.o:(.text.start+0x0): first defined here\n/usr/bin/x86_64-linux-gnu-ld.bfd: start.o: in function `_start':\n(.text.start+0x0): multiple definition of `aura_build_91d266073fa233fa2d4851f5a25d9762ba26dc9f552c93cc56fb1aba0b553c57'; start.o:(.text.start+0x0): first defined here"
+      },
+      "missing-proof": {
+        "diagnostic": "MissingEvidence",
+        "detail": "/tmp/w5-gates-q3pbbfjz/negatives/program.build/sources.json",
+        "status": "Unknown"
+      },
+      "resource-limit": {
+        "diagnostic": "ResourceLimit",
+        "detail": "/tmp/w5-gates-q3pbbfjz/budget.dat",
+        "status": "Unknown"
+      }
+    },
+    "restored": {
+      "status": "Accepted",
+      "buildID": "sha256:91d266073fa233fa2d4851f5a25d9762ba26dc9f552c93cc56fb1aba0b553c57",
+      "revision": "sha256:4d6f56f8049a7c08eafaabd2decf51028e45a21df012eb1d9eb23ed16c193134",
+      "artifactHash": "sha256:9feabd70c33ad5f7a963dc1409828a8f175df74f2fd9f04c76d9f46da81aa20d",
+      "recompiled": true,
+      "linkedBytes": 202
+    }
+  },
+  "metrics": {
+    "A-hello": {
+      "assemblerMs": 4.782488000046214,
+      "driverMs": 4352.359444000058,
+      "elfBytes": 4936,
+      "linkerMs": 1.8935220000457775,
+      "objectBytes": 1992,
+      "peakCompilerKiB": 102236,
+      "validationMs": 29.261780999945586,
+      "w2w3w4Ms": 97.10146099996564,
+      "independentRebuildMs": 3917.877634999968,
+      "launchAndExitMs": 0.31511899999259185,
+      "exitCode": 0,
+      "stdoutBytes": 0,
+      "stderrBytes": 0
+    },
+    "F-modules": {
+      "assemblerMs": 6.71862699994108,
+      "driverMs": 4135.246337000012,
+      "elfBytes": 7304,
+      "linkerMs": 1.4280710000775798,
+      "objectBytes": 5296,
+      "peakCompilerKiB": 102236,
+      "validationMs": 31.1762630000203,
+      "w2w3w4Ms": 168.1517490000033,
+      "independentRebuildMs": 3885.2874379999776,
+      "launchAndExitMs": 0.3680910000412041,
+      "exitCode": 109,
+      "stdoutBytes": 0,
+      "stderrBytes": 0
+    },
+    "L-external": {
+      "assemblerMs": 4.686020999997709,
+      "driverMs": 3458.562184000016,
+      "elfBytes": 14744,
+      "linkerMs": 1.5803510000296228,
+      "objectBytes": 8112,
+      "peakCompilerKiB": 102552,
+      "validationMs": 29.54569899998205,
+      "w2w3w4Ms": 162.66811899993172,
+      "independentRebuildMs": 3920.7945150000114,
+      "launchAndExitMs": 0.2651199999945675,
+      "exitCode": 23,
+      "stdoutBytes": 4099,
+      "stderrBytes": 0
+    }
+  },
+  "status": "Accepted"
+}

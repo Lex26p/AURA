@@ -1,0 +1,601 @@
+{
+  "format": "AURA19",
+  "types": {
+    "Empty": {},
+    "Key": {
+      "key": "Text"
+    },
+    "Entry": {
+      "key": "Text",
+      "value": "Text"
+    },
+    "Document": {
+      "code": "Text",
+      "content": "Text",
+      "size": "Int"
+    },
+    "Saved": {
+      "code": "Text",
+      "key": "Text"
+    },
+    "Found": {
+      "code": "Text",
+      "key": "Text",
+      "value": "Text"
+    },
+    "Count": {
+      "code": "Text",
+      "count": "Int"
+    },
+    "Rows": {
+      "code": "Text",
+      "keys": "List:Text",
+      "values": "List:Text"
+    },
+    "Desk": {
+      "text": "Text",
+      "last": "Text",
+      "found": "Text",
+      "count": "Int",
+      "keys": "List:Text",
+      "values": "List:Text"
+    },
+    "DocumentNotice": {
+      "operation": "Text",
+      "request": "Empty",
+      "result": "Document",
+      "status": "Text"
+    },
+    "SavedNotice": {
+      "operation": "Text",
+      "request": "Entry",
+      "result": "Saved",
+      "status": "Text"
+    },
+    "FoundNotice": {
+      "operation": "Text",
+      "request": "Key",
+      "result": "Found",
+      "status": "Text"
+    },
+    "CountNotice": {
+      "operation": "Text",
+      "request": "Empty",
+      "result": "Count",
+      "status": "Text"
+    },
+    "RowsNotice": {
+      "operation": "Text",
+      "request": "Empty",
+      "result": "Rows",
+      "status": "Text"
+    }
+  },
+  "stateType": "Desk",
+  "initial": {
+    "text": "",
+    "last": "",
+    "found": "",
+    "count": 0,
+    "keys": [],
+    "values": []
+  },
+  "functions": {},
+  "capabilities": {
+    "source": {
+      "adapter": "",
+      "operation": "",
+      "request": "Empty",
+      "result": "Document",
+      "resultEvent": "pulled",
+      "limits": {
+        "maxBytes": 4096
+      }
+    },
+    "writer": {
+      "adapter": "",
+      "operation": "",
+      "request": "Entry",
+      "result": "Saved",
+      "resultEvent": "saved",
+      "limits": {
+        "maxBytes": 4096
+      }
+    },
+    "lookup": {
+      "adapter": "",
+      "operation": "",
+      "request": "Key",
+      "result": "Found",
+      "resultEvent": "found",
+      "limits": {
+        "maxBytes": 4096
+      }
+    },
+    "size": {
+      "adapter": "",
+      "operation": "",
+      "request": "Empty",
+      "result": "Count",
+      "resultEvent": "counted",
+      "limits": {
+        "maxBytes": 4096
+      }
+    },
+    "reader": {
+      "adapter": "",
+      "operation": "",
+      "request": "Empty",
+      "result": "Rows",
+      "resultEvent": "browsed",
+      "limits": {
+        "maxBytes": 4096
+      }
+    }
+  },
+  "events": {
+    "pull": {
+      "input": "Empty",
+      "result": "Text",
+      "choices": [
+        "source"
+      ]
+    },
+    "pulled": {
+      "input": "DocumentNotice",
+      "result": "Text"
+    },
+    "save": {
+      "input": "Text",
+      "result": "Text",
+      "choices": [
+        "writer"
+      ]
+    },
+    "saved": {
+      "input": "SavedNotice",
+      "result": "Text"
+    },
+    "find": {
+      "input": "Text",
+      "result": "Text",
+      "choices": [
+        "lookup"
+      ]
+    },
+    "found": {
+      "input": "FoundNotice",
+      "result": "Text"
+    },
+    "count": {
+      "input": "Empty",
+      "result": "Text",
+      "choices": [
+        "size"
+      ]
+    },
+    "counted": {
+      "input": "CountNotice",
+      "result": "Text"
+    },
+    "browse": {
+      "input": "Empty",
+      "result": "Text",
+      "choices": [
+        "reader"
+      ]
+    },
+    "browsed": {
+      "input": "RowsNotice",
+      "result": "Text"
+    }
+  },
+  "contract": {
+    "properties": [],
+    "cases": [
+      {
+        "name": "import-and-query",
+        "steps": [
+          {
+            "event": "save",
+            "input": "A-19",
+            "error": "reject:no-document"
+          },
+          {
+            "event": "pull",
+            "input": {},
+            "via": "source",
+            "intents": [
+              {}
+            ],
+            "expect": "queued"
+          },
+          {
+            "event": "pulled",
+            "input": {
+              "operation": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "request": {},
+              "result": {
+                "code": "ok",
+                "content": "invoice α\n",
+                "size": 11
+              },
+              "status": "success"
+            },
+            "expect": "success",
+            "state": [
+              {
+                "path": [
+                  "last"
+                ],
+                "equals": "success"
+              },
+              {
+                "path": [
+                  "text"
+                ],
+                "equals": "invoice α\n"
+              }
+            ]
+          },
+          {
+            "event": "save",
+            "input": "A-19",
+            "via": "writer",
+            "intents": [
+              {
+                "key": "A-19",
+                "value": "invoice α\n"
+              }
+            ],
+            "expect": "queued"
+          },
+          {
+            "event": "saved",
+            "input": {
+              "operation": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "request": {
+                "key": "A-19",
+                "value": "invoice α\n"
+              },
+              "result": {
+                "code": "unknown",
+                "key": ""
+              },
+              "status": "unknown"
+            },
+            "expect": "unknown",
+            "state": [
+              {
+                "path": [
+                  "last"
+                ],
+                "equals": "unknown"
+              }
+            ]
+          },
+          {
+            "event": "saved",
+            "input": {
+              "operation": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "request": {
+                "key": "A-19",
+                "value": "invoice α\n"
+              },
+              "result": {
+                "code": "ok",
+                "key": "A-19"
+              },
+              "status": "success"
+            },
+            "expect": "success",
+            "state": [
+              {
+                "path": [
+                  "last"
+                ],
+                "equals": "success"
+              }
+            ]
+          },
+          {
+            "event": "find",
+            "input": "A-19",
+            "via": "lookup",
+            "intents": [
+              {
+                "key": "A-19"
+              }
+            ],
+            "expect": "queued"
+          },
+          {
+            "event": "found",
+            "input": {
+              "operation": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "request": {
+                "key": "A-19"
+              },
+              "result": {
+                "code": "ok",
+                "key": "A-19",
+                "value": "invoice α\n"
+              },
+              "status": "success"
+            },
+            "expect": "success",
+            "state": [
+              {
+                "path": [
+                  "last"
+                ],
+                "equals": "success"
+              },
+              {
+                "path": [
+                  "found"
+                ],
+                "equals": "invoice α\n"
+              }
+            ]
+          },
+          {
+            "event": "count",
+            "input": {},
+            "via": "size",
+            "intents": [
+              {}
+            ],
+            "expect": "queued"
+          },
+          {
+            "event": "counted",
+            "input": {
+              "operation": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "request": {},
+              "result": {
+                "code": "ok",
+                "count": 1
+              },
+              "status": "success"
+            },
+            "expect": "success",
+            "state": [
+              {
+                "path": [
+                  "last"
+                ],
+                "equals": "success"
+              },
+              {
+                "path": [
+                  "count"
+                ],
+                "equals": 1
+              }
+            ]
+          },
+          {
+            "event": "browse",
+            "input": {},
+            "via": "reader",
+            "intents": [
+              {}
+            ],
+            "expect": "queued"
+          },
+          {
+            "event": "browsed",
+            "input": {
+              "operation": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "request": {},
+              "result": {
+                "code": "ok",
+                "keys": [
+                  "A-19"
+                ],
+                "values": [
+                  "invoice α\n"
+                ]
+              },
+              "status": "success"
+            },
+            "expect": "success",
+            "state": [
+              {
+                "path": [
+                  "last"
+                ],
+                "equals": "success"
+              },
+              {
+                "path": [
+                  "keys"
+                ],
+                "equals": [
+                  "A-19"
+                ]
+              },
+              {
+                "path": [
+                  "values"
+                ],
+                "equals": [
+                  "invoice α\n"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "failed-read",
+        "steps": [
+          {
+            "event": "pull",
+            "input": {},
+            "via": "source",
+            "intents": [
+              {}
+            ],
+            "expect": "queued"
+          },
+          {
+            "event": "pulled",
+            "input": {
+              "operation": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "request": {},
+              "result": {
+                "code": "ok",
+                "content": "invoice α\n",
+                "size": 11
+              },
+              "status": "success"
+            },
+            "expect": "success",
+            "state": [
+              {
+                "path": [
+                  "last"
+                ],
+                "equals": "success"
+              },
+              {
+                "path": [
+                  "text"
+                ],
+                "equals": "invoice α\n"
+              }
+            ]
+          },
+          {
+            "event": "pull",
+            "input": {},
+            "via": "source",
+            "intents": [
+              {}
+            ],
+            "expect": "queued"
+          },
+          {
+            "event": "pulled",
+            "input": {
+              "operation": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "request": {},
+              "result": {
+                "code": "invalid-utf8",
+                "content": "",
+                "size": 0
+              },
+              "status": "refused"
+            },
+            "expect": "refused",
+            "state": [
+              {
+                "path": [
+                  "last"
+                ],
+                "equals": "refused"
+              },
+              {
+                "path": [
+                  "text"
+                ],
+                "equals": ""
+              }
+            ]
+          },
+          {
+            "event": "save",
+            "input": "A-19",
+            "error": "reject:no-document"
+          }
+        ]
+      },
+      {
+        "name": "empty-db",
+        "steps": [
+          {
+            "event": "count",
+            "input": {},
+            "via": "size",
+            "intents": [
+              {}
+            ],
+            "expect": "queued"
+          },
+          {
+            "event": "counted",
+            "input": {
+              "operation": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "request": {},
+              "result": {
+                "code": "ok",
+                "count": 0
+              },
+              "status": "success"
+            },
+            "expect": "success",
+            "state": [
+              {
+                "path": [
+                  "last"
+                ],
+                "equals": "success"
+              },
+              {
+                "path": [
+                  "count"
+                ],
+                "equals": 0
+              }
+            ]
+          },
+          {
+            "event": "browse",
+            "input": {},
+            "via": "reader",
+            "intents": [
+              {}
+            ],
+            "expect": "queued"
+          },
+          {
+            "event": "browsed",
+            "input": {
+              "operation": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "request": {},
+              "result": {
+                "code": "ok",
+                "keys": [],
+                "values": []
+              },
+              "status": "success"
+            },
+            "expect": "success",
+            "state": [
+              {
+                "path": [
+                  "last"
+                ],
+                "equals": "success"
+              },
+              {
+                "path": [
+                  "keys"
+                ],
+                "equals": []
+              },
+              {
+                "path": [
+                  "values"
+                ],
+                "equals": []
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,324 @@
+[warehouse] init <fixtures>\warehouse-r1.aurm <fixtures>\warehouse-c1.aurc | crash= exit=0
+accepted revision=R1
+valid states=3 edges=9 profile=1 model=9fd8aece35e757c83d8f18c0727f6c33de3bf98974f3ea6cb55f407af5b5397b contract=76f291171d8263ab793c0ee687ba50409cd1af856b583e5f497c600a10879e35
+[warehouse] inspect R1 | crash= exit=0
+profile=1 revision=R1 parent=- initial=0
+Q=0,1,2 E=0,1,2 O=0,1,2 initial=0
+S 0 0 1 1
+S 0 1 0 0
+S 0 2 0 0
+S 1 0 1 2
+S 1 1 1 0
+S 1 2 0 1
+S 2 0 0 2
+S 2 1 1 1
+S 2 2 2 0
+allowed-initial=0
+C 0 0 1 1
+C 0 1 0 0
+C 0 2 0 0
+C 1 0 1 2
+C 1 1 1 0
+C 1 2 0 1
+C 1 2 1 0
+C 2 0 0 2
+C 2 1 1 1
+C 2 2 2 0
+valid states=3 edges=9 profile=1 model=9fd8aece35e757c83d8f18c0727f6c33de3bf98974f3ea6cb55f407af5b5397b contract=76f291171d8263ab793c0ee687ba50409cd1af856b583e5f497c600a10879e35 revision=R1
+[hole] init <fixtures>\hole.aurm <fixtures>\warehouse-c1.aurc | crash= exit=1
+error: strategy must contain one row for every state and input
+[hole] head | crash= exit=1
+error: open project file: The system cannot find the file specified.
+[duplicate] init <fixtures>\duplicate.aurm <fixtures>\warehouse-c1.aurc | crash= exit=1
+error: missing, duplicate or unordered strategy key
+[duplicate] head | crash= exit=1
+error: open project file: The system cannot find the file specified.
+[warehouse] start reference R1 | crash= exit=0
+started run=reference revision=R1
+[warehouse] step reference R1 1 0 | crash= exit=0
+position=1 event=0 output=1 state=1
+[warehouse] step reference R1 2 2 | crash= exit=0
+position=2 event=2 output=0 state=1
+[warehouse] step reference R1 3 0 | crash= exit=0
+position=3 event=0 output=1 state=2
+[warehouse] step reference R1 4 0 | crash= exit=0
+position=4 event=0 output=0 state=2
+[warehouse] step reference R1 5 2 | crash= exit=0
+position=5 event=2 output=2 state=0
+[warehouse] step reference R1 6 1 | crash= exit=0
+position=6 event=1 output=0 state=0
+[switcher] init <fixtures>\toggle.aurm <fixtures>\toggle.aurc | crash= exit=0
+accepted revision=R1
+valid states=2 edges=2 profile=1 model=0263cb732d33f06e7e51efd50814b075d6d6d33ed381892c24dafc00797556d4 contract=5fd57934e7e56a299d8832385672acfaa3332481ca9472c9061f3af88375ebd7
+[switcher] start toggle R1 | crash= exit=0
+started run=toggle revision=R1
+[switcher] step toggle R1 1 0 | crash= exit=0
+position=1 event=0 output=1 state=1
+[switcher] step toggle R1 2 0 | crash= exit=0
+position=2 event=0 output=0 state=0
+[switcher] step toggle R1 3 0 | crash= exit=0
+position=3 event=0 output=1 state=1
+[warehouse] start edges-R1-0-0 R1 | crash= exit=0
+started run=edges-R1-0-0 revision=R1
+[warehouse] step edges-R1-0-0 R1 1 0 | crash= exit=0
+position=1 event=0 output=1 state=1
+[warehouse] start edges-R1-0-1 R1 | crash= exit=0
+started run=edges-R1-0-1 revision=R1
+[warehouse] step edges-R1-0-1 R1 1 1 | crash= exit=0
+position=1 event=1 output=0 state=0
+[warehouse] start edges-R1-0-2 R1 | crash= exit=0
+started run=edges-R1-0-2 revision=R1
+[warehouse] step edges-R1-0-2 R1 1 2 | crash= exit=0
+position=1 event=2 output=0 state=0
+[warehouse] start edges-R1-1-0 R1 | crash= exit=0
+started run=edges-R1-1-0 revision=R1
+[warehouse] step edges-R1-1-0 R1 1 0 | crash= exit=0
+position=1 event=0 output=1 state=1
+[warehouse] step edges-R1-1-0 R1 2 0 | crash= exit=0
+position=2 event=0 output=1 state=2
+[warehouse] start edges-R1-1-1 R1 | crash= exit=0
+started run=edges-R1-1-1 revision=R1
+[warehouse] step edges-R1-1-1 R1 1 0 | crash= exit=0
+position=1 event=0 output=1 state=1
+[warehouse] step edges-R1-1-1 R1 2 1 | crash= exit=0
+position=2 event=1 output=1 state=0
+[warehouse] start edges-R1-1-2 R1 | crash= exit=0
+started run=edges-R1-1-2 revision=R1
+[warehouse] step edges-R1-1-2 R1 1 0 | crash= exit=0
+position=1 event=0 output=1 state=1
+[warehouse] step edges-R1-1-2 R1 2 2 | crash= exit=0
+position=2 event=2 output=0 state=1
+[warehouse] start edges-R1-2-0 R1 | crash= exit=0
+started run=edges-R1-2-0 revision=R1
+[warehouse] step edges-R1-2-0 R1 1 0 | crash= exit=0
+position=1 event=0 output=1 state=1
+[warehouse] step edges-R1-2-0 R1 2 0 | crash= exit=0
+position=2 event=0 output=1 state=2
+[warehouse] step edges-R1-2-0 R1 3 0 | crash= exit=0
+position=3 event=0 output=0 state=2
+[warehouse] start edges-R1-2-1 R1 | crash= exit=0
+started run=edges-R1-2-1 revision=R1
+[warehouse] step edges-R1-2-1 R1 1 0 | crash= exit=0
+position=1 event=0 output=1 state=1
+[warehouse] step edges-R1-2-1 R1 2 0 | crash= exit=0
+position=2 event=0 output=1 state=2
+[warehouse] step edges-R1-2-1 R1 3 1 | crash= exit=0
+position=3 event=1 output=1 state=1
+[warehouse] start edges-R1-2-2 R1 | crash= exit=0
+started run=edges-R1-2-2 revision=R1
+[warehouse] step edges-R1-2-2 R1 1 0 | crash= exit=0
+position=1 event=0 output=1 state=1
+[warehouse] step edges-R1-2-2 R1 2 0 | crash= exit=0
+position=2 event=0 output=1 state=2
+[warehouse] step edges-R1-2-2 R1 3 2 | crash= exit=0
+position=3 event=2 output=2 state=0
+[warehouse] start resume R1 | crash= exit=0
+started run=resume revision=R1
+[warehouse] step resume R1 1 0 | crash= exit=0
+position=1 event=0 output=1 state=1
+[warehouse] step resume R1 2 2 | crash= exit=0
+position=2 event=2 output=0 state=1
+[warehouse] step resume R1 3 0 | crash= exit=0
+position=3 event=0 output=1 state=2
+[warehouse] status resume | crash= exit=0
+revision=R1 position=3 state=2 profile=1
+[warehouse] start checkpoint R1 | crash= exit=0
+started run=checkpoint revision=R1
+[warehouse] step checkpoint R1 1 0 | crash= exit=0
+position=1 event=0 output=1 state=1
+[warehouse] step checkpoint R1 2 2 | crash= exit=0
+position=2 event=2 output=0 state=1
+[warehouse] step checkpoint R1 3 0 | crash= exit=0
+position=3 event=0 output=1 state=2
+[warehouse] step resume R1 3 0 | crash= exit=0
+position=3 event=0 output=1 state=2
+[warehouse] step resume R1 3 1 | crash= exit=1
+error: different input at committed position 3
+[warehouse] step resume R1 5 2 | crash= exit=1
+error: invalid or skipped position 5
+[warehouse] step resume R1 4 0 | crash=before exit=81
+
+[warehouse] status resume | crash= exit=0
+revision=R1 position=3 state=2 profile=1
+[warehouse] step resume R1 4 0 | crash=after exit=82
+
+[warehouse] status resume | crash= exit=0
+revision=R1 position=4 state=2 profile=1
+[warehouse] step resume R1 4 0 | crash= exit=0
+position=4 event=0 output=0 state=2
+[warehouse] step resume R1 5 2 | crash= exit=0
+position=5 event=2 output=2 state=0
+[warehouse] step resume R1 6 1 | crash= exit=0
+position=6 event=1 output=0 state=0
+[warehouse] status resume | crash= exit=0
+revision=R1 position=6 state=0 profile=1
+[warehouse] replay resume | crash= exit=0
+match count=6 revision=R1 profile=1
+[warehouse] replay resume <fixtures>\wrong-trace.txt | crash= exit=1
+error: replay mismatch at position 2 expected(e,o,q)=2,1,0 actual(e,o,q)=2,0,1
+[warehouse] replay resume | crash= exit=0
+match count=6 revision=R1 profile=1
+[warehouse] task fill R1 <fixtures>\warehouse-c2.aurc 1 2 | crash= exit=0
+task=fill base=R1 contract=df137bf1ece8d0a264a6d8c64d3f6f78cbd142c37bcd8e9fccee5a465471eec2
+[warehouse] propose bad <fixtures>\bad.patch | crash= exit=0
+candidate=bad
+[warehouse] check bad | crash= exit=2
+invalid states=2 edges=6 profile=1 model=f727fd57756af6302f9856b1aa8f9c873cbb4f91b0fa24a50125d31fa4148e0b contract=df137bf1ece8d0a264a6d8c64d3f6f78cbd142c37bcd8e9fccee5a465471eec2 witness=0,2 q=1 event=2 output=2 state=0 reason=transition outside contract candidate=bad task=fill base=R1
+[warehouse] admit bad Rbad | crash= exit=1
+error: candidate violates target contract: invalid states=2 edges=6 profile=1 model=f727fd57756af6302f9856b1aa8f9c873cbb4f91b0fa24a50125d31fa4148e0b contract=df137bf1ece8d0a264a6d8c64d3f6f78cbd142c37bcd8e9fccee5a465471eec2 witness=0,2 q=1 event=2 output=2 state=0 reason=transition outside contract candidate=bad task=fill base=R1
+[warehouse] head | crash= exit=0
+head=R1
+[warehouse] verify <fixtures>\initial-two.aurm <fixtures>\warehouse-c1.aurc | crash= exit=2
+invalid states=0 edges=0 profile=1 model=e7fd66953878fcec8035369870400e0245481f5d2675f3a3c2cdf7631f1ce5ce contract=76f291171d8263ab793c0ee687ba50409cd1af856b583e5f497c600a10879e35 witness=epsilon q=2 reason=forbidden initial state
+[warehouse] challenge bad | crash= exit=0
+AURA V1 development request
+Task fill base R1 profile=1 source-model=9fd8aece35e757c83d8f18c0727f6c33de3bf98974f3ea6cb55f407af5b5397b
+Allowed key q=1 event=2
+Base model rows S(q,e,o,next):
+Q=0,1,2 E=0,1,2 O=0,1,2 initial=0
+S 0 0 1 1
+S 0 1 0 0
+S 0 2 0 0
+S 1 0 1 2
+S 1 1 1 0
+S 1 2 0 1
+S 2 0 0 2
+S 2 1 1 1
+S 2 2 2 0
+Owner-approved target contract C(q,e,o,next):
+allowed-initial=0
+C 0 0 1 1
+C 0 1 0 0
+C 0 2 0 0
+C 1 0 1 2
+C 1 1 1 0
+C 1 2 1 0
+C 2 0 0 2
+C 2 1 1 1
+C 2 2 2 0
+Rejected candidate and shortest witness:
+invalid states=2 edges=6 profile=1 model=f727fd57756af6302f9856b1aa8f9c873cbb4f91b0fa24a50125d31fa4148e0b contract=df137bf1ece8d0a264a6d8c64d3f6f78cbd142c37bcd8e9fccee5a465471eec2 witness=0,2 q=1 event=2 output=2 state=0 reason=transition outside contract candidate=bad task=fill base=R1
+Return only the updated strategy proposal relative to the base.
+AURA-PATCH 1
+task <task> base <base>
+replace <q> <e> <old-o> <old-next> <new-o> <new-next>
+[warehouse] propose illegal <work>\invalid-response.txt | crash= exit=1
+error: unexpected proposal field
+[warehouse] propose illegal <work>\invalid-response.txt | crash= exit=1
+error: replacement outside approved scope
+[warehouse] propose illegal <work>\invalid-response.txt | crash= exit=1
+error: old pair does not match base revision
+[warehouse] propose good <evidence>\ai-response.txt | crash= exit=0
+candidate=good
+[warehouse] head | crash= exit=0
+head=R1
+[warehouse] check good | crash= exit=0
+valid states=3 edges=9 profile=1 model=91c6dd2b0ce6bf5e4926d2f44da6bddbff71d300c46eb91fea7cee0d5be2f8c8 contract=df137bf1ece8d0a264a6d8c64d3f6f78cbd142c37bcd8e9fccee5a465471eec2 candidate=good task=fill base=R1
+[stale] propose other <evidence>\ai-response.txt | crash= exit=0
+candidate=other
+[stale] check good | crash= exit=0
+valid states=3 edges=9 profile=1 model=91c6dd2b0ce6bf5e4926d2f44da6bddbff71d300c46eb91fea7cee0d5be2f8c8 contract=df137bf1ece8d0a264a6d8c64d3f6f78cbd142c37bcd8e9fccee5a465471eec2 candidate=good task=fill base=R1
+[stale] admit other Other | crash= exit=1
+error: unknown checker report: candidate/other
+[stale] check other | crash= exit=0
+valid states=3 edges=9 profile=1 model=91c6dd2b0ce6bf5e4926d2f44da6bddbff71d300c46eb91fea7cee0d5be2f8c8 contract=df137bf1ece8d0a264a6d8c64d3f6f78cbd142c37bcd8e9fccee5a465471eec2 candidate=other task=fill base=R1
+[stale] admit other Other | crash= exit=0
+accepted revision=Other parent=R1
+valid states=3 edges=9 profile=1 model=91c6dd2b0ce6bf5e4926d2f44da6bddbff71d300c46eb91fea7cee0d5be2f8c8 contract=df137bf1ece8d0a264a6d8c64d3f6f78cbd142c37bcd8e9fccee5a465471eec2 candidate=other task=fill base=R1
+[stale] admit good R2 | crash= exit=1
+error: stale base
+[stale] head | crash= exit=0
+head=Other
+[warehouse] admit good R2 | crash= exit=0
+accepted revision=R2 parent=R1
+valid states=3 edges=9 profile=1 model=91c6dd2b0ce6bf5e4926d2f44da6bddbff71d300c46eb91fea7cee0d5be2f8c8 contract=df137bf1ece8d0a264a6d8c64d3f6f78cbd142c37bcd8e9fccee5a465471eec2 candidate=good task=fill base=R1
+[warehouse] head | crash= exit=0
+head=R2
+[warehouse] start edges-R2-0-0 R2 | crash= exit=0
+started run=edges-R2-0-0 revision=R2
+[warehouse] step edges-R2-0-0 R2 1 0 | crash= exit=0
+position=1 event=0 output=1 state=1
+[warehouse] start edges-R2-0-1 R2 | crash= exit=0
+started run=edges-R2-0-1 revision=R2
+[warehouse] step edges-R2-0-1 R2 1 1 | crash= exit=0
+position=1 event=1 output=0 state=0
+[warehouse] start edges-R2-0-2 R2 | crash= exit=0
+started run=edges-R2-0-2 revision=R2
+[warehouse] step edges-R2-0-2 R2 1 2 | crash= exit=0
+position=1 event=2 output=0 state=0
+[warehouse] start edges-R2-1-0 R2 | crash= exit=0
+started run=edges-R2-1-0 revision=R2
+[warehouse] step edges-R2-1-0 R2 1 0 | crash= exit=0
+position=1 event=0 output=1 state=1
+[warehouse] step edges-R2-1-0 R2 2 0 | crash= exit=0
+position=2 event=0 output=1 state=2
+[warehouse] start edges-R2-1-1 R2 | crash= exit=0
+started run=edges-R2-1-1 revision=R2
+[warehouse] step edges-R2-1-1 R2 1 0 | crash= exit=0
+position=1 event=0 output=1 state=1
+[warehouse] step edges-R2-1-1 R2 2 1 | crash= exit=0
+position=2 event=1 output=1 state=0
+[warehouse] start edges-R2-1-2 R2 | crash= exit=0
+started run=edges-R2-1-2 revision=R2
+[warehouse] step edges-R2-1-2 R2 1 0 | crash= exit=0
+position=1 event=0 output=1 state=1
+[warehouse] step edges-R2-1-2 R2 2 2 | crash= exit=0
+position=2 event=2 output=1 state=0
+[warehouse] start edges-R2-2-0 R2 | crash= exit=0
+started run=edges-R2-2-0 revision=R2
+[warehouse] step edges-R2-2-0 R2 1 0 | crash= exit=0
+position=1 event=0 output=1 state=1
+[warehouse] step edges-R2-2-0 R2 2 0 | crash= exit=0
+position=2 event=0 output=1 state=2
+[warehouse] step edges-R2-2-0 R2 3 0 | crash= exit=0
+position=3 event=0 output=0 state=2
+[warehouse] start edges-R2-2-1 R2 | crash= exit=0
+started run=edges-R2-2-1 revision=R2
+[warehouse] step edges-R2-2-1 R2 1 0 | crash= exit=0
+position=1 event=0 output=1 state=1
+[warehouse] step edges-R2-2-1 R2 2 0 | crash= exit=0
+position=2 event=0 output=1 state=2
+[warehouse] step edges-R2-2-1 R2 3 1 | crash= exit=0
+position=3 event=1 output=1 state=1
+[warehouse] start edges-R2-2-2 R2 | crash= exit=0
+started run=edges-R2-2-2 revision=R2
+[warehouse] step edges-R2-2-2 R2 1 0 | crash= exit=0
+position=1 event=0 output=1 state=1
+[warehouse] step edges-R2-2-2 R2 2 0 | crash= exit=0
+position=2 event=0 output=1 state=2
+[warehouse] step edges-R2-2-2 R2 3 2 | crash= exit=0
+position=3 event=2 output=2 state=0
+[warehouse] start revised R2 | crash= exit=0
+started run=revised revision=R2
+[warehouse] step revised R2 1 0 | crash= exit=0
+position=1 event=0 output=1 state=1
+[warehouse] step revised R2 2 2 | crash= exit=0
+position=2 event=2 output=1 state=0
+[warehouse] step revised R2 3 0 | crash= exit=0
+position=3 event=0 output=1 state=1
+[warehouse] step revised R2 4 0 | crash= exit=0
+position=4 event=0 output=1 state=2
+[warehouse] step revised R2 5 2 | crash= exit=0
+position=5 event=2 output=2 state=0
+[warehouse] step revised R2 6 1 | crash= exit=0
+position=6 event=1 output=0 state=0
+[warehouse] replay revised | crash= exit=0
+match count=6 revision=R2 profile=1
+[warehouse] compare R1 R2 <fixtures>\inputs.txt | crash= exit=0
+position=1 left=1,1 right=1,1 different=0
+position=2 left=0,1 right=1,0 different=1
+position=3 left=1,2 right=1,1 different=1
+position=4 left=0,2 right=1,2 different=1
+position=5 left=2,0 right=2,0 different=0
+position=6 left=0,0 right=0,0 different=0
+differences=3 first=2 final=0,0
+[warehouse] status checkpoint | crash= exit=0
+revision=R1 position=3 state=2 profile=1
+[warehouse] step checkpoint R2 4 0 | crash= exit=1
+error: run revision mismatch
+[warehouse] status checkpoint | crash= exit=0
+revision=R1 position=3 state=2 profile=1
+[warehouse] step checkpoint R1 4 0 | crash= exit=0
+position=4 event=0 output=0 state=2
+[warehouse] replay resume | crash= exit=0
+match count=6 revision=R1 profile=1

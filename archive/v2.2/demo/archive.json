@@ -1,0 +1,970 @@
+{
+    "capabilities": {
+        "lookup": {
+            "adapter": "record-db-v1",
+            "limits": {
+                "maxBytes": 4096
+            },
+            "operation": "get",
+            "request": "Key",
+            "result": "Found",
+            "resultEvent": "found"
+        },
+        "reader": {
+            "adapter": "record-db-v1",
+            "limits": {
+                "maxBytes": 4096
+            },
+            "operation": "list",
+            "request": "Empty",
+            "result": "Rows",
+            "resultEvent": "browsed"
+        },
+        "size": {
+            "adapter": "record-db-v1",
+            "limits": {
+                "maxBytes": 4096
+            },
+            "operation": "count",
+            "request": "Empty",
+            "result": "Count",
+            "resultEvent": "counted"
+        },
+        "source": {
+            "adapter": "file-v1",
+            "limits": {
+                "maxBytes": 4096
+            },
+            "operation": "read",
+            "request": "Empty",
+            "result": "Document",
+            "resultEvent": "pulled"
+        },
+        "writer": {
+            "adapter": "record-db-v1",
+            "limits": {
+                "maxBytes": 4096
+            },
+            "operation": "add",
+            "request": "Entry",
+            "result": "Saved",
+            "resultEvent": "saved"
+        }
+    },
+    "contract": {
+        "cases": [
+            {
+                "name": "import-and-query",
+                "steps": [
+                    {
+                        "error": "reject:no-document",
+                        "event": "save",
+                        "input": "A-19"
+                    },
+                    {
+                        "event": "pull",
+                        "expect": "queued",
+                        "input": {},
+                        "intents": [
+                            {}
+                        ],
+                        "via": "source"
+                    },
+                    {
+                        "event": "pulled",
+                        "expect": "success",
+                        "input": {
+                            "operation": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                            "request": {},
+                            "result": {
+                                "code": "ok",
+                                "content": "invoice α\n",
+                                "size": 11
+                            },
+                            "status": "success"
+                        },
+                        "state": [
+                            {
+                                "equals": "success",
+                                "path": [
+                                    "last"
+                                ]
+                            },
+                            {
+                                "equals": "invoice α\n",
+                                "path": [
+                                    "text"
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "event": "save",
+                        "expect": "queued",
+                        "input": "A-19",
+                        "intents": [
+                            {
+                                "key": "A-19",
+                                "value": "invoice α\n"
+                            }
+                        ],
+                        "via": "writer"
+                    },
+                    {
+                        "event": "saved",
+                        "expect": "unknown",
+                        "input": {
+                            "operation": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                            "request": {
+                                "key": "A-19",
+                                "value": "invoice α\n"
+                            },
+                            "result": {
+                                "code": "unknown",
+                                "key": ""
+                            },
+                            "status": "unknown"
+                        },
+                        "state": [
+                            {
+                                "equals": "unknown",
+                                "path": [
+                                    "last"
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "event": "saved",
+                        "expect": "success",
+                        "input": {
+                            "operation": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                            "request": {
+                                "key": "A-19",
+                                "value": "invoice α\n"
+                            },
+                            "result": {
+                                "code": "ok",
+                                "key": "A-19"
+                            },
+                            "status": "success"
+                        },
+                        "state": [
+                            {
+                                "equals": "success",
+                                "path": [
+                                    "last"
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "event": "find",
+                        "expect": "queued",
+                        "input": "A-19",
+                        "intents": [
+                            {
+                                "key": "A-19"
+                            }
+                        ],
+                        "via": "lookup"
+                    },
+                    {
+                        "event": "found",
+                        "expect": "success",
+                        "input": {
+                            "operation": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                            "request": {
+                                "key": "A-19"
+                            },
+                            "result": {
+                                "code": "ok",
+                                "key": "A-19",
+                                "value": "invoice α\n"
+                            },
+                            "status": "success"
+                        },
+                        "state": [
+                            {
+                                "equals": "success",
+                                "path": [
+                                    "last"
+                                ]
+                            },
+                            {
+                                "equals": "invoice α\n",
+                                "path": [
+                                    "found"
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "event": "count",
+                        "expect": "queued",
+                        "input": {},
+                        "intents": [
+                            {}
+                        ],
+                        "via": "size"
+                    },
+                    {
+                        "event": "counted",
+                        "expect": "success",
+                        "input": {
+                            "operation": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                            "request": {},
+                            "result": {
+                                "code": "ok",
+                                "count": 1
+                            },
+                            "status": "success"
+                        },
+                        "state": [
+                            {
+                                "equals": "success",
+                                "path": [
+                                    "last"
+                                ]
+                            },
+                            {
+                                "equals": 1,
+                                "path": [
+                                    "count"
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "event": "browse",
+                        "expect": "queued",
+                        "input": {},
+                        "intents": [
+                            {}
+                        ],
+                        "via": "reader"
+                    },
+                    {
+                        "event": "browsed",
+                        "expect": "success",
+                        "input": {
+                            "operation": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                            "request": {},
+                            "result": {
+                                "code": "ok",
+                                "keys": [
+                                    "A-19"
+                                ],
+                                "values": [
+                                    "invoice α\n"
+                                ]
+                            },
+                            "status": "success"
+                        },
+                        "state": [
+                            {
+                                "equals": "success",
+                                "path": [
+                                    "last"
+                                ]
+                            },
+                            {
+                                "equals": [
+                                    "A-19"
+                                ],
+                                "path": [
+                                    "keys"
+                                ]
+                            },
+                            {
+                                "equals": [
+                                    "invoice α\n"
+                                ],
+                                "path": [
+                                    "values"
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "name": "failed-read",
+                "steps": [
+                    {
+                        "event": "pull",
+                        "expect": "queued",
+                        "input": {},
+                        "intents": [
+                            {}
+                        ],
+                        "via": "source"
+                    },
+                    {
+                        "event": "pulled",
+                        "expect": "success",
+                        "input": {
+                            "operation": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                            "request": {},
+                            "result": {
+                                "code": "ok",
+                                "content": "invoice α\n",
+                                "size": 11
+                            },
+                            "status": "success"
+                        },
+                        "state": [
+                            {
+                                "equals": "success",
+                                "path": [
+                                    "last"
+                                ]
+                            },
+                            {
+                                "equals": "invoice α\n",
+                                "path": [
+                                    "text"
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "event": "pull",
+                        "expect": "queued",
+                        "input": {},
+                        "intents": [
+                            {}
+                        ],
+                        "via": "source"
+                    },
+                    {
+                        "event": "pulled",
+                        "expect": "refused",
+                        "input": {
+                            "operation": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                            "request": {},
+                            "result": {
+                                "code": "invalid-utf8",
+                                "content": "",
+                                "size": 0
+                            },
+                            "status": "refused"
+                        },
+                        "state": [
+                            {
+                                "equals": "refused",
+                                "path": [
+                                    "last"
+                                ]
+                            },
+                            {
+                                "equals": "",
+                                "path": [
+                                    "text"
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "error": "reject:no-document",
+                        "event": "save",
+                        "input": "A-19"
+                    }
+                ]
+            },
+            {
+                "name": "empty-db",
+                "steps": [
+                    {
+                        "event": "count",
+                        "expect": "queued",
+                        "input": {},
+                        "intents": [
+                            {}
+                        ],
+                        "via": "size"
+                    },
+                    {
+                        "event": "counted",
+                        "expect": "success",
+                        "input": {
+                            "operation": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                            "request": {},
+                            "result": {
+                                "code": "ok",
+                                "count": 0
+                            },
+                            "status": "success"
+                        },
+                        "state": [
+                            {
+                                "equals": "success",
+                                "path": [
+                                    "last"
+                                ]
+                            },
+                            {
+                                "equals": 0,
+                                "path": [
+                                    "count"
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "event": "browse",
+                        "expect": "queued",
+                        "input": {},
+                        "intents": [
+                            {}
+                        ],
+                        "via": "reader"
+                    },
+                    {
+                        "event": "browsed",
+                        "expect": "success",
+                        "input": {
+                            "operation": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                            "request": {},
+                            "result": {
+                                "code": "ok",
+                                "keys": [],
+                                "values": []
+                            },
+                            "status": "success"
+                        },
+                        "state": [
+                            {
+                                "equals": "success",
+                                "path": [
+                                    "last"
+                                ]
+                            },
+                            {
+                                "equals": [],
+                                "path": [
+                                    "keys"
+                                ]
+                            },
+                            {
+                                "equals": [],
+                                "path": [
+                                    "values"
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "properties": []
+    },
+    "events": {
+        "browse": {
+            "capability": "reader",
+            "choices": [
+                "reader"
+            ],
+            "input": "Empty",
+            "intents": [
+                "list",
+                "Empty",
+                [
+                    "record",
+                    "Empty",
+                    {}
+                ]
+            ],
+            "next": [
+                "var",
+                "state"
+            ],
+            "out": [
+                "lit",
+                "Text",
+                "queued"
+            ],
+            "result": "Text"
+        },
+        "browsed": {
+            "input": "RowsNotice",
+            "next": [
+                "with",
+                [
+                    "with",
+                    [
+                        "with",
+                        [
+                            "var",
+                            "state"
+                        ],
+                        "last",
+                        [
+                            "get",
+                            [
+                                "var",
+                                "input"
+                            ],
+                            "status"
+                        ]
+                    ],
+                    "keys",
+                    [
+                        "get",
+                        [
+                            "get",
+                            [
+                                "var",
+                                "input"
+                            ],
+                            "result"
+                        ],
+                        "keys"
+                    ]
+                ],
+                "values",
+                [
+                    "get",
+                    [
+                        "get",
+                        [
+                            "var",
+                            "input"
+                        ],
+                        "result"
+                    ],
+                    "values"
+                ]
+            ],
+            "out": [
+                "get",
+                [
+                    "var",
+                    "input"
+                ],
+                "status"
+            ],
+            "result": "Text"
+        },
+        "count": {
+            "capability": "size",
+            "choices": [
+                "size"
+            ],
+            "input": "Empty",
+            "intents": [
+                "list",
+                "Empty",
+                [
+                    "record",
+                    "Empty",
+                    {}
+                ]
+            ],
+            "next": [
+                "var",
+                "state"
+            ],
+            "out": [
+                "lit",
+                "Text",
+                "queued"
+            ],
+            "result": "Text"
+        },
+        "counted": {
+            "input": "CountNotice",
+            "next": [
+                "with",
+                [
+                    "with",
+                    [
+                        "var",
+                        "state"
+                    ],
+                    "last",
+                    [
+                        "get",
+                        [
+                            "var",
+                            "input"
+                        ],
+                        "status"
+                    ]
+                ],
+                "count",
+                [
+                    "get",
+                    [
+                        "get",
+                        [
+                            "var",
+                            "input"
+                        ],
+                        "result"
+                    ],
+                    "count"
+                ]
+            ],
+            "out": [
+                "get",
+                [
+                    "var",
+                    "input"
+                ],
+                "status"
+            ],
+            "result": "Text"
+        },
+        "find": {
+            "capability": "lookup",
+            "choices": [
+                "lookup"
+            ],
+            "input": "Text",
+            "intents": [
+                "list",
+                "Key",
+                [
+                    "record",
+                    "Key",
+                    {
+                        "key": [
+                            "var",
+                            "input"
+                        ]
+                    }
+                ]
+            ],
+            "next": [
+                "var",
+                "state"
+            ],
+            "out": [
+                "lit",
+                "Text",
+                "queued"
+            ],
+            "result": "Text"
+        },
+        "found": {
+            "input": "FoundNotice",
+            "next": [
+                "with",
+                [
+                    "with",
+                    [
+                        "var",
+                        "state"
+                    ],
+                    "last",
+                    [
+                        "get",
+                        [
+                            "var",
+                            "input"
+                        ],
+                        "status"
+                    ]
+                ],
+                "found",
+                [
+                    "get",
+                    [
+                        "get",
+                        [
+                            "var",
+                            "input"
+                        ],
+                        "result"
+                    ],
+                    "value"
+                ]
+            ],
+            "out": [
+                "get",
+                [
+                    "var",
+                    "input"
+                ],
+                "status"
+            ],
+            "result": "Text"
+        },
+        "pull": {
+            "capability": "source",
+            "choices": [
+                "source"
+            ],
+            "input": "Empty",
+            "intents": [
+                "list",
+                "Empty",
+                [
+                    "record",
+                    "Empty",
+                    {}
+                ]
+            ],
+            "next": [
+                "with",
+                [
+                    "var",
+                    "state"
+                ],
+                "text",
+                [
+                    "lit",
+                    "Text",
+                    ""
+                ]
+            ],
+            "out": [
+                "lit",
+                "Text",
+                "queued"
+            ],
+            "result": "Text"
+        },
+        "pulled": {
+            "input": "DocumentNotice",
+            "next": [
+                "with",
+                [
+                    "with",
+                    [
+                        "var",
+                        "state"
+                    ],
+                    "last",
+                    [
+                        "get",
+                        [
+                            "var",
+                            "input"
+                        ],
+                        "status"
+                    ]
+                ],
+                "text",
+                [
+                    "if",
+                    [
+                        "eq",
+                        [
+                            "get",
+                            [
+                                "var",
+                                "input"
+                            ],
+                            "status"
+                        ],
+                        [
+                            "lit",
+                            "Text",
+                            "success"
+                        ]
+                    ],
+                    [
+                        "get",
+                        [
+                            "get",
+                            [
+                                "var",
+                                "input"
+                            ],
+                            "result"
+                        ],
+                        "content"
+                    ],
+                    [
+                        "lit",
+                        "Text",
+                        ""
+                    ]
+                ]
+            ],
+            "out": [
+                "get",
+                [
+                    "var",
+                    "input"
+                ],
+                "status"
+            ],
+            "result": "Text"
+        },
+        "save": {
+            "capability": "writer",
+            "choices": [
+                "writer"
+            ],
+            "input": "Text",
+            "intents": [
+                "list",
+                "Entry",
+                [
+                    "record",
+                    "Entry",
+                    {
+                        "key": [
+                            "var",
+                            "input"
+                        ],
+                        "value": [
+                            "get",
+                            [
+                                "var",
+                                "state"
+                            ],
+                            "text"
+                        ]
+                    }
+                ]
+            ],
+            "next": [
+                "require",
+                [
+                    "not",
+                    [
+                        "eq",
+                        [
+                            "get",
+                            [
+                                "var",
+                                "state"
+                            ],
+                            "text"
+                        ],
+                        [
+                            "lit",
+                            "Text",
+                            ""
+                        ]
+                    ]
+                ],
+                "no-document",
+                [
+                    "var",
+                    "state"
+                ]
+            ],
+            "out": [
+                "lit",
+                "Text",
+                "queued"
+            ],
+            "result": "Text"
+        },
+        "saved": {
+            "input": "SavedNotice",
+            "next": [
+                "with",
+                [
+                    "var",
+                    "state"
+                ],
+                "last",
+                [
+                    "get",
+                    [
+                        "var",
+                        "input"
+                    ],
+                    "status"
+                ]
+            ],
+            "out": [
+                "get",
+                [
+                    "var",
+                    "input"
+                ],
+                "status"
+            ],
+            "result": "Text"
+        }
+    },
+    "format": "AURA22",
+    "functions": {},
+    "initial": {
+        "count": 0,
+        "found": "",
+        "keys": [],
+        "last": "",
+        "text": "",
+        "values": []
+    },
+    "stateType": "Desk",
+    "types": {
+        "Count": {
+            "code": "Text",
+            "count": "Int"
+        },
+        "CountNotice": {
+            "operation": "Text",
+            "request": "Empty",
+            "result": "Count",
+            "status": "Text"
+        },
+        "Desk": {
+            "count": "Int",
+            "found": "Text",
+            "keys": "List:Text",
+            "last": "Text",
+            "text": "Text",
+            "values": "List:Text"
+        },
+        "Document": {
+            "code": "Text",
+            "content": "Text",
+            "size": "Int"
+        },
+        "DocumentNotice": {
+            "operation": "Text",
+            "request": "Empty",
+            "result": "Document",
+            "status": "Text"
+        },
+        "Empty": {},
+        "Entry": {
+            "key": "Text",
+            "value": "Text"
+        },
+        "Found": {
+            "code": "Text",
+            "key": "Text",
+            "value": "Text"
+        },
+        "FoundNotice": {
+            "operation": "Text",
+            "request": "Key",
+            "result": "Found",
+            "status": "Text"
+        },
+        "Key": {
+            "key": "Text"
+        },
+        "Rows": {
+            "code": "Text",
+            "keys": "List:Text",
+            "values": "List:Text"
+        },
+        "RowsNotice": {
+            "operation": "Text",
+            "request": "Empty",
+            "result": "Rows",
+            "status": "Text"
+        },
+        "Saved": {
+            "code": "Text",
+            "key": "Text"
+        },
+        "SavedNotice": {
+            "operation": "Text",
+            "request": "Entry",
+            "result": "Saved",
+            "status": "Text"
+        }
+    }
+}

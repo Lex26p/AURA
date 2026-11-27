@@ -1,0 +1,25 @@
+-- The CXX compiler identification is Clang 21.1.8
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/clang++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.5.5") found components: Crypto
+-- Found Python3: /usr/bin/python3 (found version "3.14.4") found components: Interpreter
+-- Configuring done (10.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/sansa/.cache/aura-v15.5vfaxzvL/clang
+[1/14] Building CXX object CMakeFiles/aura_semantics.dir/mnt/c/Projects/AURA/v1.4/value.cpp.o
+[2/14] Building CXX object CMakeFiles/aura_semantics.dir/mnt/c/Projects/AURA/v1.4/execution.cpp.o
+[3/14] Building CXX object CMakeFiles/aura_semantics.dir/mnt/c/Projects/AURA/v1.4/model.cpp.o
+[4/14] Building CXX object CMakeFiles/aura_semantics.dir/mnt/c/Projects/AURA/v1.4/run.cpp.o
+[5/14] Building CXX object CMakeFiles/aura_semantics.dir/mnt/c/Projects/AURA/v1.4/development.cpp.o
+[6/14] Building CXX object CMakeFiles/aura_semantics.dir/mnt/c/Projects/AURA/v1.4/validation.cpp.o
+[7/14] Linking CXX static library libaura_semantics.a
+[8/14] Building CXX object CMakeFiles/aura.dir/linux/channel.cpp.o
+[9/14] Building CXX object CMakeFiles/aura.dir/linux/main.cpp.o
+[10/14] Building CXX object CMakeFiles/aura.dir/linux/store.cpp.o
+[11/14] Building CXX object CMakeFiles/aura.dir/linux/identity.cpp.o
+[12/14] Linking CXX executable aura
+[13/14] Building CXX object CMakeFiles/aura_engine_tests.dir/mnt/c/Projects/AURA/v1.4/tests/engine.cpp.o
+[14/14] Linking CXX executable aura_engine_tests

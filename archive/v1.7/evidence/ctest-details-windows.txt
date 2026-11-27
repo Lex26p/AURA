@@ -1,0 +1,234 @@
+Start testing: Nov 19 17:07 RTZ 2 (çèìà)
+----------------------------------------------------------
+5/9 Testing: development
+5/9 Test: development
+Command: "C:/Users/pereverworkki/AppData/Local/Programs/Python/Python313/python.exe" "C:/Projects/AURA/v1.7/tests/development.py" "C:/Users/pereverworkki/AppData/Local/Temp/aura-v17-BWHk097W/Release/aura.exe"
+Directory: C:/Users/pereverworkki/AppData/Local/Temp/aura-v17-BWHk097W
+"development" start time: Nov 19 17:07 RTZ 2 (çèìà)
+Output:
+----------------------------------------------------------
+PASS guide, empty baseline, direct nested dependencies and literal list
+PASS invalid MARK, exact trace length range, DRAFT and admission guard
+PASS malformed DEFINE retains READY; signature edit preserves body, invalidates verdict and permits repair
+PASS first output and state differences, preserved READY hash and owner admission
+<end of output>
+Test time =   3.00 sec
+----------------------------------------------------------
+Test Passed.
+"development" end time: Nov 19 17:07 RTZ 2 (çèìà)
+"development" time elapsed: 00:00:02
+----------------------------------------------------------
+
+7/9 Testing: journal_integrity
+7/9 Test: journal_integrity
+Command: "C:/Users/pereverworkki/AppData/Local/Programs/Python/Python313/python.exe" "C:/Projects/AURA/v1.7/tests/journal_integrity.py" "C:/Users/pereverworkki/AppData/Local/Temp/aura-v17-BWHk097W/Release/aura.exe"
+Directory: C:/Users/pereverworkki/AppData/Local/Temp/aura-v17-BWHk097W
+"journal_integrity" start time: Nov 19 17:07 RTZ 2 (çèìà)
+Output:
+----------------------------------------------------------
+PASS owner binding, operation namespaces, forged callback and atomic batch rejection
+PASS reverse-order completion, failed logical handler retains success, terminal deduplication
+PASS replay rejects 8 inconsistent fixture images; no additional provider traffic
+PASS interrupted send guards fresh inputs and dispatch until recovery; unknown permits unrelated work
+<end of output>
+Test time =   3.13 sec
+----------------------------------------------------------
+Test Passed.
+"journal_integrity" end time: Nov 19 17:07 RTZ 2 (çèìà)
+"journal_integrity" time elapsed: 00:00:03
+----------------------------------------------------------
+
+1/9 Testing: engine
+1/9 Test: engine
+Command: "C:/Users/pereverworkki/AppData/Local/Temp/aura-v17-BWHk097W/Release/aura_engine_tests.exe"
+Directory: C:/Users/pereverworkki/AppData/Local/Temp/aura-v17-BWHk097W
+"engine" start time: Nov 19 17:07 RTZ 2 (çèìà)
+Output:
+----------------------------------------------------------
+48 low-level checks passed
+<end of output>
+Test time =   0.48 sec
+----------------------------------------------------------
+Test Passed.
+"engine" end time: Nov 19 17:07 RTZ 2 (çèìà)
+"engine" time elapsed: 00:00:00
+----------------------------------------------------------
+
+6/9 Testing: capabilities
+6/9 Test: capabilities
+Command: "C:/Users/pereverworkki/AppData/Local/Programs/Python/Python313/python.exe" "C:/Projects/AURA/v1.7/tests/capabilities.py" "C:/Users/pereverworkki/AppData/Local/Temp/aura-v17-BWHk097W/Release/aura.exe"
+Directory: C:/Users/pereverworkki/AppData/Local/Temp/aura-v17-BWHk097W
+"capabilities" start time: Nov 19 17:07 RTZ 2 (çèìà)
+Output:
+----------------------------------------------------------
+PASS owner-named request and result event
+PASS pure model does not require an adapter
+PASS missing intents rejected
+PASS missing capability rejected
+PASS closed capability registry
+PASS undeclared event authority
+PASS invalid binding adapter=unregistered
+PASS invalid binding minAmount=0
+PASS invalid binding maxAmount=1
+PASS invalid binding request=Int
+PASS invalid binding resultEvent=absent-handler
+PASS invalid binding resultEvent=pay
+PASS malformed external outcome schema
+PASS request has surplus authority parameter
+PASS unreachable intent branch still type-checked
+PASS no calls to undeclared adapter primitives
+PASS owner has to state expected intentions
+PASS callback cannot expect a payment intention
+PASS invalid oracle parameters
+PASS counterexample identifies expected and actual requests
+PASS intents and output observe same pre-step state
+PASS event may request no action
+PASS order='' rejects whole step
+PASS amount=1 rejects whole step
+PASS amount=100 rejects whole step
+PASS count=2 rejects whole step
+PASS inclusive owner boundary 2
+PASS inclusive owner boundary 99
+PASS external result status unknown
+PASS external result status refused
+PASS external result status success
+PASS external result status bogus
+Passed 32 V1.7 capability checks.
+<end of output>
+Test time =   1.48 sec
+----------------------------------------------------------
+Test Passed.
+"capabilities" end time: Nov 19 17:07 RTZ 2 (çèìà)
+"capabilities" time elapsed: 00:00:01
+----------------------------------------------------------
+
+2/9 Testing: operators
+2/9 Test: operators
+Command: "C:/Users/pereverworkki/AppData/Local/Temp/aura-v17-BWHk097W/Release/aura_operators_tests.exe"
+Directory: C:/Users/pereverworkki/AppData/Local/Temp/aura-v17-BWHk097W
+"operators" start time: Nov 19 17:07 RTZ 2 (çèìà)
+Output:
+----------------------------------------------------------
+44 V1.7 operator checks passed
+<end of output>
+Test time =   1.69 sec
+----------------------------------------------------------
+Test Passed.
+"operators" end time: Nov 19 17:07 RTZ 2 (çèìà)
+"operators" time elapsed: 00:00:01
+----------------------------------------------------------
+
+3/9 Testing: payment_service
+3/9 Test: payment_service
+Command: "C:/Users/pereverworkki/AppData/Local/Programs/Python/Python313/python.exe" "C:/Projects/AURA/v1.7/tests/payment_service.py" "C:/Users/pereverworkki/AppData/Local/Temp/aura-v17-BWHk097W/Release/aura_adapter_probe.exe"
+Directory: C:/Users/pereverworkki/AppData/Local/Temp/aura-v17-BWHk097W
+"payment_service" start time: Nov 19 17:07 RTZ 2 (çèìà)
+Output:
+----------------------------------------------------------
+test_committed_effect_is_visible_while_response_held (__main__.ServiceTest.test_committed_effect_is_visible_while_response_held) ... ok
+test_idempotent_parallel_and_parameter_conflict (__main__.ServiceTest.test_idempotent_parallel_and_parameter_conflict) ... ok
+test_ledger_and_policy_pinned_before_charge (__main__.ServiceTest.test_ledger_and_policy_pinned_before_charge) ... ok
+test_loss_before_and_after_and_durable_refusal (__main__.ServiceTest.test_loss_before_and_after_and_durable_refusal) ... ok
+test_manual_provider_demonstrates_unsafe_raw_retry (__main__.ServiceTest.test_manual_provider_demonstrates_unsafe_raw_retry) ... ok
+test_native_exchange (__main__.ServiceTest.test_native_exchange) ... ok
+test_native_rejects_malformed_replies (__main__.ServiceTest.test_native_rejects_malformed_replies) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 5.441s
+
+OK
+<end of output>
+Test time =   5.60 sec
+----------------------------------------------------------
+Test Passed.
+"payment_service" end time: Nov 19 17:07 RTZ 2 (çèìà)
+"payment_service" time elapsed: 00:00:05
+----------------------------------------------------------
+
+4/9 Testing: validation
+4/9 Test: validation
+Command: "C:/Users/pereverworkki/AppData/Local/Programs/Python/Python313/python.exe" "C:/Projects/AURA/v1.7/tests/validation.py" "C:/Users/pereverworkki/AppData/Local/Temp/aura-v17-BWHk097W/Release/aura.exe"
+Directory: C:/Users/pereverworkki/AppData/Local/Temp/aura-v17-BWHk097W
+"validation" start time: Nov 19 17:07 RTZ 2 (çèìà)
+Output:
+----------------------------------------------------------
+PASS Predicate precedes bound, negative bound is a domain error; rollback holds
+PASS Insufficient local bound produces a resource outcome and preserves state
+PASS Unexpected resource refusal produces a counterexample
+PASS Unknown limit type
+PASS Predicate must be Bool
+PASS Accumulator type invariant
+PASS Initializer is outside binder
+PASS Limit is outside binder
+PASS Both lazy disjunction operands checked
+PASS Quotient operand type
+PASS Remainder operand type
+PASS Fallback branch checked even on success
+PASS Invalid recover code 'resource-limit'
+PASS Invalid recover code 'iteration-limit'
+PASS Invalid recover code 'input-type'
+PASS Invalid recover code 'reject:'
+PASS Invalid recover code 'reject:a\x00b'
+PASS Malformed iterate
+PASS No arbitrary contract error strings
+PASS Type-correct wrong body is rejected by owner examples
+PASS Exact domain recovery leaves a resource refusal visible
+PASS Handled divide-by-zero and lazy fallback
+PASS Unmatched error remains a domain failure
+PASS Unexecuted nested loop in unused function is still checked
+PASS Global budget wins before a huge local bound
+Passed 25 V1.7 validation checks.
+<end of output>
+Test time =   1.26 sec
+----------------------------------------------------------
+Test Passed.
+"validation" end time: Nov 19 17:07 RTZ 2 (çèìà)
+"validation" time elapsed: 00:00:01
+----------------------------------------------------------
+
+9/9 Testing: ai_replay
+9/9 Test: ai_replay
+Command: "C:/Users/pereverworkki/AppData/Local/Programs/Python/Python313/python.exe" "C:/Projects/AURA/v1.7/tests/ai_replay.py" "C:/Users/pereverworkki/AppData/Local/Temp/aura-v17-BWHk097W/Release/aura.exe"
+Directory: C:/Users/pereverworkki/AppData/Local/Temp/aura-v17-BWHk097W
+"ai_replay" start time: Nov 19 17:07 RTZ 2 (çèìà)
+Output:
+----------------------------------------------------------
+PASS 12 author: 12 provider interactions reproduced, R1 admitted 2824cf5570f39451a5ae33cb19816cb5a46402311563c8b6066511015ac18695
+PASS 12 improve: 9 provider interactions reproduced, R2 admitted 46636ed57f9614bac36d69e04d8ab62d1cf1773458606c20eabc8ea1e794509e
+<end of output>
+Test time =   1.97 sec
+----------------------------------------------------------
+Test Passed.
+"ai_replay" end time: Nov 19 17:07 RTZ 2 (çèìà)
+"ai_replay" time elapsed: 00:00:01
+----------------------------------------------------------
+
+8/9 Testing: payments
+8/9 Test: payments
+Command: "C:/Users/pereverworkki/AppData/Local/Programs/Python/Python313/python.exe" "C:/Projects/AURA/v1.7/tests/payments.py" "C:/Users/pereverworkki/AppData/Local/Temp/aura-v17-BWHk097W/Release/aura.exe"
+Directory: C:/Users/pereverworkki/AppData/Local/Temp/aura-v17-BWHk097W
+"payments" start time: Nov 19 17:07 RTZ 2 (çèìà)
+Output:
+----------------------------------------------------------
+PASS 01 success and order state
+PASS 02 definitive refusal
+PASS 03 lost request before execution
+PASS 04 committed debit and lost response
+PASS 05 same-key retry and terminal duplicate
+PASS 06 changed parameters rejected
+PASS 07 process exit after durable intent, before dispatch
+PASS 08 native process killed after provider commit, before receiving reply
+PASS 09 recover unknown using read-only query
+PASS 10 replay online/offline, provider counters unchanged (idempotent)
+PASS manual policy, read-only recovery and ambiguous absence
+PASS 10 replay online/offline, provider counters unchanged (manual)
+logical-sha256=9549ece186e3bbce7cf31532d8fb8c11cb57bb63ec2bf3d1edaa047b1aa0c7a4
+<end of output>
+Test time =  16.13 sec
+----------------------------------------------------------
+Test Passed.
+"payments" end time: Nov 19 17:07 RTZ 2 (çèìà)
+"payments" time elapsed: 00:00:16
+----------------------------------------------------------
+
+End testing: Nov 19 17:07 RTZ 2 (çèìà)

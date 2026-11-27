@@ -1,0 +1,50 @@
+{
+  "id": "schedule",
+  "base": 2,
+  "actions": [
+    {
+      "op": "create",
+      "entity": "Tasks",
+      "id": "t-read",
+      "values": {
+        "title": "Read model",
+        "priority": 2,
+        "project": "p-atlas",
+        "due": "2026-11-23"
+      }
+    },
+    {
+      "op": "create",
+      "entity": "Tasks",
+      "id": "t-index",
+      "values": {
+        "title": "Index model",
+        "priority": 3,
+        "project": "p-atlas",
+        "due": "2026-11-25"
+      }
+    },
+    {
+      "op": "create",
+      "entity": "Tasks",
+      "id": "t-test",
+      "values": {
+        "title": "Verify model",
+        "priority": 2,
+        "project": "p-atlas",
+        "due": "2026-11-25"
+      }
+    },
+    {
+      "op": "create",
+      "entity": "Tasks",
+      "id": "t-out",
+      "values": {
+        "title": "Orbit task",
+        "assignee": "u-boris",
+        "project": "p-orbit",
+        "due": "2026-11-22"
+      }
+    }
+  ]
+}

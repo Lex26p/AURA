@@ -1,0 +1,23 @@
+Test project /home/sansa/.cache/aura-v17.BWHk097W
+    Start 3: payment_service
+    Start 7: journal_integrity
+    Start 2: operators
+1/9 Test #2: operators ........................   Passed    0.48 sec
+    Start 4: validation
+2/9 Test #4: validation .......................   Passed    0.42 sec
+    Start 5: development
+3/9 Test #7: journal_integrity ................   Passed    1.08 sec
+    Start 6: capabilities
+4/9 Test #5: development ......................   Passed    0.41 sec
+    Start 1: engine
+5/9 Test #6: capabilities .....................   Passed    0.23 sec
+    Start 8: payments
+6/9 Test #1: engine ...........................   Passed    0.01 sec
+    Start 9: ai_replay
+7/9 Test #9: ai_replay ........................   Passed    0.30 sec
+8/9 Test #3: payment_service ..................   Passed    6.83 sec
+9/9 Test #8: payments .........................   Passed    8.07 sec
+
+100% tests passed, 0 tests failed out of 9
+
+Total Test time (real) =   9.39 sec

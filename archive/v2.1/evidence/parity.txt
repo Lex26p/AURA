@@ -1,0 +1,3 @@
+logical-windows.json = logical-linux.json: 15868 bytes, SHA-256 5bf277de2a8e8579c60b1336dd01f38ce79ad123b59a61cb2fe4538ea947e335
+author-windows.json = author-linux.json: 5802 bytes, SHA-256 db29a46ec76af94aa4c1d7377f1b390c78fb3934e1f38e6aeb37b071e5315310
+PASS 15 native Windows x64 and Linux x64 logical parity

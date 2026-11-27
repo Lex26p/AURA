@@ -1,0 +1,76 @@
+AURA V1.5 native storage and SHA-256 probe, WSL2 Ubuntu 26.04.1 LTS.
+Each compiler builds linux/{store,identity}.cpp with the V1.4 headers and a focused process-level driver. Compiler flags: -std=c++17 -O2 -Wall -Wextra -Werror -lcrypto. Clang uses --gcc-install-dir corresponding to g++ -print-libgcc-file-name. Projects run on a fresh directory in the Ubuntu home filesystem.
+Invocation used: wsl.exe --exec python3 -c <probe below>. The same script can be run as a UTF-8 .py file inside WSL; adjust repo to your checkout.
+
+Captured output:
+
+Platform Linux 6.18.40.1-microsoft-standard-WSL2 x86_64
+libcrypto 3.5.5
+Source Windows AURAIMG/14: 13510 bytes, SHA256 4ab4452d6f0d8c476daa5c761a26ccb237aad7f42396a438eb75e32a7febe5e1
+Probe project filesystem: ext4
+Compiler: g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+PASS OpenSSL digest empty bytes and text containing an embedded NUL vs hashlib
+PASS complete imported V1.4 image re-encoded byte-for-byte
+PASS corrupted CRC and truncated image rejected without publication
+PASS unacknowledged commit interrupted before rename (81) or after directory fsync (82)
+PASS contention refuses readers and writers, releases normally after holder closes
+Compiler: Ubuntu clang version 21.1.8 (6ubuntu1)
+PASS OpenSSL digest empty bytes and text containing an embedded NUL vs hashlib
+PASS complete imported V1.4 image re-encoded byte-for-byte
+PASS corrupted CRC and truncated image rejected without publication
+PASS unacknowledged commit interrupted before rename (81) or after directory fsync (82)
+PASS contention refuses readers and writers, releases normally after holder closes
+PASS both compilers completed all probe groups
+
+Exact Python probe:
+
+from pathlib import Path
+import fcntl, hashlib, os, platform, subprocess, tempfile
+repo=Path('/mnt/c/Projects/AURA')
+def out(*args):
+    return subprocess.check_output(args,text=True).strip()
+print('Platform',platform.system(),platform.release(),platform.machine())
+print('libcrypto',out('pkg-config','--modversion','libcrypto'))
+src=(repo/'v1.4/evidence/live/project/project.aura').read_bytes()
+print('Source Windows AURAIMG/14:',len(src),'bytes, SHA256',hashlib.sha256(src).hexdigest())
+gcc_dir=Path(out('g++','-print-libgcc-file-name')).parent
+with tempfile.TemporaryDirectory(prefix='aura15-store-', dir=Path.home()) as temp:
+    work=Path(temp)
+    print('Probe project filesystem:',out('findmnt','-no','FSTYPE','-T',work))
+    assert out('findmnt','-no','FSTYPE','-T',work)=='ext4'
+    (work/'probe.cpp').write_text("#include \"store.hpp\"\n#include <iostream>\nint main(int n, char** a) {\n    try {\n        if (n < 3) return 3;\n        std::string op(a[1]);\n        if (op == \"hash\") {\n            std::cout << aura::digest({}) << ' ' << aura::hash_text(std::string(\"a\\0b\",3));\n            return 0;\n        }\n        aura::Store store(a[2]);\n        if (op == \"roundtrip\") { store.save(store.load()); return 0; }\n        if (op == \"get\") { std::cout << store.load().at(\"sample\"); return 0; }\n        if (op == \"set\" && n == 4) {\n            auto p = store.exists() ? store.load() : aura::Project{{\"active\",\"-\"},{\"catalog\",\"template\"},{\"head\",\"-\"}};\n            p[\"sample\"]=a[3]; store.save(p); return 0;\n        }\n        return 3;\n    } catch (const std::exception& e) { std::cerr << e.what() << '\\n'; return 1; }\n}")
+    for cc in ('g++','clang++'):
+        flags=[] if cc=='g++' else ['--gcc-install-dir='+str(gcc_dir)]
+        print('Compiler:',out(cc,'--version').splitlines()[0])
+        exe=work/(cc+'-probe')
+        subprocess.run([cc,*flags,'-std=c++17','-O2','-Wall','-Wextra','-Werror','-I',str(repo/'v1.4'),str(repo/'v1.5/linux/store.cpp'),str(repo/'v1.5/linux/identity.cpp'),str(work/'probe.cpp'),'-lcrypto','-o',exe],check=True)
+        project=work/cc; project.mkdir()
+        def invoke(op,*args,want=0,crash=None):
+            env=os.environ.copy(); env.pop('AURA_CRASH',None)
+            if crash: env['AURA_CRASH']=crash
+            got=subprocess.run([exe,op,project,*args],env=env,capture_output=True,text=True)
+            if got.returncode != want: raise RuntimeError((op,got.returncode,got.stderr))
+            return got.stdout
+        assert invoke('hash')==' '.join(hashlib.sha256(b).hexdigest() for b in (b'',b'a\0b'))
+        print('PASS OpenSSL digest empty bytes and text containing an embedded NUL vs hashlib')
+        image=project/'project.aura'; image.write_bytes(src); invoke('roundtrip')
+        assert image.read_bytes()==src
+        print('PASS complete imported V1.4 image re-encoded byte-for-byte')
+        corrupt=bytearray(src); corrupt[-1]^=1; image.write_bytes(corrupt)
+        invoke('roundtrip',want=1); assert image.read_bytes()==corrupt
+        image.write_bytes(src[:-1]); invoke('roundtrip',want=1); assert image.read_bytes()==src[:-1]
+        print('PASS corrupted CRC and truncated image rejected without publication')
+        image.unlink()
+        invoke('set','old'); old=image.read_bytes()
+        invoke('set','new',crash='before',want=81)
+        assert image.read_bytes()==old and invoke('get')=='old' and (project/'project.pending').is_file()
+        invoke('set','new',crash='after',want=82)
+        assert invoke('get')=='new' and not (project/'project.pending').exists()
+        print('PASS unacknowledged commit interrupted before rename (81) or after directory fsync (82)')
+        with (project/'writer.lock').open('rb') as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX|fcntl.LOCK_NB)
+            invoke('get',want=1); invoke('set','illicit',want=1)
+        assert invoke('get')=='new'
+        print('PASS contention refuses readers and writers, releases normally after holder closes')
+print('PASS both compilers completed all probe groups')
+

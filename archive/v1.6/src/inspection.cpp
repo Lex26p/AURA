@@ -1,0 +1,111 @@
+#include "inspection.hpp"
+#include "development.hpp"
+#include "run.hpp"
+#include "validation-static.hpp"
+#include <set>
+
+namespace aura {
+namespace {
+using Object = Value::Object;
+using List = Value::List;
+
+struct Uses {
+    std::map<Text, std::int64_t> operations;
+    std::set<Text> calls;
+
+    // The validator's descriptor marks expression operands. Literal data and binding
+    // names are never mistaken for executable nodes. checked_model ran first.
+    void visit(const Value& expression) {
+        const auto& a = std::get<List>(expression.data);
+        const auto& op = std::get<Text>(a.front().data);
+        ++operations[op];
+        if (op == "call") calls.insert(std::get<Text>(a.at(1).data));
+        const auto& pattern = validation_detail::shapes().at(op);
+        for (size_t i = 1; i < a.size(); ++i) {
+            const char kind = i <= pattern.size() ? pattern[i-1] : '*';
+            if (kind == 'e' || kind == '*') visit(a[i]);
+            if (kind == 'r') {
+                for (const auto& field : std::get<Object>(a[i].data)) visit(field.second);
+            }
+        }
+    }
+    Value summary() const {
+        List targets;
+        for (const auto& fn : calls) targets.emplace_back(fn);
+        Object counts;
+        for (const auto& item : operations) counts.emplace(item.first, Value(item.second));
+        return Value(Object{{"calls", Value(std::move(targets))}, {"operators", Value(std::move(counts))}});
+    }
+};
+}
+void check_signature(const Value& sig, const Value& types) {
+    const auto* object = std::get_if<Object>(&sig.data);
+    need(object && object->size()==2 && object->count("params") && object->count("returns"),
+         "DEFINE expects params and returns");
+    const auto& records = std::get<Object>(types.data);
+    auto known = [&](const Value& v) {
+        const auto* type = std::get_if<Text>(&v.data);
+        need(type && !type->empty(),"expected a type name");
+        const auto base = validation_detail::leaf(*type);
+        need(validation_detail::primitive(base) || records.count(base),"unknown type "+*type);
+    };
+    known(object->at("returns"));
+    const auto* params = std::get_if<List>(&object->at("params").data);
+    need(params,"params must be a list of [name,type] pairs");
+    std::set<Text> names;
+    for (const auto& p : *params) {
+        const auto* pair = std::get_if<List>(&p.data);
+        need(pair && pair->size()==2,"expected parameter [name,type]");
+        const auto* key = std::get_if<Text>(&pair->front().data);
+        need(key && !key->empty() && names.insert(*key).second,"empty or duplicate parameter name");
+        known(pair->at(1));
+    }
+}
+
+Text analyze(const App& app) {
+    Object functions, events;
+    for (const auto& [name, fn] : app.functions) {
+        Uses uses;
+        uses.visit(fn.body);
+        functions.emplace(name, uses.summary());
+    }
+    for (const auto& [name, e] : app.events) {
+        Uses next, out;
+        next.visit(e.next);
+        out.visit(e.out);
+        events.emplace(name, Value(Object{{"next",next.summary()},{"out",out.summary()}}));
+    }
+    return json(Value(Object{{"events",Value(std::move(events))},{"functions",Value(std::move(functions))}}));
+}
+
+Text compare(const App& first,const App& second,const Value& trace) {
+    const auto* steps = std::get_if<List>(&trace.data);
+    need(steps && !steps->empty() && steps->size() <= 64, "comparison requires 1 to 64 events");
+    auto left = first.initial, right = second.initial;
+    // Both apps come from one session with the same boundary and initial data.
+    for (size_t i=0; i<steps->size(); ++i) {
+        const int position=static_cast<int>(i+1);
+        const auto a=observe(first,left,steps->at(i),position);
+        const auto b=observe(second,right,steps->at(i),position);
+        if (a!=b || left!=right) {
+            return "DIFFERENT step="+std::to_string(position)+" input="+json(steps->at(i))+
+                   "\nleft="+a+"\nright="+b;
+        }
+    }
+    return "MATCH finite-trace steps="+std::to_string(steps->size())+" state-sha256="+hash_text(json(left));
+}
+
+const char* computation_guide() {
+    return R"(AURA16. Expressions are JSON arrays, evaluation is ordered and deterministic.
+DEFINE function {"params":[["paramName","Int"]],"returns":"Int"}. Parameter declarations are two-element arrays. DEFINE sets the signature and retains any existing body for renewed type checking. BODY function <expression> sets its implementation.
+event variables: input, state (both next and out see the old state). Records are nominal, maps use Text keys.
+["var",name], ["lit",type,value], ["record",type,{field:expr}], ["get",record,field], ["with",record,field,newValue]
+["list",itemType,...items], ["has",map,key], ["lookup",map,key], ["put",map,key,value], ["values",map], ["size",collection]
+["let",name,value,body], ["call",name,...args], ["if",cond,yes,no], ["and"|"or",a,b], ["not",a], ["require",cond,reason,value]
+["add"|"sub"|"mul"|"quot"|"rem"|"lt"|"le"|"eq",a,b]. Int is checked signed 64-bit. Quot truncates toward zero.
+["map"|"filter",items,item,body], ["fold",items,item,acc,initial,body]
+["iterate",name,initial,limit,continue,body]: initial and limit are evaluated once. Bind name to current value. False returns it, true requires remaining iterations. Negative limit: invalid-limit. Exhaustion: iteration-limit.
+["recover",expr,exactCode,fallback]: domain errors only (overflow, missing-key, divide-by-zero, invalid-limit, reject:<reason>). Resource errors escape. Fresh event budget shared by next and out. Iteration state is local to the event.
+ANALYZE returns direct calls and operator counts. MARK retains a typed alternative in this session. COMPARE takes a JSON array of event/input envelopes and reports the first difference versus MARK (or the accepted base). It is not a verdict. CHECK applies the owner contract and returns independent evidence.)";
+}
+}

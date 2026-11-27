@@ -1,0 +1,5 @@
+platform=Windows AMD64 core-sha256=d03f41e5aaa8a333fd3b3209ff20baf00b29b1d93d22a75c84acfd495cd4cc38
+PASS 11 s-stop: pid=2412 exited 0, first physical charge committed, second root queued
+PASS 12 s-resume + new s-serve: pid=28828 exited 0, roots=0, pending=0, first=paid, second=sold-out
+payment=302190f56e54797217fd19b61475240cb60b4ea9da923da6978cee54a1229fa4 starts=['call', 'query'] ledger-bytes=132 unchanged-sha256=ad41bebdd29463105df7f914679b0c99a6e4ed9ae4fa1205584b1f947116941c
+match app=shop segment=1 published=5 state-sha256=8132b722a2f4d8604a61055a0641f67576e01421470993a603591b51cbb96f97

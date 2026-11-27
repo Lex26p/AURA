@@ -1,0 +1,2 @@
+#pragma once
+inline constexpr char @kind@_manifest[] = R"AURASPEC(@descriptor_json@)AURASPEC";

@@ -1,0 +1,58 @@
+[
+  {
+    "event": "aggregate",
+    "input": {
+      "maxSteps": 15,
+      "batches": [
+        {
+          "enabled": true,
+          "pairs": [
+            {
+              "left": 391,
+              "right": 299
+            },
+            {
+              "left": 18,
+              "right": 24
+            }
+          ]
+        },
+        {
+          "enabled": false,
+          "pairs": [
+            {
+              "left": -1,
+              "right": 0
+            }
+          ]
+        },
+        {
+          "enabled": true,
+          "pairs": [
+            {
+              "left": 81,
+              "right": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "event": "aggregate",
+    "input": {
+      "maxSteps": 1,
+      "batches": [
+        {
+          "enabled": true,
+          "pairs": [
+            {
+              "left": 10,
+              "right": 6
+            }
+          ]
+        }
+      ]
+    }
+  }
+]

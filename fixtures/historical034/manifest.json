@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "entry": [
+    "app",
+    "D3"
+  ],
+  "modules": {
+    "lib": "fb384f1cfc2676de1c236b7d5b42719a8d04f120de401a983ad5fdccbb4c9793",
+    "app": "cae0aaa165a2a0593f5a2694aeb42586a08fea632b60a61e3d8c78c6f28448fe"
+  }
+}

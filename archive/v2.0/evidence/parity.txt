@@ -1,0 +1,9 @@
+compute: 2 publications, oracle=pass
+crash: 3 publications, oracle=unspecified
+opposite: 3 publications, oracle=unspecified
+orders: 7 publications, oracle=pass
+quotas: 3 publications, oracle=unspecified
+recovery: 2 publications, oracle=unspecified
+revoked: 3 publications, oracle=unspecified
+timeout: 3 publications, oracle=unspecified
+PASS 12 byte-identical logical reports: 22201 bytes, SHA-256 7d1d6d8e8e20db25c78e9c8a794de30aa3c4874e61fee41e35ec44af6e0d4564

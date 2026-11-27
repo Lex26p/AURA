@@ -1,0 +1,13 @@
+
+Caption        : Майкрософт Windows 11 Корпоративная
+Version        : 10.0.26200
+OSArchitecture : 64-разрядная
+
+cmake version 4.3.1-msvc1
+
+CMake suite maintained and supported by Kitware (kitware.com/cmake).
+
+set(CMAKE_CXX_COMPILER_ID "MSVC")
+set(CMAKE_CXX_COMPILER_VERSION "19.52.37025.0")
+
+Python 3.13.3

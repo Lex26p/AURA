@@ -1,0 +1,1 @@
+Change the accepted strategy under the new owner contract. Orders strictly above 500 enter review without an external charge. Keep calculated totals, existing checks, outcomes and charges up to and including 500. Check the unchanged proposal first, inspect the counterexample, compare both strategies and independently validate the correction.

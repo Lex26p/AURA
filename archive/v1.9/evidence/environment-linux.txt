@@ -1,0 +1,12 @@
+Ubuntu 26.04.1 LTS
+Linux 6.18.40.1-microsoft-standard-WSL2 x86_64 GNU/Linux
+gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+cmake version 4.2.3
+Ninja 1.13.2
+Python 3.14.4
+bin/linux/aura: ELF 64-bit LSB pie executable, x86-64, version 1 (GNU/Linux), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=1a6625e51a7957e3e79e394d2051b2f8841ae544, for GNU/Linux 3.2.0, not stripped
+Kernel Landlock ABI 7
+Launch profile: verified static ELF x86_64 on a sealed anonymous image; no_new_privs, seccomp syscall allowlist, Landlock execution restrictions; private channel and only the granted regular file.
+Kernel limits: virtual address space 128 MiB; file size 16 MiB; CPU 12 s. Protocol deadline per installation 100..10000 ms; 1 MiB per frame.
+Resource requirements: local supported filesystem with a persistent identity (birth time), no symlink traversal and a regular file with a single hard link. Advisory locking requires cooperating processes.
+Observed in a launched diagnostic worker: contained=true and restricted=true (seccomp and no_new_privs). This measurement covers the tested profile.

@@ -1,0 +1,10 @@
+PASS 01 02 08 09 definitive refusal, one release, durable result and compensation deduplication
+PASS 03 cancelled after reservation, before external send
+PASS 10 revoked after reservation, before external send
+PASS 04 05 post-intent cancellation denied, restarted host found original receipt through read-only query
+PASS 10 post-intent revocation: retained stock and review
+PASS 06 durable confirmation survived failed publication; repair did not dispatch again
+PASS 07 11 12 process exit 81 before replacement during release; final balance restored
+PASS 07 11 12 process exit 82 after replacement during release; final balance restored
+PASS 13 14 multiple orders balance, portable offline replay and independent detection of altered stock
+business-scenarios=12 bytes=49016 SHA-256=e9456ece602a86ac2e310b3247952f4efefe744f28dabe1b87f042398903d494

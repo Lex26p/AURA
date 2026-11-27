@@ -1,0 +1,2516 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "urn:aura:core0:1",
+ "title": "AURA Core0 / Mod/1 – W0 wire version 1",
+ "$ref": "#/$defs/Package",
+ "$defs": {
+  "Type": {
+   "oneOf": [
+    {
+     "enum": [
+      "Unit",
+      "Bool",
+      "U8",
+      "U32"
+     ]
+    },
+    {
+     "type": "object",
+     "properties": {
+      "nominal": {
+       "type": "object",
+       "properties": {
+        "module": {
+         "type": "string",
+         "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+        },
+        "def": {
+         "type": "string",
+         "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+        }
+       },
+       "required": [
+        "module",
+        "def"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "required": [
+      "nominal"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "array": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 4294967295
+      },
+      "element": {
+       "$ref": "#/$defs/Type"
+      }
+     },
+     "required": [
+      "array",
+      "element"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "result": {
+       "$ref": "#/$defs/Form"
+      }
+     },
+     "required": [
+      "result"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "ref": {
+       "enum": [
+        "read",
+        "write"
+       ]
+      },
+      "region": {
+       "type": "string",
+       "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+      },
+      "to": {
+       "$ref": "#/$defs/Type"
+      }
+     },
+     "required": [
+      "ref",
+      "region",
+      "to"
+     ],
+     "additionalProperties": false
+    }
+   ]
+  },
+  "Form": {
+   "enum": [
+    "U8.Overflow",
+    "U8.Underflow",
+    "U8.OutOfRange",
+    "U8.Overflow.Underflow",
+    "U32.Overflow",
+    "U32.Underflow",
+    "U32.Overflow.Underflow",
+    "U32.Bounds",
+    "Unit.Bounds",
+    "U32.ShortWrite.WriteFailure"
+   ]
+  },
+  "Effect": {
+   "oneOf": [
+    {
+     "type": "object",
+     "properties": {
+      "kind": {
+       "enum": [
+        "Read",
+        "Write"
+       ]
+      },
+      "region": {
+       "type": "string",
+       "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+      }
+     },
+     "required": [
+      "kind",
+      "region"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "kind": {
+       "const": "Emit"
+      },
+      "port": {
+       "enum": [
+        "stdout"
+       ]
+      }
+     },
+     "required": [
+      "kind",
+      "port"
+     ],
+     "additionalProperties": false
+    }
+   ]
+  },
+  "Contract": {
+   "type": "object",
+   "properties": {
+    "regions": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+     },
+     "maxItems": 65535
+    },
+    "parameters": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string",
+        "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+       },
+       "type": {
+        "$ref": "#/$defs/Type"
+       }
+      },
+      "required": [
+       "id",
+       "type"
+      ],
+      "additionalProperties": false
+     },
+     "maxItems": 65535
+    },
+    "result": {
+     "$ref": "#/$defs/Type"
+    },
+    "effects": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Effect"
+     },
+     "maxItems": 65535
+    },
+    "requires": {
+     "type": "array",
+     "items": {
+      "enum": [
+       "initialized",
+       "live",
+       "preservePrefix",
+       "releaseLocalLoans"
+      ]
+     },
+     "maxItems": 65535
+    },
+    "ensures": {
+     "type": "array",
+     "items": {
+      "enum": [
+       "initialized",
+       "live",
+       "preservePrefix",
+       "releaseLocalLoans"
+      ]
+     },
+     "maxItems": 65535
+    }
+   },
+   "required": [
+    "regions",
+    "parameters",
+    "result",
+    "effects",
+    "requires",
+    "ensures"
+   ],
+   "additionalProperties": false
+  },
+  "callee": {
+   "oneOf": [
+    {
+     "type": "object",
+     "properties": {
+      "local": {
+       "type": "string",
+       "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+      }
+     },
+     "required": [
+      "local"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "binding": {
+       "type": "string",
+       "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+      }
+     },
+     "required": [
+      "binding"
+     ],
+     "additionalProperties": false
+    }
+   ]
+  },
+  "v": {
+   "oneOf": [
+    {
+     "type": "object",
+     "properties": {
+      "u8": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 255
+      }
+     },
+     "required": [
+      "u8"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "u32": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 4294967295
+      }
+     },
+     "required": [
+      "u32"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "bool": {
+       "type": "boolean"
+      }
+     },
+     "required": [
+      "bool"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "unit": {
+       "const": true
+      }
+     },
+     "required": [
+      "unit"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "param": {
+       "type": "string",
+       "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+      }
+     },
+     "required": [
+      "param"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "block": {
+       "type": "string",
+       "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+      },
+      "param": {
+       "type": "string",
+       "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+      }
+     },
+     "required": [
+      "block",
+      "param"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "node": {
+       "type": "string",
+       "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+      },
+      "slot": {
+       "const": 0
+      }
+     },
+     "required": [
+      "node",
+      "slot"
+     ],
+     "additionalProperties": false
+    }
+   ]
+  },
+  "edge": {
+   "type": "object",
+   "properties": {
+    "target": {
+     "type": "string",
+     "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+    },
+    "args": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/v"
+     },
+     "maxItems": 65535
+    }
+   },
+   "required": [
+    "target",
+    "args"
+   ],
+   "additionalProperties": false
+  },
+  "cases": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "tag": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+     },
+     "edge": {
+      "$ref": "#/$defs/edge"
+     }
+    },
+    "required": [
+     "tag",
+     "edge"
+    ],
+    "additionalProperties": false
+   },
+   "maxItems": 65535
+  },
+  "values": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/v"
+   },
+   "maxItems": 65535
+  },
+  "fields": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "field": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+     },
+     "value": {
+      "$ref": "#/$defs/v"
+     }
+    },
+    "required": [
+     "field",
+     "value"
+    ],
+    "additionalProperties": false
+   },
+   "maxItems": 65535
+  },
+  "type": {
+   "$ref": "#/$defs/Type"
+  },
+  "def": {
+   "type": "object",
+   "properties": {
+    "module": {
+     "type": "string",
+     "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+    },
+    "def": {
+     "type": "string",
+     "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+    }
+   },
+   "required": [
+    "module",
+    "def"
+   ],
+   "additionalProperties": false
+  },
+  "field": {
+   "type": "string",
+   "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+  },
+  "variant": {
+   "type": "string",
+   "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+  },
+  "form": {
+   "$ref": "#/$defs/Form"
+  },
+  "code": {
+   "enum": [
+    "Overflow",
+    "Underflow",
+    "OutOfRange",
+    "Bounds",
+    "ShortWrite",
+    "WriteFailure"
+   ]
+  },
+  "mappings": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "from": {
+      "$ref": "#/$defs/code"
+     },
+     "to": {
+      "$ref": "#/$defs/code"
+     }
+    },
+    "required": [
+     "from",
+     "to"
+    ],
+    "additionalProperties": false
+   },
+   "maxItems": 65535
+  },
+  "regions": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "formal": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+     },
+     "actual": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+     }
+    },
+    "required": [
+     "formal",
+     "actual"
+    ],
+    "additionalProperties": false
+   },
+   "maxItems": 65535
+  },
+  "Operation": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+    },
+    "op": {
+     "enum": [
+      "u8.add.checked",
+      "u8.mul.checked",
+      "u8.sub.checked",
+      "u8.eq",
+      "u8.ne",
+      "u8.lt",
+      "u8.le",
+      "u8.gt",
+      "u8.ge",
+      "u32.add.checked",
+      "u32.mul.checked",
+      "u32.sub.checked",
+      "u32.eq",
+      "u32.ne",
+      "u32.lt",
+      "u32.le",
+      "u32.gt",
+      "u32.ge",
+      "u8.widen",
+      "u32.convert.exact",
+      "copy",
+      "move",
+      "stack.place",
+      "static.place",
+      "borrow.read",
+      "borrow.write",
+      "borrow.end",
+      "ref.load",
+      "ref.store",
+      "record.make",
+      "record.field",
+      "enum.make",
+      "enum.match",
+      "array.make",
+      "array.read",
+      "array.write",
+      "result.ok",
+      "result.err",
+      "matchResult",
+      "result.propagate",
+      "br",
+      "condbr",
+      "call",
+      "port.emit034",
+      "return",
+      "return.unit",
+      "port.write"
+     ]
+    },
+    "version": {
+     "const": 1
+    },
+    "args": {
+     "type": "array",
+     "items": {},
+     "maxItems": 65535
+    }
+   },
+   "required": [
+    "id",
+    "op",
+    "version",
+    "args"
+   ],
+   "additionalProperties": false,
+   "allOf": [
+    {
+     "if": {
+      "properties": {
+       "op": {
+        "const": "u8.add.checked"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "args": {
+        "minItems": 2,
+        "maxItems": 2,
+        "prefixItems": [
+         {
+          "$ref": "#/$defs/v"
+         },
+         {
+          "$ref": "#/$defs/v"
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "op": {
+        "const": "u8.mul.checked"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "args": {
+        "minItems": 2,
+        "maxItems": 2,
+        "prefixItems": [
+         {
+          "$ref": "#/$defs/v"
+         },
+         {
+          "$ref": "#/$defs/v"
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "op": {
+        "const": "u8.sub.checked"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "args": {
+        "minItems": 2,
+        "maxItems": 2,
+        "prefixItems": [
+         {
+          "$ref": "#/$defs/v"
+         },
+         {
+          "$ref": "#/$defs/v"
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "op": {
+        "const": "u8.eq"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "args": {
+        "minItems": 2,
+        "maxItems": 2,
+        "prefixItems": [
+         {
+          "$ref": "#/$defs/v"
+         },
+         {
+          "$ref": "#/$defs/v"
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "op": {
+        "const": "u8.ne"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "args": {
+        "minItems": 2,
+        "maxItems": 2,
+        "prefixItems": [
+         {
+          "$ref": "#/$defs/v"
+         },
+         {
+          "$ref": "#/$defs/v"
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "op": {
+        "const": "u8.lt"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "args": {
+        "minItems": 2,
+        "maxItems": 2,
+        "prefixItems": [
+         {
+          "$ref": "#/$defs/v"
+         },
+         {
+          "$ref": "#/$defs/v"
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "op": {
+        "const": "u8.le"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "args": {
+        "minItems": 2,
+        "maxItems": 2,
+        "prefixItems": [
+         {
+          "$ref": "#/$defs/v"
+         },
+         {
+          "$ref": "#/$defs/v"
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "op": {
+        "const": "u8.gt"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "args": {
+        "minItems": 2,
+        "maxItems": 2,
+        "prefixItems": [
+         {
+          "$ref": "#/$defs/v"
+         },
+         {
+          "$ref": "#/$defs/v"
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "op": {
+        "const": "u8.ge"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "args": {
+        "minItems": 2,
+        "maxItems": 2,
+        "prefixItems": [
+         {
+          "$ref": "#/$defs/v"
+         },
+         {
+          "$ref": "#/$defs/v"
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "op": {
+        "const": "u32.add.checked"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "args": {
+        "minItems": 2,
+        "maxItems": 2,
+        "prefixItems": [
+         {
+          "$ref": "#/$defs/v"
+         },
+         {
+          "$ref": "#/$defs/v"
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "op": {
+        "const": "u32.mul.checked"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "args": {
+        "minItems": 2,
+        "maxItems": 2,
+        "prefixItems": [
+         {
+          "$ref": "#/$defs/v"
+         },
+         {
+          "$ref": "#/$defs/v"
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "op": {
+        "const": "u32.sub.checked"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "args": {
+        "minItems": 2,
+        "maxItems": 2,
+        "prefixItems": [
+         {
+          "$ref": "#/$defs/v"
+         },
+         {
+          "$ref": "#/$defs/v"
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "op": {
+        "const": "u32.eq"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "args": {
+        "minItems": 2,
+        "maxItems": 2,
+        "prefixItems": [
+         {
+          "$ref": "#/$defs/v"
+         },
+         {
+          "$ref": "#/$defs/v"
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "op": {
+        "const": "u32.ne"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "args": {
+        "minItems": 2,
+        "maxItems": 2,
+        "prefixItems": [
+         {
+          "$ref": "#/$defs/v"
+         },
+         {
+          "$ref": "#/$defs/v"
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "op": {
+        "const": "u32.lt"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "args": {
+        "minItems": 2,
+        "maxItems": 2,
+        "prefixItems": [
+         {
+          "$ref": "#/$defs/v"
+         },
+         {
+          "$ref": "#/$defs/v"
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "op": {
+        "const": "u32.le"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "args": {
+        "minItems": 2,
+        "maxItems": 2,
+        "prefixItems": [
+         {
+          "$ref": "#/$defs/v"
+         },
+         {
+          "$ref": "#/$defs/v"
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "op": {
+        "const": "u32.gt"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "args": {
+        "minItems": 2,
+        "maxItems": 2,
+        "prefixItems": [
+         {
+          "$ref": "#/$defs/v"
+         },
+         {
+          "$ref": "#/$defs/v"
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "op": {
+        "const": "u32.ge"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "args": {
+        "minItems": 2,
+        "maxItems": 2,
+        "prefixItems": [
+         {
+          "$ref": "#/$defs/v"
+         },
+         {
+          "$ref": "#/$defs/v"
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "op": {
+        "const": "u8.widen"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "args": {
+        "minItems": 1,
+        "maxItems": 1,
+        "prefixItems": [
+         {
+          "$ref": "#/$defs/v"
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "op": {
+        "const": "u32.convert.exact"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "args": {
+        "minItems": 1,
+        "maxItems": 1,
+        "prefixItems": [
+         {
+          "$ref": "#/$defs/v"
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "op": {
+        "const": "copy"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "args": {
+        "minItems": 1,
+        "maxItems": 1,
+        "prefixItems": [
+         {
+          "$ref": "#/$defs/v"
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "op": {
+        "const": "move"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "args": {
+        "minItems": 1,
+        "maxItems": 1,
+        "prefixItems": [
+         {
+          "$ref": "#/$defs/v"
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "op": {
+        "const": "stack.place"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "args": {
+        "minItems": 1,
+        "maxItems": 1,
+        "prefixItems": [
+         {
+          "$ref": "#/$defs/type"
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "op": {
+        "const": "static.place"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "args": {
+        "minItems": 1,
+        "maxItems": 1,
+        "prefixItems": [
+         {
+          "$ref": "#/$defs/def"
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "op": {
+        "const": "borrow.read"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "args": {
+        "minItems": 1,
+        "maxItems": 1,
+        "prefixItems": [
+         {
+          "$ref": "#/$defs/v"
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "op": {
+        "const": "borrow.write"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "args": {
+        "minItems": 1,
+        "maxItems": 1,
+        "prefixItems": [
+         {
+          "$ref": "#/$defs/v"
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "op": {
+        "const": "borrow.end"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "args": {
+        "minItems": 1,
+        "maxItems": 1,
+        "prefixItems": [
+         {
+          "$ref": "#/$defs/v"
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "op": {
+        "const": "ref.load"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "args": {
+        "minItems": 1,
+        "maxItems": 1,
+        "prefixItems": [
+         {
+          "$ref": "#/$defs/v"
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "op": {
+        "const": "ref.store"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "args": {
+        "minItems": 2,
+        "maxItems": 2,
+        "prefixItems": [
+         {
+          "$ref": "#/$defs/v"
+         },
+         {
+          "$ref": "#/$defs/v"
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "op": {
+        "const": "record.make"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "args": {
+        "minItems": 2,
+        "maxItems": 2,
+        "prefixItems": [
+         {
+          "$ref": "#/$defs/type"
+         },
+         {
+          "$ref": "#/$defs/fields"
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "op": {
+        "const": "record.field"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "args": {
+        "minItems": 2,
+        "maxItems": 2,
+        "prefixItems": [
+         {
+          "$ref": "#/$defs/v"
+         },
+         {
+          "$ref": "#/$defs/field"
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "op": {
+        "const": "enum.make"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "args": {
+        "minItems": 2,
+        "maxItems": 2,
+        "prefixItems": [
+         {
+          "$ref": "#/$defs/type"
+         },
+         {
+          "$ref": "#/$defs/variant"
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "op": {
+        "const": "enum.match"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "args": {
+        "minItems": 2,
+        "maxItems": 2,
+        "prefixItems": [
+         {
+          "$ref": "#/$defs/v"
+         },
+         {
+          "$ref": "#/$defs/cases"
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "op": {
+        "const": "array.make"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "args": {
+        "minItems": 2,
+        "maxItems": 2,
+        "prefixItems": [
+         {
+          "$ref": "#/$defs/type"
+         },
+         {
+          "$ref": "#/$defs/values"
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "op": {
+        "const": "array.read"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "args": {
+        "minItems": 4,
+        "maxItems": 4,
+        "prefixItems": [
+         {
+          "$ref": "#/$defs/v"
+         },
+         {
+          "$ref": "#/$defs/v"
+         },
+         {
+          "$ref": "#/$defs/edge"
+         },
+         {
+          "$ref": "#/$defs/edge"
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "op": {
+        "const": "array.write"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "args": {
+        "minItems": 5,
+        "maxItems": 5,
+        "prefixItems": [
+         {
+          "$ref": "#/$defs/v"
+         },
+         {
+          "$ref": "#/$defs/v"
+         },
+         {
+          "$ref": "#/$defs/v"
+         },
+         {
+          "$ref": "#/$defs/edge"
+         },
+         {
+          "$ref": "#/$defs/edge"
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "op": {
+        "const": "result.ok"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "args": {
+        "minItems": 2,
+        "maxItems": 2,
+        "prefixItems": [
+         {
+          "$ref": "#/$defs/form"
+         },
+         {
+          "$ref": "#/$defs/v"
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "op": {
+        "const": "result.err"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "args": {
+        "minItems": 2,
+        "maxItems": 2,
+        "prefixItems": [
+         {
+          "$ref": "#/$defs/form"
+         },
+         {
+          "$ref": "#/$defs/code"
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "op": {
+        "const": "matchResult"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "args": {
+        "minItems": 2,
+        "maxItems": 2,
+        "prefixItems": [
+         {
+          "$ref": "#/$defs/v"
+         },
+         {
+          "$ref": "#/$defs/cases"
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "op": {
+        "const": "result.propagate"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "args": {
+        "minItems": 3,
+        "maxItems": 3,
+        "prefixItems": [
+         {
+          "$ref": "#/$defs/v"
+         },
+         {
+          "$ref": "#/$defs/edge"
+         },
+         {
+          "$ref": "#/$defs/mappings"
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "op": {
+        "const": "br"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "args": {
+        "minItems": 1,
+        "maxItems": 1,
+        "prefixItems": [
+         {
+          "$ref": "#/$defs/edge"
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "op": {
+        "const": "condbr"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "args": {
+        "minItems": 3,
+        "maxItems": 3,
+        "prefixItems": [
+         {
+          "$ref": "#/$defs/v"
+         },
+         {
+          "$ref": "#/$defs/edge"
+         },
+         {
+          "$ref": "#/$defs/edge"
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "op": {
+        "const": "call"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "args": {
+        "minItems": 3,
+        "maxItems": 3,
+        "prefixItems": [
+         {
+          "$ref": "#/$defs/callee"
+         },
+         {
+          "$ref": "#/$defs/regions"
+         },
+         {
+          "$ref": "#/$defs/values"
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "op": {
+        "const": "port.emit034"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "args": {
+        "minItems": 1,
+        "maxItems": 1,
+        "prefixItems": [
+         {
+          "$ref": "#/$defs/v"
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "op": {
+        "const": "return"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "args": {
+        "minItems": 1,
+        "maxItems": 1,
+        "prefixItems": [
+         {
+          "$ref": "#/$defs/v"
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "op": {
+        "const": "return.unit"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "args": {
+        "minItems": 0,
+        "maxItems": 0
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "op": {
+        "const": "port.write"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "args": {
+        "minItems": 1,
+        "maxItems": 1,
+        "prefixItems": [
+         {
+          "$ref": "#/$defs/v"
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  "Block": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+    },
+    "parameters": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string",
+        "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+       },
+       "type": {
+        "$ref": "#/$defs/Type"
+       }
+      },
+      "required": [
+       "id",
+       "type"
+      ],
+      "additionalProperties": false
+     },
+     "maxItems": 65535
+    },
+    "operations": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Operation"
+     },
+     "maxItems": 65535
+    },
+    "terminator": {
+     "$ref": "#/$defs/Operation"
+    }
+   },
+   "required": [
+    "id",
+    "parameters",
+    "operations",
+    "terminator"
+   ],
+   "additionalProperties": false
+  },
+  "Function": {
+   "type": "object",
+   "properties": {
+    "contract": {
+     "$ref": "#/$defs/Contract"
+    },
+    "entry": {
+     "type": "string",
+     "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+    },
+    "blocks": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Block"
+     },
+     "maxItems": 65535,
+     "minItems": 1
+    }
+   },
+   "required": [
+    "contract",
+    "entry",
+    "blocks"
+   ],
+   "additionalProperties": false
+  },
+  "Definition": {
+   "oneOf": [
+    {
+     "type": "object",
+     "properties": {
+      "id": {
+       "type": "string",
+       "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+      },
+      "name": {
+       "type": "string",
+       "maxLength": 4096
+      },
+      "visibility": {
+       "enum": [
+        "public",
+        "private"
+       ]
+      },
+      "kind": {
+       "const": "function"
+      },
+      "body": {
+       "$ref": "#/$defs/Function"
+      }
+     },
+     "required": [
+      "id",
+      "name",
+      "visibility",
+      "kind",
+      "body"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "id": {
+       "type": "string",
+       "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+      },
+      "name": {
+       "type": "string",
+       "maxLength": 4096
+      },
+      "visibility": {
+       "enum": [
+        "public",
+        "private"
+       ]
+      },
+      "kind": {
+       "const": "record"
+      },
+      "fields": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+         },
+         "type": {
+          "$ref": "#/$defs/Type"
+         }
+        },
+        "required": [
+         "id",
+         "type"
+        ],
+        "additionalProperties": false
+       },
+       "maxItems": 65535
+      }
+     },
+     "required": [
+      "id",
+      "name",
+      "visibility",
+      "kind",
+      "fields"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "id": {
+       "type": "string",
+       "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+      },
+      "name": {
+       "type": "string",
+       "maxLength": 4096
+      },
+      "visibility": {
+       "enum": [
+        "public",
+        "private"
+       ]
+      },
+      "kind": {
+       "const": "enum"
+      },
+      "variants": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+       },
+       "maxItems": 65535,
+       "minItems": 1,
+       "uniqueItems": true
+      }
+     },
+     "required": [
+      "id",
+      "name",
+      "visibility",
+      "kind",
+      "variants"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "id": {
+       "type": "string",
+       "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+      },
+      "name": {
+       "type": "string",
+       "maxLength": 4096
+      },
+      "visibility": {
+       "enum": [
+        "public",
+        "private"
+       ]
+      },
+      "kind": {
+       "const": "static"
+      },
+      "type": {
+       "$ref": "#/$defs/Type"
+      },
+      "initial": {
+       "$ref": "#/$defs/Constant"
+      }
+     },
+     "required": [
+      "id",
+      "name",
+      "visibility",
+      "kind",
+      "type",
+      "initial"
+     ],
+     "additionalProperties": false
+    }
+   ]
+  },
+  "Import": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+    },
+    "provider": {
+     "type": "string",
+     "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+    },
+    "view": {
+     "type": "string",
+     "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+    },
+    "slot": {
+     "type": "string",
+     "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+    },
+    "expected": {
+     "type": "object",
+     "properties": {
+      "module": {
+       "type": "string",
+       "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+      },
+      "def": {
+       "type": "string",
+       "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+      }
+     },
+     "required": [
+      "module",
+      "def"
+     ],
+     "additionalProperties": false
+    },
+    "interface": {
+     "type": "string",
+     "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "dependency": {
+     "type": "string",
+     "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+    }
+   },
+   "required": [
+    "id",
+    "provider",
+    "view",
+    "slot",
+    "expected",
+    "interface"
+   ],
+   "additionalProperties": false
+  },
+  "Export": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+    },
+    "view": {
+     "type": "string",
+     "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+    },
+    "target": {
+     "type": "string",
+     "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+    }
+   },
+   "required": [
+    "id",
+    "view",
+    "target"
+   ],
+   "additionalProperties": false
+  },
+  "Module": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+    },
+    "parent": {
+     "type": "string",
+     "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+    },
+    "imports": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Import"
+     },
+     "maxItems": 65535
+    },
+    "exports": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Export"
+     },
+     "maxItems": 65535
+    },
+    "definitions": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Definition"
+     },
+     "maxItems": 65535
+    }
+   },
+   "required": [
+    "id",
+    "imports",
+    "exports",
+    "definitions"
+   ],
+   "additionalProperties": false
+  },
+  "Project": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+    },
+    "schema": {
+     "const": 1
+    },
+    "profile": {
+     "const": "Core0"
+    },
+    "modules": {
+     "const": "Mod/1"
+    },
+    "cj1": {
+     "const": 1
+    },
+    "operations": {
+     "const": 1
+    },
+    "numeric": {
+     "const": 1
+    },
+    "codecs": {
+     "const": 1
+    },
+    "platform": {
+     "const": "linux-x64/1"
+    },
+    "entry": {
+     "type": "object",
+     "properties": {
+      "module": {
+       "type": "string",
+       "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+      },
+      "def": {
+       "type": "string",
+       "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+      }
+     },
+     "required": [
+      "module",
+      "def"
+     ],
+     "additionalProperties": false
+    },
+    "ports": {
+     "type": "array",
+     "items": {
+      "enum": [
+       "stdout034/1",
+       "stdout.bytes/1"
+      ]
+     },
+     "maxItems": 65535
+    }
+   },
+   "required": [
+    "id",
+    "schema",
+    "profile",
+    "modules",
+    "cj1",
+    "operations",
+    "numeric",
+    "codecs",
+    "platform",
+    "entry",
+    "ports"
+   ],
+   "additionalProperties": false
+  },
+  "Snapshot": {
+   "type": "object",
+   "properties": {
+    "project": {
+     "type": "string",
+     "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "records": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string",
+        "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+       },
+       "hash": {
+        "type": "string",
+        "pattern": "^sha256:[0-9a-f]{64}$"
+       }
+      },
+      "required": [
+       "id",
+       "hash"
+      ],
+      "additionalProperties": false
+     },
+     "maxItems": 65535
+    },
+    "identities": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "module": {
+        "type": "string",
+        "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+       },
+       "def": {
+        "type": "string",
+        "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+       },
+       "birth": {
+        "type": "string",
+        "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+       },
+       "live": {
+        "type": "boolean"
+       }
+      },
+      "required": [
+       "module",
+       "birth",
+       "live"
+      ],
+      "additionalProperties": false
+     },
+     "maxItems": 65535
+    },
+    "locks": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "dependency": {
+        "type": "string",
+        "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+       },
+       "project": {
+        "type": "string",
+        "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+       },
+       "module": {
+        "type": "string",
+        "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+       },
+       "revision": {
+        "type": "string",
+        "pattern": "^sha256:[0-9a-f]{64}$"
+       },
+       "view": {
+        "type": "string",
+        "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+       },
+       "slot": {
+        "type": "string",
+        "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+       },
+       "interface": {
+        "type": "string",
+        "pattern": "^sha256:[0-9a-f]{64}$"
+       }
+      },
+      "required": [
+       "dependency",
+       "project",
+       "module",
+       "revision",
+       "view",
+       "slot",
+       "interface"
+      ],
+      "additionalProperties": false
+     },
+     "maxItems": 65535
+    }
+   },
+   "required": [
+    "project",
+    "records",
+    "identities",
+    "locks"
+   ],
+   "additionalProperties": false
+  },
+  "Revision": {
+   "type": "object",
+   "properties": {
+    "project": {
+     "type": "string",
+     "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+    },
+    "root": {
+     "type": "string",
+     "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "parents": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+     },
+     "maxItems": 65535,
+     "uniqueItems": true
+    },
+    "changeID": {
+     "type": "string",
+     "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$"
+    }
+   },
+   "required": [
+    "project",
+    "root",
+    "parents",
+    "changeID"
+   ],
+   "additionalProperties": false
+  },
+  "Package": {
+   "type": "object",
+   "properties": {
+    "project": {
+     "$ref": "#/$defs/Project"
+    },
+    "snapshot": {
+     "$ref": "#/$defs/Snapshot"
+    },
+    "revision": {
+     "$ref": "#/$defs/Revision"
+    },
+    "revisionID": {
+     "type": "string",
+     "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "modules": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Module"
+     },
+     "maxItems": 65535,
+     "minItems": 1
+    }
+   },
+   "required": [
+    "project",
+    "snapshot",
+    "revision",
+    "revisionID",
+    "modules"
+   ],
+   "additionalProperties": false
+  },
+  "Constant": {
+   "oneOf": [
+    {
+     "type": "object",
+     "properties": {
+      "u8": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 255
+      }
+     },
+     "required": [
+      "u8"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "u32": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 4294967295
+      }
+     },
+     "required": [
+      "u32"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "bool": {
+       "type": "boolean"
+      }
+     },
+     "required": [
+      "bool"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "unit": {
+       "const": true
+      }
+     },
+     "required": [
+      "unit"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "array": {
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/Constant"
+       },
+       "maxItems": 65535
+      }
+     },
+     "required": [
+      "array"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "record": {
+       "$ref": "#/$defs/def"
+      },
+      "fields": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "field": {
+          "$ref": "#/$defs/field"
+         },
+         "value": {
+          "$ref": "#/$defs/Constant"
+         }
+        },
+        "required": [
+         "field",
+         "value"
+        ],
+        "additionalProperties": false
+       },
+       "maxItems": 65535
+      }
+     },
+     "required": [
+      "record",
+      "fields"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "enum": {
+       "$ref": "#/$defs/def"
+      },
+      "variant": {
+       "$ref": "#/$defs/variant"
+      }
+     },
+     "required": [
+      "enum",
+      "variant"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "form": {
+       "$ref": "#/$defs/form"
+      },
+      "ok": {
+       "$ref": "#/$defs/Constant"
+      }
+     },
+     "required": [
+      "form",
+      "ok"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "form": {
+       "$ref": "#/$defs/form"
+      },
+      "err": {
+       "$ref": "#/$defs/code"
+      }
+     },
+     "required": [
+      "form",
+      "err"
+     ],
+     "additionalProperties": false
+    }
+   ]
+  }
+ }
+}

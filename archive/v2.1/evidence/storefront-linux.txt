@@ -1,0 +1,6 @@
+{"catalog": 200, "check": "loopback-catalog", "host": "Linux", "machine": "x86_64", "unknown_order": 404, "utc": "2026-11-20T11:44:01.564529+00:00"}
+{"admissions": [{"id": "A", "root": 2, "status": "accepted"}, {"id": "B", "root": 1, "status": "accepted"}], "check": "concurrent-last-unit", "notices": {"A": "sold-out", "B": "paid"}, "orders": {"A": "sold-out", "B": "paid"}}
+{"check": "browser-form", "location": "/orders/C", "redirect": 303, "status": "paid"}
+{"accepted_roots": 3, "check": "gateway-restart", "conflicting_retry": 409, "remaining_tea": 0, "retry": 200, "watermarks": {"ai": 0, "component": 3, "user": 0}}
+{"check": "unpublished-order", "duplicate": 200, "final_status": "paid", "first_status": "pending", "notification": "paid"}
+{"check": "core-replay", "result": "match app=shop segment=1 published=11 state-sha256=b2a6d40b9bf536403e29f43d94862c0582f7d328a7dd4cd44d972109582c3c22"}

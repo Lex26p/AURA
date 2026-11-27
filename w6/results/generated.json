@@ -1,0 +1,4690 @@
+{
+  "baseSeed": 2690981926,
+  "generationMs": 353.7115,
+  "metamorphicVariants": 6,
+  "nativeScope": "Process status and exact bytes including packet boundaries. Internal rights, memory and first errors are compared across reference layers; uninstrumented internal events are not directly observable in the ELF.",
+  "negativeEvidence": {
+    "cases": {
+      "effects": {
+        "diagnostic": {
+          "code": "EffectMismatch",
+          "detail": {
+            "actual": [
+              {
+                "kind": "Emit",
+                "port": "stdout"
+              }
+            ],
+            "code": "EffectMismatch",
+            "definition": "run",
+            "expected": [],
+            "field": "/modules/0/definitions/4/blocks/entry",
+            "module": "app",
+            "node": "hidden",
+            "revision": "sha256:bc4de13255d5a3bc11334e45f7437995b8e6a2d76c0a288cb4eda179d5e40a2c",
+            "route": [],
+            "rule": "reachable effects must fit declared contract (including substituted callees)",
+            "stage": "type",
+            "version": 1
+          },
+          "stage": "W1-W4",
+          "status": "Rejected"
+        },
+        "expectedCode": "EffectMismatch",
+        "source": "effects.cj1"
+      },
+      "memory": {
+        "diagnostic": {
+          "code": "UseAfterMove",
+          "detail": {
+            "actual": {
+              "holder": null,
+              "mode": "owner",
+              "range": [
+                "0",
+                "1"
+              ],
+              "region": "@v",
+              "root": "node:v",
+              "via": []
+            },
+            "code": "UseAfterMove",
+            "definition": "run",
+            "expected": "initialized live value",
+            "field": "/modules/0/definitions/4/body/blocks/0/terminator",
+            "module": "app",
+            "node": "done",
+            "revision": "sha256:ab9986c78fb1b6b2a9363707659de75962ca33973848b5dfd11885870cf853f5",
+            "route": [],
+            "rule": "value or component was moved on an incoming path",
+            "stage": "type",
+            "version": 1
+          },
+          "stage": "W1-W4",
+          "status": "Rejected"
+        },
+        "expectedCode": "UseAfterMove",
+        "source": "memory.cj1"
+      },
+      "structure": {
+        "diagnostic": {
+          "code": "BadTarget",
+          "detail": {
+            "actual": "absent",
+            "code": "BadTarget",
+            "definition": "run",
+            "expected": "absent",
+            "field": "/modules/0/definitions/4/body/blocks/0/terminator/args/0/target",
+            "module": "app",
+            "node": "wander",
+            "revision": "sha256:2435f27a4c84cfbe8f513d5b217aacb7decee634d7befc5322d494d97820d076",
+            "route": [],
+            "rule": "block in this function",
+            "stage": "binding",
+            "version": 1
+          },
+          "stage": "W1-W4",
+          "status": "Rejected"
+        },
+        "expectedCode": "BadTarget",
+        "source": "structure.cj1"
+      },
+      "type": {
+        "diagnostic": {
+          "code": "TypeMismatch",
+          "detail": {
+            "actual": "Bool",
+            "code": "TypeMismatch",
+            "definition": "run",
+            "expected": "U8",
+            "field": "/modules/0/definitions/4/body/blocks/0/terminator",
+            "module": "app",
+            "node": "done",
+            "revision": "sha256:1a56eadea3d3bb4c7090a31ad2e2e29feb207dd14b7c2d65974a184103070f39",
+            "route": [],
+            "rule": "declared return type",
+            "stage": "type",
+            "version": 1
+          },
+          "stage": "W1-W4",
+          "status": "Rejected"
+        },
+        "expectedCode": "TypeMismatch",
+        "source": "type.cj1"
+      }
+    },
+    "independentDynamicDiagnoses": {
+      "effects": "external action exceeds port/contract grant",
+      "memory": "use after move",
+      "memory-minimal": "use after move",
+      "structure": "unknown CFG target",
+      "type": "function return type"
+    },
+    "minimization": {
+      "acceptedReductions": 4,
+      "afterBytes": 1298,
+      "algorithm": "one-deletion fixed point for declarations, operations and non-entry blocks; budget 48",
+      "attempts": 14,
+      "beforeBytes": 2850,
+      "code": "UseAfterMove",
+      "elapsedSeconds": 132.675033,
+      "reduced": "memory-minimal.cj1",
+      "replayed": {
+        "code": "UseAfterMove",
+        "detail": {
+          "actual": {
+            "holder": null,
+            "mode": "owner",
+            "range": [
+              "0",
+              "1"
+            ],
+            "region": "@v",
+            "root": "node:v",
+            "via": []
+          },
+          "code": "UseAfterMove",
+          "definition": "run",
+          "expected": "initialized live value",
+          "field": "/modules/0/definitions/0/body/blocks/0/terminator",
+          "module": "app",
+          "node": "done",
+          "revision": "sha256:7ee496bbe1187dc300c5c60fa9a79227d6aad02c9466b724653a75c123722e60",
+          "route": [],
+          "rule": "value or component was moved on an incoming path",
+          "stage": "type",
+          "version": 1
+        },
+        "stage": "W1-W4",
+        "status": "Rejected"
+      },
+      "source": "memory.cj1"
+    }
+  },
+  "negativeEvidenceSHA256": "sha256:5ab0b8db32cce62af353a342bbd635e1bc49b9106a81530f2d6136207c35e21a",
+  "positiveCount": 20,
+  "propertyDomains": [
+    "scoped IDs",
+    "operand/result types",
+    "edge arity/types",
+    "declared and observed errors",
+    "SSA dominance",
+    "loan conflicts on executed paths",
+    "effects/order",
+    "ABI lives across calls",
+    "ELF and native observations"
+  ],
+  "rows": {
+    "g00": {
+      "artifactHash": "sha256:ffaefc8d34cf4409ee4f8642775a346e024d9e8f3d34c87aaffac251d6c0c017",
+      "buildID": "sha256:12e09d23485055cc6ed994658752c7b4d6ee40a32a007134d2d3a2db95ceecf1",
+      "expected": {
+        "errors": [
+          {
+            "block": "narrow",
+            "error": "OutOfRange",
+            "function": "f3",
+            "module": "app",
+            "node": "low",
+            "op": "u32.convert.exact"
+          }
+        ],
+        "executedOps": {
+          "call": 5,
+          "condbr": 1,
+          "matchResult": 3,
+          "port.emit034": 1,
+          "record.field": 1,
+          "record.make": 1,
+          "ref.load": 1,
+          "result.ok": 1,
+          "return": 6,
+          "u32.convert.exact": 1,
+          "u32.mul.checked": 1,
+          "u8.add.checked": 1,
+          "u8.ne": 1,
+          "u8.widen": 1
+        },
+        "exitCode": 167,
+        "firstFailure": {
+          "block": "narrow",
+          "error": "OutOfRange",
+          "function": "f3",
+          "module": "app",
+          "node": "low",
+          "op": "u32.convert.exact"
+        },
+        "memory": {
+          "provider/f0#2/field/owner": {
+            "byte": 0,
+            "word": 1251386454
+          }
+        },
+        "packetsHex": [
+          "a700"
+        ],
+        "rights": {
+          "active": [],
+          "moves": []
+        },
+        "stderrHex": "",
+        "stdoutHex": "a700",
+        "trace": [
+          {
+            "at": {
+              "block": "entry",
+              "function": "f0",
+              "module": "provider",
+              "node": "read",
+              "op": "ref.load"
+            },
+            "base": "provider/f0#2/field/owner",
+            "kind": "read",
+            "path": [
+              "byte"
+            ],
+            "value": 0
+          },
+          {
+            "actualHex": "a700",
+            "at": {
+              "block": "entry",
+              "function": "f4",
+              "module": "app",
+              "node": "write0",
+              "op": "port.emit034"
+            },
+            "kind": "external",
+            "requestHex": "a700",
+            "response": 2
+          }
+        ]
+      },
+      "generatorVersion": "AURA.W6.Structural/1",
+      "manifest": "artifacts/generated/g00/program.manifest.json",
+      "native": {
+        "exitCode": 167,
+        "packetsHex": [
+          "a700"
+        ],
+        "stderrHex": "",
+        "stdoutHex": "a700"
+      },
+      "project": "w6g00",
+      "properties": {
+        "SSAuses": 32,
+        "blocks": 13,
+        "edgeArguments": 3,
+        "edges": 8,
+        "functions": 6,
+        "nodes": 28,
+        "physicalHomes": 33
+      },
+      "recipe": {
+        "forms": [
+          "record",
+          "arithmetic",
+          "conditional",
+          "conversion",
+          "port"
+        ],
+        "initial": 0,
+        "modulePlacement": [
+          "provider",
+          "app",
+          "app",
+          "app",
+          "app"
+        ],
+        "seed": 2690981926
+      },
+      "revision": "sha256:eb7cbb1d36366b4bf08e819da44b3c870efdd9c3a6e66d6b1590c48d4853ba53",
+      "root": "sha256:fbeac753d2db904f31611523961a84a2df749545651d6d200a2fc4995b5d617a",
+      "source": "corpus/g00.cj1",
+      "sourceHash": "sha256:991c8d2f2b6d400c7978babbb3a8640db1722a4e1614afc761b10b70d1e33447",
+      "stages": {
+        "assembly": "Accepted",
+        "elf": "Accepted",
+        "execution": "Accepted",
+        "frontend": "Accepted",
+        "mir": "Accepted",
+        "object": "Accepted",
+        "oir": "Accepted",
+        "sir": "Accepted"
+      },
+      "threeLayerOracleMs": 3.699,
+      "validationID": "89219f2d371fc6e92412cb1a25d7a4ee635244a088ba53a5149527304a4a32d8"
+    },
+    "g01": {
+      "artifactHash": "sha256:781d7ef7377ad9647164d4275e1c2b500960989938c3b7d7a086fbda46d00b0e",
+      "buildID": "sha256:97d7fc029bfa6966a7672d67512c9e0c814ac167af6d8878b55d7223180874e0",
+      "expected": {
+        "errors": [
+          {
+            "block": "narrow",
+            "error": "OutOfRange",
+            "function": "f1",
+            "module": "app",
+            "node": "low",
+            "op": "u32.convert.exact"
+          },
+          {
+            "block": "check",
+            "error": "Bounds",
+            "function": "f2",
+            "module": "app",
+            "node": "read",
+            "op": "array.read"
+          }
+        ],
+        "executedOps": {
+          "array.make": 1,
+          "array.read": 1,
+          "array.write": 1,
+          "borrow.end": 1,
+          "borrow.read": 1,
+          "br": 21,
+          "call": 6,
+          "condbr": 21,
+          "copy": 1,
+          "matchResult": 23,
+          "move": 1,
+          "port.emit034": 2,
+          "ref.load": 2,
+          "ref.store": 2,
+          "result.ok": 2,
+          "return": 7,
+          "stack.place": 2,
+          "static.place": 1,
+          "u32.convert.exact": 1,
+          "u32.mul.checked": 1,
+          "u8.add.checked": 21,
+          "u8.lt": 21,
+          "u8.widen": 1
+        },
+        "exitCode": 186,
+        "firstFailure": {
+          "block": "narrow",
+          "error": "OutOfRange",
+          "function": "f1",
+          "module": "app",
+          "node": "low",
+          "op": "u32.convert.exact"
+        },
+        "memory": {
+          "app/f2#4/place": [
+            106,
+            9,
+            79,
+            56,
+            13,
+            114
+          ],
+          "provider/f0#2/slot": 119,
+          "static/app/biasf4": 148
+        },
+        "packetsHex": [
+          "ba00",
+          "eb00"
+        ],
+        "rights": {
+          "active": [],
+          "moves": [
+            {
+              "block": "entry",
+              "function": "f0",
+              "module": "provider",
+              "node": "b",
+              "op": "move"
+            }
+          ]
+        },
+        "stderrHex": "",
+        "stdoutHex": "ba00eb00",
+        "trace": [
+          {
+            "at": {
+              "block": "entry",
+              "function": "f0",
+              "module": "provider",
+              "node": "b",
+              "op": "move"
+            },
+            "kind": "move",
+            "value": 119
+          },
+          {
+            "at": {
+              "block": "entry",
+              "function": "f0",
+              "module": "provider",
+              "node": "set",
+              "op": "ref.store"
+            },
+            "base": "provider/f0#2/slot",
+            "kind": "write",
+            "path": [],
+            "value": 119
+          },
+          {
+            "address": {
+              "path": [],
+              "place": "provider/f0#2/slot",
+              "right": "read"
+            },
+            "at": {
+              "block": "entry",
+              "function": "f0",
+              "module": "provider",
+              "node": "loan",
+              "op": "borrow.read"
+            },
+            "kind": "borrow.read"
+          },
+          {
+            "at": {
+              "block": "entry",
+              "function": "f0",
+              "module": "provider",
+              "node": "value",
+              "op": "ref.load"
+            },
+            "base": "provider/f0#2/slot",
+            "kind": "read",
+            "path": [],
+            "value": 119
+          },
+          {
+            "address": {
+              "path": [],
+              "place": "provider/f0#2/slot",
+              "right": "read"
+            },
+            "at": {
+              "block": "entry",
+              "function": "f0",
+              "module": "provider",
+              "node": "release",
+              "op": "borrow.end"
+            },
+            "kind": "borrow.end"
+          },
+          {
+            "at": {
+              "block": "start",
+              "function": "f2",
+              "module": "app",
+              "node": "init",
+              "op": "ref.store"
+            },
+            "base": "app/f2#4/place",
+            "kind": "write",
+            "path": [],
+            "value": [
+              93,
+              9,
+              79,
+              56,
+              13,
+              114
+            ]
+          },
+          {
+            "at": {
+              "block": "start",
+              "function": "f2",
+              "module": "app",
+              "node": "update",
+              "op": "array.write"
+            },
+            "base": "app/f2#4/place",
+            "kind": "write-element",
+            "path": [
+              0
+            ],
+            "value": 106
+          },
+          {
+            "at": {
+              "block": "entry",
+              "function": "f4",
+              "module": "app",
+              "node": "initial",
+              "op": "ref.load"
+            },
+            "base": "static/app/biasf4",
+            "kind": "read",
+            "path": [],
+            "value": 148
+          },
+          {
+            "actualHex": "ba00",
+            "at": {
+              "block": "entry",
+              "function": "f5",
+              "module": "provider",
+              "node": "write0",
+              "op": "port.emit034"
+            },
+            "kind": "external",
+            "requestHex": "ba00",
+            "response": 2
+          },
+          {
+            "actualHex": "eb00",
+            "at": {
+              "block": "entry",
+              "function": "f5",
+              "module": "provider",
+              "node": "write1",
+              "op": "port.emit034"
+            },
+            "kind": "external",
+            "requestHex": "eb00",
+            "response": 2
+          }
+        ]
+      },
+      "generatorVersion": "AURA.W6.Structural/1",
+      "manifest": "artifacts/generated/g01/program.manifest.json",
+      "native": {
+        "exitCode": 186,
+        "packetsHex": [
+          "ba00",
+          "eb00"
+        ],
+        "stderrHex": "",
+        "stdoutHex": "ba00eb00"
+      },
+      "project": "w6g01",
+      "properties": {
+        "SSAuses": 59,
+        "blocks": 20,
+        "edgeArguments": 7,
+        "edges": 16,
+        "functions": 7,
+        "nodes": 48,
+        "physicalHomes": 62
+      },
+      "recipe": {
+        "forms": [
+          "ownership",
+          "conversion",
+          "array",
+          "loop",
+          "static",
+          "port"
+        ],
+        "initial": 119,
+        "modulePlacement": [
+          "provider",
+          "app",
+          "app",
+          "provider",
+          "app",
+          "provider"
+        ],
+        "seed": 2691047463
+      },
+      "revision": "sha256:6f46c7f85d8e690e8391f8b6e5d65be2236c9c91d509f3fcc59ae1a02671b93f",
+      "root": "sha256:668a8634faa41f9f27e5149a053efb25f3cf57fa65db5252333af8b9b3d5100d",
+      "source": "corpus/g01.cj1",
+      "sourceHash": "sha256:565bc51ca6b5168798cb72cca322a7a9152bcd2e2f858934fd665af31271654d",
+      "stages": {
+        "assembly": "Accepted",
+        "elf": "Accepted",
+        "execution": "Accepted",
+        "frontend": "Accepted",
+        "mir": "Accepted",
+        "object": "Accepted",
+        "oir": "Accepted",
+        "sir": "Accepted"
+      },
+      "threeLayerOracleMs": 26.8357,
+      "validationID": "1dddd3e220a5f42711017a0d61ac782cc3bba5e604873ba33e23e76d6a5a0892"
+    },
+    "g02": {
+      "artifactHash": "sha256:8c4bc02783634b55d3ffce283b1f8a6aa513b952285b3b8b0d7cf1db4789edee",
+      "buildID": "sha256:997cc7f81b151c0d2a9eca772a92be165686a34dfd1d17024475fa098849ae75",
+      "expected": {
+        "errors": [
+          {
+            "block": "narrow",
+            "error": "OutOfRange",
+            "function": "f3",
+            "module": "app",
+            "node": "low",
+            "op": "u32.convert.exact"
+          }
+        ],
+        "executedOps": {
+          "br": 1,
+          "call": 5,
+          "condbr": 2,
+          "matchResult": 3,
+          "record.field": 1,
+          "record.make": 1,
+          "ref.load": 1,
+          "return": 6,
+          "u32.convert.exact": 1,
+          "u32.mul.checked": 1,
+          "u8.lt": 2,
+          "u8.sub.checked": 1,
+          "u8.widen": 1
+        },
+        "exitCode": 155,
+        "firstFailure": {
+          "block": "narrow",
+          "error": "OutOfRange",
+          "function": "f3",
+          "module": "app",
+          "node": "low",
+          "op": "u32.convert.exact"
+        },
+        "memory": {
+          "app/f2#4/field/owner": {
+            "byte": 161,
+            "word": 1958418586
+          }
+        },
+        "packetsHex": [],
+        "rights": {
+          "active": [],
+          "moves": []
+        },
+        "stderrHex": "",
+        "stdoutHex": "",
+        "trace": [
+          {
+            "at": {
+              "block": "entry",
+              "function": "f2",
+              "module": "app",
+              "node": "read",
+              "op": "ref.load"
+            },
+            "base": "app/f2#4/field/owner",
+            "kind": "read",
+            "path": [
+              "byte"
+            ],
+            "value": 161
+          }
+        ]
+      },
+      "generatorVersion": "AURA.W6.Structural/1",
+      "manifest": "artifacts/generated/g02/program.manifest.json",
+      "native": {
+        "exitCode": 155,
+        "packetsHex": [],
+        "stderrHex": "",
+        "stdoutHex": ""
+      },
+      "project": "w6g02",
+      "properties": {
+        "SSAuses": 39,
+        "blocks": 18,
+        "edgeArguments": 6,
+        "edges": 14,
+        "functions": 6,
+        "nodes": 33,
+        "physicalHomes": 40
+      },
+      "recipe": {
+        "forms": [
+          "loop",
+          "conditional",
+          "record",
+          "conversion",
+          "arithmetic"
+        ],
+        "initial": 237,
+        "modulePlacement": [
+          "provider",
+          "app",
+          "app",
+          "app",
+          "app"
+        ],
+        "seed": 2691113000
+      },
+      "revision": "sha256:fd5f9e4cc4dfec63b76dd49e3ceae9ae5904466d746d53ee64e6c6b96ecb9b07",
+      "root": "sha256:858b518b4fb81e2eb6ca99ab5dc5fb36a2dd48eddc8b424a8ba7573cffa6de85",
+      "source": "corpus/g02.cj1",
+      "sourceHash": "sha256:ffa2e9859a4e0d0e370cfca7cb3d1cec5826350ade24512f2473413387384121",
+      "stages": {
+        "assembly": "Accepted",
+        "elf": "Accepted",
+        "execution": "Accepted",
+        "frontend": "Accepted",
+        "mir": "Accepted",
+        "object": "Accepted",
+        "oir": "Accepted",
+        "sir": "Accepted"
+      },
+      "threeLayerOracleMs": 6.9688,
+      "validationID": "40a3a18fd98b231885c7715a29e21beca5ec9827274b9186bf6cf1fcede01adf"
+    },
+    "g03": {
+      "artifactHash": "sha256:4edf0b2f810152d646d7ce840e4501af6d02ad931a6bc96387e864eda505ceb0",
+      "buildID": "sha256:5fdb18d2bec182e0f734663bba6311129208691ea2748e33986ecb7491330a86",
+      "expected": {
+        "errors": [
+          {
+            "block": "check",
+            "error": "Bounds",
+            "function": "f2",
+            "module": "app",
+            "node": "read",
+            "op": "array.read"
+          }
+        ],
+        "executedOps": {
+          "array.make": 1,
+          "array.read": 1,
+          "array.write": 1,
+          "call": 3,
+          "condbr": 1,
+          "port.emit034": 3,
+          "ref.store": 1,
+          "result.ok": 3,
+          "return": 4,
+          "stack.place": 1,
+          "u8.ne": 1
+        },
+        "exitCode": 141,
+        "firstFailure": {
+          "block": "check",
+          "error": "Bounds",
+          "function": "f2",
+          "module": "app",
+          "node": "read",
+          "op": "array.read"
+        },
+        "memory": {
+          "app/f2#4/place": [
+            249,
+            45,
+            242,
+            152,
+            208,
+            49
+          ]
+        },
+        "packetsHex": [
+          "9800",
+          "2a00",
+          "9400"
+        ],
+        "rights": {
+          "active": [],
+          "moves": []
+        },
+        "stderrHex": "",
+        "stdoutHex": "98002a009400",
+        "trace": [
+          {
+            "actualHex": "9800",
+            "at": {
+              "block": "entry",
+              "function": "f0",
+              "module": "provider",
+              "node": "write0",
+              "op": "port.emit034"
+            },
+            "kind": "external",
+            "requestHex": "9800",
+            "response": 2
+          },
+          {
+            "actualHex": "2a00",
+            "at": {
+              "block": "entry",
+              "function": "f0",
+              "module": "provider",
+              "node": "write1",
+              "op": "port.emit034"
+            },
+            "kind": "external",
+            "requestHex": "2a00",
+            "response": 2
+          },
+          {
+            "actualHex": "9400",
+            "at": {
+              "block": "entry",
+              "function": "f0",
+              "module": "provider",
+              "node": "write2",
+              "op": "port.emit034"
+            },
+            "kind": "external",
+            "requestHex": "9400",
+            "response": 2
+          },
+          {
+            "at": {
+              "block": "start",
+              "function": "f2",
+              "module": "app",
+              "node": "init",
+              "op": "ref.store"
+            },
+            "base": "app/f2#4/place",
+            "kind": "write",
+            "path": [],
+            "value": [
+              249,
+              45,
+              242,
+              129,
+              208,
+              49
+            ]
+          },
+          {
+            "at": {
+              "block": "start",
+              "function": "f2",
+              "module": "app",
+              "node": "update",
+              "op": "array.write"
+            },
+            "base": "app/f2#4/place",
+            "kind": "write-element",
+            "path": [
+              3
+            ],
+            "value": 152
+          }
+        ]
+      },
+      "generatorVersion": "AURA.W6.Structural/1",
+      "manifest": "artifacts/generated/g03/program.manifest.json",
+      "native": {
+        "exitCode": 141,
+        "packetsHex": [
+          "9800",
+          "2a00",
+          "9400"
+        ],
+        "stderrHex": "",
+        "stdoutHex": "98002a009400"
+      },
+      "project": "w6g03",
+      "properties": {
+        "SSAuses": 31,
+        "blocks": 9,
+        "edgeArguments": 1,
+        "edges": 6,
+        "functions": 4,
+        "nodes": 22,
+        "physicalHomes": 32
+      },
+      "recipe": {
+        "forms": [
+          "port",
+          "conditional",
+          "array"
+        ],
+        "initial": 152,
+        "modulePlacement": [
+          "provider",
+          "app",
+          "app"
+        ],
+        "seed": 2691178537
+      },
+      "revision": "sha256:9b6467bf050edecdcd7099d03ea1afeb0cf5c7e030bb5665e4049421b61aa7c1",
+      "root": "sha256:74d4ac3d535dd9858ebda4e6dbeec7aa6e775365d3883a8281f6fe7f44dacb29",
+      "source": "corpus/g03.cj1",
+      "sourceHash": "sha256:9dbed131d398cbe0d186a76c08d949fe8d7cb46437eff724d3327e96b2fcc633",
+      "stages": {
+        "assembly": "Accepted",
+        "elf": "Accepted",
+        "execution": "Accepted",
+        "frontend": "Accepted",
+        "mir": "Accepted",
+        "object": "Accepted",
+        "oir": "Accepted",
+        "sir": "Accepted"
+      },
+      "threeLayerOracleMs": 7.0614,
+      "validationID": "fc9cf85aacd30a73bdd3ce62ec9adad7de889e935cf9f726c2fc3f76ed7fc3df"
+    },
+    "g04": {
+      "artifactHash": "sha256:fbdaab85568b8e6a71eac02ea1298a16768b25fe4b19d3d81fcf946fe9b09c12",
+      "buildID": "sha256:a7f99723878af0e6f18b02de07d331956c0338bc32f39f5633b7fadb2462abc3",
+      "expected": {
+        "errors": [
+          {
+            "block": "check",
+            "error": "Bounds",
+            "function": "f4",
+            "module": "app",
+            "node": "read",
+            "op": "array.read"
+          }
+        ],
+        "executedOps": {
+          "array.make": 1,
+          "array.read": 1,
+          "array.write": 1,
+          "borrow.end": 1,
+          "borrow.read": 1,
+          "br": 1,
+          "call": 5,
+          "condbr": 1,
+          "copy": 1,
+          "move": 1,
+          "port.emit034": 1,
+          "record.field": 1,
+          "record.make": 1,
+          "ref.load": 2,
+          "ref.store": 2,
+          "result.ok": 1,
+          "return": 6,
+          "stack.place": 2,
+          "u8.lt": 1
+        },
+        "exitCode": 148,
+        "firstFailure": {
+          "block": "check",
+          "error": "Bounds",
+          "function": "f4",
+          "module": "app",
+          "node": "read",
+          "op": "array.read"
+        },
+        "memory": {
+          "app/f2#4/field/owner": {
+            "byte": 143,
+            "word": 407874793
+          },
+          "app/f4#6/place": [
+            98,
+            143,
+            150
+          ],
+          "provider/f0#2/slot": 143
+        },
+        "packetsHex": [
+          "8f00"
+        ],
+        "rights": {
+          "active": [],
+          "moves": [
+            {
+              "block": "entry",
+              "function": "f0",
+              "module": "provider",
+              "node": "b",
+              "op": "move"
+            }
+          ]
+        },
+        "stderrHex": "",
+        "stdoutHex": "8f00",
+        "trace": [
+          {
+            "at": {
+              "block": "entry",
+              "function": "f0",
+              "module": "provider",
+              "node": "b",
+              "op": "move"
+            },
+            "kind": "move",
+            "value": 143
+          },
+          {
+            "at": {
+              "block": "entry",
+              "function": "f0",
+              "module": "provider",
+              "node": "set",
+              "op": "ref.store"
+            },
+            "base": "provider/f0#2/slot",
+            "kind": "write",
+            "path": [],
+            "value": 143
+          },
+          {
+            "address": {
+              "path": [],
+              "place": "provider/f0#2/slot",
+              "right": "read"
+            },
+            "at": {
+              "block": "entry",
+              "function": "f0",
+              "module": "provider",
+              "node": "loan",
+              "op": "borrow.read"
+            },
+            "kind": "borrow.read"
+          },
+          {
+            "at": {
+              "block": "entry",
+              "function": "f0",
+              "module": "provider",
+              "node": "value",
+              "op": "ref.load"
+            },
+            "base": "provider/f0#2/slot",
+            "kind": "read",
+            "path": [],
+            "value": 143
+          },
+          {
+            "address": {
+              "path": [],
+              "place": "provider/f0#2/slot",
+              "right": "read"
+            },
+            "at": {
+              "block": "entry",
+              "function": "f0",
+              "module": "provider",
+              "node": "release",
+              "op": "borrow.end"
+            },
+            "kind": "borrow.end"
+          },
+          {
+            "actualHex": "8f00",
+            "at": {
+              "block": "entry",
+              "function": "f1",
+              "module": "app",
+              "node": "write0",
+              "op": "port.emit034"
+            },
+            "kind": "external",
+            "requestHex": "8f00",
+            "response": 2
+          },
+          {
+            "at": {
+              "block": "entry",
+              "function": "f2",
+              "module": "app",
+              "node": "read",
+              "op": "ref.load"
+            },
+            "base": "app/f2#4/field/owner",
+            "kind": "read",
+            "path": [
+              "byte"
+            ],
+            "value": 143
+          },
+          {
+            "at": {
+              "block": "start",
+              "function": "f4",
+              "module": "app",
+              "node": "init",
+              "op": "ref.store"
+            },
+            "base": "app/f4#6/place",
+            "kind": "write",
+            "path": [],
+            "value": [
+              98,
+              175,
+              150
+            ]
+          },
+          {
+            "at": {
+              "block": "start",
+              "function": "f4",
+              "module": "app",
+              "node": "update",
+              "op": "array.write"
+            },
+            "base": "app/f4#6/place",
+            "kind": "write-element",
+            "path": [
+              1
+            ],
+            "value": 143
+          }
+        ]
+      },
+      "generatorVersion": "AURA.W6.Structural/1",
+      "manifest": "artifacts/generated/g04/program.manifest.json",
+      "native": {
+        "exitCode": 148,
+        "packetsHex": [
+          "8f00"
+        ],
+        "stderrHex": "",
+        "stdoutHex": "8f00"
+      },
+      "project": "w6g04",
+      "properties": {
+        "SSAuses": 44,
+        "blocks": 14,
+        "edgeArguments": 4,
+        "edges": 10,
+        "functions": 6,
+        "nodes": 36,
+        "physicalHomes": 43
+      },
+      "recipe": {
+        "forms": [
+          "ownership",
+          "port",
+          "record",
+          "loop",
+          "array"
+        ],
+        "initial": 143,
+        "modulePlacement": [
+          "provider",
+          "app",
+          "app",
+          "provider",
+          "app"
+        ],
+        "seed": 2691244074
+      },
+      "revision": "sha256:b69320ebaa3264a193f525e3a36a7eca98aed73ae97e492bac324bbcf8968a2f",
+      "root": "sha256:bf5e2c82947a682d106136e5256c5458b734674db0f16ca073c1328634290c82",
+      "source": "corpus/g04.cj1",
+      "sourceHash": "sha256:76d8020e205da5462fd651b2b05bcb32ce080a11fda4578d0de36525976b0628",
+      "stages": {
+        "assembly": "Accepted",
+        "elf": "Accepted",
+        "execution": "Accepted",
+        "frontend": "Accepted",
+        "mir": "Accepted",
+        "object": "Accepted",
+        "oir": "Accepted",
+        "sir": "Accepted"
+      },
+      "threeLayerOracleMs": 10.4904,
+      "validationID": "10d4bc12743736978414e7541d7d007616c6df2c39da02f156895c5098b300b0"
+    },
+    "g05": {
+      "artifactHash": "sha256:fef4d44b2e39a4ccefc2136fa963d9a40599cf25abc4349b2dcef3c234e309e0",
+      "buildID": "sha256:526afc5dde9b9dabb41944a37c59f57433c983e3362b2014901b08a60cc37c87",
+      "expected": {
+        "errors": [],
+        "executedOps": {
+          "borrow.end": 1,
+          "borrow.read": 1,
+          "call": 3,
+          "condbr": 1,
+          "copy": 1,
+          "move": 1,
+          "record.field": 1,
+          "record.make": 1,
+          "ref.load": 2,
+          "ref.store": 1,
+          "return": 4,
+          "stack.place": 1,
+          "u8.le": 1
+        },
+        "exitCode": 69,
+        "firstFailure": null,
+        "memory": {
+          "app/f1#3/field/owner": {
+            "byte": 69,
+            "word": 3676380089
+          },
+          "provider/f2#4/slot": 69
+        },
+        "packetsHex": [],
+        "rights": {
+          "active": [],
+          "moves": [
+            {
+              "block": "entry",
+              "function": "f2",
+              "module": "provider",
+              "node": "b",
+              "op": "move"
+            }
+          ]
+        },
+        "stderrHex": "",
+        "stdoutHex": "",
+        "trace": [
+          {
+            "at": {
+              "block": "entry",
+              "function": "f1",
+              "module": "app",
+              "node": "read",
+              "op": "ref.load"
+            },
+            "base": "app/f1#3/field/owner",
+            "kind": "read",
+            "path": [
+              "byte"
+            ],
+            "value": 69
+          },
+          {
+            "at": {
+              "block": "entry",
+              "function": "f2",
+              "module": "provider",
+              "node": "b",
+              "op": "move"
+            },
+            "kind": "move",
+            "value": 69
+          },
+          {
+            "at": {
+              "block": "entry",
+              "function": "f2",
+              "module": "provider",
+              "node": "set",
+              "op": "ref.store"
+            },
+            "base": "provider/f2#4/slot",
+            "kind": "write",
+            "path": [],
+            "value": 69
+          },
+          {
+            "address": {
+              "path": [],
+              "place": "provider/f2#4/slot",
+              "right": "read"
+            },
+            "at": {
+              "block": "entry",
+              "function": "f2",
+              "module": "provider",
+              "node": "loan",
+              "op": "borrow.read"
+            },
+            "kind": "borrow.read"
+          },
+          {
+            "at": {
+              "block": "entry",
+              "function": "f2",
+              "module": "provider",
+              "node": "value",
+              "op": "ref.load"
+            },
+            "base": "provider/f2#4/slot",
+            "kind": "read",
+            "path": [],
+            "value": 69
+          },
+          {
+            "address": {
+              "path": [],
+              "place": "provider/f2#4/slot",
+              "right": "read"
+            },
+            "at": {
+              "block": "entry",
+              "function": "f2",
+              "module": "provider",
+              "node": "release",
+              "op": "borrow.end"
+            },
+            "kind": "borrow.end"
+          }
+        ]
+      },
+      "generatorVersion": "AURA.W6.Structural/1",
+      "manifest": "artifacts/generated/g05/program.manifest.json",
+      "native": {
+        "exitCode": 69,
+        "packetsHex": [],
+        "stderrHex": "",
+        "stdoutHex": ""
+      },
+      "project": "w6g05",
+      "properties": {
+        "SSAuses": 22,
+        "blocks": 6,
+        "edgeArguments": 0,
+        "edges": 2,
+        "functions": 4,
+        "nodes": 20,
+        "physicalHomes": 21
+      },
+      "recipe": {
+        "forms": [
+          "conditional",
+          "record",
+          "ownership"
+        ],
+        "initial": 69,
+        "modulePlacement": [
+          "provider",
+          "app",
+          "provider"
+        ],
+        "seed": 2691309611
+      },
+      "revision": "sha256:5bb688aa3b098a0c1306b7453e989f63fa1d85ea7663ffaa43f1f5d315cc8116",
+      "root": "sha256:a8fe7af056dd8bdde2ef8ea22aa25983a05be4c2d0508ad6fee8caebafe490fb",
+      "source": "corpus/g05.cj1",
+      "sourceHash": "sha256:e2e75d28b15a24d35248440e8f7758dfc64ad5879ce592df2a15843b32288076",
+      "stages": {
+        "assembly": "Accepted",
+        "elf": "Accepted",
+        "execution": "Accepted",
+        "frontend": "Accepted",
+        "mir": "Accepted",
+        "object": "Accepted",
+        "oir": "Accepted",
+        "sir": "Accepted"
+      },
+      "threeLayerOracleMs": 4.6226,
+      "validationID": "8c148f0c1e939b788646522552e60ed31da56bebad8d17de9515e2308ba2e469"
+    },
+    "g06": {
+      "artifactHash": "sha256:dd12da8677532e653c206a47d1ab9f4acb460cb394fffb62409bad536148dbc4",
+      "buildID": "sha256:e936108cbb72fc7eb87f6f5ce4d504707a26531c2aa59d2ff618639bb5fb2033",
+      "expected": {
+        "errors": [
+          {
+            "block": "narrow",
+            "error": "OutOfRange",
+            "function": "f1",
+            "module": "app",
+            "node": "low",
+            "op": "u32.convert.exact"
+          }
+        ],
+        "executedOps": {
+          "array.make": 1,
+          "array.read": 1,
+          "array.write": 1,
+          "borrow.end": 1,
+          "borrow.read": 1,
+          "call": 6,
+          "copy": 1,
+          "matchResult": 4,
+          "move": 1,
+          "port.emit034": 3,
+          "ref.load": 2,
+          "ref.store": 2,
+          "result.ok": 3,
+          "return": 7,
+          "stack.place": 2,
+          "static.place": 1,
+          "u32.convert.exact": 1,
+          "u32.mul.checked": 1,
+          "u8.add.checked": 1,
+          "u8.sub.checked": 1,
+          "u8.widen": 1
+        },
+        "exitCode": 189,
+        "firstFailure": {
+          "block": "narrow",
+          "error": "OutOfRange",
+          "function": "f1",
+          "module": "app",
+          "node": "low",
+          "op": "u32.convert.exact"
+        },
+        "memory": {
+          "provider/f4#6/place": [
+            204,
+            119,
+            189,
+            223,
+            103
+          ],
+          "provider/f5#7/slot": 189,
+          "static/app/biasf2": 89
+        },
+        "packetsHex": [
+          "9d00",
+          "f500",
+          "4c00"
+        ],
+        "rights": {
+          "active": [],
+          "moves": [
+            {
+              "block": "entry",
+              "function": "f5",
+              "module": "provider",
+              "node": "b",
+              "op": "move"
+            }
+          ]
+        },
+        "stderrHex": "",
+        "stdoutHex": "9d00f5004c00",
+        "trace": [
+          {
+            "actualHex": "9d00",
+            "at": {
+              "block": "entry",
+              "function": "f0",
+              "module": "provider",
+              "node": "write0",
+              "op": "port.emit034"
+            },
+            "kind": "external",
+            "requestHex": "9d00",
+            "response": 2
+          },
+          {
+            "actualHex": "f500",
+            "at": {
+              "block": "entry",
+              "function": "f0",
+              "module": "provider",
+              "node": "write1",
+              "op": "port.emit034"
+            },
+            "kind": "external",
+            "requestHex": "f500",
+            "response": 2
+          },
+          {
+            "actualHex": "4c00",
+            "at": {
+              "block": "entry",
+              "function": "f0",
+              "module": "provider",
+              "node": "write2",
+              "op": "port.emit034"
+            },
+            "kind": "external",
+            "requestHex": "4c00",
+            "response": 2
+          },
+          {
+            "at": {
+              "block": "entry",
+              "function": "f2",
+              "module": "app",
+              "node": "initial",
+              "op": "ref.load"
+            },
+            "base": "static/app/biasf2",
+            "kind": "read",
+            "path": [],
+            "value": 89
+          },
+          {
+            "at": {
+              "block": "start",
+              "function": "f4",
+              "module": "provider",
+              "node": "init",
+              "op": "ref.store"
+            },
+            "base": "provider/f4#6/place",
+            "kind": "write",
+            "path": [],
+            "value": [
+              204,
+              119,
+              243,
+              223,
+              103
+            ]
+          },
+          {
+            "at": {
+              "block": "start",
+              "function": "f4",
+              "module": "provider",
+              "node": "update",
+              "op": "array.write"
+            },
+            "base": "provider/f4#6/place",
+            "kind": "write-element",
+            "path": [
+              2
+            ],
+            "value": 189
+          },
+          {
+            "at": {
+              "block": "check",
+              "function": "f4",
+              "module": "provider",
+              "node": "read",
+              "op": "array.read"
+            },
+            "base": "provider/f4#6/place",
+            "kind": "read-element",
+            "path": [
+              2
+            ],
+            "value": 189
+          },
+          {
+            "at": {
+              "block": "entry",
+              "function": "f5",
+              "module": "provider",
+              "node": "b",
+              "op": "move"
+            },
+            "kind": "move",
+            "value": 189
+          },
+          {
+            "at": {
+              "block": "entry",
+              "function": "f5",
+              "module": "provider",
+              "node": "set",
+              "op": "ref.store"
+            },
+            "base": "provider/f5#7/slot",
+            "kind": "write",
+            "path": [],
+            "value": 189
+          },
+          {
+            "address": {
+              "path": [],
+              "place": "provider/f5#7/slot",
+              "right": "read"
+            },
+            "at": {
+              "block": "entry",
+              "function": "f5",
+              "module": "provider",
+              "node": "loan",
+              "op": "borrow.read"
+            },
+            "kind": "borrow.read"
+          },
+          {
+            "at": {
+              "block": "entry",
+              "function": "f5",
+              "module": "provider",
+              "node": "value",
+              "op": "ref.load"
+            },
+            "base": "provider/f5#7/slot",
+            "kind": "read",
+            "path": [],
+            "value": 189
+          },
+          {
+            "address": {
+              "path": [],
+              "place": "provider/f5#7/slot",
+              "right": "read"
+            },
+            "at": {
+              "block": "entry",
+              "function": "f5",
+              "module": "provider",
+              "node": "release",
+              "op": "borrow.end"
+            },
+            "kind": "borrow.end"
+          }
+        ]
+      },
+      "generatorVersion": "AURA.W6.Structural/1",
+      "manifest": "artifacts/generated/g06/program.manifest.json",
+      "native": {
+        "exitCode": 189,
+        "packetsHex": [
+          "9d00",
+          "f500",
+          "4c00"
+        ],
+        "stderrHex": "",
+        "stdoutHex": "9d00f5004c00"
+      },
+      "project": "w6g06",
+      "properties": {
+        "SSAuses": 55,
+        "blocks": 17,
+        "edgeArguments": 5,
+        "edges": 12,
+        "functions": 7,
+        "nodes": 46,
+        "physicalHomes": 60
+      },
+      "recipe": {
+        "forms": [
+          "port",
+          "conversion",
+          "static",
+          "arithmetic",
+          "array",
+          "ownership"
+        ],
+        "initial": 157,
+        "modulePlacement": [
+          "provider",
+          "app",
+          "app",
+          "app",
+          "provider",
+          "provider"
+        ],
+        "seed": 2691375148
+      },
+      "revision": "sha256:9c4b9e1e330abab1d8f3781cc3b291a2d5e74c05b918f1d71c9cda5ac3c0ade1",
+      "root": "sha256:b50ad039e24a55ed6722bbdb7396a8e55986af90006eb6273e65851fa5e44510",
+      "source": "corpus/g06.cj1",
+      "sourceHash": "sha256:42b87ac9cc6650ef30e499bebdde5042b065bddfd82549394ad116afedc1225b",
+      "stages": {
+        "assembly": "Accepted",
+        "elf": "Accepted",
+        "execution": "Accepted",
+        "frontend": "Accepted",
+        "mir": "Accepted",
+        "object": "Accepted",
+        "oir": "Accepted",
+        "sir": "Accepted"
+      },
+      "threeLayerOracleMs": 6.0409,
+      "validationID": "ed2b292e26eef4883ddf75b239d901a006906c6c8b468e599190082ae9a577b3"
+    },
+    "g07": {
+      "artifactHash": "sha256:3613e3d5ff2f4c09f5fd0c309ae7228c359b25a98945a03efa0db47c0602dba2",
+      "buildID": "sha256:8af87ae8e926f8df20f610c8e3d7ef32b4f1fadb8383be0e0fcc32225baa00ce",
+      "expected": {
+        "errors": [
+          {
+            "block": "narrow",
+            "error": "OutOfRange",
+            "function": "f0",
+            "module": "provider",
+            "node": "low",
+            "op": "u32.convert.exact"
+          },
+          {
+            "block": "check",
+            "error": "Bounds",
+            "function": "f1",
+            "module": "app",
+            "node": "read",
+            "op": "array.read"
+          }
+        ],
+        "executedOps": {
+          "array.make": 1,
+          "array.read": 1,
+          "array.write": 1,
+          "borrow.end": 1,
+          "borrow.read": 1,
+          "call": 4,
+          "copy": 1,
+          "matchResult": 3,
+          "move": 1,
+          "ref.load": 2,
+          "ref.store": 2,
+          "return": 5,
+          "stack.place": 2,
+          "static.place": 1,
+          "u32.convert.exact": 1,
+          "u32.mul.checked": 1,
+          "u8.add.checked": 1,
+          "u8.widen": 1
+        },
+        "exitCode": 119,
+        "firstFailure": {
+          "block": "narrow",
+          "error": "OutOfRange",
+          "function": "f0",
+          "module": "provider",
+          "node": "low",
+          "op": "u32.convert.exact"
+        },
+        "memory": {
+          "app/f1#3/place": [
+            229,
+            184,
+            243,
+            52,
+            239
+          ],
+          "provider/f2#4/slot": 102,
+          "static/provider/biasf3": 17
+        },
+        "packetsHex": [],
+        "rights": {
+          "active": [],
+          "moves": [
+            {
+              "block": "entry",
+              "function": "f2",
+              "module": "provider",
+              "node": "b",
+              "op": "move"
+            }
+          ]
+        },
+        "stderrHex": "",
+        "stdoutHex": "",
+        "trace": [
+          {
+            "at": {
+              "block": "start",
+              "function": "f1",
+              "module": "app",
+              "node": "init",
+              "op": "ref.store"
+            },
+            "base": "app/f1#3/place",
+            "kind": "write",
+            "path": [],
+            "value": [
+              229,
+              184,
+              243,
+              126,
+              239
+            ]
+          },
+          {
+            "at": {
+              "block": "start",
+              "function": "f1",
+              "module": "app",
+              "node": "update",
+              "op": "array.write"
+            },
+            "base": "app/f1#3/place",
+            "kind": "write-element",
+            "path": [
+              3
+            ],
+            "value": 52
+          },
+          {
+            "at": {
+              "block": "entry",
+              "function": "f2",
+              "module": "provider",
+              "node": "b",
+              "op": "move"
+            },
+            "kind": "move",
+            "value": 102
+          },
+          {
+            "at": {
+              "block": "entry",
+              "function": "f2",
+              "module": "provider",
+              "node": "set",
+              "op": "ref.store"
+            },
+            "base": "provider/f2#4/slot",
+            "kind": "write",
+            "path": [],
+            "value": 102
+          },
+          {
+            "address": {
+              "path": [],
+              "place": "provider/f2#4/slot",
+              "right": "read"
+            },
+            "at": {
+              "block": "entry",
+              "function": "f2",
+              "module": "provider",
+              "node": "loan",
+              "op": "borrow.read"
+            },
+            "kind": "borrow.read"
+          },
+          {
+            "at": {
+              "block": "entry",
+              "function": "f2",
+              "module": "provider",
+              "node": "value",
+              "op": "ref.load"
+            },
+            "base": "provider/f2#4/slot",
+            "kind": "read",
+            "path": [],
+            "value": 102
+          },
+          {
+            "address": {
+              "path": [],
+              "place": "provider/f2#4/slot",
+              "right": "read"
+            },
+            "at": {
+              "block": "entry",
+              "function": "f2",
+              "module": "provider",
+              "node": "release",
+              "op": "borrow.end"
+            },
+            "kind": "borrow.end"
+          },
+          {
+            "at": {
+              "block": "entry",
+              "function": "f3",
+              "module": "provider",
+              "node": "initial",
+              "op": "ref.load"
+            },
+            "base": "static/provider/biasf3",
+            "kind": "read",
+            "path": [],
+            "value": 17
+          }
+        ]
+      },
+      "generatorVersion": "AURA.W6.Structural/1",
+      "manifest": "artifacts/generated/g07/program.manifest.json",
+      "native": {
+        "exitCode": 119,
+        "packetsHex": [],
+        "stderrHex": "",
+        "stdoutHex": ""
+      },
+      "project": "w6g07",
+      "properties": {
+        "SSAuses": 41,
+        "blocks": 13,
+        "edgeArguments": 4,
+        "edges": 10,
+        "functions": 5,
+        "nodes": 33,
+        "physicalHomes": 44
+      },
+      "recipe": {
+        "forms": [
+          "conversion",
+          "array",
+          "ownership",
+          "static"
+        ],
+        "initial": 38,
+        "modulePlacement": [
+          "provider",
+          "app",
+          "provider",
+          "provider"
+        ],
+        "seed": 2691440685
+      },
+      "revision": "sha256:55d4ffadc8210ffd0693888ef1106201c18f8fc2a842fcf6581224685019d6db",
+      "root": "sha256:2666ff377a8d00b5f90f9d282c562846d8398788eb723d7d17dfb60fe8f45410",
+      "source": "corpus/g07.cj1",
+      "sourceHash": "sha256:145c32b3d17a4551fc4dc291312abc0e4f9e37a2fe8e478e7fbc1593557dd710",
+      "stages": {
+        "assembly": "Accepted",
+        "elf": "Accepted",
+        "execution": "Accepted",
+        "frontend": "Accepted",
+        "mir": "Accepted",
+        "object": "Accepted",
+        "oir": "Accepted",
+        "sir": "Accepted"
+      },
+      "threeLayerOracleMs": 6.0058,
+      "validationID": "9051890636dbe14a3aba4324ed0e54d6169873e9daaa2186f3716e2ec2c2b8dd"
+    },
+    "g08": {
+      "artifactHash": "sha256:d7e5733240271befeaecb9bfd8bee6645395d44e7a1c0ddc33b9a9f9f3482998",
+      "buildID": "sha256:8e39478c6699cac127496a5117f1ea922208d0f5a6d31b068cb801e59ba3d6a3",
+      "expected": {
+        "errors": [
+          {
+            "block": "narrow",
+            "error": "OutOfRange",
+            "function": "f2",
+            "module": "app",
+            "node": "low",
+            "op": "u32.convert.exact"
+          }
+        ],
+        "executedOps": {
+          "borrow.end": 1,
+          "borrow.read": 1,
+          "call": 5,
+          "condbr": 1,
+          "copy": 1,
+          "matchResult": 3,
+          "move": 1,
+          "record.field": 1,
+          "record.make": 1,
+          "ref.load": 3,
+          "ref.store": 1,
+          "return": 6,
+          "stack.place": 1,
+          "static.place": 1,
+          "u32.convert.exact": 1,
+          "u32.mul.checked": 1,
+          "u8.add.checked": 1,
+          "u8.ge": 1,
+          "u8.widen": 1
+        },
+        "exitCode": 193,
+        "firstFailure": {
+          "block": "narrow",
+          "error": "OutOfRange",
+          "function": "f2",
+          "module": "app",
+          "node": "low",
+          "op": "u32.convert.exact"
+        },
+        "memory": {
+          "provider/f0#2/slot": 68,
+          "provider/f4#6/field/owner": {
+            "byte": 193,
+            "word": 3703840474
+          },
+          "static/app/biasf3": 77
+        },
+        "packetsHex": [],
+        "rights": {
+          "active": [],
+          "moves": [
+            {
+              "block": "entry",
+              "function": "f0",
+              "module": "provider",
+              "node": "b",
+              "op": "move"
+            }
+          ]
+        },
+        "stderrHex": "",
+        "stdoutHex": "",
+        "trace": [
+          {
+            "at": {
+              "block": "entry",
+              "function": "f0",
+              "module": "provider",
+              "node": "b",
+              "op": "move"
+            },
+            "kind": "move",
+            "value": 68
+          },
+          {
+            "at": {
+              "block": "entry",
+              "function": "f0",
+              "module": "provider",
+              "node": "set",
+              "op": "ref.store"
+            },
+            "base": "provider/f0#2/slot",
+            "kind": "write",
+            "path": [],
+            "value": 68
+          },
+          {
+            "address": {
+              "path": [],
+              "place": "provider/f0#2/slot",
+              "right": "read"
+            },
+            "at": {
+              "block": "entry",
+              "function": "f0",
+              "module": "provider",
+              "node": "loan",
+              "op": "borrow.read"
+            },
+            "kind": "borrow.read"
+          },
+          {
+            "at": {
+              "block": "entry",
+              "function": "f0",
+              "module": "provider",
+              "node": "value",
+              "op": "ref.load"
+            },
+            "base": "provider/f0#2/slot",
+            "kind": "read",
+            "path": [],
+            "value": 68
+          },
+          {
+            "address": {
+              "path": [],
+              "place": "provider/f0#2/slot",
+              "right": "read"
+            },
+            "at": {
+              "block": "entry",
+              "function": "f0",
+              "module": "provider",
+              "node": "release",
+              "op": "borrow.end"
+            },
+            "kind": "borrow.end"
+          },
+          {
+            "at": {
+              "block": "entry",
+              "function": "f3",
+              "module": "app",
+              "node": "initial",
+              "op": "ref.load"
+            },
+            "base": "static/app/biasf3",
+            "kind": "read",
+            "path": [],
+            "value": 77
+          },
+          {
+            "at": {
+              "block": "entry",
+              "function": "f4",
+              "module": "provider",
+              "node": "read",
+              "op": "ref.load"
+            },
+            "base": "provider/f4#6/field/owner",
+            "kind": "read",
+            "path": [
+              "byte"
+            ],
+            "value": 193
+          }
+        ]
+      },
+      "generatorVersion": "AURA.W6.Structural/1",
+      "manifest": "artifacts/generated/g08/program.manifest.json",
+      "native": {
+        "exitCode": 193,
+        "packetsHex": [],
+        "stderrHex": "",
+        "stdoutHex": ""
+      },
+      "project": "w6g08",
+      "properties": {
+        "SSAuses": 38,
+        "blocks": 13,
+        "edgeArguments": 3,
+        "edges": 8,
+        "functions": 6,
+        "nodes": 35,
+        "physicalHomes": 40
+      },
+      "recipe": {
+        "forms": [
+          "ownership",
+          "conditional",
+          "conversion",
+          "static",
+          "record"
+        ],
+        "initial": 68,
+        "modulePlacement": [
+          "provider",
+          "app",
+          "app",
+          "app",
+          "provider"
+        ],
+        "seed": 2691506222
+      },
+      "revision": "sha256:53d46fe91439f999657d4b16a5b9e437b43825c8459933e1da1dd1842a86270f",
+      "root": "sha256:e72272cdfb7ed1f7c2ef147d7263222172643ffdd1d292049787f6ebbf519a9b",
+      "source": "corpus/g08.cj1",
+      "sourceHash": "sha256:e06fd9efd54855684d16051cddb93ec2a0c67f1fee86ffb8db1af0a1a9a42cec",
+      "stages": {
+        "assembly": "Accepted",
+        "elf": "Accepted",
+        "execution": "Accepted",
+        "frontend": "Accepted",
+        "mir": "Accepted",
+        "object": "Accepted",
+        "oir": "Accepted",
+        "sir": "Accepted"
+      },
+      "threeLayerOracleMs": 3.7494,
+      "validationID": "40b0c68240d1ddde437d28419937c728d817461ab89a4df1cc0464f1fa6bfa04"
+    },
+    "g09": {
+      "artifactHash": "sha256:b3d2726d65c471d47dd4b583ee198d66f6cd0b988654b2ea777b04282739d383",
+      "buildID": "sha256:6137bb0642297463492e49f054d4cbcdad1584d9b3ccd8e84b278ca874f8b79f",
+      "expected": {
+        "errors": [
+          {
+            "block": "check",
+            "error": "Bounds",
+            "function": "f5",
+            "module": "provider",
+            "node": "read",
+            "op": "array.read"
+          }
+        ],
+        "executedOps": {
+          "array.make": 1,
+          "array.read": 1,
+          "array.write": 1,
+          "borrow.end": 1,
+          "borrow.read": 1,
+          "br": 1,
+          "call": 6,
+          "condbr": 2,
+          "copy": 1,
+          "move": 1,
+          "port.emit034": 2,
+          "record.field": 1,
+          "record.make": 1,
+          "ref.load": 2,
+          "ref.store": 2,
+          "result.ok": 2,
+          "return": 7,
+          "stack.place": 2,
+          "u8.lt": 1,
+          "u8.ne": 1
+        },
+        "exitCode": 153,
+        "firstFailure": {
+          "block": "check",
+          "error": "Bounds",
+          "function": "f5",
+          "module": "provider",
+          "node": "read",
+          "op": "array.read"
+        },
+        "memory": {
+          "app/f3#5/field/owner": {
+            "byte": 172,
+            "word": 3779835440
+          },
+          "provider/f2#4/slot": 172,
+          "provider/f5#7/place": [
+            176,
+            5,
+            105,
+            172,
+            169
+          ]
+        },
+        "packetsHex": [
+          "ac00",
+          "ef00"
+        ],
+        "rights": {
+          "active": [],
+          "moves": [
+            {
+              "block": "entry",
+              "function": "f2",
+              "module": "provider",
+              "node": "b",
+              "op": "move"
+            }
+          ]
+        },
+        "stderrHex": "",
+        "stdoutHex": "ac00ef00",
+        "trace": [
+          {
+            "actualHex": "ac00",
+            "at": {
+              "block": "entry",
+              "function": "f0",
+              "module": "provider",
+              "node": "write0",
+              "op": "port.emit034"
+            },
+            "kind": "external",
+            "requestHex": "ac00",
+            "response": 2
+          },
+          {
+            "actualHex": "ef00",
+            "at": {
+              "block": "entry",
+              "function": "f0",
+              "module": "provider",
+              "node": "write1",
+              "op": "port.emit034"
+            },
+            "kind": "external",
+            "requestHex": "ef00",
+            "response": 2
+          },
+          {
+            "at": {
+              "block": "entry",
+              "function": "f2",
+              "module": "provider",
+              "node": "b",
+              "op": "move"
+            },
+            "kind": "move",
+            "value": 172
+          },
+          {
+            "at": {
+              "block": "entry",
+              "function": "f2",
+              "module": "provider",
+              "node": "set",
+              "op": "ref.store"
+            },
+            "base": "provider/f2#4/slot",
+            "kind": "write",
+            "path": [],
+            "value": 172
+          },
+          {
+            "address": {
+              "path": [],
+              "place": "provider/f2#4/slot",
+              "right": "read"
+            },
+            "at": {
+              "block": "entry",
+              "function": "f2",
+              "module": "provider",
+              "node": "loan",
+              "op": "borrow.read"
+            },
+            "kind": "borrow.read"
+          },
+          {
+            "at": {
+              "block": "entry",
+              "function": "f2",
+              "module": "provider",
+              "node": "value",
+              "op": "ref.load"
+            },
+            "base": "provider/f2#4/slot",
+            "kind": "read",
+            "path": [],
+            "value": 172
+          },
+          {
+            "address": {
+              "path": [],
+              "place": "provider/f2#4/slot",
+              "right": "read"
+            },
+            "at": {
+              "block": "entry",
+              "function": "f2",
+              "module": "provider",
+              "node": "release",
+              "op": "borrow.end"
+            },
+            "kind": "borrow.end"
+          },
+          {
+            "at": {
+              "block": "entry",
+              "function": "f3",
+              "module": "app",
+              "node": "read",
+              "op": "ref.load"
+            },
+            "base": "app/f3#5/field/owner",
+            "kind": "read",
+            "path": [
+              "byte"
+            ],
+            "value": 172
+          },
+          {
+            "at": {
+              "block": "start",
+              "function": "f5",
+              "module": "provider",
+              "node": "init",
+              "op": "ref.store"
+            },
+            "base": "provider/f5#7/place",
+            "kind": "write",
+            "path": [],
+            "value": [
+              176,
+              5,
+              105,
+              209,
+              169
+            ]
+          },
+          {
+            "at": {
+              "block": "start",
+              "function": "f5",
+              "module": "provider",
+              "node": "update",
+              "op": "array.write"
+            },
+            "base": "provider/f5#7/place",
+            "kind": "write-element",
+            "path": [
+              3
+            ],
+            "value": 172
+          }
+        ]
+      },
+      "generatorVersion": "AURA.W6.Structural/1",
+      "manifest": "artifacts/generated/g09/program.manifest.json",
+      "native": {
+        "exitCode": 153,
+        "packetsHex": [
+          "ac00",
+          "ef00"
+        ],
+        "stderrHex": "",
+        "stdoutHex": "ac00ef00"
+      },
+      "project": "w6g09",
+      "properties": {
+        "SSAuses": 54,
+        "blocks": 17,
+        "edgeArguments": 4,
+        "edges": 12,
+        "functions": 7,
+        "nodes": 43,
+        "physicalHomes": 53
+      },
+      "recipe": {
+        "forms": [
+          "port",
+          "loop",
+          "ownership",
+          "record",
+          "conditional",
+          "array"
+        ],
+        "initial": 172,
+        "modulePlacement": [
+          "provider",
+          "app",
+          "provider",
+          "app",
+          "app",
+          "provider"
+        ],
+        "seed": 2691571759
+      },
+      "revision": "sha256:0bc996f067dd0dcc0bc6628e9502f9a852e0cb42cae0ad151e140eb5dffe4a60",
+      "root": "sha256:e20879b7b0537631d815da6ef47c6395a8a93cfdde67338d3239902e86c63b46",
+      "source": "corpus/g09.cj1",
+      "sourceHash": "sha256:396f2e417f8e1f2f3193c4a29864aeb91561b3ab0feeb9ec2a23467c5a2c6b79",
+      "stages": {
+        "assembly": "Accepted",
+        "elf": "Accepted",
+        "execution": "Accepted",
+        "frontend": "Accepted",
+        "mir": "Accepted",
+        "object": "Accepted",
+        "oir": "Accepted",
+        "sir": "Accepted"
+      },
+      "threeLayerOracleMs": 7.0694,
+      "validationID": "5c24da9d9ca42d5865eaa7d902f2b15e5bce693d03ec76be5fb35160d180e6ca"
+    },
+    "g10": {
+      "artifactHash": "sha256:1d9cb1d4307b3a5eb1c2cece7c7e2c81a25aaca85e91f024a6d1fdc8fec2a36a",
+      "buildID": "sha256:47477d0a61026b9bf99eb9799eea0597918367bcdd7edf08e5c71230f8a125b0",
+      "expected": {
+        "errors": [
+          {
+            "block": "narrow",
+            "error": "OutOfRange",
+            "function": "f0",
+            "module": "provider",
+            "node": "low",
+            "op": "u32.convert.exact"
+          }
+        ],
+        "executedOps": {
+          "array.make": 1,
+          "array.read": 1,
+          "array.write": 1,
+          "br": 1,
+          "call": 3,
+          "condbr": 1,
+          "matchResult": 2,
+          "ref.store": 1,
+          "return": 4,
+          "stack.place": 1,
+          "u32.convert.exact": 1,
+          "u32.mul.checked": 1,
+          "u8.lt": 1,
+          "u8.widen": 1
+        },
+        "exitCode": 146,
+        "firstFailure": {
+          "block": "narrow",
+          "error": "OutOfRange",
+          "function": "f0",
+          "module": "provider",
+          "node": "low",
+          "op": "u32.convert.exact"
+        },
+        "memory": {
+          "app/f1#3/place": [
+            146,
+            68,
+            82,
+            195,
+            244,
+            46
+          ]
+        },
+        "packetsHex": [],
+        "rights": {
+          "active": [],
+          "moves": []
+        },
+        "stderrHex": "",
+        "stdoutHex": "",
+        "trace": [
+          {
+            "at": {
+              "block": "start",
+              "function": "f1",
+              "module": "app",
+              "node": "init",
+              "op": "ref.store"
+            },
+            "base": "app/f1#3/place",
+            "kind": "write",
+            "path": [],
+            "value": [
+              77,
+              68,
+              82,
+              195,
+              244,
+              46
+            ]
+          },
+          {
+            "at": {
+              "block": "start",
+              "function": "f1",
+              "module": "app",
+              "node": "update",
+              "op": "array.write"
+            },
+            "base": "app/f1#3/place",
+            "kind": "write-element",
+            "path": [
+              0
+            ],
+            "value": 146
+          },
+          {
+            "at": {
+              "block": "check",
+              "function": "f1",
+              "module": "app",
+              "node": "read",
+              "op": "array.read"
+            },
+            "base": "app/f1#3/place",
+            "kind": "read-element",
+            "path": [
+              0
+            ],
+            "value": 146
+          }
+        ]
+      },
+      "generatorVersion": "AURA.W6.Structural/1",
+      "manifest": "artifacts/generated/g10/program.manifest.json",
+      "native": {
+        "exitCode": 146,
+        "packetsHex": [],
+        "stderrHex": "",
+        "stdoutHex": ""
+      },
+      "project": "w6g10",
+      "properties": {
+        "SSAuses": 37,
+        "blocks": 15,
+        "edgeArguments": 6,
+        "edges": 14,
+        "functions": 4,
+        "nodes": 26,
+        "physicalHomes": 37
+      },
+      "recipe": {
+        "forms": [
+          "conversion",
+          "array",
+          "loop"
+        ],
+        "initial": 213,
+        "modulePlacement": [
+          "provider",
+          "app",
+          "provider"
+        ],
+        "seed": 2691637296
+      },
+      "revision": "sha256:7d85ad4633f81fd8bdb99e6934a9f6f4af7a27061532cb62267a857168354ec7",
+      "root": "sha256:97790ff9fdda26aeb0fcdb24378f096669ad09dc6326ec90172b5a1d4a2d4f04",
+      "source": "corpus/g10.cj1",
+      "sourceHash": "sha256:98a4b36ec01957aace5bd116f297f3d7831508969800b24dc3b8d35372fa44f1",
+      "stages": {
+        "assembly": "Accepted",
+        "elf": "Accepted",
+        "execution": "Accepted",
+        "frontend": "Accepted",
+        "mir": "Accepted",
+        "object": "Accepted",
+        "oir": "Accepted",
+        "sir": "Accepted"
+      },
+      "threeLayerOracleMs": 3.4084,
+      "validationID": "fbba561ec0e6e17571720da8018e2e531dfa7776f86e77902ea1d7518a461c3f"
+    },
+    "g11": {
+      "artifactHash": "sha256:d475774010924a073535948a6c6d929891b565041095cce739dadfb7bdd237ec",
+      "buildID": "sha256:ae99975cae56159b3db9d6702ebcffa9614b12874323862c6614788596316258",
+      "expected": {
+        "errors": [],
+        "executedOps": {
+          "br": 1,
+          "call": 4,
+          "condbr": 2,
+          "port.emit034": 3,
+          "record.field": 1,
+          "record.make": 1,
+          "ref.load": 1,
+          "result.ok": 3,
+          "return": 5,
+          "u8.lt": 2
+        },
+        "exitCode": 166,
+        "firstFailure": null,
+        "memory": {
+          "app/f3#5/field/owner": {
+            "byte": 166,
+            "word": 73954416
+          }
+        },
+        "packetsHex": [
+          "a600",
+          "2b00",
+          "5500"
+        ],
+        "rights": {
+          "active": [],
+          "moves": []
+        },
+        "stderrHex": "",
+        "stdoutHex": "a6002b005500",
+        "trace": [
+          {
+            "actualHex": "a600",
+            "at": {
+              "block": "entry",
+              "function": "f1",
+              "module": "app",
+              "node": "write0",
+              "op": "port.emit034"
+            },
+            "kind": "external",
+            "requestHex": "a600",
+            "response": 2
+          },
+          {
+            "actualHex": "2b00",
+            "at": {
+              "block": "entry",
+              "function": "f1",
+              "module": "app",
+              "node": "write1",
+              "op": "port.emit034"
+            },
+            "kind": "external",
+            "requestHex": "2b00",
+            "response": 2
+          },
+          {
+            "actualHex": "5500",
+            "at": {
+              "block": "entry",
+              "function": "f1",
+              "module": "app",
+              "node": "write2",
+              "op": "port.emit034"
+            },
+            "kind": "external",
+            "requestHex": "5500",
+            "response": 2
+          },
+          {
+            "at": {
+              "block": "entry",
+              "function": "f3",
+              "module": "app",
+              "node": "read",
+              "op": "ref.load"
+            },
+            "base": "app/f3#5/field/owner",
+            "kind": "read",
+            "path": [
+              "byte"
+            ],
+            "value": 166
+          }
+        ]
+      },
+      "generatorVersion": "AURA.W6.Structural/1",
+      "manifest": "artifacts/generated/g11/program.manifest.json",
+      "native": {
+        "exitCode": 166,
+        "packetsHex": [
+          "a600",
+          "2b00",
+          "5500"
+        ],
+        "stderrHex": "",
+        "stdoutHex": "a6002b005500"
+      },
+      "project": "w6g11",
+      "properties": {
+        "SSAuses": 32,
+        "blocks": 12,
+        "edgeArguments": 3,
+        "edges": 8,
+        "functions": 5,
+        "nodes": 28,
+        "physicalHomes": 32
+      },
+      "recipe": {
+        "forms": [
+          "conditional",
+          "port",
+          "loop",
+          "record"
+        ],
+        "initial": 117,
+        "modulePlacement": [
+          "provider",
+          "app",
+          "provider",
+          "app"
+        ],
+        "seed": 2691702833
+      },
+      "revision": "sha256:214ab4ed63d77f00d0ea0bd294d60d682aa084f42bf896f3cf8f37f6c0ef6125",
+      "root": "sha256:a017e82d35bb98524ca8f9a8424408269228fef6ff63adeb4a7f0045e4755c10",
+      "source": "corpus/g11.cj1",
+      "sourceHash": "sha256:2a541ff1e4ae037f31a4b0ee6588806cf0bf290a37c7477d0a58df84c5ddc6cb",
+      "stages": {
+        "assembly": "Accepted",
+        "elf": "Accepted",
+        "execution": "Accepted",
+        "frontend": "Accepted",
+        "mir": "Accepted",
+        "object": "Accepted",
+        "oir": "Accepted",
+        "sir": "Accepted"
+      },
+      "threeLayerOracleMs": 2.9515,
+      "validationID": "f48600b7cbbe0a870bbeff73544b72bc775c6d12ef440f4777a5a93f0434f58d"
+    },
+    "g12": {
+      "artifactHash": "sha256:8d822c4b2893eacad81521b99c2ada8ca6dd7b7a484f459253793c65da9403cc",
+      "buildID": "sha256:42b6fabd6394f733594d0599c25a787d672d5bd2089d0f5e8fdb3035440e3978",
+      "expected": {
+        "errors": [
+          {
+            "block": "check",
+            "error": "Bounds",
+            "function": "f0",
+            "module": "provider",
+            "node": "read",
+            "op": "array.read"
+          },
+          {
+            "block": "narrow",
+            "error": "OutOfRange",
+            "function": "f3",
+            "module": "provider",
+            "node": "low",
+            "op": "u32.convert.exact"
+          }
+        ],
+        "executedOps": {
+          "array.make": 1,
+          "array.read": 1,
+          "array.write": 1,
+          "borrow.end": 1,
+          "borrow.read": 1,
+          "call": 5,
+          "condbr": 1,
+          "copy": 1,
+          "matchResult": 2,
+          "move": 1,
+          "record.field": 1,
+          "record.make": 1,
+          "ref.load": 2,
+          "ref.store": 2,
+          "return": 6,
+          "stack.place": 2,
+          "u32.convert.exact": 1,
+          "u32.mul.checked": 1,
+          "u8.ne": 1,
+          "u8.widen": 1
+        },
+        "exitCode": 187,
+        "firstFailure": {
+          "block": "check",
+          "error": "Bounds",
+          "function": "f0",
+          "module": "provider",
+          "node": "read",
+          "op": "array.read"
+        },
+        "memory": {
+          "provider/f0#2/place": [
+            129,
+            81,
+            159,
+            233
+          ],
+          "provider/f2#4/slot": 199,
+          "provider/f4#6/field/owner": {
+            "byte": 187,
+            "word": 3808923024
+          }
+        },
+        "packetsHex": [],
+        "rights": {
+          "active": [],
+          "moves": [
+            {
+              "block": "entry",
+              "function": "f2",
+              "module": "provider",
+              "node": "b",
+              "op": "move"
+            }
+          ]
+        },
+        "stderrHex": "",
+        "stdoutHex": "",
+        "trace": [
+          {
+            "at": {
+              "block": "start",
+              "function": "f0",
+              "module": "provider",
+              "node": "init",
+              "op": "ref.store"
+            },
+            "base": "provider/f0#2/place",
+            "kind": "write",
+            "path": [],
+            "value": [
+              129,
+              76,
+              159,
+              233
+            ]
+          },
+          {
+            "at": {
+              "block": "start",
+              "function": "f0",
+              "module": "provider",
+              "node": "update",
+              "op": "array.write"
+            },
+            "base": "provider/f0#2/place",
+            "kind": "write-element",
+            "path": [
+              1
+            ],
+            "value": 81
+          },
+          {
+            "at": {
+              "block": "entry",
+              "function": "f2",
+              "module": "provider",
+              "node": "b",
+              "op": "move"
+            },
+            "kind": "move",
+            "value": 199
+          },
+          {
+            "at": {
+              "block": "entry",
+              "function": "f2",
+              "module": "provider",
+              "node": "set",
+              "op": "ref.store"
+            },
+            "base": "provider/f2#4/slot",
+            "kind": "write",
+            "path": [],
+            "value": 199
+          },
+          {
+            "address": {
+              "path": [],
+              "place": "provider/f2#4/slot",
+              "right": "read"
+            },
+            "at": {
+              "block": "entry",
+              "function": "f2",
+              "module": "provider",
+              "node": "loan",
+              "op": "borrow.read"
+            },
+            "kind": "borrow.read"
+          },
+          {
+            "at": {
+              "block": "entry",
+              "function": "f2",
+              "module": "provider",
+              "node": "value",
+              "op": "ref.load"
+            },
+            "base": "provider/f2#4/slot",
+            "kind": "read",
+            "path": [],
+            "value": 199
+          },
+          {
+            "address": {
+              "path": [],
+              "place": "provider/f2#4/slot",
+              "right": "read"
+            },
+            "at": {
+              "block": "entry",
+              "function": "f2",
+              "module": "provider",
+              "node": "release",
+              "op": "borrow.end"
+            },
+            "kind": "borrow.end"
+          },
+          {
+            "at": {
+              "block": "entry",
+              "function": "f4",
+              "module": "provider",
+              "node": "read",
+              "op": "ref.load"
+            },
+            "base": "provider/f4#6/field/owner",
+            "kind": "read",
+            "path": [
+              "byte"
+            ],
+            "value": 187
+          }
+        ]
+      },
+      "generatorVersion": "AURA.W6.Structural/1",
+      "manifest": "artifacts/generated/g12/program.manifest.json",
+      "native": {
+        "exitCode": 187,
+        "packetsHex": [],
+        "stderrHex": "",
+        "stdoutHex": ""
+      },
+      "project": "w6g12",
+      "properties": {
+        "SSAuses": 45,
+        "blocks": 14,
+        "edgeArguments": 3,
+        "edges": 10,
+        "functions": 6,
+        "nodes": 36,
+        "physicalHomes": 46
+      },
+      "recipe": {
+        "forms": [
+          "array",
+          "conditional",
+          "ownership",
+          "conversion",
+          "record"
+        ],
+        "initial": 81,
+        "modulePlacement": [
+          "provider",
+          "app",
+          "provider",
+          "provider",
+          "provider"
+        ],
+        "seed": 2691768370
+      },
+      "revision": "sha256:066b9d725e8199d501f101251ed2f6470a10fc3c1529b68b2e3b5f359b5cc067",
+      "root": "sha256:779396c8a49d02b52cf5053a6b3b664f5087434eedad508d5f96d907ba8ddd75",
+      "source": "corpus/g12.cj1",
+      "sourceHash": "sha256:ad6e3d360b5808753d3b8437fa2fecc5a3be90b0899caeb3a1e803191d5205e7",
+      "stages": {
+        "assembly": "Accepted",
+        "elf": "Accepted",
+        "execution": "Accepted",
+        "frontend": "Accepted",
+        "mir": "Accepted",
+        "object": "Accepted",
+        "oir": "Accepted",
+        "sir": "Accepted"
+      },
+      "threeLayerOracleMs": 6.851,
+      "validationID": "367bc4f1dc2b838e35e7f99f4eea018cb80daf4b4884900c36c9770ff3141635"
+    },
+    "g13": {
+      "artifactHash": "sha256:74eb55b48d6e638b13e2c02b913a7edd91a477ad64fc9fdd04d46936358e0bf0",
+      "buildID": "sha256:274d3f9693ce3e64a67518a85d70814e9a6ad8cb5132183e6d654168413ae742",
+      "expected": {
+        "errors": [
+          {
+            "block": "narrow",
+            "error": "OutOfRange",
+            "function": "f2",
+            "module": "provider",
+            "node": "low",
+            "op": "u32.convert.exact"
+          }
+        ],
+        "executedOps": {
+          "borrow.end": 1,
+          "borrow.read": 1,
+          "br": 1,
+          "call": 3,
+          "condbr": 1,
+          "copy": 1,
+          "matchResult": 2,
+          "move": 1,
+          "ref.load": 1,
+          "ref.store": 1,
+          "return": 4,
+          "stack.place": 1,
+          "u32.convert.exact": 1,
+          "u32.mul.checked": 1,
+          "u8.lt": 1,
+          "u8.widen": 1
+        },
+        "exitCode": 136,
+        "firstFailure": {
+          "block": "narrow",
+          "error": "OutOfRange",
+          "function": "f2",
+          "module": "provider",
+          "node": "low",
+          "op": "u32.convert.exact"
+        },
+        "memory": {
+          "app/f1#3/slot": 32
+        },
+        "packetsHex": [],
+        "rights": {
+          "active": [],
+          "moves": [
+            {
+              "block": "entry",
+              "function": "f1",
+              "module": "app",
+              "node": "b",
+              "op": "move"
+            }
+          ]
+        },
+        "stderrHex": "",
+        "stdoutHex": "",
+        "trace": [
+          {
+            "at": {
+              "block": "entry",
+              "function": "f1",
+              "module": "app",
+              "node": "b",
+              "op": "move"
+            },
+            "kind": "move",
+            "value": 32
+          },
+          {
+            "at": {
+              "block": "entry",
+              "function": "f1",
+              "module": "app",
+              "node": "set",
+              "op": "ref.store"
+            },
+            "base": "app/f1#3/slot",
+            "kind": "write",
+            "path": [],
+            "value": 32
+          },
+          {
+            "address": {
+              "path": [],
+              "place": "app/f1#3/slot",
+              "right": "read"
+            },
+            "at": {
+              "block": "entry",
+              "function": "f1",
+              "module": "app",
+              "node": "loan",
+              "op": "borrow.read"
+            },
+            "kind": "borrow.read"
+          },
+          {
+            "at": {
+              "block": "entry",
+              "function": "f1",
+              "module": "app",
+              "node": "value",
+              "op": "ref.load"
+            },
+            "base": "app/f1#3/slot",
+            "kind": "read",
+            "path": [],
+            "value": 32
+          },
+          {
+            "address": {
+              "path": [],
+              "place": "app/f1#3/slot",
+              "right": "read"
+            },
+            "at": {
+              "block": "entry",
+              "function": "f1",
+              "module": "app",
+              "node": "release",
+              "op": "borrow.end"
+            },
+            "kind": "borrow.end"
+          }
+        ]
+      },
+      "generatorVersion": "AURA.W6.Structural/1",
+      "manifest": "artifacts/generated/g13/program.manifest.json",
+      "native": {
+        "exitCode": 136,
+        "packetsHex": [],
+        "stderrHex": "",
+        "stdoutHex": ""
+      },
+      "project": "w6g13",
+      "properties": {
+        "SSAuses": 30,
+        "blocks": 12,
+        "edgeArguments": 5,
+        "edges": 10,
+        "functions": 4,
+        "nodes": 27,
+        "physicalHomes": 31
+      },
+      "recipe": {
+        "forms": [
+          "loop",
+          "ownership",
+          "conversion"
+        ],
+        "initial": 32,
+        "modulePlacement": [
+          "provider",
+          "app",
+          "provider"
+        ],
+        "seed": 2691833907
+      },
+      "revision": "sha256:04b8e6f0d0145a7d5ee4e2a661e5fd9f7ef5179e55fa10e5e4484086b6922e15",
+      "root": "sha256:06474bd207a9cb56bb9c0c2912f44f61ae8953b27cbd035cca7215b20250c4ab",
+      "source": "corpus/g13.cj1",
+      "sourceHash": "sha256:e23da1d09881b43c9a9b65137e25ad21604f510f924da26c574e399552e3f381",
+      "stages": {
+        "assembly": "Accepted",
+        "elf": "Accepted",
+        "execution": "Accepted",
+        "frontend": "Accepted",
+        "mir": "Accepted",
+        "object": "Accepted",
+        "oir": "Accepted",
+        "sir": "Accepted"
+      },
+      "threeLayerOracleMs": 8.7247,
+      "validationID": "3b64afd69ec6d88999e04b984a8de8efbfd4e44bc4067fd3a81655883c28a2ec"
+    },
+    "g14": {
+      "artifactHash": "sha256:afe846ff9319e57359b57033253d335e9077c22f9983faa3331da4916d45c05f",
+      "buildID": "sha256:8b05d0f531cc8d72dc356fc2ec5367e8d3ffc4e03cda2547607478db1eca5ac4",
+      "expected": {
+        "errors": [
+          {
+            "block": "check",
+            "error": "Bounds",
+            "function": "f0",
+            "module": "provider",
+            "node": "read",
+            "op": "array.read"
+          },
+          {
+            "block": "entry",
+            "error": "Overflow",
+            "function": "f2",
+            "module": "app",
+            "node": "value",
+            "op": "u8.mul.checked"
+          }
+        ],
+        "executedOps": {
+          "array.make": 1,
+          "array.read": 1,
+          "array.write": 1,
+          "br": 1,
+          "call": 3,
+          "condbr": 1,
+          "matchResult": 1,
+          "ref.store": 1,
+          "return": 4,
+          "stack.place": 1,
+          "u8.lt": 1,
+          "u8.mul.checked": 1
+        },
+        "exitCode": 57,
+        "firstFailure": {
+          "block": "check",
+          "error": "Bounds",
+          "function": "f0",
+          "module": "provider",
+          "node": "read",
+          "op": "array.read"
+        },
+        "memory": {
+          "provider/f0#2/place": [
+            237,
+            7,
+            34
+          ]
+        },
+        "packetsHex": [],
+        "rights": {
+          "active": [],
+          "moves": []
+        },
+        "stderrHex": "",
+        "stdoutHex": "",
+        "trace": [
+          {
+            "at": {
+              "block": "start",
+              "function": "f0",
+              "module": "provider",
+              "node": "init",
+              "op": "ref.store"
+            },
+            "base": "provider/f0#2/place",
+            "kind": "write",
+            "path": [],
+            "value": [
+              237,
+              104,
+              34
+            ]
+          },
+          {
+            "at": {
+              "block": "start",
+              "function": "f0",
+              "module": "provider",
+              "node": "update",
+              "op": "array.write"
+            },
+            "base": "provider/f0#2/place",
+            "kind": "write-element",
+            "path": [
+              1
+            ],
+            "value": 7
+          }
+        ]
+      },
+      "generatorVersion": "AURA.W6.Structural/1",
+      "manifest": "artifacts/generated/g14/program.manifest.json",
+      "native": {
+        "exitCode": 57,
+        "packetsHex": [],
+        "stderrHex": "",
+        "stdoutHex": ""
+      },
+      "project": "w6g14",
+      "properties": {
+        "SSAuses": 31,
+        "blocks": 14,
+        "edgeArguments": 5,
+        "edges": 12,
+        "functions": 4,
+        "nodes": 23,
+        "physicalHomes": 31
+      },
+      "recipe": {
+        "forms": [
+          "array",
+          "loop",
+          "arithmetic"
+        ],
+        "initial": 7,
+        "modulePlacement": [
+          "provider",
+          "app",
+          "app"
+        ],
+        "seed": 2691899444
+      },
+      "revision": "sha256:2b9d7d18511bf1ed3b9f3d4efef6b3951dba2197f2260e8f988ef9ce69ed8413",
+      "root": "sha256:b954d7b7668ed2813d7764f9bc5f6f82e74afbcd1945d97130771a15a54a7115",
+      "source": "corpus/g14.cj1",
+      "sourceHash": "sha256:cde7d1201522578b598a956c19c6056f83c6c1881aa3b1b66dfc64462f8eb1ca",
+      "stages": {
+        "assembly": "Accepted",
+        "elf": "Accepted",
+        "execution": "Accepted",
+        "frontend": "Accepted",
+        "mir": "Accepted",
+        "object": "Accepted",
+        "oir": "Accepted",
+        "sir": "Accepted"
+      },
+      "threeLayerOracleMs": 4.2534,
+      "validationID": "2aa341b691b55e7e85a0c3ea08b3062b1017593d936ca662c8f60041fcdb710f"
+    },
+    "g15": {
+      "artifactHash": "sha256:f9009eef52b32db7b95a448a4f3585fdf98eec199740172ce6d79cacbf3c0497",
+      "buildID": "sha256:84bbfc27fac2cc1fac9897c459a142c53b9ba8b4fa2149e2d8f5b14d1aa92af7",
+      "expected": {
+        "errors": [
+          {
+            "block": "entry",
+            "error": "Overflow",
+            "function": "f0",
+            "module": "provider",
+            "node": "value",
+            "op": "u8.mul.checked"
+          },
+          {
+            "block": "check",
+            "error": "Bounds",
+            "function": "f2",
+            "module": "app",
+            "node": "read",
+            "op": "array.read"
+          }
+        ],
+        "executedOps": {
+          "array.make": 1,
+          "array.read": 1,
+          "array.write": 1,
+          "borrow.end": 1,
+          "borrow.read": 1,
+          "call": 3,
+          "copy": 1,
+          "matchResult": 1,
+          "move": 1,
+          "ref.load": 1,
+          "ref.store": 2,
+          "return": 4,
+          "stack.place": 2,
+          "u8.mul.checked": 1
+        },
+        "exitCode": 159,
+        "firstFailure": {
+          "block": "entry",
+          "error": "Overflow",
+          "function": "f0",
+          "module": "provider",
+          "node": "value",
+          "op": "u8.mul.checked"
+        },
+        "memory": {
+          "app/f1#3/slot": 141,
+          "app/f2#4/place": [
+            48,
+            39,
+            178,
+            208,
+            254,
+            141
+          ]
+        },
+        "packetsHex": [],
+        "rights": {
+          "active": [],
+          "moves": [
+            {
+              "block": "entry",
+              "function": "f1",
+              "module": "app",
+              "node": "b",
+              "op": "move"
+            }
+          ]
+        },
+        "stderrHex": "",
+        "stdoutHex": "",
+        "trace": [
+          {
+            "at": {
+              "block": "entry",
+              "function": "f1",
+              "module": "app",
+              "node": "b",
+              "op": "move"
+            },
+            "kind": "move",
+            "value": 141
+          },
+          {
+            "at": {
+              "block": "entry",
+              "function": "f1",
+              "module": "app",
+              "node": "set",
+              "op": "ref.store"
+            },
+            "base": "app/f1#3/slot",
+            "kind": "write",
+            "path": [],
+            "value": 141
+          },
+          {
+            "address": {
+              "path": [],
+              "place": "app/f1#3/slot",
+              "right": "read"
+            },
+            "at": {
+              "block": "entry",
+              "function": "f1",
+              "module": "app",
+              "node": "loan",
+              "op": "borrow.read"
+            },
+            "kind": "borrow.read"
+          },
+          {
+            "at": {
+              "block": "entry",
+              "function": "f1",
+              "module": "app",
+              "node": "value",
+              "op": "ref.load"
+            },
+            "base": "app/f1#3/slot",
+            "kind": "read",
+            "path": [],
+            "value": 141
+          },
+          {
+            "address": {
+              "path": [],
+              "place": "app/f1#3/slot",
+              "right": "read"
+            },
+            "at": {
+              "block": "entry",
+              "function": "f1",
+              "module": "app",
+              "node": "release",
+              "op": "borrow.end"
+            },
+            "kind": "borrow.end"
+          },
+          {
+            "at": {
+              "block": "start",
+              "function": "f2",
+              "module": "app",
+              "node": "init",
+              "op": "ref.store"
+            },
+            "base": "app/f2#4/place",
+            "kind": "write",
+            "path": [],
+            "value": [
+              48,
+              39,
+              178,
+              208,
+              254,
+              229
+            ]
+          },
+          {
+            "at": {
+              "block": "start",
+              "function": "f2",
+              "module": "app",
+              "node": "update",
+              "op": "array.write"
+            },
+            "base": "app/f2#4/place",
+            "kind": "write-element",
+            "path": [
+              5
+            ],
+            "value": 141
+          }
+        ]
+      },
+      "generatorVersion": "AURA.W6.Structural/1",
+      "manifest": "artifacts/generated/g15/program.manifest.json",
+      "native": {
+        "exitCode": 159,
+        "packetsHex": [],
+        "stderrHex": "",
+        "stdoutHex": ""
+      },
+      "project": "w6g15",
+      "properties": {
+        "SSAuses": 32,
+        "blocks": 9,
+        "edgeArguments": 2,
+        "edges": 6,
+        "functions": 4,
+        "nodes": 23,
+        "physicalHomes": 33
+      },
+      "recipe": {
+        "forms": [
+          "arithmetic",
+          "ownership",
+          "array"
+        ],
+        "initial": 145,
+        "modulePlacement": [
+          "provider",
+          "app",
+          "app"
+        ],
+        "seed": 2691964981
+      },
+      "revision": "sha256:55430e197a7573dfbcde60be51f8f8176c6c97276594c68980a93c5b89c8a181",
+      "root": "sha256:7447c1a720ec6523ad8a53da5ca39bf05fd202e54c4611d42ef7899f71236e76",
+      "source": "corpus/g15.cj1",
+      "sourceHash": "sha256:9596a47f5773d3f9cf30dc9faf3e8d32b6041a75f071a6683a52af37e6529909",
+      "stages": {
+        "assembly": "Accepted",
+        "elf": "Accepted",
+        "execution": "Accepted",
+        "frontend": "Accepted",
+        "mir": "Accepted",
+        "object": "Accepted",
+        "oir": "Accepted",
+        "sir": "Accepted"
+      },
+      "threeLayerOracleMs": 2.6347,
+      "validationID": "3c27f9b45fdb2e317364700207f571e72e5af39b5b4b84b6030e80403eccd9d6"
+    },
+    "g16": {
+      "artifactHash": "sha256:57187263d5cd0f29f18764d8945bd518bbe2444b40b5c30dbbd2ab792451cf51",
+      "buildID": "sha256:f48a3fb0ae89e43d20bb500333e01b3f89266ef41026eff4637990d1b910a64f",
+      "expected": {
+        "errors": [],
+        "executedOps": {
+          "br": 1,
+          "call": 6,
+          "condbr": 2,
+          "matchResult": 4,
+          "port.emit034": 1,
+          "ref.load": 1,
+          "result.ok": 1,
+          "return": 7,
+          "static.place": 1,
+          "u32.convert.exact": 1,
+          "u32.mul.checked": 1,
+          "u8.add.checked": 1,
+          "u8.lt": 1,
+          "u8.ne": 1,
+          "u8.sub.checked": 1,
+          "u8.widen": 1
+        },
+        "exitCode": 221,
+        "firstFailure": null,
+        "memory": {
+          "static/provider/biasf3": 197
+        },
+        "packetsHex": [
+          "0600"
+        ],
+        "rights": {
+          "active": [],
+          "moves": []
+        },
+        "stderrHex": "",
+        "stdoutHex": "0600",
+        "trace": [
+          {
+            "actualHex": "0600",
+            "at": {
+              "block": "entry",
+              "function": "f1",
+              "module": "app",
+              "node": "write0",
+              "op": "port.emit034"
+            },
+            "kind": "external",
+            "requestHex": "0600",
+            "response": 2
+          },
+          {
+            "at": {
+              "block": "entry",
+              "function": "f3",
+              "module": "provider",
+              "node": "initial",
+              "op": "ref.load"
+            },
+            "base": "static/provider/biasf3",
+            "kind": "read",
+            "path": [],
+            "value": 197
+          }
+        ]
+      },
+      "generatorVersion": "AURA.W6.Structural/1",
+      "manifest": "artifacts/generated/g16/program.manifest.json",
+      "native": {
+        "exitCode": 221,
+        "packetsHex": [
+          "0600"
+        ],
+        "stderrHex": "",
+        "stdoutHex": "0600"
+      },
+      "project": "w6g16",
+      "properties": {
+        "SSAuses": 44,
+        "blocks": 21,
+        "edgeArguments": 7,
+        "edges": 16,
+        "functions": 7,
+        "nodes": 39,
+        "physicalHomes": 46
+      },
+      "recipe": {
+        "forms": [
+          "arithmetic",
+          "port",
+          "conversion",
+          "static",
+          "loop",
+          "conditional"
+        ],
+        "initial": 25,
+        "modulePlacement": [
+          "provider",
+          "app",
+          "provider",
+          "provider",
+          "app",
+          "provider"
+        ],
+        "seed": 2692030518
+      },
+      "revision": "sha256:8723baa0029ce52e6ad65ebc791c4ed3c5794929fd310eba6d0612bcada57707",
+      "root": "sha256:93d2b4f4c6cef2615667b7cc1d1c5e5d44cb8807fc598ab4b94e1ca3617b948d",
+      "source": "corpus/g16.cj1",
+      "sourceHash": "sha256:5611187315c7114562e08ff6de9a19bd6cfdd53cdd0c43d1e184d0e81b85ba56",
+      "stages": {
+        "assembly": "Accepted",
+        "elf": "Accepted",
+        "execution": "Accepted",
+        "frontend": "Accepted",
+        "mir": "Accepted",
+        "object": "Accepted",
+        "oir": "Accepted",
+        "sir": "Accepted"
+      },
+      "threeLayerOracleMs": 5.9573,
+      "validationID": "d5d829ff55a9099a573db96b2a7f999dbff9710c00cbed2df79cc1768e339521"
+    },
+    "g17": {
+      "artifactHash": "sha256:1d07f5ca536bc8cb0fa2b7c15e92170fa6fa512f1288f2b108dee8df2f284927",
+      "buildID": "sha256:8dbd311354a9f2c26246488724976f7290deb775fb6c9bf31cbe361914e9da74",
+      "expected": {
+        "errors": [
+          {
+            "block": "narrow",
+            "error": "OutOfRange",
+            "function": "f2",
+            "module": "app",
+            "node": "low",
+            "op": "u32.convert.exact"
+          }
+        ],
+        "executedOps": {
+          "array.make": 1,
+          "array.read": 1,
+          "array.write": 1,
+          "br": 1,
+          "call": 6,
+          "condbr": 2,
+          "matchResult": 3,
+          "record.field": 1,
+          "record.make": 1,
+          "ref.load": 2,
+          "ref.store": 1,
+          "return": 7,
+          "stack.place": 1,
+          "static.place": 1,
+          "u32.convert.exact": 1,
+          "u32.mul.checked": 1,
+          "u8.add.checked": 1,
+          "u8.lt": 2,
+          "u8.widen": 1
+        },
+        "exitCode": 193,
+        "firstFailure": {
+          "block": "narrow",
+          "error": "OutOfRange",
+          "function": "f2",
+          "module": "app",
+          "node": "low",
+          "op": "u32.convert.exact"
+        },
+        "memory": {
+          "provider/f0#2/field/owner": {
+            "byte": 63,
+            "word": 4237615191
+          },
+          "provider/f3#5/place": [
+            0,
+            168,
+            21
+          ],
+          "static/app/biasf4": 134
+        },
+        "packetsHex": [],
+        "rights": {
+          "active": [],
+          "moves": []
+        },
+        "stderrHex": "",
+        "stdoutHex": "",
+        "trace": [
+          {
+            "at": {
+              "block": "entry",
+              "function": "f0",
+              "module": "provider",
+              "node": "read",
+              "op": "ref.load"
+            },
+            "base": "provider/f0#2/field/owner",
+            "kind": "read",
+            "path": [
+              "byte"
+            ],
+            "value": 63
+          },
+          {
+            "at": {
+              "block": "start",
+              "function": "f3",
+              "module": "provider",
+              "node": "init",
+              "op": "ref.store"
+            },
+            "base": "provider/f3#5/place",
+            "kind": "write",
+            "path": [],
+            "value": [
+              0,
+              168,
+              199
+            ]
+          },
+          {
+            "at": {
+              "block": "start",
+              "function": "f3",
+              "module": "provider",
+              "node": "update",
+              "op": "array.write"
+            },
+            "base": "provider/f3#5/place",
+            "kind": "write-element",
+            "path": [
+              2
+            ],
+            "value": 21
+          },
+          {
+            "at": {
+              "block": "check",
+              "function": "f3",
+              "module": "provider",
+              "node": "read",
+              "op": "array.read"
+            },
+            "base": "provider/f3#5/place",
+            "kind": "read-element",
+            "path": [
+              2
+            ],
+            "value": 21
+          },
+          {
+            "at": {
+              "block": "entry",
+              "function": "f4",
+              "module": "app",
+              "node": "initial",
+              "op": "ref.load"
+            },
+            "base": "static/app/biasf4",
+            "kind": "read",
+            "path": [],
+            "value": 134
+          }
+        ]
+      },
+      "generatorVersion": "AURA.W6.Structural/1",
+      "manifest": "artifacts/generated/g17/program.manifest.json",
+      "native": {
+        "exitCode": 193,
+        "packetsHex": [],
+        "stderrHex": "",
+        "stdoutHex": ""
+      },
+      "project": "w6g17",
+      "properties": {
+        "SSAuses": 53,
+        "blocks": 22,
+        "edgeArguments": 7,
+        "edges": 18,
+        "functions": 7,
+        "nodes": 43,
+        "physicalHomes": 53
+      },
+      "recipe": {
+        "forms": [
+          "record",
+          "loop",
+          "conversion",
+          "array",
+          "static",
+          "conditional"
+        ],
+        "initial": 63,
+        "modulePlacement": [
+          "provider",
+          "app",
+          "app",
+          "provider",
+          "app",
+          "app"
+        ],
+        "seed": 2692096055
+      },
+      "revision": "sha256:3742069e00cb1a03d039e1f409527f71ef506cabc385aff185fdcf225dbd5e70",
+      "root": "sha256:05051ff9cc469a20c37a33d32308784d7cef9fc91a2912f81302a41e22ce3972",
+      "source": "corpus/g17.cj1",
+      "sourceHash": "sha256:164e42e0296331f44df35d7c1f762f970e3f6538b07de7cfd3d4ed042ec71fc1",
+      "stages": {
+        "assembly": "Accepted",
+        "elf": "Accepted",
+        "execution": "Accepted",
+        "frontend": "Accepted",
+        "mir": "Accepted",
+        "object": "Accepted",
+        "oir": "Accepted",
+        "sir": "Accepted"
+      },
+      "threeLayerOracleMs": 3.7369,
+      "validationID": "6e481a25c3c18639b3501ae4b021cf2301884dff75cf5dc70f814e24f8efb411"
+    },
+    "g18": {
+      "artifactHash": "sha256:41089aec7664f1e172d171e65ca64c05ff2e0a6d74105420357f60245863fcd3",
+      "buildID": "sha256:8337f9b33ab98a2e298b64312fd6c228a2beea1a0d352532ab9afe3b5bc476ba",
+      "expected": {
+        "errors": [
+          {
+            "block": "narrow",
+            "error": "OutOfRange",
+            "function": "f1",
+            "module": "app",
+            "node": "low",
+            "op": "u32.convert.exact"
+          }
+        ],
+        "executedOps": {
+          "array.make": 1,
+          "array.read": 1,
+          "array.write": 1,
+          "br": 1,
+          "call": 5,
+          "condbr": 2,
+          "matchResult": 2,
+          "port.emit034": 1,
+          "ref.store": 1,
+          "result.ok": 1,
+          "return": 6,
+          "stack.place": 1,
+          "u32.convert.exact": 1,
+          "u32.mul.checked": 1,
+          "u8.le": 1,
+          "u8.lt": 1,
+          "u8.widen": 1
+        },
+        "exitCode": 57,
+        "firstFailure": {
+          "block": "narrow",
+          "error": "OutOfRange",
+          "function": "f1",
+          "module": "app",
+          "node": "low",
+          "op": "u32.convert.exact"
+        },
+        "memory": {
+          "app/f3#5/place": [
+            185,
+            48,
+            57
+          ]
+        },
+        "packetsHex": [
+          "7200"
+        ],
+        "rights": {
+          "active": [],
+          "moves": []
+        },
+        "stderrHex": "",
+        "stdoutHex": "7200",
+        "trace": [
+          {
+            "actualHex": "7200",
+            "at": {
+              "block": "entry",
+              "function": "f0",
+              "module": "provider",
+              "node": "write0",
+              "op": "port.emit034"
+            },
+            "kind": "external",
+            "requestHex": "7200",
+            "response": 2
+          },
+          {
+            "at": {
+              "block": "start",
+              "function": "f3",
+              "module": "app",
+              "node": "init",
+              "op": "ref.store"
+            },
+            "base": "app/f3#5/place",
+            "kind": "write",
+            "path": [],
+            "value": [
+              185,
+              48,
+              242
+            ]
+          },
+          {
+            "at": {
+              "block": "start",
+              "function": "f3",
+              "module": "app",
+              "node": "update",
+              "op": "array.write"
+            },
+            "base": "app/f3#5/place",
+            "kind": "write-element",
+            "path": [
+              2
+            ],
+            "value": 57
+          },
+          {
+            "at": {
+              "block": "check",
+              "function": "f3",
+              "module": "app",
+              "node": "read",
+              "op": "array.read"
+            },
+            "base": "app/f3#5/place",
+            "kind": "read-element",
+            "path": [
+              2
+            ],
+            "value": 57
+          }
+        ]
+      },
+      "generatorVersion": "AURA.W6.Structural/1",
+      "manifest": "artifacts/generated/g18/program.manifest.json",
+      "native": {
+        "exitCode": 57,
+        "packetsHex": [
+          "7200"
+        ],
+        "stderrHex": "",
+        "stdoutHex": "7200"
+      },
+      "project": "w6g18",
+      "properties": {
+        "SSAuses": 44,
+        "blocks": 19,
+        "edgeArguments": 6,
+        "edges": 16,
+        "functions": 6,
+        "nodes": 35,
+        "physicalHomes": 43
+      },
+      "recipe": {
+        "forms": [
+          "port",
+          "conversion",
+          "loop",
+          "array",
+          "conditional"
+        ],
+        "initial": 114,
+        "modulePlacement": [
+          "provider",
+          "app",
+          "provider",
+          "app",
+          "provider"
+        ],
+        "seed": 2692161592
+      },
+      "revision": "sha256:733e94c1f050c289eb7eb074261a1304296108a5cddf48d13c49c28f21a0e072",
+      "root": "sha256:7be969daf2f367b6f8d7fc5ff384e2d0e6c7456f771da78231619fad2798673b",
+      "source": "corpus/g18.cj1",
+      "sourceHash": "sha256:09a59916467d55863e85925ae69d3faa7e03d7a71204d9a48959ca4dc2d74e29",
+      "stages": {
+        "assembly": "Accepted",
+        "elf": "Accepted",
+        "execution": "Accepted",
+        "frontend": "Accepted",
+        "mir": "Accepted",
+        "object": "Accepted",
+        "oir": "Accepted",
+        "sir": "Accepted"
+      },
+      "threeLayerOracleMs": 4.9793,
+      "validationID": "ce72691b932508f8e6e5a52d1e97ce25d7276cae43c585f628d54ff377042966"
+    },
+    "g19": {
+      "artifactHash": "sha256:ddf99b491fc3e4ecf6db9ab8d7ba5b9f0b0f55673e2feba19cada5c35ca30a17",
+      "buildID": "sha256:47a736264a30af52363895dcc48f3bf231a7a3b6f76aa0a74d40ec63aead6cab",
+      "expected": {
+        "errors": [
+          {
+            "block": "check",
+            "error": "Bounds",
+            "function": "f2",
+            "module": "app",
+            "node": "read",
+            "op": "array.read"
+          }
+        ],
+        "executedOps": {
+          "array.make": 1,
+          "array.read": 1,
+          "array.write": 1,
+          "borrow.end": 1,
+          "borrow.read": 1,
+          "br": 1,
+          "call": 5,
+          "condbr": 2,
+          "copy": 1,
+          "move": 1,
+          "port.emit034": 1,
+          "ref.load": 1,
+          "ref.store": 2,
+          "result.ok": 1,
+          "return": 6,
+          "stack.place": 2,
+          "u8.lt": 1,
+          "u8.ne": 1
+        },
+        "exitCode": 35,
+        "firstFailure": {
+          "block": "check",
+          "error": "Bounds",
+          "function": "f2",
+          "module": "app",
+          "node": "read",
+          "op": "array.read"
+        },
+        "memory": {
+          "app/f1#3/slot": 137,
+          "app/f2#4/place": [
+            29,
+            68,
+            150,
+            1,
+            125,
+            137
+          ]
+        },
+        "packetsHex": [
+          "8900"
+        ],
+        "rights": {
+          "active": [],
+          "moves": [
+            {
+              "block": "entry",
+              "function": "f1",
+              "module": "app",
+              "node": "b",
+              "op": "move"
+            }
+          ]
+        },
+        "stderrHex": "",
+        "stdoutHex": "8900",
+        "trace": [
+          {
+            "actualHex": "8900",
+            "at": {
+              "block": "entry",
+              "function": "f0",
+              "module": "provider",
+              "node": "write0",
+              "op": "port.emit034"
+            },
+            "kind": "external",
+            "requestHex": "8900",
+            "response": 2
+          },
+          {
+            "at": {
+              "block": "entry",
+              "function": "f1",
+              "module": "app",
+              "node": "b",
+              "op": "move"
+            },
+            "kind": "move",
+            "value": 137
+          },
+          {
+            "at": {
+              "block": "entry",
+              "function": "f1",
+              "module": "app",
+              "node": "set",
+              "op": "ref.store"
+            },
+            "base": "app/f1#3/slot",
+            "kind": "write",
+            "path": [],
+            "value": 137
+          },
+          {
+            "address": {
+              "path": [],
+              "place": "app/f1#3/slot",
+              "right": "read"
+            },
+            "at": {
+              "block": "entry",
+              "function": "f1",
+              "module": "app",
+              "node": "loan",
+              "op": "borrow.read"
+            },
+            "kind": "borrow.read"
+          },
+          {
+            "at": {
+              "block": "entry",
+              "function": "f1",
+              "module": "app",
+              "node": "value",
+              "op": "ref.load"
+            },
+            "base": "app/f1#3/slot",
+            "kind": "read",
+            "path": [],
+            "value": 137
+          },
+          {
+            "address": {
+              "path": [],
+              "place": "app/f1#3/slot",
+              "right": "read"
+            },
+            "at": {
+              "block": "entry",
+              "function": "f1",
+              "module": "app",
+              "node": "release",
+              "op": "borrow.end"
+            },
+            "kind": "borrow.end"
+          },
+          {
+            "at": {
+              "block": "start",
+              "function": "f2",
+              "module": "app",
+              "node": "init",
+              "op": "ref.store"
+            },
+            "base": "app/f2#4/place",
+            "kind": "write",
+            "path": [],
+            "value": [
+              29,
+              68,
+              150,
+              1,
+              125,
+              104
+            ]
+          },
+          {
+            "at": {
+              "block": "start",
+              "function": "f2",
+              "module": "app",
+              "node": "update",
+              "op": "array.write"
+            },
+            "base": "app/f2#4/place",
+            "kind": "write-element",
+            "path": [
+              5
+            ],
+            "value": 137
+          }
+        ]
+      },
+      "generatorVersion": "AURA.W6.Structural/1",
+      "manifest": "artifacts/generated/g19/program.manifest.json",
+      "native": {
+        "exitCode": 35,
+        "packetsHex": [
+          "8900"
+        ],
+        "stderrHex": "",
+        "stdoutHex": "8900"
+      },
+      "project": "w6g19",
+      "properties": {
+        "SSAuses": 47,
+        "blocks": 16,
+        "edgeArguments": 4,
+        "edges": 12,
+        "functions": 6,
+        "nodes": 36,
+        "physicalHomes": 45
+      },
+      "recipe": {
+        "forms": [
+          "port",
+          "ownership",
+          "array",
+          "conditional",
+          "loop"
+        ],
+        "initial": 137,
+        "modulePlacement": [
+          "provider",
+          "app",
+          "app",
+          "app",
+          "provider"
+        ],
+        "seed": 2692227129
+      },
+      "revision": "sha256:665958635faad518119b97cb494beed1394cace63a887fa783d9faaca3507790",
+      "root": "sha256:6379cf9fb8adccf40bb8d0df97f4c11cdcf2fab6f2caa3f1d36d00e62403ea60",
+      "source": "corpus/g19.cj1",
+      "sourceHash": "sha256:ff3b6d080e2e4088e95cef1ec54496ac27e518c59a3f0d320adc3bd1d22988c6",
+      "stages": {
+        "assembly": "Accepted",
+        "elf": "Accepted",
+        "execution": "Accepted",
+        "frontend": "Accepted",
+        "mir": "Accepted",
+        "object": "Accepted",
+        "oir": "Accepted",
+        "sir": "Accepted"
+      },
+      "threeLayerOracleMs": 4.7995,
+      "validationID": "270bf96931d85ca39ff17bef28d5ed88db18556d2c2d71d89d2a579ab84a03ae"
+    },
+    "meta-addFunction": {
+      "artifactHash": "sha256:d8c1467fa63b7ca80cb149e54d8785ce522003a3c04671ecb2e851e46a9285c0",
+      "buildID": "sha256:30611d60aa1a7f59f9616d306a6e4495e70d81e27ba03bb663d84464ad406d0c",
+      "expected": {
+        "errors": [],
+        "executedOps": {
+          "return": 1
+        },
+        "exitCode": 17,
+        "firstFailure": null,
+        "memory": {},
+        "packetsHex": [],
+        "rights": {
+          "active": [],
+          "moves": []
+        },
+        "stderrHex": "",
+        "stdoutHex": "",
+        "trace": []
+      },
+      "generatorVersion": "AURA.W6.Structural/1",
+      "manifest": "artifacts/generated/meta-addFunction/program.manifest.json",
+      "native": {
+        "exitCode": 17,
+        "packetsHex": [],
+        "stderrHex": "",
+        "stdoutHex": ""
+      },
+      "project": "w6meta",
+      "properties": {
+        "SSAuses": 5,
+        "blocks": 5,
+        "edgeArguments": 0,
+        "edges": 0,
+        "functions": 5,
+        "nodes": 5,
+        "physicalHomes": 5
+      },
+      "recipe": {
+        "contract": "same exit, stderr and complete ordered writes",
+        "expectedExit": 17,
+        "transformation": "addFunction"
+      },
+      "revision": "sha256:098cb93b83bb992c370e2a68c1f2eb6c1aa7393692d9c9b12f39a00cfe19576e",
+      "root": "sha256:19922f8d1d6ed7c4a2a99e2407e97899fb6f2f81f92b84b15d17b246df0e7e92",
+      "source": "corpus/meta-addFunction.cj1",
+      "sourceHash": "sha256:60a6f1475c0cefa6e0c4949f1c7890699699b6ab8d623ff5133707ab17b76182",
+      "stages": {
+        "assembly": "Accepted",
+        "elf": "Accepted",
+        "execution": "Accepted",
+        "frontend": "Accepted",
+        "mir": "Accepted",
+        "object": "Accepted",
+        "oir": "Accepted",
+        "sir": "Accepted"
+      },
+      "threeLayerOracleMs": 0.4788,
+      "validationID": "877e6179aff7c1df7b3f39bb8b2d2c61dc7f9af42b82abc23c69eece654966bd"
+    },
+    "meta-base": {
+      "artifactHash": "sha256:55706a1987514f9d7b108158f98b569f5a3ee8d75ffa3cd545fc3e0947ef77b0",
+      "buildID": "sha256:7d51c449d93fc484460705e9cea72488712bfa574f105bc877f20f604fb2fcc1",
+      "expected": {
+        "errors": [],
+        "executedOps": {
+          "return": 1
+        },
+        "exitCode": 17,
+        "firstFailure": null,
+        "memory": {},
+        "packetsHex": [],
+        "rights": {
+          "active": [],
+          "moves": []
+        },
+        "stderrHex": "",
+        "stdoutHex": "",
+        "trace": []
+      },
+      "generatorVersion": "AURA.W6.Structural/1",
+      "manifest": "artifacts/generated/meta-base/program.manifest.json",
+      "native": {
+        "exitCode": 17,
+        "packetsHex": [],
+        "stderrHex": "",
+        "stdoutHex": ""
+      },
+      "project": "w6meta",
+      "properties": {
+        "SSAuses": 4,
+        "blocks": 4,
+        "edgeArguments": 0,
+        "edges": 0,
+        "functions": 4,
+        "nodes": 4,
+        "physicalHomes": 4
+      },
+      "recipe": {
+        "contract": "entry returns 17",
+        "expectedExit": 17,
+        "transformation": "base"
+      },
+      "revision": "sha256:9c856479ee20f75164759484a9ec16b301255458757dfec74913ca946e77d7ab",
+      "root": "sha256:4a0b76a7dcbdc2894a477c9df1f55f017dcc771479d8e8fff8123e3dd4ebc9df",
+      "source": "corpus/meta-base.cj1",
+      "sourceHash": "sha256:bbd2bcc0127ea542fbab631e47f2ab3ff70a3cce5649c30b851c353e2ca53449",
+      "stages": {
+        "assembly": "Accepted",
+        "elf": "Accepted",
+        "execution": "Accepted",
+        "frontend": "Accepted",
+        "mir": "Accepted",
+        "object": "Accepted",
+        "oir": "Accepted",
+        "sir": "Accepted"
+      },
+      "threeLayerOracleMs": 0.3212,
+      "validationID": "60f14bad0fa063708736b09494d52549896b0989d5f11615b1d667c61a906cee"
+    },
+    "meta-constant": {
+      "artifactHash": "sha256:36653725cdc958515dd112a8249e61846805595cfee473caee54bdab372d51e8",
+      "buildID": "sha256:772f9a61704c65d2b670c6ab8247601a43c1f3b51117bccb5e618294ba7b14a6",
+      "expected": {
+        "errors": [],
+        "executedOps": {
+          "return": 1
+        },
+        "exitCode": 31,
+        "firstFailure": null,
+        "memory": {},
+        "packetsHex": [],
+        "rights": {
+          "active": [],
+          "moves": []
+        },
+        "stderrHex": "",
+        "stdoutHex": "",
+        "trace": []
+      },
+      "generatorVersion": "AURA.W6.Structural/1",
+      "manifest": "artifacts/generated/meta-constant/program.manifest.json",
+      "native": {
+        "exitCode": 31,
+        "packetsHex": [],
+        "stderrHex": "",
+        "stdoutHex": ""
+      },
+      "project": "w6meta",
+      "properties": {
+        "SSAuses": 4,
+        "blocks": 4,
+        "edgeArguments": 0,
+        "edges": 0,
+        "functions": 4,
+        "nodes": 4,
+        "physicalHomes": 4
+      },
+      "recipe": {
+        "contract": "exit changes 17 to 31; type U8, stderr and writes unchanged",
+        "expectedExit": 31,
+        "transformation": "constant"
+      },
+      "revision": "sha256:5e2a13916d2c2b99f71364f59b1840e5d3cbe35acb24029098efd274b388e9e4",
+      "root": "sha256:8be48696654f151657cb96266c47fe58df06b43652f40aa0767d0edbbe12393e",
+      "source": "corpus/meta-constant.cj1",
+      "sourceHash": "sha256:aed4504d75f4cbe3b941a0bf6ad13b4bba716c4185a22d08c1124fb3a31ad9a1",
+      "stages": {
+        "assembly": "Accepted",
+        "elf": "Accepted",
+        "execution": "Accepted",
+        "frontend": "Accepted",
+        "mir": "Accepted",
+        "object": "Accepted",
+        "oir": "Accepted",
+        "sir": "Accepted"
+      },
+      "threeLayerOracleMs": 0.4982,
+      "validationID": "15a3e552542db7cf8600ade30bc9e40be3d164fec59113ccd36c17aba40869bf"
+    },
+    "meta-declarationOrder": {
+      "artifactHash": "sha256:55706a1987514f9d7b108158f98b569f5a3ee8d75ffa3cd545fc3e0947ef77b0",
+      "beforeNormalization": {
+        "originalOrder": [
+          "run",
+          "unused"
+        ],
+        "testedOrder": [
+          "unused",
+          "run"
+        ]
+      },
+      "buildID": "sha256:7d51c449d93fc484460705e9cea72488712bfa574f105bc877f20f604fb2fcc1",
+      "expected": {
+        "errors": [],
+        "executedOps": {
+          "return": 1
+        },
+        "exitCode": 17,
+        "firstFailure": null,
+        "memory": {},
+        "packetsHex": [],
+        "rights": {
+          "active": [],
+          "moves": []
+        },
+        "stderrHex": "",
+        "stdoutHex": "",
+        "trace": []
+      },
+      "generatorVersion": "AURA.W6.Structural/1",
+      "manifest": "artifacts/generated/meta-declarationOrder/program.manifest.json",
+      "native": {
+        "exitCode": 17,
+        "packetsHex": [],
+        "stderrHex": "",
+        "stdoutHex": ""
+      },
+      "project": "w6meta",
+      "properties": {
+        "SSAuses": 4,
+        "blocks": 4,
+        "edgeArguments": 0,
+        "edges": 0,
+        "functions": 4,
+        "nodes": 4,
+        "physicalHomes": 4
+      },
+      "recipe": {
+        "contract": "same exit, stderr and complete ordered writes",
+        "expectedExit": 17,
+        "transformation": "declarationOrder"
+      },
+      "revision": "sha256:9c856479ee20f75164759484a9ec16b301255458757dfec74913ca946e77d7ab",
+      "root": "sha256:4a0b76a7dcbdc2894a477c9df1f55f017dcc771479d8e8fff8123e3dd4ebc9df",
+      "source": "corpus/meta-declarationOrder.cj1",
+      "sourceHash": "sha256:bbd2bcc0127ea542fbab631e47f2ab3ff70a3cce5649c30b851c353e2ca53449",
+      "stages": {
+        "assembly": "Accepted",
+        "elf": "Accepted",
+        "execution": "Accepted",
+        "frontend": "Accepted",
+        "mir": "Accepted",
+        "object": "Accepted",
+        "oir": "Accepted",
+        "sir": "Accepted"
+      },
+      "threeLayerOracleMs": 0.291,
+      "validationID": "60f14bad0fa063708736b09494d52549896b0989d5f11615b1d667c61a906cee"
+    },
+    "meta-independentModules": {
+      "artifactHash": "sha256:55706a1987514f9d7b108158f98b569f5a3ee8d75ffa3cd545fc3e0947ef77b0",
+      "beforeNormalization": {
+        "originalOrder": [
+          "app",
+          "west",
+          "east"
+        ],
+        "testedOrder": [
+          "app",
+          "east",
+          "west"
+        ]
+      },
+      "buildID": "sha256:7d51c449d93fc484460705e9cea72488712bfa574f105bc877f20f604fb2fcc1",
+      "expected": {
+        "errors": [],
+        "executedOps": {
+          "return": 1
+        },
+        "exitCode": 17,
+        "firstFailure": null,
+        "memory": {},
+        "packetsHex": [],
+        "rights": {
+          "active": [],
+          "moves": []
+        },
+        "stderrHex": "",
+        "stdoutHex": "",
+        "trace": []
+      },
+      "generatorVersion": "AURA.W6.Structural/1",
+      "manifest": "artifacts/generated/meta-independentModules/program.manifest.json",
+      "native": {
+        "exitCode": 17,
+        "packetsHex": [],
+        "stderrHex": "",
+        "stdoutHex": ""
+      },
+      "project": "w6meta",
+      "properties": {
+        "SSAuses": 4,
+        "blocks": 4,
+        "edgeArguments": 0,
+        "edges": 0,
+        "functions": 4,
+        "nodes": 4,
+        "physicalHomes": 4
+      },
+      "recipe": {
+        "contract": "same exit, stderr and complete ordered writes",
+        "expectedExit": 17,
+        "transformation": "independentModules"
+      },
+      "revision": "sha256:9c856479ee20f75164759484a9ec16b301255458757dfec74913ca946e77d7ab",
+      "root": "sha256:4a0b76a7dcbdc2894a477c9df1f55f017dcc771479d8e8fff8123e3dd4ebc9df",
+      "source": "corpus/meta-independentModules.cj1",
+      "sourceHash": "sha256:bbd2bcc0127ea542fbab631e47f2ab3ff70a3cce5649c30b851c353e2ca53449",
+      "stages": {
+        "assembly": "Accepted",
+        "elf": "Accepted",
+        "execution": "Accepted",
+        "frontend": "Accepted",
+        "mir": "Accepted",
+        "object": "Accepted",
+        "oir": "Accepted",
+        "sir": "Accepted"
+      },
+      "threeLayerOracleMs": 0.9078,
+      "validationID": "60f14bad0fa063708736b09494d52549896b0989d5f11615b1d667c61a906cee"
+    },
+    "meta-rename": {
+      "artifactHash": "sha256:f8fbd32f8dfcd6dddd3e247ee456392d385aa67039164d860d59060be987a038",
+      "buildID": "sha256:f905d0d9e025d69bde0b0422fca3022cdb117e469006b779b0b9da470068b80e",
+      "expected": {
+        "errors": [],
+        "executedOps": {
+          "return": 1
+        },
+        "exitCode": 17,
+        "firstFailure": null,
+        "memory": {},
+        "packetsHex": [],
+        "rights": {
+          "active": [],
+          "moves": []
+        },
+        "stderrHex": "",
+        "stdoutHex": "",
+        "trace": []
+      },
+      "generatorVersion": "AURA.W6.Structural/1",
+      "manifest": "artifacts/generated/meta-rename/program.manifest.json",
+      "native": {
+        "exitCode": 17,
+        "packetsHex": [],
+        "stderrHex": "",
+        "stdoutHex": ""
+      },
+      "project": "w6meta",
+      "properties": {
+        "SSAuses": 4,
+        "blocks": 4,
+        "edgeArguments": 0,
+        "edges": 0,
+        "functions": 4,
+        "nodes": 4,
+        "physicalHomes": 4
+      },
+      "recipe": {
+        "contract": "same exit, stderr and complete ordered writes",
+        "expectedExit": 17,
+        "transformation": "rename"
+      },
+      "revision": "sha256:5aad6b54c600b05b47f20337310f4e24a78259f9155f373169c405025b24654d",
+      "root": "sha256:f8c4a33c1c15c78bae9a107a5fbfcda762b860483ad663c7f3149f912c5e3a8c",
+      "source": "corpus/meta-rename.cj1",
+      "sourceHash": "sha256:190ad8d9ea548d92ef7d21b4ede0b8498af7ed6f53e4b4a330603209e079c628",
+      "stages": {
+        "assembly": "Accepted",
+        "elf": "Accepted",
+        "execution": "Accepted",
+        "frontend": "Accepted",
+        "mir": "Accepted",
+        "object": "Accepted",
+        "oir": "Accepted",
+        "sir": "Accepted"
+      },
+      "threeLayerOracleMs": 0.5937,
+      "validationID": "02b5b75fe1f962bd4794e650a625cc26f7f5e4b2a27484a47b636046340aa92e"
+    },
+    "meta-unusedPrivate": {
+      "artifactHash": "sha256:10c92571b86553bf0225a5e0bc68e24484a6cfebb7f4775ddbbe69bbf1eb6ae9",
+      "buildID": "sha256:a2f46ac4bbc7f6f92347fad411785ff3e51bb6ce209d06d096dfbb5e1d6d2c3b",
+      "expected": {
+        "errors": [],
+        "executedOps": {
+          "return": 1
+        },
+        "exitCode": 17,
+        "firstFailure": null,
+        "memory": {},
+        "packetsHex": [],
+        "rights": {
+          "active": [],
+          "moves": []
+        },
+        "stderrHex": "",
+        "stdoutHex": "",
+        "trace": []
+      },
+      "generatorVersion": "AURA.W6.Structural/1",
+      "manifest": "artifacts/generated/meta-unusedPrivate/program.manifest.json",
+      "native": {
+        "exitCode": 17,
+        "packetsHex": [],
+        "stderrHex": "",
+        "stdoutHex": ""
+      },
+      "project": "w6meta",
+      "properties": {
+        "SSAuses": 4,
+        "blocks": 4,
+        "edgeArguments": 0,
+        "edges": 0,
+        "functions": 4,
+        "nodes": 4,
+        "physicalHomes": 4
+      },
+      "recipe": {
+        "contract": "same exit, stderr and complete ordered writes",
+        "expectedExit": 17,
+        "transformation": "unusedPrivate"
+      },
+      "revision": "sha256:7c5f5e54f74831ae23ea6c756389656c6c1f8eb790e8e28ac2dee67e556cde8a",
+      "root": "sha256:b0adfcd67dd39ceeae3d20349307bfcc6c6edd3da5464929c6e7cee92dd16c8f",
+      "source": "corpus/meta-unusedPrivate.cj1",
+      "sourceHash": "sha256:54dd693468ab3974cf45f9d63579562fdfceb2fb1b901dc9a699a3e17bd32e16",
+      "stages": {
+        "assembly": "Accepted",
+        "elf": "Accepted",
+        "execution": "Accepted",
+        "frontend": "Accepted",
+        "mir": "Accepted",
+        "object": "Accepted",
+        "oir": "Accepted",
+        "sir": "Accepted"
+      },
+      "threeLayerOracleMs": 1.066,
+      "validationID": "858025e5798718942a048514ba735a71f04cc5104a0a4bb93f2ea24965ca00aa"
+    }
+  },
+  "status": "Accepted",
+  "version": "AURA.W6.Structural/1"
+}

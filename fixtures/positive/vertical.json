@@ -1,0 +1,266 @@
+{
+ "project": {
+  "id": "bootstrap",
+  "schema": 1,
+  "profile": "Core0",
+  "modules": "Mod/1",
+  "cj1": 1,
+  "operations": 1,
+  "numeric": 1,
+  "codecs": 1,
+  "platform": "linux-x64/1",
+  "entry": {
+   "module": "app",
+   "def": "app.sample"
+  },
+  "ports": [
+   "stdout034/1"
+  ]
+ },
+ "modules": [
+  {
+   "id": "math",
+   "imports": [],
+   "exports": [
+    {
+     "id": "math.bump",
+     "view": "public",
+     "target": "math.bump"
+    }
+   ],
+   "definitions": [
+    {
+     "id": "math.bump",
+     "name": "math.bump",
+     "kind": "function",
+     "visibility": "public",
+     "body": {
+      "contract": {
+       "parameters": [
+        {
+         "id": "p",
+         "type": {
+          "ref": "read",
+          "region": "r",
+          "to": "U8"
+         }
+        }
+       ],
+       "result": {
+        "result": "U8.Overflow"
+       },
+       "effects": [
+        {
+         "kind": "Read",
+         "region": "r"
+        }
+       ],
+       "regions": [
+        "r"
+       ],
+       "requires": [],
+       "ensures": []
+      },
+      "entry": "entry",
+      "blocks": [
+       {
+        "id": "entry",
+        "parameters": [],
+        "operations": [
+         {
+          "id": "m1",
+          "op": "ref.load",
+          "version": 1,
+          "args": [
+           {
+            "param": "p"
+           }
+          ]
+         },
+         {
+          "id": "m2",
+          "op": "u8.add.checked",
+          "version": 1,
+          "args": [
+           {
+            "node": "m1",
+            "slot": 0
+           },
+           {
+            "u8": 1
+           }
+          ]
+         }
+        ],
+        "terminator": {
+         "id": "m3",
+         "op": "return",
+         "version": 1,
+         "args": [
+          {
+           "node": "m2",
+           "slot": 0
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "app",
+   "imports": [
+    {
+     "id": "i0",
+     "provider": "math",
+     "view": "public",
+     "slot": "math.bump",
+     "expected": {
+      "module": "math",
+      "def": "math.bump"
+     },
+     "interface": "sha256:cdf54f7a07291e67cae0410a964f0b40bf1c6ff1a6df5347bca6bcc14942a7ff"
+    }
+   ],
+   "exports": [
+    {
+     "id": "app.sample",
+     "view": "public",
+     "target": "app.sample"
+    }
+   ],
+   "definitions": [
+    {
+     "id": "app.sample",
+     "name": "app.sample",
+     "kind": "function",
+     "visibility": "public",
+     "body": {
+      "contract": {
+       "parameters": [
+        {
+         "id": "p",
+         "type": {
+          "ref": "read",
+          "region": "r",
+          "to": "U8"
+         }
+        }
+       ],
+       "result": "Unit",
+       "effects": [
+        {
+         "kind": "Read",
+         "region": "r"
+        },
+        {
+         "kind": "Emit",
+         "port": "stdout"
+        }
+       ],
+       "regions": [
+        "r"
+       ],
+       "requires": [],
+       "ensures": []
+      },
+      "entry": "entry",
+      "blocks": [
+       {
+        "id": "entry",
+        "parameters": [],
+        "operations": [
+         {
+          "id": "a1",
+          "op": "call",
+          "version": 1,
+          "args": [
+           {
+            "binding": "i0"
+           },
+           [
+            {
+             "formal": "r",
+             "actual": "r"
+            }
+           ],
+           [
+            {
+             "param": "p"
+            }
+           ]
+          ]
+         },
+         {
+          "id": "a2",
+          "op": "port.emit034",
+          "version": 1,
+          "args": [
+           {
+            "node": "a1",
+            "slot": 0
+           }
+          ]
+         }
+        ],
+        "terminator": {
+         "id": "a3",
+         "op": "return.unit",
+         "version": 1,
+         "args": []
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "snapshot": {
+  "project": "sha256:e24ea9f6567d3e02b8a3b7976c7d85d0e0256af984e71f6b51ccbb3ce525d836",
+  "records": [
+   {
+    "id": "math",
+    "hash": "sha256:c4bf7cc6c42927041447e50c636c5649b6a0fe469a4b5b951d4745bcf8b33ca1"
+   },
+   {
+    "id": "app",
+    "hash": "sha256:ce6e413931e5b272d9fe39ccac75a911b4dda62c88b3713acfedc0eea478eeff"
+   }
+  ],
+  "identities": [
+   {
+    "module": "math",
+    "def": "math.bump",
+    "birth": "initial",
+    "live": true
+   },
+   {
+    "module": "app",
+    "def": "app.sample",
+    "birth": "initial",
+    "live": true
+   },
+   {
+    "module": "math",
+    "birth": "initial",
+    "live": true
+   },
+   {
+    "module": "app",
+    "birth": "initial",
+    "live": true
+   }
+  ],
+  "locks": []
+ },
+ "revision": {
+  "project": "bootstrap",
+  "root": "sha256:c3c3197ec7d82d9acdf5e00eb0b1ff7b303e2f5b5a785f28947dbfc665f1ea54",
+  "parents": [],
+  "changeID": "initial"
+ },
+ "revisionID": "sha256:51e9fade70f5a80ce0f537f896c0e55f76b97684698698aca85a534741280f4f"
+}

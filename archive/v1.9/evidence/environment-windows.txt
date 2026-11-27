@@ -1,0 +1,13 @@
+Майкрософт Windows 11 Корпоративная
+Windows build 10.0.26200 / 64-разрядная
+OS architecture X64
+Native target PE machine 0x8664 (AMD64)
+Microsoft (R) C/C++ Optimizing Compiler Version 19.52.37025 for x64
+Compiler file version 19.52.37025.0
+cmake version 4.3.1-msvc1
+Python 3.13.3
+Launch profile: new AppContainer with no requested capabilities; DETACHED_PROCESS; explicit inherited handles; Job Object (one process, 128 MiB memory, 12 s user CPU).
+Protocol deadline: per installation, 100..10000 ms; 1 MiB per frame. owner-installed local executable pinned by SHA-256; resource requires a regular local NTFS file.
+Observed in a launched diagnostic worker: contained=true and restricted=true (Job membership and AppContainer token).
+Observed after normal shutdown and timeout tests: no matching temporary staging directories or AppContainer profiles remained at the time of inspection. This measurement covers those runs.
+Per-file DB size is bounded by the approved adapter implementation. The Windows profile provides no kernel disk quota for a writable resource handle.

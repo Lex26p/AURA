@@ -1,0 +1,229 @@
+session=assemble provider=Codex-agent events=22
+event=1 actor=owner
+> SESSION assemble Codex-agent Создать работающие Warehouse и Orders по их контрактам, определить стратегии и собрать соединения. В R1 каждое поступление добавляет ровно одну единицу при наличии места.
+base=- model=16aad01fde6441e1cee1f78014df3e17b46e781b7f1640cf6d5dc37b2018c981
+event=2 actor=provider
+> GET
+goal=Создать работающие Warehouse и Orders по их контрактам, определить стратегии и собрать соединения. В R1 каждое поступление добавляет ровно одну единицу при наличии места. provider=Codex-agent base=-
+root warehouse-orders-1: supply adds one or two up to capacity; a first request must issue exactly one if stock is positive, else deny. An order waits for the corresponding Warehouse receipt; duplicates preserve stock and order state. Keys 0 and 1 are distinct orders.
+catalogue: Orders Warehouse
+GET | TEMPLATE id | COMPONENT id | DEPS | IMPACT | NEW id template | ADD id template | DERIVE id | RULE component input oldState amount nextState newAmount output | WIRE source output target input | UNWIRE source output | CHECK | STATUS | MERGE candidate component
+DEFINE id initial resource | STATE id state | INPUT/OUTPUT id port type | ALLOW component input oldState amount nextState newAmount output (new definitions only)
+draft:
+AURA-APP 1
+ROOT warehouse-orders-1
+ROLE orders Orders
+ROLE stock stock
+ROLE warehouse Warehouse
+RESOURCE stock Warehouse 0 2
+IN order Orders order
+IN supply Warehouse supply
+SHOWSTATE order Orders
+SHOWRESOURCE stock stock
+
+event=3 actor=provider
+> TEMPLATE Orders
+COMP Orders new -
+STATE Orders done
+STATE Orders failed
+STATE Orders new
+STATE Orders pending
+INPUT Orders deny stock.refused
+INPUT Orders grant stock.issued1
+INPUT Orders order order.create
+OUTPUT Orders ask stock.request1
+C Orders deny done 0 done 0 -
+C Orders deny failed 0 failed 0 -
+C Orders deny new 0 new 0 -
+C Orders deny pending 0 failed 0 -
+C Orders grant done 0 done 0 -
+C Orders grant failed 0 failed 0 -
+C Orders grant new 0 new 0 -
+C Orders grant pending 0 done 0 -
+C Orders order done 0 done 0 -
+C Orders order failed 0 failed 0 -
+C Orders order new 0 pending 0 ask
+C Orders order pending 0 pending 0 -
+
+event=4 actor=provider
+> TEMPLATE Warehouse
+COMP Warehouse fresh stock
+STATE Warehouse denied
+STATE Warehouse fresh
+STATE Warehouse granted
+INPUT Warehouse ask stock.request1
+INPUT Warehouse supply stock.supply2
+OUTPUT Warehouse deny stock.refused
+OUTPUT Warehouse grant stock.issued1
+C Warehouse ask denied 0 denied 0 deny
+C Warehouse ask denied 1 denied 1 deny
+C Warehouse ask denied 2 denied 2 deny
+C Warehouse ask fresh 0 denied 0 deny
+C Warehouse ask fresh 1 denied 1 deny
+C Warehouse ask fresh 1 granted 0 grant
+C Warehouse ask fresh 2 denied 2 deny
+C Warehouse ask fresh 2 granted 1 grant
+C Warehouse ask granted 0 granted 0 grant
+C Warehouse ask granted 1 granted 1 grant
+C Warehouse ask granted 2 granted 2 grant
+C Warehouse supply denied 0 denied 1 -
+C Warehouse supply denied 0 denied 2 -
+C Warehouse supply denied 1 denied 2 -
+C Warehouse supply denied 2 denied 2 -
+C Warehouse supply fresh 0 fresh 1 -
+C Warehouse supply fresh 0 fresh 2 -
+C Warehouse supply fresh 1 fresh 2 -
+C Warehouse supply fresh 2 fresh 2 -
+C Warehouse supply granted 0 granted 1 -
+C Warehouse supply granted 0 granted 2 -
+C Warehouse supply granted 1 granted 2 -
+C Warehouse supply granted 2 granted 2 -
+
+event=5 actor=provider
+> DEPS
+component:Orders -> root:root.confirmation
+component:Orders -> root:root.duplicate-order
+component:Orders -> root:root.duplicate-result
+component:Orders -> root:root.observation
+component:Orders -> root:root.positive-service
+component:Orders -> root:root.request
+component:Warehouse -> resource:stock
+component:Warehouse -> root:root.duplicate-request
+component:Warehouse -> root:root.positive-service
+component:Warehouse -> root:root.replenishment
+ingress:order -> component:Orders
+ingress:supply -> component:Warehouse
+resource:stock -> root:root.duplicate-request
+resource:stock -> root:root.observation
+resource:stock -> root:root.positive-service
+resource:stock -> root:root.replenishment
+
+event=6 actor=provider
+> NEW Warehouse Warehouse
+draft=3d659f9299eab8e24d10393203836f54b347590718f2c275315ee5e28feda1ee operation=NEW
+event=7 actor=provider
+> NEW Orders Orders
+draft=d99ac43c5c0bdb00bcce11c80ad318a0afea925820018f68862ae0225584dfde operation=NEW
+event=8 actor=provider
+> COMPONENT Warehouse
+COMP Warehouse fresh stock
+STATE Warehouse denied
+STATE Warehouse fresh
+STATE Warehouse granted
+INPUT Warehouse ask stock.request1
+INPUT Warehouse supply stock.supply2
+OUTPUT Warehouse deny stock.refused
+OUTPUT Warehouse grant stock.issued1
+C Warehouse ask denied 0 denied 0 deny
+C Warehouse ask denied 1 denied 1 deny
+C Warehouse ask denied 2 denied 2 deny
+C Warehouse ask fresh 0 denied 0 deny
+C Warehouse ask fresh 1 denied 1 deny
+C Warehouse ask fresh 1 granted 0 grant
+C Warehouse ask fresh 2 denied 2 deny
+C Warehouse ask fresh 2 granted 1 grant
+C Warehouse ask granted 0 granted 0 grant
+C Warehouse ask granted 1 granted 1 grant
+C Warehouse ask granted 2 granted 2 grant
+C Warehouse supply denied 0 denied 1 -
+C Warehouse supply denied 0 denied 2 -
+C Warehouse supply denied 1 denied 2 -
+C Warehouse supply denied 2 denied 2 -
+C Warehouse supply fresh 0 fresh 1 -
+C Warehouse supply fresh 0 fresh 2 -
+C Warehouse supply fresh 1 fresh 2 -
+C Warehouse supply fresh 2 fresh 2 -
+C Warehouse supply granted 0 granted 1 -
+C Warehouse supply granted 0 granted 2 -
+C Warehouse supply granted 1 granted 2 -
+C Warehouse supply granted 2 granted 2 -
+
+event=9 actor=provider
+> COMPONENT Orders
+COMP Orders new -
+STATE Orders done
+STATE Orders failed
+STATE Orders new
+STATE Orders pending
+INPUT Orders deny stock.refused
+INPUT Orders grant stock.issued1
+INPUT Orders order order.create
+OUTPUT Orders ask stock.request1
+C Orders deny done 0 done 0 -
+C Orders deny failed 0 failed 0 -
+C Orders deny new 0 new 0 -
+C Orders deny pending 0 failed 0 -
+C Orders grant done 0 done 0 -
+C Orders grant failed 0 failed 0 -
+C Orders grant new 0 new 0 -
+C Orders grant pending 0 done 0 -
+C Orders order done 0 done 0 -
+C Orders order failed 0 failed 0 -
+C Orders order new 0 pending 0 ask
+C Orders order pending 0 pending 0 -
+
+event=10 actor=provider
+> DERIVE Orders
+draft=411c9567c21735f1607112ababb2050f68f7543ee73533b240615963c7f8fc4f operation=DERIVE
+event=11 actor=provider
+> DERIVE Warehouse
+draft=0feb9c31baf28fa5117f5fd485841ca2f1d695920c993ccac8fbb6dfcac9a1a5 operation=DERIVE
+event=12 actor=provider
+> RULE Warehouse ask fresh 1 granted 0 grant
+draft=078e2cd4c8a2cbf4cf628aa70aa95901004b799061937b13abb41fb146c3a43f operation=RULE
+event=13 actor=provider
+> RULE Warehouse ask fresh 2 granted 1 grant
+draft=9099cc3d78920d7f0a9571e312601da9d4b9bb56c98a9e0fd64bc83a4936b446 operation=RULE
+event=14 actor=provider
+> RULE Warehouse supply denied 0 denied 1 -
+draft=5e32f72734d8bdea6db9135d95c8ea377bc322865b52f7e60b502e6e61015414 operation=RULE
+event=15 actor=provider
+> RULE Warehouse supply fresh 0 fresh 1 -
+draft=26ee13571a02735cd3fe00faa918f56edd19788bdb456fad9aaeec4428d49bb8 operation=RULE
+event=16 actor=provider
+> RULE Warehouse supply granted 0 granted 1 -
+draft=58f34587b2b5c064c02b77006dd6841e0a2a9f4a790407bc1ac4cb9e81adcd82 operation=RULE
+event=17 actor=provider
+> WIRE Orders ask Warehouse ask
+draft=d80dd52f4ec832fc966e5fc7fe2aa3015363af6587c15896679e11c96954997f operation=WIRE
+event=18 actor=provider
+> WIRE Warehouse grant Orders grant
+draft=22345ba023a3c209c786f7ece774040a00b88434cf1489a91e9ba69e049e6c92 operation=WIRE
+event=19 actor=provider
+> WIRE Warehouse deny Orders deny
+draft=2d816d3d846738b3850aa3a949c7b2ab31710b244bd7b7fd3285569fbbecaa14 operation=WIRE
+event=20 actor=provider
+> DEPS
+component:Orders -> contract:Orders
+component:Orders -> root:root.confirmation
+component:Orders -> root:root.duplicate-order
+component:Orders -> root:root.duplicate-result
+component:Orders -> root:root.observation
+component:Orders -> root:root.positive-service
+component:Orders -> root:root.request
+component:Warehouse -> contract:Warehouse
+component:Warehouse -> resource:stock
+component:Warehouse -> root:root.duplicate-request
+component:Warehouse -> root:root.positive-service
+component:Warehouse -> root:root.replenishment
+contract:Orders -> wire:Orders.ask>Warehouse.ask
+contract:Warehouse -> wire:Warehouse.deny>Orders.deny
+contract:Warehouse -> wire:Warehouse.grant>Orders.grant
+ingress:order -> component:Orders
+ingress:supply -> component:Warehouse
+resource:stock -> component:Warehouse
+resource:stock -> root:root.duplicate-request
+resource:stock -> root:root.observation
+resource:stock -> root:root.positive-service
+resource:stock -> root:root.replenishment
+wire:Orders.ask>Warehouse.ask -> component:Warehouse
+wire:Warehouse.deny>Orders.deny -> component:Orders
+wire:Warehouse.grant>Orders.grant -> component:Orders
+
+event=21 actor=provider
+> CHECK
+candidate=915aca9c4eefdc167780e4b6afe56b1c091b6d75e29a2261b2ff48d763557f48
+PROVED contract=warehouse-orders-1 states=108 transitions=756 schedules=all-finite-prefixes keys=2 service=two-milestones-under-eventual-delivery
+event=22 actor=owner
+> ADMIT 915aca9c4eefdc167780e4b6afe56b1c091b6d75e29a2261b2ff48d763557f48 R1
+accepted=R1 active=- parent=-

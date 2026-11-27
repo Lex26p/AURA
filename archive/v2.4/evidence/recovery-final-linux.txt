@@ -1,0 +1,10 @@
+PASS 01 two independent real 35000-iteration computations physically overlapped
+PASS 02/03/04/05 separate adapters and shared database readers overlapped; writes serialized; A won the last unit
+PASS offline replay rejects an impossible wave, a conflicting wave, a changed resource class and a changed publication
+PASS 11 offline replay after removing database and policy file; exported project cannot start work
+PASS 06 forced opposite physical completion orders; all public logical fields identical
+PASS 07/08 adapter crash and timeout stayed local; separate policy read completed and dependent work was blocked
+PASS 09 in-flight read kept its grant; prepared operation rejected after regrant; cancelled operation never launched
+PASS 10 host killed after database commit; durable peer preserved and ambiguous write was not relaunched
+PASS resource profile: owner allows two, private installation allows one, database reads serialize
+logical-bytes=22201 sha256=79fc19d8c0548d6f5cf8c2304daf84bd674d37cbc5c9f0399558a957997e3f49

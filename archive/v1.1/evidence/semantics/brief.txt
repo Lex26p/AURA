@@ -1,0 +1,39 @@
+AURA V1 development request
+Task fill base R1 profile=1 source-model=9151ae090d07f2b8b80735d62ed7c9c2fe1e0d8980a3acca213fef8fef58bea7
+Allowed key q=1 event=2
+Base model rows S(q,e,o,next):
+Q=0,1,2 E=0,1,2 O=0,1,2 initial=0
+model-format=2 boundary=81c95770537c75ee0455acd67e49096820feccb3b6ef6fd95d041021908cc203
+Q 0 key=warehouse.stock.empty description="Склад пуст. Остаток — 0 единиц товара при вместимости 2 единицы."
+Q 1 key=warehouse.stock.one description="На складе 1 единица товара из 2 возможных."
+Q 2 key=warehouse.stock.full description="Склад заполнен. Остаток — 2 единицы товара."
+E 0 key=warehouse.restock.one description="Поступление: принять на склад одну единицу товара при наличии места."
+E 1 key=warehouse.withdraw.one description="Заявка на выдачу одной единицы товара со склада."
+E 2 key=warehouse.withdraw.two description="Заявка на выдачу двух единиц товара со склада."
+O 0 key=warehouse.processed.zero description="Фактически принято или выдано 0 единиц товара по текущей операции."
+O 1 key=warehouse.processed.one description="Фактически принята или выдана 1 единица товара по текущей операции."
+O 2 key=warehouse.processed.two description="Фактически приняты или выданы 2 единицы товара по текущей операции."
+S 0 0 1 1
+S 0 1 0 0
+S 0 2 0 0
+S 1 0 1 2
+S 1 1 1 0
+S 1 2 0 1
+S 2 0 0 2
+S 2 1 1 1
+S 2 2 2 0
+Owner-approved target contract C(q,e,o,next):
+allowed-initial=0
+C 0 0 1 1
+C 0 1 0 0
+C 0 2 0 0
+C 1 0 1 2
+C 1 1 1 0
+C 1 2 1 0
+C 2 0 0 2
+C 2 1 1 1
+C 2 2 2 0
+Return only the updated strategy proposal relative to the base.
+AURA-PATCH 2
+task fill base R1 boundary 81c95770537c75ee0455acd67e49096820feccb3b6ef6fd95d041021908cc203
+replace <q> <e> <old-o> <old-next> <new-o> <new-next>

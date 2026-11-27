@@ -1,0 +1,41 @@
+Test project C:/Users/pereverworkki/AppData/Local/Temp/aura22-1795180757289/build
+      Start  1: engine
+      Start  2: operators
+ 1/18 Test  #1: engine ...........................   Passed    2.38 sec
+      Start  3: catalog
+ 2/18 Test  #3: catalog ..........................   Passed    0.55 sec
+      Start  4: plans
+ 3/18 Test  #4: plans ............................   Passed    1.57 sec
+      Start  5: service_model
+ 4/18 Test  #2: operators ........................   Passed    5.07 sec
+      Start  6: lifecycle_integrity
+ 5/18 Test  #5: service_model ....................   Passed    3.10 sec
+      Start  7: obligation_integrity
+ 6/18 Test  #7: obligation_integrity .............   Passed    0.12 sec
+      Start  8: validation
+ 7/18 Test  #6: lifecycle_integrity ..............   Passed    4.50 sec
+      Start  9: development
+ 8/18 Test  #8: validation .......................   Passed    3.96 sec
+      Start 10: parallel_limits
+ 9/18 Test #10: parallel_limits ..................   Passed    2.31 sec
+      Start 11: service_workers
+10/18 Test  #9: development ......................   Passed    6.46 sec
+      Start 12: shop_service
+11/18 Test #11: service_workers ..................   Passed    9.64 sec
+      Start 13: obligation_author
+12/18 Test #12: shop_service .....................   Passed    9.55 sec
+      Start 14: obligations
+13/18 Test #13: obligation_author ................   Passed    6.16 sec
+      Start 15: orders_parallel
+14/18 Test #14: obligations ......................   Passed   30.51 sec
+      Start 16: acceptance
+15/18 Test #15: orders_parallel ..................   Passed   27.57 sec
+      Start 17: worker_overlap
+16/18 Test #17: worker_overlap ...................   Passed    3.25 sec
+      Start 18: worker_protocol
+17/18 Test #18: worker_protocol ..................   Passed    2.51 sec
+18/18 Test #16: acceptance .......................   Passed   23.24 sec
+
+100% tests passed, 0 tests failed out of 18
+
+Total Test time (real) =  80.45 sec
