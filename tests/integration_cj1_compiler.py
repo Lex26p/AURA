@@ -32,6 +32,10 @@ def run_mode(mode, work):
               and not report["diagnostics"], (mode, command, report))
         check(report["observed"]["exitCode"] == 109, "W6 observation")
         check(all(v == "Accepted" for v in report["stages"].values()), report["stages"])
+        if mode == "native":
+            qualification = json.loads(Path(str(elf) + ".w7.json").read_bytes())
+            check(qualification["validationID"] == report["validationID"], "published W7 receipt")
+            report["qualification"] = qualification
         if mode == "default":
             check("cj1Provider" not in report, "default RC1 response schema changed")
         else:

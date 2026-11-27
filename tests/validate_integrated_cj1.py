@@ -115,6 +115,13 @@ def decide(commit):
             require(run["artifactHash"] == row["elf"] and run["status"] == "Accepted" and
                     run["stages"] == dict.fromkeys(("frontend","sir","oir","mir","assembly","object","elf","execution"),
                                                    "Accepted"), (mode, command))
+            if mode == "native":
+                full = dict(run["qualification"])
+                require(full.pop("validationID") == run["validationID"] ==
+                        sha(b"aura:w7:validation:1\0" + migration.wire(full)), "published W7 receipt")
+                w6 = dict(full["w6"])
+                require(w6.pop("validationID") == sha(b"aura:w6:evidence:1\0" + migration.wire(w6))[7:] and
+                        w6["status"] == "Accepted" and w6["artifactHash"] == row["elf"], "nested W6 receipt")
     perf = read(FOLDER / "performance.json")
     require(len(perf["documents"]) >= 6, "performance inputs")
     for case, modes in perf["documents"].items():
