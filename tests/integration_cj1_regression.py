@@ -48,6 +48,7 @@ def historical_sources():
     import hashlib
     unchanged = 0
     launcher = {}
+    checkout_eol = []
     for item in filter(None, tracked.split(b"\0")):
         meta, name = item.split(b"\t", 1)
         path = name.decode()
@@ -55,11 +56,18 @@ def historical_sources():
         oid = hashlib.sha1(b"blob " + str(len(current)).encode() + b"\0" + current).hexdigest()
         if path == "aura-core0":
             launcher = {"path": path, "oldSHA256": sha(git("show", PARENT + ":" + path)), "newSHA256": sha(current)}
+        elif path == "docs/bootstrap-ir.md" and oid != meta.split()[-1].decode():
+            # Existing Windows checkout has mixed EOL in this prose file. Keep both raw hashes.
+            original = git("show", PARENT + ":" + path)
+            migration.require(current.replace(b"\r\n", b"\n") == original and
+                              git("hash-object", "--path", path, path).strip() == meta.split()[-1], path)
+            checkout_eol.append({"path": path, "gitSHA256": sha(original), "checkoutSHA256": sha(current),
+                                 "crlfLines": current.count(b"\r\n")})
         else:
             migration.require(oid == meta.split()[-1].decode(), path)
             unchanged += 1
     migration.require(launcher and launcher["oldSHA256"] != launcher["newSHA256"], "integration launcher")
-    return {"unchangedGitBlobs": unchanged, "changedLauncher": launcher}
+    return {"unchangedGitBlobs": unchanged, "checkoutLineEndings": checkout_eol, "changedLauncher": launcher}
 
 
 def collect(args):
