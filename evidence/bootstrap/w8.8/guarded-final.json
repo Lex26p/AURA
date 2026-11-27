@@ -1,0 +1,57 @@
+{
+  "status": "Accepted",
+  "scope": "guarded public CLI on final installed adapter identities",
+  "priorRun": {
+    "file": "failures.json",
+    "sha256": "sha256:f5c0f8f36d36b268dc62204396d933b080443a125da7eb0d1ec9108e9b242ad6",
+    "artifactHash": "sha256:a8f122be3c5dd2c4c0cb6269f72d9b87aaf545be658cc6845c81d4da0c066e17"
+  },
+  "checks": {
+    "publicBuildWithGuards": {
+      "status": "Accepted",
+      "guardedProcesses": 2,
+      "guardedProducers": [
+        "native.cj1.provider._Route._python",
+        "native.frontend.reference.reference",
+        "w1.frontend.resolve",
+        "w1.frontend.bind_bodies",
+        "w2.semantic.compile_result",
+        "w2.semantic._candidate",
+        "w2.flow.analyze",
+        "w2.effects.describe",
+        "w2.memory.analyze",
+        "w3.api.build",
+        "w3.graph.build_function",
+        "w3.dependencies.decorate",
+        "w4.api.build",
+        "w4.layout.allocate",
+        "w4.select_x64.select_function",
+        "w4.codegen.emit",
+        "w5.driver.stages",
+        "w5.driver.compile_into",
+        "w5.driver.build",
+        "w5.driver.open_project",
+        "w5.driver.compile_result",
+        "w5.driver.build_oir",
+        "w5.driver.build_mir",
+        "w5.driver.assembly"
+      ],
+      "stages": {
+        "pin": "Accepted",
+        "frontend": "Accepted",
+        "semantic": "Accepted",
+        "oir": "Accepted",
+        "mir": "Accepted",
+        "backend": "Accepted",
+        "assemble": "Accepted",
+        "link": "Accepted",
+        "elf": "Accepted",
+        "publish": "Accepted"
+      },
+      "artifactHash": "sha256:472734af99e5c6103131a8666e947b8d882fc4087f4773854d04847e0f399853",
+      "buildID": "sha256:77ca1fb86dd0a991a4535d901ddaa5e8a005f8f535b3882213eed9e2c76e276d",
+      "driverImage": "sha256:f49de33c2aaf9af734bb6c617a822aad4ac1f4cabaf4e19881ce275f613926e7",
+      "platformToolchainSHA256": "sha256:b712c198c7a53ec69c2d9938a19f4816f2559fbf32c67db5bb85e5fb2d77217c"
+    }
+  }
+}

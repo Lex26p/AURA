@@ -1,0 +1,33 @@
+{
+  "status": "Accepted",
+  "cases": [
+    {
+      "case": "unchanged native release",
+      "status": "Accepted"
+    },
+    {
+      "case": "changed assembly register before as",
+      "status": "Rejected",
+      "code": "AssemblyInstruction",
+      "detail": "ordered functions, labels, machine operands and operations"
+    },
+    {
+      "case": "changed validated object before ld",
+      "status": "Rejected",
+      "code": "IntermediateMismatch",
+      "detail": "unit0000.o"
+    },
+    {
+      "case": "changed ET_REL code with recomputed hashes",
+      "status": "Rejected",
+      "code": "MachineOperand",
+      "detail": ".Laura_f_77356d6f64756c6573_617070_72756e_0+0 expected ['rbp'], got ('rsp',)"
+    },
+    {
+      "case": "changed linked code with recomputed hashes",
+      "status": "Rejected",
+      "code": "MachineLinkedBytes",
+      "detail": "start.o:.text.start"
+    }
+  ]
+}

@@ -1,6 +1,21 @@
 # AURA Programming Language
 
-Рабочая версия компилятора — Core0 RC1. На Linux x86-64 команда `aura-core0` поддерживает нативный Frontend W8.5, семантическое ядро W8.6 и Backend W8.7. Флаги `--frontend native --semantic native --backend native` включают нативную обработку от исходного проекта до ассемблера для W5. Режим `--backend compare` сравнивает два маршрута на одном SIR, включая объектные файлы, ELF и фактическое исполнение. Без флагов действует Python Bootstrap. [Отчёт W8.7](evidence/bootstrap/W8.7_ACCEPTANCE.md) · [Отчёт W8.6](evidence/bootstrap/W8.6_ACCEPTANCE.md) · [Реестр W8.5](manifests/native-frontend.json) · [Реестр W8.4](manifests/migration.json)
+Рабочая версия языка — Core0 RC1. На Linux x86-64 режим `--compiler native` включает драйвер W8.8. Он проводит выбранную ревизию через нативные Frontend, Semantic Core и Backend до проверенного ELF. Режим `--compiler compare` собирает один снимок двумя реализациями, сравнивает артефакты и запускает оба ELF. По умолчанию действует Bootstrap. Поэтапные флаги W8.5–W8.7 по-прежнему доступны через `aura-core0`. [Отчёт W8.8](evidence/bootstrap/W8.8_ACCEPTANCE.md)
+
+## Нативная сборка
+
+В Ubuntu x86-64 из корня проекта добавьте существующую команду в PATH и соберите пример.
+
+```sh
+export PATH="$PWD/bin:$PATH"
+aura build w5/examples/F-modules.cj1 --compiler native --target linux-x64 --profile core0 --output /tmp/aura-native/program
+aura inspect /tmp/aura-native/program
+aura validate w5/examples/F-modules.cj1 --output /tmp/aura-native/program
+aura run /tmp/aura-native/program
+echo "$?"
+```
+
+Ожидаемый код выхода — 109. Рядом с ELF появятся `program.manifest.json` и `program.build/` с исходным снимком и промежуточными артефактами. Параметр `--cache <каталог>` сохраняет принятый OIR для повторной сборки с проверкой входов и нативной валидацией. Те же команды доступны через `sh ./aura-core0` с явным `--compiler native` для сборки и проверки. Файл `./aura` входит в зафиксированную поставку W5. Имя `aura` из `bin/` открывает обновлённый CLI.
 
 ## Сборка из корня
 

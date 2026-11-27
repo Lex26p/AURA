@@ -1,4 +1,17 @@
 #!/bin/sh
+root=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+integrated() {
+    PYTHONPATH="$root${PYTHONPATH:+:$PYTHONPATH}" exec python3 -B -m native.driver.cli "$@"
+}
+case "$1" in
+    inspect|run|verify-build) integrated "$@" ;;
+    --help|-h) printf '%s\n' 'Whole compiler: build|validate PROJECT --compiler {bootstrap,native,compare} --target linux-x64 --profile core0 [--output ELF]' 'Artifacts: inspect PATH | run ELF | verify-build ELF.manifest.json' ;;
+esac
+for option in "$@"; do
+    case "$option" in
+        --compiler|--compiler=*|--target|--target=*|--profile|--profile=*|--cache|--cache=*) integrated "$@" ;;
+    esac
+done
 for option in "$@"; do
     case "$option" in
         --frontend|--frontend=*|--frontend-*|--semantic|--semantic=*|--semantic-*|--backend|--backend=*|--backend-*|--help|-h)

@@ -1,0 +1,15 @@
+#!/bin/sh
+# Installed command name for the existing Core0 CLI. The qualified W5 launcher stays in the RC1 inventory.
+root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+case "$1" in
+    clean|inspect-elf) exec sh "$root/aura" "$@" ;;
+    build|validate)
+        for option in "$@"; do
+            case "$option" in
+                --frontend*|--semantic*|--backend*|--cj1-*) exec sh "$root/aura-core0" "$@" ;;
+            esac
+        done
+        PYTHONPATH="$root${PYTHONPATH:+:$PYTHONPATH}" exec python3 -B -m native.driver.cli "$@"
+        ;;
+esac
+exec sh "$root/aura-core0" "$@"

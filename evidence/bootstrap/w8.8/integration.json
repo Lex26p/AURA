@@ -1,0 +1,574 @@
+{
+  "cache": {
+    "buildID": "sha256:75f02f5584cc32f5193a70525536ea0b197c469c8b49cdd576b3f8a35330bc2a",
+    "cachedKey": "sha256:9e74485ebc1907ae52a8c1a3530eeb89944b11ec9a3fbf03515a9534d4f4b082",
+    "elf": "sha256:99be2657176091742b05dd9c52ab6e187ac348aa8476cf30065dc18cf66a3dff",
+    "reused": [
+      "oir"
+    ],
+    "status": "Accepted"
+  },
+  "cli": {
+    "inspect": {
+      "elfHash": "sha256:472734af99e5c6103131a8666e947b8d882fc4087f4773854d04847e0f399853",
+      "status": "Accepted"
+    },
+    "run": {
+      "exitCode": 109,
+      "stderrHex": "",
+      "stdoutHex": ""
+    },
+    "validate": {
+      "artifactHash": "sha256:472734af99e5c6103131a8666e947b8d882fc4087f4773854d04847e0f399853",
+      "buildID": "sha256:77ca1fb86dd0a991a4535d901ddaa5e8a005f8f535b3882213eed9e2c76e276d",
+      "elfBytes": 7304,
+      "linkedBytes": 450,
+      "project": "w5modules",
+      "revision": "sha256:509fed46689955443cabc8e4bb5db0dc1e4ed7663a7eaa28137545961e81938b",
+      "root": "sha256:2738c26494a0f2ced341dda4e5719318e79522b364d3cbd1c502c396b0b1b2f7",
+      "status": "Accepted",
+      "validationID": "sha256:966812a261f2a3df00c705a491c67603cda824f91660217c156c8ceba1882b89"
+    },
+    "verifyBuild": {
+      "artifactHash": "sha256:472734af99e5c6103131a8666e947b8d882fc4087f4773854d04847e0f399853",
+      "buildID": "sha256:77ca1fb86dd0a991a4535d901ddaa5e8a005f8f535b3882213eed9e2c76e276d",
+      "elfBytes": 7304,
+      "linkedBytes": 450,
+      "project": "w5modules",
+      "revision": "sha256:509fed46689955443cabc8e4bb5db0dc1e4ed7663a7eaa28137545961e81938b",
+      "root": "sha256:2738c26494a0f2ced341dda4e5719318e79522b364d3cbd1c502c396b0b1b2f7",
+      "status": "Accepted",
+      "validationID": "sha256:966812a261f2a3df00c705a491c67603cda824f91660217c156c8ceba1882b89"
+    }
+  },
+  "performance": {
+    "bootstrap": {
+      "buildID": "sha256:5d146b02277322c3203fca386af542f3ae194b560ebb4f59f1cc145a7811cc3d",
+      "cliWallMs": 12657.862,
+      "elf": "sha256:66b577962cb9d3cc8ccd3df56796786c5fb4f2dc272fc30b15d269bd268f0625",
+      "elfBytes": 7304,
+      "externalToolMs": {
+        "as": 13.765,
+        "ld": 3.475
+      },
+      "observed": {
+        "exitCode": 109,
+        "stderrHex": "",
+        "stdoutHex": ""
+      },
+      "peakCompilerKiB": 104476,
+      "stageMs": {
+        "assemble": 14.61,
+        "backend": 4.939,
+        "frontend": 29.877,
+        "link": 3.493,
+        "mir": 221.847,
+        "oir": 34.87,
+        "pin": 23.022,
+        "platformValidation": 70.705,
+        "semantic": 11.24
+      },
+      "totalMs": 6694.497
+    },
+    "native": {
+      "buildID": "sha256:77ca1fb86dd0a991a4535d901ddaa5e8a005f8f535b3882213eed9e2c76e276d",
+      "cliWallMs": 16193.195,
+      "elf": "sha256:472734af99e5c6103131a8666e947b8d882fc4087f4773854d04847e0f399853",
+      "elfBytes": 7304,
+      "externalToolMs": {
+        "as": 11.296098999999998,
+        "ld": 3.215547
+      },
+      "observed": {
+        "exitCode": 109,
+        "stderrHex": "",
+        "stdoutHex": ""
+      },
+      "peakCompilerKiB": 122896,
+      "stageMs": {
+        "assemble": 4463.806,
+        "backend": 29.046,
+        "elf": 9.406,
+        "frontend": 243.592,
+        "link": 3.835,
+        "mir": 141.735,
+        "oir": 1839.171,
+        "pin": 28.495,
+        "publish": 1362.247,
+        "semantic": 136.918
+      },
+      "totalMs": 8444.627
+    }
+  },
+  "projects": {
+    "F-modules": {
+      "artifactHash": "sha256:472734af99e5c6103131a8666e947b8d882fc4087f4773854d04847e0f399853",
+      "artifacts": {
+        "assembly": {
+          "bootstrap": "sha256:849c18fb23c6dc7a9a39c21fb2dae0c952196de1b00662bc5bd8ac77de21d758",
+          "classification": "identical",
+          "equal": true,
+          "native": "sha256:849c18fb23c6dc7a9a39c21fb2dae0c952196de1b00662bc5bd8ac77de21d758"
+        },
+        "elf": {
+          "bootstrap": "sha256:66b577962cb9d3cc8ccd3df56796786c5fb4f2dc272fc30b15d269bd268f0625",
+          "classification": "build-id-symbol-only",
+          "equal": false,
+          "native": "sha256:472734af99e5c6103131a8666e947b8d882fc4087f4773854d04847e0f399853"
+        },
+        "mir": {
+          "bootstrap": "sha256:5bf31ed4934b65f2a66dfabaa501076a9849f1b189bc4be47f7a0764f73b3138",
+          "classification": "identical",
+          "equal": true,
+          "native": "sha256:5bf31ed4934b65f2a66dfabaa501076a9849f1b189bc4be47f7a0764f73b3138"
+        },
+        "module.o": {
+          "bootstrap": "sha256:6185010ffea32cd359799a42099c68835f73f9a496925cd7426ee1884de8eb8b",
+          "classification": "identical",
+          "equal": true,
+          "native": "sha256:6185010ffea32cd359799a42099c68835f73f9a496925cd7426ee1884de8eb8b"
+        },
+        "oir": {
+          "bootstrap": "sha256:ff5eff5e7046bd11236a6a6a8b4053d8b7332429f2d587eb8048bd4f46974b28",
+          "classification": "identical",
+          "equal": true,
+          "native": "sha256:ff5eff5e7046bd11236a6a6a8b4053d8b7332429f2d587eb8048bd4f46974b28"
+        },
+        "sir": {
+          "bootstrap": "sha256:deb0c20301cc71ad531f0cf849892409300a6963c30912662780d3bf8a57f2da",
+          "classification": "identical",
+          "equal": true,
+          "native": "sha256:deb0c20301cc71ad531f0cf849892409300a6963c30912662780d3bf8a57f2da"
+        },
+        "start.o": {
+          "bootstrap": "sha256:b0b88df6ba3d7277baaeaacf74d832a1b1498557c0cd49d9846433744da996c7",
+          "classification": "build-id-symbol-only",
+          "equal": false,
+          "native": "sha256:a50591845e955f802644980528afb6e07547d6f23959377ad7d6b65571062940"
+        },
+        "unit0000.o": {
+          "bootstrap": "sha256:e5d0ea35be922d343a49f8dc810e141ed3a0142c647e77dd4abdf4c5dd6d017f",
+          "classification": "identical",
+          "equal": true,
+          "native": "sha256:e5d0ea35be922d343a49f8dc810e141ed3a0142c647e77dd4abdf4c5dd6d017f"
+        },
+        "unit0001.o": {
+          "bootstrap": "sha256:175811d90ac072f1fd3dce0530f80cf1d8ce37a9a7119b32d3d778c48bc232c7",
+          "classification": "identical",
+          "equal": true,
+          "native": "sha256:175811d90ac072f1fd3dce0530f80cf1d8ce37a9a7119b32d3d778c48bc232c7"
+        }
+      },
+      "buildID": "sha256:77ca1fb86dd0a991a4535d901ddaa5e8a005f8f535b3882213eed9e2c76e276d",
+      "cliWallMs": 36633.693,
+      "compilerImages": {
+        "backend": "sha256:ec074c7aba7357f4e811c4c16b9b3a24564a5b99526eae3c46fd6e80148ec226",
+        "driver": "sha256:f49de33c2aaf9af734bb6c617a822aad4ac1f4cabaf4e19881ce275f613926e7",
+        "frontend": "sha256:a2b0277a070a16ed4b3fb3404da0e084cab6219295be4a5f45c6d2017f33dc89",
+        "integer": "sha256:a3d99d93ee45e6cbadde751c5f22cbd9c65de015a6845b75088ec9817fb28284",
+        "mir": "sha256:ec074c7aba7357f4e811c4c16b9b3a24564a5b99526eae3c46fd6e80148ec226",
+        "oir": "sha256:ec074c7aba7357f4e811c4c16b9b3a24564a5b99526eae3c46fd6e80148ec226",
+        "semantic": "sha256:a455363eed05c799817c630379b41aff1a3a39bd247773a7a0f507216fd650c2"
+      },
+      "directELF": {
+        "exitCode": 109,
+        "stderrHex": "",
+        "stdoutHex": ""
+      },
+      "elfBytes": 7304,
+      "moduleUnits": {
+        "unit0000": [
+          "w5modules",
+          "app"
+        ],
+        "unit0001": [
+          "w5modules",
+          "selector"
+        ]
+      },
+      "observed": {
+        "bootstrap": {
+          "exitCode": 109,
+          "packetsHex": [],
+          "stderrHex": "",
+          "stdoutHex": ""
+        },
+        "native": {
+          "exitCode": 109,
+          "packetsHex": [],
+          "stderrHex": "",
+          "stdoutHex": ""
+        }
+      },
+      "project": "w5modules",
+      "revision": "sha256:509fed46689955443cabc8e4bb5db0dc1e4ed7663a7eaa28137545961e81938b",
+      "root": "sha256:2738c26494a0f2ced341dda4e5719318e79522b364d3cbd1c502c396b0b1b2f7",
+      "sourceHash": "sha256:d632607f1fd2220c694c244ae992b1d28c28f396dbd4092b3744ee41670ddab5",
+      "stageResults": {
+        "assemble": "Accepted",
+        "backend": "Accepted",
+        "elf": "Accepted",
+        "frontend": "Accepted",
+        "link": "Accepted",
+        "mir": "Accepted",
+        "oir": "Accepted",
+        "pin": "Accepted",
+        "publish": "Accepted",
+        "semantic": "Accepted"
+      },
+      "status": "Accepted",
+      "validationID": "sha256:966812a261f2a3df00c705a491c67603cda824f91660217c156c8ceba1882b89"
+    },
+    "chain": {
+      "artifactHash": "sha256:28a9dfc4143acad39e88314f6140e7c0ed638456200e9557a1fc6be338400e75",
+      "artifacts": {
+        "assembly": {
+          "bootstrap": "sha256:e97c3d76f51e6b2e0f9ae45088ab6eb2804bfe793687802e971e7b5ed39fdeb7",
+          "classification": "identical",
+          "equal": true,
+          "native": "sha256:e97c3d76f51e6b2e0f9ae45088ab6eb2804bfe793687802e971e7b5ed39fdeb7"
+        },
+        "elf": {
+          "bootstrap": "sha256:77c24c02803baaf35714dff6133bbf524da97f5f2ae2c562bec1b03c7ab7f3ef",
+          "classification": "build-id-symbol-only",
+          "equal": false,
+          "native": "sha256:28a9dfc4143acad39e88314f6140e7c0ed638456200e9557a1fc6be338400e75"
+        },
+        "mir": {
+          "bootstrap": "sha256:2de088c29d5f6261925a43818086f14545432d2a65c8ec0618f24b8485f82483",
+          "classification": "identical",
+          "equal": true,
+          "native": "sha256:2de088c29d5f6261925a43818086f14545432d2a65c8ec0618f24b8485f82483"
+        },
+        "module.o": {
+          "bootstrap": "sha256:2ca10ae701702fca22b3e4d236fcbb23edf3e4d07bbe5fe78638907f411f0117",
+          "classification": "identical",
+          "equal": true,
+          "native": "sha256:2ca10ae701702fca22b3e4d236fcbb23edf3e4d07bbe5fe78638907f411f0117"
+        },
+        "oir": {
+          "bootstrap": "sha256:0aba7a5765658d7a4c260a09c00ab274ee03603e717f8aff45a5c0ac92abf04e",
+          "classification": "identical",
+          "equal": true,
+          "native": "sha256:0aba7a5765658d7a4c260a09c00ab274ee03603e717f8aff45a5c0ac92abf04e"
+        },
+        "sir": {
+          "bootstrap": "sha256:ef583e44422b4f5031fb357e09f4efc0e3228e27e7096cba64470d94609a2bd2",
+          "classification": "identical",
+          "equal": true,
+          "native": "sha256:ef583e44422b4f5031fb357e09f4efc0e3228e27e7096cba64470d94609a2bd2"
+        },
+        "start.o": {
+          "bootstrap": "sha256:33608af21de5799c7c3203cca3688f256d8d2b4e7e393c0be3f6ccfce1bc6122",
+          "classification": "build-id-symbol-only",
+          "equal": false,
+          "native": "sha256:bd2d9d52c58568320dc259d624e5a9a71452ab39057dac5f5ad28e8a76a2b910"
+        },
+        "unit0000.o": {
+          "bootstrap": "sha256:7ff31af2e50fc214c09b2529482f75cc92b49b6301fa64e90a88a6c4983c6ff9",
+          "classification": "identical",
+          "equal": true,
+          "native": "sha256:7ff31af2e50fc214c09b2529482f75cc92b49b6301fa64e90a88a6c4983c6ff9"
+        },
+        "unit0001.o": {
+          "bootstrap": "sha256:8666f043172abf655b17b32b025e4115ae8d5b16ea23515e6a9313c3f5d2817c",
+          "classification": "identical",
+          "equal": true,
+          "native": "sha256:8666f043172abf655b17b32b025e4115ae8d5b16ea23515e6a9313c3f5d2817c"
+        },
+        "unit0002.o": {
+          "bootstrap": "sha256:9588b562e1b840749be744c9a2e9c9c46785657e356cb323bbfd316f98e16844",
+          "classification": "identical",
+          "equal": true,
+          "native": "sha256:9588b562e1b840749be744c9a2e9c9c46785657e356cb323bbfd316f98e16844"
+        }
+      },
+      "buildID": "sha256:9873adf1895922e462737c4380a18912a4af14106c6dea89761181b08163308a",
+      "cliWallMs": 23618.853,
+      "compilerImages": {
+        "backend": "sha256:ec074c7aba7357f4e811c4c16b9b3a24564a5b99526eae3c46fd6e80148ec226",
+        "driver": "sha256:f49de33c2aaf9af734bb6c617a822aad4ac1f4cabaf4e19881ce275f613926e7",
+        "frontend": "sha256:a2b0277a070a16ed4b3fb3404da0e084cab6219295be4a5f45c6d2017f33dc89",
+        "integer": "sha256:a3d99d93ee45e6cbadde751c5f22cbd9c65de015a6845b75088ec9817fb28284",
+        "mir": "sha256:ec074c7aba7357f4e811c4c16b9b3a24564a5b99526eae3c46fd6e80148ec226",
+        "oir": "sha256:ec074c7aba7357f4e811c4c16b9b3a24564a5b99526eae3c46fd6e80148ec226",
+        "semantic": "sha256:a455363eed05c799817c630379b41aff1a3a39bd247773a7a0f507216fd650c2"
+      },
+      "directELF": {
+        "exitCode": 71,
+        "stderrHex": "",
+        "stdoutHex": "4700"
+      },
+      "elfBytes": 6272,
+      "moduleUnits": {
+        "unit0000": [
+          "w7chain3",
+          "app"
+        ],
+        "unit0001": [
+          "w7chain3",
+          "leaf"
+        ],
+        "unit0002": [
+          "w7chain3",
+          "middle"
+        ]
+      },
+      "observed": {
+        "bootstrap": {
+          "exitCode": 71,
+          "packetsHex": [
+            "4700"
+          ],
+          "stderrHex": "",
+          "stdoutHex": "4700"
+        },
+        "native": {
+          "exitCode": 71,
+          "packetsHex": [
+            "4700"
+          ],
+          "stderrHex": "",
+          "stdoutHex": "4700"
+        }
+      },
+      "project": "w7chain3",
+      "revision": "sha256:21222167c2774efe1583968bad6edfc8ce71a4a360ecab9935bc56d93eefc684",
+      "root": "sha256:2cddf51996f40223c6efbbe7968b35679975231bd84fc840b49c0ca4efd09f42",
+      "sourceHash": "sha256:6fd544f61d4337fced61ca2ccf4cf116e29db805bae1d278a21cf18189b3a6ad",
+      "stageResults": {
+        "assemble": "Accepted",
+        "backend": "Accepted",
+        "elf": "Accepted",
+        "frontend": "Accepted",
+        "link": "Accepted",
+        "mir": "Accepted",
+        "oir": "Accepted",
+        "pin": "Accepted",
+        "publish": "Accepted",
+        "semantic": "Accepted"
+      },
+      "status": "Accepted",
+      "validationID": "sha256:29cc347d0a7e6e4b694e1a8ec6aea572097468492fc94b57145967edd16a76fe"
+    },
+    "checkedBranch": {
+      "artifactHash": "sha256:99be2657176091742b05dd9c52ab6e187ac348aa8476cf30065dc18cf66a3dff",
+      "artifacts": {
+        "assembly": {
+          "bootstrap": "sha256:a35db8335dfcc871023d5ccc512f23a72fb19fca0d2f74f4d6817477a9be1e2f",
+          "classification": "identical",
+          "equal": true,
+          "native": "sha256:a35db8335dfcc871023d5ccc512f23a72fb19fca0d2f74f4d6817477a9be1e2f"
+        },
+        "elf": {
+          "bootstrap": "sha256:40be7090d2600d2d363053ab04830b1a2292758ae1804e2991296a648bf4851c",
+          "classification": "build-id-symbol-only",
+          "equal": false,
+          "native": "sha256:99be2657176091742b05dd9c52ab6e187ac348aa8476cf30065dc18cf66a3dff"
+        },
+        "mir": {
+          "bootstrap": "sha256:d589fbb8b7d8901e9a7b4c2c38a21e0ee4cd3a0c1c2cd731ccb409275a9c3ac7",
+          "classification": "identical",
+          "equal": true,
+          "native": "sha256:d589fbb8b7d8901e9a7b4c2c38a21e0ee4cd3a0c1c2cd731ccb409275a9c3ac7"
+        },
+        "module.o": {
+          "bootstrap": "sha256:e320b4a0c7af369ae3c4e15dd2eab7e6247ba5429d1f30a0b5811d729db161bd",
+          "classification": "identical",
+          "equal": true,
+          "native": "sha256:e320b4a0c7af369ae3c4e15dd2eab7e6247ba5429d1f30a0b5811d729db161bd"
+        },
+        "oir": {
+          "bootstrap": "sha256:dd6bd89ff6f2f7923ae5d6f7d1633e548b436e96d19ad7f6bc0fa2acd9f7ae0d",
+          "classification": "identical",
+          "equal": true,
+          "native": "sha256:dd6bd89ff6f2f7923ae5d6f7d1633e548b436e96d19ad7f6bc0fa2acd9f7ae0d"
+        },
+        "sir": {
+          "bootstrap": "sha256:2cce88fa9fc2dcc6f5b6fe892053d7aa722c8bc0cd7f87fae3ad459d14dcf6a9",
+          "classification": "identical",
+          "equal": true,
+          "native": "sha256:2cce88fa9fc2dcc6f5b6fe892053d7aa722c8bc0cd7f87fae3ad459d14dcf6a9"
+        },
+        "start.o": {
+          "bootstrap": "sha256:edab0c5c4456cd7f4ae7fd3f22898e9cc2d765cc28f9969f9e09fcbf0b613464",
+          "classification": "build-id-symbol-only",
+          "equal": false,
+          "native": "sha256:327758a1041c500d9fea59fbd25b9bb044bc1bc70f613d196b4d79fed7159ffe"
+        },
+        "unit0000.o": {
+          "bootstrap": "sha256:e320b4a0c7af369ae3c4e15dd2eab7e6247ba5429d1f30a0b5811d729db161bd",
+          "classification": "identical",
+          "equal": true,
+          "native": "sha256:e320b4a0c7af369ae3c4e15dd2eab7e6247ba5429d1f30a0b5811d729db161bd"
+        }
+      },
+      "buildID": "sha256:75f02f5584cc32f5193a70525536ea0b197c469c8b49cdd576b3f8a35330bc2a",
+      "cliWallMs": 19066.334,
+      "compilerImages": {
+        "backend": "sha256:ec074c7aba7357f4e811c4c16b9b3a24564a5b99526eae3c46fd6e80148ec226",
+        "driver": "sha256:f49de33c2aaf9af734bb6c617a822aad4ac1f4cabaf4e19881ce275f613926e7",
+        "frontend": "sha256:a2b0277a070a16ed4b3fb3404da0e084cab6219295be4a5f45c6d2017f33dc89",
+        "integer": "sha256:a3d99d93ee45e6cbadde751c5f22cbd9c65de015a6845b75088ec9817fb28284",
+        "mir": "sha256:ec074c7aba7357f4e811c4c16b9b3a24564a5b99526eae3c46fd6e80148ec226",
+        "oir": "sha256:ec074c7aba7357f4e811c4c16b9b3a24564a5b99526eae3c46fd6e80148ec226",
+        "semantic": "sha256:a455363eed05c799817c630379b41aff1a3a39bd247773a7a0f507216fd650c2"
+      },
+      "directELF": {
+        "exitCode": 46,
+        "stderrHex": "",
+        "stdoutHex": ""
+      },
+      "elfBytes": 7384,
+      "moduleUnits": {
+        "unit0000": [
+          "checkedBranch",
+          "app"
+        ]
+      },
+      "observed": {
+        "bootstrap": {
+          "exitCode": 46,
+          "packetsHex": [],
+          "stderrHex": "",
+          "stdoutHex": ""
+        },
+        "native": {
+          "exitCode": 46,
+          "packetsHex": [],
+          "stderrHex": "",
+          "stdoutHex": ""
+        }
+      },
+      "project": "checkedBranch",
+      "revision": "sha256:1c6cedd10bad13aa03d4b2e7981216526f60f55e63246db8c971ca3f40064160",
+      "root": "sha256:21c027cfa3d219c4fb7c857c3bad87ba5ca7bf8d463fdfc6e69ca9bcfdf93b78",
+      "sourceHash": "sha256:2985dde8aace38deddf562809f4225ab28a111666a1d38d37e1d22c4696f8eb9",
+      "stageResults": {
+        "assemble": "Accepted",
+        "backend": "Accepted",
+        "elf": "Accepted",
+        "frontend": "Accepted",
+        "link": "Accepted",
+        "mir": "Accepted",
+        "oir": "Accepted",
+        "pin": "Accepted",
+        "publish": "Accepted",
+        "semantic": "Accepted"
+      },
+      "status": "Accepted",
+      "validationID": "sha256:fe1c75497c9420d4e16158a1b7a177fb6e546d12a23ed56adfed38e03f464b17"
+    },
+    "traversal": {
+      "artifactHash": "sha256:d091160d99ea833c259a3bdd8614e37c5cf54291b1055d006207f89964b6248c",
+      "artifacts": {
+        "assembly": {
+          "bootstrap": "sha256:ec929cebddad735522697bd37a7353f9931fa5f88b70f7b043f5de615586f623",
+          "classification": "identical",
+          "equal": true,
+          "native": "sha256:ec929cebddad735522697bd37a7353f9931fa5f88b70f7b043f5de615586f623"
+        },
+        "elf": {
+          "bootstrap": "sha256:aae324056c5e39874c3c0e5c28e4bf23cf4a4cc10f8c8e978a4331d0c3b04024",
+          "classification": "build-id-symbol-only",
+          "equal": false,
+          "native": "sha256:d091160d99ea833c259a3bdd8614e37c5cf54291b1055d006207f89964b6248c"
+        },
+        "mir": {
+          "bootstrap": "sha256:f5e35c765f6ac80da31ffea7dde8e5577c28e0b62c7821392daa9cfaa2e37353",
+          "classification": "identical",
+          "equal": true,
+          "native": "sha256:f5e35c765f6ac80da31ffea7dde8e5577c28e0b62c7821392daa9cfaa2e37353"
+        },
+        "module.o": {
+          "bootstrap": "sha256:1da9f965e29b9da0d1d7ef3ea2d02f1f19c5fbe0fc5ec9a957d0a2fcdbbaf40e",
+          "classification": "identical",
+          "equal": true,
+          "native": "sha256:1da9f965e29b9da0d1d7ef3ea2d02f1f19c5fbe0fc5ec9a957d0a2fcdbbaf40e"
+        },
+        "oir": {
+          "bootstrap": "sha256:d7f0911e452e23d3fc3a047bb1b26f39743fefd24c92482bd89556e95a7a5df7",
+          "classification": "identical",
+          "equal": true,
+          "native": "sha256:d7f0911e452e23d3fc3a047bb1b26f39743fefd24c92482bd89556e95a7a5df7"
+        },
+        "sir": {
+          "bootstrap": "sha256:fb2e202f61ed632035216dbaf33ce723b671eefee3197dd572d8dd6db24dd717",
+          "classification": "identical",
+          "equal": true,
+          "native": "sha256:fb2e202f61ed632035216dbaf33ce723b671eefee3197dd572d8dd6db24dd717"
+        },
+        "start.o": {
+          "bootstrap": "sha256:1100bd998d6cd7a0a2673bee6c652f27779e002b8f972e2eb9a3421ad92e3131",
+          "classification": "build-id-symbol-only",
+          "equal": false,
+          "native": "sha256:7ea82785b62bbc1aa014839e47447193ae3cbed0b081cd0e3f44ba4a6c01fe75"
+        },
+        "unit0000.o": {
+          "bootstrap": "sha256:1da9f965e29b9da0d1d7ef3ea2d02f1f19c5fbe0fc5ec9a957d0a2fcdbbaf40e",
+          "classification": "identical",
+          "equal": true,
+          "native": "sha256:1da9f965e29b9da0d1d7ef3ea2d02f1f19c5fbe0fc5ec9a957d0a2fcdbbaf40e"
+        }
+      },
+      "buildID": "sha256:dc7a1523bcc3f5f355935b15a8bef6e2a3f656a2447178b14f60051455fbce6c",
+      "cliWallMs": 22778.314,
+      "compilerImages": {
+        "backend": "sha256:ec074c7aba7357f4e811c4c16b9b3a24564a5b99526eae3c46fd6e80148ec226",
+        "driver": "sha256:f49de33c2aaf9af734bb6c617a822aad4ac1f4cabaf4e19881ce275f613926e7",
+        "frontend": "sha256:a2b0277a070a16ed4b3fb3404da0e084cab6219295be4a5f45c6d2017f33dc89",
+        "integer": "sha256:a3d99d93ee45e6cbadde751c5f22cbd9c65de015a6845b75088ec9817fb28284",
+        "mir": "sha256:ec074c7aba7357f4e811c4c16b9b3a24564a5b99526eae3c46fd6e80148ec226",
+        "oir": "sha256:ec074c7aba7357f4e811c4c16b9b3a24564a5b99526eae3c46fd6e80148ec226",
+        "semantic": "sha256:a455363eed05c799817c630379b41aff1a3a39bd247773a7a0f507216fd650c2"
+      },
+      "directELF": {
+        "exitCode": 22,
+        "stderrHex": "",
+        "stdoutHex": ""
+      },
+      "elfBytes": 8320,
+      "moduleUnits": {
+        "unit0000": [
+          "arrayTraversal",
+          "app"
+        ]
+      },
+      "observed": {
+        "bootstrap": {
+          "exitCode": 22,
+          "packetsHex": [],
+          "stderrHex": "",
+          "stdoutHex": ""
+        },
+        "native": {
+          "exitCode": 22,
+          "packetsHex": [],
+          "stderrHex": "",
+          "stdoutHex": ""
+        }
+      },
+      "project": "arrayTraversal",
+      "revision": "sha256:aee2419a917dd5e58a69d41993592613f8f34abc45e28e32a84d48343d576f09",
+      "root": "sha256:058059c69e7e550364133195286d614c133b0a4687753888bb4dc2d97a9947ed",
+      "sourceHash": "sha256:c9f5b0e7e9c4bfec3549a11fc464ca24189672d1b63596c530a92695fea29e8c",
+      "stageResults": {
+        "assemble": "Accepted",
+        "backend": "Accepted",
+        "elf": "Accepted",
+        "frontend": "Accepted",
+        "link": "Accepted",
+        "mir": "Accepted",
+        "oir": "Accepted",
+        "pin": "Accepted",
+        "publish": "Accepted",
+        "semantic": "Accepted"
+      },
+      "status": "Accepted",
+      "validationID": "sha256:a7eb70505f1629fbc8876d6d0823ca10c5858cdf2fc4e1e0e1d1bcf90d1c767e"
+    }
+  },
+  "python": "3.14.4",
+  "status": "Accepted",
+  "target": "Linux-6.18.40.1-microsoft-standard-WSL2-x86_64-with-glibc2.43"
+}

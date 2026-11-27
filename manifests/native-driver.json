@@ -1,0 +1,22 @@
+{
+  "format": "AURA.BootstrapMigration.Driver/1",
+  "workspaceID": "AURA.ProgrammingLanguage",
+  "stage": "W8.8",
+  "inherits": {
+    "path": "manifests/native-backend.json",
+    "sha256": "sha256:ab42b9f8ab1a421107213bff128a4760d675b6dc6fbd5c7a39c828bd5ce2d85d"
+  },
+  "componentManifest": "evidence/bootstrap/w8.8/component.json",
+  "componentManifestSHA256": "sha256:9b5a7926901da41060115f702c93a158e313ab97301089ab5e7f254b57dd1de4",
+  "activeImplementation": "bootstrap",
+  "availableImplementations": [
+    "bootstrap",
+    "native",
+    "compare"
+  ],
+  "acceptedRevision": "sha256:b9ba7c683c21163747d753853d33f660b2c86d43112d3aa40ce9c3ecb1570ec9",
+  "target": "linux-x64/1",
+  "source": "native/driver/driver.cj1",
+  "controlABIHash": "sha256:9eca45da735eb943d44d18fd1819e1cb706a6458bf755abd36ef6a9a94a44e67",
+  "report": "evidence/bootstrap/W8.8_ACCEPTANCE.md"
+}

@@ -106,7 +106,8 @@ class Image:
         except BaseException:
             self.resources.close()
             raise
-        self.metrics = dict(decodeNs=0, structureNs=0, resolveNs=0, documents=0, integers=0, hashes=0)
+        self.metrics = dict(image=info["image"], decodeNs=0, structureNs=0, resolveNs=0,
+                            documents=0, integers=0, hashes=0)
 
     def __enter__(self):
         return self

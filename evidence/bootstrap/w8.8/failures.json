@@ -1,0 +1,294 @@
+{
+  "status": "Accepted",
+  "checks": {
+    "publicBuildWithGuards": {
+      "status": "Accepted",
+      "guardedProcesses": 2,
+      "guardedProducers": [
+        "native.cj1.provider._Route._python",
+        "native.frontend.reference.reference",
+        "w1.frontend.resolve",
+        "w1.frontend.bind_bodies",
+        "w2.semantic.compile_result",
+        "w2.semantic._candidate",
+        "w2.flow.analyze",
+        "w2.effects.describe",
+        "w2.memory.analyze",
+        "w3.api.build",
+        "w3.graph.build_function",
+        "w3.dependencies.decorate",
+        "w4.api.build",
+        "w4.layout.allocate",
+        "w4.select_x64.select_function",
+        "w4.codegen.emit",
+        "w5.driver.stages",
+        "w5.driver.compile_into",
+        "w5.driver.build",
+        "w5.driver.open_project",
+        "w5.driver.compile_result",
+        "w5.driver.build_oir",
+        "w5.driver.build_mir",
+        "w5.driver.assembly"
+      ],
+      "stages": {
+        "pin": "Accepted",
+        "frontend": "Accepted",
+        "semantic": "Accepted",
+        "oir": "Accepted",
+        "mir": "Accepted",
+        "backend": "Accepted",
+        "assemble": "Accepted",
+        "link": "Accepted",
+        "elf": "Accepted",
+        "publish": "Accepted"
+      },
+      "artifactHash": "sha256:a8f122be3c5dd2c4c0cb6269f72d9b87aaf545be658cc6845c81d4da0c066e17"
+    },
+    "invalidPackage": {
+      "status": "Rejected",
+      "lastAccepted": "pin",
+      "stages": {
+        "pin": "Accepted",
+        "frontend": "Rejected",
+        "semantic": "Skipped",
+        "oir": "Skipped",
+        "mir": "Skipped",
+        "backend": "Skipped",
+        "assemble": "Skipped",
+        "link": "Skipped",
+        "elf": "Skipped",
+        "publish": "Skipped"
+      },
+      "diagnostic": {
+        "version": 1,
+        "stage": "frontend",
+        "revision": null,
+        "module": null,
+        "definition": null,
+        "node": null,
+        "field": null,
+        "route": [],
+        "code": "InvalidManifest",
+        "rule": "W0 portable envelope or store selector",
+        "expected": null,
+        "actual": {
+          "nativeCode": 31
+        },
+        "componentStage": "pin",
+        "project": null
+      }
+    },
+    "overBudget": {
+      "status": "Unknown",
+      "lastAccepted": "pin",
+      "stages": {
+        "pin": "Accepted",
+        "frontend": "Unknown",
+        "semantic": "Skipped",
+        "oir": "Skipped",
+        "mir": "Skipped",
+        "backend": "Skipped",
+        "assemble": "Skipped",
+        "link": "Skipped",
+        "elf": "Skipped",
+        "publish": "Skipped"
+      },
+      "diagnostic": {
+        "version": 1,
+        "stage": "frontend",
+        "revision": null,
+        "module": null,
+        "definition": null,
+        "node": null,
+        "field": null,
+        "route": [],
+        "code": "ResourceLimit",
+        "rule": "W8.5 input bytes",
+        "expected": 16384,
+        "actual": 16385,
+        "componentCode": "ResourceLimitExceeded",
+        "componentStage": "structure",
+        "project": null
+      }
+    },
+    "wrongReturnType": {
+      "status": "Rejected",
+      "lastAccepted": "frontend",
+      "stages": {
+        "pin": "Accepted",
+        "frontend": "Accepted",
+        "semantic": "Rejected",
+        "oir": "Skipped",
+        "mir": "Skipped",
+        "backend": "Skipped",
+        "assemble": "Skipped",
+        "link": "Skipped",
+        "elf": "Skipped",
+        "publish": "Skipped"
+      },
+      "diagnostic": {
+        "version": 1,
+        "stage": "semantic",
+        "revision": "sha256:9f0b4f2ea5731a0effe6ab2a10286acbb8d75e43386febbb04863d3172c63941",
+        "module": "app",
+        "definition": "run",
+        "node": "done",
+        "field": "/modules/0/definitions/0/body/blocks/0/terminator",
+        "route": [],
+        "code": "TypeMismatch",
+        "rule": "declared return type",
+        "expected": "Bool",
+        "actual": "U8",
+        "componentStage": "type",
+        "project": "driverFailure"
+      }
+    },
+    "beforeAs": {
+      "status": "Rejected",
+      "lastAccepted": "backend",
+      "stages": {
+        "pin": "Accepted",
+        "frontend": "Accepted",
+        "semantic": "Accepted",
+        "oir": "Accepted",
+        "mir": "Accepted",
+        "backend": "Accepted",
+        "assemble": "Rejected",
+        "link": "Skipped",
+        "elf": "Skipped",
+        "publish": "Skipped"
+      },
+      "diagnostic": {
+        "code": "AssemblyIdentity",
+        "detail": "headers or stack note",
+        "stage": "assemble",
+        "project": "driverFailure",
+        "revision": "sha256:5d821e1a5e9e1907cda64b37c9ac3d6923cfd5f7088138fe88f1586c2813471d"
+      }
+    },
+    "damagedET_REL": {
+      "status": "Rejected",
+      "lastAccepted": "backend",
+      "stages": {
+        "pin": "Accepted",
+        "frontend": "Accepted",
+        "semantic": "Accepted",
+        "oir": "Accepted",
+        "mir": "Accepted",
+        "backend": "Accepted",
+        "assemble": "Rejected",
+        "link": "Skipped",
+        "elf": "Skipped",
+        "publish": "Skipped"
+      },
+      "diagnostic": {
+        "code": "MachineELFHeader",
+        "detail": "ELF64 little-endian System V",
+        "stage": "assemble",
+        "project": "driverFailure",
+        "revision": "sha256:5d821e1a5e9e1907cda64b37c9ac3d6923cfd5f7088138fe88f1586c2813471d"
+      }
+    },
+    "ldFailure": {
+      "status": "Rejected",
+      "lastAccepted": "assemble",
+      "stages": {
+        "pin": "Accepted",
+        "frontend": "Accepted",
+        "semantic": "Accepted",
+        "oir": "Accepted",
+        "mir": "Accepted",
+        "backend": "Accepted",
+        "assemble": "Accepted",
+        "link": "Rejected",
+        "elf": "Skipped",
+        "publish": "Skipped"
+      },
+      "diagnostic": {
+        "stage": "link",
+        "code": "ToolFailure",
+        "detail": {
+          "tool": "ld",
+          "exit": 1,
+          "stderr": "/usr/bin/x86_64-linux-gnu-ld.bfd: cannot find missing-test-input.o: No such file or directory\n"
+        },
+        "componentStage": "ld",
+        "project": "driverFailure",
+        "revision": "sha256:5d821e1a5e9e1907cda64b37c9ac3d6923cfd5f7088138fe88f1586c2813471d"
+      }
+    },
+    "damagedLinkedImage": {
+      "status": "Rejected",
+      "lastAccepted": "link",
+      "stages": {
+        "pin": "Accepted",
+        "frontend": "Accepted",
+        "semantic": "Accepted",
+        "oir": "Accepted",
+        "mir": "Accepted",
+        "backend": "Accepted",
+        "assemble": "Accepted",
+        "link": "Accepted",
+        "elf": "Rejected",
+        "publish": "Skipped"
+      },
+      "diagnostic": {
+        "code": "ELFMagic",
+        "detail": "ELF signature",
+        "stage": "elf",
+        "project": "driverFailure",
+        "revision": "sha256:5d821e1a5e9e1907cda64b37c9ac3d6923cfd5f7088138fe88f1586c2813471d"
+      }
+    },
+    "beforePublish": {
+      "status": "Rejected",
+      "lastAccepted": "elf",
+      "stages": {
+        "pin": "Accepted",
+        "frontend": "Accepted",
+        "semantic": "Accepted",
+        "oir": "Accepted",
+        "mir": "Accepted",
+        "backend": "Accepted",
+        "assemble": "Accepted",
+        "link": "Accepted",
+        "elf": "Accepted",
+        "publish": "Rejected"
+      },
+      "diagnostic": {
+        "stage": "publish",
+        "code": "IntermediateMismatch",
+        "detail": "module.sir",
+        "componentStage": "validation",
+        "project": "driverFailure",
+        "revision": "sha256:5d821e1a5e9e1907cda64b37c9ac3d6923cfd5f7088138fe88f1586c2813471d"
+      }
+    },
+    "previousReleaseIntact": {
+      "status": "Rejected",
+      "lastAccepted": "elf",
+      "stages": {
+        "pin": "Accepted",
+        "frontend": "Accepted",
+        "semantic": "Accepted",
+        "oir": "Accepted",
+        "mir": "Accepted",
+        "backend": "Accepted",
+        "assemble": "Accepted",
+        "link": "Accepted",
+        "elf": "Accepted",
+        "publish": "Rejected"
+      },
+      "diagnostic": {
+        "stage": "publish",
+        "code": "IntermediateMismatch",
+        "detail": "module.sir",
+        "componentStage": "validation",
+        "project": "driverFailure",
+        "revision": "sha256:5d821e1a5e9e1907cda64b37c9ac3d6923cfd5f7088138fe88f1586c2813471d"
+      },
+      "unchangedFiles": 20,
+      "elfHash": "sha256:a8f122be3c5dd2c4c0cb6269f72d9b87aaf545be658cc6845c81d4da0c066e17"
+    }
+  }
+}

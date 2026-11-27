@@ -6,6 +6,7 @@
 # Keep the bytes of the qualified bootstrap reproducible on Windows and Linux.
 /aura text eol=lf
 /aura-core0 text eol=lf
+/bin/aura text eol=lf
 /W*_ACCEPTANCE.md text eol=lf
 catalog/** text=auto eol=lf
 docs/** text=auto eol=lf
@@ -22,6 +23,11 @@ native/semantic/literals.json -text !eol
 native/backend/** text=auto eol=lf
 native/backend/*.cj1 -text !eol
 native/backend/literals.json -text !eol
+native/driver/** text=auto eol=lf
+native/driver/*.cj1 -text !eol
+evidence/bootstrap/w8.8/component.json -text !eol
+evidence/bootstrap/w8.8/*.cj1 -text !eol
+evidence/bootstrap/w8.8/*.so binary
 evidence/bootstrap/w8.7/component.json -text !eol
 evidence/bootstrap/w8.7/*.so binary
 evidence/bootstrap/w8.6/component.json -text !eol
