@@ -18,8 +18,8 @@ def main():
     positive=["examples/flow/search.cj1","examples/lookup.cj1","examples/generics.cj1",
               "examples/slices.cj1","examples/allocation/buffer.cj1","examples/concurrency/resume.cj1",
               "examples/system/integrated.cj1"]
-    if (ROOT/"examples/flow/owned.cj1").is_file():
-        positive.append("examples/flow/owned.cj1")
+    if (ROOT/"examples/ownership/container.cj1").is_file():
+        positive.append("examples/ownership/container.cj1")
     for name in positive:
         v.validate(read(name))
     source=read(positive[0])

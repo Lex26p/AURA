@@ -1,11 +1,12 @@
 """Check and specialize ordinary data-flow functions into typed, block-argument SSA."""
 from collections import deque
 from flow_frontend import inspect
+import flow_ownership as ownership
 from flow_types import Types, fail, spelling
 from flow_wire import FlowPolicy
 from generic_semantic import digest
 
-HOST_SOURCES=("flow_frontend.py","flow_types.py","flow_semantic.py","flow_wire.py","generic_semantic.py")
+HOST_SOURCES=("flow_frontend.py","flow_types.py","flow_semantic.py","flow_wire.py","flow_ownership.py","generic_semantic.py")
 
 
 class Program(Types):
@@ -105,7 +106,9 @@ class Body:
         if not self.p.layouts[t]["copy"]:
             if ident not in self.live:
                 self.error("UseAfterMove",resource=ident)
-            if consume: self.live.remove(ident)
+            if consume:
+                if ident in self.loans.values(): self.error("BorrowConflict",resource=ident)
+                self.live.remove(ident)
         return t
 
     def expect(self,actual,expected,code="FlowTypeMismatch"):
@@ -164,7 +167,9 @@ class Body:
     def operation(self,op):
         kind=op["op"]
         row=dict(op)
-        if kind=="const":
+        if kind in ownership.OPERATIONS:
+            t=ownership.operation(self,op)
+        elif kind=="const":
             t=self.typed(op["type"])
             if t not in ("U8","U32") or (t=="U8" and op["value"]>255): self.error("InvalidLiteral",type=t)
         elif kind in ("eq","lt","add"):
@@ -214,13 +219,14 @@ class Body:
         self.add_name(op["id"],t)
         return {**row,"id":op["id"],"type":t}
 
-    def edge(self,target,provided=None):
+    def edge(self,target,provided=()):
         dest=target["block"]
         if dest not in self.blocks or dest=="entry":
             self.error("InvalidBlockTarget",target=dest)
         self.graph[self.block].add(dest)
         old_names=self.names.copy(); old_live=self.live.copy()
-        if provided: self.add_name(*provided)
+        if self.loans: self.error("BorrowEscape",resources=sorted(self.loans))
+        for value,t in provided: self.add_name(value,t)
         values=[self.use(v,consume=True) for v in target["args"]]
         expected=[v["type"] for v in self.block_params[dest]]
         compatible=(values==expected and not self.live)
@@ -231,7 +237,9 @@ class Body:
 
     def terminator(self,t):
         kind=t["op"]
-        if kind=="return":
+        if kind in ownership.TERMS:
+            ownership.terminator(self,t)
+        elif kind=="return":
             actual=self.use(t["value"],consume=True) if t["value"] is not None else "Unit"
             self.expect(actual,self.result,"ReturnTypeMismatch")
             if self.live: self.error("UntransferredOwner",resources=sorted(self.live))
@@ -244,7 +252,7 @@ class Body:
             span=self.p.layouts[self.use(t["source"])]
             if span["kind"]!="range": self.error("ExpectedRange")
             self.expect(self.use(t["index"]),"U32")
-            self.edge(t["ok"],("$value",span["element"])); self.edge(t["error"])
+            self.edge(t["ok"],[("$value",span["element"])]); self.edge(t["error"])
         elif kind=="match":
             val=self.use(t["source"],consume=True); shape=self.p.layouts[val]
             if shape["kind"]!="sum": self.error("ExpectedSum")
@@ -253,14 +261,14 @@ class Body:
                 self.error("NonExhaustiveMatch",type=val)
             for arm in t["arms"]:
                 payload=variants[arm["variant"]]
-                self.edge(arm["to"],None if payload=="Unit" else ("$payload",payload))
+                self.edge(arm["to"],[] if payload=="Unit" else [("$payload",payload)])
         return t
 
     def compile(self):
         result=[]
         for key,b in self.blocks.items():
             self.block=key; self.location=key
-            self.names={}; self.live=set()
+            self.names={}; self.live=set(); self.loans={}
             for param in (self.params if key=="entry" else self.block_params[key]):
                 self.add_name(param["id"],param["type"])
             ops=[]

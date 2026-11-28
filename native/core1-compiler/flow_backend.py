@@ -27,10 +27,10 @@ def names(plan):
     return {key:("m"+str(i),"f"+str(i)) for i,key in enumerate(ids)}
 
 
-def bridge():
+def bridge(abi=BRIDGE_ABI):
     funcs=[c.linear(key,[c.param("a"+str(i),"U32") for i in range(arity)],"U32",[],c.ret(word(0)))
-           for key,(_,arity) in BRIDGE_ABI.items()]
-    return c.mod(BRIDGE,funcs,exports=BRIDGE_ABI)
+           for key,(_,arity) in abi.items()]
+    return c.mod(BRIDGE,funcs,exports=abi)
 
 
 class Emitter(Function):
@@ -232,16 +232,25 @@ class Emitter(Function):
 
 def encode(model,plan):
     symbols=names(plan)
-    modules={BRIDGE:bridge()}
+    owned=any(cap["id"]=="generic-ownership" for cap in model["project"]["requires"])
+    if owned:
+        from owned_backend import OwnedEmitter, Helpers, STORAGE_ABI
+        helpers=Helpers(plan)
+    modules={BRIDGE:bridge({**BRIDGE_ABI,**STORAGE_ABI} if owned else BRIDGE_ABI)}
     imports={}
     pid=model["project"]["id"]
     for fn in plan["functions"]:
-        emitter=Emitter(fn,plan,symbols)
+        emitter=OwnedEmitter(fn,plan,symbols,helpers) if owned else Emitter(fn,plan,symbols)
         module=modules.setdefault(emitter.module,c.mod(emitter.module,[]))
         physical=emitter.emit()
         module["definitions"].append(physical)
         module["exports"].append({"id":"s."+emitter.name,"view":"api","target":emitter.name})
         imports.setdefault(emitter.module,set()).update(emitter.imports)
+    if owned:
+        library,deps=helpers.compile()
+        if library["definitions"]:
+            modules[library["id"]]=library
+            imports[library["id"]]=deps
     for module,targets in imports.items():
         for owner,name in sorted(targets):
             edge=c.link(pid,modules[owner],name)

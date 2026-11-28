@@ -19,9 +19,9 @@ def require(ok,detail):
 
 def targets(term):
     if term["op"]=="return": return []
-    if term["op"]=="jump": return [term["to"]]
+    if term["op"] in ("jump","unpack"): return [term["to"]]
     if term["op"]=="branch": return [term["then"],term["else"]]
-    if term["op"]=="read": return [term["ok"],term["error"]]
+    if term["op"] in ("read","vec.push","vec.take","vec.remove"): return [term["ok"],term["error"]]
     if term["op"]=="match": return [arm["to"] for arm in term["arms"]]
     raise ValueError("unknown flow control transfer")
 
@@ -83,7 +83,12 @@ def link(work,ir,w5,model,plan):
     pid=model["project"]["id"]
     graph=verify_graph(plan,ir)
     bridge,=[k+".o" for k,v in w5["units"].items() if v==[pid,BRIDGE]]
-    aliases={symbol(pid,BRIDGE,k):impl for k,(impl,_) in BRIDGE_ABI.items()}
+    abi=BRIDGE_ABI
+    owned=any(cap["id"]=="generic-ownership" for cap in model["project"]["requires"])
+    if owned:
+        from owned_backend import STORAGE_ABI
+        abi={**abi,**STORAGE_ABI}
+    aliases={symbol(pid,BRIDGE,k):impl for k,(impl,_) in abi.items()}
     units={}
     order=w5["objectOrder"]
     checked(set(order)==set(w5["objects"]) and len(order)==len(set(order)) and bridge in order,"flow W5 object set")
@@ -97,18 +102,23 @@ def link(work,ir,w5,model,plan):
         else:
             units[name]=obj
     tools={k:Path(shutil.which(k)).resolve(strict=True) for k in ("cc","ld","nm")}
-    source=RUNTIME/"flow.c"
+    sources=[RUNTIME/"flow.c"]
+    if owned: sources.append(RUNTIME/"owned_storage.c")
     script=Path(__file__).with_name("allocation.ld")
-    obj=work/"flow-runtime.o"
     image=work/"flow-program"
-    command([tools["cc"],*CC_FLAGS,source,"-o",obj],work)
-    checked(not command([tools["nm"],"-u",obj],work).strip(),"freestanding flow platform")
+    objects=[]
+    for source in sources:
+        obj=work/(source.stem+"-runtime.o")
+        command([tools["cc"],*CC_FLAGS,source,"-o",obj],work)
+        checked(not command([tools["nm"],"-u",obj],work).strip(),"freestanding flow platform "+source.name)
+        objects.append(obj)
     bind=["--defsym="+alias+"="+impl for alias,impl in aliases.items()]
-    command([tools["ld"],*LD_FLAGS,"-T",script,*bind,*(ir/n for n in units),obj,"-o",image],work)
+    command([tools["ld"],*LD_FLAGS,"-T",script,*bind,*(ir/n for n in units),*objects,"-o",image],work)
     validation=inspect_image(image,tools["nm"],units,aliases,w5["entrySymbol"])
     return image,{"format":"AURA.Core1.FlowLink/1","carrierBuildID":w5["buildID"],"carrierELF":w5["artifactHash"],
                   "objectHashes":w5["objects"],"declarationObject":{"name":bridge,"hash":w5["objects"][bridge]},
-                  "applicationObjects":list(units),"runtimeObject":file_hash(obj),"artifactHash":file_hash(image),
-                  "sources":{p.name:file_hash(p) for p in (source,script)},"ccFlags":CC_FLAGS,"ldFlags":LD_FLAGS,
+                  "applicationObjects":list(units),"runtimeObject":file_hash(objects[0]),"artifactHash":file_hash(image),
+                  **({"ownedRuntimeObject":file_hash(objects[1])} if owned else {}),
+                  "sources":{p.name:file_hash(p) for p in [*sources,script]},"ccFlags":CC_FLAGS,"ldFlags":LD_FLAGS,
                   "tools":{k:{"hash":file_hash(p),"version":command([p,"--version"],work).splitlines()[0]}
                            for k,p in tools.items()},"validation":validation,"functions":graph}

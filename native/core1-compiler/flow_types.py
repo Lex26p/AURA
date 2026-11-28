@@ -42,6 +42,8 @@ class Types:
             for w in m.get("witnesses",[]):
                 if w["type"] not in ("U8","U32") or w["version"]!=1 or w["interface"]!=COPY:
                     fail("InvalidWitness",w)
+                if mid!="traits":
+                    fail("OrphanWitness",{"module":mid,"witness":w["id"],"interface":"traits.Copy"})
                 self.copy_witnesses.append((mid,w["type"],w["id"]))
             for group,index,kind in (("types",self.decls,"type"),("functions",self.functions,"function")):
                 for row in m[group]:
@@ -99,6 +101,21 @@ class Types:
             if t["param"] not in env:
                 fail("UnknownTypeParameter",t["param"])
             return env[t["param"]]
+        if "lease" in t or "vec" in t:
+            self.ownership_profile()
+            if "lease" in t:
+                key="Lease"
+                self.layouts[key]={"kind":"lease","words":1,"copy":False,
+                                   "typeID":digest("owned-mapping","generic-ownership/1")}
+                return key
+            elem=self.resolve(t["vec"],env,mid)
+            desc=self.layouts[elem]
+            if elem=="Unit" or desc["kind"] in ("range","loan"):
+                fail("InvalidVecElement",elem)
+            key="vec<"+elem+">"
+            self.layouts[key]={"kind":"vec","element":elem,"copy":False,"words":1,
+                               "typeID":digest("owning-vec",desc["typeID"])}
+            return key
         if "slice" in t:
             if self.capabilities.get("slices")!=1: fail("MissingCapability","slices/1")
             inner=self.resolve(t["slice"],env,mid)
@@ -115,6 +132,16 @@ class Types:
             fail("NominalTypeMismatch",t)
         args=[self.resolve(arg,env,mid) for arg in t.get("args",[])]
         return self.nominal(qid,args)
+
+    def ownership_profile(self):
+        for cap in ("allocation","generic-ownership"):
+            if self.capabilities.get(cap)!=1: fail("MissingCapability",cap+"/1")
+
+    def loan(self,vec):
+        key="loan<"+self.layouts[vec]["element"]+">"
+        self.layouts[key]={"kind":"loan","element":self.layouts[vec]["element"],"words":1,"copy":False,
+                           "typeID":digest("vec-loan",self.layouts[vec]["typeID"])}
+        return key
 
     def nominal(self,qid,args):
         decl=self.decls[qid]

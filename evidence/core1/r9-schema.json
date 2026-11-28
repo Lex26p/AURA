@@ -6,7 +6,8 @@
     "examples/slices.cj1",
     "examples/allocation/buffer.cj1",
     "examples/concurrency/resume.cj1",
-    "examples/system/integrated.cj1"
+    "examples/system/integrated.cj1",
+    "examples/ownership/container.cj1"
   ],
   "rejected": [
     "missing block arguments",

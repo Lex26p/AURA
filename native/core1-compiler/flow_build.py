@@ -25,12 +25,14 @@ def encoding_gate(model, plan, carrier, encode):
                          "expected": digest(reproduced)}, "carrier", "sir")
 
 
-def host_sources(semantic, backend, linker, packages):
+def host_sources(semantic, backend, linker, ownership, packages):
     filenames = {"cli.py", "frontend.py", "publication.py", "flow_build.py", "bootstrap.py",
                  "flow_wire.py", "wire.py", "carrier.py", "frame_layout.py",
                  *semantic.HOST_SOURCES, *backend.HOST_SOURCES, *linker.HOST_SOURCES}
     if packages:
         filenames.add("module_package.py")
+    if ownership:
+        filenames.add("owned_backend.py")
     paths = [HERE / filename for filename in sorted(filenames)]
     paths.extend([ROOT/"tools/core1_profile.py", ROOT/"manifests/core1-profile.json"])
     return {path.name:file_hash(path) for path in paths}
@@ -67,7 +69,8 @@ def build(model, output, work, image, producer, checked_backend, library_receipt
     if library_receipt:
         artifacts["dependencies.json"] = record(work,"dependencies.json",library_receipt)
     catalog = {key:file_hash(ROOT/"catalog"/(key+".json")) for key in project["catalogs"]}
-    host = host_sources(flow_semantic,flow_backend,flow_link,library_receipt)
+    ownership = {"id":"generic-ownership","version":1} in project["requires"]
+    host = host_sources(flow_semantic,flow_backend,flow_link,ownership,library_receipt)
     environment = {"producer":producer["buildID"],"abi":project["abi"], "catalogs":catalog,
                    "host":host,"plan":digest(plan_bytes),"dependencies":digest(canonical(library_receipt))}
     flow = {"phase":"data-flow/1","nativePolicy":"--flow","plan":digest(plan_bytes),

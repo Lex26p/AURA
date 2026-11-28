@@ -22,6 +22,10 @@ def value_type(t, depth=0):
         shape(t,("slice","mode","region"))
         require(t["mode"]=="read","data-flow/1 supports immutable range loans")
         name(t["region"]); value_type(t["slice"],depth+1)
+    elif isinstance(t,dict) and "lease" in t:
+        shape(t,("lease",)); require(t["lease"]=="mapping","unknown resource provider contract")
+    elif isinstance(t,dict) and "vec" in t:
+        shape(t,("vec",)); value_type(t["vec"],depth+1)
     elif isinstance(t,dict) and ("record" in t or "sum" in t):
         kind="record" if "record" in t else "sum"
         shape(t,(kind,"version"),("args",)); qualified(t[kind]); number(t["version"])
@@ -50,7 +54,9 @@ def generics(row):
 def destination(edge):
     shape(edge,("block","args")); name(edge["block"])
     for operand in array(edge["args"]):
-        if operand not in ("$value","$payload"):
+        if isinstance(operand,str) and operand.startswith("$field."):
+            name(operand[7:])
+        elif operand not in ("$value","$payload"):
             name(operand)
 
 
@@ -60,6 +66,10 @@ OPS={
     "construct":(("type","value","variant"),()),"call":(("function","args"),("typeArgs","witnesses")),
     "witness.call":(("witness","args"),()),"range.len":(("source",),()),"input.range":((),()),
     "input.target":((),()),"input.limit":((),()),"output.word":(("value",),()),"copy":(("value",),()),
+    "lease.observe":((),()),"lease.new":(("provider","value"),()),"lease.id":(("source",),()),
+    "lease.value":(("source",),()),"lease.provider":(("source",),()),"vec.new":(("type","capacity","limit"),()),
+    "vec.len":(("source",),()),"vec.borrow":(("source",),()),"loan.end":(("source",),()),
+    "move":(("value",),()),"drop":(("value",),()),
 }
 
 
@@ -77,7 +87,7 @@ def operation(op):
             number(op["value"])
         elif op["value"] is not None or kind!="construct":
             name(op["value"])
-    for k in ("left","right","source","field","variant","witness"):
+    for k in ("left","right","source","field","variant","witness","provider","capacity","limit"):
         if k in op: name(op[k])
     if "overflow" in op: number(op["overflow"])
     if "fields" in op:
@@ -98,12 +108,15 @@ def terminator(term):
     require(isinstance(term,dict) and isinstance(term.get("op"),str),"expected flow terminator")
     kind=term["op"]
     keys={"return":("value",),"jump":("to",),"branch":("condition","then","else"),
-          "match":("source","arms"),"read":("source","index","ok","error")}
+          "match":("source","arms"),"read":("source","index","ok","error"),"unpack":("source","to"),
+          "vec.push":("source","value","ok","error"),"vec.take":("source","ok","error"),
+          "vec.remove":("source","ok","error")}
     if kind not in keys: raise Diagnostic("UnknownTerminator",kind)
     shape(term,("op",*keys[kind]))
     for k in ("condition","source","index"):
         if k in term: name(term[k])
     if kind=="return" and term["value"] is not None: name(term["value"])
+    if kind=="vec.push": name(term["value"])
     for k in ("to","then","else","ok","error"):
         if k in term: destination(term[k])
     if kind=="match":
