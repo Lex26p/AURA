@@ -1,4 +1,4 @@
-"""Build R7 from the sealed R6 driver/ELF and verify the origin of every linked unit."""
+"""Build R9 from the sealed R7 driver/ELF and verify the origin of every linked unit."""
 import json
 from pathlib import Path
 import shutil
@@ -35,6 +35,14 @@ R6_HOST_SHA = "sha256:64a6047869e45519ec9922ca2bba3a67e6cb96ba78206439b0c43ef7a4
 R6_PACKAGE_SHA = "sha256:1be5c47b33265906a15eb224d3413cf559578990256a5a93e0be057958609026"
 R6_BUILD = "sha256:276b1733ad6707799aac999260b0192a4d9cbb9a7cc8ba21ddbf6a248252a11d"
 R6_IMAGE = "sha256:10f104d536fec4fb7dffc1151390cdc275c4d3245ca6f6a8e4fde4d19c3313cc"
+FLOW = HERE/"flow-policy.cj1"
+R7_HOST = HERE/"bootstrap-inputs/r7-host.zip"
+R7_PACKAGE = ROOT/"evidence/core1/r7-products.zip"
+R7_MANIFEST = ROOT/"evidence/core1/r7-compiler.manifest.json"
+R7_HOST_SHA = "sha256:64551f7f4051b502c12536c0f507da802e6ebda1156ca3db8e750cdb73212869"
+R7_PACKAGE_SHA = "sha256:ba8f77ca46071dbf7ec57ec53a169e5f080a04a73edef7c954416257e8a74f6d"
+R7_BUILD = "sha256:12603c539dec5d2be15faf0baf1f746af2c1deab7e913a36b6da4e7a401c4e60"
+R7_IMAGE = "sha256:9ddb83c88f23c6ddb00464d652ed22bf5a17286d80d43d889fb1a3b21a44417d"
 STAGE2 = ARCHIVE/"evidence/bootstrap/w8.10/aura-stage2"
 LAUNCH = ROOT/"tools/core0-stage2"
 UNITS = (("core1", SOURCE, "app"), ("generics", GENERIC, "generics"), ("memory", MEMORY, "memory"),
@@ -42,7 +50,7 @@ UNITS = (("core1", SOURCE, "app"), ("generics", GENERIC, "generics"), ("memory",
 
 
 def sources():
-    return (*(source for _,source,_ in UNITS), POLICY, SYSTEM, TRANSPORT)
+    return (*(source for _,source,_ in UNITS), POLICY, SYSTEM, FLOW, TRANSPORT)
 
 
 def checked(condition, detail):
@@ -85,80 +93,81 @@ def verified_object(w, source_file, module, producer):
 
 def accepted_host(workdir):
     host = workdir/"producer"
-    checked(sha(bounded(R6_HOST))==R6_HOST_SHA and sha(bounded(R6_PACKAGE))==R6_PACKAGE_SHA,"sealed R6 inputs")
-    with ZipFile(R6_HOST) as archive:
+    checked(sha(bounded(R7_HOST))==R7_HOST_SHA and sha(bounded(R7_PACKAGE))==R7_PACKAGE_SHA,"sealed R7 inputs")
+    with ZipFile(R7_HOST) as archive:
         archive.extractall(host)
     (host/"archive").symlink_to(ARCHIVE.parent, target_is_directory=True)
     # The accepted namespace launcher locates its archive relative to $0.
     # Invoke the identical launcher at the real checkout path so its bwrap
     # destination is a directory, not a symlink inside the temporary host.
     launch = host/"tools/core0-stage2"
-    checked(bounded(launch)==bounded(LAUNCH),"R6 Stage 2 launcher")
+    checked(bounded(launch)==bounded(LAUNCH),"R7 Stage 2 launcher")
     launch.write_text("exec sh "+shlex.quote(str(LAUNCH))+' "$@"\n',encoding="utf8")
-    binary = host/"r6"
-    with ZipFile(R6_PACKAGE) as archive:
+    binary = host/"r7"
+    with ZipFile(R7_PACKAGE) as archive:
         binary.write_bytes(archive.read("compiler/core1c"))
         raw = archive.read("compiler/core1c.manifest.json")
     binary.chmod(0o755)
     Path(str(binary)+".manifest.json").write_bytes(raw)
     m = json.loads(raw)
-    checked(raw==bounded(R6_MANIFEST) and m["buildID"]==R6_BUILD and sha(bounded(binary))==m["artifactHash"]
-            and m["bootstrap"]==compiler_release(STAGE2),"R6 compiler and ancestry")
+    checked(raw==bounded(R7_MANIFEST) and m["buildID"]==R7_BUILD and sha(bounded(binary))==m["artifactHash"]
+            and m["bootstrap"]==compiler_release(STAGE2),"R7 compiler and ancestry")
     return host,binary,m
 
 
-def r6_build(host,compiler,source,output,report):
+def r7_build(host,compiler,source,output,report):
     proc = subprocess.run(["sh",host/"aura","build",source,"--compiler",compiler,"--output",output],
                           capture_output=True,timeout=600)
     report.write_bytes(proc.stdout)
     if proc.returncode:
-        raise RuntimeError("R6 build failed for "+source.name+": "+(proc.stderr or proc.stdout).decode(errors="replace")[:1000])
-    checked(json.loads(proc.stdout)["status"]=="Accepted","R6 did not accept "+source.name)
+        raise RuntimeError("R7 build failed for "+source.name+": "+(proc.stderr or proc.stdout).decode(errors="replace")[:1000])
+    checked(json.loads(proc.stdout)["status"]=="Accepted","R7 did not accept "+source.name)
 
 
 def compile_policy(work,host,compiler,previous,name,source,project):
     directory = work/name
     directory.mkdir()
     image = directory/"policy"
-    r6_build(host,compiler,source,image,directory/"r6-driver.json")
+    r7_build(host,compiler,source,image,directory/"r7-driver.json")
     receipt = bounded(directory/"policy.manifest.json")
     program = parse(receipt)
     checked(program["compiler"]["buildID"]==previous["buildID"] and
             program["compiler"]["artifactHash"]==previous["artifactHash"] and
             program["sourceHash"]==sha(wire(parse(bounded(source)))) and
-            program["artifactHash"]==sha(bounded(image)),"R6-produced policy")
+            program["artifactHash"]==sha(bounded(image)),"R7-produced policy")
     ir = directory/"policy.build"
     carrier = ir/"carrier.cj1"
     physical = parse(bounded(ir/"backend.manifest.json"))
     checked(sha(bounded(carrier))==program["intermediates"]["carrier.cj1"] and
-            physical["buildID"]==program["backend"]["buildID"],"R6 lowering identity")
-    # R6's public Core1 bundle ships the carrier and object hashes. Its Core0
+            physical["buildID"]==program["backend"]["buildID"],"R7 lowering identity")
+    # R7's public Core1 bundle ships the carrier and object hashes. Its Core0
     # build route also exposes the sealed relocatable objects for final linking.
     materialized = directory/"object-image"
-    r6_build(host,compiler,carrier,materialized,directory/"object-driver.json")
+    r7_build(host,compiler,carrier,materialized,directory/"object-driver.json")
     m = parse(bounded(directory/"object-image.manifest.json"))
-    checked(m==physical and sha(bounded(materialized))==program["artifactHash"],"materialized R6 objects")
+    checked(m==physical and sha(bounded(materialized))==program["artifactHash"],"materialized R7 objects")
     unit, = [u for u,o in m["units"].items() if o==[project,"policy"]]
     obj = directory/"object-image.build"/(unit+".o")
     checked(sha(bounded(obj))==m["objects"][obj.name],"task unit object")
     return obj,{"language":"Core1/1","source":source.name,"sourceHash":sha(bounded(source)),
-                "r6ProgramBuildID":program["buildID"],"r6ProgramManifest":sha(receipt),
+                "r7ProgramBuildID":program["buildID"],"r7ProgramManifest":sha(receipt),
                 "object":m["objects"][obj.name],"backendBuildID":m["buildID"],"producerBuildID":previous["buildID"]}
 
 
 def finish(workdir: Path,previous,policies):
-    """Link inherited units and the new R6-generated code into one compiler."""
+    """Link inherited units and the new R7-generated code into one compiler."""
     w = Path(workdir).resolve()
     producer = compiler_release(STAGE2)
     objects, receipts = [], {}
     for name, source, module in UNITS:
         obj, receipts[name] = verified_object(w/name, source, module, producer)
-        checked(receipts[name]["object"]==previous["unitReceipts"][name]["object"],"inherited R6 object "+name)
+        checked(receipts[name]["object"]==previous["unitReceipts"][name]["object"],"inherited R7 object "+name)
         objects.append(obj)
     for key,(obj,receipt) in policies.items():
         receipts[key] = receipt
         objects.append(obj)
-    checked(receipts["tasks"]["object"]==previous["unitReceipts"]["tasks"]["object"],"inherited R6 task object")
+    checked(receipts["tasks"]["object"]==previous["unitReceipts"]["tasks"]["object"],"inherited R7 task object")
+    checked(receipts["system"]["object"]==previous["unitReceipts"]["system"]["object"],"inherited R7 system object")
     cc = shutil.which("cc")
     checked(cc is not None,"Linux C transport compiler")
     cc = Path(cc).resolve()
@@ -166,14 +175,14 @@ def finish(workdir: Path,previous,policies):
     binary = w/"core1c"
     subprocess.run([cc,*flags,TRANSPORT,*objects,"-o",binary],check=True)
     version = subprocess.check_output([binary,"--version"],text=True).strip()
-    checked(version=="AURA Core1 Compiler R7/1; producer Core1 R6/1","compiler transport identity")
+    checked(version=="AURA Core1 Compiler R9/1; producer Core1 R7/1","compiler transport identity")
     manifest = {
         "format":"AURA.Core1.CompilerBuild/1",
-        "compilerVersion":"R7/1","implementationProfile":"Core0 RC1 + Core1/1","targetLanguageProfile":"Core1/1",
+        "compilerVersion":"R9/1","implementationProfile":"Core0 RC1 + Core1/1","targetLanguageProfile":"Core1/1",
         "capabilities":parse(bounded(ROOT/"manifests/core1-profile.json"))["capabilities"],
         "bootstrap":producer,
-        "producer":{"compilerVersion":"R6/1","buildID":previous["buildID"],"artifactHash":previous["artifactHash"],
-                    "hostArchive":R6_HOST_SHA,"releasePackage":R6_PACKAGE_SHA},
+        "producer":{"compilerVersion":"R7/1","buildID":previous["buildID"],"artifactHash":previous["artifactHash"],
+                    "hostArchive":R7_HOST_SHA,"releasePackage":R7_PACKAGE_SHA},
         "inputs":{p.name:sha(bounded(p)) for p in sources()},
         "unitReceipts":receipts,
         "transportCompiler":{"version":subprocess.check_output([cc,"--version"],text=True).splitlines()[0],
@@ -189,10 +198,10 @@ def produce(workdir: Path):
     workdir.mkdir(parents=True,exist_ok=True)
     host,compiler,previous = accepted_host(workdir)
     policies = {name:compile_policy(workdir,host,compiler,previous,name,source,project)
-                for name,source,project in (("tasks",POLICY,"auraR6Policy"),("system",SYSTEM,"auraR7Policy"))}
+                for name,source,project in (("tasks",POLICY,"auraR6Policy"),("system",SYSTEM,"auraR7Policy"),("flow",FLOW,"auraR9Policy"))}
     for name,source,_ in UNITS:
         unit_dir = workdir/name
         unit_dir.mkdir(exist_ok=True)
         report = unit_dir/"core0-driver.json"
-        r6_build(host,compiler,source,unit_dir/"compiler-unit",report)
+        r7_build(host,compiler,source,unit_dir/"compiler-unit",report)
     return finish(workdir,previous,policies)

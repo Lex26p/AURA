@@ -1,0 +1,8 @@
+{
+  "id": "data-flow",
+  "version": 1,
+  "control": "typed basic blocks with simultaneous edge arguments",
+  "composites": "nominal records and exhaustive closed sums",
+  "comparison": "static, signature-checked function witness",
+  "target": "linux-x64/1"
+}

@@ -1,0 +1,17 @@
+{
+  "backendInvoked": false,
+  "compiler": "sha256:5763da4ce94acffc78e5a2280cd081d9b2c2355f4dc8d2fc40ad74003a448613",
+  "diagnostic": {
+    "code": "CarrierPlanMismatch",
+    "hashes": {
+      "expected": "sha256:b47548ec627e5d08f86d5be6a81b0ef2f32f31ed6b33b44c52ffaedf76815776",
+      "stageInput": "sha256:ddb471f3f643444f15f34708bb3c0f08b27900bdc482fde2d8b60c32c273630e"
+    },
+    "lastAccepted": "sir",
+    "stage": "carrier"
+  },
+  "pass": true,
+  "preservedELF": "sha256:f358955dfe4d87566135fd4a82e9175051bbcda0d30d4485eda299c5f19aad63",
+  "preservedManifest": "sha256:bbb61bb9cdee5940a9d040a37a2a42d399980c4cdf8ad6d01ba222f7b369c55e",
+  "published": false
+}

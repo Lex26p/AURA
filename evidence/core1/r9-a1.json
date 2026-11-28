@@ -1,0 +1,410 @@
+{
+  "artifacts": {
+    "backend.manifest.json": "sha256:7e0ad6612e4711bcad90a94149382f716394c173df3241bb0ecb4922bf94f1fa",
+    "backend.sir": "sha256:7a1fcb08d0240f88ec51848745212dceeb59b36bd8a4989812eb6854ce4f2f1c",
+    "carrier.cj1": "sha256:b47548ec627e5d08f86d5be6a81b0ef2f32f31ed6b33b44c52ffaedf76815776",
+    "elf-validation.json": "sha256:b9c4bf69393cc412de7b06d3cb08cc84dadd16a4054ab8f41173fdf9da0cacb2",
+    "module.mir": "sha256:303f171c68fcbb7d690569297fb88e9998f5ec9845589c1b5b449c4568921475",
+    "module.oir": "sha256:d3b890a1f1134ce6ed172cda0e0e797bc5402b8a6115066659eb4aefcc0c67f0",
+    "module.s": "sha256:6aa5b8ae8d53ab9ed0ec97c5a6b404ce0091f3026311944803cdcf8a1d11f8e0",
+    "module.sir": "sha256:2c98dbd55e3032665f3f8c59814283f5ae976a658e3fee82e79df05a4c676332",
+    "resolved.cj1": "sha256:cba3ef91182aa0ed1d1dee2c2d87112de78265ffb08a5f300583d474788c4428",
+    "runtime-link.json": "sha256:aba10fd837ea358b2b86f4ac034b1d06141825d42937825880103321a0263309",
+    "semantic-plan.json": "sha256:e1bc4d79f0eb62bf54296fed492661aacc5d906e298c92bdebc6811ec0e4b493"
+  },
+  "backend": {
+    "adapterAudit": {
+      "nativeLibraryLoads": 0,
+      "pythonProducerCalls": 0,
+      "tools": {
+        "as": 10,
+        "ld": 2,
+        "llvm-objdump-21": 1,
+        "nm": 1,
+        "objcopy": 1,
+        "objdump": 10,
+        "readelf": 2
+      }
+    },
+    "buildID": "sha256:959a157cf4a7b7b21a538eee4726ab9246b4812df58d8adf7ff45d2c6022b0ec",
+    "stages": {
+      "assemble": "Accepted",
+      "backend": "Accepted",
+      "elf": "Accepted",
+      "frontend": "Accepted",
+      "link": "Accepted",
+      "mir": "Accepted",
+      "oir": "Accepted",
+      "pin": "Accepted",
+      "publish": "Accepted",
+      "semantic": "Accepted"
+    },
+    "validationID": "sha256:d0bcdab46ad5c992b7ae0d5a0ad3e10245543822d3ae4c57c645c20a218cbc00"
+  },
+  "buildID": "sha256:50c7073919e60f3db08eeb02d3923c00de2ae666dca3f8a0523ccdd87103e52a",
+  "carrier": "sha256:b47548ec627e5d08f86d5be6a81b0ef2f32f31ed6b33b44c52ffaedf76815776",
+  "compiler": {
+    "artifactHash": "sha256:5763da4ce94acffc78e5a2280cd081d9b2c2355f4dc8d2fc40ad74003a448613",
+    "buildID": "sha256:c775e1b672ef8b7823e7124d556a29c7853006aa512582f7e2f6d669af47b072",
+    "compilerVersion": "R9/1",
+    "implementationProfile": "Core0 RC1 + Core1/1"
+  },
+  "compositeWitness": {
+    "compare": "app.equalHit"
+  },
+  "elf": "sha256:f358955dfe4d87566135fd4a82e9175051bbcda0d30d4485eda299c5f19aad63",
+  "format": "AURA.Core1.FlowAcceptance/1",
+  "manifest": "sha256:bbb61bb9cdee5940a9d040a37a2a42d399980c4cdf8ad6d01ba222f7b369c55e",
+  "negative": [
+    {
+      "case": "bad-return",
+      "diagnostics": [
+        {
+          "code": "ReturnTypeMismatch",
+          "detail": {
+            "actual": "U32",
+            "block": "entry",
+            "expected": "search.Lookup@1<$search.find.T>",
+            "function": "search.find",
+            "operation": "term"
+          },
+          "stage": "flow"
+        }
+      ],
+      "lastAccepted": "frontend",
+      "previousUnchanged": true,
+      "published": false,
+      "source": "sha256:8e736f2655ae619bc057ecfc030cb7adb0147fcb1620c5e05e820fef3350fe52"
+    },
+    {
+      "case": "nonexhaustive",
+      "diagnostics": [
+        {
+          "code": "NonExhaustiveMatch",
+          "detail": {
+            "block": "entry",
+            "function": "app.run",
+            "operation": "term",
+            "type": "search.Lookup@1<U32>"
+          },
+          "stage": "flow"
+        }
+      ],
+      "lastAccepted": "frontend",
+      "previousUnchanged": true,
+      "published": false,
+      "source": "sha256:d4604a6bd34b114dde6b255e373bdca570880cf69a85d25b7c66f30bd3615bc4"
+    },
+    {
+      "case": "wrong-witness",
+      "diagnostics": [
+        {
+          "code": "WitnessSignatureMismatch",
+          "detail": {
+            "actual": [
+              [
+                "app.Envelope@1"
+              ],
+              "app.Envelope@1"
+            ],
+            "block": "entry",
+            "expected": [
+              [
+                "U32",
+                "U32"
+              ],
+              "U8"
+            ],
+            "function": "app.run",
+            "operation": "result"
+          },
+          "stage": "flow"
+        }
+      ],
+      "lastAccepted": "frontend",
+      "previousUnchanged": true,
+      "published": false,
+      "source": "sha256:f31d7001619b2d44ef2b4b1ce51b040b735688f8814cf2daca2b163c395afbbf"
+    },
+    {
+      "case": "wrong-argument-count",
+      "diagnostics": [
+        {
+          "code": "ArgumentCount",
+          "detail": {
+            "actual": 2,
+            "block": "entry",
+            "expected": 3,
+            "function": "app.run",
+            "operation": "result"
+          },
+          "stage": "flow"
+        }
+      ],
+      "lastAccepted": "frontend",
+      "previousUnchanged": true,
+      "published": false,
+      "source": "sha256:5114b1b172fd776decd24036253f286fdae0c4f3d6f887a94fedebcc5c9d57b8"
+    },
+    {
+      "case": "wrong-argument-type",
+      "diagnostics": [
+        {
+          "code": "FlowTypeMismatch",
+          "detail": {
+            "actual": "range<U32>",
+            "block": "entry",
+            "expected": "U32",
+            "function": "app.run",
+            "operation": "result"
+          },
+          "stage": "flow"
+        }
+      ],
+      "lastAccepted": "frontend",
+      "previousUnchanged": true,
+      "published": false,
+      "source": "sha256:e701a9b6cc5201b4fc1e2bc58686ff07e8c3464bde9ae63742d6dfe88f466760"
+    },
+    {
+      "case": "declared-effects",
+      "diagnostics": [
+        {
+          "code": "UndeclaredEffect",
+          "detail": {
+            "block": "onFound",
+            "function": "app.run",
+            "operation": "write0",
+            "required": [
+              "output"
+            ]
+          },
+          "stage": "flow"
+        }
+      ],
+      "lastAccepted": "frontend",
+      "previousUnchanged": true,
+      "published": false,
+      "source": "sha256:9e47a54ecb85c478642f821b5046cc53f17ba673a45de93c7e55f72e776a0ba1"
+    },
+    {
+      "case": "payload-on-error",
+      "diagnostics": [
+        {
+          "code": "UnknownLocal",
+          "detail": {
+            "block": "entry",
+            "function": "app.run",
+            "operation": "term",
+            "resource": "$payload"
+          },
+          "stage": "flow"
+        }
+      ],
+      "lastAccepted": "frontend",
+      "previousUnchanged": true,
+      "published": false,
+      "source": "sha256:e39e4aa5b48cf98bcabff272599ebb12512666273112c3f7f3fe38cd5f42908c"
+    },
+    {
+      "case": "backedge-owner",
+      "diagnostics": [
+        {
+          "code": "UntransferredOwner",
+          "detail": {
+            "block": "step",
+            "function": "search.find",
+            "operation": "term",
+            "resources": [
+              "owner"
+            ],
+            "target": "loop"
+          },
+          "stage": "flow"
+        }
+      ],
+      "lastAccepted": "frontend",
+      "previousUnchanged": true,
+      "published": false,
+      "source": "sha256:30d0d3cd5acfaf707113b6fed58a997f87a612542116f2affb9e0e205a4c4ef3"
+    },
+    {
+      "case": "borrow-escape",
+      "diagnostics": [
+        {
+          "code": "BorrowEscape",
+          "detail": "search.leak",
+          "stage": "flow"
+        }
+      ],
+      "lastAccepted": "frontend",
+      "previousUnchanged": true,
+      "published": false,
+      "source": "sha256:9814bf2e7b28e670131022ec3503f14f23f2e7e9ed0a2494b4d4a94f87772a47"
+    },
+    {
+      "case": "block-type",
+      "diagnostics": [
+        {
+          "code": "BlockArgumentMismatch",
+          "detail": {
+            "actual": [
+              "$search.find.T",
+              "$search.find.T",
+              "U32",
+              "U32"
+            ],
+            "block": "entry",
+            "expected": [
+              "range<$search.find.T>",
+              "$search.find.T",
+              "U32",
+              "U32"
+            ],
+            "function": "search.find",
+            "operation": "term",
+            "target": "loop"
+          },
+          "stage": "flow"
+        }
+      ],
+      "lastAccepted": "frontend",
+      "previousUnchanged": true,
+      "published": false,
+      "source": "sha256:7672e57ea194e4f8a20a373c58420afe83e648d3c8613fed69543335a05aaa11"
+    }
+  ],
+  "plan": "sha256:e1bc4d79f0eb62bf54296fed492661aacc5d906e298c92bdebc6811ec0e4b493",
+  "runs": [
+    {
+      "case": "empty",
+      "elements": 0,
+      "exit": 0,
+      "inputHash": "sha256:220dde27afee4d537cac96d85d6546f825153b90e828931b74e103807541bc42",
+      "limit": 0,
+      "result": [
+        2,
+        0,
+        0
+      ],
+      "target": 12
+    },
+    {
+      "case": "found-zero",
+      "elements": 1,
+      "exit": 0,
+      "inputHash": "sha256:31190090408f837aa1dc44bf75404af354a0e5d5c965f1d407a97dd627554da5",
+      "limit": 1,
+      "result": [
+        1,
+        0,
+        0
+      ],
+      "target": 0
+    },
+    {
+      "case": "missing",
+      "elements": 3,
+      "exit": 0,
+      "inputHash": "sha256:4d868545f6ff497ae7659600072bd2f64932b7c91b0172f478d0b4b05a2764fa",
+      "limit": 3,
+      "result": [
+        2,
+        0,
+        0
+      ],
+      "target": 7
+    },
+    {
+      "case": "middle",
+      "elements": 5,
+      "exit": 0,
+      "inputHash": "sha256:ef5f8c8a80aa616029f9be6a6583b15ff2d5a472e2e0490ad29d886899541335",
+      "limit": 5,
+      "result": [
+        1,
+        2,
+        255
+      ],
+      "target": 255
+    },
+    {
+      "case": "bounds",
+      "elements": 2,
+      "exit": 0,
+      "inputHash": "sha256:8ee8b3c0c97cff5807af1c31e8e5e00c4f19db0cb43ea3acbc7e8fb61a0ffae7",
+      "limit": 3,
+      "result": [
+        3,
+        0,
+        0
+      ],
+      "target": 19
+    },
+    {
+      "case": "early-found-before-bounds",
+      "elements": 1,
+      "exit": 0,
+      "inputHash": "sha256:ed4e265809104d8893ae1722938c6954b8bf539e079e155564bc8c3c1d95b1bf",
+      "limit": 999,
+      "result": [
+        1,
+        0,
+        8
+      ],
+      "target": 8
+    },
+    {
+      "case": "long",
+      "elements": 40001,
+      "exit": 0,
+      "inputHash": "sha256:38f5d196c4cd03e24d565fa9347900ce92a7e48e993d8c1e1919b4a392251b13",
+      "limit": 40001,
+      "result": [
+        1,
+        40000,
+        100000
+      ],
+      "target": 100000
+    }
+  ],
+  "runtimeLink": "sha256:aba10fd837ea358b2b86f4ac034b1d06141825d42937825880103321a0263309",
+  "searchLoop": {
+    "calls": {
+      "aura_f_666c6f77536561726368_6d34_6634": 1
+    },
+    "oirBackedges": [
+      "edge:g38:jump",
+      "edge:g53:jump"
+    ],
+    "sourceSuccessors": {
+      "bad": [],
+      "compare": [
+        "found",
+        "step"
+      ],
+      "entry": [
+        "loop"
+      ],
+      "found": [],
+      "loop": [
+        "miss",
+        "read"
+      ],
+      "miss": [],
+      "read": [
+        "bad",
+        "compare"
+      ],
+      "step": [
+        "loop"
+      ]
+    },
+    "symbol": "aura_f_666c6f77536561726368_6d35_6635"
+  },
+  "searchWitness": {
+    "compare": "app.same"
+  },
+  "source": "sha256:eef42a02d5946f7e426a52e211fa0caceac953ff80efad40944e0b04791416ad",
+  "status": "Accepted"
+}

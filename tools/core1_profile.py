@@ -67,6 +67,10 @@ def uses_system(model):
     return {"id":"unsafe","version":1} in model["project"]["requires"]
 
 
+def uses_flow(model):
+    return {"id":"data-flow","version":1} in model["project"]["requires"]
+
+
 def generics_budget():
     return _metadata(PROFILE)["extensions"]["generics"]["budget"]
 

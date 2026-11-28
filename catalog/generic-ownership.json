@@ -1,0 +1,8 @@
+{
+  "id": "generic-ownership",
+  "version": 1,
+  "element": "layout and drop obligations derived from the concrete type",
+  "insert": "consume the element only on the successful branch",
+  "rollback": "drop the accepted prefix exactly once",
+  "extract": "transfer ownership to the caller"
+}
