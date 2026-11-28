@@ -1,0 +1,38 @@
+{
+  "id": "allocation",
+  "version": 1,
+  "requires": ["closed-sums/1", "slices/1"],
+  "target": "linux-x64/1",
+  "types": ["Provider", "Buf<T>", "AllocResult<T>", "ResourceId"],
+  "elements": ["U8", "U32"],
+  "providers": ["heap", "pool", "arena"],
+  "resultTags": {
+    "Ok": 0, "InsufficientCapacity": 1, "OutOfMemory": 2, "InvalidSize": 3,
+    "InvalidAlignment": 4, "ProviderRefused": 5, "PoolExhausted": 6,
+    "ArenaExhausted": 7, "StaleResource": 8, "WrongProvider": 9,
+    "BorrowConflict": 10, "Bounds": 11, "SizeOverflow": 12,
+    "LiveResources": 13, "ElementTypeMismatch": 14
+  },
+  "operations": {
+    "provider.new": "Provider on Ok; error continuation otherwise",
+    "provider.close": "end provider",
+    "provider.reset": "AllocResult<Unit>",
+    "provider.used": "U32",
+    "provider.probe": "AllocResult<U8>",
+    "buf.new": "Buf<T> on Ok; error continuation otherwise",
+    "buf.len": "U32",
+    "buf.capacity": "U32",
+    "buf.empty": "U8",
+    "buf.read": "AllocResult<T>",
+    "buf.write": "AllocResult<Unit>",
+    "buf.push": "AllocResult<Unit>",
+    "buf.pop": "AllocResult<T>",
+    "buf.reserve": "AllocResult<Unit>",
+    "buf.move": "Buf<T>, consumes former owner",
+    "buf.identity": "ResourceId",
+    "buf.free": "end owner",
+    "result.is": "U8",
+    "result.value": "T",
+    "result.match": "exhaustive match on AllocResult"
+  }
+}

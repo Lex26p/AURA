@@ -1,0 +1,15 @@
+[
+  {"code":"DoubleFree","id":"double-free","lastAccepted":"frontend","ops":[{"id":"released","op":"buf.free","source":"b"},{"id":"twice","op":"buf.free","source":"b"}],"stage":"allocation"},
+  {"code":"WrongProvider","id":"wrong-provider","lastAccepted":"frontend","ops":[{"id":"other","kind":"heap","onError":250,"op":"provider.new"},{"id":"wrong","op":"buf.free","provider":"other","source":"b"}],"stage":"allocation"},
+  {"code":"UseAfterFree","id":"use-after-free","lastAccepted":"frontend","ops":[{"id":"released","op":"buf.free","source":"b"},{"id":"size","op":"buf.len","source":"b"}],"stage":"allocation"},
+  {"code":"BorrowConflict","id":"free-borrowed","lastAccepted":"frontend","ops":[{"end":1,"id":"v","mode":"read","onBounds":248,"op":"slice.borrow","source":"b","start":0},{"id":"released","op":"buf.free","source":"b"}],"stage":"allocation"},
+  {"code":"BorrowConflict","id":"grow-mut","lastAccepted":"frontend","ops":[{"end":1,"id":"v","mode":"mut","onBounds":248,"op":"slice.borrow","source":"b","start":0},{"capacity":3,"id":"g","op":"buf.reserve","source":"b"}],"stage":"allocation"},
+  {"code":"BorrowConflict","id":"grow-read","lastAccepted":"frontend","ops":[{"end":1,"id":"v","mode":"read","onBounds":248,"op":"slice.borrow","source":"b","start":0},{"capacity":3,"id":"g","op":"buf.reserve","source":"b"}],"stage":"allocation"},
+  {"code":"UseAfterMove","id":"free-after-move","lastAccepted":"frontend","ops":[{"id":"newOwner","op":"buf.move","source":"b"},{"id":"released","op":"buf.free","source":"b"}],"stage":"allocation"},
+  {"code":"BorrowConflict","id":"move-borrowed","lastAccepted":"frontend","ops":[{"end":1,"id":"v","mode":"mut","onBounds":248,"op":"slice.borrow","source":"b","start":0},{"id":"newOwner","op":"buf.move","source":"b"}],"stage":"allocation"},
+  {"code":"BorrowConflict","id":"overlap","lastAccepted":"frontend","ops":[{"end":1,"id":"v","mode":"mut","onBounds":248,"op":"slice.borrow","source":"b","start":0},{"end":1,"id":"w","mode":"read","onBounds":{"ops":[{"id":"endV","op":"loan.end","source":"v"}],"ret":"zero"},"op":"slice.borrow","source":"b","start":0}],"stage":"borrow"},
+  {"code":"LiveResources","id":"close-live","lastAccepted":"frontend","ops":[{"id":"finished","op":"provider.close","source":"h"}],"stage":"allocation"},
+  {"code":"NonExhaustiveMatch","id":"partial-match","lastAccepted":"frontend","ops":[{"id":"rr","index":0,"op":"buf.read","source":"b"},{"arms":[{"value":0,"variant":"Ok","yield":"const"}],"id":"hit","op":"result.match","result":"U8","source":"rr"}],"stage":"allocation"},
+  {"id":"missing-copy","fixture":"missing-copy.cj1","code":"OperationRequiresConstraint","stage":"generic-semantic","lastAccepted":"frontend"},
+  {"id":"free-formal","fixture":"free-formal.cj1","code":"NotOwner","stage":"allocation","lastAccepted":"frontend"}
+]

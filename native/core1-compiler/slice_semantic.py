@@ -71,9 +71,18 @@ class Frame:
 
 class MemoryProgram(Program):
     read_structure = staticmethod(inspect)
+    dialect = "memory"
+
+    @staticmethod
+    def extended_function(f):
+        return (is_slice(f["result"]) or any(is_slice(p["type"]) for p in f["params"])
+                or isinstance(f["ret"],dict) or any(op["op"] in MEMORY_OPS for op in f["ops"]))
+
+    def checker(self,*args):
+        return CheckedFunction(self,*args)
 
     def __init__(self, model, image):
-        inspect(model)
+        self.read_structure(model)
         self.image = image
         self.generic = {"id":"generics","version":1} in model["project"]["requires"]
         self.memory_functions = set()
@@ -81,8 +90,7 @@ class MemoryProgram(Program):
         for mod in model["modules"]:
             for f in mod["functions"]:
                 qid = mod["id"]+"."+f["id"]
-                if (is_slice(f["result"]) or any(is_slice(p["type"]) for p in f["params"])
-                        or isinstance(f["ret"],dict) or any(op["op"] in MEMORY_OPS for op in f["ops"])):
+                if self.extended_function(f):
                     self.memory_functions.add(qid)
                 for op in f["ops"]:
                     if op["op"]=="call":
@@ -125,11 +133,13 @@ class MemoryProgram(Program):
         # All function bodies are checked before concrete instances are selected,
         # including functions that are never called by this entry point.
         if qid in self.memory_functions:
-            return CheckedFunction(self,qid).run()
+            return self.checker(qid).run()
         return super().check_body(qid)
 
 
 class CheckedFunction:
+    frame_type = Frame
+    export_type = staticmethod(exported)
     def __init__(self, program, qid, registry=None, env=None, node=None, chain=()):
         self.p,self.qid,self.registry = program,qid,registry
         self.mem = program.memory
@@ -148,25 +158,28 @@ class CheckedFunction:
 
     def run(self):
         f = self.p.functions[self.qid]
-        state = Frame()
+        state = self.frame_type()
         params = []
         for key,symbolic in self.signature:
             typ = self.actual(symbolic)
             state.names.add(key)
-            params.append({"id":key,"type":exported(typ)})
-            if view_type(typ):
-                state.loans[key] = Loan(typ[1],typ[2],typ[3],0,None,None,formal=True)
-            else:
-                if typ not in SCALARS and not variable(typ):
-                    reject("UnsupportedOperation",{"definition":self.qid,"parameter":key},
-                           "memory function parameters require a scalar or a borrowed slice")
-                state.values[key] = (typ,None)
+            params.append({"id":key,"type":self.export_type(typ)})
+            self.bind_parameter(state,key,typ)
         if view_type(self.result):
             self.mem.escape("return",{"definition":self.qid,"region":self.result[2],"loan":f["ret"] if isinstance(f["ret"],str) else self.result[2]})
         if self.result not in SCALARS and not variable(self.result):
             reject("UnsupportedOperation",{"definition":self.qid},"memory functions return a scalar")
         body = self.check_block(f,state,["entry"])
         return {"id":self.qid,"public":f["public"],"params":params,"result":exported(self.result),**body}
+
+    def bind_parameter(self,state,key,typ):
+        if view_type(typ):
+            state.loans[key] = Loan(typ[1],typ[2],typ[3],0,None,None,formal=True)
+        else:
+            if typ not in SCALARS and not variable(typ):
+                reject("UnsupportedOperation",{"definition":self.qid,"parameter":key},
+                       "memory function parameters require a scalar or a borrowed slice")
+            state.values[key] = (typ,None)
 
     def scalar(self,state,key,detail):
         if key not in state.values:
@@ -264,18 +277,7 @@ class CheckedFunction:
         arg = op["arg"]
         if bool(signature)!=(arg is not None):
             reject("CallSignatureMismatch",detail,"wrong number of value arguments")
-        actual = None
-        if view_type(form):
-            loan = self.loan(state,arg,detail)
-            detail = dict(detail,loan=arg,region=loan.region)
-            self.mem.access(loan.state,loan.mode,form[3]=="mut",detail)
-            actual = loan.element
-            op["memory"] = {"region":loan.region,"loan":arg,"formalRegion":form[2],
-                            "mode":form[3],"effect":"synchronous-call","release":"return"}
-            formal = form[1]
-        else:
-            actual = self.scalar(state,arg,detail)[0] if signature else None
-            formal = form
+        formal,actual,detail = self.argument(op,state,detail,form,arg)
         params = self.p.params["function",callee]
         if "typeArgs" in op:
             args = tuple(self.term(t) for t in op.pop("typeArgs"))
@@ -296,6 +298,21 @@ class CheckedFunction:
         if self.registry:
             op["function"] = self.registry.function(callee,args,mid,self.chain,self.node)
         return result
+
+    def argument(self,op,state,detail,form,arg):
+        actual = None
+        if view_type(form):
+            loan = self.loan(state,arg,detail)
+            detail = dict(detail,loan=arg,region=loan.region)
+            self.mem.access(loan.state,loan.mode,form[3]=="mut",detail)
+            actual = loan.element
+            op["memory"] = {"region":loan.region,"loan":arg,"formalRegion":form[2],
+                            "mode":form[3],"effect":"synchronous-call","release":"return"}
+            formal = form[1]
+        else:
+            actual = self.scalar(state,arg,detail)[0] if form is not None else None
+            formal = form
+        return formal,actual,detail
 
     def operation(self,op,state,detail):
         tag,key = op["op"],op["id"]
@@ -469,9 +486,9 @@ class MemorySpecialization(Specialization):
         if len(self.nodes)>32:
             reject("ResourceLimit",dict(detail,limit=32),"too many reachable functions")
         env = dict(zip(self.p.params["function",qid],args))
-        record = CheckedFunction(self.p,qid,self,env,node,detail["chain"]).run()
+        record = self.p.checker(qid,self,env,node,detail["chain"]).run()
         record["id"] = symbol
-        record["dialect"] = "memory"
+        record["dialect"] = self.p.dialect
         self.functions[symbol] = record
         return symbol
 
@@ -499,8 +516,8 @@ class MemorySpecialization(Specialization):
                                  for f in result["functions"] if f["id"] in self.value_functions]
 
 
-def analyze(model, image, budget):
-    p = MemoryProgram(model,image)
+def analyze(model, image, budget, program_type=MemoryProgram):
+    p = program_type(model,image)
     registry = MemorySpecialization(p,budget)
     entry = registry.function(p.entry,(),module_of(p.entry),[])
     for identity,row in registry.instances.items():

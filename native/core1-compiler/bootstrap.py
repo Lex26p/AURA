@@ -15,10 +15,12 @@ from w5.support import bounded, parse, sha, wire
 SOURCE = HERE/"compiler.cj1"
 GENERIC = HERE/"generic.cj1"
 MEMORY = HERE/"memory.cj1"
+ALLOCATION = HERE/"allocation.cj1"
 TRANSPORT = HERE/"transport.c"
 STAGE2 = ARCHIVE/"evidence/bootstrap/w8.10/aura-stage2"
 LAUNCH = ROOT/"tools/core0-stage2"
-UNITS = (("core1", SOURCE, "app"), ("generics", GENERIC, "generics"), ("memory", MEMORY, "memory"))
+UNITS = (("core1", SOURCE, "app"), ("generics", GENERIC, "generics"), ("memory", MEMORY, "memory"),
+         ("allocation", ALLOCATION, "allocation"))
 
 
 def sources():
@@ -78,11 +80,11 @@ def finish(workdir: Path):
     binary = w/"core1c"
     subprocess.run([cc,*flags,TRANSPORT,*objects,"-o",binary],check=True)
     version = subprocess.check_output([binary,"--version"],text=True).strip()
-    checked(version=="AURA Core1 Compiler R4/1; implementation Core0 RC1","compiler transport identity")
+    checked(version=="AURA Core1 Compiler R5/1; implementation Core0 RC1","compiler transport identity")
     manifest = {
         "format":"AURA.Core1.CompilerBuild/1",
-        "compilerVersion":"R4/1","implementationProfile":"Core0 RC1","targetLanguageProfile":"Core1/1",
-        "capabilities":{"closed-sums":1,"generics":1,"slices":1},
+        "compilerVersion":"R5/1","implementationProfile":"Core0 RC1","targetLanguageProfile":"Core1/1",
+        "capabilities":{"closed-sums":1,"generics":1,"slices":1,"allocation":1},
         "bootstrap":producer,
         "inputs":{p.name:sha(bounded(p)) for p in sources()},
         "unitReceipts":receipts,

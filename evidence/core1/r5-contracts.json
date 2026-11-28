@@ -1,0 +1,618 @@
+{
+  "cases": [
+    {
+      "executable": "sha256:dc8644a66844966cadcaa8b2a3d1b639a037a9a401513fa1675f5d78659101eb",
+      "exit": 0,
+      "id": "runtime",
+      "pass": true,
+      "runtimeObject": "sha256:babdb73301e0ce1e7dc20db8cbc67a933a035f30c2e10c2febda37f6735f56e4",
+      "stderr": "",
+      "stdout": "heap allocation, growth, move and exactly-once release: OK\nfailure preserves owner, identity, capacity and 37 initialized values: OK\npool exhaustion, origin and stale slot protection: OK\narena alignment, exhaustion, loan and child obligations, reset: OK\nBuf and stack reference the original data through nested/split loans: OK\nsize, alignment, overflow, provider refusal and kernel ENOMEM: OK\n"
+    },
+    {
+      "buildID": "sha256:9c91917fc83dca983d81ea414149112e22cd5bb0d7e2dcfbb4a08cbd0d7e6cf0",
+      "compilerExit": 0,
+      "compilerStderr": "",
+      "diagnostics": [],
+      "elf": "sha256:b97e508fde2f8b3efebb535a1aacff86def4076a22da7d60f4e2c0e8c0dd550c",
+      "exit": 5,
+      "id": "buffer",
+      "lastAccepted": "publish",
+      "pass": true,
+      "published": true,
+      "receiptHash": "sha256:8dfd8745fed532f5680da948c2d5ab19d0cf1c5caaa3bbe95ce37c4e1a50ec72",
+      "runtimeObject": "sha256:6d64be3cfcaafde65156e5c439530a6c5d6728ac8acc539194ddc5c169a2d068",
+      "sourceHash": "sha256:5f79ac8ec113d1109e78f3dc2eeb309bc67d73d9e87bd2c8323fa3e0b4eaa87d",
+      "stage": "publish",
+      "status": "Accepted",
+      "stderrHex": "",
+      "stdoutHex": ""
+    },
+    {
+      "buildID": "sha256:47fce3d9b78043f93e5867db729b840c2284d570c41887016baa499fb9a3fde0",
+      "compilerExit": 0,
+      "compilerStderr": "",
+      "diagnostics": [],
+      "elf": "sha256:f22154a3b2ae31104996da9a828dc059a7c61daa71b86318767153a7b9c4f371",
+      "exit": 6,
+      "id": "growth",
+      "lastAccepted": "publish",
+      "pass": true,
+      "published": true,
+      "receiptHash": "sha256:c0eb16fe9df9af405b4c62926f8107e1aa5582ab02a42b13623addfc8ab2049f",
+      "runtimeObject": "sha256:6d64be3cfcaafde65156e5c439530a6c5d6728ac8acc539194ddc5c169a2d068",
+      "sourceHash": "sha256:2f9cd969daa5c90519ee8a90b8fbbc7834864bbd2a9841bdae0d9a3d76ee9480",
+      "stage": "publish",
+      "status": "Accepted",
+      "stderrHex": "",
+      "stdoutHex": ""
+    },
+    {
+      "buildID": "sha256:6478ccd994565eed46e5eeb6ac9d42d096638768aaef3cabfe348c2baabd9eeb",
+      "compilerExit": 0,
+      "compilerStderr": "",
+      "diagnostics": [],
+      "elf": "sha256:bdb9b74219b466dc7455b2c654b36c1da6c52e0e00c14707d086534c277f8085",
+      "exit": 8,
+      "id": "rollback",
+      "lastAccepted": "publish",
+      "pass": true,
+      "published": true,
+      "receiptHash": "sha256:815f1de96062df1693259d238bbed7d7038c0d7361a8d8c52f60bb319bb0c0a6",
+      "runtimeObject": "sha256:6d64be3cfcaafde65156e5c439530a6c5d6728ac8acc539194ddc5c169a2d068",
+      "sourceHash": "sha256:bce8c49266349c2395df40f800e167230bf80dc17bb19eac917b4843c4623e27",
+      "stage": "publish",
+      "status": "Accepted",
+      "stderrHex": "",
+      "stdoutHex": ""
+    },
+    {
+      "buildID": "sha256:1aa2645110b22b34cb2337146e0343783fa4c7d7ff2d0d8ddf0067e408d2235e",
+      "compilerExit": 0,
+      "compilerStderr": "",
+      "diagnostics": [],
+      "elf": "sha256:bac2f56621b207076a4b09f089deed58fece7fe5b61bd539ed05b511d566eb47",
+      "exit": 3,
+      "id": "pool",
+      "lastAccepted": "publish",
+      "pass": true,
+      "published": true,
+      "receiptHash": "sha256:19c9a11930f1dc1bc4bbc1bf4234d95e3af4fd699a5e8507f064590316a6e28b",
+      "runtimeObject": "sha256:6d64be3cfcaafde65156e5c439530a6c5d6728ac8acc539194ddc5c169a2d068",
+      "sourceHash": "sha256:93b47d5aaf69e9918b96ab8ad728990a0d32672423f87258833ff5587b9266cb",
+      "stage": "publish",
+      "status": "Accepted",
+      "stderrHex": "",
+      "stdoutHex": ""
+    },
+    {
+      "buildID": "sha256:4612bb596e0d52f4cdffc169fa71ac4d79280030db7fcb217f776c1cadcc7d49",
+      "compilerExit": 0,
+      "compilerStderr": "",
+      "diagnostics": [],
+      "elf": "sha256:2a523c80b08f3841430dd71a173cc5dc8970a539bff3a6462df0b6c3c3f063a0",
+      "exit": 4,
+      "id": "arena",
+      "lastAccepted": "publish",
+      "pass": true,
+      "published": true,
+      "receiptHash": "sha256:b9c85e32b36a199c63e4bf233ae0e5ebe7643a657f4430731475ce9f91e72161",
+      "runtimeObject": "sha256:6d64be3cfcaafde65156e5c439530a6c5d6728ac8acc539194ddc5c169a2d068",
+      "sourceHash": "sha256:94167b53eb990690ecbb39851f17ba851d961dd2b9fe88d759e569b558b0f567",
+      "stage": "publish",
+      "status": "Accepted",
+      "stderrHex": "",
+      "stdoutHex": ""
+    },
+    {
+      "buildID": "sha256:05f799ad7177a95415db0967aa77494133b21c3257cbb29d200594ee83bc94a8",
+      "compilerExit": 0,
+      "compilerStderr": "",
+      "diagnostics": [],
+      "elf": "sha256:9994f3afbfca4964cd344a69d644224e93abd79378b3f4427d98fd86ac1d274d",
+      "exit": 3,
+      "id": "slices",
+      "lastAccepted": "publish",
+      "pass": true,
+      "published": true,
+      "receiptHash": "sha256:857df8ae8e9a445a8ea9c83c93203f97688d00315df7b9f0565bce40a06b9d1f",
+      "runtimeObject": "sha256:6d64be3cfcaafde65156e5c439530a6c5d6728ac8acc539194ddc5c169a2d068",
+      "sourceHash": "sha256:4b1b01462e3e162c25d811ff90b8e6a127292e82484b1b841441902cca859e81",
+      "stage": "publish",
+      "status": "Accepted",
+      "stderrHex": "",
+      "stdoutHex": ""
+    },
+    {
+      "buildID": "sha256:a30d730b670ced11878f984a56ceb97db55ea309a50042e901bcabf32eb78a09",
+      "compilerExit": 0,
+      "compilerStderr": "",
+      "diagnostics": [],
+      "elf": "sha256:a7ba95b206702605cb47b39953ceb7859abc113fc1034cd111c24ba062afa167",
+      "exit": 3,
+      "id": "generics",
+      "lastAccepted": "publish",
+      "pass": true,
+      "published": true,
+      "receiptHash": "sha256:9d39b577f87a5559880edf8c87f5b8b9dc58c13b42b00242c4feca0da0b99958",
+      "runtimeObject": "sha256:6d64be3cfcaafde65156e5c439530a6c5d6728ac8acc539194ddc5c169a2d068",
+      "sourceHash": "sha256:1caa1f355f7f5904500197b8e413c6b1f51b9e647d48a527647c86a0f8d4c560",
+      "stage": "publish",
+      "status": "Accepted",
+      "stderrHex": "",
+      "stdoutHex": ""
+    },
+    {
+      "buildID": "sha256:ca1b2940bb2b23cfa336e7cc1555751394d09d783b8df0d3ac25849240a62691",
+      "compilerExit": 0,
+      "compilerStderr": "",
+      "diagnostics": [],
+      "elf": "sha256:c87ca157694543b6ab0bc3ed1bdba40255ff1178c0555755ca8050ff654bb8f2",
+      "exit": 6,
+      "id": "provider-errors",
+      "lastAccepted": "publish",
+      "pass": true,
+      "published": true,
+      "receiptHash": "sha256:4bc94cd1f69dae433442fb3a6b3520718f45495cb35864346a6d3e8a7c5389e8",
+      "runtimeObject": "sha256:6d64be3cfcaafde65156e5c439530a6c5d6728ac8acc539194ddc5c169a2d068",
+      "sourceHash": "sha256:b1f0e3f47548be4c0d897c256fa36e969b4454ff85ec9cda2b4cd50ce1c2e66b",
+      "stage": "publish",
+      "status": "Accepted",
+      "stderrHex": "",
+      "stdoutHex": ""
+    },
+    {
+      "compilerExit": 1,
+      "compilerStderr": "",
+      "diagnostics": [
+        {
+          "code": "DoubleFree",
+          "detail": {
+            "definition": "app.run",
+            "operation": "twice",
+            "owner": "b",
+            "path": [
+              "entry"
+            ],
+            "provider": "h",
+            "reason": "the owner has already released this buffer",
+            "region": "app.run.b"
+          },
+          "stage": "allocation"
+        }
+      ],
+      "id": "double-free",
+      "lastAccepted": "frontend",
+      "pass": true,
+      "products": [],
+      "published": false,
+      "sourceHash": "sha256:63ff6d913edd5732805e24191af53316691856c4b80825c5d7c3a999395692e0",
+      "stage": "allocation",
+      "status": "Rejected"
+    },
+    {
+      "compilerExit": 1,
+      "compilerStderr": "",
+      "diagnostics": [
+        {
+          "code": "WrongProvider",
+          "detail": {
+            "definition": "app.run",
+            "operation": "wrong",
+            "owner": "b",
+            "path": [
+              "entry"
+            ],
+            "provider": "h",
+            "reason": "the requested release provider differs from the allocator",
+            "region": "app.run.b",
+            "requestedProvider": "other"
+          },
+          "stage": "allocation"
+        }
+      ],
+      "id": "wrong-provider",
+      "lastAccepted": "frontend",
+      "pass": true,
+      "products": [],
+      "published": false,
+      "sourceHash": "sha256:00acf2de962c6bb030dc9d18662a7e3dad3b653848d655b36577547d6766b981",
+      "stage": "allocation",
+      "status": "Rejected"
+    },
+    {
+      "compilerExit": 1,
+      "compilerStderr": "",
+      "diagnostics": [
+        {
+          "code": "UseAfterFree",
+          "detail": {
+            "definition": "app.run",
+            "operation": "size",
+            "owner": "b",
+            "path": [
+              "entry"
+            ],
+            "provider": "h",
+            "reason": "the buffer was released",
+            "region": "app.run.b"
+          },
+          "stage": "allocation"
+        }
+      ],
+      "id": "use-after-free",
+      "lastAccepted": "frontend",
+      "pass": true,
+      "products": [],
+      "published": false,
+      "sourceHash": "sha256:2b1bc2f832065095c8d971f7a0c1f54449344b57b4accd88a490075985a4fd41",
+      "stage": "allocation",
+      "status": "Rejected"
+    },
+    {
+      "compilerExit": 1,
+      "compilerStderr": "",
+      "diagnostics": [
+        {
+          "code": "BorrowConflict",
+          "detail": {
+            "definition": "app.run",
+            "loan": "v",
+            "operation": "released",
+            "owner": "b",
+            "path": [
+              "entry"
+            ],
+            "provider": "h",
+            "reason": "a structural change conflicts with a live loan",
+            "region": "app.run.b"
+          },
+          "stage": "allocation"
+        }
+      ],
+      "id": "free-borrowed",
+      "lastAccepted": "frontend",
+      "pass": true,
+      "products": [],
+      "published": false,
+      "sourceHash": "sha256:62daffeb85fafe16eeacc08973858fb6446054a09b17913c5bb9859a8f0cfc10",
+      "stage": "allocation",
+      "status": "Rejected"
+    },
+    {
+      "compilerExit": 1,
+      "compilerStderr": "",
+      "diagnostics": [
+        {
+          "code": "BorrowConflict",
+          "detail": {
+            "definition": "app.run",
+            "loan": "v",
+            "operation": "g",
+            "owner": "b",
+            "path": [
+              "entry"
+            ],
+            "provider": "h",
+            "reason": "a structural change conflicts with a live loan",
+            "region": "app.run.b"
+          },
+          "stage": "allocation"
+        }
+      ],
+      "id": "grow-mut",
+      "lastAccepted": "frontend",
+      "pass": true,
+      "products": [],
+      "published": false,
+      "sourceHash": "sha256:a35903c91fe7bdd7ed5ee3779e2ac1680d556a717d7e790ce42d32e0cb6df3d7",
+      "stage": "allocation",
+      "status": "Rejected"
+    },
+    {
+      "compilerExit": 1,
+      "compilerStderr": "",
+      "diagnostics": [
+        {
+          "code": "BorrowConflict",
+          "detail": {
+            "definition": "app.run",
+            "loan": "v",
+            "operation": "g",
+            "owner": "b",
+            "path": [
+              "entry"
+            ],
+            "provider": "h",
+            "reason": "a structural change conflicts with a live loan",
+            "region": "app.run.b"
+          },
+          "stage": "allocation"
+        }
+      ],
+      "id": "grow-read",
+      "lastAccepted": "frontend",
+      "pass": true,
+      "products": [],
+      "published": false,
+      "sourceHash": "sha256:ac19e1a7acb5d1e27751961b896076c44b6f75895ba772c8e103d51a38e436a8",
+      "stage": "allocation",
+      "status": "Rejected"
+    },
+    {
+      "compilerExit": 1,
+      "compilerStderr": "",
+      "diagnostics": [
+        {
+          "code": "UseAfterMove",
+          "detail": {
+            "definition": "app.run",
+            "operation": "released",
+            "owner": "b",
+            "path": [
+              "entry"
+            ],
+            "provider": "h",
+            "reason": "this name transferred ownership",
+            "region": "app.run.b"
+          },
+          "stage": "allocation"
+        }
+      ],
+      "id": "free-after-move",
+      "lastAccepted": "frontend",
+      "pass": true,
+      "products": [],
+      "published": false,
+      "sourceHash": "sha256:b143a576a3b8101adf11a4952e61b35e07e42c38ecc42778c670a0d5c712b3b4",
+      "stage": "allocation",
+      "status": "Rejected"
+    },
+    {
+      "compilerExit": 1,
+      "compilerStderr": "",
+      "diagnostics": [
+        {
+          "code": "BorrowConflict",
+          "detail": {
+            "definition": "app.run",
+            "loan": "v",
+            "operation": "newOwner",
+            "owner": "b",
+            "path": [
+              "entry"
+            ],
+            "provider": "h",
+            "reason": "a structural change conflicts with a live loan",
+            "region": "app.run.b"
+          },
+          "stage": "allocation"
+        }
+      ],
+      "id": "move-borrowed",
+      "lastAccepted": "frontend",
+      "pass": true,
+      "products": [],
+      "published": false,
+      "sourceHash": "sha256:ad7b0e063660f512c467d3d912f89f561a841a51fa51c3d03fe441d5c430f0e5",
+      "stage": "allocation",
+      "status": "Rejected"
+    },
+    {
+      "compilerExit": 1,
+      "compilerStderr": "",
+      "diagnostics": [
+        {
+          "code": "BorrowConflict",
+          "detail": {
+            "conflictLoan": "v",
+            "definition": "app.run",
+            "loan": "b",
+            "operation": "w",
+            "path": [
+              "entry"
+            ],
+            "reason": "the ranges may overlap and at least one access is exclusive",
+            "region": "app.run.b"
+          },
+          "stage": "borrow"
+        }
+      ],
+      "id": "overlap",
+      "lastAccepted": "frontend",
+      "pass": true,
+      "products": [],
+      "published": false,
+      "sourceHash": "sha256:69416e75f01a6fdae15a7d12269cdd2eb8bb55aad6ffb9dc46f0b7e034c9cd14",
+      "stage": "borrow",
+      "status": "Rejected"
+    },
+    {
+      "compilerExit": 1,
+      "compilerStderr": "",
+      "diagnostics": [
+        {
+          "code": "LiveResources",
+          "detail": {
+            "definition": "app.run",
+            "operation": "finished",
+            "path": [
+              "entry"
+            ],
+            "provider": "h",
+            "reason": "the provider has live child owners",
+            "region": "h"
+          },
+          "stage": "allocation"
+        }
+      ],
+      "id": "close-live",
+      "lastAccepted": "frontend",
+      "pass": true,
+      "products": [],
+      "published": false,
+      "sourceHash": "sha256:227ee64a17573d9592e138f676e23a1e417e31a14086c074b698ba85367b4510",
+      "stage": "allocation",
+      "status": "Rejected"
+    },
+    {
+      "compilerExit": 1,
+      "compilerStderr": "",
+      "diagnostics": [
+        {
+          "code": "NonExhaustiveMatch",
+          "detail": {
+            "definition": "app.run",
+            "operation": "hit",
+            "path": [
+              "entry"
+            ],
+            "reason": "every allocation Result variant requires an arm"
+          },
+          "stage": "allocation"
+        }
+      ],
+      "id": "partial-match",
+      "lastAccepted": "frontend",
+      "pass": true,
+      "products": [],
+      "published": false,
+      "sourceHash": "sha256:ce62eafe61afe323b6a231fe9d3c6d9807317131ad4462fc9f8dc2f43611e6b5",
+      "stage": "allocation",
+      "status": "Rejected"
+    },
+    {
+      "compilerExit": 1,
+      "compilerStderr": "",
+      "diagnostics": [
+        {
+          "code": "OperationRequiresConstraint",
+          "detail": {
+            "definition": "lib.first",
+            "loan": "buf",
+            "operation": "rr",
+            "owner": "buf",
+            "path": [
+              "entry"
+            ],
+            "region": "r"
+          },
+          "stage": "generic-semantic"
+        }
+      ],
+      "id": "missing-copy",
+      "lastAccepted": "frontend",
+      "pass": true,
+      "products": [],
+      "published": false,
+      "sourceHash": "sha256:059efc5d8174ed139fa3e9e1530b2fea90642a9cfbe4dc1939e7bb3b0da1e294",
+      "stage": "generic-semantic",
+      "status": "Rejected"
+    },
+    {
+      "compilerExit": 1,
+      "compilerStderr": "",
+      "diagnostics": [
+        {
+          "code": "NotOwner",
+          "detail": {
+            "definition": "lib.first",
+            "operation": "wrong",
+            "owner": "buf",
+            "path": [
+              "entry"
+            ],
+            "provider": null,
+            "reason": "the synchronous parameter does not own this allocation",
+            "region": "r"
+          },
+          "stage": "allocation"
+        }
+      ],
+      "id": "free-formal",
+      "lastAccepted": "frontend",
+      "pass": true,
+      "products": [],
+      "published": false,
+      "sourceHash": "sha256:165de868703765b2c3e1965165a25bbac4a0cae11f117a7ec426c4015fd6b4ae",
+      "stage": "allocation",
+      "status": "Rejected"
+    },
+    {
+      "buildID": "sha256:1ab55de1648c6c2e9131df60a3eb710b92178aa8ef2be344381cc870cd422b26",
+      "canonicalSourceHash": "sha256:c9c1d0748afa49909884ceb13a64e44152271d00957220088b95006fedb887db",
+      "compilerExit": 0,
+      "compilerStderrHex": "",
+      "diagnostics": [],
+      "elf": "sha256:e8c10f298d6776b8e03093b15694ddd1edc2b1e3b03433b52c2484748522e94e",
+      "exit": 41,
+      "expectedElf": "sha256:e8c10f298d6776b8e03093b15694ddd1edc2b1e3b03433b52c2484748522e94e",
+      "id": "core1-r2",
+      "manifestSourceHash": "sha256:c9c1d0748afa49909884ceb13a64e44152271d00957220088b95006fedb887db",
+      "pass": true,
+      "source": "examples/lookup.cj1",
+      "sourceHash": "sha256:bfe24b00dd43451ca4fa1e1016ce2603a27b2c568ae84e35ee4810e3958970d5",
+      "status": "Accepted",
+      "stderrHex": "",
+      "stdoutHex": ""
+    },
+    {
+      "buildID": "sha256:298faebeac7bbef5051686a4b82b7e9994d023b2f4a3e00e85b97d51dec3a37d",
+      "canonicalSourceHash": "sha256:cb3e944742465c575cfdf8b1e83a4999ef824394159e93f6fb426dc88739d531",
+      "compilerExit": 0,
+      "compilerStderrHex": "",
+      "diagnostics": [],
+      "elf": "sha256:26784e256ccd9c9f58341fe918525141afda57e48b682cf3adbd6d0dd1e95974",
+      "exit": 43,
+      "expectedElf": "sha256:26784e256ccd9c9f58341fe918525141afda57e48b682cf3adbd6d0dd1e95974",
+      "id": "core1-r3",
+      "manifestSourceHash": "sha256:cb3e944742465c575cfdf8b1e83a4999ef824394159e93f6fb426dc88739d531",
+      "pass": true,
+      "source": "examples/generics.cj1",
+      "sourceHash": "sha256:7a558340c9be8a9852739aa870262c02dc7c8e2a9537db2219ad5ace1b8de687",
+      "status": "Accepted",
+      "stderrHex": "",
+      "stdoutHex": ""
+    },
+    {
+      "buildID": "sha256:b7dd0606e32dd4287cb2a5e439c42ef9234fe8b822abeb624e1b9afc041ec779",
+      "canonicalSourceHash": "sha256:32b59ee7f7bb953f35ee30f004bf5866d213bb649513f166c70f84b2cecadb75",
+      "compilerExit": 0,
+      "compilerStderrHex": "",
+      "diagnostics": [],
+      "elf": "sha256:5fbddd5cea1a8c1f80de55c8a392afb8035564e78b8ea15eaaee3fb5cbf0cf31",
+      "exit": 8,
+      "expectedElf": "sha256:5fbddd5cea1a8c1f80de55c8a392afb8035564e78b8ea15eaaee3fb5cbf0cf31",
+      "id": "r4-slices",
+      "manifestSourceHash": "sha256:32b59ee7f7bb953f35ee30f004bf5866d213bb649513f166c70f84b2cecadb75",
+      "pass": true,
+      "source": "examples/slices.cj1",
+      "sourceHash": "sha256:3d07fb623882a07652de42741382de5057623ccd4736ded28999ee274b131b2e",
+      "status": "Accepted",
+      "stderrHex": "",
+      "stdoutHex": ""
+    },
+    {
+      "buildID": "sha256:cfd374437ee18b605f6df91252894944239cb67bda8e8d8b396ec9dfd3ce34e3",
+      "canonicalSourceHash": "sha256:0c9d44d9bada9e964d1c72296ec19677f3c4e6ab79a3b87c20d813ef811d484a",
+      "compilerExit": 0,
+      "compilerStderrHex": "",
+      "diagnostics": [],
+      "elf": "sha256:39daa95b7d4d61c157cc340ba4517eaf2a7c36c284b04316c5f197ba130fa862",
+      "exit": 57,
+      "expectedElf": "sha256:39daa95b7d4d61c157cc340ba4517eaf2a7c36c284b04316c5f197ba130fa862",
+      "id": "core0",
+      "manifestSourceHash": "sha256:50d32620185965e1b2e551af0b99b13852c2b2c13d9008d7e3b3114e4d370fd9",
+      "pass": true,
+      "source": "archive/core0-rc1/native/stage2/examples/modules.cj1",
+      "sourceHash": "sha256:0c9d44d9bada9e964d1c72296ec19677f3c4e6ab79a3b87c20d813ef811d484a",
+      "status": "Accepted",
+      "stderrHex": "",
+      "stdoutHex": "3900"
+    }
+  ],
+  "compiler": "sha256:acab5fd518ea2544f313bf16e3df5446ff4fefc038a65fe6e56c1c71f2c3bae6",
+  "format": "AURA.Core1.AllocationContracts/1",
+  "matrix": "sha256:a616f972efe5376c1658b62412799c966be7798cb9ccf0e33e3e3073eca63659",
+  "pass": true
+}
