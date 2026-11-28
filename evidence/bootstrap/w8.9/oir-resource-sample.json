@@ -1,0 +1,19 @@
+{
+  "unit": 3,
+  "source": "sha256:c524d76fd0ebcfd50f9faf1067435f3598dede09949e655b5cde036188b6c605",
+  "sample": "sample stage=boValidate arena=[FAULT:1, budget:100000, next:60000, pool:799999], left=100000",
+  "nullSlot": "handle0 kind,head,tail,len 0 728881 799996 602",
+  "nativeStack": [
+    "jNth",
+    "jAt",
+    "boCertExits",
+    "boFacts",
+    "boCollect",
+    "boNetwork",
+    "boDecorate",
+    "boValidateFunction",
+    "boValidate"
+  ],
+  "sourceLoop": "boCertExits → cert.exits → closed → before → state.loans",
+  "referenceReceipt": "evidence/bootstrap/w8.7/component.json"
+}

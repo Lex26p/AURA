@@ -1,0 +1,126 @@
+{
+  "status": "Accepted",
+  "compilerELF": "sha256:4c7bb562779ccb51fe62f53b6ab6c04e7b7cdda85a961c5ed690fbb292810ea9",
+  "version": "aura-stage1 W8.9 linux-x64 core0",
+  "neededLibraries": [
+    "libc.so.6"
+  ],
+  "nativeBreakpoints": [
+    "dNext",
+    "decode",
+    "typeFunctions",
+    "semBuild",
+    "boBuild",
+    "bmAllocate",
+    "bmBuildPlans",
+    "baEmit"
+  ],
+  "symbols": {
+    "dNext": "aura_f_6e6174697665447269766572_696d706c_644e657874",
+    "decode": "aura_f_6e617469766546726f6e74656e64_696d706c_6465636f6465",
+    "typeFunctions": "aura_f_6e617469766553656d616e746963_696d706c_7479706546756e6374696f6e73",
+    "semBuild": "aura_f_6e617469766553656d616e746963_696d706c_73656d4275696c64",
+    "boBuild": "aura_f_6e61746976654261636b656e64_696d706c_626f4275696c64",
+    "bmAllocate": "aura_f_6e61746976654261636b656e64_696d706c_626d416c6c6f63617465",
+    "bmBuildPlans": "aura_f_6e61746976654261636b656e64_696d706c_626d4275696c64506c616e73",
+    "baEmit": "aura_f_6e61746976654261636b656e64_696d706c_6261456d6974"
+  },
+  "adapterDirectChild": true,
+  "adapterAudit": {
+    "nativeLibraryLoads": 0,
+    "pythonProducerCalls": 0,
+    "tools": {
+      "as": 4,
+      "ld": 2,
+      "llvm-objdump-21": 1,
+      "nm": 1,
+      "objcopy": 1,
+      "objdump": 4,
+      "readelf": 2
+    }
+  },
+  "sampledExecutableNames": [
+    "aura-stage1",
+    "bash",
+    "llvm-objdump",
+    "python3.14",
+    "x86_64-linux-gnu-as"
+  ],
+  "nativeDeadline": {
+    "delivered": "SIGALRM",
+    "interrupted": "boValidate",
+    "status": "Unknown",
+    "lastAccepted": "semantic",
+    "diagnostics": [
+      {
+        "code": "ResourceLimit",
+        "componentStage": "oir",
+        "detail": "native component boundary",
+        "project": "stage1Invoice",
+        "revision": "sha256:c8844d1984c656c580a2493de6c13a467be882e57691e4c3add2fe572d3cccab",
+        "stage": "oir"
+      }
+    ],
+    "publishedELF": false
+  },
+  "sourceRevision": "sha256:c8844d1984c656c580a2493de6c13a467be882e57691e4c3add2fe572d3cccab",
+  "sourceRoot": "sha256:32b63811d004cbb82abb4eecddfc95b8afc953f5f3491ca20e490ee33f0bde01",
+  "exitCode": 67,
+  "outputHash": "sha256:f4df972ada807eb5d41e60e004d2e5d0d98ad88cee83a508711446b10ca3077c",
+  "buildID": "sha256:48785370d4508f807df7638e9e739a4b3fdd12603a6f379e1af6d1d7455d5756",
+  "validationID": "sha256:62eb60361f5325a578d3e698df62827be200271e7a79705f620a4f13212cce20",
+  "independentInvocations": [
+    {
+      "invocation": "reuse",
+      "reused": [
+        "oir"
+      ],
+      "status": "Accepted"
+    },
+    {
+      "invocation": "clean",
+      "reused": [],
+      "status": "Accepted"
+    }
+  ],
+  "rejection": {
+    "status": "Rejected",
+    "diagnostics": [
+      {
+        "code": "UnsupportedProfile",
+        "componentStage": "pin",
+        "detail": "Core0 driver gate",
+        "project": null,
+        "revision": null,
+        "stage": "pin"
+      }
+    ],
+    "publishedELF": false
+  },
+  "diagnosticsPathConflict": {
+    "status": "Rejected",
+    "diagnostics": [
+      {
+        "code": "OutputConflict",
+        "componentStage": "pin",
+        "detail": "diagnostics: [Errno 17] File exists: '/tmp/aura-stage1-observe-lpva82_6/ordinary-file'",
+        "project": null,
+        "revision": null,
+        "stage": "pin"
+      }
+    ],
+    "failureReceipt": true,
+    "publishedELF": false
+  },
+  "unavailableAdapter": {
+    "status": "Unknown",
+    "diagnostics": [
+      {
+        "code": "PlatformUnavailable",
+        "stage": "pin"
+      }
+    ],
+    "failureReceipt": true,
+    "sourcePreserved": true
+  }
+}

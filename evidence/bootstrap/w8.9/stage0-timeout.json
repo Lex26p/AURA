@@ -1,0 +1,28 @@
+{
+  "format": "AURA.Stage0Attempt/1",
+  "unit": 3,
+  "definitions": ["emitScalar", "equal", "field"],
+  "source": "sha256:c524d76fd0ebcfd50f9faf1067435f3598dede09949e655b5cde036188b6c605",
+  "sourceBytes": 63595,
+  "nativeTool": "registered W8.7 backend",
+  "attempt": {
+    "wallLimitSeconds": 240,
+    "clock": "monotonic seconds from worker start, two decimal places",
+    "semanticReturned": 43.70,
+    "boBuildEntered": 44.22,
+    "boBuildReturned": 46.90,
+    "boHashReturned": 49.75,
+    "boValidateEntered": 50.41,
+    "observedStack": ["w5.driver.stages", "native.backend.api.Backend.oir", "Backend.seal", "Backend.call"],
+    "validationReturned": false,
+    "outcome": "external timeout; no accepted OIR or object from this attempt"
+  },
+  "referenceRun": {
+    "producer": "Python Bootstrap W1-W4 and W5 validators on the same canonical unit",
+    "elapsedMs": 112030.02,
+    "peakWorkerKiB": 163100,
+    "buildID": "sha256:dbcfbccf7934a261a6017a4dfeaf3c06845fa2aae1a87611864ec80b35546512",
+    "object": "sha256:8e258ed2d86620afa5ae567d70fb34a0957242a60d0b8e66be8232078b05ace8",
+    "status": "Accepted"
+  }
+}

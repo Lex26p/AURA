@@ -1,0 +1,157 @@
+{
+  "status": "Unknown",
+  "phases": [
+    "semantic",
+    "oir",
+    "mir",
+    "backend"
+  ],
+  "arenaWords": 29752512,
+  "handleLimit": 1000000,
+  "inputPlanes": 65536,
+  "poolWords": 20000000,
+  "units": [
+    {
+      "unit": 3,
+      "component": "frontend",
+      "source": "sha256:c524d76fd0ebcfd50f9faf1067435f3598dede09949e655b5cde036188b6c605",
+      "sourceBytes": 63595,
+      "workBudget": 10000000,
+      "inputFrontend": "W1 independently supplies a validated structural handoff",
+      "status": "Accepted",
+      "hashes": {
+        "sirHash": "sha256:2d7f66df9aea387274398c9e96375ea17295676a7ed9800ae56e0c6266c01563",
+        "oirHash": "sha256:96cacdf3da46466738462c1e6470b617203273408177ca88d93303ed792a1f0d",
+        "mirHash": "sha256:a7ab3535cf05e1aa5dd12080886caea5a7efed7f29170442ea1fa5a9f1e616d2",
+        "assemblyHash": "sha256:6f8d18f13a03fe333b9afd99d92bb2f2294bf462d9d3848b31f282f0bacc777e"
+      },
+      "lastArenaAtEachStage": {
+        "semantic": {
+          "handles": 36528,
+          "poolWords": 239737,
+          "remainingTicks": 9998861,
+          "fault": 0
+        },
+        "oir": {
+          "handles": 85228,
+          "poolWords": 689539,
+          "remainingTicks": 10000000,
+          "fault": 0
+        },
+        "mir": {
+          "handles": 178688,
+          "poolWords": 2136538,
+          "remainingTicks": 10000000,
+          "fault": 0
+        },
+        "backend": {
+          "handles": 108527,
+          "poolWords": 1119739,
+          "remainingTicks": 10000000,
+          "fault": 0
+        }
+      },
+      "peakKiB": 409592,
+      "seconds": 73.1527
+    },
+    {
+      "status": "Unknown",
+      "unit": 92,
+      "source": "sha256:0ab0a955b92cba551b6321e839ce27ebe529c531b1e4d722a5cd716375bfac19",
+      "sourceBytes": 203222,
+      "stage": "mir",
+      "seconds": 240.1015,
+      "error": {
+        "code": "ResourceLimit",
+        "rule": "native producer wall deadline",
+        "limitSeconds": 240
+      }
+    },
+    {
+      "unit": 97,
+      "component": "integer",
+      "source": "sha256:39504a08676969729c37e61402690cdf53245c4cd004c2e1205ccccc8043dc1c",
+      "sourceBytes": 9394,
+      "workBudget": 10000000,
+      "inputFrontend": "W1 independently supplies a validated structural handoff",
+      "status": "Accepted",
+      "hashes": {
+        "sirHash": "sha256:f9360b27a078661165df1b904db08a1e77d4590c06d6d14676ae4288bee2d7a8",
+        "oirHash": "sha256:dfba383f80a7cbd9ac5666094c01b936fc0a9a2f191d8a88bdea8beeb4452c8c",
+        "mirHash": "sha256:b3c0aabf340fb9ec175cf2e48de313babd4ab8aef5366467253804586adc941b",
+        "assemblyHash": "sha256:b0a1133c35b145dee4e913c4440348c57489b6336a96fccc9596d343b4beadad"
+      },
+      "lastArenaAtEachStage": {
+        "semantic": {
+          "handles": 4845,
+          "poolWords": 27310,
+          "remainingTicks": 9999905,
+          "fault": 0
+        },
+        "oir": {
+          "handles": 11317,
+          "poolWords": 78867,
+          "remainingTicks": 10000000,
+          "fault": 0
+        },
+        "mir": {
+          "handles": 19797,
+          "poolWords": 207807,
+          "remainingTicks": 10000000,
+          "fault": 0
+        },
+        "backend": {
+          "handles": 11468,
+          "poolWords": 109566,
+          "remainingTicks": 10000000,
+          "fault": 0
+        }
+      },
+      "peakKiB": 386484,
+      "seconds": 4.7329
+    },
+    {
+      "unit": 29,
+      "component": "semantic",
+      "source": "sha256:a4a72b1986178989f53c621b68fe0df739d1f9f9f5b0b35816ff6dc882c2a494",
+      "sourceBytes": 152186,
+      "workBudget": 10000000,
+      "inputFrontend": "W1 independently supplies a validated structural handoff",
+      "status": "Accepted",
+      "hashes": {
+        "sirHash": "sha256:d28793577c1949315d8f6b6ddcf23f5135e9eed9dc77673522464af47e02a4ff",
+        "oirHash": "sha256:558688ed398d0e110a4db64f007a54f04a387fab2be146579e27cd0f5a09d675",
+        "mirHash": "sha256:9ca0e71fc6f058a1a0d06a41f46598da89b65fe0023425fc5dce4975ccbb885c",
+        "assemblyHash": "sha256:e24538f7211429e5fc85f9d11d886a197c0b124d7c7a1b5dbe7d8b1533dea792"
+      },
+      "lastArenaAtEachStage": {
+        "semantic": {
+          "handles": 344917,
+          "poolWords": 3985657,
+          "remainingTicks": 9974759,
+          "fault": 0
+        },
+        "oir": {
+          "handles": 448505,
+          "poolWords": 4864427,
+          "remainingTicks": 10000000,
+          "fault": 0
+        },
+        "mir": {
+          "handles": 432235,
+          "poolWords": 5067970,
+          "remainingTicks": 10000000,
+          "fault": 0
+        },
+        "backend": {
+          "handles": 244081,
+          "poolWords": 2469313,
+          "remainingTicks": 10000000,
+          "fault": 0
+        }
+      },
+      "peakKiB": 484280,
+      "seconds": 150.5002
+    }
+  ]
+}

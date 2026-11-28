@@ -70,7 +70,18 @@ def native_bundle(output):
 
 
 def verify(output, build_id=None, revision=None):
-    if native_bundle(output):
+    manifest = parse(bounded(locations(output)[1]))
+    if manifest["compiler"] == "AURA.Stage1/W8.9":
+        from native.frontend.config import binding
+        from native.driver import toolchain
+        from native.stage1.identity import compiler_release
+        producer = compiler_release(ROOT / "evidence/bootstrap/w8.9/aura-stage1")
+        # The existing independent W8.8 validators consume the saved SIR, OIR,
+        # MIR and machine evidence. Only the expected producer identity changes.
+        with (binding(toolchain,"PRODUCER",manifest["compiler"]),
+              binding(toolchain,"component_versions",lambda: {"stage1":producer})):
+            return inspect_release(output,expected_build_id=build_id,expected_revision=revision)
+    if manifest["compiler"] != "AURA.W5/1":
         return inspect_release(output,expected_build_id=build_id,expected_revision=revision)
     from w5.verification import verify_build
     return verify_build(locations(output)[1],expected_build_id=build_id,expected_revision=revision)
@@ -153,7 +164,7 @@ def execute(args, checkpoint=None):
                     front = stages.frontend()
                 snapshot = Snapshot()
                 manifest = parse(snapshot.read(locations(output)[1]))
-                result = inspect_release(output,expected_revision=front.revision,expected_build_id=manifest["buildID"])
+                result = verify(output,revision=front.revision,build_id=manifest["buildID"])
                 check(sha(wire(front.model()["packages"])) == manifest["sourceHash"]
                       and (front.project,front.root) == (result["project"],result["root"])
                       and result["validationID"] == manifest["validationID"],

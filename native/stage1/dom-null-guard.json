@@ -1,0 +1,1 @@
+{"id":"guardNullOwner","operations":[{"args":[{"param":"obj"},{"u32":0}],"id":"ownerIsNull","op":"u32.eq","version":1}],"parameters":[],"terminator":{"args":[{"node":"ownerIsNull","slot":0},{"args":[],"target":"return6"},{"args":[],"target":"entry"}],"id":"routeCheckedOwner","op":"condbr","version":1}}

@@ -25,6 +25,12 @@ native/backend/*.cj1 -text !eol
 native/backend/literals.json -text !eol
 native/driver/** text=auto eol=lf
 native/driver/*.cj1 -text !eol
+native/stage1/** text=auto eol=lf
+native/stage1/*.cj1 -text !eol
+native/stage1/examples/*.cj1 -text !eol
+evidence/bootstrap/w8.9/aura-stage1 binary
+evidence/bootstrap/w8.9/*.manifest.json -text !eol
+evidence/bootstrap/w8.9/*.cj1 -text !eol
 evidence/bootstrap/w8.8/component.json -text !eol
 evidence/bootstrap/w8.8/*.cj1 -text !eol
 evidence/bootstrap/w8.8/*.so binary

@@ -1,0 +1,325 @@
+{
+  "status": "Observed",
+  "source": "sha256:c3d9c9abc726c30df45e38e48f8f39634c4a93f3c0ea57c5a736efa3296c6440",
+  "unit": 24,
+  "functions": [
+    "valueToken"
+  ],
+  "oirHash": "sha256:ee8f3dc0d2f02cfd5a0240e29a1de81cdd3552b1b48a260a2973101bd0989566",
+  "inputBytes": 1097641,
+  "arenaWords": 29752512,
+  "handleLimit": 1000000,
+  "poolWords": 20000000,
+  "tickBudget": 10000000,
+  "wallLimitSeconds": 1200,
+  "completed": false,
+  "stopReason": "Matching diagnostic child terminated explicitly for a single full production retry",
+  "events": [
+    "1.32 restored sha256:3b7f5c629f6d6c76db34a04443ef6591f7b0732d856a6d34208f9f50f7da8206",
+    "11.02 sealed OIR 1097641 sha256:ee8f3dc0d2f02cfd5a0240e29a1de81cdd3552b1b48a260a2973101bd0989566",
+    "14.49 enter bmAllocate",
+    "45.96 leave bmAllocate fault 0 next 48564 pool 6375416",
+    "45.98 enter bmBuildPlans",
+    "51.27 leave bmBuildPlans fault 0 next 167190 pool 8072823",
+    "59.14 enter jGet",
+    "59.16 leave jGet fault 0 next 167252 pool 7560500",
+    "59.22 enter bmHash",
+    "59.24 leave bmHash fault 0 next 167254 pool 7560560",
+    "64.16 enter bmValidate"
+  ],
+  "samples": [
+    {
+      "phase": "bmAllocate",
+      "cpuSeconds": 7,
+      "fault": 0,
+      "nextHandle": 43497,
+      "poolWordsUsed": 341744,
+      "nullLength": 0,
+      "core0Stack": [
+        "jCmpScalar",
+        "jSlot",
+        "jPut",
+        "bpDegrees",
+        "bpColorAll",
+        "bpPlan",
+        "bmAllocate"
+      ]
+    },
+    {
+      "phase": "bmAllocate",
+      "cpuSeconds": 22,
+      "fault": 0,
+      "nextHandle": 44111,
+      "poolWordsUsed": 345478,
+      "nullLength": 0,
+      "core0Stack": [
+        "jCmpScalar",
+        "jSlot",
+        "jGet",
+        "bpNext",
+        "bpColorAll",
+        "bpPlan",
+        "bmAllocate"
+      ]
+    },
+    {
+      "phase": "bmValidate",
+      "cpuSeconds": 7,
+      "fault": 0,
+      "nextHandle": 179616,
+      "poolWordsUsed": 1662583,
+      "nullLength": 0,
+      "core0Stack": [
+        "jCmpScalar",
+        "jSlot",
+        "jPut",
+        "bpValueInfo",
+        "bpValueRoles",
+        "bpRoleValidation",
+        "bpValidatePlan",
+        "mvFunction",
+        "bmValidate"
+      ]
+    },
+    {
+      "phase": "bmValidate",
+      "cpuSeconds": 22,
+      "fault": 0,
+      "nextHandle": 181378,
+      "poolWordsUsed": 1670976,
+      "nullLength": 0,
+      "core0Stack": [
+        "jCmpScalar",
+        "jSlot",
+        "jPut",
+        "mvPhysical",
+        "mvFunction",
+        "bmValidate"
+      ]
+    },
+    {
+      "phase": "bmValidate",
+      "cpuSeconds": 37,
+      "fault": 0,
+      "nextHandle": 181559,
+      "poolWordsUsed": 1674801,
+      "nullLength": 0,
+      "core0Stack": [
+        "jCmpScalar",
+        "jSlot",
+        "jPut",
+        "mvPhysical",
+        "mvFunction",
+        "bmValidate"
+      ]
+    },
+    {
+      "phase": "bmValidate",
+      "cpuSeconds": 52,
+      "fault": 0,
+      "nextHandle": 181616,
+      "poolWordsUsed": 1676775,
+      "nullLength": 0,
+      "core0Stack": [
+        "jCmpScalar",
+        "jSlot",
+        "jGet",
+        "mvPhysical",
+        "mvFunction",
+        "bmValidate"
+      ]
+    },
+    {
+      "phase": "bmValidate",
+      "cpuSeconds": 67,
+      "fault": 0,
+      "nextHandle": 181687,
+      "poolWordsUsed": 1678275,
+      "nullLength": 0,
+      "core0Stack": [
+        "jCmpScalar",
+        "jSlot",
+        "jPut",
+        "mvPhysical",
+        "mvFunction",
+        "bmValidate"
+      ]
+    },
+    {
+      "phase": "bmValidate",
+      "cpuSeconds": 82,
+      "fault": 0,
+      "nextHandle": 181730,
+      "poolWordsUsed": 1679376,
+      "nullLength": 0,
+      "core0Stack": [
+        "jCmpScalar",
+        "jSlot",
+        "jGet",
+        "mvPhysical",
+        "mvFunction",
+        "bmValidate"
+      ]
+    },
+    {
+      "phase": "bmValidate",
+      "cpuSeconds": 97,
+      "fault": 0,
+      "nextHandle": 181752,
+      "poolWordsUsed": 1680072,
+      "nullLength": 0,
+      "core0Stack": [
+        "jCmpScalar",
+        "jSlot",
+        "jPut",
+        "mvPhysical",
+        "mvFunction",
+        "bmValidate"
+      ]
+    },
+    {
+      "phase": "bmValidate",
+      "cpuSeconds": 112,
+      "fault": 0,
+      "nextHandle": 181774,
+      "poolWordsUsed": 1680870,
+      "nullLength": 0,
+      "core0Stack": [
+        "jCmpScalar",
+        "jSlot",
+        "jPut",
+        "mvPhysical",
+        "mvFunction",
+        "bmValidate"
+      ]
+    },
+    {
+      "phase": "bmValidate",
+      "cpuSeconds": 127,
+      "fault": 0,
+      "nextHandle": 181852,
+      "poolWordsUsed": 1681968,
+      "nullLength": 0,
+      "core0Stack": [
+        "jCmpScalar",
+        "jSlot",
+        "jGet",
+        "mvPhysical",
+        "mvFunction",
+        "bmValidate"
+      ]
+    },
+    {
+      "phase": "bmValidate",
+      "cpuSeconds": 142,
+      "fault": 0,
+      "nextHandle": 181880,
+      "poolWordsUsed": 1682634,
+      "nullLength": 0,
+      "core0Stack": [
+        "jCmpScalar",
+        "jSlot",
+        "jGet",
+        "mvPhysical",
+        "mvFunction",
+        "bmValidate"
+      ]
+    },
+    {
+      "phase": "bmValidate",
+      "cpuSeconds": 157,
+      "fault": 0,
+      "nextHandle": 181912,
+      "poolWordsUsed": 1683351,
+      "nullLength": 0,
+      "core0Stack": [
+        "jCmpScalar",
+        "jSlot",
+        "jPut",
+        "mvPhysical",
+        "mvFunction",
+        "bmValidate"
+      ]
+    },
+    {
+      "phase": "bmValidate",
+      "cpuSeconds": 172,
+      "fault": 0,
+      "nextHandle": 181940,
+      "poolWordsUsed": 1684104,
+      "nullLength": 0,
+      "core0Stack": [
+        "jCmpScalar",
+        "jSlot",
+        "jGet",
+        "mvPhysical",
+        "mvFunction",
+        "bmValidate"
+      ]
+    },
+    {
+      "phase": "bmValidate",
+      "cpuSeconds": 187,
+      "fault": 0,
+      "nextHandle": 181970,
+      "poolWordsUsed": 1684812,
+      "nullLength": 0,
+      "core0Stack": [
+        "jCmpScalar",
+        "jSlot",
+        "jPut",
+        "mvPhysical",
+        "mvFunction",
+        "bmValidate"
+      ]
+    },
+    {
+      "phase": "bmValidate",
+      "cpuSeconds": 202,
+      "fault": 0,
+      "nextHandle": 181997,
+      "poolWordsUsed": 1685547,
+      "nullLength": 0,
+      "core0Stack": [
+        "jCmpScalar",
+        "jSlot",
+        "jGet",
+        "mvPhysical",
+        "mvFunction",
+        "bmValidate"
+      ]
+    },
+    {
+      "phase": "bmValidate",
+      "cpuSeconds": 217,
+      "fault": 0,
+      "nextHandle": 182013,
+      "poolWordsUsed": 1686048,
+      "nullLength": 0,
+      "core0Stack": [
+        "jCmpScalar",
+        "jSlot",
+        "jPut",
+        "mvPhysical",
+        "mvFunction",
+        "bmValidate"
+      ]
+    },
+    {
+      "phase": "bmValidate",
+      "cpuSeconds": 232,
+      "fault": 0,
+      "nextHandle": 182041,
+      "poolWordsUsed": 1686669,
+      "nullLength": 0,
+      "core0Stack": [
+        "jCmpScalar",
+        "jSlot",
+        "jGet",
+        "mvPhysical",
+        "mvFunction",
+        "bmValidate"
+      ]
+    }
+  ]
+}

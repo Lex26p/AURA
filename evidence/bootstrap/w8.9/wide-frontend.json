@@ -1,0 +1,81 @@
+{
+  "cases": {
+    "backend": {
+      "elapsedMs": 37766.77,
+      "frontend": "sha256:ab1257880a1666c0446a9dccf33a29edd9ab89d032e1b2016d6d62364022bd81",
+      "narrowDiagnostic": "ResourceLimitExceeded",
+      "sourceBytes": 203222,
+      "sourceHash": "sha256:0ab0a955b92cba551b6321e839ce27ebe529c531b1e4d722a5cd716375bfac19",
+      "status": "Accepted",
+      "unit": 92
+    },
+    "driver": {
+      "elapsedMs": 6937.18,
+      "frontend": "sha256:ee956e87b997f3376ad9251ab5fa897e34583c1511b0fa159de823982369db53",
+      "narrowDiagnostic": "ResourceLimitExceeded",
+      "sourceBytes": 39909,
+      "sourceHash": "sha256:4c0e48685f29802288b4b05f56fa78bfb3ef00d5fc0ae3711adb17861d23d8bc",
+      "status": "Accepted",
+      "unit": 95
+    },
+    "integerRange": {
+      "diagnostic": [
+        "IntegerRange",
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "status": "Rejected"
+    },
+    "invalid": {
+      "diagnostic": [
+        "InvalidCJ1",
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "status": "Rejected"
+    },
+    "outsideProfile": {
+      "diagnostic": [
+        "ResourceLimitExceeded",
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "inputBytes": 262145,
+      "status": "Rejected"
+    },
+    "registeredSmall": {
+      "elapsedMs": 2488.65,
+      "frontend": "sha256:cba3bf6d15a6841bd59019ff613c24d67a9db05249b2e51583e448e8896762db",
+      "status": "Accepted"
+    },
+    "staleRevision": {
+      "diagnostic": [
+        "Integrity",
+        "sha256:509fed46689955443cabc8e4bb5db0dc1e4ed7663a7eaa28137545961e81938b",
+        null,
+        null,
+        null,
+        "/revisionID"
+      ],
+      "status": "Rejected"
+    }
+  },
+  "profile": {
+    "bytes": 262144,
+    "derived": "sha256:17f729d979baccbf368272df2903db76e96c5ceafbfcbec23d4cf049807758de",
+    "relocatedOperands": 754,
+    "source": "sha256:1df270270fd6924c14f8400c3090be78c4898f8fac28e7a86b0bbb2508b64ee1",
+    "tables": "sha256:f43d8d840b04d51f1f6682ba4be4588c155066b726295ca3a0069ff34dfbca2e",
+    "tapeNodes": 49152,
+    "words": 1187840
+  }
+}

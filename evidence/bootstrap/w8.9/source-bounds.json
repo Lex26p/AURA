@@ -1,0 +1,176 @@
+{
+  "backend": {
+    "definitions": 295,
+    "isolatedProbe": {
+      "diagnostic": {
+        "actual": null,
+        "code": "ResourceLimit",
+        "definition": null,
+        "expected": null,
+        "field": null,
+        "module": null,
+        "node": null,
+        "revision": "sha256:79e6b4160c93b26fa42a06294a15eb07a3ec8992f72dc891f9f54905f798baa2",
+        "route": [],
+        "rule": "Core0 memoryAnalyze",
+        "stage": "type",
+        "version": 1
+      },
+      "function": "mvPhysical",
+      "importContracts": 13,
+      "semanticFinalHandleCursor": 51883,
+      "singleDefinitionPackageBytes": 76330,
+      "stop": "semantic"
+    },
+    "maxByteDefinition": {
+      "definitionBytes": 64054,
+      "id": "mvPhysical",
+      "sourceDomHandlesLowerBound": 3160,
+      "tapeNodes": 9769
+    },
+    "minByteDefinition": {
+      "definitionBytes": 315,
+      "id": "run",
+      "sourceDomHandlesLowerBound": 43,
+      "tapeNodes": 49
+    },
+    "over16KiB": 67,
+    "over2048TapeNodes": 99,
+    "over8192SourceHandles": 0
+  },
+  "driver": {
+    "definitions": 8,
+    "isolatedProbe": {
+      "diagnostic": {
+        "actual": null,
+        "code": "ResourceLimit",
+        "definition": null,
+        "expected": null,
+        "field": null,
+        "module": null,
+        "node": null,
+        "revision": null,
+        "route": [],
+        "rule": "bmValidate",
+        "stage": "validation",
+        "version": 1
+      },
+      "function": "dInit",
+      "importContracts": 1,
+      "semanticFinalHandleCursor": 19557,
+      "singleDefinitionPackageBytes": 23229,
+      "stop": "mir"
+    },
+    "maxByteDefinition": {
+      "definitionBytes": 20920,
+      "id": "dInit",
+      "sourceDomHandlesLowerBound": 1476,
+      "tapeNodes": 3491
+    },
+    "minByteDefinition": {
+      "definitionBytes": 315,
+      "id": "run",
+      "sourceDomHandlesLowerBound": 43,
+      "tapeNodes": 49
+    },
+    "over16KiB": 1,
+    "over2048TapeNodes": 1,
+    "over8192SourceHandles": 0
+  },
+  "frontend": {
+    "definitions": 102,
+    "isolatedProbe": {
+      "diagnostic": {
+        "actual": null,
+        "code": "ResourceLimit",
+        "definition": null,
+        "expected": null,
+        "field": null,
+        "module": null,
+        "node": null,
+        "revision": null,
+        "route": [],
+        "rule": "boBuild",
+        "stage": "validation",
+        "version": 1
+      },
+      "function": "valueToken",
+      "importContracts": 1,
+      "semanticFinalHandleCursor": 52576,
+      "singleDefinitionPackageBytes": 87899,
+      "stop": "oir"
+    },
+    "maxByteDefinition": {
+      "definitionBytes": 85528,
+      "id": "valueToken",
+      "sourceDomHandlesLowerBound": 5327,
+      "tapeNodes": 13761
+    },
+    "minByteDefinition": {
+      "definitionBytes": 315,
+      "id": "run",
+      "sourceDomHandlesLowerBound": 43,
+      "tapeNodes": 49
+    },
+    "over16KiB": 34,
+    "over2048TapeNodes": 45,
+    "over8192SourceHandles": 0
+  },
+  "integer": {
+    "definitions": 2,
+    "maxByteDefinition": {
+      "definitionBytes": 5909,
+      "id": "parse",
+      "sourceDomHandlesLowerBound": 451,
+      "tapeNodes": 941
+    },
+    "minByteDefinition": {
+      "definitionBytes": 1679,
+      "id": "run",
+      "sourceDomHandlesLowerBound": 174,
+      "tapeNodes": 292
+    },
+    "over16KiB": 0,
+    "over2048TapeNodes": 0,
+    "over8192SourceHandles": 0
+  },
+  "semantic": {
+    "definitions": 227,
+    "isolatedProbe": {
+      "diagnostic": {
+        "actual": null,
+        "code": "ResourceLimit",
+        "definition": null,
+        "expected": null,
+        "field": null,
+        "module": null,
+        "node": null,
+        "revision": null,
+        "route": [],
+        "rule": "boValidate",
+        "stage": "validation",
+        "version": 1
+      },
+      "function": "tArguments",
+      "importContracts": 4,
+      "semanticFinalHandleCursor": 44443,
+      "singleDefinitionPackageBytes": 79110,
+      "stop": "oir"
+    },
+    "maxByteDefinition": {
+      "definitionBytes": 74121,
+      "id": "tArguments",
+      "sourceDomHandlesLowerBound": 4113,
+      "tapeNodes": 11691
+    },
+    "minByteDefinition": {
+      "definitionBytes": 315,
+      "id": "run",
+      "sourceDomHandlesLowerBound": 43,
+      "tapeNodes": 49
+    },
+    "over16KiB": 46,
+    "over2048TapeNodes": 68,
+    "over8192SourceHandles": 0
+  }
+}

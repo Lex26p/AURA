@@ -4,6 +4,8 @@
 
 ## Нативная сборка
 
+Stage 1 запускается отдельным ELF в Linux. Из корня репозитория выполните `evidence/bootstrap/w8.9/aura-stage1 build native/stage1/examples/arithmetic.cj1 --output /tmp/aura-stage1/program`. Запустите `/tmp/aura-stage1/program` и проверьте код возврата 67 командой `echo $?`. Для команд под именем `aura-stage1` добавьте `$PWD/evidence/bootstrap/w8.9` в PATH. [Условия сборки и результаты испытаний W8.9](evidence/bootstrap/W8.9_ACCEPTANCE.md)
+
 В Ubuntu x86-64 из корня проекта добавьте существующую команду в PATH и соберите пример.
 
 ```sh

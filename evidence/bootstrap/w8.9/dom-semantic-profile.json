@@ -1,0 +1,78 @@
+{
+  "status": "Accepted",
+  "phases": [
+    "semantic"
+  ],
+  "arenaWords": 29752512,
+  "handleLimit": 1000000,
+  "inputPlanes": 65536,
+  "poolWords": 20000000,
+  "units": [
+    {
+      "unit": 3,
+      "component": "frontend",
+      "source": "sha256:c524d76fd0ebcfd50f9faf1067435f3598dede09949e655b5cde036188b6c605",
+      "sourceBytes": 63595,
+      "workBudget": 10000000,
+      "inputFrontend": "W1 independently supplies a validated structural handoff",
+      "status": "Accepted",
+      "hashes": {
+        "sirHash": "sha256:2d7f66df9aea387274398c9e96375ea17295676a7ed9800ae56e0c6266c01563"
+      },
+      "lastArenaAtEachStage": {
+        "semantic": {
+          "handles": 36528,
+          "poolWords": 239737,
+          "remainingTicks": 9998861,
+          "fault": 0
+        }
+      },
+      "peakKiB": 152100,
+      "seconds": 2.4356
+    },
+    {
+      "unit": 92,
+      "component": "backend",
+      "source": "sha256:0ab0a955b92cba551b6321e839ce27ebe529c531b1e4d722a5cd716375bfac19",
+      "sourceBytes": 203222,
+      "workBudget": 10000000,
+      "inputFrontend": "W1 independently supplies a validated structural handoff",
+      "status": "Accepted",
+      "hashes": {
+        "sirHash": "sha256:f6c3fbe1a0ad1ca422f16a09d4854efafd4ccd2b1ebe5bc865874e009de6593f"
+      },
+      "lastArenaAtEachStage": {
+        "semantic": {
+          "handles": 280283,
+          "poolWords": 3201648,
+          "remainingTicks": 9983224,
+          "fault": 0
+        }
+      },
+      "peakKiB": 179392,
+      "seconds": 18.514
+    },
+    {
+      "unit": 97,
+      "component": "integer",
+      "source": "sha256:39504a08676969729c37e61402690cdf53245c4cd004c2e1205ccccc8043dc1c",
+      "sourceBytes": 9394,
+      "workBudget": 10000000,
+      "inputFrontend": "W1 independently supplies a validated structural handoff",
+      "status": "Accepted",
+      "hashes": {
+        "sirHash": "sha256:f9360b27a078661165df1b904db08a1e77d4590c06d6d14676ae4288bee2d7a8"
+      },
+      "lastArenaAtEachStage": {
+        "semantic": {
+          "handles": 4845,
+          "poolWords": 27310,
+          "remainingTicks": 9999905,
+          "fault": 0
+        }
+      },
+      "peakKiB": 150176,
+      "seconds": 0.5128
+    }
+  ]
+}
