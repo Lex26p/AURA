@@ -1,0 +1,1 @@
+{"abi":"linux-x86-64","id":"syscalls-linux-x64","operations":["open","close","read","write","seek","tmp","getpid","getppid","mmap","munmap","exit"],"outcomes":["Ok","LinuxError","PlatformError"],"projections":["sys.ok","sys.errno","sys.status","sys.value"],"version":1}

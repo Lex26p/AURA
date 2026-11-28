@@ -9,15 +9,17 @@ import tempfile
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-DEFAULT = ROOT/"build/core1/r6/compiler/core1c"
+DEFAULT = ROOT/"build/core1/r7/compiler/core1c"
 R2_BUILD = "sha256:358469243a43d2abf8dcbaee817ac8362ad3b9cf30c28fd9519c9bb1abaea65d"
 R3_BUILD = "sha256:649201e9d82d5fc47da45e2a39e2b96a52689ed3de8a5a4ebf80d707d7a6dc4e"
 R4_BUILD = "sha256:b84a5b9ab788724d2a827060115292d7f4cc8931de15c52d11061bab5108c48a"
 sys.path.insert(0,str(ROOT/"tools"))
-from core1_profile import MAX_DOCUMENT_BYTES, ProfileError, generics_budget, read_project, uses_allocation, uses_generics, uses_slices, uses_tasks
+from core1_profile import MAX_DOCUMENT_BYTES, ProfileError, generics_budget, read_project, uses_allocation, uses_generics, uses_slices, uses_tasks, uses_system
 from frontend import Diagnostic, admit
 from publication import canonical, destination, digest, file_hash, publish
 import wire
+
+SYSTEM_CAPABILITIES = {"unsafe","raw-pointers","abi-c","syscalls-linux-x64","mmio","dma","interrupts","linker-layout"}
 
 
 def pinned_compiler(path, model):
@@ -39,13 +41,17 @@ def pinned_compiler(path, model):
             correct_inputs = manifest["buildID"] == R4_BUILD
         elif version == "R5/1":
             correct_inputs = manifest["buildID"] == bootstrap.R5_BUILD
+        elif version == "R6/1":
+            correct_inputs = manifest["buildID"] == bootstrap.R6_BUILD
         else:
-            correct_inputs = (version == "R6/1" and manifest["producer"]["buildID"]==bootstrap.R5_BUILD and
-                              manifest["producer"]["hostArchive"]==bootstrap.R5_HOST_SHA and
-                              manifest["capabilities"] == {"closed-sums":1,"generics":1,"slices":1,"allocation":1,"tasks":1,"async":1,"channels":1} and
+            expected_producer = {"compilerVersion":"R6/1","buildID":bootstrap.R6_BUILD,
+                                 "artifactHash":bootstrap.R6_IMAGE,"hostArchive":bootstrap.R6_HOST_SHA,
+                                 "releasePackage":bootstrap.R6_PACKAGE_SHA}
+            correct_inputs = (version == "R7/1" and manifest["producer"]==expected_producer and
+                              manifest["capabilities"]==json.loads((ROOT/"manifests/core1-profile.json").read_bytes())["capabilities"] and
                               manifest["inputs"] == {p.name:file_hash(p) for p in bootstrap.sources()})
         ok = (manifest["format"]=="AURA.Core1.CompilerBuild/1"
-              and correct_inputs and manifest["implementationProfile"]==("Core0 RC1 + Core1/1" if version=="R6/1" else "Core0 RC1")
+              and correct_inputs and manifest["implementationProfile"]==("Core0 RC1 + Core1/1" if version in ("R6/1","R7/1") else "Core0 RC1")
               and manifest["targetLanguageProfile"]=="Core1/1"
               and manifest["artifactHash"]==file_hash(image)
               and manifest["buildID"]==digest(b"aura:core1-compiler:build:1\0"+canonical(without_id))
@@ -71,10 +77,11 @@ def build_compiler(path):
         for unit,_,_ in bootstrap.UNITS:
             receipts[unit+".manifest.json"] = work/unit/"compiler-unit.manifest.json"
             receipts[unit+".validation.json"] = work/unit/"core0-driver.json"
-        receipts["tasks.manifest.json"] = work/"tasks/policy.manifest.json"
-        receipts["tasks.validation.json"] = work/"tasks/r5-driver.json"
-        receipts["tasks.backend.json"] = work/"tasks/object-image.manifest.json"
-        receipts["tasks.sir"] = work/"tasks/policy.build/module.sir"
+        for unit in ("tasks","system"):
+            receipts[unit+".manifest.json"] = work/unit/"policy.manifest.json"
+            receipts[unit+".validation.json"] = work/unit/"r6-driver.json"
+            receipts[unit+".backend.json"] = work/unit/"object-image.manifest.json"
+            receipts[unit+".sir"] = work/unit/"policy.build/module.sir"
         return publish(target,image,manifest,receipts)
 
 
@@ -93,7 +100,7 @@ def run_backend(source,image,report,store=None):
     return result
 
 
-def build_program(model,output,compiler,work):
+def build_program(model,output,compiler,work,provider_path=None,script_path=None):
     import bootstrap
     import carrier
     from native.driver.toolchain import build_id, validation_id
@@ -101,7 +108,13 @@ def build_program(model,output,compiler,work):
     memory = uses_slices(model)
     allocation = uses_allocation(model)
     tasks = uses_tasks(model)
-    if tasks:
+    system = uses_system(model)
+    if (provider_path or script_path) and not system:
+        raise Diagnostic("MissingCapability","system link inputs require an explicit system profile","profile",None)
+    if system:
+        import system_semantic
+        system_semantic.inspect(model)
+    elif tasks:
         import task_semantic
         task_semantic.inspect(model)
     elif allocation:
@@ -119,21 +132,28 @@ def build_program(model,output,compiler,work):
         build_compiler(DEFAULT)
     image,producer = pinned_compiler(Path(compiler or DEFAULT), model)
     project = model["project"]
-    if memory:
+    if memory or system:
         import slice_semantic
         import slice_carrier
         if allocation:
             import allocation_semantic
             import allocation_carrier
             import allocation_link
-            if tasks:
-                import task_carrier
-                import task_link
-                plan = task_semantic.analyze(model,image,generics_budget())
-                carrier_source = task_carrier.encode(model,plan)
-            else:
-                plan = allocation_semantic.analyze(model,image,generics_budget())
-                carrier_source = allocation_carrier.encode(model,plan)
+        if tasks:
+            import task_semantic
+            import task_carrier
+            import task_link
+        if system:
+            import system_carrier
+            import system_link
+            plan = system_semantic.analyze(model,image,generics_budget())
+            carrier_source = system_carrier.encode(model,plan)
+        elif tasks:
+            plan = task_semantic.analyze(model,image,generics_budget())
+            carrier_source = task_carrier.encode(model,plan)
+        elif allocation:
+            plan = allocation_semantic.analyze(model,image,generics_budget())
+            carrier_source = allocation_carrier.encode(model,plan)
         else:
             plan = slice_semantic.analyze(model,image,generics_budget())
             carrier_source = slice_carrier.encode(model,plan)
@@ -180,8 +200,11 @@ def build_program(model,output,compiler,work):
         artifacts["backend.sir" if name=="module.sir" else name] = ir/name
     if json.loads((ir/"sources.json").read_bytes()) != [json.loads(lowered.read_bytes())]:
         raise Diagnostic("BackendIdentity","carrier source capture","elf","backend")
-    if allocation:
-        if tasks:
+    if allocation or system:
+        if system:
+            program,runtime_link = system_link.link(work,ir,w5,model,plan,
+                                                    provider_path=provider_path,script_path=script_path)
+        elif tasks:
             program,runtime_link = task_link.link(work,ir,w5,model,plan)
         else:
             program,runtime_link = allocation_link.link(work,ir,w5,model)
@@ -205,6 +228,9 @@ def build_program(model,output,compiler,work):
     if tasks:
         host_sources += [HERE/name for name in task_semantic.HOST_SOURCES]
         host_sources += [HERE/"task_carrier.py",HERE/"task_link.py"]
+    if system:
+        host_sources += [HERE/name for name in system_semantic.HOST_SOURCES]
+        host_sources += [HERE/name for name in system_carrier.HOST_SOURCES]
     host_hashes = {p.name:file_hash(p) for p in host_sources}
     catalog_hashes = {name:file_hash(ROOT/"catalog"/(name+".json")) for name in project["catalogs"]}
     if extended:
@@ -242,6 +268,10 @@ def build_program(model,output,compiler,work):
     if tasks:
         manifest["concurrency"] = {"capabilities":[r for r in project["requires"] if r["id"] in ("tasks","async","channels")],
                                    "producer":producer["producer"],"runtimeLink":manifest["intermediates"]["runtime-link.json"]}
+    if system:
+        manifest["system"] = {"capabilities":[r for r in project["requires"] if r["id"] in SYSTEM_CAPABILITIES],
+                              "producer":producer["producer"],"runtimeLink":runtime_link,
+                              "backendImage":w5["artifactHash"]}
     manifest["buildID"] = digest(b"aura:core1-program:build:1\0"+canonical(manifest))
     return publish(output,program,manifest,artifacts)
 
@@ -255,6 +285,8 @@ def main():
     build.add_argument("source",type=Path)
     build.add_argument("--output",type=Path,required=True)
     build.add_argument("--compiler",type=Path)
+    build.add_argument("--ffi-provider",type=Path,help="owner-supplied SysV object provider declaration")
+    build.add_argument("--linker-script",type=Path,help="owner-supplied GNU ld layout script")
     inspect = sub.add_parser("inspect")
     inspect.add_argument("source",type=Path)
     args = parser.parse_args()
@@ -263,7 +295,10 @@ def main():
     if args.command=="inspect":
         model,profile = read_project(args.source)
         if profile=="Core1":
-            if uses_tasks(model):
+            if uses_system(model):
+                import system_semantic
+                system_semantic.inspect(model)
+            elif uses_tasks(model):
                 import task_semantic
                 task_semantic.inspect(model)
             elif uses_allocation(model):
@@ -291,6 +326,8 @@ def main():
             raise ProfileError("InvalidCJ1","cannot read input file","frontend") from exc
         model,profile = read_project(source)
         if profile=="Core0":
+            if args.ffi_provider or args.linker_script:
+                raise Diagnostic("MissingCapability","Core0 does not request system link inputs","profile",None)
             # The archived driver sees the original pinned bytes and resolves
             # dependencies in the original store. Its own manifest stays intact.
             report = work/"diagnostics.json"
@@ -301,7 +338,7 @@ def main():
             manifest = json.loads((work/"program.manifest.json").read_bytes())
             artifacts = {p.name:p for p in (work/"program.build").iterdir() if p.is_file()}
             return {**receipt,**publish(output,program,manifest,artifacts)}
-        return build_program(model,output,args.compiler,work)
+        return build_program(model,output,args.compiler,work,args.ffi_provider,args.linker_script)
 
 
 if __name__=="__main__":

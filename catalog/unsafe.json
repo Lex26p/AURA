@@ -1,0 +1,1 @@
+{"context":["block","function"],"effects":["memory","ffi","syscall","mmio","dma","interrupt","driver","link"],"id":"unsafe","version":1,"witness":"auraR7Policy.policy.decide"}

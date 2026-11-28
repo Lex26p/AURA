@@ -299,14 +299,14 @@ class TaskFunction(AllocationFunction):
         return fn
 
 
-def encode(model,plan):
+def encode(model,plan,*,function_type=TaskFunction,make_interface=interface,extra_roots=()):
     project=model["project"]["id"]
     funcs={f["id"]:f for f in plan["functions"]}
     # Both resource dialects use R5's physical parameter/region ABI for
     # synchronous calls. Worker entry points are reached only via SPAWN.
-    signatures={key:{**fn,"dialect":"allocation"} if fn.get("dialect")=="task" else fn
+    signatures={key:{**fn,"dialect":"allocation"} if fn.get("dialect") in ("task","system") else fn
                 for key,fn in funcs.items()}
-    for root in {plan["entry"],*callback_ids(plan)}:
+    for root in {plan["entry"],*callback_ids(plan),*extra_roots}:
         metadata_budget(funcs,root)
     capacities={"U8":1,"U32":1}
     for fn in funcs.values():
@@ -315,7 +315,7 @@ def encode(model,plan):
                 typ=op["element"]
                 capacities[typ]=max(capacities[typ],len(op["values"]))
     bridge=bridge_module(model)
-    modules={bridge:interface(bridge,capacities)}
+    modules={bridge:make_interface(bridge,capacities)}
     imports={}
     for qid,fn in sorted(funcs.items()):
         module,name=qid.split(".")
@@ -324,11 +324,11 @@ def encode(model,plan):
             definition=Function(fn).emit()
             calls={op["resolvedCallee"] for op in operations(fn) if op.get("lower")=="call"}
         else:
-            emitter=TaskFunction(fn,signatures,capacities,bridge,callback_ids(plan))
+            emitter=function_type(fn,signatures,capacities,bridge,callback_ids(plan))
             definition=emitter.emit()
             calls=emitter.imports
         imports.setdefault(module,set()).update(f for f in calls if f.split(".")[0]!=module)
-        if fn["public"] or "task" in fn:
+        if fn["public"] or "task" in fn or qid in extra_roots:
             target["exports"].append({"id":"s."+name,"view":"api","target":name})
         else:
             definition["visibility"]="private"

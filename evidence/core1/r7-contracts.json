@@ -1,0 +1,1454 @@
+{
+  "baselineCommit": "f08c122013d101bda9a2e76877bb70ad1f087636",
+  "buildID": "sha256:12603c539dec5d2be15faf0baf1f746af2c1deab7e913a36b6da4e7a401c4e60",
+  "cases": [
+    {
+      "buildID": "sha256:1b7511e7a0913d597979ebc8ffa088e83debcc22346bee5a052c357652e88364",
+      "createdFiles": {},
+      "elf": "sha256:b8b8001f862a08b702724d4f253527b783b67736bc8ee307e4d026167b313db4",
+      "exit": 2,
+      "expected": 2,
+      "id": "rawPointer",
+      "linkReceipt": "sha256:14fafcfc8cfa21363dd0a95d7485f15c625971d3def5d4e8003b3f0b30a8d36d",
+      "linkedBytes": 1771,
+      "pass": true,
+      "published": true,
+      "source": "examples/system/rawPointer.cj1",
+      "sourceHash": "sha256:646dc031f114ea53a72bf5018bd09391b5f33930456230abbfc1d5c4b28430d1",
+      "stderrHex": "",
+      "stdoutHex": ""
+    },
+    {
+      "buildID": "sha256:85ec408a73699eeac22c5a8690c9148b9821af647e927b9423eb6288435af2d1",
+      "createdFiles": {},
+      "elf": "sha256:63df1d6f12a7a41e555971a16c04271202ffd0b61aec40ead790f6a01aeae606",
+      "exit": 3,
+      "expected": 3,
+      "id": "foreignABI",
+      "linkReceipt": "sha256:8fd67f111c97e49f232c83b98910de3526f981188e58d62817962806621e63a7",
+      "linkedBytes": 1986,
+      "pass": true,
+      "published": true,
+      "source": "examples/system/foreignABI.cj1",
+      "sourceHash": "sha256:c6a0e5bc6db7828f76843a0b64f2857aa1be6e0b78df9be96f3e2e45c26f7b9b",
+      "stderrHex": "",
+      "stdoutHex": ""
+    },
+    {
+      "buildID": "sha256:72034288dbd31abd6bcc193af6d50ef9bd486e326f75645c24aca5b632336066",
+      "createdFiles": {
+        "r7.dat": "41"
+      },
+      "elf": "sha256:a251f7e56a3d12fc1b280c754535ad0e197a68b6e9839fd73302950b0c512c7f",
+      "exit": 6,
+      "expected": 6,
+      "id": "linuxFile",
+      "linkReceipt": "sha256:47140bc7feb89e30430de3f4b8877a75ee476408979ea7811832b5d2c0fe53bf",
+      "linkedBytes": 4886,
+      "pass": true,
+      "published": true,
+      "source": "examples/system/linuxFile.cj1",
+      "sourceHash": "sha256:a21894c4ce9d02e472e5a65d0d57debfcbbc756b898123211b01c2d96183f56d",
+      "stderrHex": "",
+      "stdoutHex": ""
+    },
+    {
+      "buildID": "sha256:c4cbac9c14498d65872955ae96b1de2e91640bacf31c16ca7ec6f77c614f0e49",
+      "createdFiles": {},
+      "elf": "sha256:83fc29d8e9c4d60e4b775760058561df25226baf965f20ae6ce612ab753a9933",
+      "exit": 3,
+      "expected": 3,
+      "id": "deviceMMIO",
+      "linkReceipt": "sha256:125394dab005b01411fc5053012909cc33d889ca08e4f046b5c63708d5efb830",
+      "linkedBytes": 2008,
+      "pass": true,
+      "published": true,
+      "source": "examples/system/deviceMMIO.cj1",
+      "sourceHash": "sha256:bf4bb3973513be208cd55a552128a93d287d4a87822b0dc041e532c05a6b83a4",
+      "stderrHex": "",
+      "stdoutHex": ""
+    },
+    {
+      "buildID": "sha256:5e4cdccfa1beb6f45b1d13e5e4da7410020f7f2b168e8adf79ca3a45d4dc4db6",
+      "createdFiles": {},
+      "elf": "sha256:4499b71bd13341f9baafe089f43f1547b7345eea11fb2e0a7769bd60c1a4eec2",
+      "exit": 1,
+      "expected": 1,
+      "id": "dmaLease",
+      "linkReceipt": "sha256:365bf038cc83f83328775ecda6908e65934a676e3bc69eafa08ff8e52fce46d5",
+      "linkedBytes": 1475,
+      "pass": true,
+      "published": true,
+      "source": "examples/system/dmaLease.cj1",
+      "sourceHash": "sha256:60f3db268797c6be4ed0f72c0892d0af6360c0903b05690cfaeaa3f5e6b2813c",
+      "stderrHex": "",
+      "stdoutHex": ""
+    },
+    {
+      "buildID": "sha256:4f649e82f78b16ae91c3f23c4670a47491b2ef35c1072528924bc9358f4e106e",
+      "createdFiles": {},
+      "elf": "sha256:d8cf9ec2ea57c22d3001e9b89ff94d506a9ad0a914e59ced5abdaced62084bf9",
+      "exit": 1,
+      "expected": 1,
+      "id": "interruptEvent",
+      "linkReceipt": "sha256:be921e1330a750b82c9fec9464eb3c2ea75163199be8ae557f88bb2895f1b3ab",
+      "linkedBytes": 1316,
+      "pass": true,
+      "published": true,
+      "source": "examples/system/interruptEvent.cj1",
+      "sourceHash": "sha256:12515f68e7ee68e56dcafd2b43eb41e5716243deefbf23b034f051727b68947c",
+      "stderrHex": "",
+      "stdoutHex": ""
+    },
+    {
+      "buildID": "sha256:7cd7794d90f92eafea64a6a7e7ea1435958a8a08f78ea9b91cdeb1efdc1ebfd9",
+      "createdFiles": {},
+      "elf": "sha256:ef8d59bedc3802c5d9fac31e07a0cdba2429146f7767ecd18c6815546953f3ff",
+      "exit": 37,
+      "expected": 37,
+      "id": "sectionEntry",
+      "linkReceipt": "sha256:2af650346159732a073d3a8f1cf8ae0c316aea21eef552271ae396d99ab65947",
+      "linkedBytes": 40,
+      "pass": true,
+      "published": true,
+      "source": "examples/system/sectionEntry.cj1",
+      "sourceHash": "sha256:7bb30fa82bb73c8a4f79952ba1291d95d174a47d6c0d0a893ad8558d0ff8665d",
+      "stderrHex": "",
+      "stdoutHex": ""
+    },
+    {
+      "buildID": "sha256:3702eb9c76752da609aeef63ae0733d8db23ded4c44dbb8152c48eede2592354",
+      "createdFiles": {},
+      "elf": "sha256:a128439ba0de5853aa274b6da94fa3ca73ca928b054f6d79cd8affb296efe936",
+      "exit": 3,
+      "expected": 3,
+      "id": "integrated",
+      "linkReceipt": "sha256:a56e26eee6f0d2b39c80992590edd3b5a3df634a125520d5854f6b0a61a117eb",
+      "linkedBytes": 1527,
+      "pass": true,
+      "published": true,
+      "source": "examples/system/integrated.cj1",
+      "sourceHash": "sha256:db95ae248519803921359a5b5e65d07db9a9d45941f9086de589ff13d69d4647",
+      "stderrHex": "",
+      "stdoutHex": ""
+    },
+    {
+      "buildID": "sha256:f14563b5aeab76245d9d75eae58b5cac2e20effb6db5483935631fbda04ff77a",
+      "createdFiles": {},
+      "elf": "sha256:34136d71a35cc10174c375230daf2e159b686992812cf277089cbe18f121af59",
+      "exit": 1,
+      "expected": 1,
+      "id": "scopedExternal",
+      "linkReceipt": "sha256:d6402b447f2007c4d75f534fcf0b50d234cc816914e5247f104ff3464ed89701",
+      "linkedBytes": 1248,
+      "pass": true,
+      "published": true,
+      "source": "fixtures/core1/r7/scopedExternal.cj1",
+      "sourceHash": "sha256:13cb83901937ada168d739046adb92f5701b021c02f364f97c45bdbf546da0d1",
+      "stderrHex": "",
+      "stdoutHex": ""
+    },
+    {
+      "buildID": "sha256:537e7a9831263c1a39b04d4d3a9b96e94967694b39512eac4379da7ff85aea9c",
+      "createdFiles": {},
+      "elf": "sha256:a02d99bb8fa474b0724e75318c132327dde2afb95e749990e42ad52a88ca4145",
+      "exit": 15,
+      "expected": 15,
+      "id": "mixedTasks",
+      "linkReceipt": "sha256:d594c3615320c79f27386169dc197df8b68a2be0bff6cd1b982649f647d0c903",
+      "linkedBytes": 4274,
+      "pass": true,
+      "published": true,
+      "source": "fixtures/core1/r7/mixedTasks.cj1",
+      "sourceHash": "sha256:86b4c5f87af40dbed42dbc36020828fdcbd0883770d2e7098b0c89edfa503d94",
+      "stderrHex": "",
+      "stdoutHex": ""
+    },
+    {
+      "buildID": "sha256:9053f0bff59dd264b59f90a953e791dec4e877eb7f244dcc256886dce95cd4f0",
+      "createdFiles": {},
+      "elf": "sha256:256e36be544c42a581ec5ac5d8d512a17260f362d6f9bb84729008e2f7162681",
+      "exit": 8,
+      "expected": 8,
+      "id": "machineLayout",
+      "linkReceipt": "sha256:5154fb67f8f78cd0f122dbd6c13b3f987a1bfb2ea8ce1aa263a76ad7a18475ec",
+      "linkedBytes": 2025,
+      "pass": true,
+      "published": true,
+      "source": "fixtures/core1/r7/machineLayout.cj1",
+      "sourceHash": "sha256:3744de1e08e1f14d39c5c8c89aada4f8770a6efc07249a0d9ed9c48707de6df2",
+      "stderrHex": "",
+      "stdoutHex": ""
+    },
+    {
+      "buildID": "sha256:5c1b2cfa81fc0a069b13a16aca8faad42badc3e2e98944a0f398352e0c605e77",
+      "createdFiles": {},
+      "elf": "sha256:6b0b1a34fd91d45e99c4291e8ebf69095470c344c8636261014acfc325276354",
+      "exit": 1,
+      "expected": 1,
+      "id": "foreignSpan",
+      "linkReceipt": "sha256:cecf14966dee87b27a25968028e2a01e1f7f79434d2f3455de0bc1e6870cbd05",
+      "linkedBytes": 1284,
+      "pass": true,
+      "published": true,
+      "source": "fixtures/core1/r7/foreignSpan.cj1",
+      "sourceHash": "sha256:1d65c6e4a7c7ead9320b58635f84689da3dd942b8c0897429721ac901f07931f",
+      "stderrHex": "",
+      "stdoutHex": ""
+    },
+    {
+      "diagnostics": [
+        {
+          "code": "NullDereference",
+          "detail": {
+            "definition": "app.run",
+            "operation": "old",
+            "path": [
+              "entry"
+            ],
+            "reason": "null has no storage",
+            "resource": "p"
+          },
+          "stage": "system"
+        }
+      ],
+      "id": "01-null",
+      "lastAccepted": "frontend",
+      "pass": true,
+      "products": [],
+      "published": false,
+      "sourceHash": "sha256:fec6a9fe488680ce248881aa958ca7e954d4d1c8abcddd9fc4199a1b3eb106de",
+      "stage": "system",
+      "status": "Rejected"
+    },
+    {
+      "diagnostics": [
+        {
+          "code": "PointerTypeMismatch",
+          "detail": {
+            "definition": "app.run",
+            "operation": "old",
+            "path": [
+              "entry"
+            ],
+            "reason": "pointer element disagrees with access width",
+            "resource": "p"
+          },
+          "stage": "system"
+        }
+      ],
+      "id": "02-target-type",
+      "lastAccepted": "frontend",
+      "pass": true,
+      "products": [],
+      "published": false,
+      "sourceHash": "sha256:33ba18d5c4561253856bd445f93550c7fe0ff1154dae00766426c730dfcefe0d",
+      "stage": "system",
+      "status": "Rejected"
+    },
+    {
+      "diagnostics": [
+        {
+          "code": "PointerAlignment",
+          "detail": {
+            "definition": "app.run",
+            "operation": "p",
+            "path": [
+              "entry"
+            ],
+            "reason": "offset violates the required alignment",
+            "resource": "record"
+          },
+          "stage": "system"
+        }
+      ],
+      "id": "03-alignment",
+      "lastAccepted": "frontend",
+      "pass": true,
+      "products": [],
+      "published": false,
+      "sourceHash": "sha256:60494f12f11da593d71fc182f1251e0f4e28250af1720d5a4a664f29ef073acb",
+      "stage": "system",
+      "status": "Rejected"
+    },
+    {
+      "diagnostics": [
+        {
+          "code": "PointerProvenance",
+          "detail": {
+            "definition": "app.run",
+            "operation": "again",
+            "path": [
+              "entry"
+            ],
+            "reason": "address token belongs to a different resource identity",
+            "resource": "other"
+          },
+          "stage": "system"
+        }
+      ],
+      "id": "04-provenance",
+      "lastAccepted": "frontend",
+      "pass": true,
+      "products": [],
+      "published": false,
+      "sourceHash": "sha256:3a3069e7e50ee1477ea0328b5a2166aef24a55d736eb4d454d0da37a6c380c48",
+      "stage": "system",
+      "status": "Rejected"
+    },
+    {
+      "diagnostics": [
+        {
+          "code": "StalePointer",
+          "detail": {
+            "definition": "app.run",
+            "operation": "old",
+            "origin": "record",
+            "path": [
+              "entry"
+            ],
+            "reason": "origin was released or moved",
+            "resource": "p"
+          },
+          "stage": "system"
+        }
+      ],
+      "id": "05-expired",
+      "lastAccepted": "frontend",
+      "pass": true,
+      "products": [],
+      "published": false,
+      "sourceHash": "sha256:02e8550d1ba61793626f2a507796606fad8bea9216f52ec1d37c5402733e566a",
+      "stage": "system",
+      "status": "Rejected"
+    },
+    {
+      "diagnostics": [
+        {
+          "code": "AddressSpaceMismatch",
+          "detail": {
+            "definition": "app.run",
+            "operation": "phys",
+            "path": [
+              "entry"
+            ],
+            "reason": "no authority bridges these address spaces",
+            "resource": "coordinate"
+          },
+          "stage": "system"
+        }
+      ],
+      "id": "06-space",
+      "lastAccepted": "frontend",
+      "pass": true,
+      "products": [],
+      "published": false,
+      "sourceHash": "sha256:f63ffb335f8d28752ecaf7012476e0f7cc76abc58b738c6fcca317399b421e85",
+      "stage": "system",
+      "status": "Rejected"
+    },
+    {
+      "diagnostics": [
+        {
+          "code": "AbiSignatureMismatch",
+          "detail": {
+            "reason": "only an explicitly contracted SysV scalar result and up to five arguments are supported",
+            "resource": "aura_ext_mix"
+          },
+          "stage": "system"
+        }
+      ],
+      "id": "07-abi",
+      "lastAccepted": "frontend",
+      "pass": true,
+      "products": [],
+      "published": false,
+      "sourceHash": "sha256:ed0a6887d8b091b6857589516084eb4b4ba6ae050a73f34075eaab23f4dc47e0",
+      "stage": "system",
+      "status": "Rejected"
+    },
+    {
+      "diagnostics": [
+        {
+          "code": "LayoutMismatch",
+          "detail": {
+            "field": "right",
+            "minimumOffset": 4,
+            "reason": "field is repeated, overlaps an earlier member or violates natural alignment",
+            "resource": "Pair"
+          },
+          "stage": "system"
+        }
+      ],
+      "id": "08-layout",
+      "lastAccepted": "frontend",
+      "pass": true,
+      "products": [],
+      "published": false,
+      "sourceHash": "sha256:f8511dbf3ded2ff320332d914d5ace03a1f84cf79cf81fa3426e38c76b2b093d",
+      "stage": "system",
+      "status": "Rejected"
+    },
+    {
+      "diagnostics": [
+        {
+          "code": "UnknownSyscall",
+          "detail": {
+            "definition": "app.run",
+            "operation": "created",
+            "path": [
+              "entry"
+            ],
+            "reason": "unavailable Linux x86-64 operation",
+            "resource": "unknown"
+          },
+          "stage": "system"
+        }
+      ],
+      "id": "09-syscall",
+      "lastAccepted": "frontend",
+      "pass": true,
+      "products": [],
+      "published": false,
+      "sourceHash": "sha256:1160497cabad3a407212cf7e80e5cfd16d563a6319bc98ea5fab28b6d6672107",
+      "stage": "system",
+      "status": "Rejected"
+    },
+    {
+      "diagnostics": [
+        {
+          "code": "MmioWidthMismatch",
+          "detail": {
+            "definition": "app.run",
+            "operation": "first",
+            "path": [
+              "entry"
+            ],
+            "reason": "access width disagrees with the device contract",
+            "resource": "bank"
+          },
+          "stage": "system"
+        }
+      ],
+      "id": "10-mmio-width",
+      "lastAccepted": "frontend",
+      "pass": true,
+      "products": [],
+      "published": false,
+      "sourceHash": "sha256:348aacd95f2c0e8d6f686dcf454fbf61e01b1e73406d844a6a047675f31d1f58",
+      "stage": "system",
+      "status": "Rejected"
+    },
+    {
+      "diagnostics": [
+        {
+          "code": "MmioAlignment",
+          "detail": {
+            "definition": "app.run",
+            "operation": "first",
+            "path": [
+              "entry"
+            ],
+            "reason": "register/buffer offset violates access alignment",
+            "resource": "bank"
+          },
+          "stage": "system"
+        }
+      ],
+      "id": "11-mmio-alignment",
+      "lastAccepted": "frontend",
+      "pass": true,
+      "products": [],
+      "published": false,
+      "sourceHash": "sha256:002c89535ef1cb95e244653f81dcf22f8d1e370bceeca6bfa0792f4b6fa19769",
+      "stage": "system",
+      "status": "Rejected"
+    },
+    {
+      "diagnostics": [
+        {
+          "code": "DmaOwnedByDevice",
+          "detail": {
+            "definition": "app.run",
+            "operation": "early",
+            "path": [
+              "entry"
+            ],
+            "reason": "CPU access and release require acknowledged device completion",
+            "resource": "b"
+          },
+          "stage": "system"
+        }
+      ],
+      "id": "12-dma-cpu",
+      "lastAccepted": "frontend",
+      "pass": true,
+      "products": [],
+      "published": false,
+      "sourceHash": "sha256:f18101a6d701c3a50661c09e1276443786f0510cb8f9924ead17138b54a22293",
+      "stage": "system",
+      "status": "Rejected"
+    },
+    {
+      "diagnostics": [
+        {
+          "code": "DmaOwnedByDevice",
+          "detail": {
+            "definition": "app.run",
+            "operation": "early",
+            "path": [
+              "entry"
+            ],
+            "reason": "CPU access and release require acknowledged device completion",
+            "resource": "b"
+          },
+          "stage": "system"
+        }
+      ],
+      "id": "13-dma-free",
+      "lastAccepted": "frontend",
+      "pass": true,
+      "products": [],
+      "published": false,
+      "sourceHash": "sha256:b3b9969e55669fc04dc8a78f1f21ec715ee595e47dd1255dd293b6711d6c1cb7",
+      "stage": "system",
+      "status": "Rejected"
+    },
+    {
+      "diagnostics": [
+        {
+          "code": "InterruptAbiMismatch",
+          "detail": {
+            "reason": "event handlers require the masked, bounded U32 -> U32 host ABI",
+            "resource": "app.handle"
+          },
+          "stage": "system"
+        }
+      ],
+      "id": "14-irq-abi",
+      "lastAccepted": "frontend",
+      "pass": true,
+      "products": [],
+      "published": false,
+      "sourceHash": "sha256:64b983b00b90d44f396c5757305be5a876385d3467044158e0b3ba02ad934cee",
+      "stage": "system",
+      "status": "Rejected"
+    },
+    {
+      "diagnostics": [
+        {
+          "code": "InterruptEffectViolation",
+          "detail": {
+            "definition": "app.handle",
+            "operation": "slow",
+            "path": [
+              "entry"
+            ],
+            "reason": "test interrupt handlers accept only bounded scalar operations",
+            "resource": "app.handle"
+          },
+          "stage": "system"
+        }
+      ],
+      "id": "15-irq-blocking",
+      "lastAccepted": "frontend",
+      "pass": true,
+      "products": [],
+      "published": false,
+      "sourceHash": "sha256:b5c50508c31854454feecccbd0266e42b09d214edfd29661869e827b7d958d51",
+      "stage": "system",
+      "status": "Rejected"
+    },
+    {
+      "diagnostics": [
+        {
+          "code": "UnresolvedSymbol",
+          "detail": {
+            "reason": "no owner-selected provider defines this symbol",
+            "resource": "aura_missing"
+          },
+          "stage": "link"
+        }
+      ],
+      "id": "16-unresolved",
+      "lastAccepted": "backend",
+      "pass": true,
+      "products": [],
+      "published": false,
+      "sourceHash": "sha256:6157aa79a1c0593baa8bc6de3b43346f4fff62a89c7aa1bd11ad2e01e9b0ad6d",
+      "stage": "link",
+      "status": "Rejected"
+    },
+    {
+      "diagnostics": [
+        {
+          "code": "IncompatibleRelocation",
+          "detail": {
+            "reason": "system objects require checked PC-relative relocations",
+            "resource": "absolute32"
+          },
+          "stage": "system"
+        }
+      ],
+      "id": "17-relocation",
+      "lastAccepted": "frontend",
+      "pass": true,
+      "products": [],
+      "published": false,
+      "sourceHash": "sha256:908bc52a89e04494afc0877c223fa61315ed19c65979d591442040b85840d956",
+      "stage": "system",
+      "status": "Rejected"
+    },
+    {
+      "diagnostics": [
+        {
+          "code": "MissingCapability",
+          "detail": {
+            "capability": "raw-pointers",
+            "definition": "app.run",
+            "operation": "record",
+            "path": [
+              "entry"
+            ],
+            "reason": "missing required system capability"
+          },
+          "stage": "system"
+        }
+      ],
+      "id": "18-capability",
+      "lastAccepted": "frontend",
+      "pass": true,
+      "products": [],
+      "published": false,
+      "sourceHash": "sha256:d15b6cfeae14323dbfd469fe7c21b49d2505344b0a9000c7814b4bcaf2c95ee1",
+      "stage": "system",
+      "status": "Rejected"
+    },
+    {
+      "diagnostics": [
+        {
+          "code": "UnsafeContextRequired",
+          "detail": {
+            "definition": "app.run",
+            "effect": "memory",
+            "operation": "record",
+            "path": [
+              "entry"
+            ],
+            "reason": "operation requires a matching explicit unsafe effect"
+          },
+          "stage": "system"
+        }
+      ],
+      "id": "unmarked-load",
+      "lastAccepted": "frontend",
+      "pass": true,
+      "products": [],
+      "published": false,
+      "sourceHash": "sha256:ac50414f03c85d98036c2c93141005c163f2c5710bfa0d4fb717915cfc1e92e8",
+      "stage": "system",
+      "status": "Rejected"
+    },
+    {
+      "diagnostics": [
+        {
+          "code": "PointerBounds",
+          "detail": {
+            "definition": "app.run",
+            "operation": "next",
+            "path": [
+              "entry"
+            ],
+            "reason": "address falls outside the originating span",
+            "resource": "p"
+          },
+          "stage": "system"
+        }
+      ],
+      "id": "pointer-bound",
+      "lastAccepted": "frontend",
+      "pass": true,
+      "products": [],
+      "published": false,
+      "sourceHash": "sha256:ea47cc3bb436b8039e52b9156b42abc10ce969914bd6ce4efcf22282f825fbb5",
+      "stage": "system",
+      "status": "Rejected"
+    },
+    {
+      "diagnostics": [
+        {
+          "code": "PointerPermission",
+          "detail": {
+            "definition": "app.run",
+            "operation": "put",
+            "path": [
+              "entry"
+            ],
+            "reason": "write requires an exclusive mutable pointer contract",
+            "resource": "next"
+          },
+          "stage": "system"
+        }
+      ],
+      "id": "read-only-store",
+      "lastAccepted": "frontend",
+      "pass": true,
+      "products": [],
+      "published": false,
+      "sourceHash": "sha256:98d7a24c65e78bf5d6308564626dfd14cc7c44fc4fd098c41c5173ff8ede218e",
+      "stage": "system",
+      "status": "Rejected"
+    }
+  ],
+  "compiler": "sha256:9ddb83c88f23c6ddb00464d652ed22bf5a17286d80d43d889fb1a3b21a44417d",
+  "edges": {
+    "cases": [
+      {
+        "diagnostics": [
+          {
+            "code": "UnsafeCallbackContract",
+            "detail": {
+              "reason": "the scheduler and interrupt dispatcher cannot acknowledge a caller's unsafe contract",
+              "resource": "app.later"
+            },
+            "stage": "system"
+          }
+        ],
+        "exit": 1,
+        "expected": "UnsafeCallbackContract",
+        "id": "unsafe-task-async",
+        "lastAccepted": "frontend",
+        "pass": true,
+        "products": [],
+        "published": false,
+        "sourceHash": "sha256:df89f5f5e47e90d24a8ae2b32ad07557bdfd0eecbbe73b9d95cbe294fbeebd2f",
+        "stage": "system",
+        "status": "Rejected",
+        "stderr": ""
+      },
+      {
+        "diagnostics": [
+          {
+            "code": "UnsafeCallbackContract",
+            "detail": {
+              "reason": "the scheduler and interrupt dispatcher cannot acknowledge a caller's unsafe contract",
+              "resource": "app.twice"
+            },
+            "stage": "system"
+          }
+        ],
+        "exit": 1,
+        "expected": "UnsafeCallbackContract",
+        "id": "unsafe-task-sync",
+        "lastAccepted": "frontend",
+        "pass": true,
+        "products": [],
+        "published": false,
+        "sourceHash": "sha256:4728f7ea51d34c5dc5fc2af7e1025b507b35062d8b40c613a00e825884cb108f",
+        "stage": "system",
+        "status": "Rejected",
+        "stderr": ""
+      },
+      {
+        "diagnostics": [
+          {
+            "code": "UnsafeCallbackContract",
+            "detail": {
+              "reason": "the scheduler and interrupt dispatcher cannot acknowledge a caller's unsafe contract",
+              "resource": "app.handle"
+            },
+            "stage": "system"
+          }
+        ],
+        "exit": 1,
+        "expected": "UnsafeCallbackContract",
+        "id": "unsafe-interrupt",
+        "lastAccepted": "frontend",
+        "pass": true,
+        "products": [],
+        "published": false,
+        "sourceHash": "sha256:c8812c99bb7f3f1690aeea3551fc5c498512e550c68ac5dae021a303b26ba3be",
+        "stage": "system",
+        "status": "Rejected",
+        "stderr": ""
+      },
+      {
+        "diagnostics": [
+          {
+            "code": "SystemWorkerConflict",
+            "detail": {
+              "reason": "process-root resources lack a worker transfer witness",
+              "resource": "app.twice"
+            },
+            "stage": "system"
+          }
+        ],
+        "exit": 1,
+        "expected": "SystemWorkerConflict",
+        "id": "transitive-unsafe-worker",
+        "lastAccepted": "frontend",
+        "pass": true,
+        "products": [],
+        "published": false,
+        "sourceHash": "sha256:358ca9ec299b5e084dccdd88ebc93b03b3245bc1d6a22dbd0561ebae5ab3d4cc",
+        "stage": "system",
+        "status": "Rejected",
+        "stderr": ""
+      },
+      {
+        "diagnostics": [
+          {
+            "code": "UnsafeCallRequiresBlock",
+            "detail": {
+              "definition": "app.run",
+              "operation": "answer",
+              "path": [
+                "entry"
+              ],
+              "reason": "unsafe calls require explicit acknowledgement at the call site",
+              "resource": "app.scoped"
+            },
+            "stage": "system"
+          }
+        ],
+        "exit": 1,
+        "expected": "UnsafeCallRequiresBlock",
+        "id": "unsafe-call-without-caller-block",
+        "lastAccepted": "frontend",
+        "pass": true,
+        "products": [],
+        "published": false,
+        "sourceHash": "sha256:8c51f6a9089b90004b7eb84dc7a59da0785c7a9763c0edd7f7397587efb455c3",
+        "stage": "system",
+        "status": "Rejected",
+        "stderr": ""
+      },
+      {
+        "diagnostics": [
+          {
+            "code": "StalePointer",
+            "detail": {
+              "definition": "app.run",
+              "operation": "old",
+              "origin": "record",
+              "path": [
+                "entry"
+              ],
+              "reason": "origin was released or moved",
+              "resource": "p"
+            },
+            "stage": "system"
+          }
+        ],
+        "exit": 1,
+        "expected": "StalePointer",
+        "id": "pointer-after-region-move",
+        "lastAccepted": "frontend",
+        "pass": true,
+        "products": [],
+        "published": false,
+        "sourceHash": "sha256:a74de8226cadc1e00bd2638e98b695b3fba1089ce8773b90296a678f65d5665b",
+        "stage": "system",
+        "status": "Rejected",
+        "stderr": ""
+      },
+      {
+        "diagnostics": [
+          {
+            "code": "UnclaimedSystemResult",
+            "detail": {
+              "definition": "app.run",
+              "path": [
+                "entry"
+              ],
+              "reason": "a successful syscall could leave an owning result",
+              "resource": "duplicate"
+            },
+            "stage": "system"
+          }
+        ],
+        "exit": 1,
+        "expected": "UnclaimedSystemResult",
+        "id": "unclaimed-descriptor-result",
+        "lastAccepted": "frontend",
+        "pass": true,
+        "products": [],
+        "published": false,
+        "sourceHash": "sha256:4d9b179f8d75e78b25df694c54c72bac2ec49ca26dc3b9c749a0077491575bdd",
+        "stage": "system",
+        "status": "Rejected",
+        "stderr": ""
+      },
+      {
+        "diagnostics": [
+          {
+            "code": "InvalidSysResult",
+            "detail": {
+              "definition": "app.run",
+              "operation": "impossible",
+              "path": [
+                "entry",
+                "else"
+              ],
+              "reason": "a failed result has no success payload",
+              "resource": "duplicate"
+            },
+            "stage": "system"
+          }
+        ],
+        "exit": 1,
+        "expected": "InvalidSysResult",
+        "id": "success-value-on-error-branch",
+        "lastAccepted": "frontend",
+        "pass": true,
+        "products": [],
+        "published": false,
+        "sourceHash": "sha256:90d734fc34dd818dfc0e2ceed9f4ecb427f7be9907738f4fd44ba9b19053fcb9",
+        "stage": "system",
+        "status": "Rejected",
+        "stderr": ""
+      }
+    ],
+    "compiler": "sha256:9ddb83c88f23c6ddb00464d652ed22bf5a17286d80d43d889fb1a3b21a44417d",
+    "format": "AURA.Core1.SystemEdges/1",
+    "pass": true
+  },
+  "ffi": {
+    "absoluteRelocation": {
+      "diagnostics": [
+        {
+          "code": "IncompatibleRelocation",
+          "detail": {
+            "reason": "R_X86_64_32",
+            "resource": "owner-ffi.o"
+          },
+          "stage": "link"
+        }
+      ],
+      "lastAccepted": "backend",
+      "published": false,
+      "stage": "link",
+      "status": "Rejected"
+    },
+    "buildID": "sha256:05f88055d7034336f46abebffbfe5fe77199864f4a080fc23ef8a0636b6b4562",
+    "directJumps": {
+      "aura_exported_step": "aura_f_6f776e6572414249_617070_73746570",
+      "aura_owner_entry": "_start",
+      "inventoryStep": "aura_f_6f776e6572414249_617070_73746570"
+    },
+    "elf": "sha256:12c8d721faefc1935ab439899c2b447a0f4ba897e0b0bab24470086ef35d2f16",
+    "exit": 3,
+    "foreignSpan": {
+      "elf": "sha256:6b0b1a34fd91d45e99c4291e8ebf69095470c344c8636261014acfc325276354",
+      "exit": 1,
+      "failures": {
+        "PointerPermission": {
+          "diagnostics": [
+            {
+              "code": "PointerPermission",
+              "detail": {
+                "definition": "app.run",
+                "operation": "base",
+                "path": [
+                  "entry"
+                ],
+                "reason": "origin grants read-only access",
+                "resource": "foreign"
+              },
+              "stage": "system"
+            }
+          ],
+          "lastAccepted": "frontend",
+          "published": false,
+          "stage": "system",
+          "status": "Rejected"
+        },
+        "StalePointer": {
+          "diagnostics": [
+            {
+              "code": "StalePointer",
+              "detail": {
+                "definition": "app.run",
+                "operation": "value",
+                "origin": "foreign",
+                "path": [
+                  "entry"
+                ],
+                "reason": "origin was released or moved",
+                "resource": "userView"
+              },
+              "stage": "system"
+            }
+          ],
+          "lastAccepted": "frontend",
+          "published": false,
+          "stage": "system",
+          "status": "Rejected"
+        }
+      }
+    },
+    "format": "AURA.Core1.OwnerABITest/1",
+    "layout": {
+      "address": 5001312,
+      "alignment": 32,
+      "entry": "aura_owner_entry",
+      "entrySource": "sha256:1453e83067a945e2592d1a97c7f82e9db711bb480da75ea4e658c0366440d195",
+      "flags": 2,
+      "insert": [
+        "BEFORE",
+        ".eh_frame"
+      ],
+      "ownerScript": true,
+      "payloadHash": "sha256:d995c7a022fb7af0585d1d19d533098eb20defdab7d5a0aca6834261fe9357bd",
+      "relocation": "pc-relative",
+      "script": "aura-layout/1",
+      "scriptHash": "sha256:6c6d103ebb286cf4f096135f98cd87c9ea2671d9ecaafda231fb68d8fbea2cbe",
+      "section": ".aura.owner",
+      "size": 31
+    },
+    "negative": {
+      "diagnostics": [
+        {
+          "code": "IncompatibleForeignABI",
+          "detail": {
+            "reason": "declared signature or effects differ from the provider contract",
+            "resource": "owner_mix"
+          },
+          "stage": "link"
+        }
+      ],
+      "lastAccepted": "backend",
+      "published": false,
+      "stage": "link",
+      "status": "Rejected"
+    },
+    "observations": [
+      "SysV first two integer registers",
+      "SysV callee stack alignment",
+      "six preserved integer registers across native AURA export",
+      "C by-value pair",
+      "owner-selected linker fragment",
+      "bad provider rejected; prior ELF retained"
+    ],
+    "provider": {
+      "functions": [
+        "owner_mix",
+        "owner_pair",
+        "owner_callback"
+      ],
+      "layouts": [
+        {
+          "align": 4,
+          "fields": [
+            {
+              "id": "left",
+              "offset": 0,
+              "type": "U32"
+            },
+            {
+              "id": "right",
+              "offset": 4,
+              "type": "U32"
+            }
+          ],
+          "id": "Pair",
+          "kind": "struct",
+          "size": 8
+        }
+      ],
+      "manifest": "sha256:967d7a4300fb5a3b4d3faa59a062c37f42e9f4aa0bf8329a25846b613744fe73",
+      "object": "provider.o",
+      "objectHash": "sha256:2c24da45594410892ee5d35d2807a6533399251bd4343eef2f703c6c5114b018",
+      "relocations": [
+        "R_X86_64_PC32",
+        "R_X86_64_PLT32"
+      ]
+    },
+    "runtimeObject": "sha256:7f77b8ccaa23fd128d11123f3572495a90e2c143dde40d2ab2a5e86e88ce614c",
+    "status": "Accepted",
+    "stderrHex": "",
+    "stdoutHex": "",
+    "symbolConflicts": {
+      "entry": {
+        "diagnostics": [
+          {
+            "code": "SystemSymbolConflict",
+            "detail": {
+              "reason": "symbol belongs to another linked component",
+              "resource": "strcoll"
+            },
+            "stage": "link"
+          }
+        ],
+        "lastAccepted": "backend",
+        "published": false,
+        "stage": "link",
+        "status": "Rejected"
+      },
+      "export": {
+        "diagnostics": [
+          {
+            "code": "SystemSymbolConflict",
+            "detail": {
+              "reason": "symbol belongs to another linked component",
+              "resource": "main"
+            },
+            "stage": "link"
+          }
+        ],
+        "lastAccepted": "backend",
+        "published": false,
+        "stage": "link",
+        "status": "Rejected"
+      }
+    }
+  },
+  "format": "AURA.Core1.SystemContracts/1",
+  "historical": [
+    {
+      "buildID": "sha256:cfd374437ee18b605f6df91252894944239cb67bda8e8d8b396ec9dfd3ce34e3",
+      "createdFiles": {},
+      "elf": "sha256:39daa95b7d4d61c157cc340ba4517eaf2a7c36c284b04316c5f197ba130fa862",
+      "exit": 57,
+      "id": "core0",
+      "pass": true,
+      "published": true,
+      "source": "archive/core0-rc1/native/stage2/examples/modules.cj1",
+      "sourceHash": "sha256:0c9d44d9bada9e964d1c72296ec19677f3c4e6ab79a3b87c20d813ef811d484a",
+      "stderrHex": "",
+      "stdoutHex": "3900"
+    },
+    {
+      "buildID": "sha256:97d54d5567bfce358d5adb0a35afb3d24772885350fcc5cd85c007dd4b8b0aa3",
+      "createdFiles": {},
+      "elf": "sha256:e8c10f298d6776b8e03093b15694ddd1edc2b1e3b03433b52c2484748522e94e",
+      "exit": 41,
+      "id": "core1-r2",
+      "pass": true,
+      "published": true,
+      "source": "examples/lookup.cj1",
+      "sourceHash": "sha256:bfe24b00dd43451ca4fa1e1016ce2603a27b2c568ae84e35ee4810e3958970d5",
+      "stderrHex": "",
+      "stdoutHex": ""
+    },
+    {
+      "buildID": "sha256:1ba6beab93b0bd0223aebb4a664826cedec97277478db731bfb7e7c7b35aecfe",
+      "createdFiles": {},
+      "elf": "sha256:26784e256ccd9c9f58341fe918525141afda57e48b682cf3adbd6d0dd1e95974",
+      "exit": 43,
+      "id": "core1-r3",
+      "pass": true,
+      "published": true,
+      "source": "examples/generics.cj1",
+      "sourceHash": "sha256:7a558340c9be8a9852739aa870262c02dc7c8e2a9537db2219ad5ace1b8de687",
+      "stderrHex": "",
+      "stdoutHex": ""
+    },
+    {
+      "buildID": "sha256:7a6397e9deeb67313dca872563df6e29b4f3f2ec7c4d62c4a7537a23f6dc10d8",
+      "createdFiles": {},
+      "elf": "sha256:5fbddd5cea1a8c1f80de55c8a392afb8035564e78b8ea15eaaee3fb5cbf0cf31",
+      "exit": 8,
+      "id": "r4-slices",
+      "pass": true,
+      "published": true,
+      "source": "examples/slices.cj1",
+      "sourceHash": "sha256:3d07fb623882a07652de42741382de5057623ccd4736ded28999ee274b131b2e",
+      "stderrHex": "",
+      "stdoutHex": ""
+    },
+    {
+      "buildID": "sha256:16915311fe734eadea43973538763264d9c9b9385795f3841760c81e20b7a0be",
+      "createdFiles": {},
+      "elf": "sha256:b97e508fde2f8b3efebb535a1aacff86def4076a22da7d60f4e2c0e8c0dd550c",
+      "exit": 5,
+      "id": "buffer",
+      "pass": true,
+      "published": true,
+      "source": "examples/allocation/buffer.cj1",
+      "sourceHash": "sha256:5f79ac8ec113d1109e78f3dc2eeb309bc67d73d9e87bd2c8323fa3e0b4eaa87d",
+      "stderrHex": "",
+      "stdoutHex": ""
+    },
+    {
+      "buildID": "sha256:60a764e8f1cefe23f1a99b1138ce36d9e991461e5fb3fefdac7cf2e75d5edaf8",
+      "createdFiles": {},
+      "elf": "sha256:f0867d77aeba76dafa4e6dbbd4146a8c8a407ee91d7a3b32580852df98c570db",
+      "exit": 14,
+      "id": "resume",
+      "pass": true,
+      "published": true,
+      "source": "examples/concurrency/resume.cj1",
+      "sourceHash": "sha256:28dfecf7c4f18b348df1026e367a77adaf5102611a94a267c50b6bb013341a1e",
+      "stderrHex": "",
+      "stdoutHex": ""
+    },
+    {
+      "buildID": "sha256:569588971dcdfccc9f669c70e6c0be22a33d49159ee70483ea543360d9b4a992",
+      "createdFiles": {},
+      "elf": "sha256:b6d3248af6d8998f6ac23b49fbe193b8d95cb3428e6d3e159effc0b57734ab5f",
+      "exit": 4,
+      "id": "fifo",
+      "pass": true,
+      "published": true,
+      "source": "examples/concurrency/fifo.cj1",
+      "sourceHash": "sha256:f6b514331db0661d7f6fdb034bbc9ea52495cfa59d71519fd827f125f4276a45",
+      "stderrHex": "",
+      "stdoutHex": ""
+    }
+  ],
+  "layout": {
+    "bareMetalBoot": "Unknown",
+    "baseScript": "sha256:af2a9d38a8381889c815ab792ab14968a5a88851e2458ee17048253851c66fb6",
+    "format": "AURA.Core1.FreestandingPlacement/1",
+    "linuxELF": [
+      {
+        "elf": "sha256:ef8d59bedc3802c5d9fac31e07a0cdba2429146f7767ecd18c6815546953f3ff",
+        "entry": 4194304,
+        "exit": 37,
+        "hostedInputs": {},
+        "insert": [
+          "AFTER",
+          ".rodata"
+        ],
+        "rodata": 4198401,
+        "scriptHash": "sha256:2b981ffbe30034301e6976973bce770ae62e15ebf8f896e8b7a44370b63dd28a",
+        "section": 4198416,
+        "size": 9320
+      },
+      {
+        "elf": "sha256:57f00ccdb8d4fb8eed84d7b02aa79d676169a8a35bbd9f215c9dbfc6e24ce99e",
+        "entry": 4194304,
+        "exit": 37,
+        "hostedInputs": {},
+        "insert": [
+          "BEFORE",
+          ".rodata"
+        ],
+        "rodata": 4198447,
+        "scriptHash": "sha256:1f80aaef3eb3c0b30d6cbb312d4de716c011b240c5ee8d642218f429df60bfe1",
+        "section": 4198416,
+        "size": 9320
+      }
+    ],
+    "pass": true,
+    "source": "sha256:7bb30fa82bb73c8a4f79952ba1291d95d174a47d6c0d0a893ad8558d0ff8665d"
+  },
+  "native": {
+    "format": "AURA.Core1.SystemNative/1",
+    "native": {
+      "compiler": "cc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+      "directExit": 43,
+      "elf": "sha256:a4538b1e8cd2c989a5ab8f9be2bf68f0ca769db22256116953a7846c08f0e343",
+      "exit": 0,
+      "flags": [
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pthread",
+        "-fno-pie",
+        "-no-pie"
+      ],
+      "observations": {
+        "alignment": {
+          "resource": 16,
+          "value": 3
+        },
+        "dma-conflict": {
+          "resource": 49,
+          "value": 12
+        },
+        "dma-release": {
+          "resource": 49,
+          "value": 12
+        },
+        "irq-context": {
+          "resource": 54,
+          "value": 16
+        },
+        "linux-enoent": {
+          "resource": 38,
+          "value": 2
+        },
+        "mmio-alignment": {
+          "resource": 46,
+          "value": 3
+        },
+        "mmio-width": {
+          "resource": 46,
+          "value": 11
+        },
+        "null": {
+          "resource": 0,
+          "value": 1
+        },
+        "provenance": {
+          "resource": 26,
+          "value": 4
+        },
+        "resources-closed": {
+          "resource": 0,
+          "value": 0
+        },
+        "space": {
+          "resource": 18,
+          "value": 6
+        },
+        "stale": {
+          "resource": 30,
+          "value": 5
+        },
+        "type": {
+          "resource": 17,
+          "value": 2
+        },
+        "unknown-op": {
+          "resource": 0,
+          "value": 19
+        }
+      },
+      "unmapFailure": {
+        "elf": "sha256:f45e7b2c09171f30ba5626928538da82ffc89f4c451cbca764bfa155d6bd0b37",
+        "initialErrno": 38,
+        "injection": "unavailable syscall",
+        "kernelMappingReleased": true,
+        "retryErrno": 38,
+        "revoked": true,
+        "unmapCalls": 3
+      }
+    },
+    "pass": true,
+    "sanitizers": {
+      "compiler": "Ubuntu clang version 21.1.8 (6ubuntu1)",
+      "directExit": 43,
+      "elf": "sha256:06346b385b08ffaf5791535b3508e9a304301ff6245b92fccf3ee8ff7d15529e",
+      "exit": 0,
+      "flags": [
+        "-std=c11",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pthread",
+        "-fno-pie",
+        "-no-pie"
+      ],
+      "observations": {
+        "alignment": {
+          "resource": 16,
+          "value": 3
+        },
+        "dma-conflict": {
+          "resource": 49,
+          "value": 12
+        },
+        "dma-release": {
+          "resource": 49,
+          "value": 12
+        },
+        "irq-context": {
+          "resource": 54,
+          "value": 16
+        },
+        "linux-enoent": {
+          "resource": 38,
+          "value": 2
+        },
+        "mmio-alignment": {
+          "resource": 46,
+          "value": 3
+        },
+        "mmio-width": {
+          "resource": 46,
+          "value": 11
+        },
+        "null": {
+          "resource": 0,
+          "value": 1
+        },
+        "provenance": {
+          "resource": 26,
+          "value": 4
+        },
+        "resources-closed": {
+          "resource": 0,
+          "value": 0
+        },
+        "space": {
+          "resource": 18,
+          "value": 6
+        },
+        "stale": {
+          "resource": 30,
+          "value": 5
+        },
+        "type": {
+          "resource": 17,
+          "value": 2
+        },
+        "unknown-op": {
+          "resource": 0,
+          "value": 19
+        }
+      },
+      "unmapFailure": {
+        "elf": "sha256:0e38d86a0be98eeacdb0648e7ae0e760d6945792bcac578f439b0e3530b563bf",
+        "initialErrno": 38,
+        "injection": "unavailable syscall",
+        "kernelMappingReleased": true,
+        "retryErrno": 38,
+        "revoked": true,
+        "unmapCalls": 3
+      }
+    },
+    "sources": {
+      "runtime/system.c": "sha256:6e9e7011534ba3982dc7fc1c032c3ba5a47a3bbcbd80fa8e4c72ed510e387001",
+      "runtime/system.h": "sha256:4f087d94c17ab312e9ff4ca89750017464e0bc1ce94aac02f00bb32e1f8232ee",
+      "tests/core1/system_native_contracts.c": "sha256:c96464ed1d9fa6229fb0aad4a2697e68a0a3b60835e9a57bced33ecbefbd94b1",
+      "tests/core1/system_unmap_test.c": "sha256:d0415d3017092674d117a1dd7780b0657ce86e6d13308747a36f389c6feadbe9"
+    },
+    "target": "linux-x64"
+  },
+  "pass": true,
+  "policy": {
+    "allowed": 11,
+    "decisions": 32,
+    "malformedExit": 64
+  },
+  "qualification": {
+    "bareMetalBoot": "Unknown",
+    "hardwareIRQ": "Unknown",
+    "linuxUserSpace": "Accepted",
+    "physicalDMA": "Unknown",
+    "physicalMMIO": "Unknown"
+  },
+  "schema": {
+    "R2 cannot silently adopt unsafe operations": true,
+    "deviceMMIO": true,
+    "dmaLease": true,
+    "foreignABI": true,
+    "foreignSpan": true,
+    "incomplete local initializer": true,
+    "integrated": true,
+    "interruptEvent": true,
+    "linuxFile": true,
+    "machineLayout": true,
+    "missing abi-c": true,
+    "missing dma": true,
+    "missing interrupts": true,
+    "missing mmio": true,
+    "missing raw-pointers": true,
+    "missing syscalls-linux-x64": true,
+    "missing unsafe contract": true,
+    "mixedTasks": true,
+    "rawPointer": true,
+    "scopedExternal": true,
+    "sectionEntry": true,
+    "unknown unsafe field": true
+  }
+}

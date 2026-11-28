@@ -520,6 +520,8 @@ def analyze(model, image, budget, program_type=MemoryProgram):
     p = program_type(model,image)
     registry = MemorySpecialization(p,budget)
     entry = registry.function(p.entry,(),module_of(p.entry),[])
+    for root in getattr(p,"additional_roots",()):
+        registry.function(root,(),module_of(root),[])
     for identity,row in registry.instances.items():
         row["dependencies"] = registry.dependencies((row["kind"],identity))
     receipt = {"budget":dict(budget),"entry":entry,"instances":[registry.instances[i] for i in sorted(registry.instances)],

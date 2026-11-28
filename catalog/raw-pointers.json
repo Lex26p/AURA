@@ -1,0 +1,1 @@
+{"elements":["U8","U32"],"id":"raw-pointers","operations":["mem.local","mem.external","mem.move","mem.free","ptr.of","ptr.null","ptr.isNull","ptr.add","ptr.cast","ptr.load","ptr.store","ptr.address","ptr.from","addr.space","addr.low","addr.high"],"rights":["read","mut"],"spaces":["process","external","physical","device"],"version":1}
