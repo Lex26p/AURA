@@ -15,7 +15,9 @@ def is_slice(raw):
     return isinstance(raw,dict) and "slice" in raw
 
 
-def signature(raw, generic):
+def signature(raw, generic, extension=None):
+    if extension and extension.signature(raw,generic):
+        return
     check_type = type_expression if generic else value_type
     if is_slice(raw):
         fields(raw,"slice","region","mode")
@@ -33,12 +35,14 @@ def bound(raw):
         number(raw)
 
 
-def block(body, generic, depth=0):
+def block(body, generic, depth=0, extension=None):
     require(depth <= 32, "slice branch nesting exceeds 32")
     fields(body,"ops","ret")
     for op in array(body["ops"]):
         require(isinstance(op,dict) and isinstance(op.get("op"),str),"expected an operation")
         tag = op["op"]
+        if extension and extension.operation(op,generic,depth):
+            continue
         if tag not in MEMORY_OPS:
             require(generic or (tag!="copy" and "typeArgs" not in op),"operation requires generics/1")
             (generic_op if generic else operation)(op)
@@ -76,7 +80,7 @@ def block(body, generic, depth=0):
         if "onBounds" in op:
             target = op["onBounds"]
             if checked and isinstance(target, dict):
-                block(target,generic,depth+1)
+                block(target,generic,depth+1,extension)
             else:
                 number(target)
     term = body["ret"]
@@ -85,11 +89,11 @@ def block(body, generic, depth=0):
     else:
         fields(term,"if","then","else")
         name(term["if"])
-        block(term["then"],generic,depth+1)
-        block(term["else"],generic,depth+1)
+        block(term["then"],generic,depth+1,extension)
+        block(term["else"],generic,depth+1,extension)
 
 
-def inspect(model):
+def inspect(model, extension=None):
     fields(model,"format","project","modules")
     name(model["project"]["id"])
     qualified(model["project"]["entry"])
@@ -117,7 +121,7 @@ def inspect(model):
             for v in array(d["variants"]):
                 fields(v,"id","payload")
                 name(v["id"])
-                signature(v["payload"],generic)
+                signature(v["payload"],generic,extension)
         for fn in array(mod["functions"]):
             shape(fn,("id","public","params","result","ops","ret"),("typeParams","version") if generic else ())
             name(fn["id"])
@@ -130,6 +134,6 @@ def inspect(model):
             for p in array(fn["params"]):
                 fields(p,"id","type")
                 name(p["id"])
-                signature(p["type"],generic)
-            signature(fn["result"],generic)
-            block({"ops":fn["ops"],"ret":fn["ret"]},generic)
+                signature(p["type"],generic,extension)
+            signature(fn["result"],generic,extension)
+            block({"ops":fn["ops"],"ret":fn["ret"]},generic,extension=extension)

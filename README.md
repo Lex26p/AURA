@@ -2,6 +2,20 @@
 
 В этом дереве разрабатывается профиль **Core1/1**. Его первое расширение — закрытые суммы с типизированной нагрузкой, передачей значения между модулями и проверкой всех ветвей разбора. Принятый Core0 RC1 сохранён вместе с историей и средствами воспроизведения. [Контракт Core1](spec/Core1.md) · [Отчёт приёмки R2](evidence/core1/R2_ACCEPTANCE.md)
 
+## Динамическая память в R5
+
+Расширение `allocation/1` добавляет владеющий `Buf<T>` для U8 и U32. Приложение выбирает Linux Heap, Fixed Pool или Arena. Рост буфера возвращает типизированный результат. При отказе программа может продолжить работу с прежними данными и владельцем. В [примере rollback](examples/allocation/rollback.cj1) квота поставщика не позволяет получить новый блок. Программа проверяет прежние длину, вместимость, идентичность и значение, затем дописывает ещё один элемент.
+
+```sh
+./aura build-compiler
+./aura build examples/allocation/rollback.cj1 --output build/core1/r5/demo
+build/core1/r5/demo
+echo "$?"
+python3 -B tests/core1/allocation_contracts.py --case rollback
+```
+
+Ожидаемый код примера — `8`. Остальные программы показывают повторное использование слота, сброс арены, изменение через срез и обобщённые функции над буферами. [Примеры](examples/allocation) · [Контракт памяти](spec/Core1.md#динамическая-память-allocation1) · [Сборка и приёмка R5](evidence/core1/R5_ACCEPTANCE.md)
+
 ## Безопасные срезы в R4
 
 Расширение `slices/1` позволяет передать функции участок локального массива U8 или U32. В [сквозном примере](examples/slices.cj1) два читателя видят одни данные, а после разделения изменяемого среза каждая половина получает своё право записи. Когда оба займа завершены, владелец читает изменения из исходного массива. [Контракт и операции](spec/Core1.md#локальные-срезы-slices1) · [Приёмка R4](evidence/core1/R4_ACCEPTANCE.md)
@@ -11,10 +25,11 @@
 ./aura build examples/slices.cj1 --output build/core1/r4/demo
 build/core1/r4/demo
 echo "$?"
-python3 -B tests/core1/slices_contracts.py
+unzip -o evidence/core1/r4-products.zip 'compiler/*' -d build/core1/accepted-r4
+python3 -B tests/core1/slices_contracts.py --compiler build/core1/accepted-r4/compiler/core1c
 ```
 
-Программа возвращает `8`. Команды рассчитаны на Linux x86-64 с инструментами архивной цепочки. Для запуска собранных примеров можно использовать [пакет ELF и IR](evidence/core1/r4-products.zip). Вложенный `SHA256SUMS` проверяется командой `sha256sum -c SHA256SUMS` из каталога распаковки.
+Программа возвращает `8`. Для исторической приёмки R4 укажите её компилятор из пакета R4 через `--compiler`. Команды рассчитаны на Linux x86-64 с инструментами архивной цепочки. Для запуска собранных примеров можно использовать [пакет ELF и IR](evidence/core1/r4-products.zip). Вложенный `SHA256SUMS` проверяется командой `sha256sum -c SHA256SUMS` из каталога распаковки.
 
 ## Обобщения в R3
 
@@ -47,8 +62,8 @@ echo "$?"
 
 ```sh
 ./aura build fixtures/core1/missing-arm.cj1 --output build/core1/rejected
-python3 -B tests/core1_contracts.py --compiler build/core1/r4/compiler/core1c
-python3 -B tests/core1/native_frame.py --compiler build/core1/r4/compiler/core1c
+python3 -B tests/core1_contracts.py --compiler build/core1/r5/compiler/core1c
+python3 -B tests/core1/native_frame.py --compiler build/core1/r5/compiler/core1c
 python3 -B tools/core0_verify.py --recover
 ```
 
@@ -65,4 +80,4 @@ python3 -B tools/core0_verify.py --recover
 | [research](research/README.md) | Архитектурное исследование R1 с привязками к соответствующей ревизии Core0 |
 | [archive/core0-rc1](archive/core0-rc1/README.md) | Спецификации, исходники, проверяющие инструменты, стадии Bootstrap и принятые артефакты Core0 |
 
-Текущая цепочка — **Core0 Stage 2 → компилятор Core1 R4/1 → программа Core1/1**. Stage 2 отдельно компилирует проверку конкретных значений, обобщений и заимствований. Хост читает CJ1, ведёт таблицы и пути, передаёт факты этим нативным единицам, оформляет проверенный план для архивного Backend и публикует ELF с манифестом.
+Текущая цепочка — **Core0 Stage 2 → компилятор Core1 R5/1 → программа Core1/1**. Stage 2 отдельно компилирует проверку конкретных значений, обобщений, заимствований и владения выделениями. У программ с `allocation/1` в итоговый ELF дополнительно входит платформенный модуль Runtime. Версии инструментов, объектные модули и результаты проверки конечного образа записываются в Build Manifest.

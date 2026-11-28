@@ -55,6 +55,10 @@ def uses_slices(model):
     return {"id": "slices", "version": 1} in model["project"]["requires"]
 
 
+def uses_allocation(model):
+    return {"id": "allocation", "version": 1} in model["project"]["requires"]
+
+
 def generics_budget():
     return _metadata(PROFILE)["extensions"]["generics"]["budget"]
 
@@ -93,6 +97,9 @@ def load_profile(model):
     expected_catalogs = dict(profile["catalogs"])
     for capability in sorted(seen):
         extension = profile.get("extensions", {}).get(capability, {})
+        for dependency in extension.get("requires", []):
+            if dependency not in seen:
+                raise ProfileError("MissingCapability", f"{capability} requires {dependency}/1")
         expected_catalogs.update(extension.get("catalogs", {}))
     requested = project.get("catalogs")
     if not isinstance(requested, dict) or requested.keys() != expected_catalogs.keys():
