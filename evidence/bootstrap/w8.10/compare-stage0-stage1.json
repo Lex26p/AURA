@@ -1,0 +1,228 @@
+{
+  "artifacts": {
+    "assembly": {
+      "classification": "byte-identical",
+      "stage0": "sha256:b38adc4d8d4ac7fb85eb615bb93779b89af047adae74293720d28c6e48629a8b",
+      "stage1": "sha256:b38adc4d8d4ac7fb85eb615bb93779b89af047adae74293720d28c6e48629a8b"
+    },
+    "elf": {
+      "classification": "W5 startup BuildID symbol (ELF symbol order may vary)",
+      "stage0": "sha256:9600af2dea1f416b6e855e5ef147222bfba30d173484f811809cfd4ac9a695fc",
+      "stage1": "sha256:71b58bd0d0d05ee91573a3b9c86192667b403cec911ce49fa727bf82fbc996d7"
+    },
+    "mir": {
+      "classification": "byte-identical",
+      "stage0": "sha256:3d12aead137b4be0a6ebe656e209e2a09fa74fcb4688e6ae6e3e997d48e0a1ff",
+      "stage1": "sha256:3d12aead137b4be0a6ebe656e209e2a09fa74fcb4688e6ae6e3e997d48e0a1ff"
+    },
+    "module.o": {
+      "classification": "byte-identical",
+      "stage0": "sha256:322d517c22003f9a3462b1bc41d4e48b2884c15668d6af1066d6cc28aa52f451",
+      "stage1": "sha256:322d517c22003f9a3462b1bc41d4e48b2884c15668d6af1066d6cc28aa52f451"
+    },
+    "oir": {
+      "classification": "byte-identical",
+      "stage0": "sha256:caa72014c14aae1172ff658e744845ea10e902d4dd9281379176e291026a1929",
+      "stage1": "sha256:caa72014c14aae1172ff658e744845ea10e902d4dd9281379176e291026a1929"
+    },
+    "sir": {
+      "classification": "byte-identical",
+      "stage0": "sha256:eddb0d54ce7fe00e6f84002fff84900cb61ee6756d3da618f3d1fe9567e63354",
+      "stage1": "sha256:eddb0d54ce7fe00e6f84002fff84900cb61ee6756d3da618f3d1fe9567e63354"
+    },
+    "start.o": {
+      "classification": "W5 startup BuildID symbol (ELF symbol order may vary)",
+      "stage0": "sha256:4ddc88986832c0ed0c64c60917bcae47d4653a9e3ec45138ee81cc9decf3e402",
+      "stage1": "sha256:762ceb47549135e93f555db5de44a5f51b0384ebadabaaabbac2b4f498c510d6"
+    },
+    "unit0000.o": {
+      "classification": "byte-identical",
+      "stage0": "sha256:2cab5d642640ef816efdecd249eb0117534e0e101519865ba529797fe3163142",
+      "stage1": "sha256:2cab5d642640ef816efdecd249eb0117534e0e101519865ba529797fe3163142"
+    },
+    "unit0001.o": {
+      "classification": "byte-identical",
+      "stage0": "sha256:db51505439b8b4d12dd2bdb0f02704c67273bd458e5a65698e6661137007a897",
+      "stage1": "sha256:db51505439b8b4d12dd2bdb0f02704c67273bd458e5a65698e6661137007a897"
+    }
+  },
+  "equalManifestFields": [
+    "abi",
+    "assemblerFlags",
+    "assemblyHash",
+    "backend",
+    "entrySymbol",
+    "format",
+    "implementation",
+    "isa",
+    "linkerFlags",
+    "linkerScriptHash",
+    "machineOpCatalog",
+    "mirHash",
+    "objectOrder",
+    "oirHash",
+    "project",
+    "revision",
+    "root",
+    "runtime",
+    "schemaVersions",
+    "sirHash",
+    "sourceHash",
+    "targetProfile",
+    "tools",
+    "units",
+    "upstream",
+    "validation",
+    "w4ObjectTextHash"
+  ],
+  "intermediateDifferences": {
+    "elf-validation.json": {
+      "classification": "linked startup symbol and start.o digest; Stage 0 retains the W4 object report, native W5 retains the W6 decoder report",
+      "stage0": "sha256:23041e5ffe08f7b4a950b2dedc26ca8943b81ce02554ad3a0af00ca291a0bef7",
+      "stage1": "sha256:ca6f16936f880cd8c44b8230c538652eebb2d13b0bdfca5677b906bd3b6a0dfd"
+    },
+    "link.map": {
+      "classification": "startup label renamed and listed at the same address in a different ld map order",
+      "stage0": "sha256:0b7a97f9e2b439c484ec669d0b9c48e950c52a2a799278ea6c67c3d849b7e87d",
+      "stage1": "sha256:d8216a279a856dac6834808c3b079a2160f8c572da27ecd589a06cc70d9390f7"
+    },
+    "readelf.txt": {
+      "classification": "W5 startup BuildID symbol and ELF symbol-table order",
+      "stage0": "sha256:f45cc18bb0a5b7758f0454a86ae8749efb0ba91ee38319aaa2ef6a91bc33f0aa",
+      "stage1": "sha256:3932228d1307f4308d3fa1a73debe728201eea49fd136c8a525f0c9676faa359"
+    },
+    "start.o": {
+      "classification": "W5 startup BuildID symbol",
+      "stage0": "sha256:4ddc88986832c0ed0c64c60917bcae47d4653a9e3ec45138ee81cc9decf3e402",
+      "stage1": "sha256:762ceb47549135e93f555db5de44a5f51b0384ebadabaaabbac2b4f498c510d6"
+    },
+    "start.s": {
+      "classification": "W5 startup BuildID symbol",
+      "stage0": "sha256:f3450f87ddd0ae76eb71ffc2e0c9a087666eb5b978f02033895bab8dd3ed0a4c",
+      "stage1": "sha256:a5080f8807267d176b4d73714ef1633d0bb8a7e6eda3fdfe3f37557a35970f72"
+    }
+  },
+  "manifestDifferences": {
+    "artifactHash": {
+      "classification": "W5 startup BuildID symbol (ELF symbol order may vary)",
+      "stage0": "sha256:9600af2dea1f416b6e855e5ef147222bfba30d173484f811809cfd4ac9a695fc",
+      "stage1": "sha256:71b58bd0d0d05ee91573a3b9c86192667b403cec911ce49fa727bf82fbc996d7"
+    },
+    "buildID": {
+      "classification": "recomputed W5 digest includes producer inputs",
+      "stage0": "sha256:2fe9f561241599ac79c9dbd2393c1d3280b520e0f424c7a32ae99b11ef176b3e",
+      "stage1": "sha256:78693bf8ebe3875f3cd4ba3b361f1ef7a9a7e32ed588f10105be820c666d0385"
+    },
+    "compiler": {
+      "classification": "producer identifier",
+      "stage0": "AURA.W5/1",
+      "stage1": "AURA.Stage1/W8.10"
+    },
+    "components": {
+      "classification": "native producer release identity keyed by generation",
+      "stage0": null,
+      "stage1": {
+        "items": 1,
+        "sha256": "sha256:4bbfd687b96f5c069dab6955d41cea5f921a86182e481d4b97955f1ca9b448b1"
+      }
+    },
+    "frontend": {
+      "classification": "registered frontend identifier",
+      "stage0": "AURA.W1/1",
+      "stage1": "AURA.NativeFrontend/W8.10"
+    },
+    "intermediates": {
+      "classification": "file-by-file comparison in intermediateDifferences",
+      "stage0": {
+        "items": 17,
+        "sha256": "sha256:5a12f874068886b7e9af90867c17738f59651a3f4bc45ca1a80a293199724993"
+      },
+      "stage1": {
+        "items": 17,
+        "sha256": "sha256:08ed68b192c9dbbb2d859fdcdaca54d441cab5f41f6d4541cfe7566567259ee0"
+      }
+    },
+    "link": {
+      "classification": "only link.objects.start.o follows the startup object digest",
+      "stage0": {
+        "items": 9,
+        "sha256": "sha256:fccebd8294fc319a910ac145f6713937f453305b2955d4084f27e705e2f44373"
+      },
+      "stage1": {
+        "items": 9,
+        "sha256": "sha256:0749997b764821850d7e10cfb6842d7fcf640eccfeb9951061a75fc4a3bc5bee"
+      }
+    },
+    "objects": {
+      "classification": "W5 startup BuildID symbol (ELF symbol order may vary)",
+      "stage0": {
+        "start.o": "sha256:4ddc88986832c0ed0c64c60917bcae47d4653a9e3ec45138ee81cc9decf3e402",
+        "unit0000.o": "sha256:2cab5d642640ef816efdecd249eb0117534e0e101519865ba529797fe3163142",
+        "unit0001.o": "sha256:db51505439b8b4d12dd2bdb0f02704c67273bd458e5a65698e6661137007a897"
+      },
+      "stage1": {
+        "start.o": "sha256:762ceb47549135e93f555db5de44a5f51b0384ebadabaaabbac2b4f498c510d6",
+        "unit0000.o": "sha256:2cab5d642640ef816efdecd249eb0117534e0e101519865ba529797fe3163142",
+        "unit0001.o": "sha256:db51505439b8b4d12dd2bdb0f02704c67273bd458e5a65698e6661137007a897"
+      }
+    },
+    "stageResults": {
+      "classification": "native driver records individual stage verdicts",
+      "stage0": null,
+      "stage1": {
+        "assemble": "Accepted",
+        "backend": "Accepted",
+        "elf": "Accepted",
+        "frontend": "Accepted",
+        "link": "Accepted",
+        "mir": "Accepted",
+        "oir": "Accepted",
+        "pin": "Accepted",
+        "semantic": "Accepted"
+      }
+    },
+    "symbols": {
+      "classification": "same symbol attributes and addresses under the generation-specific startup symbol",
+      "stage0": {
+        "items": 26,
+        "sha256": "sha256:848a10c3b8027137134c3b4509b238f6347fe39e702cfd451393491e551697ca"
+      },
+      "stage1": {
+        "items": 26,
+        "sha256": "sha256:38311481c1186e3c7ec2f2192bf1eac96872636c1d31d915379df0280837e608"
+      }
+    },
+    "validationID": {
+      "classification": "native validation digest covers the generation-specific build manifest",
+      "stage0": null,
+      "stage1": "sha256:d0d6be6acfeef7792a69f0d452cb69e4199f1da2387e037ab670513a617b72b2"
+    }
+  },
+  "manifests": {
+    "stage0": "sha256:a2d08508c111d7e655ac56149312a8ae82e72de935cd1b9afa8c1d9c10b43d81",
+    "stage1": "sha256:d972ef7da1e2c4651c039b0ca75754066ccce21a99c016d26b6f71cff82d068f"
+  },
+  "program": "modules",
+  "project": "bootstrapMeter",
+  "revision": "sha256:9307d1818af0e9f912473a6d49c07679fa7675f6b6c9df023246560f47071a4d",
+  "root": "sha256:f29855940b20820f59462b0f7fb28d5de2350195bb10ce10cf32bcc79a965aeb",
+  "runs": {
+    "stage0": {
+      "diagnostics": [],
+      "exitCode": 57,
+      "status": "Accepted",
+      "stderrHex": "",
+      "stdoutHex": "3900"
+    },
+    "stage1": {
+      "diagnostics": [],
+      "exitCode": 57,
+      "status": "Accepted",
+      "stderrHex": "",
+      "stdoutHex": "3900"
+    }
+  },
+  "sourceCJ1": "sha256:0c9d44d9bada9e964d1c72296ec19677f3c4e6ab79a3b87c20d813ef811d484a",
+  "sourceHash": "sha256:50d32620185965e1b2e551af0b99b13852c2b2c13d9008d7e3b3114e4d370fd9",
+  "status": "Accepted"
+}

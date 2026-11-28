@@ -1,0 +1,97 @@
+{
+  "programs": {
+    "arithmetic": {
+      "adapterAudit": null,
+      "buildID": "sha256:c4419d97a9ae3ea242316ec7b7f3db8a6b55c1ae2efee3619297605966d63251",
+      "diagnostics": [],
+      "elfHash": "sha256:ae93e5e27632e802bee55d6d95fc9147dfad925164ee0e7a83158cd41d476cf7",
+      "exitCode": 63,
+      "manifest": "sha256:60a1c2953ee5bd7577ed4beb9ff9e2bfed87bf33401d43ffd759198a8709af75",
+      "metrics": {
+        "peakKiB": 104304,
+        "wallMs": 55463.649
+      },
+      "project": "bootstrapTariff",
+      "revision": "sha256:2f9a0ba398c97808491f2b3dfe8911778ad4bacd3ed456886be3203669955eb7",
+      "root": "sha256:6f80eb9462436efc636d06b8ae7d548a83efa841f73f60f3b53efc41b19aca2b",
+      "source": "sha256:480b79f641385f246bff58b073d5efbd9c11834d8b339420f1b6e20c3ccaa141",
+      "stages": null,
+      "status": "Accepted",
+      "stderrHex": "",
+      "stdoutHex": "",
+      "validation": {
+        "assembly": "Accepted",
+        "etRel": "Accepted",
+        "frontend": "Accepted",
+        "linkedELF": "Accepted",
+        "mir": "Accepted",
+        "oir": "Accepted",
+        "provenance": "Accepted",
+        "sir": "Accepted"
+      },
+      "validationID": null
+    },
+    "memory": {
+      "adapterAudit": null,
+      "buildID": "sha256:afa1a170d250fd387fc5b3ab25c0e63f648cb06e6da47651de45c627dfdcaff8",
+      "diagnostics": [],
+      "elfHash": "sha256:911030d59c7ae7e1a42a1bee7ee0ba179c89e7a2edddcf47dd0ab27559163afd",
+      "exitCode": 40,
+      "manifest": "sha256:61a55df9b4ffbd3b7538372cedbcb1e613163462a3c96a304960e03df3e3b5b0",
+      "metrics": {
+        "peakKiB": 105204,
+        "wallMs": 84177.248
+      },
+      "project": "bootstrapSampleSum",
+      "revision": "sha256:ee2917f5d42db9e9b134a61d1a6e3fe4346ad98df4cf137f52a33c645bbd5db1",
+      "root": "sha256:283170d5d6567f2be08d548e26ebab698c1c2860bf051db05c8e1aa826033711",
+      "source": "sha256:fcf0c4908403644eb8f015129fb3831a315efcde95221627ee22dc6d7575826e",
+      "stages": null,
+      "status": "Accepted",
+      "stderrHex": "",
+      "stdoutHex": "",
+      "validation": {
+        "assembly": "Accepted",
+        "etRel": "Accepted",
+        "frontend": "Accepted",
+        "linkedELF": "Accepted",
+        "mir": "Accepted",
+        "oir": "Accepted",
+        "provenance": "Accepted",
+        "sir": "Accepted"
+      },
+      "validationID": null
+    },
+    "modules": {
+      "adapterAudit": null,
+      "buildID": "sha256:2fe9f561241599ac79c9dbd2393c1d3280b520e0f424c7a32ae99b11ef176b3e",
+      "diagnostics": [],
+      "elfHash": "sha256:9600af2dea1f416b6e855e5ef147222bfba30d173484f811809cfd4ac9a695fc",
+      "exitCode": 57,
+      "manifest": "sha256:a2d08508c111d7e655ac56149312a8ae82e72de935cd1b9afa8c1d9c10b43d81",
+      "metrics": {
+        "peakKiB": 104052,
+        "wallMs": 55641.026
+      },
+      "project": "bootstrapMeter",
+      "revision": "sha256:9307d1818af0e9f912473a6d49c07679fa7675f6b6c9df023246560f47071a4d",
+      "root": "sha256:f29855940b20820f59462b0f7fb28d5de2350195bb10ce10cf32bcc79a965aeb",
+      "source": "sha256:0c9d44d9bada9e964d1c72296ec19677f3c4e6ab79a3b87c20d813ef811d484a",
+      "stages": null,
+      "status": "Accepted",
+      "stderrHex": "",
+      "stdoutHex": "3900",
+      "validation": {
+        "assembly": "Accepted",
+        "etRel": "Accepted",
+        "frontend": "Accepted",
+        "linkedELF": "Accepted",
+        "mir": "Accepted",
+        "oir": "Accepted",
+        "provenance": "Accepted",
+        "sir": "Accepted"
+      },
+      "validationID": null
+    }
+  }
+}
