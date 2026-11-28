@@ -1,0 +1,260 @@
+[
+  {
+    "id": "wrong-type-arity",
+    "diagnostic": "GenericArityMismatch",
+    "stage": "generic-semantic",
+    "lastAccepted": "frontend",
+    "set": {
+      "modules/0/functions/0/ops/2/typeArgs": [
+        "U8",
+        "U32"
+      ]
+    }
+  },
+  {
+    "id": "unknown-type",
+    "diagnostic": "UnknownType",
+    "stage": "generic-semantic",
+    "lastAccepted": "frontend",
+    "set": {
+      "modules/0/functions/0/ops/2/typeArgs": [
+        {
+          "sum": "lib.Missing",
+          "version": 1,
+          "args": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "incompatible-arg",
+    "diagnostic": "TypeArgumentMismatch",
+    "stage": "generic-semantic",
+    "lastAccepted": "frontend",
+    "set": {
+      "modules/0/functions/0/ops/2/typeArgs": [
+        "U32"
+      ]
+    }
+  },
+  {
+    "id": "missing-witness",
+    "diagnostic": "MissingConstraintWitness",
+    "stage": "concrete-instances",
+    "lastAccepted": "generic-semantic",
+    "remove": [
+      "modules/2/witnesses/0"
+    ]
+  },
+  {
+    "id": "ambiguous-witness",
+    "diagnostic": "AmbiguousConstraintWitness",
+    "stage": "concrete-instances",
+    "lastAccepted": "generic-semantic",
+    "append": {
+      "modules/2/witnesses": {
+        "id": "secondCopy8",
+        "interface": {
+          "interface": "traits.Copy",
+          "version": 1
+        },
+        "type": "U8",
+        "version": 1
+      }
+    }
+  },
+  {
+    "id": "unused-body-without-constraint",
+    "diagnostic": "OperationRequiresConstraint",
+    "stage": "generic-semantic",
+    "lastAccepted": "frontend",
+    "append": {
+      "modules/1/functions": {
+        "id": "unreachable",
+        "ops": [
+          {
+            "id": "saved",
+            "op": "copy",
+            "value": "v"
+          }
+        ],
+        "params": [
+          {
+            "id": "v",
+            "type": {
+              "param": "T"
+            }
+          }
+        ],
+        "public": true,
+        "result": {
+          "param": "T"
+        },
+        "ret": "saved",
+        "typeParams": [
+          {
+            "id": "T",
+            "kind": "type",
+            "requires": []
+          }
+        ],
+        "version": 1
+      }
+    }
+  },
+  {
+    "id": "ambiguous-local-inference",
+    "diagnostic": "AmbiguousTypeInference",
+    "stage": "generic-semantic",
+    "lastAccepted": "frontend",
+    "append": {
+      "modules/0/functions/0/ops": {
+        "op": "call",
+        "id": "unused",
+        "function": "lib.none",
+        "arg": null
+      }
+    }
+  },
+  {
+    "id": "unused-body-bad-result",
+    "diagnostic": "ResultTypeMismatch",
+    "stage": "generic-semantic",
+    "lastAccepted": "frontend",
+    "append": {
+      "modules/1/functions": {
+        "id": "broken",
+        "ops": [],
+        "params": [
+          {
+            "id": "v",
+            "type": {
+              "param": "T"
+            }
+          }
+        ],
+        "public": true,
+        "result": "U32",
+        "ret": "v",
+        "typeParams": [
+          {
+            "id": "T",
+            "kind": "type",
+            "requires": []
+          }
+        ],
+        "version": 1
+      }
+    }
+  },
+  {
+    "id": "instance-budget",
+    "diagnostic": "ResourceLimit",
+    "stage": "concrete-instances",
+    "lastAccepted": "generic-semantic",
+    "source": "fixtures/core1/r3/budget.cj1",
+    "bound": "maxInstances"
+  },
+  {
+    "id": "growing-recursion",
+    "diagnostic": "ResourceLimit",
+    "stage": "concrete-instances",
+    "lastAccepted": "generic-semantic",
+    "source": "fixtures/core1/r3/growing.cj1",
+    "bound": "maxTypeDepth"
+  },
+  {
+    "id": "nested-payload-width",
+    "diagnostic": "ResourceLimit",
+    "stage": "concrete-instances",
+    "lastAccepted": "generic-semantic",
+    "source": "examples/generic-nesting.cj1",
+    "set": {
+      "modules/0/functions/0/ops/0/type": {
+        "sum": "lib.Maybe",
+        "version": 1,
+        "args": [
+          {
+            "sum": "lib.Maybe",
+            "version": 1,
+            "args": [
+              "U8"
+            ]
+          }
+        ]
+      },
+      "modules/0/functions/0/ops/0/variant": "None",
+      "modules/0/functions/0/ops/1/typeArgs/0/sum": "lib.Maybe",
+      "modules/0/functions/0/ops/2/type/sum": "lib.Maybe",
+      "modules/0/functions/0/ops/2/arms": [
+        {
+          "variant": "None",
+          "yield": "const",
+          "value": 17
+        },
+        {
+          "variant": "Some",
+          "yield": "const",
+          "value": 42
+        }
+      ]
+    },
+    "bound": "maxPayloadWords"
+  },
+  {
+    "id": "unknown-interface",
+    "diagnostic": "UnknownConstraint",
+    "stage": "generic-semantic",
+    "lastAccepted": "frontend",
+    "set": {
+      "modules/1/functions/1/typeParams/0/requires/0/interface": "traits.NoSuchMarker"
+    }
+  },
+  {
+    "id": "orphan-witness",
+    "diagnostic": "OrphanWitness",
+    "stage": "generic-semantic",
+    "lastAccepted": "frontend",
+    "set": {
+      "modules/0/witnesses": [
+        {
+          "id": "foreignCopy",
+          "interface": {
+            "interface": "traits.Copy",
+            "version": 1
+          },
+          "type": "U8",
+          "version": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "capability-opt-out",
+    "diagnostic": "InvalidCore1CJ1",
+    "stage": "frontend",
+    "lastAccepted": "profile",
+    "remove": [
+      "project/requires/1",
+      "project/catalogs/generics"
+    ]
+  },
+  {
+    "id": "out-of-scope-interface",
+    "stage": "generic-semantic",
+    "lastAccepted": "frontend",
+    "diagnostic": "InaccessibleDefinition",
+    "set": {
+      "modules/1/imports": []
+    }
+  },
+  {
+    "id": "nominal-argument-mismatch",
+    "stage": "generic-semantic",
+    "lastAccepted": "frontend",
+    "diagnostic": "TypeArgumentMismatch",
+    "set": {
+      "modules/0/functions/0/ops/9/arg": "wideBox"
+    }
+  }
+]

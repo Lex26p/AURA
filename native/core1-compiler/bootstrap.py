@@ -55,10 +55,11 @@ def finish(workdir: Path):
     binary = w/"core1c"
     subprocess.run([cc,*flags,TRANSPORT,obj,"-o",binary],check=True)
     version = subprocess.check_output([binary,"--version"],text=True).strip()
-    checked(version=="AURA Core1 Compiler R2/1; implementation Core0 RC1","compiler transport identity")
+    checked(version=="AURA Core1 Compiler R3/1; implementation Core0 RC1","compiler transport identity")
     manifest = {
         "format":"AURA.Core1.CompilerBuild/1",
-        "compilerVersion":"R2/1","implementationProfile":"Core0 RC1","targetLanguageProfile":"Core1/1",
+        "compilerVersion":"R3/1","implementationProfile":"Core0 RC1","targetLanguageProfile":"Core1/1",
+        "capabilities":{"closed-sums":1,"generics":1},
         "bootstrap":producer,
         "inputs":{"compiler.cj1":sha(bounded(SOURCE)),"transport.c":sha(bounded(TRANSPORT))},
         "sourceRevision":source["revisionID"],"componentReceipt":{

@@ -1,0 +1,890 @@
+{
+  "cases": [
+    {
+      "backendStages": {
+        "assemble": "Accepted",
+        "backend": "Accepted",
+        "elf": "Accepted",
+        "frontend": "Accepted",
+        "link": "Accepted",
+        "mir": "Accepted",
+        "oir": "Accepted",
+        "pin": "Accepted",
+        "publish": "Accepted",
+        "semantic": "Accepted"
+      },
+      "buildID": "sha256:16701e8fde89103709f35cfac670ad6d82bc23765bc9663db67d999d1243fd56",
+      "checkedBodies": [
+        "app.run",
+        "app.score32",
+        "app.score8",
+        "lib.copied",
+        "lib.forward",
+        "lib.identity",
+        "lib.none",
+        "lib.some"
+      ],
+      "compilerExit": 0,
+      "diagnostics": [],
+      "elfHash": "sha256:26784e256ccd9c9f58341fe918525141afda57e48b682cf3adbd6d0dd1e95974",
+      "id": "generics",
+      "inputHash": "sha256:7a558340c9be8a9852739aa870262c02dc7c8e2a9537db2219ad5ace1b8de687",
+      "instanceCount": 10,
+      "lastAccepted": "publish",
+      "pass": true,
+      "programExit": 43,
+      "published": true,
+      "stage": "publish",
+      "status": "Accepted",
+      "stderrHex": "",
+      "stdoutHex": ""
+    },
+    {
+      "backendStages": {
+        "assemble": "Accepted",
+        "backend": "Accepted",
+        "elf": "Accepted",
+        "frontend": "Accepted",
+        "link": "Accepted",
+        "mir": "Accepted",
+        "oir": "Accepted",
+        "pin": "Accepted",
+        "publish": "Accepted",
+        "semantic": "Accepted"
+      },
+      "buildID": "sha256:2a96b75f04665bdcc11a9ac831b2255460c993bf76d725bb9fadc4736ab70683",
+      "checkedBodies": [
+        "app.run",
+        "lib.first"
+      ],
+      "compilerExit": 0,
+      "diagnostics": [],
+      "elfHash": "sha256:9f7334f92852d449501867e801f5a00df3be2541097722f65269c8e17f8b6b86",
+      "id": "nesting",
+      "inputHash": "sha256:62f8687911d87ae248c4212eaf5e85ebceda44cbb54c32073580eeb2053f0416",
+      "instanceCount": 2,
+      "lastAccepted": "publish",
+      "pass": true,
+      "programExit": 17,
+      "published": true,
+      "stage": "publish",
+      "status": "Accepted",
+      "stderrHex": "",
+      "stdoutHex": ""
+    },
+    {
+      "backendStages": {
+        "assemble": "Accepted",
+        "backend": "Accepted",
+        "elf": "Accepted",
+        "frontend": "Accepted",
+        "link": "Accepted",
+        "mir": "Accepted",
+        "oir": "Accepted",
+        "pin": "Accepted",
+        "publish": "Accepted",
+        "semantic": "Accepted"
+      },
+      "buildID": "sha256:95ffa544d2a8b38faa4664adcd3637e8c68193ce9d0588d896c4fb8cbdeacec0",
+      "checkedBodies": [
+        "app.run",
+        "app.score32",
+        "app.score8",
+        "lib.copied",
+        "lib.forward",
+        "lib.identity",
+        "lib.none",
+        "lib.some"
+      ],
+      "compilerExit": 0,
+      "diagnostics": [],
+      "elfHash": "sha256:26784e256ccd9c9f58341fe918525141afda57e48b682cf3adbd6d0dd1e95974",
+      "id": "reordered",
+      "inputHash": "sha256:03f40944ec89e4d8aa15c7ecd37e9b9455c0bbe3d84ffee278d4dde66ce84b84",
+      "instanceCount": 10,
+      "lastAccepted": "publish",
+      "pass": true,
+      "programExit": 43,
+      "published": true,
+      "stage": "publish",
+      "status": "Accepted",
+      "stderrHex": "",
+      "stdoutHex": ""
+    },
+    {
+      "backendStages": {
+        "assemble": "Accepted",
+        "backend": "Accepted",
+        "elf": "Accepted",
+        "frontend": "Accepted",
+        "link": "Accepted",
+        "mir": "Accepted",
+        "oir": "Accepted",
+        "pin": "Accepted",
+        "publish": "Accepted",
+        "semantic": "Accepted"
+      },
+      "buildID": "sha256:ea667777ea8b0c3765401a042605247c47ccde02ac7f41f1e97a2a9a0bb1999b",
+      "checkedBodies": [
+        "app.run",
+        "app.score32",
+        "app.score8",
+        "lib.copied",
+        "lib.forward",
+        "lib.identity",
+        "lib.none",
+        "lib.some"
+      ],
+      "compilerExit": 0,
+      "diagnostics": [],
+      "elfHash": "sha256:26784e256ccd9c9f58341fe918525141afda57e48b682cf3adbd6d0dd1e95974",
+      "id": "changed-body",
+      "inputHash": "sha256:8f781ec368a6dc257ee94bb7359c8d205c1c995eaf512acc03a75c09eb4873d7",
+      "instanceCount": 10,
+      "lastAccepted": "publish",
+      "pass": true,
+      "programExit": 43,
+      "published": true,
+      "stage": "publish",
+      "status": "Accepted",
+      "stderrHex": "",
+      "stdoutHex": ""
+    },
+    {
+      "id": "instance-and-machine-identities",
+      "instancesCompared": 10,
+      "pass": true
+    },
+    {
+      "concrete": "lib.G414b210d07638a4c",
+      "id": "same-arguments-recursion",
+      "instanceID": "sha256:414b210d07638a4cb3055b1fe7a20320306697ba14330b013b06be8e8bc083be",
+      "pass": true,
+      "stage": "concrete-instances"
+    },
+    {
+      "changedWitness": "traits.copy8@2",
+      "distinctTypes": [
+        "sha256:e3011d909feeaece008a3e2b7d2068d934cbaf6b755067e2963b32d566574704",
+        "sha256:e36d579b58de51002ed5c4ec486ad6155591881c4297a63d75832633fd39ec76"
+      ],
+      "id": "witness-version-and-nominal-declaration",
+      "orderedFunctions": [
+        "sha256:2065600a62ad11c4b5a8fcf6bc81d2bdffe2336981acf644adbf98b0061060ff",
+        "sha256:91960bf94dbc91c8af381cd6237a1d1412948c8748d8a7c1f1f83be0bb8d75eb"
+      ],
+      "pass": true
+    },
+    {
+      "buildID": "sha256:cf0ea80eeb02cbea2cd8ceb303e456b35d5f8ebea2c2d28d7514e2b18abcba8a",
+      "compilerExit": 0,
+      "diagnostics": [],
+      "elfHash": "sha256:e8c10f298d6776b8e03093b15694ddd1edc2b1e3b03433b52c2484748522e94e",
+      "id": "r2-lookup",
+      "inputHash": "sha256:bfe24b00dd43451ca4fa1e1016ce2603a27b2c568ae84e35ee4810e3958970d5",
+      "lastAccepted": "publish",
+      "pass": true,
+      "programExit": 41,
+      "published": true,
+      "stage": "publish",
+      "status": "Accepted",
+      "stderrHex": "",
+      "stdoutHex": ""
+    },
+    {
+      "buildID": "sha256:cfd374437ee18b605f6df91252894944239cb67bda8e8d8b396ec9dfd3ce34e3",
+      "compilerExit": 0,
+      "diagnostics": [],
+      "elfHash": "sha256:39daa95b7d4d61c157cc340ba4517eaf2a7c36c284b04316c5f197ba130fa862",
+      "id": "core0-bootstrap-meter",
+      "inputHash": "sha256:0c9d44d9bada9e964d1c72296ec19677f3c4e6ab79a3b87c20d813ef811d484a",
+      "lastAccepted": "publish",
+      "pass": true,
+      "programExit": 57,
+      "published": true,
+      "stage": "publish",
+      "status": "Accepted",
+      "stderrHex": "",
+      "stdoutHex": "3900"
+    },
+    {
+      "compilerExit": 1,
+      "diagnostics": [
+        {
+          "code": "GenericArityMismatch",
+          "detail": {
+            "definition": "app.run",
+            "operation": "id8"
+          },
+          "stage": "generic-semantic"
+        }
+      ],
+      "id": "wrong-type-arity",
+      "inputHash": "sha256:f9c433db54a5178f3becd3da2b782b24501336942dd7d994c8c5d4bcb7d8f74c",
+      "lastAccepted": "frontend",
+      "outputsPresent": [],
+      "pass": true,
+      "published": false,
+      "stage": "generic-semantic",
+      "status": "Rejected"
+    },
+    {
+      "compilerExit": 1,
+      "diagnostics": [
+        {
+          "code": "UnknownType",
+          "detail": {
+            "definition": "app.run",
+            "type": {
+              "args": [],
+              "sum": "lib.Missing",
+              "version": 1
+            }
+          },
+          "stage": "generic-semantic"
+        }
+      ],
+      "id": "unknown-type",
+      "inputHash": "sha256:f63130ea8cac162f8a9246650500b0d99b99c8a2c46b2919e41f8450940de073",
+      "lastAccepted": "frontend",
+      "outputsPresent": [],
+      "pass": true,
+      "published": false,
+      "stage": "generic-semantic",
+      "status": "Rejected"
+    },
+    {
+      "compilerExit": 1,
+      "diagnostics": [
+        {
+          "code": "TypeArgumentMismatch",
+          "detail": {
+            "actual": "U8",
+            "definition": "app.run",
+            "expected": "U32",
+            "operation": "id8"
+          },
+          "stage": "generic-semantic"
+        }
+      ],
+      "id": "incompatible-arg",
+      "inputHash": "sha256:7d2d999a585402fef880efbd85680d27c2d4ff32d985ef88dfb97944f9627fd6",
+      "lastAccepted": "frontend",
+      "outputsPresent": [],
+      "pass": true,
+      "published": false,
+      "stage": "generic-semantic",
+      "status": "Rejected"
+    },
+    {
+      "compilerExit": 1,
+      "diagnostics": [
+        {
+          "code": "MissingConstraintWitness",
+          "detail": {
+            "chain": [
+              {
+                "definition": "app.run",
+                "typeArgs": []
+              },
+              {
+                "definition": "lib.forward",
+                "typeArgs": [
+                  "U8"
+                ]
+              }
+            ],
+            "definition": "lib.forward",
+            "typeArgs": [
+              "U8"
+            ]
+          },
+          "stage": "concrete-instances"
+        }
+      ],
+      "id": "missing-witness",
+      "inputHash": "sha256:44d3d3a39fd80ad28a15c37f5a4291e204f08a73df9f95466bd8ede4f1a12aa8",
+      "lastAccepted": "generic-semantic",
+      "outputsPresent": [],
+      "pass": true,
+      "published": false,
+      "stage": "concrete-instances",
+      "status": "Rejected"
+    },
+    {
+      "compilerExit": 1,
+      "diagnostics": [
+        {
+          "code": "AmbiguousConstraintWitness",
+          "detail": {
+            "chain": [
+              {
+                "definition": "app.run",
+                "typeArgs": []
+              },
+              {
+                "definition": "lib.forward",
+                "typeArgs": [
+                  "U8"
+                ]
+              }
+            ],
+            "definition": "lib.forward",
+            "typeArgs": [
+              "U8"
+            ]
+          },
+          "stage": "concrete-instances"
+        }
+      ],
+      "id": "ambiguous-witness",
+      "inputHash": "sha256:8c7f350b70925874e5163eca8bfee7a14178b447ffc4fe87c0015e71811ab03c",
+      "lastAccepted": "generic-semantic",
+      "outputsPresent": [],
+      "pass": true,
+      "published": false,
+      "stage": "concrete-instances",
+      "status": "Rejected"
+    },
+    {
+      "compilerExit": 1,
+      "diagnostics": [
+        {
+          "code": "OperationRequiresConstraint",
+          "detail": {
+            "definition": "lib.unreachable",
+            "operation": "saved"
+          },
+          "stage": "generic-semantic"
+        }
+      ],
+      "id": "unused-body-without-constraint",
+      "inputHash": "sha256:fe5f65c56ef082ef09b5923c90a57be545d078b25079e0a8053e0238b196eb45",
+      "lastAccepted": "frontend",
+      "outputsPresent": [],
+      "pass": true,
+      "published": false,
+      "stage": "generic-semantic",
+      "status": "Rejected"
+    },
+    {
+      "compilerExit": 1,
+      "diagnostics": [
+        {
+          "code": "AmbiguousTypeInference",
+          "detail": {
+            "callee": "lib.none",
+            "definition": "app.run",
+            "operation": "unused"
+          },
+          "stage": "generic-semantic"
+        }
+      ],
+      "id": "ambiguous-local-inference",
+      "inputHash": "sha256:a8f9009ca9051695dec16ed1269e0f1d77d824c0f88cbc226fd71a9f7b9dea13",
+      "lastAccepted": "frontend",
+      "outputsPresent": [],
+      "pass": true,
+      "published": false,
+      "stage": "generic-semantic",
+      "status": "Rejected"
+    },
+    {
+      "compilerExit": 1,
+      "diagnostics": [
+        {
+          "code": "ResultTypeMismatch",
+          "detail": {
+            "actual": {
+              "param": "T"
+            },
+            "definition": "lib.broken",
+            "expected": "U32",
+            "return": "v"
+          },
+          "stage": "generic-semantic"
+        }
+      ],
+      "id": "unused-body-bad-result",
+      "inputHash": "sha256:2a76931a787d369bd7679d6d9117a7e136755202aa1fa7991872abe697d1939e",
+      "lastAccepted": "frontend",
+      "outputsPresent": [],
+      "pass": true,
+      "published": false,
+      "stage": "generic-semantic",
+      "status": "Rejected"
+    },
+    {
+      "compilerExit": 1,
+      "diagnostics": [
+        {
+          "code": "ResourceLimit",
+          "detail": {
+            "budgetKind": "maxInstances",
+            "chain": [
+              {
+                "definition": "app.run",
+                "typeArgs": []
+              },
+              {
+                "definition": "lib.step0",
+                "typeArgs": [
+                  "U8"
+                ]
+              },
+              {
+                "definition": "lib.step1",
+                "typeArgs": [
+                  "U8"
+                ]
+              },
+              {
+                "definition": "lib.step2",
+                "typeArgs": [
+                  "U8"
+                ]
+              },
+              {
+                "definition": "lib.step3",
+                "typeArgs": [
+                  "U8"
+                ]
+              },
+              {
+                "definition": "lib.step4",
+                "typeArgs": [
+                  "U8"
+                ]
+              },
+              {
+                "definition": "lib.step5",
+                "typeArgs": [
+                  "U8"
+                ]
+              },
+              {
+                "definition": "lib.step6",
+                "typeArgs": [
+                  "U8"
+                ]
+              },
+              {
+                "definition": "lib.step7",
+                "typeArgs": [
+                  "U8"
+                ]
+              },
+              {
+                "definition": "lib.step8",
+                "typeArgs": [
+                  "U8"
+                ]
+              },
+              {
+                "definition": "lib.step9",
+                "typeArgs": [
+                  "U8"
+                ]
+              },
+              {
+                "definition": "lib.step10",
+                "typeArgs": [
+                  "U8"
+                ]
+              },
+              {
+                "definition": "lib.step11",
+                "typeArgs": [
+                  "U8"
+                ]
+              },
+              {
+                "definition": "lib.step12",
+                "typeArgs": [
+                  "U8"
+                ]
+              }
+            ],
+            "definition": "lib.step12",
+            "limit": 12,
+            "typeArgs": [
+              "U8"
+            ]
+          },
+          "stage": "concrete-instances"
+        }
+      ],
+      "id": "instance-budget",
+      "inputHash": "sha256:89d2158ad87df41914df5dd19211e111a556cc3dc25c09b548277a07602c71f0",
+      "lastAccepted": "generic-semantic",
+      "outputsPresent": [],
+      "pass": true,
+      "published": false,
+      "stage": "concrete-instances",
+      "status": "Rejected"
+    },
+    {
+      "compilerExit": 1,
+      "diagnostics": [
+        {
+          "code": "ResourceLimit",
+          "detail": {
+            "budgetKind": "maxTypeDepth",
+            "chain": [
+              {
+                "definition": "app.run",
+                "typeArgs": []
+              },
+              {
+                "definition": "lib.grow",
+                "typeArgs": [
+                  "U8"
+                ]
+              },
+              {
+                "definition": "lib.grow",
+                "typeArgs": [
+                  {
+                    "args": [
+                      "U8"
+                    ],
+                    "sum": "lib.Phantom",
+                    "version": 1
+                  }
+                ]
+              },
+              {
+                "definition": "lib.grow",
+                "typeArgs": [
+                  {
+                    "args": [
+                      {
+                        "args": [
+                          "U8"
+                        ],
+                        "sum": "lib.Phantom",
+                        "version": 1
+                      }
+                    ],
+                    "sum": "lib.Phantom",
+                    "version": 1
+                  }
+                ]
+              },
+              {
+                "definition": "lib.grow",
+                "typeArgs": [
+                  {
+                    "args": [
+                      {
+                        "args": [
+                          {
+                            "args": [
+                              "U8"
+                            ],
+                            "sum": "lib.Phantom",
+                            "version": 1
+                          }
+                        ],
+                        "sum": "lib.Phantom",
+                        "version": 1
+                      }
+                    ],
+                    "sum": "lib.Phantom",
+                    "version": 1
+                  }
+                ]
+              },
+              {
+                "definition": "lib.grow",
+                "typeArgs": [
+                  {
+                    "args": [
+                      {
+                        "args": [
+                          {
+                            "args": [
+                              {
+                                "args": [
+                                  "U8"
+                                ],
+                                "sum": "lib.Phantom",
+                                "version": 1
+                              }
+                            ],
+                            "sum": "lib.Phantom",
+                            "version": 1
+                          }
+                        ],
+                        "sum": "lib.Phantom",
+                        "version": 1
+                      }
+                    ],
+                    "sum": "lib.Phantom",
+                    "version": 1
+                  }
+                ]
+              },
+              {
+                "definition": "lib.grow",
+                "typeArgs": [
+                  {
+                    "args": [
+                      {
+                        "args": [
+                          {
+                            "args": [
+                              {
+                                "args": [
+                                  {
+                                    "args": [
+                                      "U8"
+                                    ],
+                                    "sum": "lib.Phantom",
+                                    "version": 1
+                                  }
+                                ],
+                                "sum": "lib.Phantom",
+                                "version": 1
+                              }
+                            ],
+                            "sum": "lib.Phantom",
+                            "version": 1
+                          }
+                        ],
+                        "sum": "lib.Phantom",
+                        "version": 1
+                      }
+                    ],
+                    "sum": "lib.Phantom",
+                    "version": 1
+                  }
+                ]
+              }
+            ],
+            "definition": "lib.grow",
+            "limit": 4,
+            "typeArgs": [
+              {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "args": [
+                          {
+                            "args": [
+                              {
+                                "args": [
+                                  "U8"
+                                ],
+                                "sum": "lib.Phantom",
+                                "version": 1
+                              }
+                            ],
+                            "sum": "lib.Phantom",
+                            "version": 1
+                          }
+                        ],
+                        "sum": "lib.Phantom",
+                        "version": 1
+                      }
+                    ],
+                    "sum": "lib.Phantom",
+                    "version": 1
+                  }
+                ],
+                "sum": "lib.Phantom",
+                "version": 1
+              }
+            ]
+          },
+          "stage": "concrete-instances"
+        }
+      ],
+      "id": "growing-recursion",
+      "inputHash": "sha256:8673b4087fcdea724ca1f14430c252a8f6476d78173ad07921a49db32747ba4e",
+      "lastAccepted": "generic-semantic",
+      "outputsPresent": [],
+      "pass": true,
+      "published": false,
+      "stage": "concrete-instances",
+      "status": "Rejected"
+    },
+    {
+      "compilerExit": 1,
+      "diagnostics": [
+        {
+          "code": "ResourceLimit",
+          "detail": {
+            "budgetKind": "maxPayloadWords",
+            "chain": [
+              {
+                "definition": "app.run",
+                "typeArgs": []
+              },
+              {
+                "definition": "lib.Maybe",
+                "typeArgs": [
+                  {
+                    "args": [
+                      "U8"
+                    ],
+                    "sum": "lib.Maybe",
+                    "version": 1
+                  }
+                ]
+              }
+            ],
+            "definition": "lib.Maybe",
+            "limit": 1,
+            "required": 2,
+            "typeArgs": [
+              {
+                "args": [
+                  "U8"
+                ],
+                "sum": "lib.Maybe",
+                "version": 1
+              }
+            ],
+            "variant": "Some"
+          },
+          "stage": "concrete-instances"
+        }
+      ],
+      "id": "nested-payload-width",
+      "inputHash": "sha256:d6517534c0fab71b3962d19d3c49d544961238d86de3aee7b70c37ae911edc84",
+      "lastAccepted": "generic-semantic",
+      "outputsPresent": [],
+      "pass": true,
+      "published": false,
+      "stage": "concrete-instances",
+      "status": "Rejected"
+    },
+    {
+      "compilerExit": 1,
+      "diagnostics": [
+        {
+          "code": "UnknownConstraint",
+          "detail": {
+            "interface": "traits.NoSuchMarker",
+            "version": 1
+          },
+          "stage": "generic-semantic"
+        }
+      ],
+      "id": "unknown-interface",
+      "inputHash": "sha256:2a355280c252d79d0f74b11fb2f2533b00b7d02707ecb262ef3c41b702a7cc90",
+      "lastAccepted": "frontend",
+      "outputsPresent": [],
+      "pass": true,
+      "published": false,
+      "stage": "generic-semantic",
+      "status": "Rejected"
+    },
+    {
+      "compilerExit": 1,
+      "diagnostics": [
+        {
+          "code": "OrphanWitness",
+          "detail": {
+            "definition": "app.foreignCopy",
+            "interface": {
+              "interface": "traits.Copy",
+              "version": 1
+            },
+            "type": "U8"
+          },
+          "stage": "generic-semantic"
+        }
+      ],
+      "id": "orphan-witness",
+      "inputHash": "sha256:2b1e8ddbf76782de58ef6e830bebcbf47529d86be630a7fe78a84a728f4f3ba0",
+      "lastAccepted": "frontend",
+      "outputsPresent": [],
+      "pass": true,
+      "published": false,
+      "stage": "generic-semantic",
+      "status": "Rejected"
+    },
+    {
+      "compilerExit": 1,
+      "diagnostics": [
+        {
+          "code": "InvalidCore1CJ1",
+          "detail": "expected fields id, types, functions",
+          "stage": "frontend"
+        }
+      ],
+      "id": "capability-opt-out",
+      "inputHash": "sha256:b766427f2e89c97e510d956a5f219235fafa332f098dbc3a4d2b5a7695998cb4",
+      "lastAccepted": "profile",
+      "outputsPresent": [],
+      "pass": true,
+      "published": false,
+      "stage": "frontend",
+      "status": "Rejected"
+    },
+    {
+      "compilerExit": 1,
+      "diagnostics": [
+        {
+          "code": "InaccessibleDefinition",
+          "detail": {
+            "definition": "traits.Copy",
+            "module": "lib"
+          },
+          "stage": "generic-semantic"
+        }
+      ],
+      "id": "out-of-scope-interface",
+      "inputHash": "sha256:90be4228f6f35db4e718eeeac3ec9d9e3eeaaff3322f889fd455dd94104405a0",
+      "lastAccepted": "frontend",
+      "outputsPresent": [],
+      "pass": true,
+      "published": false,
+      "stage": "generic-semantic",
+      "status": "Rejected"
+    },
+    {
+      "compilerExit": 1,
+      "diagnostics": [
+        {
+          "code": "TypeArgumentMismatch",
+          "detail": {
+            "actual": {
+              "args": [
+                "U32"
+              ],
+              "sum": "lib.Maybe",
+              "version": 1
+            },
+            "definition": "app.run",
+            "expected": {
+              "args": [
+                "U8"
+              ],
+              "sum": "lib.Maybe",
+              "version": 1
+            },
+            "operation": "x"
+          },
+          "stage": "generic-semantic"
+        }
+      ],
+      "id": "nominal-argument-mismatch",
+      "inputHash": "sha256:eed3819fc38f9ad69f697ff1fa2943b6afd7da66cc7e440bd152ac9a3d961042",
+      "lastAccepted": "frontend",
+      "outputsPresent": [],
+      "pass": true,
+      "published": false,
+      "stage": "generic-semantic",
+      "status": "Rejected"
+    }
+  ],
+  "compilerHash": "sha256:5ad75a7d61f7d96181c588db99fa69047fa6e375205058d1549ca50304a12ee2",
+  "format": "AURA.Core1.GenericContractRun/1",
+  "matrixHash": "sha256:96df517731cf54cccbd998c1d4fa6c1163da6090166fd55ca9216910d8ccc322",
+  "packageHash": "sha256:632ac252e0439ad8ca94c40d6b81229ea6832e18f4a04625fed97611f731dfc9",
+  "pass": true
+}

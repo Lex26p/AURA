@@ -5,22 +5,33 @@
 
 extern uint32_t compile_core1(uint32_t *words)
     __asm__("aura_f_61757261436f726531436f6d70696c6572_617070_636f6d70696c65436f726531");
+extern uint32_t compile_generics(uint32_t *words)
+    __asm__("aura_f_61757261436f726531436f6d70696c6572_617070_636f6d70696c6547656e6572696373");
 
 int main(int argc, char **argv) {
     static uint32_t words[4096];
     if (argc == 2 && strcmp(argv[1], "--version") == 0) {
-        puts("AURA Core1 Compiler R2/1; implementation Core0 RC1");
+        puts("AURA Core1 Compiler R3/1; implementation Core0 RC1");
         return 0;
     }
-    if (argc != 1 || fread(words, sizeof(words), 1, stdin) != 1 || fgetc(stdin) != EOF)
+    int generic = argc == 2 && strcmp(argv[1], "--generics") == 0;
+    if ((!generic && argc != 1) || fread(words, sizeof(words), 1, stdin) != 1 || fgetc(stdin) != EOF)
         return 64;
     /* Only input planes cross the boundary. Scratch and output planes belong
        exclusively to this invocation, even for callers using the binary ABI. */
-    memset(words + 6, 0, (16 - 6) * sizeof(*words));
-    memset(words + 240, 0, (304 - 240) * sizeof(*words));
-    memset(words + 1552, 0, (2064 - 1552) * sizeof(*words));
-    memset(words + 2576, 0, (4096 - 2576) * sizeof(*words));
-    uint32_t accepted = compile_core1(words);
+    uint32_t accepted;
+    if (generic) {
+        memset(words + 8, 0, 8 * sizeof(*words));
+        if (words[0] == 6 || words[0] == 7)
+            memset(words + 3584, 0, (4096 - 3584) * sizeof(*words));
+        accepted = compile_generics(words);
+    } else {
+        memset(words + 6, 0, (16 - 6) * sizeof(*words));
+        memset(words + 240, 0, (304 - 240) * sizeof(*words));
+        memset(words + 1552, 0, (2064 - 1552) * sizeof(*words));
+        memset(words + 2576, 0, (4096 - 2576) * sizeof(*words));
+        accepted = compile_core1(words);
+    }
     if (fwrite(words, sizeof(words), 1, stdout) != 1)
         return 74;
     return accepted == 1 ? 0 : 1;
