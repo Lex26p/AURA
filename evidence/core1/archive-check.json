@@ -1,0 +1,59 @@
+{
+  "bootstrapInputRecovery": {
+    "installRoot": "/mnt/c/Projects/AURA",
+    "logicalUnits": 102,
+    "partitionID": "sha256:8df5ae483b3f6249b83098b722ccf390ef30542158ac68c0b721c4a612e3dc53",
+    "physicalUnits": 107,
+    "sourceCommit": "ef8aa9ed1a32669b2531be235f977f5c795293aa",
+    "sourceSnapshotID": "sha256:226c73c19793df264e7c304cacd0ce8ce793c8c7da5cb0f1dd6b27d74f81faa1"
+  },
+  "format": "AURA.Core0Archive/1",
+  "inventory": {
+    "archiveTree": "30a043a0308a20f90051edafcdeff7963ac1cd17",
+    "baseGitCommit": "e02bfc00b1d02cf99e574301dfcb4d2d6d1eaad3",
+    "baseIsAncestor": true,
+    "identicalGitBlobsAndModes": true,
+    "inventoryEncoding": "sorted path: mode NUL path NUL SHA256(Git blob contents)",
+    "inventorySHA256": "5cd02659dd5fedb645f840ac78ff938742eadf7f692f764aecf78a5fb650f3c3",
+    "paths": 1141
+  },
+  "recovery": {
+    "adapterAudit": {
+      "nativeLibraryLoads": 0,
+      "pythonProducerCalls": 0,
+      "tools": {
+        "as": 5,
+        "ld": 2,
+        "llvm-objdump-21": 1,
+        "nm": 1,
+        "objcopy": 1,
+        "objdump": 5,
+        "readelf": 2
+      }
+    },
+    "buildID": "sha256:cfd374437ee18b605f6df91252894944239cb67bda8e8d8b396ec9dfd3ce34e3",
+    "elf": "sha256:39daa95b7d4d61c157cc340ba4517eaf2a7c36c284b04316c5f197ba130fa862",
+    "exitCode": 57,
+    "identicalW810Artifacts": 19,
+    "manifest": "sha256:57060eb678c293c6fe78cb6c691da547ca64756f46f4d1b077560ec04abe1ebf",
+    "project": "bootstrapMeter",
+    "reused": [],
+    "revision": "sha256:9307d1818af0e9f912473a6d49c07679fa7675f6b6c9df023246560f47071a4d",
+    "source": "sha256:0c9d44d9bada9e964d1c72296ec19677f3c4e6ab79a3b87c20d813ef811d484a",
+    "stderrHex": "",
+    "stdoutHex": "3900",
+    "validationID": "sha256:95f479499f9d511ae94d6666725395535c4c858208bc8df3048bdb72bfc5518f",
+    "version": "aura-stage2 W8.10 linux-x64 core0"
+  },
+  "release": {
+    "files": 34,
+    "sha256sums": "sha256:e2ca8ea49178d777e7d632f600e9535f4ef555223ae4510318d3b774dc5049d2",
+    "stage0BuildID": "sha256:b1b15810e0df1a5da4c8f9b81c81565effe2856e8df28be08c524b573015c484",
+    "stage1": "9df8729701c9c3a2671def8241862185fa054ea4d064bcd5e13aa974f9d5ffee",
+    "stage2": "8fef02cb8b421c4ff708227978a4f33d198356c805499c448d3a189138002973",
+    "stage2BuildID": "sha256:a7f35802c3334a56e6ae1f69cc738829bf26e49202ab5b8ad53a6c980c72f235",
+    "stage2Manifest": "dc8e8957673c31e793ed810ba3e8e66e0ddb62be6758befa5643dee9f36e409b",
+    "w810NativeObjects": 107
+  },
+  "status": "Accepted"
+}

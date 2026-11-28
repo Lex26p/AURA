@@ -1,0 +1,6 @@
+{
+  "id": "operations",
+  "version": 1,
+  "operations": ["const", "construct", "call", "match", "add"],
+  "matchYields": ["payload", "const", "widen", "equal"]
+}

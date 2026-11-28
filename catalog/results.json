@@ -1,0 +1,6 @@
+{
+  "id": "results",
+  "version": 1,
+  "closedSum": {"abi": "linux-sysv-amd64.aura-core1/1", "size": 8, "align": 4, "endianness": "little", "tagOffset": 0, "payloadOffset": 4, "tagOrder": "ascending-ascii-variant-id", "unitPayload": 0},
+  "core0Interop": "No implicit conversion to a Core0 Result codec"
+}

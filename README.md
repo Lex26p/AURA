@@ -1,0 +1,39 @@
+# AURA Core1
+
+В этом дереве разрабатывается профиль **Core1/1**. Его первое расширение — закрытые суммы с типизированной нагрузкой, передачей значения между модулями и проверкой всех ветвей разбора. Принятый Core0 RC1 сохранён вместе с историей и средствами воспроизведения. [Контракт Core1](spec/Core1.md) · [Отчёт приёмки R2](evidence/core1/R2_ACCEPTANCE.md)
+
+## Сборка примера
+
+Проверенное окружение — Linux x86-64 в WSL2 Ubuntu 26.04. Для сборки нужны Python 3 с `hashlib.file_digest`, системный `cc`, инструменты GNU binutils и LLVM из окружения W8.10, а также `bwrap` с доступными пользовательскими пространствами имён и временным overlay. Инструменты архивной цепочки идентифицируются по версиям и хешам. [Окружение и восстановление](evidence/core1/archive-recovery.md)
+
+```sh
+./aura inspect examples/lookup.cj1
+./aura build-compiler --output build/core1/compiler/core1c
+./aura build examples/lookup.cj1 --compiler build/core1/compiler/core1c --output build/core1/lookup
+build/core1/lookup
+echo "$?"
+```
+
+Ожидаемый результат последней команды — `41`. Программа выводит результат кодом процесса. Рядом с ELF находятся `lookup.manifest.json` и `lookup.build/` с SIR, OIR, MIR, ассемблером и квитанциями. Подготовленные ELF программы и компилятора вместе с этими материалами доступны в [пакете приёмки](evidence/core1/products.zip).
+
+```sh
+./aura build fixtures/core1/missing-arm.cj1 --output build/core1/rejected
+python3 -B tests/core1_contracts.py
+python3 -B tests/core1/native_frame.py --compiler build/core1/compiler/core1c
+python3 -B tools/core0_verify.py --recover
+```
+
+Первая команда должна завершиться кодом 1 с диагностикой `NonExhaustiveMatch`. Следующие команды проверяют пары входов, границы нативного компилятора и восстановление архивного проекта соответственно. [Матрица ожидаемых результатов](fixtures/core1/cases.json) · [Фактические результаты CLI](evidence/core1/contracts.json)
+
+## Организация проекта
+
+| Каталог | Содержимое |
+|---|---|
+| [spec](spec/Core1.md), [schemas](schemas/core1.json), [catalog](catalog), [manifests](manifests/core1-profile.json) | Контракт Core1, схема документа, версии типов, операций, результатов и профиль проекта |
+| [native/core1-compiler](native/core1-compiler/README.md) | Исходный проект семантического ядра на Core0, Linux-транспорт, читатель и передача принятого плана существующему Backend |
+| [examples](examples/lookup.cj1), [fixtures](fixtures/core1), [tests](tests) | Программа, отрицательные входы и воспроизводимые проверки |
+| [tools](tools), [evidence/core1](evidence/core1/R2_ACCEPTANCE.md) | Вход в архивную цепочку, проверка её целостности, манифесты и результаты R2 |
+| [research](research/README.md) | Архитектурное исследование R1 с привязками к соответствующей ревизии Core0 |
+| [archive/core0-rc1](archive/core0-rc1/README.md) | Спецификации, исходники, проверяющие инструменты, стадии Bootstrap и принятые артефакты Core0 |
+
+Текущая цепочка — **Core0 Stage 2 → компилятор Core1 R2/1 → программа Core1/1**. Проект семантического ядра компилируется архивным Stage 2. Проверка суммы и выбор понижения выполняются этим нативным объектом. Хост читает CJ1, оформляет выбранные операции для переиспользуемого Backend и публикует результат. Для будущих Runtime и стандартной библиотеки зарезервированы имена `runtime/` и `stdlib/`. Они появятся вместе с первой реализацией.

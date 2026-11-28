@@ -1,0 +1,6 @@
+{
+  "id": "types",
+  "version": 1,
+  "scalars": ["U8", "U32"],
+  "sum": {"capability": "closed-sums", "identity": ["project", "module", "id", "version"], "payloads": ["Unit", "U8", "U32"], "ownership": "move"}
+}
