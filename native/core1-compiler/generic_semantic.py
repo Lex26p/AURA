@@ -45,8 +45,10 @@ def unique(items, code, detail):
 
 
 class Program:
+    read_structure = staticmethod(inspect)
+
     def __init__(self, model, image):
-        inspect(model)
+        self.read_structure(model)
         self.project = model["project"]["id"]
         self.entry = model["project"]["entry"]
         self.engine = Engine(image)
@@ -98,13 +100,19 @@ class Program:
             if len(d["params"]) > 1:
                 fail("ResourceLimit", {"definition":qid,"limit":1,"budgetKind":"valueParameters"})
             key = ("function",qid)
-            params = [(p["id"],self.term(p["type"],key)) for p in d["params"]]
-            self.signatures[qid] = params,self.term(d["result"],key)
+            params = [(p["id"],self.signature_type(p["type"],key)) for p in d["params"]]
+            self.signatures[qid] = params,self.signature_type(d["result"],key)
         self.witnesses = self.bind_witnesses()
-        self.bodies = {qid:Body(self,qid).check() for qid in sorted(self.functions)}
+        self.bodies = {qid:self.check_body(qid) for qid in sorted(self.functions)}
         if (self.entry not in self.functions or self.params.get(("function",self.entry))
                 or self.signatures[self.entry] != ([], "U8")):
             fail("InvalidEntry", self.entry)
+
+    def signature_type(self, raw, key):
+        return self.term(raw,key)
+
+    def check_body(self, qid):
+        return Body(self,qid).check()
 
     def access(self, qid, mid):
         if module_of(qid) not in self.visible[mid]:

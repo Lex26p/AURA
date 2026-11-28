@@ -6,21 +6,27 @@
 extern uint32_t compile_core1(uint32_t *words)
     __asm__("aura_f_61757261436f726531436f6d70696c6572_617070_636f6d70696c65436f726531");
 extern uint32_t compile_generics(uint32_t *words)
-    __asm__("aura_f_61757261436f726531436f6d70696c6572_617070_636f6d70696c6547656e6572696373");
+    __asm__("aura_f_61757261436f726531436f6d70696c6572_67656e6572696373_636f6d70696c6547656e6572696373");
+extern uint32_t analyze_borrow(uint32_t *words)
+    __asm__("aura_f_61757261436f726531436f6d70696c6572_6d656d6f7279_616e616c797a65426f72726f77");
 
 int main(int argc, char **argv) {
     static uint32_t words[4096];
     if (argc == 2 && strcmp(argv[1], "--version") == 0) {
-        puts("AURA Core1 Compiler R3/1; implementation Core0 RC1");
+        puts("AURA Core1 Compiler R4/1; implementation Core0 RC1");
         return 0;
     }
     int generic = argc == 2 && strcmp(argv[1], "--generics") == 0;
-    if ((!generic && argc != 1) || fread(words, sizeof(words), 1, stdin) != 1 || fgetc(stdin) != EOF)
+    int memory = argc == 2 && strcmp(argv[1], "--borrow") == 0;
+    if ((!generic && !memory && argc != 1) || fread(words, sizeof(words), 1, stdin) != 1 || fgetc(stdin) != EOF)
         return 64;
     /* Only input planes cross the boundary. Scratch and output planes belong
        exclusively to this invocation, even for callers using the binary ABI. */
     uint32_t accepted;
-    if (generic) {
+    if (memory) {
+        memset(words + 8, 0, 8 * sizeof(*words));
+        accepted = analyze_borrow(words);
+    } else if (generic) {
         memset(words + 8, 0, 8 * sizeof(*words));
         if (words[0] == 6 || words[0] == 7)
             memset(words + 3584, 0, (4096 - 3584) * sizeof(*words));

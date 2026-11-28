@@ -9,16 +9,17 @@ import tempfile
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-DEFAULT = ROOT/"build/core1/r3/compiler/core1c"
+DEFAULT = ROOT/"build/core1/r4/compiler/core1c"
 R2_BUILD = "sha256:358469243a43d2abf8dcbaee817ac8362ad3b9cf30c28fd9519c9bb1abaea65d"
+R3_BUILD = "sha256:649201e9d82d5fc47da45e2a39e2b96a52689ed3de8a5a4ebf80d707d7a6dc4e"
 sys.path.insert(0,str(ROOT/"tools"))
-from core1_profile import MAX_DOCUMENT_BYTES, ProfileError, generics_budget, read_project, uses_generics
+from core1_profile import MAX_DOCUMENT_BYTES, ProfileError, generics_budget, read_project, uses_generics, uses_slices
 from frontend import Diagnostic, admit
 from publication import canonical, destination, digest, file_hash, publish
 import wire
 
 
-def pinned_compiler(path, needs_generics):
+def pinned_compiler(path, model):
     import bootstrap
     from native.stage2.identity import compiler_release
     from w5.support import Fault
@@ -31,9 +32,11 @@ def pinned_compiler(path, needs_generics):
         version = manifest["compilerVersion"]
         if version == "R2/1":
             correct_inputs = manifest["buildID"] == R2_BUILD
+        elif version == "R3/1":
+            correct_inputs = manifest["buildID"] == R3_BUILD
         else:
-            correct_inputs = (version == "R3/1" and manifest["capabilities"] == {"closed-sums":1,"generics":1} and
-                              manifest["inputs"] == {p.name:file_hash(p) for p in (bootstrap.SOURCE,bootstrap.TRANSPORT)})
+            correct_inputs = (version == "R4/1" and manifest["capabilities"] == {"closed-sums":1,"generics":1,"slices":1} and
+                              manifest["inputs"] == {p.name:file_hash(p) for p in bootstrap.sources()})
         ok = (manifest["format"]=="AURA.Core1.CompilerBuild/1"
               and correct_inputs and manifest["implementationProfile"]=="Core0 RC1"
               and manifest["targetLanguageProfile"]=="Core1/1"
@@ -42,8 +45,10 @@ def pinned_compiler(path, needs_generics):
               and manifest["bootstrap"]==compiler_release(bootstrap.STAGE2))
         if not ok:
             raise ValueError("inconsistent identity or hash")
-        if needs_generics and version != "R3/1":
-            raise Diagnostic("UnsupportedCompilerCapability","generics/1","bootstrap","frontend")
+        available = manifest.get("capabilities", {"closed-sums":1})
+        for requested in model["project"]["requires"]:
+            if available.get(requested["id"]) != requested["version"]:
+                raise Diagnostic("UnsupportedCompilerCapability",requested["id"]+"/1","bootstrap","frontend")
         return image, manifest
     except (KeyError,TypeError,ValueError,OSError,Fault) as exc:
         raise Diagnostic("CompilerIdentity",str(exc),"bootstrap",None) from exc
@@ -77,31 +82,46 @@ def build_program(model,output,compiler,work):
     import carrier
     from native.driver.toolchain import build_id, validation_id
     extended = uses_generics(model)
-    if extended:
+    memory = uses_slices(model)
+    if memory:
+        import slice_semantic
+        slice_semantic.inspect(model)
+    elif extended:
         import generics
         generics.inspect(model)
     else:
         concrete = admit(model)
     if compiler is None and not os.path.lexists(DEFAULT):
         build_compiler(DEFAULT)
-    image,producer = pinned_compiler(Path(compiler or DEFAULT), extended)
-    if extended:
-        lowered_model, instances = generics.specialize(model, image, generics_budget())
-        concrete = admit(lowered_model)
-    types,functions,entry,public = concrete
-    plan = wire.analyze(image,types,functions,entry)
-    if plan["status"]!="Accepted":
-        raise Diagnostic(plan["code"],{k:v for k,v in plan.items() if k not in ("code","status")},
-                         "semantic","concrete-instances" if extended else "frontend")
+    image,producer = pinned_compiler(Path(compiler or DEFAULT), model)
     project = model["project"]
-    sir = {"format":"AURA.Core1.SIR/1","project":project,"types":plan["types"],
-           "functions":[{**f,"public":public[f["id"]]} for f in plan["functions"]]}
+    if memory:
+        import slice_carrier
+        plan = slice_semantic.analyze(model,image,generics_budget())
+        entry = plan["entry"]
+        if extended:
+            instances = plan["genericReceipt"]
+        sir = {k:v for k,v in plan.items() if k!="genericReceipt"}
+        sir.update({"format":"AURA.Core1.SIR/1","project":project})
+        carrier_source = slice_carrier.encode(model,plan)
+    else:
+        if extended:
+            lowered_model, instances = generics.specialize(model, image, generics_budget())
+            concrete = admit(lowered_model)
+        types,functions,entry,public = concrete
+        plan = wire.analyze(image,types,functions,entry)
+        if plan["status"]!="Accepted":
+            raise Diagnostic(plan["code"],{k:v for k,v in plan.items() if k not in ("code","status")},
+                             "semantic","concrete-instances" if extended else "frontend")
+        sir = {"format":"AURA.Core1.SIR/1","project":project,"types":plan["types"],
+               "functions":[{**f,"public":public[f["id"]]} for f in plan["functions"]]}
+        carrier_source = carrier.encode(project["id"],entry,plan["functions"],public)
     if extended:
         sir["genericInstances"] = [{"id": item["id"], "concrete": item["concrete"]}
                                    for item in instances["instances"]]
     sir_file,lowered = work/"core1.sir",work/"carrier.cj1"
     sir_file.write_bytes(canonical(sir))
-    lowered.write_bytes(carrier.encode(project["id"],entry,plan["functions"],public))
+    lowered.write_bytes(carrier_source)
     program, report = work/"program",work/"stage2.json"
     checked = run_backend(lowered,program,report)
     w5_path = work/"program.manifest.json"
@@ -126,7 +146,11 @@ def build_program(model,output,compiler,work):
         "cli.py","carrier.py","frontend.py","wire.py","frame_layout.py","publication.py")]
     host_sources += [ROOT/"tools/core1_profile.py",ROOT/"manifests/core1-profile.json"]
     if extended:
+        import generics
         host_sources += [HERE/name for name in generics.HOST_SOURCES]
+    if memory:
+        host_sources += [HERE/name for name in slice_semantic.HOST_SOURCES]
+        host_sources += [HERE/name for name in getattr(slice_carrier,"HOST_SOURCES",("slice_carrier.py",))]
     host_hashes = {p.name:file_hash(p) for p in host_sources}
     catalog_hashes = {name:file_hash(ROOT/"catalog"/(name+".json")) for name in project["catalogs"]}
     if extended:
@@ -154,6 +178,10 @@ def build_program(model,output,compiler,work):
         manifest["generics"] = {"capability":"generics/1", "budget":instances["budget"],
                                 "instances":[{k:item[k] for k in ("kind","id","concrete","machineKey")}
                                              for item in instances["instances"]]}
+    if memory:
+        manifest["slices"] = {"capability":"slices/1","checkedSIR":manifest["intermediates"]["module.sir"],
+                              "physicalOIR":manifest["intermediates"]["module.oir"],
+                              "physicalMIR":manifest["intermediates"]["module.mir"]}
     manifest["buildID"] = digest(b"aura:core1-program:build:1\0"+canonical(manifest))
     return publish(output,program,manifest,artifacts)
 
@@ -174,11 +202,15 @@ def main():
         return build_compiler(args.output)
     if args.command=="inspect":
         model,profile = read_project(args.source)
-        if profile=="Core1" and uses_generics(model):
-            import generics
-            generics.inspect(model)
-        elif profile=="Core1":
-            admit(model)
+        if profile=="Core1":
+            if uses_slices(model):
+                import slice_semantic
+                slice_semantic.inspect(model)
+            elif uses_generics(model):
+                import generics
+                generics.inspect(model)
+            else:
+                admit(model)
         return {"status":"Accepted","profile":profile,"project":model["project"].get("id")}
     output = destination(args.output)
     if output.resolve()==args.source.resolve():

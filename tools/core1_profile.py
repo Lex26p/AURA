@@ -51,6 +51,10 @@ def uses_generics(model):
     return {"id": "generics", "version": 1} in model["project"]["requires"]
 
 
+def uses_slices(model):
+    return {"id": "slices", "version": 1} in model["project"]["requires"]
+
+
 def generics_budget():
     return _metadata(PROFILE)["extensions"]["generics"]["budget"]
 

@@ -17,4 +17,6 @@ fixtures/core1/*.cj1 -text !eol
 fixtures/core1/*.json text eol=lf
 fixtures/core1/r3/*.cj1 -text !eol
 fixtures/core1/r3/*.json text eol=lf
+fixtures/core1/r4/*.cj1 -text !eol
+fixtures/core1/r4/*.json text eol=lf
 native/core1-compiler/*.cj1 -text !eol

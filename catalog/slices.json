@@ -1,0 +1,29 @@
+{
+  "id": "slices",
+  "version": 1,
+  "elements": ["U8", "U32"],
+  "modes": ["read", "mut"],
+  "range": "[start,end)",
+  "region": "owner and current synchronous loan",
+  "representation": ["backing-array-reference", "start:U32", "end:U32"],
+  "effects": ["read", "write", "borrow", "suspend", "end", "restore"],
+  "scope": "local synchronous calls",
+  "bounds": "check before access",
+  "operations": {
+    "array.new":    {"result":"owner(T,N)", "effect":"create local region"},
+    "array.read":   {"result":"T", "right":"owner/read", "bounds":"element fallback or rejection"},
+    "array.write":  {"result":"U8", "right":"owner/exclusive", "bounds":"element fallback or rejection"},
+    "slice.borrow": {"result":"loan(r,T,mode)", "right":"compatible owner range", "bounds":"checked range"},
+    "slice.sub":    {"result":"loan(r,T,mode)", "right":"live parent permitting requested mode", "bounds":"checked range"},
+    "slice.split":  {"result":"two exclusive loans in r", "right":"live exclusive parent", "bounds":"checked midpoint"},
+    "slice.read":   {"result":"T", "right":"live read or mut", "bounds":"element fallback or rejection"},
+    "slice.write":  {"result":"U8", "right":"live mut", "bounds":"element fallback or rejection"},
+    "slice.len":    {"result":"U32", "right":"live read or mut"},
+    "slice.empty":  {"result":"U8", "right":"live read or mut"},
+    "loan.end":     {"result":"no value", "right":"live loan without dependent children"},
+    "bound.add":    {"result":"U32", "bounds":"checked addition"},
+    "eq":           {"result":"U8", "arguments":"two scalars of identical type"},
+    "escape":       {"result":"rejection", "effect":"attempt to export a local loan"}
+  },
+  "diagnostics": ["InvalidSliceRange","Bounds","BoundOverflow","UnprovenBounds","BorrowConflict","UseAfterEnd","SuspendedBorrow","ImmutableWrite","UnfinishedDerivedBorrow","UnfinishedBorrow","EscapingBorrow","ElementTypeMismatch","ResourceLimit"]
+}
