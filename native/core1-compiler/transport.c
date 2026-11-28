@@ -11,22 +11,29 @@ extern uint32_t analyze_borrow(uint32_t *words)
     __asm__("aura_f_61757261436f726531436f6d70696c6572_6d656d6f7279_616e616c797a65426f72726f77");
 extern uint32_t analyze_allocation(uint32_t *words)
     __asm__("aura_f_61757261436f726531436f6d70696c6572_616c6c6f636174696f6e_616e616c797a65416c6c6f636174696f6e");
+extern uint8_t capture_allowed(uint32_t)
+    __asm__("aura_f_617572615236506f6c696379_706f6c696379_646563696465");
 
 int main(int argc, char **argv) {
     static uint32_t words[4096];
     if (argc == 2 && strcmp(argv[1], "--version") == 0) {
-        puts("AURA Core1 Compiler R5/1; implementation Core0 RC1");
+        puts("AURA Core1 Compiler R6/1; producer Core1 R5/1");
         return 0;
     }
     int generic = argc == 2 && strcmp(argv[1], "--generics") == 0;
     int memory = argc == 2 && strcmp(argv[1], "--borrow") == 0;
     int allocation = argc == 2 && strcmp(argv[1], "--allocation") == 0;
-    if ((!generic && !memory && !allocation && argc != 1) || fread(words, sizeof(words), 1, stdin) != 1 || fgetc(stdin) != EOF)
+    int tasks = argc == 2 && strcmp(argv[1], "--tasks") == 0;
+    if ((!generic && !memory && !allocation && !tasks && argc != 1) || fread(words, sizeof(words), 1, stdin) != 1 || fgetc(stdin) != EOF)
         return 64;
     /* Only input planes cross the boundary. Scratch and output planes belong
        exclusively to this invocation, even for callers using the binary ABI. */
     uint32_t accepted;
-    if (allocation) {
+    if (tasks) {
+        memset(words + 8, 0, 8 * sizeof(*words));
+        accepted = capture_allowed(words[0]);
+        words[10] = accepted;
+    } else if (allocation) {
         memset(words + 8, 0, 8 * sizeof(*words));
         accepted = analyze_allocation(words);
     } else if (memory) {

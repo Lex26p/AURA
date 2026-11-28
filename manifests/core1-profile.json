@@ -4,7 +4,7 @@
   "format": "AURA.Core1.CJ1/1",
   "target": "linux-x64/1",
   "abi": "linux-sysv-amd64.aura-core1/1",
-  "capabilities": {"closed-sums": 1, "generics": 1, "slices": 1, "allocation": 1},
+  "capabilities": {"closed-sums": 1, "generics": 1, "slices": 1, "allocation": 1, "tasks": 1, "async": 1, "channels": 1},
   "catalogs": {"types": 1, "operations": 1, "results": 1},
   "extensions": {
     "generics": {
@@ -12,6 +12,9 @@
       "budget": {"maxInstances": 12, "maxTypeDepth": 4, "maxPayloadWords": 1}
     },
     "slices": {"catalogs": {"slices": 1}},
-    "allocation": {"catalogs": {"allocation": 1}, "requires": ["slices"]}
+    "allocation": {"catalogs": {"allocation": 1}, "requires": ["slices"]},
+    "tasks": {"catalogs": {"tasks": 1}, "requires": ["allocation"]},
+    "async": {"catalogs": {"async": 1}, "requires": ["tasks"]},
+    "channels": {"catalogs": {"channels": 1}, "requires": ["tasks"]}
   }
 }

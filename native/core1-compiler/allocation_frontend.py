@@ -36,8 +36,8 @@ class Syntax:
         require(raw["mode"] in slice_frontend.MODES,"Buf arguments require read or mut")
         return True
 
-    @staticmethod
-    def operation(op,generic,depth):
+    @classmethod
+    def operation(cls,op,generic,depth):
         tag = op["op"]
         if tag not in ALLOCATION_OPS:
             return False
@@ -71,7 +71,7 @@ class Syntax:
         if "onError" in op:
             handler = op["onError"]
             if tag!="result.value" and isinstance(handler,dict):
-                slice_frontend.block(handler,generic,depth+1,Syntax)
+                slice_frontend.block(handler,generic,depth+1,cls)
             else:
                 number(handler)
         return True

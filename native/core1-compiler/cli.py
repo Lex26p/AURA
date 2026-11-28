@@ -9,12 +9,12 @@ import tempfile
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-DEFAULT = ROOT/"build/core1/r5/compiler/core1c"
+DEFAULT = ROOT/"build/core1/r6/compiler/core1c"
 R2_BUILD = "sha256:358469243a43d2abf8dcbaee817ac8362ad3b9cf30c28fd9519c9bb1abaea65d"
 R3_BUILD = "sha256:649201e9d82d5fc47da45e2a39e2b96a52689ed3de8a5a4ebf80d707d7a6dc4e"
 R4_BUILD = "sha256:b84a5b9ab788724d2a827060115292d7f4cc8931de15c52d11061bab5108c48a"
 sys.path.insert(0,str(ROOT/"tools"))
-from core1_profile import MAX_DOCUMENT_BYTES, ProfileError, generics_budget, read_project, uses_allocation, uses_generics, uses_slices
+from core1_profile import MAX_DOCUMENT_BYTES, ProfileError, generics_budget, read_project, uses_allocation, uses_generics, uses_slices, uses_tasks
 from frontend import Diagnostic, admit
 from publication import canonical, destination, digest, file_hash, publish
 import wire
@@ -37,11 +37,15 @@ def pinned_compiler(path, model):
             correct_inputs = manifest["buildID"] == R3_BUILD
         elif version == "R4/1":
             correct_inputs = manifest["buildID"] == R4_BUILD
+        elif version == "R5/1":
+            correct_inputs = manifest["buildID"] == bootstrap.R5_BUILD
         else:
-            correct_inputs = (version == "R5/1" and manifest["capabilities"] == {"closed-sums":1,"generics":1,"slices":1,"allocation":1} and
+            correct_inputs = (version == "R6/1" and manifest["producer"]["buildID"]==bootstrap.R5_BUILD and
+                              manifest["producer"]["hostArchive"]==bootstrap.R5_HOST_SHA and
+                              manifest["capabilities"] == {"closed-sums":1,"generics":1,"slices":1,"allocation":1,"tasks":1,"async":1,"channels":1} and
                               manifest["inputs"] == {p.name:file_hash(p) for p in bootstrap.sources()})
         ok = (manifest["format"]=="AURA.Core1.CompilerBuild/1"
-              and correct_inputs and manifest["implementationProfile"]=="Core0 RC1"
+              and correct_inputs and manifest["implementationProfile"]==("Core0 RC1 + Core1/1" if version=="R6/1" else "Core0 RC1")
               and manifest["targetLanguageProfile"]=="Core1/1"
               and manifest["artifactHash"]==file_hash(image)
               and manifest["buildID"]==digest(b"aura:core1-compiler:build:1\0"+canonical(without_id))
@@ -67,6 +71,10 @@ def build_compiler(path):
         for unit,_,_ in bootstrap.UNITS:
             receipts[unit+".manifest.json"] = work/unit/"compiler-unit.manifest.json"
             receipts[unit+".validation.json"] = work/unit/"core0-driver.json"
+        receipts["tasks.manifest.json"] = work/"tasks/policy.manifest.json"
+        receipts["tasks.validation.json"] = work/"tasks/r5-driver.json"
+        receipts["tasks.backend.json"] = work/"tasks/object-image.manifest.json"
+        receipts["tasks.sir"] = work/"tasks/policy.build/module.sir"
         return publish(target,image,manifest,receipts)
 
 
@@ -92,7 +100,11 @@ def build_program(model,output,compiler,work):
     extended = uses_generics(model)
     memory = uses_slices(model)
     allocation = uses_allocation(model)
-    if allocation:
+    tasks = uses_tasks(model)
+    if tasks:
+        import task_semantic
+        task_semantic.inspect(model)
+    elif allocation:
         import allocation_semantic
         allocation_semantic.inspect(model)
     elif memory:
@@ -111,10 +123,17 @@ def build_program(model,output,compiler,work):
         import slice_semantic
         import slice_carrier
         if allocation:
+            import allocation_semantic
             import allocation_carrier
             import allocation_link
-            plan = allocation_semantic.analyze(model,image,generics_budget())
-            carrier_source = allocation_carrier.encode(model,plan)
+            if tasks:
+                import task_carrier
+                import task_link
+                plan = task_semantic.analyze(model,image,generics_budget())
+                carrier_source = task_carrier.encode(model,plan)
+            else:
+                plan = allocation_semantic.analyze(model,image,generics_budget())
+                carrier_source = allocation_carrier.encode(model,plan)
         else:
             plan = slice_semantic.analyze(model,image,generics_budget())
             carrier_source = slice_carrier.encode(model,plan)
@@ -162,7 +181,10 @@ def build_program(model,output,compiler,work):
     if json.loads((ir/"sources.json").read_bytes()) != [json.loads(lowered.read_bytes())]:
         raise Diagnostic("BackendIdentity","carrier source capture","elf","backend")
     if allocation:
-        program,runtime_link = allocation_link.link(work,ir,w5,model)
+        if tasks:
+            program,runtime_link = task_link.link(work,ir,w5,model,plan)
+        else:
+            program,runtime_link = allocation_link.link(work,ir,w5,model)
         if runtime_link["artifactHash"]!=file_hash(program):
             raise Diagnostic("RuntimeLinkIdentity","final ELF hash","elf","backend")
         link_record = work/"runtime-link.json"
@@ -180,6 +202,9 @@ def build_program(model,output,compiler,work):
     if allocation:
         host_sources += [HERE/name for name in allocation_semantic.HOST_SOURCES]
         host_sources += [HERE/"allocation_carrier.py",HERE/"allocation_link.py"]
+    if tasks:
+        host_sources += [HERE/name for name in task_semantic.HOST_SOURCES]
+        host_sources += [HERE/"task_carrier.py",HERE/"task_link.py"]
     host_hashes = {p.name:file_hash(p) for p in host_sources}
     catalog_hashes = {name:file_hash(ROOT/"catalog"/(name+".json")) for name in project["catalogs"]}
     if extended:
@@ -214,6 +239,9 @@ def build_program(model,output,compiler,work):
     if allocation:
         manifest["allocation"] = {"capability":"allocation/1","runtimeLink":runtime_link,
                                   "backendImage":w5["artifactHash"]}
+    if tasks:
+        manifest["concurrency"] = {"capabilities":[r for r in project["requires"] if r["id"] in ("tasks","async","channels")],
+                                   "producer":producer["producer"],"runtimeLink":manifest["intermediates"]["runtime-link.json"]}
     manifest["buildID"] = digest(b"aura:core1-program:build:1\0"+canonical(manifest))
     return publish(output,program,manifest,artifacts)
 
@@ -235,7 +263,10 @@ def main():
     if args.command=="inspect":
         model,profile = read_project(args.source)
         if profile=="Core1":
-            if uses_allocation(model):
+            if uses_tasks(model):
+                import task_semantic
+                task_semantic.inspect(model)
+            elif uses_allocation(model):
                 import allocation_semantic
                 allocation_semantic.inspect(model)
             elif uses_slices(model):

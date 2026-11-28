@@ -1,0 +1,1 @@
+{"id":"channels","version":1,"requires":["tasks/1"],"operations":["channel.new","channel.send","channel.receive","channel.close","channel.end"],"ordering":"accepted FIFO","capacity":"fixed","send":["Ok","Full","Closed"],"receive":["Ok","Empty","Closed"],"ownership":"transfer at successful enqueue or dequeue"}

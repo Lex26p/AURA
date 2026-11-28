@@ -1,0 +1,1106 @@
+{
+  "buildID": "sha256:276b1733ad6707799aac999260b0192a4d9cbb9a7cc8ba21ddbf6a248252a11d",
+  "cases": [
+    {
+      "buildID": "sha256:0cedfb374535e13e6e9154d1ffbbaede4b2a9007abd5cd2bb82ca65b1d9256a0",
+      "elf": "sha256:5e8e170bdf88069c47a5cfde2aa4d47b09c3f612a898cc234373b724f79b819e",
+      "expected": 38,
+      "id": "workers",
+      "pass": true,
+      "published": true,
+      "receipt": "sha256:c006e4d97be9b417a3ef37fe43b01caa8b5e0784be8c47b5435df0a30204efa6",
+      "runs": [
+        {
+          "exit": 38,
+          "stderrHex": "",
+          "stdoutHex": "",
+          "workers": 1
+        },
+        {
+          "exit": 38,
+          "stderrHex": "",
+          "stdoutHex": "",
+          "workers": 2
+        }
+      ],
+      "runtimeObject": "sha256:e9e14337f8d608dd2b03d5ac85697aa5a2151266986cff6abc7d90c7402c2dc9",
+      "sourceHash": "sha256:62e97fde07de1d7bde784f685810e8c857266816b7f89f08fd51fe570d64a7f0",
+      "status": "Accepted"
+    },
+    {
+      "buildID": "sha256:9a6c026cc05cf1b3db496c9326e5eedfc15e644cc636831c943ea595e0e2cfdc",
+      "elf": "sha256:e48aca68f0d70fc88a860b924fef1aac87b1c00775d0e5a8631e075fa512b0ac",
+      "expected": 1,
+      "id": "moveBuffer",
+      "pass": true,
+      "published": true,
+      "receipt": "sha256:bb760eff5ffd8d495dcc211b3d9b9feb27b3b2a1d6c35af0f851b9c4cebf0d25",
+      "runs": [
+        {
+          "exit": 1,
+          "stderrHex": "",
+          "stdoutHex": "",
+          "workers": 1
+        },
+        {
+          "exit": 1,
+          "stderrHex": "",
+          "stdoutHex": "",
+          "workers": 2
+        }
+      ],
+      "runtimeObject": "sha256:e9e14337f8d608dd2b03d5ac85697aa5a2151266986cff6abc7d90c7402c2dc9",
+      "sourceHash": "sha256:73de1ea81a6c9d7d0ee9754be200b677dfe82a6bf2358eed02636a6aadc2c02d",
+      "status": "Accepted"
+    },
+    {
+      "buildID": "sha256:ae886b3db31f848fd27cecd1b1aeb68090ddce14cf699817ef623863f357d1be",
+      "elf": "sha256:eeb1ab3b04aed4d1871b228a517755eb1671542061b9ce85096a945042c6f753",
+      "expected": 18,
+      "id": "allResults",
+      "pass": true,
+      "published": true,
+      "receipt": "sha256:5d51668ee495be0cad4ca4892f961fdd105a86d8983d1502287a1f9bfcdbd236",
+      "runs": [
+        {
+          "exit": 18,
+          "stderrHex": "",
+          "stdoutHex": "",
+          "workers": 1
+        },
+        {
+          "exit": 18,
+          "stderrHex": "",
+          "stdoutHex": "",
+          "workers": 2
+        }
+      ],
+      "runtimeObject": "sha256:e9e14337f8d608dd2b03d5ac85697aa5a2151266986cff6abc7d90c7402c2dc9",
+      "sourceHash": "sha256:ff9b3c332312e2ad6715ea50adfe9f6e031414a5700945399dd309cf8543c966",
+      "status": "Accepted"
+    },
+    {
+      "buildID": "sha256:8f0686b71d1ecad39da6d224b4438ebab1552e33ac6df26b6c95a9ea8e86e21e",
+      "elf": "sha256:f0867d77aeba76dafa4e6dbbd4146a8c8a407ee91d7a3b32580852df98c570db",
+      "expected": 14,
+      "id": "resume",
+      "pass": true,
+      "published": true,
+      "receipt": "sha256:2cb0062fd5aefd749036d3069f4d6e2ace84c926b0d5ff9684d2efb02bccc025",
+      "runs": [
+        {
+          "exit": 14,
+          "stderrHex": "",
+          "stdoutHex": "",
+          "workers": 1
+        },
+        {
+          "exit": 14,
+          "stderrHex": "",
+          "stdoutHex": "",
+          "workers": 2
+        }
+      ],
+      "runtimeObject": "sha256:e9e14337f8d608dd2b03d5ac85697aa5a2151266986cff6abc7d90c7402c2dc9",
+      "sourceHash": "sha256:28dfecf7c4f18b348df1026e367a77adaf5102611a94a267c50b6bb013341a1e",
+      "status": "Accepted"
+    },
+    {
+      "buildID": "sha256:6a0149f78a7e1c81ee0bf8b1f91c30ac15f28b4a5f6310dcbf89a4d8484de1dc",
+      "elf": "sha256:cc3c5eee4056a160e937dd3abbd5eaff0a9c9dd75afc5650cd136f09e1fb3df8",
+      "expected": 1,
+      "id": "cancel",
+      "pass": true,
+      "published": true,
+      "receipt": "sha256:5dd93ace88d7984f2cc12af5871be0083fa0686576974bd498f6280b98abb30c",
+      "runs": [
+        {
+          "exit": 1,
+          "stderrHex": "",
+          "stdoutHex": "",
+          "workers": 1
+        },
+        {
+          "exit": 1,
+          "stderrHex": "",
+          "stdoutHex": "",
+          "workers": 2
+        }
+      ],
+      "runtimeObject": "sha256:e9e14337f8d608dd2b03d5ac85697aa5a2151266986cff6abc7d90c7402c2dc9",
+      "sourceHash": "sha256:b32f23027606603b16fbbddadadc46890e66b58b114c7892b1f26ae000228326",
+      "status": "Accepted"
+    },
+    {
+      "buildID": "sha256:aeacacac3a34952d75bfe2c75a4bf8d59ea7cfbd7fd274bbfe003ca1a1b8339d",
+      "elf": "sha256:b6d3248af6d8998f6ac23b49fbe193b8d95cb3428e6d3e159effc0b57734ab5f",
+      "expected": 4,
+      "id": "fifo",
+      "pass": true,
+      "published": true,
+      "receipt": "sha256:d7a99c2118d930d33c2aff3eba9c76f8952803043fd1873bc6069b01d719f760",
+      "runs": [
+        {
+          "exit": 4,
+          "stderrHex": "",
+          "stdoutHex": "",
+          "workers": 1
+        },
+        {
+          "exit": 4,
+          "stderrHex": "",
+          "stdoutHex": "",
+          "workers": 2
+        }
+      ],
+      "runtimeObject": "sha256:e9e14337f8d608dd2b03d5ac85697aa5a2151266986cff6abc7d90c7402c2dc9",
+      "sourceHash": "sha256:f6b514331db0661d7f6fdb034bbc9ea52495cfa59d71519fd827f125f4276a45",
+      "status": "Accepted"
+    },
+    {
+      "buildID": "sha256:29e913f7ea4ace116ce5db10c43e04406b987f34c13d85ce4da48df9521ed185",
+      "elf": "sha256:bd0e3d62d16f9d2290b1536fc5db1d4476fabd54977365ce5f14f270309f28e1",
+      "expected": 3,
+      "id": "mutex",
+      "pass": true,
+      "published": true,
+      "receipt": "sha256:b9c21f3af05d9b3c32931fed74b1a069a625c2b5cd6087ec2e10076ce7c8994c",
+      "runs": [
+        {
+          "exit": 3,
+          "stderrHex": "",
+          "stdoutHex": "",
+          "workers": 1
+        },
+        {
+          "exit": 3,
+          "stderrHex": "",
+          "stdoutHex": "",
+          "workers": 2
+        }
+      ],
+      "runtimeObject": "sha256:e9e14337f8d608dd2b03d5ac85697aa5a2151266986cff6abc7d90c7402c2dc9",
+      "sourceHash": "sha256:2fbb855c42e3ca4710cc86f827af67a3267f7ddc25e5f42abcdc9620364c1c46",
+      "status": "Accepted"
+    },
+    {
+      "buildID": "sha256:ecdc7dcfe72c20b7acfd591ad7161424fbcedc75c5a13488fe236401a4fb675f",
+      "elf": "sha256:37eb69043d1f8ac8d33e63da8fa787116bcbc47cab561b55216f71176e240ac8",
+      "expected": 39,
+      "id": "genericMessages",
+      "pass": true,
+      "published": true,
+      "receipt": "sha256:b3bd73918e56a30f7501aa62d49da181ff5b820ecdd8eb0a20bed967e7c3380a",
+      "runs": [
+        {
+          "exit": 39,
+          "stderrHex": "",
+          "stdoutHex": "",
+          "workers": 1
+        },
+        {
+          "exit": 39,
+          "stderrHex": "",
+          "stdoutHex": "",
+          "workers": 2
+        }
+      ],
+      "runtimeObject": "sha256:e9e14337f8d608dd2b03d5ac85697aa5a2151266986cff6abc7d90c7402c2dc9",
+      "sourceHash": "sha256:29357bf6a53bc1233139095eec733f50977d136e95b250f685645d1e607c00c9",
+      "status": "Accepted"
+    },
+    {
+      "buildID": "sha256:b7c395335f54b4aeb0c642514a4fd81d64c0f6cd2655cce52e07755fdff76c3d",
+      "elf": "sha256:d5b03913a444cc08f421c76c497d6a5e6c32521e867e1d12d3feb09b3bff2aa2",
+      "expected": 2,
+      "id": "sharedReaders",
+      "pass": true,
+      "published": true,
+      "receipt": "sha256:671500f1f8404cfdb7947086163f327a3d08a94e26b9ef206a082e5aa343dc89",
+      "runs": [
+        {
+          "exit": 2,
+          "stderrHex": "",
+          "stdoutHex": "",
+          "workers": 1
+        },
+        {
+          "exit": 2,
+          "stderrHex": "",
+          "stdoutHex": "",
+          "workers": 2
+        }
+      ],
+      "runtimeObject": "sha256:e9e14337f8d608dd2b03d5ac85697aa5a2151266986cff6abc7d90c7402c2dc9",
+      "sourceHash": "sha256:9e30703f3bd6d1ce85b5789556f22dde98a924d6c4d76580c9915f67a71b41c0",
+      "status": "Accepted"
+    },
+    {
+      "buildID": "sha256:d349a8285c18aca6fac965061a690483c35680c55be700a7d4eddc109ecdc738",
+      "elf": "sha256:d7ecf9ed89c2df7dbf66572b11896f10a89c27e93e6687a03e27de8e8c815450",
+      "expected": 37,
+      "id": "sumCapture",
+      "pass": true,
+      "published": true,
+      "receipt": "sha256:15797a32d44ec6236a8bd6e31882bc374c1bfec02f3267a81ee5ae5318b0d9b8",
+      "runs": [
+        {
+          "exit": 37,
+          "stderrHex": "",
+          "stdoutHex": "",
+          "workers": 1
+        },
+        {
+          "exit": 37,
+          "stderrHex": "",
+          "stdoutHex": "",
+          "workers": 2
+        }
+      ],
+      "runtimeObject": "sha256:e9e14337f8d608dd2b03d5ac85697aa5a2151266986cff6abc7d90c7402c2dc9",
+      "sourceHash": "sha256:4e91342b39a5332630c89c8503376e4347b39a3da3a1d459a385a17302a1a017",
+      "status": "Accepted"
+    },
+    {
+      "buildID": "sha256:834561488fc469559c4985f34bca72f178f147e1499620b1eb120fb1cc7829b3",
+      "elf": "sha256:227025c3aa3fa63e06f9f7ead96c5929d601c6a7744802a3311c3196fd62420b",
+      "expected": 2,
+      "id": "rollback",
+      "pass": true,
+      "published": true,
+      "receipt": "sha256:dada1ad3fd4b65b20e5c5ba0bdebbf07fdb2915cc379d5774404a1c793dc7485",
+      "runs": [
+        {
+          "exit": 2,
+          "stderrHex": "",
+          "stdoutHex": "",
+          "workers": 1
+        },
+        {
+          "exit": 2,
+          "stderrHex": "",
+          "stdoutHex": "",
+          "workers": 2
+        }
+      ],
+      "runtimeObject": "sha256:e9e14337f8d608dd2b03d5ac85697aa5a2151266986cff6abc7d90c7402c2dc9",
+      "sourceHash": "sha256:93b9756a0b82e727414b531e3bb8aa1224b597fcbfead18be2bdff50760751b4",
+      "status": "Accepted"
+    },
+    {
+      "buildID": "sha256:d6ceaf59a87d25406623248f244df570bb4d2014ffde68707ca722fd448c4ff4",
+      "elf": "sha256:0203eab7c2294effb350a0746258d225bbcd44e99716e5da47a1afb282c89f5e",
+      "expected": 2,
+      "id": "closedSend",
+      "pass": true,
+      "published": true,
+      "receipt": "sha256:3c8253202cbde27b7d6e9717fd2e4ff5abf6a06bed992fa00b2404bb2966971e",
+      "runs": [
+        {
+          "exit": 2,
+          "stderrHex": "",
+          "stdoutHex": "",
+          "workers": 1
+        },
+        {
+          "exit": 2,
+          "stderrHex": "",
+          "stdoutHex": "",
+          "workers": 2
+        }
+      ],
+      "runtimeObject": "sha256:e9e14337f8d608dd2b03d5ac85697aa5a2151266986cff6abc7d90c7402c2dc9",
+      "sourceHash": "sha256:adf9809229c14389ab1d351a1ab70e9d0fbf0c41093b73dece059987bdb8adcb",
+      "status": "Accepted"
+    },
+    {
+      "buildID": "sha256:e8c3d5fb7ce33615692f7e36c947e934ae7f5d35367d03def5f3f05768cecce7",
+      "elf": "sha256:22e6a3accc5d8c2a6700990ed0f4c1c781ebae36baafcf7006c8f36406f8036d",
+      "expected": 2,
+      "id": "bufferRoundTrip",
+      "pass": true,
+      "published": true,
+      "receipt": "sha256:385aad04d19d2683cc8bfea5d1d5f95ff5b8923135e4c017619e8e65fa59d375",
+      "runs": [
+        {
+          "exit": 2,
+          "stderrHex": "",
+          "stdoutHex": "",
+          "workers": 1
+        },
+        {
+          "exit": 2,
+          "stderrHex": "",
+          "stdoutHex": "",
+          "workers": 2
+        }
+      ],
+      "runtimeObject": "sha256:e9e14337f8d608dd2b03d5ac85697aa5a2151266986cff6abc7d90c7402c2dc9",
+      "sourceHash": "sha256:60888c4e4a9e0ad1b69d67ad22ebcd242e4cd6c86fbf6109a996092ffb1bb6e0",
+      "status": "Accepted"
+    },
+    {
+      "buildID": "sha256:4361d6dd518eb6eecb6d288e694cd0cdc00149d3a14e3a412770412f3cde144d",
+      "elf": "sha256:67535b49c46172efaa1f320ac9fb5674ffe764be337603fbd6a3637d2b133caa",
+      "expected": 1,
+      "id": "workerBufChannel",
+      "pass": true,
+      "published": true,
+      "receipt": "sha256:75c4bd521354c2c39b13bf0ebc101c414cb5d8cc7fcada0753e987e4d788c530",
+      "runs": [
+        {
+          "exit": 1,
+          "stderrHex": "",
+          "stdoutHex": "",
+          "workers": 1
+        },
+        {
+          "exit": 1,
+          "stderrHex": "",
+          "stdoutHex": "",
+          "workers": 2
+        }
+      ],
+      "runtimeObject": "sha256:e9e14337f8d608dd2b03d5ac85697aa5a2151266986cff6abc7d90c7402c2dc9",
+      "sourceHash": "sha256:23236c412d80f43f3bbb5d2023be2887472cfeeb62000b33cf574ee082a3079d",
+      "status": "Accepted"
+    },
+    {
+      "diagnostics": [
+        {
+          "code": "SendConstraintViolation",
+          "detail": {
+            "capture": "move",
+            "definition": "app.run",
+            "group": "g",
+            "kind": "arenaBuf",
+            "operation": "t",
+            "path": [
+              "entry"
+            ],
+            "provider": "h",
+            "reason": "no sealed witness for this transfer",
+            "resource": "b",
+            "task": "t"
+          },
+          "stage": "concurrency"
+        }
+      ],
+      "id": "nonSend",
+      "lastAccepted": "frontend",
+      "pass": true,
+      "published": false,
+      "sourceHash": "sha256:eac627d5ed2d93be4e4159b224354588c7c6ecad13dc4baee240e3ef2b5c623e",
+      "stage": "concurrency",
+      "status": "Rejected"
+    },
+    {
+      "diagnostics": [
+        {
+          "code": "SyncConstraintViolation",
+          "detail": {
+            "capture": "share",
+            "definition": "app.run",
+            "group": "g",
+            "kind": "arenaBuf",
+            "operation": "t",
+            "path": [
+              "entry"
+            ],
+            "provider": "h",
+            "reason": "no sealed witness for this transfer",
+            "resource": "b",
+            "task": "t"
+          },
+          "stage": "concurrency"
+        }
+      ],
+      "id": "nonSync",
+      "lastAccepted": "frontend",
+      "pass": true,
+      "published": false,
+      "sourceHash": "sha256:0e67bd40f0951ab1f64d6a9e1668918fe89c3a638d93c27ab00d80a1d68871c9",
+      "stage": "concurrency",
+      "status": "Rejected"
+    },
+    {
+      "diagnostics": [
+        {
+          "code": "CaptureConflict",
+          "detail": {
+            "definition": "app.run",
+            "group": "g",
+            "operation": "conflict",
+            "path": [
+              "entry"
+            ],
+            "reason": "shared read capture is live through Join All",
+            "resource": "b",
+            "task": "t"
+          },
+          "stage": "concurrency"
+        }
+      ],
+      "id": "captureConflict",
+      "lastAccepted": "frontend",
+      "pass": true,
+      "published": false,
+      "sourceHash": "sha256:a53a0d4532645b63909c42497eb344909726f0cb60a6cd1241c2ea40ffde6d62",
+      "stage": "concurrency",
+      "status": "Rejected"
+    },
+    {
+      "diagnostics": [
+        {
+          "code": "UseAfterMove",
+          "detail": {
+            "definition": "app.run",
+            "group": "g",
+            "operation": "bad",
+            "path": [
+              "entry"
+            ],
+            "reason": "ownership moved on the successful edge",
+            "resource": "b",
+            "task": "t"
+          },
+          "stage": "concurrency"
+        }
+      ],
+      "id": "useAfterMove",
+      "lastAccepted": "frontend",
+      "pass": true,
+      "published": false,
+      "sourceHash": "sha256:6f30903b01c2d22e5a34442ccad52475308490675d049eedb6f3a9885a3bbfdd",
+      "stage": "concurrency",
+      "status": "Rejected"
+    },
+    {
+      "diagnostics": [
+        {
+          "code": "TaskEscape",
+          "detail": {
+            "definition": "app.run",
+            "group": "g",
+            "path": [
+              "entry"
+            ],
+            "reason": "a scoped handle cannot be returned or used as ordinary data",
+            "resource": "first"
+          },
+          "stage": "concurrency"
+        }
+      ],
+      "id": "taskEscape",
+      "lastAccepted": "frontend",
+      "pass": true,
+      "published": false,
+      "sourceHash": "sha256:f7dbe4ac21dfd49c868da032a2387c0d1402843ce733393f8553e164f4e18aea",
+      "stage": "concurrency",
+      "status": "Rejected"
+    },
+    {
+      "diagnostics": [
+        {
+          "code": "UnjoinedTaskGroup",
+          "detail": {
+            "definition": "app.run",
+            "group": "g",
+            "path": [
+              "entry"
+            ],
+            "reason": "normal return requires Join All",
+            "task": "t"
+          },
+          "stage": "concurrency"
+        }
+      ],
+      "id": "unfinishedGroup",
+      "lastAccepted": "frontend",
+      "pass": true,
+      "published": false,
+      "sourceHash": "sha256:7aa0529f75ccb54f145ac2579f3cc3d81d8ba8f16b411013d35c42e749dafb4f",
+      "stage": "concurrency",
+      "status": "Rejected"
+    },
+    {
+      "diagnostics": [
+        {
+          "code": "BorrowAcrossAwait",
+          "detail": {
+            "definition": "app.later",
+            "operation": "wait",
+            "path": [
+              "entry"
+            ],
+            "reason": "an ordinary Slice cannot inhabit a managed async frame",
+            "region": "app.later.local",
+            "resource": "view"
+          },
+          "stage": "concurrency"
+        }
+      ],
+      "id": "borrowAcrossAwait",
+      "lastAccepted": "frontend",
+      "pass": true,
+      "published": false,
+      "sourceHash": "sha256:da5b8c90375b13878ecbc3cbbfb4a4e07f055cad5d3b4e859b6e5764a87d9e89",
+      "stage": "concurrency",
+      "status": "Rejected"
+    },
+    {
+      "diagnostics": [
+        {
+          "code": "SendConstraintViolation",
+          "detail": {
+            "capture": "value",
+            "definition": "app.run",
+            "group": "g",
+            "kind": "slice",
+            "operation": "first",
+            "path": [
+              "entry"
+            ],
+            "provider": null,
+            "reason": "no sealed witness for this transfer",
+            "resource": "view",
+            "task": "first"
+          },
+          "stage": "concurrency"
+        }
+      ],
+      "id": "sendSlice",
+      "lastAccepted": "frontend",
+      "pass": true,
+      "published": false,
+      "sourceHash": "sha256:7e0c964cf3a08a46e1f4c35bf4a1341a9f306f3a036bb32166b43995da9136a8",
+      "stage": "concurrency",
+      "status": "Rejected"
+    },
+    {
+      "diagnostics": [
+        {
+          "code": "UseAfterMove",
+          "detail": {
+            "channel": "ch",
+            "definition": "app.run",
+            "operation": "old",
+            "path": [
+              "entry"
+            ],
+            "reason": "ownership moved on the successful edge",
+            "resource": "first"
+          },
+          "stage": "concurrency"
+        }
+      ],
+      "id": "acceptedMessageReuse",
+      "lastAccepted": "frontend",
+      "pass": true,
+      "published": false,
+      "sourceHash": "sha256:b65d68a44e92618e359669bd1d6ef64bb9eddf8ed86f6676247e0e674afd8e0f",
+      "stage": "concurrency",
+      "status": "Rejected"
+    },
+    {
+      "diagnostics": [
+        {
+          "code": "MutexMisuse",
+          "detail": {
+            "definition": "app.inc",
+            "operation": "early",
+            "path": [
+              "entry"
+            ],
+            "reason": "exclusive guard is required",
+            "resource": "input",
+            "task": "app.inc"
+          },
+          "stage": "concurrency"
+        }
+      ],
+      "id": "invalidMutex",
+      "lastAccepted": "frontend",
+      "pass": true,
+      "published": false,
+      "sourceHash": "sha256:9babc062cb9ef214e50998f6b70bde95ca80caf4a87e7a1a7b53a88b9bb75336",
+      "stage": "concurrency",
+      "status": "Rejected"
+    },
+    {
+      "diagnostics": [
+        {
+          "code": "UseAfterMove",
+          "detail": {
+            "definition": "app.run",
+            "group": "g",
+            "operation": "again",
+            "path": [
+              "entry"
+            ],
+            "reason": "ownership moved on the successful edge",
+            "resource": "b",
+            "task": "t"
+          },
+          "stage": "concurrency"
+        }
+      ],
+      "id": "doubleReleaseAfterCancel",
+      "lastAccepted": "frontend",
+      "pass": true,
+      "published": false,
+      "sourceHash": "sha256:5e8801f042e2d2bf8af4d9785eba833f65b703acecbbc13ae9916eea435220f7",
+      "stage": "concurrency",
+      "status": "Rejected"
+    },
+    {
+      "diagnostics": [
+        {
+          "code": "UnknownCapability",
+          "detail": "unavailable required capability 'tasks'",
+          "stage": "profile"
+        }
+      ],
+      "id": "unknownCapability",
+      "lastAccepted": null,
+      "pass": true,
+      "published": false,
+      "sourceHash": "sha256:9fc9c679d2f24a469f68add0a9e049d346c5f0411b716e5ef28f48fe3986d23e",
+      "stage": "profile",
+      "status": "Rejected"
+    }
+  ],
+  "compiler": "sha256:10f104d536fec4fb7dffc1151390cdc275c4d3245ca6f6a8e4fde4d19c3313cc",
+  "format": "AURA.Core1.ConcurrencyContracts/1",
+  "historical": [
+    {
+      "elf": "sha256:e8c10f298d6776b8e03093b15694ddd1edc2b1e3b03433b52c2484748522e94e",
+      "exit": 41,
+      "id": "core1-r2",
+      "pass": true,
+      "source": "examples/lookup.cj1",
+      "stderrHex": "",
+      "stdoutHex": ""
+    },
+    {
+      "elf": "sha256:26784e256ccd9c9f58341fe918525141afda57e48b682cf3adbd6d0dd1e95974",
+      "exit": 43,
+      "id": "core1-r3",
+      "pass": true,
+      "source": "examples/generics.cj1",
+      "stderrHex": "",
+      "stdoutHex": ""
+    },
+    {
+      "elf": "sha256:5fbddd5cea1a8c1f80de55c8a392afb8035564e78b8ea15eaaee3fb5cbf0cf31",
+      "exit": 8,
+      "id": "r4-slices",
+      "pass": true,
+      "source": "examples/slices.cj1",
+      "stderrHex": "",
+      "stdoutHex": ""
+    },
+    {
+      "elf": "sha256:39daa95b7d4d61c157cc340ba4517eaf2a7c36c284b04316c5f197ba130fa862",
+      "exit": 57,
+      "id": "core0",
+      "pass": true,
+      "source": "archive/core0-rc1/native/stage2/examples/modules.cj1",
+      "stderrHex": "",
+      "stdoutHex": "3900"
+    },
+    {
+      "elf": "sha256:b97e508fde2f8b3efebb535a1aacff86def4076a22da7d60f4e2c0e8c0dd550c",
+      "exit": 5,
+      "id": "buffer",
+      "pass": true,
+      "source": "examples/allocation/buffer.cj1",
+      "stderrHex": "",
+      "stdoutHex": ""
+    },
+    {
+      "elf": "sha256:f22154a3b2ae31104996da9a828dc059a7c61daa71b86318767153a7b9c4f371",
+      "exit": 6,
+      "id": "growth",
+      "pass": true,
+      "source": "examples/allocation/growth.cj1",
+      "stderrHex": "",
+      "stdoutHex": ""
+    },
+    {
+      "elf": "sha256:bdb9b74219b466dc7455b2c654b36c1da6c52e0e00c14707d086534c277f8085",
+      "exit": 8,
+      "id": "rollback",
+      "pass": true,
+      "source": "examples/allocation/rollback.cj1",
+      "stderrHex": "",
+      "stdoutHex": ""
+    },
+    {
+      "elf": "sha256:bac2f56621b207076a4b09f089deed58fece7fe5b61bd539ed05b511d566eb47",
+      "exit": 3,
+      "id": "pool",
+      "pass": true,
+      "source": "examples/allocation/pool.cj1",
+      "stderrHex": "",
+      "stdoutHex": ""
+    },
+    {
+      "elf": "sha256:2a523c80b08f3841430dd71a173cc5dc8970a539bff3a6462df0b6c3c3f063a0",
+      "exit": 4,
+      "id": "arena",
+      "pass": true,
+      "source": "examples/allocation/arena.cj1",
+      "stderrHex": "",
+      "stdoutHex": ""
+    },
+    {
+      "elf": "sha256:9994f3afbfca4964cd344a69d644224e93abd79378b3f4427d98fd86ac1d274d",
+      "exit": 3,
+      "id": "slices",
+      "pass": true,
+      "source": "examples/allocation/slices.cj1",
+      "stderrHex": "",
+      "stdoutHex": ""
+    },
+    {
+      "elf": "sha256:a7ba95b206702605cb47b39953ceb7859abc113fc1034cd111c24ba062afa167",
+      "exit": 3,
+      "id": "generics",
+      "pass": true,
+      "source": "examples/allocation/generics.cj1",
+      "stderrHex": "",
+      "stdoutHex": ""
+    },
+    {
+      "elf": "sha256:c87ca157694543b6ab0bc3ed1bdba40255ff1178c0555755ca8050ff654bb8f2",
+      "exit": 6,
+      "id": "provider-errors",
+      "pass": true,
+      "source": "fixtures/core1/r5/provider-errors.cj1",
+      "stderrHex": "",
+      "stdoutHex": ""
+    }
+  ],
+  "native": {
+    "native": {
+      "checks": [
+        "two simultaneous Linux pthreads, stable order, individual errors, missing terminal action",
+        "parked frame releases sole worker, later task completes first, signal resumes saved word",
+        "failed spawn preserves Buf, shared rights last to join, fresh owner on return",
+        "cancel requested before child returns; capture remains live until cleanup acknowledgement",
+        "bounded FIFO, Full/Closed retain sender, accepted Buf survives sender cancellation, drain and destroy",
+        "protected U32 lock ownership and sum capture carrying distinct tag and full U32 payload"
+      ],
+      "command": "cc -std=c11 -O2 -Wall -Wextra -Werror -g -pthread -no-pie runtime/concurrency.c tests/core1/concurrency_runtime.c -o /mnt/c/Projects/AURA/build/core1/r6/runtime-contracts.elf",
+      "compiler": "cc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+      "elfSha256": "3a775b6c2fd60166bddda1f025da1776f187f8d556f37d816a3dae1c8f0584a8",
+      "exitCode": 0,
+      "negative": {
+        "12": {
+          "code": "Full",
+          "groupID": null,
+          "lastAcceptedStage": "channel.send",
+          "observation": "sender reads original Buf",
+          "publication": "hosted test ELF ran",
+          "resourceID": 20,
+          "stage": "runtime",
+          "status": "Accepted",
+          "tag": 4,
+          "taskID": null
+        },
+        "13": {
+          "code": "Closed",
+          "groupID": null,
+          "lastAcceptedStage": "channel.close",
+          "observation": "sender reads original Buf",
+          "publication": "hosted test ELF ran",
+          "resourceID": 20,
+          "stage": "runtime",
+          "status": "Accepted",
+          "tag": 5,
+          "taskID": null
+        },
+        "16": {
+          "code": "R5.StaleResource",
+          "groupID": 17,
+          "lastAcceptedStage": "cancel.ack",
+          "observation": "double free refused, provider usage zero",
+          "publication": "hosted test ELF ran",
+          "resourceID": 10,
+          "stage": "runtime",
+          "status": "Accepted",
+          "tag": 8,
+          "taskID": 18
+        },
+        "18": {
+          "code": "RuntimeViolation",
+          "groupID": 1,
+          "lastAcceptedStage": "task.running",
+          "observation": "callback has no terminal action",
+          "publication": "hosted test ELF ran",
+          "resourceID": null,
+          "stage": "runtime",
+          "status": "Accepted",
+          "tag": 11,
+          "taskID": 6
+        },
+        "7": {
+          "code": "RegistrationFailed",
+          "groupID": 10,
+          "lastAcceptedStage": "group.open",
+          "observation": "registration refused",
+          "publication": "hosted test ELF ran",
+          "resourceID": 2,
+          "stage": "runtime",
+          "status": "Accepted",
+          "tag": 1,
+          "taskID": null
+        },
+        "8": {
+          "code": "R5.Ok",
+          "groupID": 10,
+          "lastAcceptedStage": "spawn.refused",
+          "observation": "sender reads original Buf",
+          "publication": "hosted test ELF ran",
+          "resourceID": 2,
+          "stage": "runtime",
+          "status": "Accepted",
+          "tag": 0,
+          "taskID": null
+        },
+        "9": {
+          "code": "Pending",
+          "groupID": 17,
+          "lastAcceptedStage": "cancel.request",
+          "observation": "running task still owns capture",
+          "publication": "hosted test ELF ran",
+          "resourceID": 10,
+          "stage": "runtime",
+          "status": "Accepted",
+          "tag": 9,
+          "taskID": 18
+        }
+      }
+    },
+    "platform": "Linux x86_64",
+    "sanitizers": {
+      "checks": [
+        "two simultaneous Linux pthreads, stable order, individual errors, missing terminal action",
+        "parked frame releases sole worker, later task completes first, signal resumes saved word",
+        "failed spawn preserves Buf, shared rights last to join, fresh owner on return",
+        "cancel requested before child returns; capture remains live until cleanup acknowledgement",
+        "bounded FIFO, Full/Closed retain sender, accepted Buf survives sender cancellation, drain and destroy",
+        "protected U32 lock ownership and sum capture carrying distinct tag and full U32 payload"
+      ],
+      "command": "clang -std=c11 -O1 -Wall -Wextra -Werror -g -pthread -no-pie -fsanitize=address,undefined -fno-sanitize-recover=all runtime/concurrency.c tests/core1/concurrency_runtime.c -o /mnt/c/Projects/AURA/build/core1/r6/runtime-sanitizers.elf",
+      "compiler": "Ubuntu clang version 21.1.8 (6ubuntu1)",
+      "elfSha256": "3e792ae639adaf568aecd916eefed247cd2c61c5989f8bb13d085f878e274029",
+      "exitCode": 0,
+      "negative": {
+        "12": {
+          "code": "Full",
+          "groupID": null,
+          "lastAcceptedStage": "channel.send",
+          "observation": "sender reads original Buf",
+          "publication": "hosted test ELF ran",
+          "resourceID": 20,
+          "stage": "runtime",
+          "status": "Accepted",
+          "tag": 4,
+          "taskID": null
+        },
+        "13": {
+          "code": "Closed",
+          "groupID": null,
+          "lastAcceptedStage": "channel.close",
+          "observation": "sender reads original Buf",
+          "publication": "hosted test ELF ran",
+          "resourceID": 20,
+          "stage": "runtime",
+          "status": "Accepted",
+          "tag": 5,
+          "taskID": null
+        },
+        "16": {
+          "code": "R5.StaleResource",
+          "groupID": 17,
+          "lastAcceptedStage": "cancel.ack",
+          "observation": "double free refused, provider usage zero",
+          "publication": "hosted test ELF ran",
+          "resourceID": 10,
+          "stage": "runtime",
+          "status": "Accepted",
+          "tag": 8,
+          "taskID": 18
+        },
+        "18": {
+          "code": "RuntimeViolation",
+          "groupID": 1,
+          "lastAcceptedStage": "task.running",
+          "observation": "callback has no terminal action",
+          "publication": "hosted test ELF ran",
+          "resourceID": null,
+          "stage": "runtime",
+          "status": "Accepted",
+          "tag": 11,
+          "taskID": 6
+        },
+        "7": {
+          "code": "RegistrationFailed",
+          "groupID": 10,
+          "lastAcceptedStage": "group.open",
+          "observation": "registration refused",
+          "publication": "hosted test ELF ran",
+          "resourceID": 2,
+          "stage": "runtime",
+          "status": "Accepted",
+          "tag": 1,
+          "taskID": null
+        },
+        "8": {
+          "code": "R5.Ok",
+          "groupID": 10,
+          "lastAcceptedStage": "spawn.refused",
+          "observation": "sender reads original Buf",
+          "publication": "hosted test ELF ran",
+          "resourceID": 2,
+          "stage": "runtime",
+          "status": "Accepted",
+          "tag": 0,
+          "taskID": null
+        },
+        "9": {
+          "code": "Pending",
+          "groupID": 17,
+          "lastAcceptedStage": "cancel.request",
+          "observation": "running task still owns capture",
+          "publication": "hosted test ELF ran",
+          "resourceID": 10,
+          "stage": "runtime",
+          "status": "Accepted",
+          "tag": 9,
+          "taskID": 18
+        }
+      }
+    },
+    "sourceSha256": {
+      "runtime/allocation.c": "058f143d5687bd13a3a9fae33560a776655c719d8270d215527f0692abc58d7f",
+      "runtime/allocation.h": "b2922705dacd9ebec4908b005b215366fa613bc6a6d196b89dbcabdffbdf76d3",
+      "runtime/concurrency.c": "fba934ae888d12d7ae1346b90fca10bd8739bdb2520e9626f7358e569c873aa0",
+      "runtime/concurrency.h": "aaa935411b2134b9e7843c6a3009212787979123260a0d1b2ab4aa43b982c3d5",
+      "tests/core1/concurrency_runtime.c": "a24061aeab984e69d382b989691c3b8f28c2714b9f3bbdb06a8f97957c1e3c0c"
+    },
+    "status": "Accepted"
+  },
+  "negativeScenarios": {
+    "1": {
+      "compilerCase": "nonSend"
+    },
+    "10": {
+      "compilerCase": "borrowAcrossAwait"
+    },
+    "11": {
+      "compilerCase": "sendSlice"
+    },
+    "12": {
+      "nativeCase": "12"
+    },
+    "13": {
+      "nativeCase": "13"
+    },
+    "14": {
+      "compilerCase": "acceptedMessageReuse"
+    },
+    "15": {
+      "compilerCase": "invalidMutex"
+    },
+    "16": {
+      "compilerCase": "doubleReleaseAfterCancel",
+      "nativeCase": "16"
+    },
+    "17": {
+      "compilerCase": "unknownCapability"
+    },
+    "18": {
+      "nativeCase": "18"
+    },
+    "2": {
+      "compilerCase": "nonSync"
+    },
+    "3": {
+      "compilerCase": "captureConflict"
+    },
+    "4": {
+      "compilerCase": "useAfterMove"
+    },
+    "5": {
+      "compilerCase": "taskEscape"
+    },
+    "6": {
+      "compilerCase": "unfinishedGroup"
+    },
+    "7": {
+      "nativeCase": "7"
+    },
+    "8": {
+      "nativeCase": "8"
+    },
+    "9": {
+      "nativeCase": "9"
+    }
+  },
+  "pass": true,
+  "policy": {
+    "acceptedByMode": {
+      "channel": [
+        "channel"
+      ],
+      "move": [
+        "heapBuf",
+        "poolBuf"
+      ],
+      "mutex": [
+        "mutex"
+      ],
+      "share": [
+        "U32",
+        "U8",
+        "heapBuf",
+        "poolBuf",
+        "sum"
+      ],
+      "value": [
+        "U32",
+        "U8",
+        "sum"
+      ]
+    },
+    "malformedFrameExit": 64,
+    "queries": 50
+  },
+  "schema": {
+    "allResults.cj1": true,
+    "bufferRoundTrip.cj1": true,
+    "cancel.cj1": true,
+    "channel capture requires element": true,
+    "channel operation without capability": true,
+    "closedSend.cj1": true,
+    "fifo.cj1": true,
+    "genericMessages.cj1": true,
+    "missing allocation": true,
+    "missing async": true,
+    "missing catalog": true,
+    "missing slices": true,
+    "missing tasks": true,
+    "moveBuffer.cj1": true,
+    "mutex.cj1": true,
+    "resume.cj1": true,
+    "rollback.cj1": true,
+    "sharedReaders.cj1": true,
+    "sumCapture.cj1": true,
+    "unknown task field": true,
+    "workerBufChannel.cj1": true,
+    "workers.cj1": true
+  }
+}

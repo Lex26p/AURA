@@ -59,6 +59,10 @@ def uses_allocation(model):
     return {"id": "allocation", "version": 1} in model["project"]["requires"]
 
 
+def uses_tasks(model):
+    return {"id": "tasks", "version": 1} in model["project"]["requires"]
+
+
 def generics_budget():
     return _metadata(PROFILE)["extensions"]["generics"]["budget"]
 

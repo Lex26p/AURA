@@ -1,5 +1,20 @@
 # AURA Core1
 
+## Конкурентное исполнение в R6
+
+Группа задач собирает результаты в порядке регистрации и возвращает права на ресурсы после очистки. В примере `resume` первая задача ждёт события. Даже при одном рабочем потоке вторая успевает завершиться, после чего родитель возобновляет первую. Ожидаемый код выхода — `14`.
+
+```sh
+sh aura build-compiler
+sh aura build examples/concurrency/resume.cj1 --output build/core1/r6/demo
+AURA_WORKERS=1 build/core1/r6/demo
+echo "$?"
+```
+
+Для сборки конкурентных приложений нужны Linux x86-64, инструменты принятой цепочки, заголовки pthread и статические libc/CRT для системного `cc`. Команда `python3 tests/core1/concurrency_contracts.py` компилирует и запускает примеры. [Примеры CJ1](examples/concurrency) · [Приёмка R6](evidence/core1/R6_ACCEPTANCE.md)
+
+## Основа профиля
+
 В этом дереве разрабатывается профиль **Core1/1**. Его первое расширение — закрытые суммы с типизированной нагрузкой, передачей значения между модулями и проверкой всех ветвей разбора. Принятый Core0 RC1 сохранён вместе с историей и средствами воспроизведения. [Контракт Core1](spec/Core1.md) · [Отчёт приёмки R2](evidence/core1/R2_ACCEPTANCE.md)
 
 ## Динамическая память в R5
@@ -7,11 +22,11 @@
 Расширение `allocation/1` добавляет владеющий `Buf<T>` для U8 и U32. Приложение выбирает Linux Heap, Fixed Pool или Arena. Рост буфера возвращает типизированный результат. При отказе программа может продолжить работу с прежними данными и владельцем. В [примере rollback](examples/allocation/rollback.cj1) квота поставщика не позволяет получить новый блок. Программа проверяет прежние длину, вместимость, идентичность и значение, затем дописывает ещё один элемент.
 
 ```sh
-./aura build-compiler
+unzip -o evidence/core1/r5-products.zip 'compiler/*' -d build/core1/accepted-r5
 ./aura build examples/allocation/rollback.cj1 --output build/core1/r5/demo
 build/core1/r5/demo
 echo "$?"
-python3 -B tests/core1/allocation_contracts.py --case rollback
+python3 -B tests/core1/allocation_contracts.py --compiler build/core1/accepted-r5/compiler/core1c --case rollback
 ```
 
 Ожидаемый код примера — `8`. Остальные программы показывают повторное использование слота, сброс арены, изменение через срез и обобщённые функции над буферами. [Примеры](examples/allocation) · [Контракт памяти](spec/Core1.md#динамическая-память-allocation1) · [Сборка и приёмка R5](evidence/core1/R5_ACCEPTANCE.md)

@@ -1,4 +1,12 @@
-# Первый компилятор Core1
+# Компилятор Core1
+
+## Сборка R6/1
+
+Команда `sh aura build-compiler` создаёт `build/core1/r6/compiler/core1c`, манифест и каталог проверок. Сборщик извлекает принятый ELF R5/1 и манифест из пакета R5, сверяет SHA-256 снимка драйвера R5 и запускает его для компиляции `task-policy.cj1`. Объект, входящий в R6, проверяется повторной материализацией того же физического представления. Четыре наследуемых модуля проходят архивный backend через драйвер R5. Их объекты сверяются с выпуском R5. Linux-транспорт связывает пять модулей и обслуживает новый режим `--tasks` для проверки номинальных свидетельств.
+
+`task_frontend.py` читает CJ1. `task_semantic.py` проверяет захваты, срок действия прав, обязательства на ветвях ошибки и поля кадра. `task_carrier.py` понижает проверенные функции в представление W5. `task_link.py` связывает полученные объекты с таблицей известных точек входа и Runtime. Он сверяет код после применения релокаций, права ELF-сегментов, символы и отсутствие незакрытых ссылок. Манифест приложения сохраняет хеши SIR, OIR, MIR, Runtime, объектов, CRT, libc и результирующего ELF. [Приёмка R6](../../evidence/core1/R6_ACCEPTANCE.md)
+
+## Происхождение R5
 
 Проект компилятора **Core1 R5/1** написан на Core0 RC1. Архивный Stage 2/W8.10 принимает четыре документа проекта `auraCore1Compiler`. Проверенные объектные модули компонуются с Linux-транспортом в единый исполняемый файл `core1c` для x86-64.
 
@@ -7,11 +15,11 @@
 Команды запускаются в Linux x86-64 или в WSL Ubuntu с окружением архивного Stage 2.
 
 ```sh
-./aura build-compiler --output build/core1/r5/compiler/core1c
-./aura build examples/lookup.cj1 --compiler build/core1/r5/compiler/core1c --output build/core1/lookup
+unzip -o evidence/core1/r5-products.zip 'compiler/*' -d build/core1/accepted-r5
+./aura build examples/lookup.cj1 --compiler build/core1/accepted-r5/compiler/core1c --output build/core1/lookup
 build/core1/lookup
 echo "$?"
-python3 -B tests/core1/native_frame.py --compiler build/core1/r5/compiler/core1c
+python3 -B tests/core1/native_frame.py --compiler build/core1/accepted-r5/compiler/core1c
 ```
 
 Программа возвращает результат типа U8 как код завершения. Команда `build` публикует рядом с программой манифест и каталог `.build` с Core1 SIR, пониженным проектом, SIR/OIR/MIR физического представления, ассемблером и квитанцией проверки ELF.
