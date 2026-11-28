@@ -1,0 +1,63 @@
+{
+  "status": "Observed",
+  "unit": 69,
+  "compilerBuildID": "sha256:3a635fec726ca3f6179163631d34e680cbbe76ca6281bb447e1c473183dc2f15",
+  "compilerELF": "sha256:9df8729701c9c3a2671def8241862185fa054ea4d064bcd5e13aa974f9d5ffee",
+  "inputBytes": 184660,
+  "inputSHA256": "sha256:5df21ef181e2533e2ea1f7fb7db3b2582f433b93e936e94f5f1e44ccd43c2907",
+  "method": "GDB hardware write watchpoint on cell FAULT of the live semantic arena; first value change",
+  "gdbCommands": [
+    "set pagination off",
+    "set confirm off",
+    "set debuginfod enabled off",
+    "set follow-fork-mode parent",
+    "set detach-on-fork on",
+    "tbreak aura_f_6e617469766553656d616e746963_696d706c_73496e76656e746f7279",
+    "run",
+    "set $a=(unsigned int*)$rdi",
+    "watch -l *($a+5)",
+    "continue",
+    "printf \"AURA_DOM fault=%u handles=%u pool=%u ticks=%u rule=%u\\n\",$a[5],$a[8],$a[9],$a[7],$a[15]",
+    "bt 24",
+    "continue"
+  ],
+  "core0StackLeafFirst": [
+    "jNode",
+    "jObj",
+    "mView",
+    "mPoint",
+    "mRunBlock",
+    "mFunction",
+    "memoryAnalyze"
+  ],
+  "fault": 1,
+  "nextHandle": 1000000,
+  "maxHandles": 1000000,
+  "poolBase": 6000000,
+  "poolCursor": 19263076,
+  "poolMax": 26000000,
+  "remainingTicks": 9913902,
+  "initialTicks": 10000000,
+  "ruleHandle": 0,
+  "driverStatus": "Unknown",
+  "lastAccepted": "frontend",
+  "diagnostics": [
+    {
+      "actual": null,
+      "code": "ResourceLimit",
+      "componentStage": "type",
+      "definition": null,
+      "expected": null,
+      "field": null,
+      "module": null,
+      "node": null,
+      "project": "nativeBackend",
+      "revision": "sha256:5e5a9a70a6a33e7271ba960e337dff450ae7ad8aa9f9301070baa555bb2ae60e",
+      "route": [],
+      "rule": "native semantic pass",
+      "stage": "semantic",
+      "version": 1
+    }
+  ],
+  "published": false
+}

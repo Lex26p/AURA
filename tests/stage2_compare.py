@@ -10,7 +10,10 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from native.driver.compare import artifacts, build_symbol_only
 from native.driver.toolchain import build_id, validation_id
+from native.stage1.project import unit_symbol
 from native.stage2.identity import compiler_release
+from w4.isa import function_symbol
+from w5.elf import File
 from w5.publish import atomic, locations
 from w5.support import bounded, check, sha, wire
 from w6.ir import read
@@ -168,32 +171,95 @@ def compare_pair(left, right):
     return report
 
 
+def object_bytes(base, row):
+    folder = base / "objects" / f"{row['unit']:03d}"
+    raw = bounded(folder / "impl.o")
+    check(load(folder / "receipt.json") == row and sha(raw) == row["object"], "ComparisonIdentity", str(folder))
+    return raw
+
+
+def sections_by_definition(raw, row):
+    obj = File(raw, 1)
+    pid, names = row["project"], row["exports"]
+    harness = "build." + names[0]
+    functions = {unit_symbol(pid, name): name for name in [*names, harness]}
+    reloc_names = {function_symbol([pid, "links", name]): unit_symbol(pid, name) for name in row["imports"]}
+    check(functions.keys() == {s.name for s in obj.symbols if s.kind == 2 and s.binding == 1},
+          "ComparisonShape", "complete physical function inventory")
+    body = obj.data(".text")
+    check(".rodata" not in obj.sections or not obj.data(".rodata"), "ComparisonShape", "unexpected static data")
+    result = {}
+    end = 0
+    for s in sorted((obj.by_name[k] for k in functions), key=lambda s: s.address):
+        check(s.section == ".text" and s.address == end, "ComparisonShape", "unaccounted instruction bytes")
+        end += s.size
+        relocs = []
+        for r in obj.relocs:
+            check(r["section"] == ".text", "ComparisonShape", "unexpected relocation section")
+            if s.address <= r["offset"] < end:
+                relocs.append((r["offset"] - s.address, r["kind"], r["addend"], reloc_names.get(r["symbol"], r["symbol"])))
+        result[functions[s.name]] = (body[s.address:end], sorted(relocs), s.binding, s.kind, s.visibility)
+    check(end == len(body) and sum(len(r[1]) for r in result.values()) == len(obj.relocs), "ComparisonShape", "object coverage")
+    generated = result.pop(harness)
+    return result, generated
+
+
+def compare_refined(original, children, a, b):
+    check([n for row in children for n in row["exports"]] == original["exports"] and
+          all(row["project"] == original["project"] and row["component"] == original["component"] for row in children),
+          "ComparisonShape", "complete unchanged definition partition")
+    expected, harness = sections_by_definition(object_bytes(a, original), original)
+    details = []
+    matches = True
+    for child in children:
+        actual, extra = sections_by_definition(object_bytes(b, child), child)
+        equal = extra == harness and all(actual[k] == expected[k] for k in actual)
+        matches &= equal
+        details.append({"unit": child["unit"], "source": child["source"], "object": child["object"],
+                        "functionBytesAndResolvedRelocationsEqual": equal, "generatedHarnessEqual": extra == harness,
+                        "definitionText": {k: sha(data[0]) for k, data in actual.items()},
+                        "definitionRelocations": {k: sha(wire(data[1])) for k, data in actual.items()}})
+    return {"unit": original["unit"], "component": original["component"], "source": original["source"],
+            "stage0Object": original["object"], "classification": "whole definitions across smaller ET_REL files",
+            "equalDefinitions": matches, "physicalChildren": details}
+
+
 def compare_objects():
     a, b = [WORK / name for name in ("stage1", "stage2")]
     plan_a, plan_b = [load(folder / "objects.json") for folder in (a, b)]
     producer = compiler_release(a / "aura-stage1")
     check(plan_b["producer"] == producer and (plan_b["root"], plan_b["revision"]) == (plan_a["root"], plan_a["revision"])
-          and plan_b["sourceProfile"] == plan_a["sourceProfile"] and len(plan_a["units"]) == len(plan_b["units"]) == 102,
+          and plan_b["sourceProfile"] == plan_a["sourceProfile"] and len(plan_a["units"]) == 102,
           "ComparisonIdentity", "full canonical compiler input")
     ids = ("unit", "component", "source", "project", "exports", "imports")
+    native = {r["unit"]: r for r in plan_b["units"]}
+    check(len(native) == len(plan_b["units"]) and all(y["producerELF"] == producer["artifactHash"] and
+          y["producer"] == producer["buildID"] for y in native.values()), "ComparisonIdentity", "all native outputs")
+    replacements = {r["parent"]: r for r in plan_b.get("physicalPartition", {}).get("replacements", [])}
     rows = []
-    for x, y in zip(plan_a["units"], plan_b["units"], strict=True):
-        check(all(x[k] == y[k] for k in ids) and y["producerELF"] == producer["artifactHash"] and
-              y["producer"] == producer["buildID"], "ComparisonIdentity", x["unit"])
+    for x in plan_a["units"]:
+        if x["unit"] in replacements:
+            change = replacements.pop(x["unit"])
+            check(change["original"] == x["source"], "ComparisonIdentity", "refined parent " + str(x["unit"]))
+            children = [native.pop(r["unit"]) for r in change["children"]]
+            rows.append(compare_refined(x, children, a, b))
+            continue
+        y = native.pop(x["unit"])
+        check(all(x[k] == y[k] for k in ids), "ComparisonIdentity", x["unit"])
         subdir = Path("objects") / f"{x['unit']:03d}"
-        first, second = (bounded(folder / subdir / "impl.o") for folder in (a, b))
-        check(sha(first) == x["object"] and sha(second) == y["object"] and
-              load(a / subdir / "receipt.json") == x and load(b / subdir / "receipt.json") == y,
-              "ComparisonIdentity", subdir.as_posix())
+        first, second = object_bytes(a, x), object_bytes(b, y)
         rows.append({"unit": x["unit"], "component": x["component"], "source": x["source"],
                      "stage0Object": x["object"], "stage1Object": y["object"], "equalBytes": first == second,
                      "stage0Receipt": sha(bounded(a / subdir / "receipt.json")),
                      "stage1Receipt": sha(bounded(b / subdir / "receipt.json"))})
-    matches = sum(row["equalBytes"] for row in rows)
-    report = {"status": "Accepted" if matches == len(rows) else "Rejected", "revision": plan_a["revision"],
-              "unitCount": len(rows), "byteIdentical": matches, "objects": rows}
+    check(not native and not replacements, "ComparisonShape", "unmatched native outputs or source parents")
+    matches = sum(row.get("equalBytes", False) for row in rows)
+    refined = sum(row.get("equalDefinitions", False) for row in rows)
+    report = {"status": "Accepted" if matches + refined == len(rows) else "Rejected", "revision": plan_a["revision"],
+              "unitCount": len(rows), "physicalNativeObjects": len(plan_b["units"]), "byteIdentical": matches,
+              "equalAfterRepartitionByDefinition": refined, "objects": rows}
     save("compare-compiler-objects.json", report)
-    check(matches == len(rows), "CompilerObjectMismatch", "compare-compiler-objects.json")
+    check(matches + refined == len(rows), "CompilerObjectMismatch", "compare-compiler-objects.json")
     return report
 
 

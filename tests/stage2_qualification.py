@@ -37,7 +37,7 @@ def generation(stage, binary):
         facts.update(producer=producer,version=out.decode().strip(),startup=stats,elfBytes=binary.stat().st_size)
     for name,(exit_code,stdout) in EXPECTED.items():
         source,output = EXAMPLES/(name+".cj1"),base/name
-        argv = [binary,"build",source] if binary else ["sh",ROOT/"aura-core0","build",source,"--compiler","bootstrap"]
+        argv = [binary,"build",source,"--clean"] if binary else ["sh",ROOT/"aura-core0","build",source,"--compiler","bootstrap"]
         m,r,stats = build(argv,source,output)
         if binary:
             assert r["compiler"]==producer==m["components"][stage] and r["reused"]==[]
@@ -62,7 +62,7 @@ def failures(binary):
         ("semantic",ROOT/"native/stage1/examples/wrong-result.cj1",None,"semantic","frontend","TypeMismatch"),
         ("toolchain",EXAMPLES/"arithmetic.cj1",{**os.environ,"PATH":"/nonexistent-aura-test"},"assemble","backend","ToolIdentity")):
         output = folder/name
-        r = build([binary,"build",source],source,output,expected=1,env=env)
+        r = build([binary,"build",source,"--clean"],source,output,expected=1,env=env)
         assert r["compiler"]==compiler_release(binary) and r["status"]=="Rejected"
         assert r["lastAccepted"]==last and r["stages"][stage]=="Rejected" and r["diagnostics"][0]["code"]==code,r
         assert not output.exists() and not locations(output)[1].exists()
@@ -85,7 +85,7 @@ def trace(binary):
     script.write_text("\n".join(setup+["run",""]))
     report = folder/"driver.json"
     run = subprocess.run(["gdb","-nx","-q","-batch","-iex","set auto-load off","-x",script,"--args",binary,
-                          "build",EXAMPLES/"modules.cj1","--output",folder/"modules","--diagnostics",report],
+                          "build",EXAMPLES/"modules.cj1","--clean","--output",folder/"modules","--diagnostics",report],
                          capture_output=True,timeout=240)
     stdout = run.stdout.decode(errors="replace")
     (folder/"gdb.log").write_bytes(run.stdout+run.stderr)

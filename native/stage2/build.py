@@ -15,7 +15,7 @@ from native.stage1.project import unit_symbol
 from native.stage2 import host, identity, profile
 from w4.isa import function_symbol
 from w5.publish import atomic, locations
-from w5.support import ROOT, bounded, check, parse, sha, toolchain, wire
+from w5.support import ROOT, Fault, bounded, check, parse, sha, toolchain, wire
 
 
 IR = ("sirHash","oirHash","mirHash","assemblyHash")
@@ -29,7 +29,7 @@ def fixed(path, raw):
         atomic(path,raw)
 
 
-def snapshot(folder, compiler):
+def snapshot(folder, compiler, *, git_revision=None):
     """Retain the selected source closure. Independent runs can reopen it without reselecting."""
     folder.mkdir(parents=True,exist_ok=True)
     marker=folder/"snapshot.json"
@@ -55,7 +55,11 @@ def snapshot(folder, compiler):
             generated=host.build_sources(capture,2)
             for name in [*generated,"symbols.h","capacity.h"]:
                 save(name,bounded(capture/name))
-        doc={"format":"AURA.CompilerSourceSnapshot/1","gitRevision":checked_link.run(["git","-C",ROOT,"rev-parse","HEAD"]).decode().strip(),
+        if git_revision is not None:
+            check(len(git_revision)==40 and all(c in "0123456789abcdef" for c in git_revision),
+                  "SnapshotMismatch","pinned source commit")
+        git_selected=checked_link.run(["git","-C",ROOT,"rev-parse","--verify",(git_revision or "HEAD")+"^{commit}"]).decode().strip()
+        doc={"format":"AURA.CompilerSourceSnapshot/1","gitRevision":git_selected,
              "project":root["project"]["id"],"revision":root["revisionID"],"root":root["revision"]["root"],
              "compiler":compiler,"groups":list(projects),"units":rows,"files":files,
              "profile":sha(bounded(profile.SELECTOR)),"hostSources":host_inputs()}
@@ -102,7 +106,7 @@ def plan(projects, root, producer_inputs, units, compile_ms, *, providers=None):
 def objects_for_link(out, manifest, projects, root, generation,selected):
     check(len(selected)==len(manifest["units"]),"MissingEvidence","all compiler units")
     objects,aliases,symbols=[],{},{}
-    for i,(task,row) in enumerate(zip(selected,manifest["units"],strict=True)):
+    for (i,task),row in zip(selected,manifest["units"],strict=True):
         group,pid,owner,raw,exports,imports=task
         folder=out/"objects"/f"{i:03d}"
         check(row==parse(bounded(folder/"receipt.json")) and
@@ -155,11 +159,16 @@ def link(out, generation, *, snapshot_dir=None):
     source_plan=parse(bounded(out/"objects.json"))
     if generation==1:
         projects,root,providers=profile.load()
-        selected=profile.tasks(projects,root)
+        selected=list(enumerate(profile.tasks(projects,root)))
     else:
         if snapshot_dir is None:
             snapshot_dir=Path(parse(bounded(out/"campaign.json"))["snapshotDirectory"])
-        doc,projects,root,providers,selected=snapshot(snapshot_dir,source_plan["producer"])
+        doc,projects,root,providers,original=snapshot(snapshot_dir,source_plan["producer"])
+        if "physicalPartition" in source_plan:
+            from native.stage2.retry import physical_units
+            selected=physical_units(doc,projects,original,source_plan["physicalPartition"])
+        else:
+            selected=list(enumerate(original))
         check(source_plan["sourceSnapshotID"]==doc["snapshotID"],"SnapshotMismatch","selected immutable snapshot")
         proof_raw,proof_id=graph_receipt(out/"mod1.json",source_plan["producer"],root)
         check(sha(proof_raw)==source_plan["mod1Receipt"] and proof_id==source_plan["mod1ValidationID"],
@@ -238,8 +247,8 @@ def link(out, generation, *, snapshot_dir=None):
         measurement={"compileMs":source_plan["compileMs"],"linkMs":round((perf_counter()-started)*1000,2),
                      "elfBytes":len(raw)}
         if generation==2:
-            measurement["peakSampledWorkerAndAdapterRSSKiB"]=max(parse(bounded(out/"objects"/f"{i:03d}"/"process.json"))
-                      ["peakSampledProcessAndAdapterRSSKiB"] for i in range(len(units)))
+            measurement["peakSampledWorkerAndAdapterRSSKiB"]=max(parse(bounded(out/"objects"/f"{r['unit']:03d}"/"process.json"))
+                      ["peakSampledProcessAndAdapterRSSKiB"] for r in units)
         atomic(out/"timing.json",wire(measurement))
         atomic(out/"elf-validation.json",wire({**elf,**actual}))
         print("Linked",name,len(units),"units",meta["artifactHash"],flush=True)
@@ -333,8 +342,9 @@ def compile_unit(index, task, folder, executable, producer, input_file, timeout)
     evidence=bounded(folder/"stdout")
     report=parse(evidence)
     atomic(folder/"driver.json",wire(report))
-    check(proc.returncode==0 and report["status"]=="Accepted","NativeCompilation",
-          {"unit":index,"exit":proc.returncode,"diagnostics":report.get("diagnostics",[])})
+    if proc.returncode!=0 or report["status"]!="Accepted":
+        raise Fault("NativeCompilation",{"unit":index,"exit":proc.returncode,"diagnostics":report.get("diagnostics",[])},
+                    stage="native",status="Unknown" if report["status"]=="Unknown" else "Rejected")
     row=validated_native(folder,task,producer,index)
     products,_=locations(folder/"unit")
     fixed(folder/"impl.o",bounded(products/row["objectFile"]))
@@ -353,7 +363,7 @@ def graph_receipt(path, producer, root):
     return raw,r["validationID"]
 
 
-def build(executable,out,source_snapshot,graph_proof,jobs,timeout):
+def build(executable,out,source_snapshot,graph_proof,jobs,timeout,partition_path=None):
     check(jobs>0 and timeout>0,"InvalidConfiguration","positive jobs and deadline")
     executable,out,source_snapshot=map(lambda p:Path(p).resolve(),(executable,out,source_snapshot))
     out.mkdir(parents=True,exist_ok=True)
@@ -361,16 +371,30 @@ def build(executable,out,source_snapshot,graph_proof,jobs,timeout):
     check(producer["generation"]==1,"ProvenanceMismatch","self-compiler must be built by Stage 1")
     stage1=parse(bounded(executable.with_name(executable.name+".manifest.json")))
     started=perf_counter()
-    doc,projects,root,providers,units=snapshot(source_snapshot,producer)
+    partition=parse(bounded(partition_path)) if partition_path else None
+    doc,projects,root,providers,units=snapshot(source_snapshot,producer,
+            git_revision=partition["sourceGitRevision"] if partition else None)
     fixed(out/"campaign.json",wire({"snapshotDirectory":str(source_snapshot),"sourceSnapshotID":doc["snapshotID"],
                                   "producer":producer,"timeoutS":timeout}))
+    files={i:source_snapshot/row[3] for i,row in enumerate(doc["units"])}
+    if partition:
+        from native.stage2.retry import physical_units
+        selected=dict(physical_units(doc,projects,units,partition))
+        for row in partition["replacements"]:
+            for j,child in enumerate(row["children"]):
+                index=child["unit"]
+                files[index]=out/"refinements"/f"{row['parent']:03d}-{j}.cj1"
+                files[index].parent.mkdir(parents=True,exist_ok=True)
+                fixed(files[index],selected[index][3])
+    else:
+        selected=dict(enumerate(units))
     rows,failed=[],[]
-    order=sorted(range(len(units)),key=lambda i:-len(units[i][3]))
+    order=sorted(selected,key=lambda i:-len(selected[i][3]))
     # Schedule the two previously measured expensive indivisible definitions early.
-    order.sort(key=lambda i:not ({"rErrorTag","valueToken"} & set(units[i][4])))
+    order.sort(key=lambda i:not ({"rErrorTag","valueToken"} & set(selected[i][4])))
     with ThreadPoolExecutor(max_workers=jobs) as pool:
-        pending={pool.submit(compile_unit,i,units[i],out/"objects"/f"{i:03d}",executable,producer,
-                             source_snapshot/doc["units"][i][3],timeout):i for i in order}
+        pending={pool.submit(compile_unit,i,selected[i],out/"objects"/f"{i:03d}",executable,producer,
+                             files[i],timeout):i for i in order}
         for future in as_completed(pending):
             i=pending[future]
             try:
@@ -387,6 +411,8 @@ def build(executable,out,source_snapshot,graph_proof,jobs,timeout):
     result=plan(projects,root,stage1["stage0Inputs"],rows,round((perf_counter()-started)*1000,2),providers=providers)
     result.update(producer=producer,sourceSnapshotID=doc["snapshotID"],sourceProfile=doc["profile"],gitRevision=doc["gitRevision"],
                   mod1ValidationID=proof_id,mod1Receipt=sha(proof_raw))
+    if partition:
+        result["physicalPartition"]=partition
     atomic(out/"objects.json",wire(result))
     return link(out,2,snapshot_dir=source_snapshot)
 
@@ -399,6 +425,7 @@ def main():
     parser.add_argument("--compiler",type=Path)
     parser.add_argument("--snapshot",type=Path,default=Path("build/w8.10/source"))
     parser.add_argument("--graph-proof",type=Path,default=Path("evidence/bootstrap/w8.10/native-mod1.json"))
+    parser.add_argument("--partition",type=Path,help="published physical partition of this exact immutable source")
     parser.add_argument("--jobs",type=int,default=5)
     parser.add_argument("--timeout",type=int,default=host.PHASE_SECONDS*8)
     args=parser.parse_args()
@@ -407,7 +434,7 @@ def main():
     else:
         if args.generation!=2 or args.compiler is None:
             parser.error("native build requires --generation 2 and --compiler STAGE1")
-        build(args.compiler,args.output,args.snapshot,args.graph_proof,args.jobs,args.timeout)
+        build(args.compiler,args.output,args.snapshot,args.graph_proof,args.jobs,args.timeout,args.partition)
 
 
 if __name__=="__main__":

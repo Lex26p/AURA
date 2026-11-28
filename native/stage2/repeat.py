@@ -16,7 +16,9 @@ def compare(first, second, output):
           a["generation"]==b["generation"]==2,"SnapshotMismatch","same Stage 1 and source")
     check(len(x["compilerUnits"])==len(y["compilerUnits"])>0,"MissingEvidence","whole units")
     diff=[]
-    for i,(u,v) in enumerate(zip(x["compilerUnits"],y["compilerUnits"],strict=True)):
+    for u,v in zip(x["compilerUnits"],y["compilerUnits"],strict=True):
+        i=u["unit"]
+        check(v["unit"]==i,"SnapshotMismatch","same physical partition")
         left,right=[p/"objects"/f"{i:03d}" for p in (first,second)]
         check(not (left/"impl.o").samefile(right/"impl.o"),"MissingEvidence","distinct cold object files")
         for path,row in ((left,u),(right,v)):
