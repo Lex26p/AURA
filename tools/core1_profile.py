@@ -47,6 +47,14 @@ def _metadata(path):
         raise ProfileError("CatalogUnavailable", f"cannot load {path.name}") from exc
 
 
+def uses_generics(model):
+    return {"id": "generics", "version": 1} in model["project"]["requires"]
+
+
+def generics_budget():
+    return _metadata(PROFILE)["extensions"]["generics"]["budget"]
+
+
 def load_profile(model):
     if not isinstance(model, dict) or not isinstance(model.get("project"), dict):
         raise ProfileError("UnknownProfile", "missing project profile")
@@ -78,10 +86,14 @@ def load_profile(model):
         seen.add(key)
     if "closed-sums" not in seen:
         raise ProfileError("MissingCapability", "this Core1 profile requires closed-sums/1")
+    expected_catalogs = dict(profile["catalogs"])
+    for capability in sorted(seen):
+        extension = profile.get("extensions", {}).get(capability, {})
+        expected_catalogs.update(extension.get("catalogs", {}))
     requested = project.get("catalogs")
-    if not isinstance(requested, dict) or requested.keys() != profile["catalogs"].keys():
-        raise ProfileError("CatalogVersionMismatch", "project must pin the types, operations and results catalogs")
-    for key, expected in profile["catalogs"].items():
+    if not isinstance(requested, dict) or requested.keys() != expected_catalogs.keys():
+        raise ProfileError("CatalogVersionMismatch", "project must pin exactly the catalogs of its requested capabilities")
+    for key, expected in expected_catalogs.items():
         actual = _metadata(ROOT/"catalog"/(key+".json"))
         if (type(requested[key]) is not int or requested[key] != expected or not isinstance(actual, dict)
                 or actual.get("id") != key or type(actual.get("version")) is not int or actual["version"] != expected):

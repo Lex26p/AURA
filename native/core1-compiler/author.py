@@ -269,6 +269,101 @@ def compileCore1():
         return reject(14)
     wr(10,1)
     return 1
+
+def genericWitness():
+    chosen=0
+    for i in range(rd(6)):
+        row=16+i*6
+        if not find(3090,rd(7),rd(row+3)):
+            continue
+        if rd(row+1)!=rd(1) or rd(row+2)!=rd(2):
+            continue
+        if rd(row+3)!=rd(row+4) and rd(row+3)!=rd(row+5):
+            return reject(20)
+        if chosen:
+            return reject(19)
+        chosen=i+1
+    if not chosen:
+        return reject(18)
+    wr(11,chosen)
+    return 1
+
+def genericInstance():
+    if find(16,rd(6),rd(1)):
+        return 1
+    if rd(4)>rd(5):
+        wr(13,2)
+        return reject(1)
+    if rd(6)>=rd(3):
+        wr(13,1)
+        return reject(1)
+    wr(12,1)
+    return 1
+
+def inferGenericTerms():
+    j=0
+    for i in range(rd(1)):
+        if j>=rd(2):
+            return reject(16)
+        formal=16+i*4
+        actual=1552+j*4
+        param=rd(formal+1)
+        if param:
+            end=rd(actual+2)
+            if param>rd(3):
+                return reject(15)
+            if end<=j or end>rd(2):
+                return reject(15)
+            previous=rd(3584+param-1)
+            if previous:
+                if rd(1552+(previous-1)*4+1)!=rd(actual+1):
+                    return reject(16)
+            else:
+                wr(3584+param-1,j+1)
+            j=end
+        else:
+            if rd(formal)!=rd(actual) or rd(formal+3)!=rd(actual+3):
+                return reject(16)
+            j=j+1
+    if j!=rd(2):
+        return reject(16)
+    for p in range(rd(3)):
+        if not rd(3584+p):
+            return reject(22)
+    return 1
+
+def compileGenerics():
+    if rd(6)>512 or rd(7)>1006:
+        return reject(1)
+    op=rd(0)
+    if op>=6:
+        if rd(1)>384 or rd(2)>384 or rd(3)>384:
+            return reject(1)
+    if op==1:
+        if rd(1)!=rd(2):
+            return reject(16)
+    elif op==2:
+        if not find(16,rd(6),rd(1)):
+            return reject(17)
+    elif op==3:
+        if not genericWitness():
+            return 0
+    elif op==4:
+        if rd(1)!=rd(2):
+            return reject(21)
+    elif op==5:
+        if not genericInstance():
+            return 0
+    elif op==6:
+        if not inferGenericTerms():
+            return 0
+    elif op==7:
+        for i in range(rd(1)):
+            wr(3584+i,find(3100,rd(3),rd(16+i*4)))
+    else:
+        return reject(15)
+    wr(10,1)
+    return 1
 """
 
 if __name__ == "__main__":

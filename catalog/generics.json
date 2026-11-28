@@ -1,0 +1,10 @@
+{
+  "id": "generics",
+  "version": 1,
+  "rank": 1,
+  "parameterKinds": ["type"],
+  "marker": {"interface": "traits.Copy", "version": 1, "representations": ["U8", "U32"]},
+  "operation": "copy",
+  "witnessOwnership": ["interface-owner", "type-owner"],
+  "instantiation": "static"
+}
