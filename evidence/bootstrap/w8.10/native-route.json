@@ -1,0 +1,56 @@
+{
+  "adapterAudit": {
+    "nativeLibraryLoads": 0,
+    "pythonProducerCalls": 0,
+    "tools": {
+      "as": 5,
+      "ld": 2,
+      "llvm-objdump-21": 1,
+      "nm": 1,
+      "objcopy": 1,
+      "objdump": 5,
+      "readelf": 2
+    }
+  },
+  "elf": "sha256:39daa95b7d4d61c157cc340ba4517eaf2a7c36c284b04316c5f197ba130fa862",
+  "nativeBreakpoints": [
+    "start",
+    "dNext",
+    "decode",
+    "parse",
+    "typeFunctions",
+    "semBuild",
+    "boBuild",
+    "bmAllocate",
+    "bmBuildPlans",
+    "baEmit"
+  ],
+  "needed": [
+    "libc.so.6"
+  ],
+  "producer": {
+    "artifactHash": "sha256:8fef02cb8b421c4ff708227978a4f33d198356c805499c448d3a189138002973",
+    "buildID": "sha256:a7f35802c3334a56e6ae1f69cc738829bf26e49202ab5b8ad53a6c980c72f235",
+    "compilerID": "auraStage1",
+    "compilerVersion": "Stage2/W8.10",
+    "generation": 2,
+    "revision": "sha256:bf6485f6e8274961bf618ad97c15e6e66894408540576e2b454f7cebf240ff5a",
+    "root": "sha256:16d4ddf99af7c598f0191ceadad5019970e94d8063779130ec37e536a20fb1a4",
+    "stage0BuildID": "sha256:b1b15810e0df1a5da4c8f9b81c81565effe2856e8df28be08c524b573015c484",
+    "validationID": "sha256:ed73715694097a761780ce2e4ff836d0d8f56b4a29ab0c18d71b2c6bd03e6190"
+  },
+  "project": "bootstrapMeter",
+  "revision": "sha256:9307d1818af0e9f912473a6d49c07679fa7675f6b6c9df023246560f47071a4d",
+  "symbols": {
+    "baEmit": "aura_f_6e61746976654261636b656e64_696d706c_6261456d6974",
+    "bmAllocate": "aura_f_6e61746976654261636b656e64_696d706c_626d416c6c6f63617465",
+    "bmBuildPlans": "aura_f_6e61746976654261636b656e64_696d706c_626d4275696c64506c616e73",
+    "boBuild": "aura_f_6e61746976654261636b656e64_696d706c_626f4275696c64",
+    "dNext": "aura_f_6e6174697665447269766572_696d706c_644e657874",
+    "decode": "aura_f_6e617469766546726f6e74656e64_696d706c_6465636f6465",
+    "parse": "aura_f_636a3155496e74546f6b656e_746f6b656e_7061727365",
+    "semBuild": "aura_f_6e617469766553656d616e746963_696d706c_73656d4275696c64",
+    "start": "aura_f_61757261537461676531_696d706c_7374617274",
+    "typeFunctions": "aura_f_6e617469766553656d616e746963_696d706c_7479706546756e6374696f6e73"
+  }
+}

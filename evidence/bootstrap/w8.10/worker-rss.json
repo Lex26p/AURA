@@ -1,0 +1,261 @@
+{
+  "format": "AURA.Stage2.CampaignWorkerRSS/1",
+  "startUTC": "2026-11-28T07:49:27+00:00",
+  "sampleIntervalSeconds": 2.0,
+  "scope": "Compiler ELF with exact --output <campaign>/objects/<decimal unit>/unit and every descendant. Includes separately started executors. Deduplicates PIDs and excludes build managers.",
+  "metric": "Sum of sampled VmRSS; shared pages may be counted by each process.",
+  "campaigns": {
+    "first": {
+      "samples": 3292,
+      "maxRSSKiB": 1262432,
+      "lastSampleUTC": "2026-11-28T09:43:08+00:00",
+      "peakObservedUTC": "2026-11-28T08:28:58+00:00",
+      "peakCompilerPids": [
+        2126,
+        3543,
+        3623,
+        3653,
+        3668,
+        3670,
+        3699,
+        3772,
+        3829,
+        3831
+      ],
+      "peakProcesses": [
+        {
+          "pid": 2126,
+          "name": "aura-stage1",
+          "residentKiB": 97448
+        },
+        {
+          "pid": 2127,
+          "name": "python3",
+          "residentKiB": 54424
+        },
+        {
+          "pid": 3543,
+          "name": "aura-stage1",
+          "residentKiB": 56996
+        },
+        {
+          "pid": 3544,
+          "name": "python3",
+          "residentKiB": 152260
+        },
+        {
+          "pid": 3623,
+          "name": "aura-stage1",
+          "residentKiB": 26536
+        },
+        {
+          "pid": 3624,
+          "name": "python3",
+          "residentKiB": 54004
+        },
+        {
+          "pid": 3653,
+          "name": "aura-stage1",
+          "residentKiB": 9884
+        },
+        {
+          "pid": 3654,
+          "name": "python3",
+          "residentKiB": 165272
+        },
+        {
+          "pid": 3668,
+          "name": "aura-stage1",
+          "residentKiB": 27780
+        },
+        {
+          "pid": 3669,
+          "name": "python3",
+          "residentKiB": 49212
+        },
+        {
+          "pid": 3670,
+          "name": "aura-stage1",
+          "residentKiB": 24536
+        },
+        {
+          "pid": 3672,
+          "name": "python3",
+          "residentKiB": 87624
+        },
+        {
+          "pid": 3699,
+          "name": "aura-stage1",
+          "residentKiB": 11500
+        },
+        {
+          "pid": 3700,
+          "name": "python3",
+          "residentKiB": 111992
+        },
+        {
+          "pid": 3772,
+          "name": "aura-stage1",
+          "residentKiB": 18452
+        },
+        {
+          "pid": 3773,
+          "name": "python3",
+          "residentKiB": 110868
+        },
+        {
+          "pid": 3829,
+          "name": "aura-stage1",
+          "residentKiB": 14516
+        },
+        {
+          "pid": 3830,
+          "name": "python3",
+          "residentKiB": 89140
+        },
+        {
+          "pid": 3831,
+          "name": "aura-stage1",
+          "residentKiB": 14068
+        },
+        {
+          "pid": 3832,
+          "name": "python3",
+          "residentKiB": 85920
+        }
+      ]
+    },
+    "repeat": {
+      "samples": 3292,
+      "maxRSSKiB": 1328120,
+      "lastSampleUTC": "2026-11-28T09:43:08+00:00",
+      "peakObservedUTC": "2026-11-28T09:26:14+00:00",
+      "peakCompilerPids": [
+        4796,
+        6506,
+        6529,
+        6532,
+        6533,
+        6536,
+        6538,
+        6539,
+        6540,
+        6671,
+        6686
+      ],
+      "peakProcesses": [
+        {
+          "pid": 4796,
+          "name": "aura-stage1",
+          "residentKiB": 37332
+        },
+        {
+          "pid": 4797,
+          "name": "python3",
+          "residentKiB": 54608
+        },
+        {
+          "pid": 6506,
+          "name": "aura-stage1",
+          "residentKiB": 9888
+        },
+        {
+          "pid": 6507,
+          "name": "python3",
+          "residentKiB": 102452
+        },
+        {
+          "pid": 6529,
+          "name": "aura-stage1",
+          "residentKiB": 15392
+        },
+        {
+          "pid": 6530,
+          "name": "python3",
+          "residentKiB": 104048
+        },
+        {
+          "pid": 6532,
+          "name": "aura-stage1",
+          "residentKiB": 10380
+        },
+        {
+          "pid": 6535,
+          "name": "python3",
+          "residentKiB": 128872
+        },
+        {
+          "pid": 6533,
+          "name": "aura-stage1",
+          "residentKiB": 13748
+        },
+        {
+          "pid": 6541,
+          "name": "python3",
+          "residentKiB": 99640
+        },
+        {
+          "pid": 6536,
+          "name": "aura-stage1",
+          "residentKiB": 9912
+        },
+        {
+          "pid": 6542,
+          "name": "python3",
+          "residentKiB": 148760
+        },
+        {
+          "pid": 6538,
+          "name": "aura-stage1",
+          "residentKiB": 13832
+        },
+        {
+          "pid": 6544,
+          "name": "python3",
+          "residentKiB": 102112
+        },
+        {
+          "pid": 6539,
+          "name": "aura-stage1",
+          "residentKiB": 10724
+        },
+        {
+          "pid": 6545,
+          "name": "python3",
+          "residentKiB": 149768
+        },
+        {
+          "pid": 6540,
+          "name": "aura-stage1",
+          "residentKiB": 10064
+        },
+        {
+          "pid": 6546,
+          "name": "python3",
+          "residentKiB": 156692
+        },
+        {
+          "pid": 6671,
+          "name": "aura-stage1",
+          "residentKiB": 1996
+        },
+        {
+          "pid": 6672,
+          "name": "python3",
+          "residentKiB": 112632
+        },
+        {
+          "pid": 6686,
+          "name": "aura-stage1",
+          "residentKiB": 1996
+        },
+        {
+          "pid": 6688,
+          "name": "python3",
+          "residentKiB": 33272
+        }
+      ]
+    }
+  },
+  "endUTC": "2026-11-28T09:43:08+00:00"
+}

@@ -1,0 +1,146 @@
+{
+  "format": "AURA.Stage2.ProcessTreeRSS/1",
+  "startUTC": "2026-11-28T07:41:12+00:00",
+  "sampleIntervalSeconds": 2.0,
+  "scope": "Build manager plus all observed descendants, including children started by worker threads",
+  "metric": "Sum of VmRSS at a sample; shared pages count once per process. Brief peaks between samples can be missed.",
+  "campaigns": {
+    "first": {
+      "managerPid": 1329,
+      "managerStartTicks": 63303,
+      "samples": 2958,
+      "maxRSSKiB": 1498132,
+      "managerArgvSHA256": "855ae736931093fe0f5ac0ff36625cc420fc94ac24a10d87725895dc99ae6efe",
+      "finished": true,
+      "lastSampleUTC": "2026-11-28T09:22:15+00:00",
+      "peakObservedUTC": "2026-11-28T07:58:53+00:00",
+      "peakProcesses": [
+        {
+          "pid": 1329,
+          "name": "python3",
+          "residentKiB": 391096
+        },
+        {
+          "pid": 2286,
+          "name": "aura-stage1",
+          "residentKiB": 21576
+        },
+        {
+          "pid": 2287,
+          "name": "python3",
+          "residentKiB": 174864
+        },
+        {
+          "pid": 2436,
+          "name": "aura-stage1",
+          "residentKiB": 7236
+        },
+        {
+          "pid": 2437,
+          "name": "python3",
+          "residentKiB": 153700
+        },
+        {
+          "pid": 2313,
+          "name": "aura-stage1",
+          "residentKiB": 15888
+        },
+        {
+          "pid": 2314,
+          "name": "python3",
+          "residentKiB": 204320
+        },
+        {
+          "pid": 1711,
+          "name": "aura-stage1",
+          "residentKiB": 18368
+        },
+        {
+          "pid": 1721,
+          "name": "python3",
+          "residentKiB": 295432
+        },
+        {
+          "pid": 1716,
+          "name": "aura-stage1",
+          "residentKiB": 20944
+        },
+        {
+          "pid": 1722,
+          "name": "python3",
+          "residentKiB": 52424
+        },
+        {
+          "pid": 2346,
+          "name": "aura-stage1",
+          "residentKiB": 14776
+        },
+        {
+          "pid": 2347,
+          "name": "python3",
+          "residentKiB": 127508
+        }
+      ],
+      "managerExitObservedUTC": "2026-11-28T09:22:17+00:00"
+    },
+    "repeat": {
+      "managerPid": 1649,
+      "managerStartTicks": 92668,
+      "samples": 3494,
+      "maxRSSKiB": 1026564,
+      "managerArgvSHA256": "ab0738c19a2667a617d13b9cbfe4e4bae2c42fbe0cc6836d104855198a948a8a",
+      "finished": true,
+      "lastSampleUTC": "2026-11-28T09:40:17+00:00",
+      "peakObservedUTC": "2026-11-28T08:27:59+00:00",
+      "peakProcesses": [
+        {
+          "pid": 1649,
+          "name": "python3",
+          "residentKiB": 324532
+        },
+        {
+          "pid": 3115,
+          "name": "aura-stage1",
+          "residentKiB": 4104
+        },
+        {
+          "pid": 3116,
+          "name": "python3",
+          "residentKiB": 202756
+        },
+        {
+          "pid": 3393,
+          "name": "aura-stage1",
+          "residentKiB": 13812
+        },
+        {
+          "pid": 3394,
+          "name": "python3",
+          "residentKiB": 197556
+        },
+        {
+          "pid": 3778,
+          "name": "aura-stage1",
+          "residentKiB": 34760
+        },
+        {
+          "pid": 3779,
+          "name": "python3",
+          "residentKiB": 110476
+        },
+        {
+          "pid": 3680,
+          "name": "aura-stage1",
+          "residentKiB": 6592
+        },
+        {
+          "pid": 3681,
+          "name": "python3",
+          "residentKiB": 131976
+        }
+      ],
+      "managerExitObservedUTC": "2026-11-28T09:40:19+00:00"
+    }
+  },
+  "endUTC": "2026-11-28T09:40:19+00:00"
+}

@@ -1,0 +1,68 @@
+{
+  "semantic": {
+    "diagnostics": [
+      {
+        "actual": "Bool",
+        "code": "TypeMismatch",
+        "componentStage": "type",
+        "definition": "run",
+        "expected": "U8",
+        "field": "/modules/0/definitions/0/body/blocks/0/terminator",
+        "module": "app",
+        "node": "done",
+        "project": "stage1TypeError",
+        "revision": "sha256:94b88f4b54d6fc92561ebc619d404d097d297b92158365e99d64cfe7ae6ce3a7",
+        "route": [],
+        "rule": "declared return type",
+        "stage": "semantic",
+        "version": 1
+      }
+    ],
+    "exitCode": 1,
+    "lastAccepted": "frontend",
+    "publishedELF": false,
+    "savedDiagnostic": "sha256:45f772e6aecc0d5b952f8191fe98907cf69cfea65c2e4fc53be7f89d9ae76a32",
+    "stages": {
+      "assemble": "Skipped",
+      "backend": "Skipped",
+      "elf": "Skipped",
+      "frontend": "Accepted",
+      "link": "Skipped",
+      "mir": "Skipped",
+      "oir": "Skipped",
+      "pin": "Accepted",
+      "publish": "Skipped",
+      "semantic": "Rejected"
+    },
+    "status": "Rejected"
+  },
+  "toolchain": {
+    "diagnostics": [
+      {
+        "code": "ToolIdentity",
+        "componentStage": "validation",
+        "detail": "GNU objdump",
+        "project": "bootstrapTariff",
+        "revision": "sha256:2f9a0ba398c97808491f2b3dfe8911778ad4bacd3ed456886be3203669955eb7",
+        "stage": "assemble"
+      }
+    ],
+    "exitCode": 1,
+    "lastAccepted": "backend",
+    "publishedELF": false,
+    "savedDiagnostic": "sha256:525b233ba5240265cc88b40c56b5bedb6355fe8f27c34155900a7b4598e05779",
+    "stages": {
+      "assemble": "Rejected",
+      "backend": "Accepted",
+      "elf": "Skipped",
+      "frontend": "Accepted",
+      "link": "Skipped",
+      "mir": "Accepted",
+      "oir": "Accepted",
+      "pin": "Accepted",
+      "publish": "Skipped",
+      "semantic": "Accepted"
+    },
+    "status": "Rejected"
+  }
+}

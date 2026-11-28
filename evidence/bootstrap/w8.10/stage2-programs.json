@@ -1,0 +1,183 @@
+{
+  "elfBytes": 6125984,
+  "producer": {
+    "artifactHash": "sha256:8fef02cb8b421c4ff708227978a4f33d198356c805499c448d3a189138002973",
+    "buildID": "sha256:a7f35802c3334a56e6ae1f69cc738829bf26e49202ab5b8ad53a6c980c72f235",
+    "compilerID": "auraStage1",
+    "compilerVersion": "Stage2/W8.10",
+    "generation": 2,
+    "revision": "sha256:bf6485f6e8274961bf618ad97c15e6e66894408540576e2b454f7cebf240ff5a",
+    "root": "sha256:16d4ddf99af7c598f0191ceadad5019970e94d8063779130ec37e536a20fb1a4",
+    "stage0BuildID": "sha256:b1b15810e0df1a5da4c8f9b81c81565effe2856e8df28be08c524b573015c484",
+    "validationID": "sha256:ed73715694097a761780ce2e4ff836d0d8f56b4a29ab0c18d71b2c6bd03e6190"
+  },
+  "programs": {
+    "arithmetic": {
+      "adapterAudit": {
+        "nativeLibraryLoads": 0,
+        "pythonProducerCalls": 0,
+        "tools": {
+          "as": 4,
+          "ld": 2,
+          "llvm-objdump-21": 1,
+          "nm": 1,
+          "objcopy": 1,
+          "objdump": 4,
+          "readelf": 2
+        }
+      },
+      "buildID": "sha256:bb7ca4eefbd44390d45f3379bcaff5b534e3142f225465d74de3be40927b024f",
+      "diagnostics": [],
+      "elfHash": "sha256:a16d6aa1c8eed63b956c5f7fb264fb15f96685b5363b1137383d80ee2749277b",
+      "exitCode": 63,
+      "manifest": "sha256:9153247da694b0029c273bdc0e7a5a902dad2e164c791ed7b79ff688781bfdcd",
+      "metrics": {
+        "peakKiB": 113460,
+        "wallMs": 30752.45
+      },
+      "project": "bootstrapTariff",
+      "revision": "sha256:2f9a0ba398c97808491f2b3dfe8911778ad4bacd3ed456886be3203669955eb7",
+      "root": "sha256:6f80eb9462436efc636d06b8ae7d548a83efa841f73f60f3b53efc41b19aca2b",
+      "source": "sha256:480b79f641385f246bff58b073d5efbd9c11834d8b339420f1b6e20c3ccaa141",
+      "stages": {
+        "assemble": "Accepted",
+        "backend": "Accepted",
+        "elf": "Accepted",
+        "frontend": "Accepted",
+        "link": "Accepted",
+        "mir": "Accepted",
+        "oir": "Accepted",
+        "pin": "Accepted",
+        "publish": "Accepted",
+        "semantic": "Accepted"
+      },
+      "status": "Accepted",
+      "stderrHex": "",
+      "stdoutHex": "",
+      "validation": {
+        "assembly": "Accepted",
+        "etRel": "Accepted",
+        "frontend": "Accepted",
+        "linkedELF": "Accepted",
+        "mir": "Accepted",
+        "oir": "Accepted",
+        "provenance": "Accepted",
+        "sir": "Accepted"
+      },
+      "validationID": "sha256:d0aff3fe2620c665937939c5c800c88c1dc9f2df31f1d69f7d59c7c770ff1ca5"
+    },
+    "memory": {
+      "adapterAudit": {
+        "nativeLibraryLoads": 0,
+        "pythonProducerCalls": 0,
+        "tools": {
+          "as": 4,
+          "ld": 2,
+          "llvm-objdump-21": 1,
+          "nm": 1,
+          "objcopy": 1,
+          "objdump": 4,
+          "readelf": 2
+        }
+      },
+      "buildID": "sha256:265e53bffffe93b0d8c84ea62e5ccb1be450f76f2740ffd2ef543104a2e34260",
+      "diagnostics": [],
+      "elfHash": "sha256:18b96dd65c1269cd159bb84a62df72bd3a13a1ce5df2855deb14b6165f0833e8",
+      "exitCode": 40,
+      "manifest": "sha256:5ee4ccbc11fb71fc8b1e5b54408a98a3901a32d83b1255d7f717cb178ff91ba4",
+      "metrics": {
+        "peakKiB": 114084,
+        "wallMs": 31298.638
+      },
+      "project": "bootstrapSampleSum",
+      "revision": "sha256:ee2917f5d42db9e9b134a61d1a6e3fe4346ad98df4cf137f52a33c645bbd5db1",
+      "root": "sha256:283170d5d6567f2be08d548e26ebab698c1c2860bf051db05c8e1aa826033711",
+      "source": "sha256:fcf0c4908403644eb8f015129fb3831a315efcde95221627ee22dc6d7575826e",
+      "stages": {
+        "assemble": "Accepted",
+        "backend": "Accepted",
+        "elf": "Accepted",
+        "frontend": "Accepted",
+        "link": "Accepted",
+        "mir": "Accepted",
+        "oir": "Accepted",
+        "pin": "Accepted",
+        "publish": "Accepted",
+        "semantic": "Accepted"
+      },
+      "status": "Accepted",
+      "stderrHex": "",
+      "stdoutHex": "",
+      "validation": {
+        "assembly": "Accepted",
+        "etRel": "Accepted",
+        "frontend": "Accepted",
+        "linkedELF": "Accepted",
+        "mir": "Accepted",
+        "oir": "Accepted",
+        "provenance": "Accepted",
+        "sir": "Accepted"
+      },
+      "validationID": "sha256:1ecfd308bfc397e60ca201ea4fdcfab39ff9bb2a264392c30adadb4a39b2073f"
+    },
+    "modules": {
+      "adapterAudit": {
+        "nativeLibraryLoads": 0,
+        "pythonProducerCalls": 0,
+        "tools": {
+          "as": 5,
+          "ld": 2,
+          "llvm-objdump-21": 1,
+          "nm": 1,
+          "objcopy": 1,
+          "objdump": 5,
+          "readelf": 2
+        }
+      },
+      "buildID": "sha256:cfd374437ee18b605f6df91252894944239cb67bda8e8d8b396ec9dfd3ce34e3",
+      "diagnostics": [],
+      "elfHash": "sha256:39daa95b7d4d61c157cc340ba4517eaf2a7c36c284b04316c5f197ba130fa862",
+      "exitCode": 57,
+      "manifest": "sha256:57060eb678c293c6fe78cb6c691da547ca64756f46f4d1b077560ec04abe1ebf",
+      "metrics": {
+        "peakKiB": 113740,
+        "wallMs": 35988.557
+      },
+      "project": "bootstrapMeter",
+      "revision": "sha256:9307d1818af0e9f912473a6d49c07679fa7675f6b6c9df023246560f47071a4d",
+      "root": "sha256:f29855940b20820f59462b0f7fb28d5de2350195bb10ce10cf32bcc79a965aeb",
+      "source": "sha256:0c9d44d9bada9e964d1c72296ec19677f3c4e6ab79a3b87c20d813ef811d484a",
+      "stages": {
+        "assemble": "Accepted",
+        "backend": "Accepted",
+        "elf": "Accepted",
+        "frontend": "Accepted",
+        "link": "Accepted",
+        "mir": "Accepted",
+        "oir": "Accepted",
+        "pin": "Accepted",
+        "publish": "Accepted",
+        "semantic": "Accepted"
+      },
+      "status": "Accepted",
+      "stderrHex": "",
+      "stdoutHex": "3900",
+      "validation": {
+        "assembly": "Accepted",
+        "etRel": "Accepted",
+        "frontend": "Accepted",
+        "linkedELF": "Accepted",
+        "mir": "Accepted",
+        "oir": "Accepted",
+        "provenance": "Accepted",
+        "sir": "Accepted"
+      },
+      "validationID": "sha256:95f479499f9d511ae94d6666725395535c4c858208bc8df3048bdb72bfc5518f"
+    }
+  },
+  "startup": {
+    "peakKiB": 109012,
+    "wallMs": 13.8
+  },
+  "version": "aura-stage2 W8.10 linux-x64 core0"
+}
