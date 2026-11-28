@@ -46,6 +46,9 @@ def build(model, output, work, image, producer, checked_backend, library_receipt
     owners = library_receipt["moduleOwners"] if library_receipt else None
     project = model["project"]
     plan = flow_semantic.analyze(model, image, budget=generics_budget(), owners=owners)
+    if library_receipt is not None:
+        from module_package import verify_resolution
+        verify_resolution(plan,library_receipt)
     plan_bytes = canonical(plan)
     plan_path = work/"semantic-plan.json"
     plan_path.write_bytes(plan_bytes)
@@ -93,4 +96,3 @@ def build(model, output, work, image, producer, checked_backend, library_receipt
         manifest["libraryModules"] = library_receipt
     manifest["buildID"] = digest(b"aura:core1-program:build:1\0"+canonical(manifest))
     return publish(output,program,manifest,artifacts)
-

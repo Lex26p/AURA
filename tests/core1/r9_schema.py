@@ -17,9 +17,9 @@ def main():
     v=Draft202012Validator(schema)
     positive=["examples/flow/search.cj1","examples/lookup.cj1","examples/generics.cj1",
               "examples/slices.cj1","examples/allocation/buffer.cj1","examples/concurrency/resume.cj1",
-              "examples/system/integrated.cj1"]
-    if (ROOT/"examples/ownership/container.cj1").is_file():
-        positive.append("examples/ownership/container.cj1")
+              "examples/system/integrated.cj1","examples/ownership/container.cj1",
+              "examples/libraries/traits.cj1","examples/libraries/inventory.cj1",
+              "examples/libraries/inventory-v2.cj1","examples/libraries/client.cj1"]
     for name in positive:
         v.validate(read(name))
     source=read(positive[0])
@@ -42,4 +42,3 @@ def main():
 
 if __name__=="__main__":
     main()
-

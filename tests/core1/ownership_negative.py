@@ -16,13 +16,17 @@ CASES={
     "keep-inserted-owner":"UseAfterMove",
     "lose-refused-owner":"UntransferredOwner",
     "duplicate-refused-owner":"UseAfterMove",
+    "output-required-for-provider-observer":"UndeclaredEffect",
 }
 
 
 def invalid(name):
     model=load(EXAMPLE)
     blocks=[block for module in model["modules"] for fn in module["functions"] for block in fn["blocks"]]
-    if name in ("move-twice","copy-lease"):
+    if name=="output-required-for-provider-observer":
+        run=next(fn for m in model["modules"] if m["id"]=="app" for fn in m["functions"] if fn["id"]=="run")
+        run["effects"].remove("output")
+    elif name in ("move-twice","copy-lease"):
         block,index,op=next((b,i,o) for b in blocks for i,o in enumerate(b["ops"]) if o["op"]=="lease.new")
         owner=op["id"]
         if name=="copy-lease":
@@ -56,6 +60,8 @@ def verify(case,compiler,work):
     diagnostics=report.get("diagnostics",[])
     assert report["status"]=="Rejected" and report["stage"]=="flow" and report["lastAccepted"]=="frontend",report
     assert [d["code"] for d in diagnostics]==[CASES[case]] and not report["published"],report
+    if case=="output-required-for-provider-observer":
+        assert diagnostics[0]["detail"]["operation"]=="watch" and diagnostics[0]["detail"]["required"]==["output"]
     assert not list(work.glob("image*")),"rejected case left a build product"
     return {"id":case,"sourceHash":sha(source.read_bytes()),
             **{k:report[k] for k in ("status","stage","lastAccepted","published","diagnostics")}}

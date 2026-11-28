@@ -162,6 +162,28 @@
       "sourceHash": "sha256:76e7174dc9091b0d35cee2c8f6391a785ca259cdfd808da48001f2293529dea9",
       "stage": "flow",
       "status": "Rejected"
+    },
+    {
+      "diagnostics": [
+        {
+          "code": "UndeclaredEffect",
+          "detail": {
+            "block": "entry",
+            "function": "app.run",
+            "operation": "watch",
+            "required": [
+              "output"
+            ]
+          },
+          "stage": "flow"
+        }
+      ],
+      "id": "output-required-for-provider-observer",
+      "lastAccepted": "frontend",
+      "published": false,
+      "sourceHash": "sha256:4f9dd9bf89cac87a5a9dc1b9794d4763c1ccacf189a98d167cb8d3c4d307dc8b",
+      "stage": "flow",
+      "status": "Rejected"
     }
   ],
   "compiler": "sha256:5763da4ce94acffc78e5a2280cd081d9b2c2355f4dc8d2fc40ad74003a448613",

@@ -127,17 +127,19 @@ def checked_backend(work,producer,sir_file,lowered):
     return program,ir,w5,expected,checked,artifacts
 
 
-def build_program(model,output,compiler,work,provider_path=None,script_path=None):
+def build_program(model,output,compiler,work,provider_path=None,script_path=None,library_receipt=None):
     import bootstrap
     import carrier
     if uses_flow(model):
         import flow_build
-        if provider_path or script_path:
+        if provider_path or script_path or model["project"].get("system"):
             raise Diagnostic("IncompatibleLinkInputs","R9 flow uses its declared platform adapter","profile",None)
         if compiler is None and not os.path.lexists(DEFAULT):
             build_compiler(DEFAULT)
         image,producer = pinned_compiler(Path(compiler or DEFAULT), model)
-        return flow_build.build(model,output,work,image,producer,checked_backend)
+        return flow_build.build(model,output,work,image,producer,checked_backend,library_receipt)
+    if library_receipt is not None:
+        raise Diagnostic("MissingCapability","package resolution requires data-flow/1","profile",None)
     extended = uses_generics(model)
     memory = uses_slices(model)
     allocation = uses_allocation(model)
@@ -292,14 +294,18 @@ def build_program(model,output,compiler,work,provider_path=None,script_path=None
 
 
 def main():
+    import module_package
     parser = argparse.ArgumentParser(prog="aura")
     sub = parser.add_subparsers(dest="command",required=True)
+    module_package.add_commands(sub,DEFAULT)
     compiler = sub.add_parser("build-compiler")
     compiler.add_argument("--output",type=Path,default=DEFAULT)
     build = sub.add_parser("build")
     build.add_argument("source",type=Path)
     build.add_argument("--output",type=Path,required=True)
     build.add_argument("--compiler",type=Path)
+    build.add_argument("--lock",type=Path,help="exact dependency lock for library-modules/1")
+    build.add_argument("--package-store",type=Path,help="local directory of pinned library artifacts")
     build.add_argument("--ffi-provider",type=Path,help="owner-supplied SysV object provider declaration")
     build.add_argument("--linker-script",type=Path,help="owner-supplied GNU ld layout script")
     inspect = sub.add_parser("inspect")
@@ -307,6 +313,10 @@ def main():
     args = parser.parse_args()
     if args.command=="build-compiler":
         return build_compiler(args.output)
+    if args.command=="package":
+        if args.package_command=="build" and args.compiler==DEFAULT and not os.path.lexists(DEFAULT):
+            build_compiler(DEFAULT)
+        return module_package.dispatch(args,build_program,pinned_compiler)
     if args.command=="inspect":
         model,profile = read_project(args.source)
         if profile=="Core1":
@@ -344,6 +354,8 @@ def main():
             raise ProfileError("InvalidCJ1","cannot read input file","frontend") from exc
         model,profile = read_project(source)
         if profile=="Core0":
+            if args.lock is not None or args.package_store is not None:
+                raise Diagnostic("MissingCapability","package resolution requires library-modules/1","profile",None)
             if args.ffi_provider or args.linker_script:
                 raise Diagnostic("MissingCapability","Core0 does not request system link inputs","profile",None)
             # The archived driver sees the original pinned bytes and resolves
@@ -356,7 +368,10 @@ def main():
             manifest = json.loads((work/"program.manifest.json").read_bytes())
             artifacts = {p.name:p for p in (work/"program.build").iterdir() if p.is_file()}
             return {**receipt,**publish(output,program,manifest,artifacts)}
-        return build_program(model,output,args.compiler,work,args.ffi_provider,args.linker_script)
+        resolution = None
+        if args.lock is not None or args.package_store is not None:
+            model,resolution = module_package.resolve(model,args.lock,args.package_store)
+        return build_program(model,output,args.compiler,work,args.ffi_provider,args.linker_script,resolution)
 
 
 if __name__=="__main__":

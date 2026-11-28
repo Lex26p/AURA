@@ -300,4 +300,3 @@ def analyze(model,image,budget=None,owners=None):
     entry=p.instance(p.entry,[],{})
     return {"format":"AURA.Core1.FlowSIR/1","project":p.project,"entry":entry,
             "types":p.layouts,"functions":[p.products[q] for q in sorted(p.products)],"definitions":p.definitions}
-

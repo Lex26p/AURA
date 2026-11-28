@@ -165,4 +165,3 @@ def inspect(model):
                 for op in array(b["ops"]): operation(op)
                 terminator(b["term"])
             distinct_names(f["blocks"])
-

@@ -21,4 +21,3 @@ class FlowPolicy:
         if list(reply[:3]) != words[:3] or reply[10] != 1 - result.returncode:
             raise RuntimeError("inconsistent native Core1 flow-policy verdict")
         return bool(reply[10])
-

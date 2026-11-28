@@ -177,4 +177,3 @@ class Types:
                            "typeID":digest("nominal-type",[self.owners[mid],qid,decl["version"],tids]),**info}
         self.active.remove(qid)
         return key
-
