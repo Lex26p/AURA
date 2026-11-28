@@ -1,0 +1,911 @@
+{
+  "cases": [
+    {
+      "buildID": "sha256:daad9e42618211e0bb1753deba947757f7cf484ca6030e1eef5d41e90459b508",
+      "compilerExit": 0,
+      "compilerStderrHex": "",
+      "diagnostics": [],
+      "elf": "sha256:5fbddd5cea1a8c1f80de55c8a392afb8035564e78b8ea15eaaee3fb5cbf0cf31",
+      "exit": 8,
+      "id": "slices",
+      "intermediates": {
+        "backend.manifest.json": "sha256:77db8a2889777f341c1cbe08554172b5d301f57532e15bf3c603e14c55e0b8dd",
+        "backend.sir": "sha256:283f35bb1aad5a9468403e8306f73cc3ffc831bc922a40a0a287d99853d30d6d",
+        "carrier.cj1": "sha256:62f080defc0eb3be0787cc3db5122376cf50f5fb31c3cbd052d010c18f898be0",
+        "elf-validation.json": "sha256:1d51a59701d769135555a080f21a9d0ddf55aeedfa39a3a953582c1bf2857d81",
+        "module.mir": "sha256:2501be903bb8a853a049b31172dc1924c93501dc7189aea47625833b4a562a3f",
+        "module.oir": "sha256:824f5acccbfe372f9fd67fc92b62ff13ba8811ed59a5c52f149627e5254c2b9b",
+        "module.s": "sha256:06c8eb32f8a810b5bd41bbd441b646e3205cc4f033c229ce54ebacefb067e80c",
+        "module.sir": "sha256:a832e9f99e7fba655f7d9e4856524a14b6dbb5dc4e99b7b6e2e430cdb19ffd1a"
+      },
+      "lastAccepted": "publish",
+      "pass": true,
+      "published": true,
+      "sourceHash": "sha256:3d07fb623882a07652de42741382de5057623ccd4736ded28999ee274b131b2e",
+      "stage": "publish",
+      "status": "Accepted",
+      "stderrHex": "",
+      "stdoutHex": ""
+    },
+    {
+      "buildID": "sha256:8956d6ed3e76eb1bb88f2b763d629d61c055408cc151c490b0df462cdf63d7fb",
+      "compilerExit": 0,
+      "compilerStderrHex": "",
+      "diagnostics": [],
+      "elf": "sha256:cce506e278cf9c7407b4aa582a6da8b9354139a26c9367af934218f5fa9631a5",
+      "exit": 18,
+      "id": "generic",
+      "intermediates": {
+        "backend.manifest.json": "sha256:c53503566d781e8b31b6fc27ec3982840626cb10c73c5b8c3ec4395752b887b6",
+        "backend.sir": "sha256:bbeb85c6b3387dc8038c6db9be005312ed0d1ef19275b0174e276bf684e931c0",
+        "carrier.cj1": "sha256:7460171bbe97d3989b1482c792f60cab6b55fe8c039f600163d5795f1799c3fb",
+        "elf-validation.json": "sha256:110c770ffbfcd5a0e083f6f79f94c9d673beacfdd2bb40372407339b8a662891",
+        "instances.json": "sha256:37a1a5abe3bccdb55f1b8e29480dd4783889c61bb9736660f953e53bf911f386",
+        "module.mir": "sha256:0795f4a6ccb851d4f466080744d475e09ceb16bdfca90212add3ee7491eab0d2",
+        "module.oir": "sha256:2dba09eeeedfccf88c44eed3bd47cf7fb2ce1a8e7ae406b6d5b6f3807c603bcf",
+        "module.s": "sha256:fda3a2c14bec32463c005a1d92bd00d34fcd345f92ccd3772b40abc09f1bbf30",
+        "module.sir": "sha256:c9a85529faca1236822c944101a6f58ea0dcc9933acfde5e2b8b651f832bfadc"
+      },
+      "lastAccepted": "publish",
+      "pass": true,
+      "published": true,
+      "sourceHash": "sha256:66b2c9377fd2837077efb5d2946925a15abe0f8e2365bb8191de235d0e9a7f63",
+      "stage": "publish",
+      "status": "Accepted",
+      "stderrHex": "",
+      "stdoutHex": ""
+    },
+    {
+      "buildID": "sha256:f6d1ba90845a04a337575d8033a3f295a38b9693beb1792116994af7730a6baf",
+      "compilerExit": 0,
+      "compilerStderrHex": "",
+      "diagnostics": [],
+      "elf": "sha256:136cddcd0fb36e5837281ffc67e386df57188b6790f34f95a74451085041694e",
+      "exit": 125,
+      "id": "recovery",
+      "intermediates": {
+        "backend.manifest.json": "sha256:193f2b38b36ec3ebaece4b00af57e522edbcf46406502243a61464b76da298ad",
+        "backend.sir": "sha256:af5cd092dac00789f91837ebac1da395acad905367a2d5a53e72b8666c3a4913",
+        "carrier.cj1": "sha256:09a8b3746c6a2e68c65ecc58de3725086aad9e3141ad940eb42b896c67d256e7",
+        "elf-validation.json": "sha256:8a652a113ba458ed3024b9911cfb1b41c9eec2ae8b196b34bf1e83e604839890",
+        "module.mir": "sha256:e3d80f42ff99adf71af97c4f339dce987ab064554e743aa03c5ecfbfa5f2d536",
+        "module.oir": "sha256:2aa7d7a32b99b3e4881ee11019f051c0519db35400948b232d0d4cf6bbc218e8",
+        "module.s": "sha256:ee87d2dea1c7e8c680130fdba9331cf3a4d9cd5f3e9ea2710bfae77c015172bd",
+        "module.sir": "sha256:cb43384a38b29da9c9eba6093506673fe814f3ee111b2990cac662899071be52"
+      },
+      "lastAccepted": "publish",
+      "pass": true,
+      "published": true,
+      "sourceHash": "sha256:ce783d75bf033af8fc51fcc7a6946b6e2b66e8d97d8aa03050c579859491c9c7",
+      "stage": "publish",
+      "status": "Accepted",
+      "stderrHex": "",
+      "stdoutHex": ""
+    },
+    {
+      "buildID": "sha256:2fd9435652644a6c36e628c2f07a1dedc9bef76387d0cc52b1cc5445fddbbc9e",
+      "compilerExit": 0,
+      "compilerStderrHex": "",
+      "diagnostics": [],
+      "elf": "sha256:3011c844185a5901aa3d899aac22675c4b2ac8ede58869b0da9c90c631e362d2",
+      "exit": 42,
+      "id": "edges",
+      "intermediates": {
+        "backend.manifest.json": "sha256:2157409ac7725e58e22b614aa8b43877ff7bf3b8b896ba6595d9fb7cce49ef48",
+        "backend.sir": "sha256:0c1f5f56132f0723133e51ee98ca7816fd7bab6ab000112e75c1c1a7ce648a98",
+        "carrier.cj1": "sha256:63f7e807daa8d6969b44901b4334a4201c146782882a94271de543ddcd9d28cb",
+        "elf-validation.json": "sha256:51ad11097eed48c94864f4263b794cafa5054097668abca68f0475ddab78b0fa",
+        "module.mir": "sha256:673b667b6cf71713c327141422e3f6dc66668adf1132ad5879fd462565c9fa87",
+        "module.oir": "sha256:9b24066e6ef05391953cd0c2101f1aad7d6806912c6ed295a4afcf21f1951c0a",
+        "module.s": "sha256:317a1e332bbb398b19d07539463cf609ac61ee1971fe12844ae51ff7e1390449",
+        "module.sir": "sha256:0f396384cd6a9a4d6187a0e7aac4546c81fffc10b6195e8d92d83e56c248eb93"
+      },
+      "lastAccepted": "publish",
+      "pass": true,
+      "published": true,
+      "sourceHash": "sha256:e4ca1556307571762c99c3c0318da1c7b61539942faab4cbe5fb6fc852205989",
+      "stage": "publish",
+      "status": "Accepted",
+      "stderrHex": "",
+      "stdoutHex": ""
+    },
+    {
+      "buildID": "sha256:d3b942847122fbe1ab1a7e54f15b70511b36f89a71bfdc7772be0517868be3b1",
+      "compilerExit": 0,
+      "compilerStderrHex": "",
+      "diagnostics": [],
+      "elf": "sha256:e8c10f298d6776b8e03093b15694ddd1edc2b1e3b03433b52c2484748522e94e",
+      "exit": 41,
+      "id": "core1-r2",
+      "lastAccepted": "publish",
+      "pass": true,
+      "published": true,
+      "sourceHash": "sha256:bfe24b00dd43451ca4fa1e1016ce2603a27b2c568ae84e35ee4810e3958970d5",
+      "stage": "publish",
+      "status": "Accepted",
+      "stderrHex": "",
+      "stdoutHex": ""
+    },
+    {
+      "buildID": "sha256:f1571c591421c750978e4c3be52701d52b6ab9ffef625e424e4154c1182d33be",
+      "compilerExit": 0,
+      "compilerStderrHex": "",
+      "diagnostics": [],
+      "elf": "sha256:26784e256ccd9c9f58341fe918525141afda57e48b682cf3adbd6d0dd1e95974",
+      "exit": 43,
+      "id": "core1-r3",
+      "lastAccepted": "publish",
+      "pass": true,
+      "published": true,
+      "sourceHash": "sha256:7a558340c9be8a9852739aa870262c02dc7c8e2a9537db2219ad5ace1b8de687",
+      "stage": "publish",
+      "status": "Accepted",
+      "stderrHex": "",
+      "stdoutHex": ""
+    },
+    {
+      "buildID": "sha256:cfd374437ee18b605f6df91252894944239cb67bda8e8d8b396ec9dfd3ce34e3",
+      "compilerExit": 0,
+      "compilerStderrHex": "",
+      "diagnostics": [],
+      "elf": "sha256:39daa95b7d4d61c157cc340ba4517eaf2a7c36c284b04316c5f197ba130fa862",
+      "exit": 57,
+      "id": "core0",
+      "lastAccepted": "publish",
+      "pass": true,
+      "published": true,
+      "sourceHash": "sha256:0c9d44d9bada9e964d1c72296ec19677f3c4e6ab79a3b87c20d813ef811d484a",
+      "stage": "publish",
+      "status": "Accepted",
+      "stderrHex": "",
+      "stdoutHex": "3900"
+    },
+    {
+      "compilerExit": 1,
+      "compilerStderrHex": "",
+      "diagnostics": [
+        {
+          "code": "InvalidSliceRange",
+          "detail": {
+            "definition": "app.run",
+            "loan": "a",
+            "operation": "v",
+            "path": [
+              "entry"
+            ],
+            "reason": "the start exceeds the exclusive end",
+            "region": "app.run.a"
+          },
+          "stage": "borrow"
+        }
+      ],
+      "id": "reversed",
+      "lastAccepted": "frontend",
+      "newProducts": [],
+      "pass": true,
+      "published": false,
+      "sourceHash": "sha256:00da1682a271a3f3d38793c36c07064dec9c9346c48ba5f7d84669b3e767c1cf",
+      "stage": "borrow",
+      "status": "Rejected"
+    },
+    {
+      "compilerExit": 1,
+      "compilerStderrHex": "",
+      "diagnostics": [
+        {
+          "code": "Bounds",
+          "detail": {
+            "definition": "app.run",
+            "loan": "a",
+            "operation": "v",
+            "path": [
+              "entry"
+            ],
+            "reason": "the range, midpoint or element is outside its parent",
+            "region": "app.run.a"
+          },
+          "stage": "borrow"
+        }
+      ],
+      "id": "past-end",
+      "lastAccepted": "frontend",
+      "newProducts": [],
+      "pass": true,
+      "published": false,
+      "sourceHash": "sha256:ff097f2681bf2eba22d479256c7b8c7b5b36df91eb59920fa4c56363cb8005b8",
+      "stage": "borrow",
+      "status": "Rejected"
+    },
+    {
+      "compilerExit": 1,
+      "compilerStderrHex": "",
+      "diagnostics": [
+        {
+          "code": "BoundOverflow",
+          "detail": {
+            "definition": "app.run",
+            "operation": "bad",
+            "path": [
+              "entry"
+            ],
+            "reason": "boundary arithmetic does not fit U32"
+          },
+          "stage": "borrow"
+        }
+      ],
+      "id": "u32-overflow",
+      "lastAccepted": "frontend",
+      "newProducts": [],
+      "pass": true,
+      "published": false,
+      "sourceHash": "sha256:ac43ddd72f7f1b4fd33445e3358b4ccc65e6dbdae1504c8fb0c998ec282994e6",
+      "stage": "borrow",
+      "status": "Rejected"
+    },
+    {
+      "compilerExit": 1,
+      "compilerStderrHex": "",
+      "diagnostics": [
+        {
+          "code": "Bounds",
+          "detail": {
+            "definition": "app.run",
+            "loan": "v",
+            "operation": "read",
+            "path": [
+              "entry"
+            ],
+            "reason": "the range, midpoint or element is outside its parent",
+            "region": "app.run.a"
+          },
+          "stage": "borrow"
+        }
+      ],
+      "id": "read-past-end",
+      "lastAccepted": "frontend",
+      "newProducts": [],
+      "pass": true,
+      "published": false,
+      "sourceHash": "sha256:4eb584635e9bb4dada3f7d6ccc22b9da180a6934ed1544d833a14b3c590b22ae",
+      "stage": "borrow",
+      "status": "Rejected"
+    },
+    {
+      "compilerExit": 1,
+      "compilerStderrHex": "",
+      "diagnostics": [
+        {
+          "code": "ImmutableWrite",
+          "detail": {
+            "definition": "app.run",
+            "loan": "v",
+            "operation": "bad",
+            "path": [
+              "entry"
+            ],
+            "reason": "write or split requires exclusive access",
+            "region": "app.run.a"
+          },
+          "stage": "borrow"
+        }
+      ],
+      "id": "write-read-only",
+      "lastAccepted": "frontend",
+      "newProducts": [],
+      "pass": true,
+      "published": false,
+      "sourceHash": "sha256:6c02ff37481f330b4c691fef4704ba64148abbec906eef0417649c715aa9f3b8",
+      "stage": "borrow",
+      "status": "Rejected"
+    },
+    {
+      "compilerExit": 1,
+      "compilerStderrHex": "",
+      "diagnostics": [
+        {
+          "code": "BorrowConflict",
+          "detail": {
+            "conflictLoan": "v",
+            "definition": "app.run",
+            "loan": "a",
+            "operation": "overlap",
+            "path": [
+              "entry"
+            ],
+            "reason": "the ranges may overlap and at least one access is exclusive",
+            "region": "app.run.a"
+          },
+          "stage": "borrow"
+        }
+      ],
+      "id": "overlap-mut",
+      "lastAccepted": "frontend",
+      "newProducts": [],
+      "pass": true,
+      "published": false,
+      "sourceHash": "sha256:f6428966e74d1fd1e68abbdcaea228daa8ee76f3fd95b21bf12fab52384c9d97",
+      "stage": "borrow",
+      "status": "Rejected"
+    },
+    {
+      "compilerExit": 1,
+      "compilerStderrHex": "",
+      "diagnostics": [
+        {
+          "code": "BorrowConflict",
+          "detail": {
+            "conflictLoan": "v",
+            "definition": "app.run",
+            "loan": "a",
+            "operation": "b",
+            "path": [
+              "entry"
+            ],
+            "reason": "the ranges may overlap and at least one access is exclusive",
+            "region": "app.run.a"
+          },
+          "stage": "borrow"
+        }
+      ],
+      "id": "read-versus-mut",
+      "lastAccepted": "frontend",
+      "newProducts": [],
+      "pass": true,
+      "published": false,
+      "sourceHash": "sha256:de014ed3fe9d8a47f41122a8b03190cceb8b633c883a657cd45e88822507d225",
+      "stage": "borrow",
+      "status": "Rejected"
+    },
+    {
+      "compilerExit": 1,
+      "compilerStderrHex": "",
+      "diagnostics": [
+        {
+          "code": "BorrowConflict",
+          "detail": {
+            "conflictLoan": "v",
+            "definition": "app.run",
+            "loan": "a",
+            "operation": "bad",
+            "path": [
+              "entry"
+            ],
+            "reason": "the ranges may overlap and at least one access is exclusive",
+            "region": "app.run.a"
+          },
+          "stage": "borrow"
+        }
+      ],
+      "id": "owner-frozen",
+      "lastAccepted": "frontend",
+      "newProducts": [],
+      "pass": true,
+      "published": false,
+      "sourceHash": "sha256:ad958ed1b21dcb8b5d08c74aff2459637c574805da6aa139a8a504daa1fa5056",
+      "stage": "borrow",
+      "status": "Rejected"
+    },
+    {
+      "compilerExit": 1,
+      "compilerStderrHex": "",
+      "diagnostics": [
+        {
+          "code": "BorrowConflict",
+          "detail": {
+            "conflictLoan": "v",
+            "definition": "app.run",
+            "loan": "a",
+            "operation": "bad",
+            "path": [
+              "entry"
+            ],
+            "reason": "the ranges may overlap and at least one access is exclusive",
+            "region": "app.run.a"
+          },
+          "stage": "borrow"
+        }
+      ],
+      "id": "owner-write",
+      "lastAccepted": "frontend",
+      "newProducts": [],
+      "pass": true,
+      "published": false,
+      "sourceHash": "sha256:f470a4ca698800249f2b8ef7eb0e8ff83f579e95dfbf2aaacaee872cdafa6cca",
+      "stage": "borrow",
+      "status": "Rejected"
+    },
+    {
+      "compilerExit": 1,
+      "compilerStderrHex": "",
+      "diagnostics": [
+        {
+          "code": "UseAfterEnd",
+          "detail": {
+            "definition": "app.run",
+            "loan": "v",
+            "operation": "read",
+            "path": [
+              "entry"
+            ],
+            "reason": "the loan has already ended",
+            "region": "app.run.a"
+          },
+          "stage": "borrow"
+        }
+      ],
+      "id": "ended",
+      "lastAccepted": "frontend",
+      "newProducts": [],
+      "pass": true,
+      "published": false,
+      "sourceHash": "sha256:af5ffcf7d042dbe15a222494f1d3d694c74e6bccc2d995fa97213c79021f91d3",
+      "stage": "borrow",
+      "status": "Rejected"
+    },
+    {
+      "compilerExit": 1,
+      "compilerStderrHex": "",
+      "diagnostics": [
+        {
+          "code": "EscapingBorrow",
+          "detail": {
+            "definition": "app.run",
+            "destination": "return",
+            "loan": "v",
+            "path": [
+              "entry"
+            ],
+            "reason": "a synchronous loan cannot escape its owner's region",
+            "region": "app.run.a"
+          },
+          "stage": "borrow"
+        }
+      ],
+      "id": "return-view",
+      "lastAccepted": "frontend",
+      "newProducts": [],
+      "pass": true,
+      "published": false,
+      "sourceHash": "sha256:fcce52624cb445eb53a809a91c6428a6abc4949b7563d14a545901d4238d7bb7",
+      "stage": "borrow",
+      "status": "Rejected"
+    },
+    {
+      "compilerExit": 1,
+      "compilerStderrHex": "",
+      "diagnostics": [
+        {
+          "code": "EscapingBorrow",
+          "detail": {
+            "definition": "app.run",
+            "destination": "aggregate",
+            "loan": "v",
+            "operation": "save",
+            "path": [
+              "entry"
+            ],
+            "reason": "a synchronous loan cannot escape its owner's region",
+            "region": "app.run.a"
+          },
+          "stage": "borrow"
+        }
+      ],
+      "id": "aggregate-store",
+      "lastAccepted": "frontend",
+      "newProducts": [],
+      "pass": true,
+      "published": false,
+      "sourceHash": "sha256:4674c7095d91bfb67e1830807948bafc23f3884557b0e8d0e781c304e9d6fc77",
+      "stage": "borrow",
+      "status": "Rejected"
+    },
+    {
+      "compilerExit": 1,
+      "compilerStderrHex": "",
+      "diagnostics": [
+        {
+          "code": "UnfinishedDerivedBorrow",
+          "detail": {
+            "definition": "app.run",
+            "loan": "rr",
+            "parent": "v",
+            "path": [
+              "entry"
+            ],
+            "reason": "at least one derived loan is still live",
+            "region": "app.run.a"
+          },
+          "stage": "borrow"
+        }
+      ],
+      "id": "live-child-on-return",
+      "lastAccepted": "frontend",
+      "newProducts": [],
+      "pass": true,
+      "published": false,
+      "sourceHash": "sha256:196550bde6b0380e45ecda0e5637f9cd81b0eb1793967ac7844df742e8e2d675",
+      "stage": "borrow",
+      "status": "Rejected"
+    },
+    {
+      "compilerExit": 1,
+      "compilerStderrHex": "",
+      "diagnostics": [
+        {
+          "code": "BorrowConflict",
+          "detail": {
+            "conflictLoan": "v",
+            "definition": "app.run",
+            "loan": "a",
+            "operation": "newAlias",
+            "path": [
+              "entry"
+            ],
+            "reason": "the ranges may overlap and at least one access is exclusive",
+            "region": "app.run.a"
+          },
+          "stage": "borrow"
+        }
+      ],
+      "id": "overlap-after-split",
+      "lastAccepted": "frontend",
+      "newProducts": [],
+      "pass": true,
+      "published": false,
+      "sourceHash": "sha256:fc9623d920470b4e01b930a96f730deae1620ebd42dd9c75c05b0ce15331d85e",
+      "stage": "borrow",
+      "status": "Rejected"
+    },
+    {
+      "compilerExit": 1,
+      "compilerStderrHex": "",
+      "diagnostics": [
+        {
+          "code": "SuspendedBorrow",
+          "detail": {
+            "definition": "app.run",
+            "loan": "v",
+            "operation": "read",
+            "path": [
+              "entry"
+            ],
+            "reason": "the original right is suspended until all children end",
+            "region": "app.run.a"
+          },
+          "stage": "borrow"
+        }
+      ],
+      "id": "parent-before-both-ended",
+      "lastAccepted": "frontend",
+      "newProducts": [],
+      "pass": true,
+      "published": false,
+      "sourceHash": "sha256:8ec4471c6060ef292b4e4cd156ed36ef44741ecd7b1e730a2eae381a6bfb8918",
+      "stage": "borrow",
+      "status": "Rejected"
+    },
+    {
+      "compilerExit": 1,
+      "compilerStderrHex": "",
+      "diagnostics": [
+        {
+          "code": "Bounds",
+          "detail": {
+            "definition": "app.run",
+            "loan": "v",
+            "operation": "split",
+            "path": [
+              "entry"
+            ],
+            "reason": "the range, midpoint or element is outside its parent",
+            "region": "app.run.a"
+          },
+          "stage": "borrow"
+        }
+      ],
+      "id": "split-after-end",
+      "lastAccepted": "frontend",
+      "newProducts": [],
+      "pass": true,
+      "published": false,
+      "sourceHash": "sha256:86db8b478bbb6170042debda27e6d62aa9b63ef39652a1d4d4a53834320d3e7d",
+      "stage": "borrow",
+      "status": "Rejected"
+    },
+    {
+      "compilerExit": 1,
+      "compilerStderrHex": "",
+      "diagnostics": [
+        {
+          "code": "ElementTypeMismatch",
+          "detail": {
+            "actual": "U32",
+            "definition": "app.run",
+            "expected": "U8",
+            "loan": "v",
+            "operation": "bad",
+            "path": [
+              "entry"
+            ],
+            "reason": "the element type is incompatible",
+            "region": "app.run.a"
+          },
+          "stage": "borrow"
+        }
+      ],
+      "id": "wrong-element-write",
+      "lastAccepted": "frontend",
+      "newProducts": [],
+      "pass": true,
+      "published": false,
+      "sourceHash": "sha256:bbfcdd0bc1ccdd30b9e2ea97f580c8a819b94caa58aee3eb9a4926bf3cac2934",
+      "stage": "borrow",
+      "status": "Rejected"
+    },
+    {
+      "compilerExit": 1,
+      "compilerStderrHex": "",
+      "diagnostics": [
+        {
+          "code": "UnfinishedBorrow",
+          "detail": {
+            "definition": "app.run",
+            "loan": "v",
+            "path": [
+              "entry",
+              "else"
+            ],
+            "reason": "a local loan remains live on this exit",
+            "region": "app.run.a"
+          },
+          "stage": "borrow"
+        }
+      ],
+      "id": "one-return-leaks",
+      "lastAccepted": "frontend",
+      "newProducts": [],
+      "pass": true,
+      "published": false,
+      "sourceHash": "sha256:88c882ddac7213667602c17a240e821c789b55f0cce7f51c8f9449e70bc883a6",
+      "stage": "borrow",
+      "status": "Rejected"
+    },
+    {
+      "compilerExit": 1,
+      "compilerStderrHex": "",
+      "diagnostics": [
+        {
+          "code": "BorrowConflict",
+          "detail": {
+            "conflictLoan": "first",
+            "definition": "app.run",
+            "loan": "a",
+            "operation": "second",
+            "path": [
+              "entry"
+            ],
+            "reason": "the ranges may overlap and at least one access is exclusive",
+            "region": "app.run.a"
+          },
+          "stage": "borrow"
+        }
+      ],
+      "id": "unknown-overlap",
+      "lastAccepted": "frontend",
+      "newProducts": [],
+      "pass": true,
+      "published": false,
+      "sourceHash": "sha256:746caf55b4ecb447418c82f9d28d595dee0227173e56a75545b400296c286e19",
+      "stage": "borrow",
+      "status": "Rejected"
+    },
+    {
+      "compilerExit": 1,
+      "compilerStderrHex": "",
+      "diagnostics": [
+        {
+          "code": "EscapingBorrow",
+          "detail": {
+            "definition": "app.run",
+            "destination": "global",
+            "loan": "v",
+            "operation": "escapeAttempt",
+            "path": [
+              "entry"
+            ],
+            "reason": "a synchronous loan cannot escape its owner's region",
+            "region": "app.run.a"
+          },
+          "stage": "borrow"
+        }
+      ],
+      "id": "escape-global",
+      "lastAccepted": "frontend",
+      "newProducts": [],
+      "pass": true,
+      "published": false,
+      "sourceHash": "sha256:4d9d9fdd836067b2f979748adcf6e4af3909ca4f771e797dbd8c347b8f7fe868",
+      "stage": "borrow",
+      "status": "Rejected"
+    },
+    {
+      "compilerExit": 1,
+      "compilerStderrHex": "",
+      "diagnostics": [
+        {
+          "code": "EscapingBorrow",
+          "detail": {
+            "definition": "app.run",
+            "destination": "async",
+            "loan": "v",
+            "operation": "escapeAttempt",
+            "path": [
+              "entry"
+            ],
+            "reason": "a synchronous loan cannot escape its owner's region",
+            "region": "app.run.a"
+          },
+          "stage": "borrow"
+        }
+      ],
+      "id": "escape-async",
+      "lastAccepted": "frontend",
+      "newProducts": [],
+      "pass": true,
+      "published": false,
+      "sourceHash": "sha256:0b58a0b026b7c4dedd3a4b7873df6f0d5f776dfb90886ff8e3d9cf4e9d232d2a",
+      "stage": "borrow",
+      "status": "Rejected"
+    },
+    {
+      "compilerExit": 1,
+      "compilerStderrHex": "",
+      "diagnostics": [
+        {
+          "code": "EscapingBorrow",
+          "detail": {
+            "definition": "app.run",
+            "destination": "thread",
+            "loan": "v",
+            "operation": "escapeAttempt",
+            "path": [
+              "entry"
+            ],
+            "reason": "a synchronous loan cannot escape its owner's region",
+            "region": "app.run.a"
+          },
+          "stage": "borrow"
+        }
+      ],
+      "id": "escape-thread",
+      "lastAccepted": "frontend",
+      "newProducts": [],
+      "pass": true,
+      "published": false,
+      "sourceHash": "sha256:56980008a235f138c43c9d035ed4862f0794cf6c5a472e5899a98b089895a766",
+      "stage": "borrow",
+      "status": "Rejected"
+    },
+    {
+      "compilerExit": 1,
+      "compilerStderrHex": "",
+      "diagnostics": [
+        {
+          "code": "EscapingBorrow",
+          "detail": {
+            "definition": "app.run",
+            "destination": "external",
+            "loan": "v",
+            "operation": "escapeAttempt",
+            "path": [
+              "entry"
+            ],
+            "reason": "a synchronous loan cannot escape its owner's region",
+            "region": "app.run.a"
+          },
+          "stage": "borrow"
+        }
+      ],
+      "id": "escape-external",
+      "lastAccepted": "frontend",
+      "newProducts": [],
+      "pass": true,
+      "published": false,
+      "sourceHash": "sha256:1fcac275d737bf4325b61eb5395037fd0b6f6330b5d6d4c2ce093bb4f8f8d418",
+      "stage": "borrow",
+      "status": "Rejected"
+    },
+    {
+      "compilerExit": 1,
+      "compilerStderrHex": "",
+      "diagnostics": [
+        {
+          "code": "EscapingBorrow",
+          "detail": {
+            "definition": "app.run",
+            "destination": "aggregate",
+            "loan": "v",
+            "operation": "boxed",
+            "path": [
+              "entry"
+            ],
+            "reason": "a synchronous loan cannot escape its owner's region",
+            "region": "app.run.a"
+          },
+          "stage": "borrow"
+        }
+      ],
+      "id": "constructor-escape",
+      "lastAccepted": "frontend",
+      "newProducts": [],
+      "pass": true,
+      "published": false,
+      "sourceHash": "sha256:91b1d60a9ddaf990efdeaf9a25ff88ae5d7ef6512f33b910720e52723ec1bd79",
+      "stage": "borrow",
+      "status": "Rejected"
+    },
+    {
+      "compilerExit": 1,
+      "compilerStderrHex": "",
+      "diagnostics": [
+        {
+          "code": "ElementTypeMismatch",
+          "detail": {
+            "actual": "U8",
+            "definition": "app.run",
+            "expected": "U32",
+            "loan": "v",
+            "operation": "badCall",
+            "path": [
+              "entry"
+            ],
+            "reason": "the element type is incompatible",
+            "region": "app.run.a"
+          },
+          "stage": "borrow"
+        }
+      ],
+      "id": "generic-element-mismatch",
+      "lastAccepted": "frontend",
+      "newProducts": [],
+      "pass": true,
+      "published": false,
+      "sourceHash": "sha256:f0f225e56d37fee52f66138f53d5a9471b1422d5a0d8ec09f3722d9024e7f658",
+      "stage": "borrow",
+      "status": "Rejected"
+    },
+    {
+      "compilerExit": 1,
+      "compilerStderrHex": "",
+      "diagnostics": [
+        {
+          "code": "Bounds",
+          "detail": {
+            "definition": "app.run",
+            "loan": "v",
+            "operation": "badRead",
+            "path": [
+              "entry"
+            ],
+            "reason": "the range, midpoint or element is outside its parent",
+            "region": "app.run.a"
+          },
+          "stage": "borrow"
+        }
+      ],
+      "id": "empty-read",
+      "lastAccepted": "frontend",
+      "newProducts": [],
+      "pass": true,
+      "published": false,
+      "sourceHash": "sha256:7934ec2a372063aebdb5e7d63916adc077f8a63ef6408dd438109f86fc747b97",
+      "stage": "borrow",
+      "status": "Rejected"
+    }
+  ],
+  "compilerHash": "sha256:56a486675fa53f25e67dd83961f4f52404eb2f395e2df66b281db252d84375c7",
+  "format": "AURA.Core1.SliceContractRun/1",
+  "matrixHash": "sha256:dc06f3246e0b6fd1b63ec101a88a42ec6a342185270e166373ff2197c90a63c5",
+  "packageHash": "sha256:97956f782f5679d83b639fc788bff6e0744bba1d527596300409fc7cc7e24d9c",
+  "pass": true
+}

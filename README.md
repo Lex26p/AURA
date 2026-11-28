@@ -2,6 +2,20 @@
 
 В этом дереве разрабатывается профиль **Core1/1**. Его первое расширение — закрытые суммы с типизированной нагрузкой, передачей значения между модулями и проверкой всех ветвей разбора. Принятый Core0 RC1 сохранён вместе с историей и средствами воспроизведения. [Контракт Core1](spec/Core1.md) · [Отчёт приёмки R2](evidence/core1/R2_ACCEPTANCE.md)
 
+## Безопасные срезы в R4
+
+Расширение `slices/1` позволяет передать функции участок локального массива U8 или U32. В [сквозном примере](examples/slices.cj1) два читателя видят одни данные, а после разделения изменяемого среза каждая половина получает своё право записи. Когда оба займа завершены, владелец читает изменения из исходного массива. [Контракт и операции](spec/Core1.md#локальные-срезы-slices1) · [Приёмка R4](evidence/core1/R4_ACCEPTANCE.md)
+
+```sh
+./aura build-compiler
+./aura build examples/slices.cj1 --output build/core1/r4/demo
+build/core1/r4/demo
+echo "$?"
+python3 -B tests/core1/slices_contracts.py
+```
+
+Программа возвращает `8`. Команды рассчитаны на Linux x86-64 с инструментами архивной цепочки. Для запуска собранных примеров можно использовать [пакет ELF и IR](evidence/core1/r4-products.zip). Вложенный `SHA256SUMS` проверяется командой `sha256sum -c SHA256SUMS` из каталога распаковки.
+
 ## Обобщения в R3
 
 Компилятор **R3/1** читает проекты Core1/1 с отдельно запрошенной возможностью `generics/1`. В основном примере функции из модуля `lib` работают как с U8, так и с U32. Компилятор проверяет абстрактное тело до создания экземпляров, разрешает номинальное ограничение Copy и передаёт конкретные функции существующему Backend. [Пример](examples/generics.cj1) · [Приёмка R3](evidence/core1/R3_ACCEPTANCE.md)
@@ -33,8 +47,8 @@ echo "$?"
 
 ```sh
 ./aura build fixtures/core1/missing-arm.cj1 --output build/core1/rejected
-python3 -B tests/core1_contracts.py --compiler build/core1/r3/compiler/core1c
-python3 -B tests/core1/native_frame.py --compiler build/core1/r3/compiler/core1c
+python3 -B tests/core1_contracts.py --compiler build/core1/r4/compiler/core1c
+python3 -B tests/core1/native_frame.py --compiler build/core1/r4/compiler/core1c
 python3 -B tools/core0_verify.py --recover
 ```
 
@@ -51,4 +65,4 @@ python3 -B tools/core0_verify.py --recover
 | [research](research/README.md) | Архитектурное исследование R1 с привязками к соответствующей ревизии Core0 |
 | [archive/core0-rc1](archive/core0-rc1/README.md) | Спецификации, исходники, проверяющие инструменты, стадии Bootstrap и принятые артефакты Core0 |
 
-Текущая цепочка — **Core0 Stage 2 → компилятор Core1 R3/1 → программа Core1/1**. Проект семантического ядра компилируется архивным Stage 2. Проверка суммы и выбор понижения выполняются этим нативным объектом. Хост читает CJ1, оформляет выбранные операции для переиспользуемого Backend и публикует результат. Для будущих Runtime и стандартной библиотеки зарезервированы имена `runtime/` и `stdlib/`. Они появятся вместе с первой реализацией.
+Текущая цепочка — **Core0 Stage 2 → компилятор Core1 R4/1 → программа Core1/1**. Stage 2 отдельно компилирует проверку конкретных значений, обобщений и заимствований. Хост читает CJ1, ведёт таблицы и пути, передаёт факты этим нативным единицам, оформляет проверенный план для архивного Backend и публикует ELF с манифестом.

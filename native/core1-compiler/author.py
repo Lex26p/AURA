@@ -1,4 +1,4 @@
-"""Maintenance tool for publishing the canonical Core0 source. Builds read compiler.cj1."""
+"""Materialize the independently compiled concrete and generic Core0 modules."""
 from pathlib import Path
 import sys
 
@@ -372,4 +372,10 @@ if __name__ == "__main__":
     for f in definitions:
         f["body"]["contract"]["parameters"][0]["type"]["to"]["array"] = 4096
     run = c.linear("run", [], "U8", [], c.ret({"u8":0}))
-    (HERE/"compiler.cj1").write_bytes(c.cj1.encode(c.one("auraCore1Compiler",[run,*definitions])))
+    generic = {"genericWitness","genericInstance","inferGenericTerms","compileGenerics"}
+    shared = {"load","reject","find"}
+    concrete = [f for f in definitions if f["id"] not in generic]
+    symbolic = [f for f in definitions if f["id"] in generic | shared]
+    for module, filename, parts in (("app","compiler.cj1",concrete), ("generics","generic.cj1",symbolic)):
+        package = c.package("auraCore1Compiler",[c.mod(module,[run,*parts])],owner=module)
+        (HERE/filename).write_bytes(c.cj1.encode(package))
