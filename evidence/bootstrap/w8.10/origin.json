@@ -1,0 +1,49 @@
+{
+  "attempt": {
+    "definition": "valueToken",
+    "diagnostic": {
+      "actual": 87899,
+      "code": "ResourceLimit",
+      "componentCode": "ResourceLimitExceeded",
+      "componentStage": "structure",
+      "definition": null,
+      "expected": 16384,
+      "field": null,
+      "module": null,
+      "node": null,
+      "project": null,
+      "revision": null,
+      "route": [],
+      "rule": "W8.5 input bytes",
+      "stage": "frontend",
+      "version": 1
+    },
+    "exit": 2,
+    "lastAccepted": "pin",
+    "sourceBytes": 87899,
+    "sourceHash": "sha256:c3d9c9abc726c30df45e38e48f8f39634c4a93f3c0ea57c5a736efa3296c6440"
+  },
+  "compiler": {
+    "artifactHash": "sha256:4c7bb562779ccb51fe62f53b6ab6c04e7b7cdda85a961c5ed690fbb292810ea9",
+    "buildID": "sha256:b89c2e33cb0552d4e898da6b25098ddcf6a43ce1dca634ee35623ab99c545db9",
+    "compilerID": "auraStage1",
+    "compilerVersion": "Stage1/W8.9",
+    "revision": "sha256:e45134a558c0a910bcfdf02d88b0473aa6a17e4cae4dc064568ccb662252625f",
+    "root": "sha256:95b8580fb8e5295ee81047fa27ec7df94aa1dbca68ae604c865f9ba2d49c53ff",
+    "stage0BuildID": "sha256:c77f13ccf76476bce4d30ea5128e9385e5836cfa51f573ef5004e3e638d11485",
+    "validationID": "sha256:17b136bacf69c6bcf688a4ca1a4375d575a4b1d17a76e02e7a7f7d84b45d3b01"
+  },
+  "components": {
+    "backend": "sha256:210f110824c0465ef2257b5b611d2b0d56b5b85b5ab412aea5bc67e1bba48d22",
+    "driver": "sha256:70ff3c63cd66f96d832fda205b5ffde166a557bd800d424cba4ec33e1b0d123c",
+    "frontend": "sha256:c51ca0f6b9f3472500d8543a9b15cdf09629c24a55b6614a43c6d8b04590f85d",
+    "integer": "sha256:7a4687ab81380005e32c6072a2f312ac204e3708ea56fb92c33787adf35c2579",
+    "semantic": "sha256:ca47e29098bd171a87e9c090205750f067ee32deb7a8c4d433866c82b9274840"
+  },
+  "gitRevision": "cc44dc067f0c5a9690f404ec5e7808881665f988",
+  "manifestSHA256": "sha256:124e71a4c7510697acdd2f6256577923b8148648786df3dcccd2e44c8e885e36",
+  "project": "auraStage1",
+  "stage0InputsHash": "sha256:c77f13ccf76476bce4d30ea5128e9385e5836cfa51f573ef5004e3e638d11485",
+  "target": "linux-x64/1",
+  "version": "aura-stage1 W8.9 linux-x64 core0"
+}
