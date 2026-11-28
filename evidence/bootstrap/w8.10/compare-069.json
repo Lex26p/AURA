@@ -1,0 +1,73 @@
+{
+  "classification": "whole definitions across smaller ET_REL files",
+  "component": "backend",
+  "definitionComparisonAccepted": true,
+  "physicalChildren": [
+    {
+      "definitionRelocations": {
+        "boLiveRights": "sha256:2384f1076b6f05f5438e85d0d43eba520f1d68bbb850a345a7f8f2d29a66acd5"
+      },
+      "definitionText": {
+        "boLiveRights": "sha256:f7c5dbbc39c768d52416a73e4d986f50910ddbd87f0f6b7d11077756121614ac"
+      },
+      "generatedHarnessEqual": true,
+      "object": "sha256:2eeba6716f5f61cf1bfc271627bbe5c0436e8a9914d778f63e8fe6918912bf3a",
+      "source": "sha256:f3e0267575c163e98ac613f3a0b01b5a8d6011a3a1bc103207c5476e450fe7bc",
+      "unchangedBytesAndRelocationsEqual": true,
+      "unchangedFunctions": [
+        "boLiveRights"
+      ],
+      "unit": 70001000
+    },
+    {
+      "definitionRelocations": {
+        "boLocal": "sha256:d1f7d7c3c799a35f6ff49fa18fb4414866b1fcb22686e5207113ae4a2b2d986a"
+      },
+      "definitionText": {
+        "boLocal": "sha256:419ba2c0e9999738359dcaa4ccb83ba192e5790873de9a3ecd9505c8eea58320"
+      },
+      "generatedHarnessEqual": true,
+      "object": "sha256:b0f2ce0373761e6851f9ba0759fc6aa876c2460621e0fad502ab3a45500de51c",
+      "source": "sha256:5d353517652bd588a98903ac1e91940ded9d2c3eb6d12e6ccea173e26974803e",
+      "unchangedBytesAndRelocationsEqual": true,
+      "unchangedFunctions": [
+        "boLocal"
+      ],
+      "unit": 70001001
+    },
+    {
+      "definitionRelocations": {
+        "boLocations": "sha256:a9a2cb5a0e824f726ba362c1df803596b45606e5823acde110bcfd7e81f2c7b4",
+        "boNames": "sha256:df7dc52d3ef5f2648a7234001a16da72106f4b829a938417eed3c11fb4cd1f6d",
+        "boNetwork": "sha256:62b9d2627d54a51d6234e4bfc7eda12214a355250f4b14721c28a8f18f7c0b81",
+        "boNode": "sha256:d47c6956606920bda54a750e0fd39b096be75eb1e8be61678a32e02f2e524c10",
+        "boObligations": "sha256:e15d3c0f80ba54ed62ec4a432d1e585b77dfe8b24b954e29755a57da14dfe1de",
+        "boOrderEdge": "sha256:508fe29d90a3f74e0b6ecd31d58bd4630cebde21296b1fe71f09981644944ff6"
+      },
+      "definitionText": {
+        "boLocations": "sha256:1f584d1f555552817bbead63eb139b412afbc86e44769b752ee6a70003420403",
+        "boNames": "sha256:ab33c3d6d319acb3b84312cd00f555b3b6a12b75b5994d1d652f586babae546b",
+        "boNetwork": "sha256:29f6549f6e32987307c0ca5c558ad5d318568f2e623baf3db9e1e3896f54bd63",
+        "boNode": "sha256:b748abb01623a93ca5782efbeee6df38fe91e7c05ccb99674c2c3eec509024e5",
+        "boObligations": "sha256:86b9174fd9504f42482141b91d52f1b512c6bc722551fafa6d29c1ecebf674ca",
+        "boOrderEdge": "sha256:9f8e4aab402e8a9ee79c7492abc86ca4987ea3794c72265b4ff9cb21a59b7aaa"
+      },
+      "generatedHarnessEqual": true,
+      "object": "sha256:59dfd4068a823134b1354121f4f52073764a102c24f4cbdd5f8b802bb60265d9",
+      "source": "sha256:a6ff1d3e0b089ac5963aea8523780188a989f1374c53b81cb58ff34453c85177",
+      "unchangedBytesAndRelocationsEqual": true,
+      "unchangedFunctions": [
+        "boLocations",
+        "boNames",
+        "boNetwork",
+        "boNode",
+        "boObligations",
+        "boOrderEdge"
+      ],
+      "unit": 70001
+    }
+  ],
+  "source": "sha256:5df21ef181e2533e2ea1f7fb7db3b2582f433b93e936e94f5f1e44ccd43c2907",
+  "stage0Object": "sha256:e99707a3ed05e80c8114ee3b1d7a7c6d56eb2cce0b679ddefe9869109f59725e",
+  "unit": 69
+}

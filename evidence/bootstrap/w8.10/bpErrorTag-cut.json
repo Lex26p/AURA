@@ -1,0 +1,120 @@
+{
+  "format": "AURA.Stage2.ControlFlowCut/1",
+  "source": "sha256:f14c891c161c0e68639e154004eb9796a5cdfdfd586303696aede1fcd538a0dc",
+  "original": "bpErrorTag",
+  "sourceBlockHash": "sha256:f3a24e58848f21a87639a6ba6d3dbeb3562059588beac54ffc945744413f43dc",
+  "entry": "entry",
+  "cutEntry": "next75",
+  "prefixBlocks": [
+    "else18",
+    "else2",
+    "else24",
+    "else34",
+    "else40",
+    "else50",
+    "else56",
+    "else64",
+    "else74",
+    "else8",
+    "else80",
+    "entry",
+    "next19",
+    "next25",
+    "next3",
+    "next35",
+    "next41",
+    "next51",
+    "next57",
+    "next65",
+    "next81",
+    "next9",
+    "then1",
+    "then17",
+    "then23",
+    "then33",
+    "then39",
+    "then49",
+    "then55",
+    "then63",
+    "then7",
+    "then73",
+    "then79"
+  ],
+  "suffixBlocks": [
+    "else106",
+    "else112",
+    "else120",
+    "else130",
+    "else136",
+    "else146",
+    "else152",
+    "else162",
+    "else168",
+    "else176",
+    "else90",
+    "else96",
+    "next107",
+    "next113",
+    "next121",
+    "next131",
+    "next137",
+    "next147",
+    "next153",
+    "next163",
+    "next169",
+    "next177",
+    "next75",
+    "next91",
+    "next97",
+    "then105",
+    "then111",
+    "then119",
+    "then129",
+    "then135",
+    "then145",
+    "then151",
+    "then161",
+    "then167",
+    "then175",
+    "then89",
+    "then95"
+  ],
+  "prefixToSuffixEdges": [
+    [
+      "else74",
+      "next75"
+    ],
+    [
+      "next81",
+      "next75"
+    ]
+  ],
+  "suffixToPrefixEdges": [],
+  "suffixExternalNodeValues": [],
+  "suffixProcedureParameters": [
+    "form",
+    "mem",
+    "tag"
+  ],
+  "suffixLocalCalls": [
+    "bpFault"
+  ],
+  "suffixImportBindings": [
+    "b.jEqual"
+  ],
+  "suffixOpcodes": [
+    "br",
+    "call",
+    "condbr",
+    "return",
+    "u32.ne"
+  ],
+  "blocksWithParameters": [],
+  "procedureBodyFields": [
+    "blocks",
+    "contract",
+    "entry"
+  ],
+  "allBlockCount": 70,
+  "nativeEntryRule": "Keep bpErrorTag(mem,form,tag); each predecessor edge crossing into next75 still targets next75 in the prefix. Its new terminator returns the U32 result of one call to the suffix helper. The helper has the identical signature and starts at original next75."
+}

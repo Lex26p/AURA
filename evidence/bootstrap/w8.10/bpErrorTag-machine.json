@@ -1,0 +1,48 @@
+{
+  "caseCount": 616,
+  "forms": 10,
+  "tags": 6,
+  "missingFormAndTag": true,
+  "inputHandleModes": [
+    "interned",
+    "distinct handle with identical UTF-8 bytes"
+  ],
+  "priorFaults": [
+    0,
+    37
+  ],
+  "fixtureHash": "sha256:ef89d04525330b5755b0f134bb3bc68dd77a1deb62da366261295cfec9f5a0af",
+  "baseline": {
+    "testELF": "sha256:cfb6a4e34e6c744c4909cdc4a25160478d04bfde55624981744439c8df2f3ba8",
+    "observationHash": "sha256:ec466a940fd5f04ab30a59326c9203f7bc347998874e78b7b797456232168c72",
+    "processExit": 0
+  },
+  "outlined": {
+    "testELF": "sha256:828e8157dda8492973d8b970f6b2451a55189b05373220e042c9ce1b3bb5f801",
+    "observationHash": "sha256:ec466a940fd5f04ab30a59326c9203f7bc347998874e78b7b797456232168c72",
+    "processExit": 0
+  },
+  "format": "AURA.Stage2.OutlinedMachineCases/1",
+  "status": "Accepted",
+  "originalObject": "sha256:6b76396c0f334b4af8669e6d534efc74939226db280372ae7d111e5225def709",
+  "physicalObjects": {
+    "77000": "sha256:9ebbefe65058ea7078c7447953b5c152d96ef076128c9766e4b4602609138c0f",
+    "77002": "sha256:955cf66cd1ec6c49c38d477d7796e1498eb8bc4b02bdb2d50845d78c1f960fb1",
+    "77002000": "sha256:663d5b4b9565d9c64a0b6c624574a1a345421bd5fb0c3336a6f13bb998649870",
+    "77002001": "sha256:bf95ac865ec71bd36c060b6a53534d29cf534be62100917b1aa44e44565a9d6b"
+  },
+  "stage1Producer": "sha256:9df8729701c9c3a2671def8241862185fa054ea4d064bcd5e13aa974f9d5ffee",
+  "physicalClosureChange": "Four attested production objects replace only original #076 in an isolated comparison harness. No test object enters either compiler release.",
+  "unchangedBackendObjects": 35,
+  "returnAndArenaEqual": true,
+  "observations": [
+    "U32 return",
+    "FAULT",
+    "jEqual scratch operand 0",
+    "jEqual scratch operand 1"
+  ],
+  "arenaCheck": "All arena pages read-only except the header and scalar jEqual scratch pages. Every other byte on both writable pages checked unchanged after each call.",
+  "harnessSource": "sha256:ae366ce6a91f81860a7c56d80b2b5004ff7b65e4c03593f3ac0119e68dc992da",
+  "tableSource": "sha256:35488a659d54bdbb83e24e3fade6d0a0b2461313f1b2727130c8782a5289afe4",
+  "expectedCatalog": "sha256:bcf06fe46af2be4dd09d11fd599b66647f500be00b6d53148e41a1e30c02d054"
+}

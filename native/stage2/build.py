@@ -157,6 +157,7 @@ def link(out, generation, *, snapshot_dir=None):
     started=perf_counter()
     out=Path(out).resolve()
     source_plan=parse(bounded(out/"objects.json"))
+    graph_changes=[]
     if generation==1:
         projects,root,providers=profile.load()
         selected=list(enumerate(profile.tasks(projects,root)))
@@ -166,7 +167,7 @@ def link(out, generation, *, snapshot_dir=None):
         doc,projects,root,providers,original=snapshot(snapshot_dir,source_plan["producer"])
         if "physicalPartition" in source_plan:
             from native.stage2.retry import physical_units
-            selected=physical_units(doc,projects,original,source_plan["physicalPartition"])
+            selected=physical_units(doc,projects,original,source_plan["physicalPartition"],graph_changes)
         else:
             selected=list(enumerate(original))
         check(source_plan["sourceSnapshotID"]==doc["snapshotID"],"SnapshotMismatch","selected immutable snapshot")
@@ -179,7 +180,20 @@ def link(out, generation, *, snapshot_dir=None):
     check(all(v==source_plan.get(k) for k,v in keys.items() if k not in ("units","compileMs")),
           "BuildIdentity","source closure and producer anchor")
     check(generation in (1,2),"BuildIdentity","requested generation")
-    objects,aliases,symbols=objects_for_link(out,source_plan,projects,root,generation,selected)
+    # Canonical project hashes above remain those of the frozen sources. For
+    # machine verification only, substitute the independently admitted physical
+    # definitions so every extra frame and call must match the disassembly.
+    physical=dict(projects)
+    for group,name,defs,proof in graph_changes:
+        raw,p=physical[group]
+        m,=p["modules"]
+        old=m["definitions"]
+        check(sum(f["id"]==name for f in old)==1 and
+              not ({f["id"] for f in defs[1:]} & {f["id"] for f in old}),
+              "ProvenanceMismatch","physical helper identity")
+        rows=[d for f in old for d in (defs if f["id"]==name else [f])]
+        physical[group]=(raw,{**p,"modules":[{**m,"definitions":rows}]})
+    objects,aliases,symbols=objects_for_link(out,source_plan,physical,root,generation,selected)
     if generation==1:
         profile.write_headers(out)
         generated=host.build_sources(out,generation)
@@ -212,6 +226,8 @@ def link(out, generation, *, snapshot_dir=None):
         hashes={n:sha(wire([r["sourceHash"],r["providerRevision"],
                             [u["object"] for u in units if u["component"]==n]])) for n,r in components.items()}
         meta={k:v for k,v in source_plan.items() if k not in ("compileMs","units")}
+        if graph_changes:
+            meta["physicalProofs"]=[proof for _,_,_,proof in graph_changes]
         meta.update(format="AURA.BuildManifest/1",generation=generation,compilerVersion=version,
                     targetProfile="linux-x64/1",abi="linux-sysv-amd64.aura/1",isa="x86-64",
                     sourceRevision=meta["revision"],snapshotRoot=meta["root"],sourceGraph={
@@ -238,7 +254,7 @@ def link(out, generation, *, snapshot_dir=None):
         elf=checked_link.check_hosted_elf(image,raw)
         check(raw.count(label.encode()+b"\0")==1,"BuildIdentity","embedded compiler identity")
         meta.update(artifactHash=sha(raw),elfBytes=len(raw),linkedDefinitions=checked_link.linked_symbols(image,symbols,aliases),
-                    stackProof=checked_link.whole_stack(image,projects,root,symbols))
+                    stackProof=checked_link.whole_stack(image,physical,root,symbols))
         check(identity.build_id(meta)==meta["buildID"],"BuildIdentity","prelink identity")
         meta["validationID"]=identity.validation_id(meta)
         atomic(out/name,raw,0o755)
@@ -378,12 +394,14 @@ def build(executable,out,source_snapshot,graph_proof,jobs,timeout,partition_path
                                   "producer":producer,"timeoutS":timeout}))
     files={i:source_snapshot/row[3] for i,row in enumerate(doc["units"])}
     if partition:
-        from native.stage2.retry import physical_units
+        from native.stage2.retry import child_file,physical_units
         selected=dict(physical_units(doc,projects,units,partition))
         for row in partition["replacements"]:
             for j,child in enumerate(row["children"]):
                 index=child["unit"]
-                files[index]=out/"refinements"/f"{row['parent']:03d}-{j}.cj1"
+                if index not in selected:
+                    continue
+                files[index]=out/"refinements"/child_file(row,j)
                 files[index].parent.mkdir(parents=True,exist_ok=True)
                 fixed(files[index],selected[index][3])
     else:

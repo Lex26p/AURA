@@ -205,23 +205,62 @@ def sections_by_definition(raw, row):
 
 
 def compare_refined(original, children, a, b):
-    check([n for row in children for n in row["exports"]] == original["exports"] and
+    tail_name = "bpErrorTagTail"
+    names = [n for row in children for n in row["exports"]]
+    has_tail = tail_name in names
+    check([n for n in names if n != tail_name] == original["exports"] and
           all(row["project"] == original["project"] and row["component"] == original["component"] for row in children),
           "ComparisonShape", "complete unchanged definition partition")
     expected, harness = sections_by_definition(object_bytes(a, original), original)
     details = []
+    transformed = {}
     matches = True
     for child in children:
         actual, extra = sections_by_definition(object_bytes(b, child), child)
-        equal = extra == harness and all(actual[k] == expected[k] for k in actual)
+        removed = {k for k in actual if has_tail and k in ("bpErrorTag", tail_name)}
+        transformed.update({k: actual[k] for k in removed})
+        unchanged = actual.keys() - removed
+        equal = extra == harness and all(actual[k] == expected[k] for k in unchanged)
         matches &= equal
         details.append({"unit": child["unit"], "source": child["source"], "object": child["object"],
-                        "functionBytesAndResolvedRelocationsEqual": equal, "generatedHarnessEqual": extra == harness,
+                        "unchangedFunctions": sorted(unchanged), "unchangedBytesAndRelocationsEqual": equal,
+                        "generatedHarnessEqual": extra == harness,
                         "definitionText": {k: sha(data[0]) for k, data in actual.items()},
                         "definitionRelocations": {k: sha(wire(data[1])) for k, data in actual.items()}})
+    correspondence = {}
+    if has_tail:
+        check(original["unit"] == 76 and set(transformed) == {"bpErrorTag", tail_name},
+              "ComparisonShape", "only the verified tail transformation")
+        machine = load(EVIDENCE / "bpErrorTag-machine.json")
+        checked = load(b / "refinements/076-tail-proof.json")
+        ticket = load(EVIDENCE / "native-tail-plan.json")
+        parts = [c for c in children if c["exports"] in (["bpErrorTag"], [tail_name])]
+        check(checked["proofID"] == sha(wire({k: v for k, v in checked.items() if k != "proofID"})) and
+              checked["plannerReceipt"] == ticket["validationID"] and checked["parentSource"] == original["source"] and
+              [r["source"] for r in parts] == checked["physicalSources"] and machine["status"] == "Accepted" and
+              machine["originalObject"] == original["object"] and machine["caseCount"] == 616 and
+              machine["returnAndArenaEqual"] is True and
+              all(machine["physicalObjects"][str(c["unit"])] == c["object"] for c in parts),
+              "ComparisonIdentity", "tail CFG proof and native machine test")
+        def target_counts(code):
+            return Counter((kind, addend, symbol) for _, kind, addend, symbol in code[1])
+        callee = unit_symbol(original["project"], tail_name)
+        actual = target_counts(transformed["bpErrorTag"]) + target_counts(transformed[tail_name])
+        before = target_counts(expected["bpErrorTag"])
+        check(actual == before + Counter({("R_X86_64_PLT32", -4, callee): 1}) and
+              sum(s == callee for _, _, _, s in transformed["bpErrorTag"][1]) == 1,
+              "ComparisonMismatch", "exactly one added machine call, and the original external calls")
+        correspondence = {"transformedDefinition": "bpErrorTag", "prefix": parts[0]["unit"], "suffix": parts[1]["unit"],
+                          "originalInstructionsSHA256": sha(expected["bpErrorTag"][0]),
+                          "originalFunctionBytes": len(expected["bpErrorTag"][0]),
+                          "physicalFunctionBytes": sum(len(data[0]) for data in transformed.values()),
+                          "extraMachineCalls": 1, "cfgProofID": checked["proofID"],
+                          "machineReportSHA256": sha(bounded(EVIDENCE / "bpErrorTag-machine.json")),
+                          "machineCases": machine["caseCount"]}
     return {"unit": original["unit"], "component": original["component"], "source": original["source"],
-            "stage0Object": original["object"], "classification": "whole definitions across smaller ET_REL files",
-            "equalDefinitions": matches, "physicalChildren": details}
+            "stage0Object": original["object"], "classification": ("verified physical tail call and unchanged definitions" if has_tail
+                else "whole definitions across smaller ET_REL files"), "definitionComparisonAccepted": matches,
+            "physicalChildren": details, **correspondence}
 
 
 def compare_objects():
@@ -236,12 +275,19 @@ def compare_objects():
     check(len(native) == len(plan_b["units"]) and all(y["producerELF"] == producer["artifactHash"] and
           y["producer"] == producer["buildID"] for y in native.values()), "ComparisonIdentity", "all native outputs")
     replacements = {r["parent"]: r for r in plan_b.get("physicalPartition", {}).get("replacements", [])}
+    def leaves(unit, source):
+        if unit not in replacements:
+            item = native.pop(unit)
+            check(item["source"] == source, "ComparisonIdentity", "native physical source")
+            return [item]
+        change = replacements.pop(unit)
+        check(change["original"] == source, "ComparisonIdentity", "refined parent " + str(unit))
+        return [row for child in change["children"] for row in leaves(child["unit"], child["source"])]
+
     rows = []
     for x in plan_a["units"]:
         if x["unit"] in replacements:
-            change = replacements.pop(x["unit"])
-            check(change["original"] == x["source"], "ComparisonIdentity", "refined parent " + str(x["unit"]))
-            children = [native.pop(r["unit"]) for r in change["children"]]
+            children = leaves(x["unit"], x["source"])
             rows.append(compare_refined(x, children, a, b))
             continue
         y = native.pop(x["unit"])
@@ -254,10 +300,10 @@ def compare_objects():
                      "stage1Receipt": sha(bounded(b / subdir / "receipt.json"))})
     check(not native and not replacements, "ComparisonShape", "unmatched native outputs or source parents")
     matches = sum(row.get("equalBytes", False) for row in rows)
-    refined = sum(row.get("equalDefinitions", False) for row in rows)
+    refined = sum(row.get("definitionComparisonAccepted", False) for row in rows)
     report = {"status": "Accepted" if matches + refined == len(rows) else "Rejected", "revision": plan_a["revision"],
               "unitCount": len(rows), "physicalNativeObjects": len(plan_b["units"]), "byteIdentical": matches,
-              "equalAfterRepartitionByDefinition": refined, "objects": rows}
+              "verifiedAfterRepartition": refined, "objects": rows}
     save("compare-compiler-objects.json", report)
     check(matches + refined == len(rows), "CompilerObjectMismatch", "compare-compiler-objects.json")
     return report

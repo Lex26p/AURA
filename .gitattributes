@@ -32,10 +32,12 @@ evidence/bootstrap/w8.9/aura-stage1 binary
 evidence/bootstrap/w8.9/*.manifest.json -text !eol
 evidence/bootstrap/w8.9/*.cj1 -text !eol
 native/stage2/** text=auto eol=lf
+native/stage2/*.cj1 -text !eol
 native/stage2/examples/*.cj1 -text !eol
 evidence/bootstrap/w8.10/aura-stage1 binary
 evidence/bootstrap/w8.10/aura-stage2 binary
-evidence/bootstrap/w8.10/*.manifest.json -text !eol
+evidence/bootstrap/w8.10/*.json -text !eol
+evidence/bootstrap/w8.10/*.zip binary
 evidence/bootstrap/w8.8/component.json -text !eol
 evidence/bootstrap/w8.8/*.cj1 -text !eol
 evidence/bootstrap/w8.8/*.so binary

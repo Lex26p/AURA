@@ -1,0 +1,130 @@
+{
+  "format": "AURA.Stage2.SampledPartitionLimit/1",
+  "unit": 70000,
+  "compilerELF": "sha256:9df8729701c9c3a2671def8241862185fa054ea4d064bcd5e13aa974f9d5ffee",
+  "sourceBytes": 111440,
+  "sourceSHA256": "sha256:1f67ef5f654d123a508e9073e233a1aee5e87650e947e5f71577a13bd288270e",
+  "sampleMethod": "Read-only shared arena in /tmp from live producer. Samples are from separate instants; no assertion on which resource was exhausted first.",
+  "entryHandles": "Consecutive REQUIRED=[], STATES={}, BLOCKS={} at entry to mFunction. Values identify the NEXT cursor before their allocation.",
+  "campaigns": {
+    "stage2": {
+      "lastObservedInFirstDefinition": {
+        "utc": "2026-11-28T08:21:25+00:00",
+        "pid": "2126",
+        "cpuSeconds": 1953,
+        "fault": 0,
+        "handles": 895912,
+        "poolWords": 12025864,
+        "root": 264,
+        "ticks": 9929531,
+        "functionID": "boLiveRights",
+        "nodeID": "t211",
+        "queueSize": 4713,
+        "queueCursor": 0,
+        "functionEntryHandles": [
+          13607,
+          13608,
+          13609
+        ]
+      },
+      "firstObservedFault": {
+        "utc": "2026-11-28T08:21:55+00:00",
+        "pid": "2126",
+        "cpuSeconds": 1983,
+        "fault": 1,
+        "handles": 1000000,
+        "poolWords": 20000000,
+        "root": 264,
+        "ticks": 9920154,
+        "functionID": "boLocal",
+        "nodeID": "t128",
+        "queueSize": 283,
+        "queueCursor": 0,
+        "functionEntryHandles": [
+          898893,
+          898894,
+          898895
+        ]
+      },
+      "driverStatus": "Unknown",
+      "driverDiagnostics": [
+        {
+          "code": "ResourceLimit",
+          "componentStage": "semantic",
+          "detail": "native component boundary",
+          "project": "nativeBackend",
+          "revision": "sha256:8218fd312f3cfe137ddbb2308c97c39faf5967a4b1965a7952bff35761dda805",
+          "stage": "semantic"
+        }
+      ],
+      "driverReceiptSHA256": "sha256:ffff808f11abe24328fc34be5905dc6f914b87b08de885f64686d02d0a652116"
+    },
+    "repeat": {
+      "lastObservedInFirstDefinition": {
+        "utc": "2026-11-28T08:20:55+00:00",
+        "pid": "2275",
+        "cpuSeconds": 1768,
+        "fault": 0,
+        "handles": 895913,
+        "poolWords": 12025879,
+        "root": 264,
+        "ticks": 9929531,
+        "functionID": "boLiveRights",
+        "nodeID": "t211",
+        "queueSize": 4713,
+        "queueCursor": 0,
+        "functionEntryHandles": [
+          13607,
+          13608,
+          13609
+        ]
+      },
+      "firstObservedFault": {
+        "utc": "2026-11-28T08:21:55+00:00",
+        "pid": "2275",
+        "cpuSeconds": 1828,
+        "fault": 1,
+        "handles": 1000000,
+        "poolWords": 20000000,
+        "root": 264,
+        "ticks": 9920154,
+        "functionID": "boLocal",
+        "nodeID": "t128",
+        "queueSize": 283,
+        "queueCursor": 0,
+        "functionEntryHandles": [
+          898893,
+          898894,
+          898895
+        ]
+      },
+      "firstObservedInSecondDefinitionBeforeFault": {
+        "utc": "2026-11-28T08:21:25+00:00",
+        "pid": "2275",
+        "cpuSeconds": 1798,
+        "fault": 0,
+        "handles": 998440,
+        "poolWords": 13341737,
+        "root": 264,
+        "ticks": 9920302,
+        "functionID": "boLocal",
+        "nodeID": "t185",
+        "queueSize": 280,
+        "queueCursor": 0,
+        "functionEntryHandles": [
+          898893,
+          898894,
+          898895
+        ]
+      },
+      "driverStatus": "Unknown",
+      "driverDiagnostics": [
+        {
+          "code": "ResourceLimit",
+          "stage": "semantic"
+        }
+      ],
+      "driverReceiptSHA256": "sha256:3a91d95913d016635c8e6e121104581bb6e82aae632fc7e61c9bd7ad887c6cb9"
+    }
+  }
+}

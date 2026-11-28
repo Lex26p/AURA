@@ -1,0 +1,86 @@
+{
+  "cfgProofID": "sha256:969ab6b80f2c46daef3f3783848e2a198a37e7445da05680ce56270ba1edc50c",
+  "classification": "verified physical tail call and unchanged definitions",
+  "component": "backend",
+  "definitionComparisonAccepted": true,
+  "extraMachineCalls": 1,
+  "machineCases": 616,
+  "machineReportSHA256": "sha256:718389b20d8f110a90047cabda4e5c97c3a95aad05300200d377ccc7f14ca3c5",
+  "originalFunctionBytes": 2063,
+  "originalInstructionsSHA256": "sha256:5cf7155d270dea92129dd536d538fc3a17e6b29e9ea8a6b04785fb58274ccc19",
+  "physicalChildren": [
+    {
+      "definitionRelocations": {
+        "bpEdgeSlots": "sha256:db4296798dc7b66c9b242481f294e2567277bf9f5ba73a1e7968fdd72fca2cb0",
+        "bpEntryConflict": "sha256:d0b43f36ef4610ed7189786ee1ec9ca9e32e3383721ec7febd1837f33b68f770"
+      },
+      "definitionText": {
+        "bpEdgeSlots": "sha256:220deb2db25484c000c97b52185d3be6a49e3d8f8456e2554ee7da34d9ffd9b1",
+        "bpEntryConflict": "sha256:ec382f16b666ae9344523aa85be9bbafdc2a8be430398e6883efb00e2bbb60f8"
+      },
+      "generatedHarnessEqual": true,
+      "object": "sha256:9ebbefe65058ea7078c7447953b5c152d96ef076128c9766e4b4602609138c0f",
+      "source": "sha256:b069f5d6e10219b422ed449e007bd72998ce516cba59a90adf4a3661f0d53268",
+      "unchangedBytesAndRelocationsEqual": true,
+      "unchangedFunctions": [
+        "bpEdgeSlots",
+        "bpEntryConflict"
+      ],
+      "unit": 77000
+    },
+    {
+      "definitionRelocations": {
+        "bpErrorTag": "sha256:034622689e8d688ba7fcf9d3ea1bb6efd71252ace832255904c878eaec96037f"
+      },
+      "definitionText": {
+        "bpErrorTag": "sha256:e64e717500ce71e5fcf4a2aeb46244b218c2c7b706e997b595a7b15c5362e1ba"
+      },
+      "generatedHarnessEqual": true,
+      "object": "sha256:663d5b4b9565d9c64a0b6c624574a1a345421bd5fb0c3336a6f13bb998649870",
+      "source": "sha256:3cfa7b2baed2c76f377184f7eaca3fe5240f2e800130b7d5a39e9ab0480aad83",
+      "unchangedBytesAndRelocationsEqual": true,
+      "unchangedFunctions": [],
+      "unit": 77002000
+    },
+    {
+      "definitionRelocations": {
+        "bpErrorTagTail": "sha256:b9e1759503d71cd61274266a514a676c05f399134fcbaf3287a2ff91738a7f61"
+      },
+      "definitionText": {
+        "bpErrorTagTail": "sha256:a9ffadc4a5d9762636cf3ad53dddd9f3aab1c09d5caef4b8d31e23008fda74c8"
+      },
+      "generatedHarnessEqual": true,
+      "object": "sha256:bf95ac865ec71bd36c060b6a53534d29cf534be62100917b1aa44e44565a9d6b",
+      "source": "sha256:b21653a689513f5c46b4d3dccd1b7e02cf98eda97d83f1a5cd306f7a8fd9468e",
+      "unchangedBytesAndRelocationsEqual": true,
+      "unchangedFunctions": [],
+      "unit": 77002001
+    },
+    {
+      "definitionRelocations": {
+        "bpExcept": "sha256:dc9a4edca4d4cbc50f2611ea904cfe03311e8659a0e3b89408ba8703f465f180",
+        "bpFault": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "definitionText": {
+        "bpExcept": "sha256:cb4f13753c13b3f43177f24160bfaa60462aa2668b44b3df65e33e19ae09f0fe",
+        "bpFault": "sha256:99b4269a2c3ace4068e43f109168deedd1ad9d4d11552e7080daa3d24d6b7072"
+      },
+      "generatedHarnessEqual": true,
+      "object": "sha256:955cf66cd1ec6c49c38d477d7796e1498eb8bc4b02bdb2d50845d78c1f960fb1",
+      "source": "sha256:0e36c02e60912b3864c5a0a2fbade4f3ab1f244641ef169a77b342061f206f79",
+      "unchangedBytesAndRelocationsEqual": true,
+      "unchangedFunctions": [
+        "bpExcept",
+        "bpFault"
+      ],
+      "unit": 77002
+    }
+  ],
+  "physicalFunctionBytes": 2145,
+  "prefix": 77002000,
+  "source": "sha256:f14c891c161c0e68639e154004eb9796a5cdfdfd586303696aede1fcd538a0dc",
+  "stage0Object": "sha256:6b76396c0f334b4af8669e6d534efc74939226db280372ae7d111e5225def709",
+  "suffix": 77002001,
+  "transformedDefinition": "bpErrorTag",
+  "unit": 76
+}

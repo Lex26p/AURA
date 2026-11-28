@@ -1,0 +1,121 @@
+{
+  "format": "AURA.Stage2.SemanticQueueDiagnostic/1",
+  "projectedUnit": 76,
+  "sourceHash": "sha256:f14c891c161c0e68639e154004eb9796a5cdfdfd586303696aede1fcd538a0dc",
+  "sourceBytes": 99247,
+  "nativeProducerELF": "sha256:9df8729701c9c3a2671def8241862185fa054ea4d064bcd5e13aa974f9d5ffee",
+  "stage0Control": {
+    "role": "Independent reference worklist count only; no SIR, OIR, MIR or object passed to either production build.",
+    "command": "/usr/bin/python3 -B build/w8.10/probe-069/reference_queue.py build/w8.10/source/unit-076.cj1 bpErrorTag",
+    "method": "Load pinned W1 model, type and analyze this one original function. Sum cardinalities of the distinct incoming state tokens retained separately by block.",
+    "functionID": [
+      "nativeBackend",
+      "impl",
+      "bpErrorTag"
+    ],
+    "distinctStates": 3655,
+    "blocks": 70,
+    "totalEnqueued": 8914,
+    "exit": 0,
+    "implementationHashes": {
+      "w2/memory.py": "sha256:73b3a7959c67eb1cadf4a27e7c60bb3f5753655828279a0131170bc52b092882",
+      "w2/flow.py": "sha256:cf458b58c3152810546dc36ec460b7377217c1186b47e43e337a52848b1b0a72",
+      "w2/typing_core.py": "sha256:f32e200d76ea228b891afd85660942f5f82b0df256e21bf66752f83dd47ee45b",
+      "w1/frontend.py": "sha256:786eda3edbf34f11c4a3d6e25a69aee2b53e30f41119736ca56603940923058e"
+    },
+    "wholeSIRValidator": {
+      "file": "w2/validator.py",
+      "sha256": "sha256:f4de110da9c3843bf2c52612c746b188e060947d67c8c95a794c6b71c5b5ede5",
+      "invoked": false
+    }
+  },
+  "nativeQueue": {
+    "source": "sha256:757928ea7f882d699a07f3b553d372a980f0470f7f40b362365b747fb2d8eed5",
+    "owner": "nativeSemantic.impl.mEnqueue",
+    "capacity": 8192,
+    "admission": "First suppress an existing token for this block. Before recording any new pair, refuse if cumulative QSIZE >= 8192. QSIZE is reset at each mFunction.",
+    "consequence": "The measured reference worklist exceeds the native per-function admission threshold by 722. A separate wall deadline was observed in the production driver."
+  },
+  "campaigns": {
+    "stage2": {
+      "lastObservedFunction": {
+        "epochSeconds": 1795856849,
+        "pid": "3623",
+        "cpuSeconds": 2618,
+        "fault": 0,
+        "handles": 647354,
+        "poolWords": 6466234,
+        "root": 264,
+        "ticks": 9968682,
+        "functionID": "bpErrorTag",
+        "nodeID": "n178",
+        "queueSize": 7429,
+        "queueCursor": 0,
+        "functionEntryHandles": [
+          183985,
+          183986,
+          183987
+        ]
+      },
+      "processFinalRegisters": {
+        "pid": "3623",
+        "campaign": "first",
+        "unit": "076",
+        "root": 264,
+        "fault": 0,
+        "blame": 0,
+        "ticks": 9968650,
+        "handles": 648324,
+        "poolCursor": 12475824
+      },
+      "driver": {
+        "diagnostics": [
+          {
+            "code": "ResourceLimit",
+            "stage": "semantic"
+          }
+        ],
+        "lastAccepted": "frontend",
+        "mode": "stage1",
+        "stages": {
+          "assemble": "Skipped",
+          "backend": "Skipped",
+          "elf": "Skipped",
+          "frontend": "Accepted",
+          "link": "Skipped",
+          "mir": "Skipped",
+          "oir": "Skipped",
+          "pin": "Accepted",
+          "publish": "Skipped",
+          "semantic": "Unknown"
+        },
+        "status": "Unknown"
+      },
+      "driverReceiptHash": "sha256:3a91d95913d016635c8e6e121104581bb6e82aae632fc7e61c9bd7ad887c6cb9"
+    },
+    "repeat": {
+      "lastObservedFunction": {
+        "epochSeconds": 1795857273,
+        "pid": "4796",
+        "cpuSeconds": 1158,
+        "fault": 0,
+        "handles": 545112,
+        "poolWords": 5443594,
+        "root": 264,
+        "ticks": 9972507,
+        "functionID": "bpErrorTag",
+        "nodeID": "n178",
+        "queueSize": 5818,
+        "queueCursor": 0,
+        "functionEntryHandles": [
+          183985,
+          183986,
+          183987
+        ]
+      },
+      "processFinalRegisters": null,
+      "driver": null,
+      "driverReceiptHash": null
+    }
+  }
+}
