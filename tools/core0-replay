@@ -1,0 +1,31 @@
+#!/bin/sh
+# Recreate the original absolute installation root used in compiler BuildIDs.
+# Only the supplied build directory persists. The frozen tree and Git metadata
+# are mounted read-only, including when the current checkout has another name.
+set -eu
+if [ "$#" -lt 2 ]; then
+    echo 'usage: sh tools/core0-replay BUILD_DIRECTORY COMMAND [ARGUMENT ...]' >&2
+    exit 64
+fi
+root=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd -P)
+archive=$root/archive/core0-rc1
+legacy=/mnt/c/Projects/AURA
+work=$(realpath -m -- "$1")
+shift
+case "$work/" in "$archive/"*|"$root/.git/"*) echo 'Choose a build directory outside the archive and Git metadata.' >&2; exit 64;; esac
+case "$archive/" in "$work/"*) echo 'Choose a dedicated build directory.' >&2; exit 64;; esac
+mkdir -p -- "$work"
+if ! command -v bwrap >/dev/null 2>&1; then
+    echo 'Core0 restoration requires bubblewrap on Linux.' >&2
+    exit 69
+fi
+gitdir=$(git -C "$root" rev-parse --absolute-git-dir)
+set -- --overlay-src "$archive" --tmp-overlay "$legacy" \
+    --ro-bind "$gitdir" "$legacy/.git" --ro-bind "$root/archive" "$legacy/archive" \
+    --bind "$work" "$legacy/build" --remount-ro "$legacy" --chdir "$legacy" -- "$@"
+if [ ! -d "$legacy" ]; then
+    ancestor=${legacy%/*}
+    while [ ! -d "$ancestor" ]; do ancestor=${ancestor%/*}; ancestor=${ancestor:-/}; done
+    set -- --overlay-src "$ancestor" --tmp-overlay "$ancestor" --dir "$legacy" "$@"
+fi
+exec bwrap --die-with-parent --ro-bind / / --tmpfs /tmp "$@"

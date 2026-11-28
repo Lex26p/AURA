@@ -1,0 +1,352 @@
+{
+  "format": "AURA.Core1.ContractRun/1",
+  "matrixHash": "sha256:cf1921828e52220c6c56f82f347899de0ee975083c29ce6f0621043814c3f4dd",
+  "compilerHash": "sha256:b303fdaaa21a8735fdf9cc5205e0c547698c1f669cb872fb92f4c98bc6f316c5",
+  "cases": [
+    {
+      "id": "inspect-Core0",
+      "observed": {
+        "profile": "Core0",
+        "project": "bootstrapMeter",
+        "status": "Accepted"
+      },
+      "pass": true
+    },
+    {
+      "id": "inspect-Core1",
+      "observed": {
+        "profile": "Core1",
+        "project": "lookupDemo",
+        "status": "Accepted"
+      },
+      "pass": true
+    },
+    {
+      "id": "absent-installed-types-catalog",
+      "observed": {
+        "code": "CatalogUnavailable",
+        "stage": "profile"
+      },
+      "pass": true
+    },
+    {
+      "id": "core0-reader-retains-original-budget",
+      "observed": {
+        "profile": "Core0",
+        "project": "bootstrapMeter",
+        "status": "Accepted"
+      },
+      "pass": true
+    },
+    {
+      "id": "lookup",
+      "inputHash": "sha256:bfe24b00dd43451ca4fa1e1016ce2603a27b2c568ae84e35ee4810e3958970d5",
+      "observed": {
+        "status": "Accepted",
+        "stage": "publish",
+        "lastAccepted": "publish",
+        "diagnostics": [],
+        "compilerExit": 0,
+        "published": true,
+        "elf": true,
+        "manifest": true,
+        "ir": true,
+        "artifactHash": "sha256:e8c10f298d6776b8e03093b15694ddd1edc2b1e3b03433b52c2484748522e94e",
+        "buildID": "sha256:2f19660b3b213134f5c0f355ebd886b92bc5e152432ae87a91d0473e42fe6514",
+        "stages": {
+          "assemble": "Accepted",
+          "backend": "Accepted",
+          "elf": "Accepted",
+          "frontend": "Accepted",
+          "link": "Accepted",
+          "mir": "Accepted",
+          "oir": "Accepted",
+          "pin": "Accepted",
+          "publish": "Accepted",
+          "semantic": "Accepted"
+        },
+        "programExit": 41,
+        "stdoutHex": "",
+        "stderrHex": ""
+      },
+      "pass": true
+    },
+    {
+      "id": "different-input",
+      "inputHash": "sha256:711686e55421cec2eeeda9b686c398bab36ae2c486071f73c63ac2b446b33776",
+      "observed": {
+        "status": "Accepted",
+        "stage": "publish",
+        "lastAccepted": "publish",
+        "diagnostics": [],
+        "compilerExit": 0,
+        "published": true,
+        "elf": true,
+        "manifest": true,
+        "ir": true,
+        "artifactHash": "sha256:52a86dc0992b60f0f834aec8352bf8398571cc65cf23c4d5dc8a4e360586dad6",
+        "buildID": "sha256:f0f9a9966796389e51ce05ae1360435dcf9f4b378ffc3ce06fd5e0b4f27d4770",
+        "stages": {
+          "assemble": "Accepted",
+          "backend": "Accepted",
+          "elf": "Accepted",
+          "frontend": "Accepted",
+          "link": "Accepted",
+          "mir": "Accepted",
+          "oir": "Accepted",
+          "pin": "Accepted",
+          "publish": "Accepted",
+          "semantic": "Accepted"
+        },
+        "programExit": 40,
+        "stdoutHex": "",
+        "stderrHex": ""
+      },
+      "pass": true
+    },
+    {
+      "id": "missing-arm",
+      "inputHash": "sha256:54c88322e5ffc5a13160a772e8bc3cdcc0c04a98857ee9a478d7015a23b67611",
+      "observed": {
+        "status": "Rejected",
+        "stage": "semantic",
+        "lastAccepted": "frontend",
+        "diagnostics": [
+          "NonExhaustiveMatch"
+        ],
+        "compilerExit": 1,
+        "published": false,
+        "elf": false,
+        "manifest": false,
+        "ir": false
+      },
+      "pass": true
+    },
+    {
+      "id": "unknown-variant",
+      "inputHash": "sha256:672498503a287d86ad33c5a93fc6ea8b5a77581c0d20e9def5f33edd9d45a305",
+      "observed": {
+        "status": "Rejected",
+        "stage": "semantic",
+        "lastAccepted": "frontend",
+        "diagnostics": [
+          "UnknownVariant"
+        ],
+        "compilerExit": 1,
+        "published": false,
+        "elf": false,
+        "manifest": false,
+        "ir": false
+      },
+      "pass": true
+    },
+    {
+      "id": "wrong-payload",
+      "inputHash": "sha256:7ac2365bd628585ffefb148d9bd5d5cfb4a9d7f5e4ab60bf7df2a134dff8b1ae",
+      "observed": {
+        "status": "Rejected",
+        "stage": "semantic",
+        "lastAccepted": "frontend",
+        "diagnostics": [
+          "PayloadTypeMismatch"
+        ],
+        "compilerExit": 1,
+        "published": false,
+        "elf": false,
+        "manifest": false,
+        "ir": false
+      },
+      "pass": true
+    },
+    {
+      "id": "wrong-type-version",
+      "inputHash": "sha256:5a36ecfefd91773d4bfb203a1e94bdd51c95bf1dc462be4be96aceb4075ba05c",
+      "observed": {
+        "status": "Rejected",
+        "stage": "semantic",
+        "lastAccepted": "frontend",
+        "diagnostics": [
+          "TypeVersionMismatch"
+        ],
+        "compilerExit": 1,
+        "published": false,
+        "elf": false,
+        "manifest": false,
+        "ir": false
+      },
+      "pass": true
+    },
+    {
+      "id": "duplicate-arm",
+      "inputHash": "sha256:3beb18a718d0c8e7e8e4505dc1c0460a395aeabcc85db74f3d821efe65eb0fcd",
+      "observed": {
+        "status": "Rejected",
+        "stage": "semantic",
+        "lastAccepted": "frontend",
+        "diagnostics": [
+          "DuplicateArm"
+        ],
+        "compilerExit": 1,
+        "published": false,
+        "elf": false,
+        "manifest": false,
+        "ir": false
+      },
+      "pass": true
+    },
+    {
+      "id": "moved-value",
+      "inputHash": "sha256:2ba17761d851a27d205f3407b2a78801f517ba2ef4dfa06baa5baca729c5abf5",
+      "observed": {
+        "status": "Rejected",
+        "stage": "semantic",
+        "lastAccepted": "frontend",
+        "diagnostics": [
+          "UseAfterMove"
+        ],
+        "compilerExit": 1,
+        "published": false,
+        "elf": false,
+        "manifest": false,
+        "ir": false
+      },
+      "pass": true
+    },
+    {
+      "id": "private-call",
+      "inputHash": "sha256:78e6fbf76e55669ab2c0a57a7888e111497a6508473573fce328fce213203c62",
+      "observed": {
+        "status": "Rejected",
+        "stage": "frontend",
+        "lastAccepted": "profile",
+        "diagnostics": [
+          "InaccessibleDefinition"
+        ],
+        "compilerExit": 1,
+        "published": false,
+        "elf": false,
+        "manifest": false,
+        "ir": false
+      },
+      "pass": true
+    },
+    {
+      "id": "unknown-operation",
+      "inputHash": "sha256:6c1c2c282b4a0614a952b15a4f0fdfa82286ccbb63e9cc10494160800a77423c",
+      "observed": {
+        "status": "Rejected",
+        "stage": "frontend",
+        "lastAccepted": "profile",
+        "diagnostics": [
+          "UnknownOperation"
+        ],
+        "compilerExit": 1,
+        "published": false,
+        "elf": false,
+        "manifest": false,
+        "ir": false
+      },
+      "pass": true
+    },
+    {
+      "id": "wrong-profile",
+      "inputHash": "sha256:b8fbd25431cc09d7c2f5bdaa095629f6ca8ae526f4a1f6d742509332dcd6bae8",
+      "observed": {
+        "status": "Rejected",
+        "stage": "profile",
+        "lastAccepted": null,
+        "diagnostics": [
+          "UnsupportedProfileVersion"
+        ],
+        "compilerExit": 1,
+        "published": false,
+        "elf": false,
+        "manifest": false,
+        "ir": false
+      },
+      "pass": true
+    },
+    {
+      "id": "unknown-capability",
+      "inputHash": "sha256:a262878da423f029ad1e92897f44e2bcd8d926eecace4aa117c07ef5622726a4",
+      "observed": {
+        "status": "Rejected",
+        "stage": "profile",
+        "lastAccepted": null,
+        "diagnostics": [
+          "UnknownCapability"
+        ],
+        "compilerExit": 1,
+        "published": false,
+        "elf": false,
+        "manifest": false,
+        "ir": false
+      },
+      "pass": true
+    },
+    {
+      "id": "wrong-abi",
+      "inputHash": "sha256:0e703f13f84fa6b18614575b44d9b0f79df68d281d9a2471ca347355514b242c",
+      "observed": {
+        "status": "Rejected",
+        "stage": "profile",
+        "lastAccepted": null,
+        "diagnostics": [
+          "IncompatibleABI"
+        ],
+        "compilerExit": 1,
+        "published": false,
+        "elf": false,
+        "manifest": false,
+        "ir": false
+      },
+      "pass": true
+    },
+    {
+      "id": "wrong-catalog",
+      "inputHash": "sha256:04db589724baddc8654d8e447688b6b785a9fccfc4481576b7c2bb1cb88bd711",
+      "observed": {
+        "status": "Rejected",
+        "stage": "profile",
+        "lastAccepted": null,
+        "diagnostics": [
+          "CatalogVersionMismatch"
+        ],
+        "compilerExit": 1,
+        "published": false,
+        "elf": false,
+        "manifest": false,
+        "ir": false
+      },
+      "pass": true
+    },
+    {
+      "id": "missing-catalog-pin",
+      "inputHash": "sha256:4c9ca94fa5cd1511aac8e5216f4c779d4f9ca49ebfb60822bce73820d08f8201",
+      "observed": {
+        "status": "Rejected",
+        "stage": "profile",
+        "lastAccepted": null,
+        "diagnostics": [
+          "CatalogVersionMismatch"
+        ],
+        "compilerExit": 1,
+        "published": false,
+        "elf": false,
+        "manifest": false,
+        "ir": false
+      },
+      "pass": true
+    },
+    {
+      "id": "retain-accepted-on-failure",
+      "observed": {
+        "code": "NonExhaustiveMatch",
+        "published": false,
+        "sameRevision": true
+      },
+      "pass": true
+    }
+  ],
+  "pass": true
+}

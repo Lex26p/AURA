@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aura:core1:cj1:1",
+  "title": "Core1 closed sums project, profile 1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "project",
+    "modules"
+  ],
+  "properties": {
+    "format": {
+      "const": "AURA.Core1.CJ1/1"
+    },
+    "project": {
+      "$ref": "#/$defs/project"
+    },
+    "modules": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/module"
+      },
+      "minItems": 1
+    }
+  },
+  "$defs": {
+    "id": {"type":"string","pattern":"^[A-Za-z][A-Za-z0-9_]{0,47}(?![\\s\\S])"},
+    "qualified": {"type":"string","pattern":"^[A-Za-z][A-Za-z0-9_]{0,47}\\.[A-Za-z][A-Za-z0-9_]{0,47}(?![\\s\\S])"},
+    "uint": {"type":"integer","minimum":0,"maximum":4294967295},
+    "version": {"type":"integer","minimum":1,"maximum":4294967295},
+    "scalar": {"enum":["U8","U32"]},
+    "sum": {"type":"object","additionalProperties":false,"required":["sum","version"],"properties":{"sum":{"$ref":"#/$defs/qualified"},"version":{"$ref":"#/$defs/version"}}},
+    "type": {"oneOf":[{"$ref":"#/$defs/scalar"},{"$ref":"#/$defs/sum"}]},
+    "project": {"type":"object","additionalProperties":false,"required":["id","entry","profile","profileVersion","abi","requires","catalogs"],"properties":{"id":{"$ref":"#/$defs/id"},"entry":{"$ref":"#/$defs/qualified"},"profile":{"const":"Core1"},"profileVersion":{"const":1},"abi":{"const":"linux-sysv-amd64.aura-core1/1"},"requires":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["id","version"],"properties":{"id":{"const":"closed-sums"},"version":{"const":1}}},"minItems":1,"maxItems":1},"catalogs":{"type":"object","additionalProperties":false,"required":["types","operations","results"],"properties":{"types":{"const":1},"operations":{"const":1},"results":{"const":1}}}}},
+    "module": {"type":"object","additionalProperties":false,"required":["id","types","functions"],"properties":{"id":{"$ref":"#/$defs/id"},"types":{"type":"array","items":{"$ref":"#/$defs/declaration"}},"functions":{"type":"array","items":{"$ref":"#/$defs/function"}}}},
+    "declaration": {"type":"object","additionalProperties":false,"required":["id","version","variants"],"properties":{"id":{"$ref":"#/$defs/id"},"version":{"$ref":"#/$defs/version"},"variants":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["id","payload"],"properties":{"id":{"$ref":"#/$defs/id"},"payload":{"enum":["Unit","U8","U32"]}}},"minItems":1}}},
+    "function": {"type":"object","additionalProperties":false,"required":["id","public","params","result","ops","ret"],"properties":{"id":{"$ref":"#/$defs/id"},"public":{"type":"boolean"},"params":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["id","type"],"properties":{"id":{"$ref":"#/$defs/id"},"type":{"$ref":"#/$defs/type"}}},"maxItems":1},"result":{"$ref":"#/$defs/type"},"ops":{"type":"array","items":{"$ref":"#/$defs/operation"}},"ret":{"$ref":"#/$defs/id"}}},
+    "arm": {"oneOf":[{"type":"object","additionalProperties":false,"required":["variant","yield"],"properties":{"variant":{"$ref":"#/$defs/id"},"yield":{"enum":["payload","widen"]}}},{"type":"object","additionalProperties":false,"required":["variant","yield","value"],"properties":{"variant":{"$ref":"#/$defs/id"},"yield":{"enum":["const","equal"]},"value":{"$ref":"#/$defs/uint"}}}]},
+    "operation": {"oneOf":[{"type":"object","additionalProperties":false,"required":["id","op","type","value"],"properties":{"id":{"$ref":"#/$defs/id"},"op":{"const":"const"},"type":{"$ref":"#/$defs/scalar"},"value":{"$ref":"#/$defs/uint"}}},{"type":"object","additionalProperties":false,"required":["id","op","type","variant","value"],"properties":{"id":{"$ref":"#/$defs/id"},"op":{"const":"construct"},"type":{"$ref":"#/$defs/sum"},"variant":{"$ref":"#/$defs/id"},"value":{"oneOf":[{"$ref":"#/$defs/id"},{"type":"null"}]}}},{"type":"object","additionalProperties":false,"required":["id","op","function","arg"],"properties":{"id":{"$ref":"#/$defs/id"},"op":{"const":"call"},"function":{"$ref":"#/$defs/qualified"},"arg":{"oneOf":[{"$ref":"#/$defs/id"},{"type":"null"}]}}},{"type":"object","additionalProperties":false,"required":["id","op","type","value","result","arms"],"properties":{"id":{"$ref":"#/$defs/id"},"op":{"const":"match"},"type":{"$ref":"#/$defs/sum"},"value":{"$ref":"#/$defs/id"},"result":{"$ref":"#/$defs/scalar"},"arms":{"type":"array","items":{"$ref":"#/$defs/arm"},"minItems":1}}},{"type":"object","additionalProperties":false,"required":["id","op","type","left","right","overflow"],"properties":{"id":{"$ref":"#/$defs/id"},"op":{"const":"add"},"type":{"$ref":"#/$defs/scalar"},"left":{"$ref":"#/$defs/id"},"right":{"$ref":"#/$defs/id"},"overflow":{"$ref":"#/$defs/uint"}}}]}
+  }
+}

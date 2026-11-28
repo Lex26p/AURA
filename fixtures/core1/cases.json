@@ -1,0 +1,17 @@
+[
+  {"id":"lookup","source":"examples/lookup.cj1","exit":41,"covers":["declaration","construct","typed-payload","exhaustive-match","public-module-call"]},
+  {"id":"different-input","source":"examples/lookup.cj1","set":{"modules/0/functions/0/ops/3/value":70000},"exit":40},
+  {"id":"missing-arm","source":"fixtures/core1/missing-arm.cj1","reject":["NonExhaustiveMatch","semantic","frontend"]},
+  {"id":"unknown-variant","set":{"modules/1/functions/1/ops/0/variant":"Ghost"},"reject":["UnknownVariant","semantic","frontend"]},
+  {"id":"wrong-payload","set":{"modules/1/functions/1/ops/0/variant":"Wide"},"reject":["PayloadTypeMismatch","semantic","frontend"]},
+  {"id":"wrong-type-version","set":{"modules/1/functions/1/ops/0/type/version":2},"reject":["TypeVersionMismatch","semantic","frontend"]},
+  {"id":"duplicate-arm","set":{"modules/0/functions/1/ops/0/arms/1/variant":"Wide"},"reject":["DuplicateArm","semantic","frontend"]},
+  {"id":"moved-value","set":{"modules/0/functions/0/ops/7/arg":"a"},"reject":["UseAfterMove","semantic","frontend"]},
+  {"id":"private-call","set":{"modules/1/functions/1/public":false},"reject":["InaccessibleDefinition","frontend","profile"]},
+  {"id":"unknown-operation","set":{"modules/1/functions/1/ops/0/op":"newOperation"},"reject":["UnknownOperation","frontend","profile"]},
+  {"id":"wrong-profile","set":{"project/profileVersion":2},"reject":["UnsupportedProfileVersion","profile",null]},
+  {"id":"unknown-capability","set":{"project/requires/0/id":"future-feature"},"reject":["UnknownCapability","profile",null]},
+  {"id":"wrong-abi","set":{"project/abi":"other/1"},"reject":["IncompatibleABI","profile",null]},
+  {"id":"wrong-catalog","set":{"project/catalogs/types":2},"reject":["CatalogVersionMismatch","profile",null]},
+  {"id":"missing-catalog-pin","set":{"project/catalogs":{"operations":1,"results":1}},"reject":["CatalogVersionMismatch","profile",null]}
+]

@@ -1,0 +1,31 @@
+#!/bin/sh
+# The accepted ELF invokes this absolute adapter path. Provide it only inside
+# the child mount namespace; Python resolves the symlink into the frozen tree.
+set -eu
+root=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd -P)
+archive=$root/archive/core0-rc1
+slot=/mnt/c/Projects/AURA/native/stage2
+elf=$archive/evidence/bootstrap/w8.10/aura-stage2
+case "${1-}" in
+    --version|--help) exec "$elf" "$@" ;;
+esac
+if ! command -v bwrap >/dev/null 2>&1; then
+    echo 'Core0 restoration requires bubblewrap on Linux.' >&2
+    exit 69
+fi
+set -- --tmpfs "$slot" --symlink "$archive/native/stage2/adapter.py" "$slot/adapter.py" \
+    --remount-ro "$slot" --ro-bind "$archive" "$archive" --chdir "$PWD" -- "$elf" "$@"
+if [ ! -d "$slot" ]; then
+    # In a fresh checkout the old directory does not exist. Create the
+    # mountpoint on a disposable overlay rather than the checkout itself.
+    ancestor=${slot%/*}
+    while [ ! -d "$ancestor" ]; do ancestor=${ancestor%/*}; ancestor=${ancestor:-/}; done
+    # An alternate checkout can be a sibling of the historic installation.
+    # Keep its actual output files visible through the disposable overlay.
+    case "$root/" in
+        "$ancestor/"?*) set -- --bind "$root" "$root" "$@" ;;
+        "$ancestor/") if [ -d "$root/build" ]; then set -- --bind "$root/build" "$root/build" "$@"; fi ;;
+    esac
+    set -- --overlay-src "$ancestor" --tmp-overlay "$ancestor" --dir "$slot" --remount-ro "$ancestor" "$@"
+fi
+exec bwrap --die-with-parent --bind / / "$@"

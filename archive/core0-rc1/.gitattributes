@@ -1,0 +1,121 @@
+###############################################################################
+# Set default behavior to automatically normalize line endings.
+###############################################################################
+* text=auto
+
+# Keep the bytes of the qualified bootstrap reproducible on Windows and Linux.
+/aura text eol=lf
+/aura-core0 text eol=lf
+/bin/aura text eol=lf
+/W*_ACCEPTANCE.md text eol=lf
+catalog/** text=auto eol=lf
+docs/** text=auto eol=lf
+evidence/bootstrap/** text=auto eol=lf
+fixtures/** text=auto eol=lf
+manifests/** text=auto eol=lf
+native/cj1/** text=auto eol=lf
+native/frontend/** text=auto eol=lf
+native/frontend/*.cj1 -text !eol
+native/frontend/tables.json -text !eol
+native/semantic/** text=auto eol=lf
+native/semantic/*.cj1 -text !eol
+native/semantic/literals.json -text !eol
+native/backend/** text=auto eol=lf
+native/backend/*.cj1 -text !eol
+native/backend/literals.json -text !eol
+native/driver/** text=auto eol=lf
+native/driver/*.cj1 -text !eol
+native/stage1/** text=auto eol=lf
+native/stage1/*.cj1 -text !eol
+native/stage1/examples/*.cj1 -text !eol
+evidence/bootstrap/w8.9/aura-stage1 binary
+evidence/bootstrap/w8.9/*.manifest.json -text !eol
+evidence/bootstrap/w8.9/*.cj1 -text !eol
+native/stage2/** text=auto eol=lf
+native/stage2/*.cj1 -text !eol
+native/stage2/examples/*.cj1 -text !eol
+evidence/bootstrap/w8.10/aura-stage1 binary
+evidence/bootstrap/w8.10/aura-stage2 binary
+evidence/bootstrap/w8.10/*.json -text !eol
+evidence/bootstrap/w8.10/*.zip binary
+evidence/bootstrap/w8.8/component.json -text !eol
+evidence/bootstrap/w8.8/*.cj1 -text !eol
+evidence/bootstrap/w8.8/*.so binary
+evidence/bootstrap/w8.7/component.json -text !eol
+evidence/bootstrap/w8.7/*.so binary
+evidence/bootstrap/w8.6/component.json -text !eol
+evidence/bootstrap/w8.6/*.so binary
+evidence/bootstrap/w8.5/component.json -text !eol
+evidence/bootstrap/w8.5/*.so binary
+evidence/bootstrap/w8.2/worker binary
+evidence/bootstrap/w8.2/hosted binary
+evidence/bootstrap/w8.2/*.o binary
+oracle/** text=auto eol=lf
+platform/** text=auto eol=lf
+schemas/** text=auto eol=lf
+spec/** text=auto eol=lf
+tests/** text=auto eol=lf
+w[1-7]/** text=auto eol=lf
+w7/toolchain-packages.txt -text !eol whitespace=cr-at-eol,blank-at-eol,blank-at-eof,space-before-tab
+w7/release/* -text !eol
+w7/release/qualification.json whitespace=cr-at-eol,blank-at-eol,blank-at-eof,space-before-tab
+w7/release/*.tar.gz binary
+
+###############################################################################
+# Set default behavior for command prompt diff.
+#
+# This is need for earlier builds of msysgit that does not have it on by
+# default for csharp files.
+# Note: This is only used by command line
+###############################################################################
+#*.cs     diff=csharp
+
+###############################################################################
+# Set the merge driver for project and solution files
+#
+# Merging from the command prompt will add diff markers to the files if there
+# are conflicts (Merging from VS is not affected by the settings below, in VS
+# the diff markers are never inserted). Diff markers may cause the following 
+# file extensions to fail to load in VS. An alternative would be to treat
+# these files as binary and thus will always conflict and require user
+# intervention with every merge. To do so, just uncomment the entries below
+###############################################################################
+#*.sln       merge=binary
+#*.csproj    merge=binary
+#*.vbproj    merge=binary
+#*.vcxproj   merge=binary
+#*.vcproj    merge=binary
+#*.dbproj    merge=binary
+#*.fsproj    merge=binary
+#*.lsproj    merge=binary
+#*.wixproj   merge=binary
+#*.modelproj merge=binary
+#*.sqlproj   merge=binary
+#*.wwaproj   merge=binary
+
+###############################################################################
+# behavior for image files
+#
+# image files are treated as binary by default.
+###############################################################################
+#*.jpg   binary
+#*.png   binary
+#*.gif   binary
+
+###############################################################################
+# diff behavior for common document formats
+# 
+# Convert binary document formats to text before diffing them. This feature
+# is only available from the command line. Turn it on by uncommenting the 
+# entries below.
+###############################################################################
+#*.doc   diff=astextplain
+#*.DOC   diff=astextplain
+#*.docx  diff=astextplain
+#*.DOCX  diff=astextplain
+#*.dot   diff=astextplain
+#*.DOT   diff=astextplain
+#*.pdf   diff=astextplain
+#*.PDF   diff=astextplain
+#*.rtf   diff=astextplain
+#*.RTF   diff=astextplain

@@ -1,47 +1,39 @@
-# AURA Programming Language
+# AURA Core1
 
-Рабочая версия языка — Core0 RC1. На Linux x86-64 режим `--compiler native` включает драйвер W8.8. Он проводит выбранную ревизию через нативные Frontend, Semantic Core и Backend до проверенного ELF. Режим `--compiler compare` собирает один снимок двумя реализациями, сравнивает артефакты и запускает оба ELF. По умолчанию действует Bootstrap. Поэтапные флаги W8.5–W8.7 по-прежнему доступны через `aura-core0`. [Отчёт W8.8](evidence/bootstrap/W8.8_ACCEPTANCE.md)
+В этом дереве разрабатывается профиль **Core1/1**. Его первое расширение — закрытые суммы с типизированной нагрузкой, передачей значения между модулями и проверкой всех ветвей разбора. Принятый Core0 RC1 сохранён вместе с историей и средствами воспроизведения. [Контракт Core1](spec/Core1.md) · [Отчёт приёмки R2](evidence/core1/R2_ACCEPTANCE.md)
 
-## Нативная сборка
+## Сборка примера
 
-Stage 1 запускается отдельным ELF в Linux. Из корня репозитория выполните `evidence/bootstrap/w8.9/aura-stage1 build native/stage1/examples/arithmetic.cj1 --output /tmp/aura-stage1/program`. Запустите `/tmp/aura-stage1/program` и проверьте код возврата 67 командой `echo $?`. Для команд под именем `aura-stage1` добавьте `$PWD/evidence/bootstrap/w8.9` в PATH. [Условия сборки и результаты испытаний W8.9](evidence/bootstrap/W8.9_ACCEPTANCE.md)
-
-В Ubuntu x86-64 из корня проекта добавьте существующую команду в PATH и соберите пример.
+Проверенное окружение — Linux x86-64 в WSL2 Ubuntu 26.04. Для сборки нужны Python 3 с `hashlib.file_digest`, системный `cc`, инструменты GNU binutils и LLVM из окружения W8.10, а также `bwrap` с доступными пользовательскими пространствами имён и временным overlay. Инструменты архивной цепочки идентифицируются по версиям и хешам. [Окружение и восстановление](evidence/core1/archive-recovery.md)
 
 ```sh
-export PATH="$PWD/bin:$PATH"
-aura build w5/examples/F-modules.cj1 --compiler native --target linux-x64 --profile core0 --output /tmp/aura-native/program
-aura inspect /tmp/aura-native/program
-aura validate w5/examples/F-modules.cj1 --output /tmp/aura-native/program
-aura run /tmp/aura-native/program
+./aura inspect examples/lookup.cj1
+./aura build-compiler --output build/core1/compiler/core1c
+./aura build examples/lookup.cj1 --compiler build/core1/compiler/core1c --output build/core1/lookup
+build/core1/lookup
 echo "$?"
 ```
 
-Ожидаемый код выхода — 109. Рядом с ELF появятся `program.manifest.json` и `program.build/` с исходным снимком и промежуточными артефактами. Параметр `--cache <каталог>` сохраняет принятый OIR для повторной сборки с проверкой входов и нативной валидацией. Те же команды доступны через `sh ./aura-core0` с явным `--compiler native` для сборки и проверки. Файл `./aura` входит в зафиксированную поставку W5. Имя `aura` из `bin/` открывает обновлённый CLI.
-
-## Сборка из корня
-
-В Ubuntu 26.04 x86-64 выполните из корня рабочего дерева Git следующие команды.
+Ожидаемый результат последней команды — `41`. Программа выводит результат кодом процесса. Рядом с ELF находятся `lookup.manifest.json` и `lookup.build/` с SIR, OIR, MIR, ассемблером и квитанциями. Подготовленные ELF программы и компилятора вместе с этими материалами доступны в [пакете приёмки](evidence/core1/products.zip).
 
 ```sh
-python3 -B tools/restore_rc1.py --restore-missing
-sh ./aura-core0 build w5/examples/F-modules.cj1 --output /tmp/aura-example/program
-sh ./aura-core0 validate w5/examples/F-modules.cj1 --output /tmp/aura-example/program
-/tmp/aura-example/program
-echo "$?"
+./aura build fixtures/core1/missing-arm.cj1 --output build/core1/rejected
+python3 -B tests/core1_contracts.py
+python3 -B tests/core1/native_frame.py --compiler build/core1/compiler/core1c
+python3 -B tools/core0_verify.py --recover
 ```
 
-Ожидаемый результат — код 109 при пустом выводе. Первая команда восстанавливает только отсутствующие файлы из закреплённого архива. В существующей проверенной папке она покажет `restored: 0`. При несовпадении имеющегося файла операция завершается до записи. Проверку без записи выполняет `python3 -B tools/restore_rc1.py`. Для строгой сборки требуются версии инструментов из [инструкции RC1](w7/README.md).
+Первая команда должна завершиться кодом 1 с диагностикой `NonExhaustiveMatch`. Следующие команды проверяют пары входов, границы нативного компилятора и восстановление архивного проекта соответственно. [Матрица ожидаемых результатов](fixtures/core1/cases.json) · [Фактические результаты CLI](evidence/core1/contracts.json)
 
-## Материалы проекта
+## Организация проекта
 
-- [Нативный Frontend W8.5, его профиль, команды и результаты проверки](evidence/bootstrap/W8.5_ACCEPTANCE.md)
-- [Выбор реализации CJ1, результаты интеграции и повторение испытаний W8.4](evidence/bootstrap/W8.4_ACCEPTANCE.md)
-- [Сравнительная проверка компонента W8.3, полный журнал и команды повторения](evidence/bootstrap/W8.3_ACCEPTANCE.md)
-- [Сборка, запуск и испытания нативного компонента W8.2](evidence/bootstrap/W8.2_ACCEPTANCE.md)
-- [Карта рабочей папки, зависимости и план W8](docs/bootstrap-migration.md)
-- [Приёмка W8.1](W8.1_ACCEPTANCE.md) и [задание W8.2](docs/W8.2.md)
-- [Спецификация Core0](spec/Core0.md) и [приёмка RC1](W7_ACCEPTANCE.md)
-- [Архив самостоятельных прежних версий](archive/README.md)
+| Каталог | Содержимое |
+|---|---|
+| [spec](spec/Core1.md), [schemas](schemas/core1.json), [catalog](catalog), [manifests](manifests/core1-profile.json) | Контракт Core1, схема документа, версии типов, операций, результатов и профиль проекта |
+| [native/core1-compiler](native/core1-compiler/README.md) | Исходный проект семантического ядра на Core0, Linux-транспорт, читатель и передача принятого плана существующему Backend |
+| [examples](examples/lookup.cj1), [fixtures](fixtures/core1), [tests](tests) | Программа, отрицательные входы и воспроизводимые проверки |
+| [tools](tools), [evidence/core1](evidence/core1/R2_ACCEPTANCE.md) | Вход в архивную цепочку, проверка её целостности, манифесты и результаты R2 |
+| [research](research/README.md) | Архитектурное исследование R1 с привязками к соответствующей ревизии Core0 |
+| [archive/core0-rc1](archive/core0-rc1/README.md) | Спецификации, исходники, проверяющие инструменты, стадии Bootstrap и принятые артефакты Core0 |
 
-Папки `w1/`–`w7/` содержат действующие модули одного Python Bootstrap и свидетельства их квалификации. Точка входа `aura-core0` обращается к этому коду. Историческая команда `aura` воспроизводит интерфейс W5.
+Текущая цепочка — **Core0 Stage 2 → компилятор Core1 R2/1 → программа Core1/1**. Проект семантического ядра компилируется архивным Stage 2. Проверка суммы и выбор понижения выполняются этим нативным объектом. Хост читает CJ1, оформляет выбранные операции для переиспользуемого Backend и публикует результат. Для будущих Runtime и стандартной библиотеки зарезервированы имена `runtime/` и `stdlib/`. Они появятся вместе с первой реализацией.

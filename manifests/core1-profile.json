@@ -1,0 +1,9 @@
+{
+  "profile": "Core1",
+  "profileVersion": 1,
+  "format": "AURA.Core1.CJ1/1",
+  "target": "linux-x64/1",
+  "abi": "linux-sysv-amd64.aura-core1/1",
+  "capabilities": {"closed-sums": 1},
+  "catalogs": {"types": 1, "operations": 1, "results": 1}
+}
