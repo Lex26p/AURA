@@ -63,6 +63,10 @@ def uses_tasks(model):
     return {"id": "tasks", "version": 1} in model["project"]["requires"]
 
 
+def uses_system(model):
+    return {"id":"unsafe","version":1} in model["project"]["requires"]
+
+
 def generics_budget():
     return _metadata(PROFILE)["extensions"]["generics"]["budget"]
 
@@ -113,8 +117,10 @@ def load_profile(model):
         if (type(requested[key]) is not int or requested[key] != expected or not isinstance(actual, dict)
                 or actual.get("id") != key or type(actual.get("version")) is not int or actual["version"] != expected):
             raise ProfileError("CatalogVersionMismatch", f"unavailable {key} catalog version")
-    if set(model) != {"format", "project", "modules"} or set(project) != {
-            "id", "entry", "profile", "profileVersion", "abi", "requires", "catalogs"}:
+    fields = {"id", "entry", "profile", "profileVersion", "abi", "requires", "catalogs"}
+    if "unsafe" in seen and "system" in project:
+        fields.add("system")
+    if set(model) != {"format", "project", "modules"} or set(project) != fields:
         raise ProfileError("InvalidCore1CJ1", "unexpected or missing fields in the Core1 project envelope", "frontend")
     return name
 

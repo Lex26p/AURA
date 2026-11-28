@@ -4,17 +4,137 @@
   "format": "AURA.Core1.CJ1/1",
   "target": "linux-x64/1",
   "abi": "linux-sysv-amd64.aura-core1/1",
-  "capabilities": {"closed-sums": 1, "generics": 1, "slices": 1, "allocation": 1, "tasks": 1, "async": 1, "channels": 1},
-  "catalogs": {"types": 1, "operations": 1, "results": 1},
+  "capabilities": {
+    "closed-sums": 1,
+    "generics": 1,
+    "slices": 1,
+    "allocation": 1,
+    "tasks": 1,
+    "async": 1,
+    "channels": 1,
+    "unsafe": 1,
+    "raw-pointers": 1,
+    "abi-c": 1,
+    "syscalls-linux-x64": 1,
+    "mmio": 1,
+    "dma": 1,
+    "interrupts": 1,
+    "linker-layout": 1
+  },
+  "catalogs": {
+    "types": 1,
+    "operations": 1,
+    "results": 1
+  },
   "extensions": {
     "generics": {
-      "catalogs": {"generics": 1},
-      "budget": {"maxInstances": 12, "maxTypeDepth": 4, "maxPayloadWords": 1}
+      "catalogs": {
+        "generics": 1
+      },
+      "budget": {
+        "maxInstances": 12,
+        "maxTypeDepth": 4,
+        "maxPayloadWords": 1
+      }
     },
-    "slices": {"catalogs": {"slices": 1}},
-    "allocation": {"catalogs": {"allocation": 1}, "requires": ["slices"]},
-    "tasks": {"catalogs": {"tasks": 1}, "requires": ["allocation"]},
-    "async": {"catalogs": {"async": 1}, "requires": ["tasks"]},
-    "channels": {"catalogs": {"channels": 1}, "requires": ["tasks"]}
+    "slices": {
+      "catalogs": {
+        "slices": 1
+      }
+    },
+    "allocation": {
+      "catalogs": {
+        "allocation": 1
+      },
+      "requires": [
+        "slices"
+      ]
+    },
+    "tasks": {
+      "catalogs": {
+        "tasks": 1
+      },
+      "requires": [
+        "allocation"
+      ]
+    },
+    "async": {
+      "catalogs": {
+        "async": 1
+      },
+      "requires": [
+        "tasks"
+      ]
+    },
+    "channels": {
+      "catalogs": {
+        "channels": 1
+      },
+      "requires": [
+        "tasks"
+      ]
+    },
+    "unsafe": {
+      "catalogs": {
+        "unsafe": 1
+      },
+      "requires": []
+    },
+    "raw-pointers": {
+      "catalogs": {
+        "raw-pointers": 1
+      },
+      "requires": [
+        "unsafe"
+      ]
+    },
+    "abi-c": {
+      "catalogs": {
+        "abi-c": 1
+      },
+      "requires": [
+        "raw-pointers"
+      ]
+    },
+    "syscalls-linux-x64": {
+      "catalogs": {
+        "syscalls-linux-x64": 1
+      },
+      "requires": [
+        "raw-pointers"
+      ]
+    },
+    "mmio": {
+      "catalogs": {
+        "mmio": 1
+      },
+      "requires": [
+        "raw-pointers"
+      ]
+    },
+    "dma": {
+      "catalogs": {
+        "dma": 1
+      },
+      "requires": [
+        "raw-pointers"
+      ]
+    },
+    "interrupts": {
+      "catalogs": {
+        "interrupts": 1
+      },
+      "requires": [
+        "unsafe"
+      ]
+    },
+    "linker-layout": {
+      "catalogs": {
+        "linker-layout": 1
+      },
+      "requires": [
+        "unsafe"
+      ]
+    }
   }
 }

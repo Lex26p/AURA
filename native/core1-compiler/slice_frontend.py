@@ -125,7 +125,7 @@ def inspect(model, extension=None):
         for fn in array(mod["functions"]):
             options=("typeParams","version") if generic else ()
             if extension and hasattr(extension,"function"):
-                options+=("task",)
+                options+=getattr(extension,"function_options",("task",))
                 extension.function(fn)
             shape(fn,("id","public","params","result","ops","ret"),options)
             name(fn["id"])

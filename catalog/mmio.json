@@ -1,0 +1,1 @@
+{"access":["rw","ro","wo","read-clear"],"id":"mmio","operations":["driver.claim","driver.release","mmio.open","mmio.read","mmio.write","mmio.count","mmio.fence","mmio.close"],"provider":"linux-test","version":1,"widths":[1,2,4]}

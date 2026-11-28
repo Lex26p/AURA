@@ -1,0 +1,1 @@
+{"completion":"generation ticket","id":"dma","operations":["driver.claim","driver.release","dma.new","dma.start","dma.ack","dma.address","dma.read","dma.write","dma.free"],"owners":["cpu","device"],"provider":"linux-test","version":1}

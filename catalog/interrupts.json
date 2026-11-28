@@ -1,0 +1,1 @@
+{"abi":"linux-event/1","entry":"masked","exit":"ack","id":"interrupts","operations":["driver.claim","driver.release","irq.bind","irq.mask","irq.deliver","irq.end"],"provider":"linux-test","version":1}

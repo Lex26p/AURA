@@ -1,0 +1,1 @@
+{"abi":"sysv-amd64/1","boundary":["imports","exports","layouts"],"effects":"declared per symbol","id":"abi-c","operations":["ffi.call","layout.size","layout.align","layout.offset","layout.tag","layout.payloadOffset"],"version":1}
