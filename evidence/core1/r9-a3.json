@@ -1,0 +1,718 @@
+{
+  "cleanMatches": {
+    ".build/carrier.cj1": "sha256:4c5c3b86a3a1f4be6dbfe8f18990ac7ae0faeb7f694cab21c2ff459f9be67d97",
+    ".build/dependencies.json": "sha256:e1953c0aa969744a692bf019d2e782257738764a03d7647089588d121146dadb",
+    ".build/module.mir": "sha256:6d2a3ec863cf719154037b205f924115b5a509a8359882b8da441a49538cb24c",
+    ".build/module.oir": "sha256:1baa241346a36cd0c99f8b621c38c955438a4001c3430d00c1e6dd854ba40ebf",
+    ".build/runtime-link.json": "sha256:fae6ba4f397847d2d1b6be7cdf80d9764db88cad6b64cf37420a6ee764281b8e",
+    ".build/semantic-plan.json": "sha256:14adf423456df72714da97291823044d64643988f645cc37328f997351a5234b",
+    ".manifest.json": "sha256:6a9051e1a95eb1bab2c1df92a869098fd46f99666f646850d85847cffa0c275e",
+    "ELF": "sha256:cb2138c0590c11c551637815cfc8028bb61b182135f7d7bdb257ccf93fd5f679"
+  },
+  "clientV1": {
+    "artifactHash": "sha256:e0a2eaeb8cf3afa79b980a151a45c39665fe3aaa9443cb5d9f312c422169639d",
+    "buildID": "sha256:0d52df2d8096fce11f6abc3b8e64da366295a5ad8d47d77955c90c7b3aaf823a",
+    "dataFlow": {
+      "carrier": "sha256:c93b73857c5725eb2f428ab1aabf0ea48d4b9fd0603f80eb6d8bd57a7b98db63",
+      "carrierImage": "sha256:aa5b749cb64b3857075a4f899d88c56cd0bab7039f831944554b70d02b38d769",
+      "nativePolicy": "--flow",
+      "objects": {
+        "start.o": "sha256:48e2707981e9d44e0bf0a247827c785302f5af359679000a400875d5faecd366",
+        "unit0000.o": "sha256:d3ac5e3665eae189bf8820f6c3174463b50041772e470668e2772796120026fd",
+        "unit0001.o": "sha256:4824e409a43adf15cc38da8403cac14f623aaa8f23902b42dd4c1143e9b37839",
+        "unit0002.o": "sha256:5b9c31974e839d6ca4789630edf14bc8dcb19ad98e4c9f83908c81897bd89b92",
+        "unit0003.o": "sha256:5c416674f0e9c097d5034fe5102c4e46e01f426a7a044b3a2e9a22290b103e58",
+        "unit0004.o": "sha256:b8dbe0c0f78eb474deb20ee108a42fe3073f2dafea51a04cc7c98f8c3b1b6564",
+        "unit0005.o": "sha256:19991fcdf6967d0704f2517bb34405cd525188ef6c280ec6ccd8ed94e4ca7c43",
+        "unit0006.o": "sha256:3e3f8a66a2155466e2f694d0236e97d5df468033f17c068d13b287781d659da4",
+        "unit0007.o": "sha256:fd7c1be8a78ccc3c7939d75caed90f0cb10b7872f0812a36abeb24f3a8c4da83"
+      },
+      "phase": "data-flow/1",
+      "physicalBuild": "sha256:66d0242a2e152d6d3eb767dc0a6e570f88c48e3ef8cfb4ae86816e980591bc8d",
+      "plan": "sha256:efa2c98068b7f9646d0ac1d17f53812fa07bef91be013d00613545e34721e0d4",
+      "profile": "sha256:645205a831ac9489eee59e2f4998d2e09de287e394ff181c2c295437d3417e99",
+      "runtimeLink": "sha256:ccb20229b833630c8193b1231fd412a84ef6a4fce75a7929b21f6ede9ab683be",
+      "specializationKey": "sha256:f279dfa4d929b6dc6ebe801e11df9dde8abba14982505846ae40a9f338a532f5"
+    },
+    "libraryModules": {
+      "checkedDefinitions": {
+        "function:owned.build": {
+          "bodyHash": "sha256:2ed32f0489c8eabee0dca70974ea34f9a5c1e1e19f5b069f29029110d7499d68",
+          "definitionID": "sha256:9ccff62757d9576c3c43e204f10d175cbc887238da9c64526b5bad276df81d19",
+          "owner": "inventory"
+        },
+        "function:owned.consume": {
+          "bodyHash": "sha256:372dd1520a9d4af8925d055782333c46a599304e005a02b3447c7d3b926131d3",
+          "definitionID": "sha256:198fd87ba54a7c0e24524c7ff4627568ec9b43e2e69dad1823652e5927434a8d",
+          "owner": "inventory"
+        },
+        "function:owned.roundtrip": {
+          "bodyHash": "sha256:0d3ef122560610049d983e53f5bedd9e9be388251ad7ef4aab8278b8b1fbefd2",
+          "definitionID": "sha256:c37a8aaf20a17cb4fbbe9653d29d6fade4bab62a1ec9f75f838e08b1bbd243ff",
+          "owner": "inventory"
+        },
+        "function:search.advance": {
+          "bodyHash": "sha256:95bb783165283758d7fc7e9f965b6690b76358ff34b32c69ba84b8f1a19b2e0a",
+          "definitionID": "sha256:bc7ef589d444125c528c09fee08f5148d69f83f0bf7a8e74e6011796de775780",
+          "owner": "inventory"
+        },
+        "function:search.find": {
+          "bodyHash": "sha256:a7cb7e22e73d5e29bb42ab8ab6e74ed15ac248ec58858a9aff551d4315d8b35f",
+          "definitionID": "sha256:63c3f934ee65e31da10ead8a5b407616804c87030a9f78de0065c480cdba2cdb",
+          "owner": "inventory"
+        },
+        "function:search.protocol": {
+          "bodyHash": "sha256:a584c6a4b93c95045acf972e0a519c30e622b3ad42963488e20067fa47c6f638",
+          "definitionID": "sha256:d40783ff7e5eb82ab3cc1ea6326a9ac012e7dad2fb481412abf606d9058a6db9",
+          "owner": "inventory"
+        },
+        "type:owned.Built": {
+          "bodyHash": "sha256:e989724862bc5307b1d99f4ff8e9b8f1f7dd9184f6a01398c852e3ed4d7f70c7",
+          "definitionID": "sha256:8abd8e89b319996a63e2b1084643addd405010fbf7b7f991fecc32ac92d95589",
+          "owner": "inventory"
+        },
+        "type:owned.Item": {
+          "bodyHash": "sha256:2ba8a5e28b3cef6043464cc44b297e99738df7c2c72a7148d2da2517711c2ab7",
+          "definitionID": "sha256:a0e1e6a02aad095040849b64c3c5c75999af17adaea2e11cea4cb983a0390152",
+          "owner": "inventory"
+        },
+        "type:owned.Pending": {
+          "bodyHash": "sha256:185105e68bc3d1c70e77605c873be7d49a751d3fb48bcc7cb4e4f5f80d6f1d37",
+          "definitionID": "sha256:e3485d2578c5f88a28e7600ba2a563ea09da34434adce10dba1f002cacd606a4",
+          "owner": "inventory"
+        },
+        "type:owned.Stored": {
+          "bodyHash": "sha256:a93a21dca7c17b6a923bb7151d8d4947a95633109807043e504499de9342adce",
+          "definitionID": "sha256:ff636886caaace42cbdea66dcee31b19e1556882d635a0743d33d7f1fafce6ac",
+          "owner": "inventory"
+        },
+        "type:search.Hit": {
+          "bodyHash": "sha256:c2a0823973d984dfe3a2331502bf7879d6ca48081d806944b4fb1e05ee035258",
+          "definitionID": "sha256:06db5e6572d33da690c0b1d72cf54290805dddf015d6296a2b7a521d68f19f24",
+          "owner": "inventory"
+        },
+        "type:search.Lookup": {
+          "bodyHash": "sha256:2a169785260e443a603a495fa299af9589b55e85c48a54b5e6b72a79f5b44d16",
+          "definitionID": "sha256:6d68a3c27e1bf13adf88d63726bc12ee463abb6528bfdcd9c2ce768f8f42880a",
+          "owner": "inventory"
+        }
+      },
+      "clientSourceHash": "sha256:fb4aec467c58068c3e38687d11dc17bba3f7dd31aeb87374f7308f9c9d3e14c4",
+      "format": "AURA.Core1.LibraryResolution/1",
+      "genericBodies": {
+        "coreTraits": {},
+        "inventory": {
+          "search.find": {
+            "bodyHash": "sha256:55d510f02fad641efa4cb8e7e5e82e7223728efe4bce0bdb146058d7c4262752",
+            "dependencies": [
+              "owned.roundtrip",
+              "search.Hit",
+              "search.Lookup",
+              "search.advance",
+              "traits.Copy"
+            ],
+            "id": "sha256:63c3f934ee65e31da10ead8a5b407616804c87030a9f78de0065c480cdba2cdb",
+            "signatureHash": "sha256:02e63c1832bd02dbebd3956b588d760128a60b4ac46a13ecdb1ac8240fe73e3f",
+            "version": 1
+          }
+        }
+      },
+      "lockDigest": "sha256:f7849bb43631379745d2f54c5dc961f1878ffdc401fcdf996c7b456bfe72f45e",
+      "moduleOwners": {
+        "owned": "inventory",
+        "search": "inventory",
+        "traits": "coreTraits"
+      },
+      "packages": {
+        "coreTraits": {
+          "abiID": "sha256:af4b1c05e51ed9dfbb81aec3d7d3d9d8a5e1f512183389177aa139010ce491b2",
+          "contentHash": "sha256:0c5486a14ec6d46982cf7c01be2c382634429a1eb6b6cb57a7b56beafb97d203",
+          "genericID": "sha256:e28f51bddf0d3c785b56abb54af4536598864c44f36148eac277491117da8a81",
+          "id": "coreTraits",
+          "producerID": "sha256:c775e1b672ef8b7823e7124d556a29c7853006aa512582f7e2f6d669af47b072",
+          "profileID": "sha256:c3de8e83b9f1e14555950cbe4a35a25790de38da0a31b315623b55d296a57000",
+          "publicID": "sha256:a009a56e94f8361bf209bbcf472faaaeda24d17d4fc9d5dea6b41975478a982a",
+          "version": "1.0.0"
+        },
+        "inventory": {
+          "abiID": "sha256:af4b1c05e51ed9dfbb81aec3d7d3d9d8a5e1f512183389177aa139010ce491b2",
+          "contentHash": "sha256:a19d78e50579ac0c918300c5b48fef3ee95d710bb651d9aa1529e1250a59d56a",
+          "genericID": "sha256:ac9b308798358598473a29de6dd6f1456ddc1314c59fd0edf91ce7ba33e8f4ea",
+          "id": "inventory",
+          "producerID": "sha256:c775e1b672ef8b7823e7124d556a29c7853006aa512582f7e2f6d669af47b072",
+          "profileID": "sha256:b3ee28f1cdcd25c71117a2033225d445ddd5692269ea8b014d3960ced7ad05b8",
+          "publicID": "sha256:f1c897f32afb44e9f69c187a251dc530450811687ef9a1cfcdcea43f1631edf1",
+          "version": "1.0.0"
+        }
+      },
+      "roots": [
+        "inventory"
+      ]
+    },
+    "resolvedSourceHash": "sha256:80a9ba2f9cb711bf21b49a1cc8e57a21540e62299c983aa2aa0fa1c70cc80dc9",
+    "sourceHash": "sha256:fb4aec467c58068c3e38687d11dc17bba3f7dd31aeb87374f7308f9c9d3e14c4"
+  },
+  "clientV2": {
+    "artifactHash": "sha256:cb2138c0590c11c551637815cfc8028bb61b182135f7d7bdb257ccf93fd5f679",
+    "buildID": "sha256:2fda2873661fd0616273bda368182f80596bde26002fc710800a472bb05c20c6",
+    "dataFlow": {
+      "carrier": "sha256:4c5c3b86a3a1f4be6dbfe8f18990ac7ae0faeb7f694cab21c2ff459f9be67d97",
+      "carrierImage": "sha256:3295f8134b2d6a6fd795c938eca7a7f84bcd194b3abf98bc1c4389b52f5a8883",
+      "nativePolicy": "--flow",
+      "objects": {
+        "start.o": "sha256:50cdb062b5938a3bd8bb1894b407b93d4d434aa7e6a76ab9d6ad69c8b3523c4e",
+        "unit0000.o": "sha256:d3ac5e3665eae189bf8820f6c3174463b50041772e470668e2772796120026fd",
+        "unit0001.o": "sha256:4824e409a43adf15cc38da8403cac14f623aaa8f23902b42dd4c1143e9b37839",
+        "unit0002.o": "sha256:5b9c31974e839d6ca4789630edf14bc8dcb19ad98e4c9f83908c81897bd89b92",
+        "unit0003.o": "sha256:5c416674f0e9c097d5034fe5102c4e46e01f426a7a044b3a2e9a22290b103e58",
+        "unit0004.o": "sha256:b8dbe0c0f78eb474deb20ee108a42fe3073f2dafea51a04cc7c98f8c3b1b6564",
+        "unit0005.o": "sha256:19991fcdf6967d0704f2517bb34405cd525188ef6c280ec6ccd8ed94e4ca7c43",
+        "unit0006.o": "sha256:3e3f8a66a2155466e2f694d0236e97d5df468033f17c068d13b287781d659da4",
+        "unit0007.o": "sha256:8a0685c6888198575e1767d00cf30ad7a61b6010fcf707677658ae68437f1972"
+      },
+      "phase": "data-flow/1",
+      "physicalBuild": "sha256:758ee328094e9b3bd2c67c683e2e377f13719c764b01e4b82773be0271d81d45",
+      "plan": "sha256:14adf423456df72714da97291823044d64643988f645cc37328f997351a5234b",
+      "profile": "sha256:645205a831ac9489eee59e2f4998d2e09de287e394ff181c2c295437d3417e99",
+      "runtimeLink": "sha256:fae6ba4f397847d2d1b6be7cdf80d9764db88cad6b64cf37420a6ee764281b8e",
+      "specializationKey": "sha256:71241da94762b51f7badfc0218694538dcd688cc54585a1a061d45a169bddc22"
+    },
+    "libraryModules": {
+      "checkedDefinitions": {
+        "function:owned.build": {
+          "bodyHash": "sha256:2ed32f0489c8eabee0dca70974ea34f9a5c1e1e19f5b069f29029110d7499d68",
+          "definitionID": "sha256:9ccff62757d9576c3c43e204f10d175cbc887238da9c64526b5bad276df81d19",
+          "owner": "inventory"
+        },
+        "function:owned.consume": {
+          "bodyHash": "sha256:372dd1520a9d4af8925d055782333c46a599304e005a02b3447c7d3b926131d3",
+          "definitionID": "sha256:198fd87ba54a7c0e24524c7ff4627568ec9b43e2e69dad1823652e5927434a8d",
+          "owner": "inventory"
+        },
+        "function:owned.roundtrip": {
+          "bodyHash": "sha256:0d3ef122560610049d983e53f5bedd9e9be388251ad7ef4aab8278b8b1fbefd2",
+          "definitionID": "sha256:c37a8aaf20a17cb4fbbe9653d29d6fade4bab62a1ec9f75f838e08b1bbd243ff",
+          "owner": "inventory"
+        },
+        "function:search.advance": {
+          "bodyHash": "sha256:8767ae8761769a64529c607cbb34b397b97f4a3ccb5d26bb8c8a63dd28885d2d",
+          "definitionID": "sha256:bc7ef589d444125c528c09fee08f5148d69f83f0bf7a8e74e6011796de775780",
+          "owner": "inventory"
+        },
+        "function:search.find": {
+          "bodyHash": "sha256:58f92bc2147517ff8b99b1ebbac52f60c2fc55a5cdeb800ff340c7a2ce5f1cce",
+          "definitionID": "sha256:63c3f934ee65e31da10ead8a5b407616804c87030a9f78de0065c480cdba2cdb",
+          "owner": "inventory"
+        },
+        "function:search.protocol": {
+          "bodyHash": "sha256:a584c6a4b93c95045acf972e0a519c30e622b3ad42963488e20067fa47c6f638",
+          "definitionID": "sha256:d40783ff7e5eb82ab3cc1ea6326a9ac012e7dad2fb481412abf606d9058a6db9",
+          "owner": "inventory"
+        },
+        "type:owned.Built": {
+          "bodyHash": "sha256:e989724862bc5307b1d99f4ff8e9b8f1f7dd9184f6a01398c852e3ed4d7f70c7",
+          "definitionID": "sha256:8abd8e89b319996a63e2b1084643addd405010fbf7b7f991fecc32ac92d95589",
+          "owner": "inventory"
+        },
+        "type:owned.Item": {
+          "bodyHash": "sha256:2ba8a5e28b3cef6043464cc44b297e99738df7c2c72a7148d2da2517711c2ab7",
+          "definitionID": "sha256:a0e1e6a02aad095040849b64c3c5c75999af17adaea2e11cea4cb983a0390152",
+          "owner": "inventory"
+        },
+        "type:owned.Pending": {
+          "bodyHash": "sha256:185105e68bc3d1c70e77605c873be7d49a751d3fb48bcc7cb4e4f5f80d6f1d37",
+          "definitionID": "sha256:e3485d2578c5f88a28e7600ba2a563ea09da34434adce10dba1f002cacd606a4",
+          "owner": "inventory"
+        },
+        "type:owned.Stored": {
+          "bodyHash": "sha256:a93a21dca7c17b6a923bb7151d8d4947a95633109807043e504499de9342adce",
+          "definitionID": "sha256:ff636886caaace42cbdea66dcee31b19e1556882d635a0743d33d7f1fafce6ac",
+          "owner": "inventory"
+        },
+        "type:search.Hit": {
+          "bodyHash": "sha256:c2a0823973d984dfe3a2331502bf7879d6ca48081d806944b4fb1e05ee035258",
+          "definitionID": "sha256:06db5e6572d33da690c0b1d72cf54290805dddf015d6296a2b7a521d68f19f24",
+          "owner": "inventory"
+        },
+        "type:search.Lookup": {
+          "bodyHash": "sha256:2a169785260e443a603a495fa299af9589b55e85c48a54b5e6b72a79f5b44d16",
+          "definitionID": "sha256:6d68a3c27e1bf13adf88d63726bc12ee463abb6528bfdcd9c2ce768f8f42880a",
+          "owner": "inventory"
+        }
+      },
+      "clientSourceHash": "sha256:fb4aec467c58068c3e38687d11dc17bba3f7dd31aeb87374f7308f9c9d3e14c4",
+      "format": "AURA.Core1.LibraryResolution/1",
+      "genericBodies": {
+        "coreTraits": {},
+        "inventory": {
+          "search.find": {
+            "bodyHash": "sha256:c3b4f3b9040786bc85f027573624753fec382f26726e4499ac2db916eb8f9947",
+            "dependencies": [
+              "owned.roundtrip",
+              "search.Hit",
+              "search.Lookup",
+              "search.advance",
+              "traits.Copy"
+            ],
+            "id": "sha256:63c3f934ee65e31da10ead8a5b407616804c87030a9f78de0065c480cdba2cdb",
+            "signatureHash": "sha256:02e63c1832bd02dbebd3956b588d760128a60b4ac46a13ecdb1ac8240fe73e3f",
+            "version": 1
+          }
+        }
+      },
+      "lockDigest": "sha256:337ff10e0f353cec4c1beb6f204b10c96731ab0d4dd3419a218ed658c1deffff",
+      "moduleOwners": {
+        "owned": "inventory",
+        "search": "inventory",
+        "traits": "coreTraits"
+      },
+      "packages": {
+        "coreTraits": {
+          "abiID": "sha256:af4b1c05e51ed9dfbb81aec3d7d3d9d8a5e1f512183389177aa139010ce491b2",
+          "contentHash": "sha256:0c5486a14ec6d46982cf7c01be2c382634429a1eb6b6cb57a7b56beafb97d203",
+          "genericID": "sha256:e28f51bddf0d3c785b56abb54af4536598864c44f36148eac277491117da8a81",
+          "id": "coreTraits",
+          "producerID": "sha256:c775e1b672ef8b7823e7124d556a29c7853006aa512582f7e2f6d669af47b072",
+          "profileID": "sha256:c3de8e83b9f1e14555950cbe4a35a25790de38da0a31b315623b55d296a57000",
+          "publicID": "sha256:a009a56e94f8361bf209bbcf472faaaeda24d17d4fc9d5dea6b41975478a982a",
+          "version": "1.0.0"
+        },
+        "inventory": {
+          "abiID": "sha256:af4b1c05e51ed9dfbb81aec3d7d3d9d8a5e1f512183389177aa139010ce491b2",
+          "contentHash": "sha256:4e8d712f0d5908c39a4f4fe1509a3d9c698ef75c0a205ef4d9d4bd978f1addd1",
+          "genericID": "sha256:f87c8e31b96d0aa0cad16fb23832389a7467e8c5550422c512b3531dd3b137f7",
+          "id": "inventory",
+          "producerID": "sha256:c775e1b672ef8b7823e7124d556a29c7853006aa512582f7e2f6d669af47b072",
+          "profileID": "sha256:b3ee28f1cdcd25c71117a2033225d445ddd5692269ea8b014d3960ced7ad05b8",
+          "publicID": "sha256:f1c897f32afb44e9f69c187a251dc530450811687ef9a1cfcdcea43f1631edf1",
+          "version": "1.1.0"
+        }
+      },
+      "roots": [
+        "inventory"
+      ]
+    },
+    "resolvedSourceHash": "sha256:7e43c18fa55e6f503d54f7fcf6d8a881463fb2d3d4027ee900c65beb39bba894",
+    "sourceHash": "sha256:fb4aec467c58068c3e38687d11dc17bba3f7dd31aeb87374f7308f9c9d3e14c4"
+  },
+  "format": "AURA.Core1.LibraryAcceptance/1",
+  "lockV1": {
+    "format": "AURA.Core1.LibraryLock/1",
+    "packages": {
+      "coreTraits": {
+        "abiID": "sha256:af4b1c05e51ed9dfbb81aec3d7d3d9d8a5e1f512183389177aa139010ce491b2",
+        "contentHash": "sha256:0c5486a14ec6d46982cf7c01be2c382634429a1eb6b6cb57a7b56beafb97d203",
+        "genericID": "sha256:e28f51bddf0d3c785b56abb54af4536598864c44f36148eac277491117da8a81",
+        "id": "coreTraits",
+        "producerID": "sha256:c775e1b672ef8b7823e7124d556a29c7853006aa512582f7e2f6d669af47b072",
+        "profileID": "sha256:c3de8e83b9f1e14555950cbe4a35a25790de38da0a31b315623b55d296a57000",
+        "publicID": "sha256:a009a56e94f8361bf209bbcf472faaaeda24d17d4fc9d5dea6b41975478a982a",
+        "version": "1.0.0"
+      },
+      "inventory": {
+        "abiID": "sha256:af4b1c05e51ed9dfbb81aec3d7d3d9d8a5e1f512183389177aa139010ce491b2",
+        "contentHash": "sha256:a19d78e50579ac0c918300c5b48fef3ee95d710bb651d9aa1529e1250a59d56a",
+        "genericID": "sha256:ac9b308798358598473a29de6dd6f1456ddc1314c59fd0edf91ce7ba33e8f4ea",
+        "id": "inventory",
+        "producerID": "sha256:c775e1b672ef8b7823e7124d556a29c7853006aa512582f7e2f6d669af47b072",
+        "profileID": "sha256:b3ee28f1cdcd25c71117a2033225d445ddd5692269ea8b014d3960ced7ad05b8",
+        "publicID": "sha256:f1c897f32afb44e9f69c187a251dc530450811687ef9a1cfcdcea43f1631edf1",
+        "version": "1.0.0"
+      }
+    },
+    "roots": [
+      "inventory"
+    ]
+  },
+  "lockV2": {
+    "format": "AURA.Core1.LibraryLock/1",
+    "packages": {
+      "coreTraits": {
+        "abiID": "sha256:af4b1c05e51ed9dfbb81aec3d7d3d9d8a5e1f512183389177aa139010ce491b2",
+        "contentHash": "sha256:0c5486a14ec6d46982cf7c01be2c382634429a1eb6b6cb57a7b56beafb97d203",
+        "genericID": "sha256:e28f51bddf0d3c785b56abb54af4536598864c44f36148eac277491117da8a81",
+        "id": "coreTraits",
+        "producerID": "sha256:c775e1b672ef8b7823e7124d556a29c7853006aa512582f7e2f6d669af47b072",
+        "profileID": "sha256:c3de8e83b9f1e14555950cbe4a35a25790de38da0a31b315623b55d296a57000",
+        "publicID": "sha256:a009a56e94f8361bf209bbcf472faaaeda24d17d4fc9d5dea6b41975478a982a",
+        "version": "1.0.0"
+      },
+      "inventory": {
+        "abiID": "sha256:af4b1c05e51ed9dfbb81aec3d7d3d9d8a5e1f512183389177aa139010ce491b2",
+        "contentHash": "sha256:4e8d712f0d5908c39a4f4fe1509a3d9c698ef75c0a205ef4d9d4bd978f1addd1",
+        "genericID": "sha256:f87c8e31b96d0aa0cad16fb23832389a7467e8c5550422c512b3531dd3b137f7",
+        "id": "inventory",
+        "producerID": "sha256:c775e1b672ef8b7823e7124d556a29c7853006aa512582f7e2f6d669af47b072",
+        "profileID": "sha256:b3ee28f1cdcd25c71117a2033225d445ddd5692269ea8b014d3960ced7ad05b8",
+        "publicID": "sha256:f1c897f32afb44e9f69c187a251dc530450811687ef9a1cfcdcea43f1631edf1",
+        "version": "1.1.0"
+      }
+    },
+    "roots": [
+      "inventory"
+    ]
+  },
+  "observations": {
+    "clean": {
+      "exit": 0,
+      "input": [
+        9,
+        0,
+        0,
+        7
+      ],
+      "stderr": "",
+      "stdout": "010000000200000000000000",
+      "target": 0
+    },
+    "directV1": {
+      "elf": "sha256:bbb1e375469ba15b30e454aab19be88a5036b539ae1522e53e2920986b38c6dc",
+      "exit": 9,
+      "source": "sha256:360a98e5fe9edc88ed6128efe183d1ed9408ff89e05a461c095512ca91f2cb93"
+    },
+    "directV2": {
+      "elf": "sha256:bbb1e375469ba15b30e454aab19be88a5036b539ae1522e53e2920986b38c6dc",
+      "exit": 9,
+      "source": "sha256:360a98e5fe9edc88ed6128efe183d1ed9408ff89e05a461c095512ca91f2cb93"
+    },
+    "pinnedAfterInstall": {
+      "exit": 0,
+      "input": [
+        9,
+        0,
+        0,
+        7
+      ],
+      "stderr": "",
+      "stdout": "010000000100000000000000",
+      "target": 0
+    },
+    "v1": [
+      {
+        "exit": 0,
+        "input": [
+          5,
+          0,
+          7
+        ],
+        "stderr": "",
+        "stdout": "010000000100000000000000",
+        "target": 0
+      },
+      {
+        "exit": 0,
+        "input": [
+          9,
+          0,
+          0,
+          7
+        ],
+        "stderr": "",
+        "stdout": "010000000100000000000000",
+        "target": 0
+      }
+    ],
+    "v2": [
+      {
+        "exit": 0,
+        "input": [
+          5,
+          0,
+          7
+        ],
+        "stderr": "",
+        "stdout": "010000000100000000000000",
+        "target": 0
+      },
+      {
+        "exit": 0,
+        "input": [
+          9,
+          0,
+          0,
+          7
+        ],
+        "stderr": "",
+        "stdout": "010000000200000000000000",
+        "target": 0
+      }
+    ]
+  },
+  "rejected": {
+    "abi": {
+      "diagnostics": [
+        {
+          "code": "PackageProfileMismatch",
+          "detail": {
+            "package": "inventory",
+            "reason": "IncompatibleABI"
+          },
+          "stage": "packages"
+        }
+      ],
+      "lastAccepted": "profile",
+      "published": false,
+      "stage": "packages",
+      "status": "Rejected"
+    },
+    "implicitUpdate": {
+      "diagnostics": [
+        {
+          "code": "PackageUpdateRequired",
+          "detail": "client.lock",
+          "stage": "packages"
+        }
+      ],
+      "lastAccepted": "profile",
+      "published": false,
+      "stage": "packages",
+      "status": "Rejected"
+    },
+    "incompleteUnit": {
+      "diagnostics": [
+        {
+          "code": "InvalidPackage",
+          "detail": "module unit must supply typed declarations and functions",
+          "stage": "packages"
+        }
+      ],
+      "lastAccepted": "profile",
+      "published": false,
+      "stage": "packages",
+      "status": "Rejected"
+    },
+    "privateCall": {
+      "diagnostics": [
+        {
+          "code": "InvisibleDefinition",
+          "detail": {
+            "definition": "search.advance",
+            "module": "app"
+          },
+          "stage": "flow"
+        }
+      ],
+      "lastAccepted": "frontend",
+      "published": false,
+      "stage": "flow",
+      "status": "Rejected"
+    },
+    "publicSignature": {
+      "diagnostics": [
+        {
+          "code": "PackagePublicIncompatible",
+          "detail": "inventory",
+          "stage": "packages"
+        }
+      ],
+      "lastAccepted": "profile",
+      "published": false,
+      "stage": "packages",
+      "status": "Rejected"
+    },
+    "requiredBody": {
+      "diagnostics": [
+        {
+          "code": "MissingPackageBody",
+          "detail": "search.find",
+          "stage": "packages"
+        }
+      ],
+      "lastAccepted": "profile",
+      "published": false,
+      "stage": "packages",
+      "status": "Rejected"
+    },
+    "tamper": {
+      "diagnostics": [
+        {
+          "code": "PackageContentMismatch",
+          "detail": "inventory",
+          "stage": "packages"
+        }
+      ],
+      "lastAccepted": "profile",
+      "published": false,
+      "stage": "packages",
+      "status": "Rejected"
+    },
+    "transitive": {
+      "diagnostics": [
+        {
+          "code": "PackageLockClosure",
+          "detail": "transitive pins differ",
+          "stage": "packages"
+        }
+      ],
+      "lastAccepted": "profile",
+      "published": false,
+      "stage": "packages",
+      "status": "Rejected"
+    }
+  },
+  "status": "Accepted",
+  "v1": {
+    "package": {
+      "abiID": "sha256:af4b1c05e51ed9dfbb81aec3d7d3d9d8a5e1f512183389177aa139010ce491b2",
+      "contentHash": "sha256:a19d78e50579ac0c918300c5b48fef3ee95d710bb651d9aa1529e1250a59d56a",
+      "genericID": "sha256:ac9b308798358598473a29de6dd6f1456ddc1314c59fd0edf91ce7ba33e8f4ea",
+      "id": "inventory",
+      "producerID": "sha256:c775e1b672ef8b7823e7124d556a29c7853006aa512582f7e2f6d669af47b072",
+      "profileID": "sha256:b3ee28f1cdcd25c71117a2033225d445ddd5692269ea8b014d3960ced7ad05b8",
+      "publicID": "sha256:f1c897f32afb44e9f69c187a251dc530450811687ef9a1cfcdcea43f1631edf1",
+      "version": "1.0.0"
+    },
+    "published": true,
+    "status": "Accepted",
+    "validation": {
+      "artifactHash": "sha256:e2a98b10aa1da2c1b4e66d782262cce64a0c569a8c7a996ed8576bf290d92bd5",
+      "buildID": "sha256:7157ce2d6f6cc142c0396e67fd954ee1ebd56a700080bfffcfd94fea83bcc842",
+      "checkedDefinitions": {
+        "function:owned.build": {
+          "bodyHash": "sha256:2ed32f0489c8eabee0dca70974ea34f9a5c1e1e19f5b069f29029110d7499d68",
+          "definitionID": "sha256:9ccff62757d9576c3c43e204f10d175cbc887238da9c64526b5bad276df81d19",
+          "owner": "inventory"
+        },
+        "function:owned.consume": {
+          "bodyHash": "sha256:372dd1520a9d4af8925d055782333c46a599304e005a02b3447c7d3b926131d3",
+          "definitionID": "sha256:198fd87ba54a7c0e24524c7ff4627568ec9b43e2e69dad1823652e5927434a8d",
+          "owner": "inventory"
+        },
+        "function:owned.roundtrip": {
+          "bodyHash": "sha256:0d3ef122560610049d983e53f5bedd9e9be388251ad7ef4aab8278b8b1fbefd2",
+          "definitionID": "sha256:c37a8aaf20a17cb4fbbe9653d29d6fade4bab62a1ec9f75f838e08b1bbd243ff",
+          "owner": "inventory"
+        },
+        "function:search.advance": {
+          "bodyHash": "sha256:95bb783165283758d7fc7e9f965b6690b76358ff34b32c69ba84b8f1a19b2e0a",
+          "definitionID": "sha256:bc7ef589d444125c528c09fee08f5148d69f83f0bf7a8e74e6011796de775780",
+          "owner": "inventory"
+        },
+        "function:search.find": {
+          "bodyHash": "sha256:a7cb7e22e73d5e29bb42ab8ab6e74ed15ac248ec58858a9aff551d4315d8b35f",
+          "definitionID": "sha256:63c3f934ee65e31da10ead8a5b407616804c87030a9f78de0065c480cdba2cdb",
+          "owner": "inventory"
+        },
+        "function:search.protocol": {
+          "bodyHash": "sha256:a584c6a4b93c95045acf972e0a519c30e622b3ad42963488e20067fa47c6f638",
+          "definitionID": "sha256:d40783ff7e5eb82ab3cc1ea6326a9ac012e7dad2fb481412abf606d9058a6db9",
+          "owner": "inventory"
+        },
+        "type:owned.Built": {
+          "bodyHash": "sha256:e989724862bc5307b1d99f4ff8e9b8f1f7dd9184f6a01398c852e3ed4d7f70c7",
+          "definitionID": "sha256:8abd8e89b319996a63e2b1084643addd405010fbf7b7f991fecc32ac92d95589",
+          "owner": "inventory"
+        },
+        "type:owned.Item": {
+          "bodyHash": "sha256:2ba8a5e28b3cef6043464cc44b297e99738df7c2c72a7148d2da2517711c2ab7",
+          "definitionID": "sha256:a0e1e6a02aad095040849b64c3c5c75999af17adaea2e11cea4cb983a0390152",
+          "owner": "inventory"
+        },
+        "type:owned.Pending": {
+          "bodyHash": "sha256:185105e68bc3d1c70e77605c873be7d49a751d3fb48bcc7cb4e4f5f80d6f1d37",
+          "definitionID": "sha256:e3485d2578c5f88a28e7600ba2a563ea09da34434adce10dba1f002cacd606a4",
+          "owner": "inventory"
+        },
+        "type:owned.Stored": {
+          "bodyHash": "sha256:a93a21dca7c17b6a923bb7151d8d4947a95633109807043e504499de9342adce",
+          "definitionID": "sha256:ff636886caaace42cbdea66dcee31b19e1556882d635a0743d33d7f1fafce6ac",
+          "owner": "inventory"
+        },
+        "type:search.Hit": {
+          "bodyHash": "sha256:c2a0823973d984dfe3a2331502bf7879d6ca48081d806944b4fb1e05ee035258",
+          "definitionID": "sha256:06db5e6572d33da690c0b1d72cf54290805dddf015d6296a2b7a521d68f19f24",
+          "owner": "inventory"
+        },
+        "type:search.Lookup": {
+          "bodyHash": "sha256:2a169785260e443a603a495fa299af9589b55e85c48a54b5e6b72a79f5b44d16",
+          "definitionID": "sha256:6d68a3c27e1bf13adf88d63726bc12ee463abb6528bfdcd9c2ce768f8f42880a",
+          "owner": "inventory"
+        }
+      },
+      "libraryHash": "sha256:0baa74968faf3474c517dfa7b215fda7c867b2e3c49ebd15b97e9f1c582a3a55",
+      "planHash": "sha256:2b98964481ccb4e1d7ea51854d043acba0ba5ac4b10756767c6f368b92c75ab0"
+    }
+  },
+  "v2": {
+    "package": {
+      "abiID": "sha256:af4b1c05e51ed9dfbb81aec3d7d3d9d8a5e1f512183389177aa139010ce491b2",
+      "contentHash": "sha256:4e8d712f0d5908c39a4f4fe1509a3d9c698ef75c0a205ef4d9d4bd978f1addd1",
+      "genericID": "sha256:f87c8e31b96d0aa0cad16fb23832389a7467e8c5550422c512b3531dd3b137f7",
+      "id": "inventory",
+      "producerID": "sha256:c775e1b672ef8b7823e7124d556a29c7853006aa512582f7e2f6d669af47b072",
+      "profileID": "sha256:b3ee28f1cdcd25c71117a2033225d445ddd5692269ea8b014d3960ced7ad05b8",
+      "publicID": "sha256:f1c897f32afb44e9f69c187a251dc530450811687ef9a1cfcdcea43f1631edf1",
+      "version": "1.1.0"
+    },
+    "published": true,
+    "status": "Accepted",
+    "validation": {
+      "artifactHash": "sha256:f70db3e28bf4419ac223551301b5095c6908670a8e23dc197058362e5070935a",
+      "buildID": "sha256:b02595b3314a7a5a198c572937e023e8a21d22f24e37bf4cccea516489a45eec",
+      "checkedDefinitions": {
+        "function:owned.build": {
+          "bodyHash": "sha256:2ed32f0489c8eabee0dca70974ea34f9a5c1e1e19f5b069f29029110d7499d68",
+          "definitionID": "sha256:9ccff62757d9576c3c43e204f10d175cbc887238da9c64526b5bad276df81d19",
+          "owner": "inventory"
+        },
+        "function:owned.consume": {
+          "bodyHash": "sha256:372dd1520a9d4af8925d055782333c46a599304e005a02b3447c7d3b926131d3",
+          "definitionID": "sha256:198fd87ba54a7c0e24524c7ff4627568ec9b43e2e69dad1823652e5927434a8d",
+          "owner": "inventory"
+        },
+        "function:owned.roundtrip": {
+          "bodyHash": "sha256:0d3ef122560610049d983e53f5bedd9e9be388251ad7ef4aab8278b8b1fbefd2",
+          "definitionID": "sha256:c37a8aaf20a17cb4fbbe9653d29d6fade4bab62a1ec9f75f838e08b1bbd243ff",
+          "owner": "inventory"
+        },
+        "function:search.advance": {
+          "bodyHash": "sha256:8767ae8761769a64529c607cbb34b397b97f4a3ccb5d26bb8c8a63dd28885d2d",
+          "definitionID": "sha256:bc7ef589d444125c528c09fee08f5148d69f83f0bf7a8e74e6011796de775780",
+          "owner": "inventory"
+        },
+        "function:search.find": {
+          "bodyHash": "sha256:58f92bc2147517ff8b99b1ebbac52f60c2fc55a5cdeb800ff340c7a2ce5f1cce",
+          "definitionID": "sha256:63c3f934ee65e31da10ead8a5b407616804c87030a9f78de0065c480cdba2cdb",
+          "owner": "inventory"
+        },
+        "function:search.protocol": {
+          "bodyHash": "sha256:a584c6a4b93c95045acf972e0a519c30e622b3ad42963488e20067fa47c6f638",
+          "definitionID": "sha256:d40783ff7e5eb82ab3cc1ea6326a9ac012e7dad2fb481412abf606d9058a6db9",
+          "owner": "inventory"
+        },
+        "type:owned.Built": {
+          "bodyHash": "sha256:e989724862bc5307b1d99f4ff8e9b8f1f7dd9184f6a01398c852e3ed4d7f70c7",
+          "definitionID": "sha256:8abd8e89b319996a63e2b1084643addd405010fbf7b7f991fecc32ac92d95589",
+          "owner": "inventory"
+        },
+        "type:owned.Item": {
+          "bodyHash": "sha256:2ba8a5e28b3cef6043464cc44b297e99738df7c2c72a7148d2da2517711c2ab7",
+          "definitionID": "sha256:a0e1e6a02aad095040849b64c3c5c75999af17adaea2e11cea4cb983a0390152",
+          "owner": "inventory"
+        },
+        "type:owned.Pending": {
+          "bodyHash": "sha256:185105e68bc3d1c70e77605c873be7d49a751d3fb48bcc7cb4e4f5f80d6f1d37",
+          "definitionID": "sha256:e3485d2578c5f88a28e7600ba2a563ea09da34434adce10dba1f002cacd606a4",
+          "owner": "inventory"
+        },
+        "type:owned.Stored": {
+          "bodyHash": "sha256:a93a21dca7c17b6a923bb7151d8d4947a95633109807043e504499de9342adce",
+          "definitionID": "sha256:ff636886caaace42cbdea66dcee31b19e1556882d635a0743d33d7f1fafce6ac",
+          "owner": "inventory"
+        },
+        "type:search.Hit": {
+          "bodyHash": "sha256:c2a0823973d984dfe3a2331502bf7879d6ca48081d806944b4fb1e05ee035258",
+          "definitionID": "sha256:06db5e6572d33da690c0b1d72cf54290805dddf015d6296a2b7a521d68f19f24",
+          "owner": "inventory"
+        },
+        "type:search.Lookup": {
+          "bodyHash": "sha256:2a169785260e443a603a495fa299af9589b55e85c48a54b5e6b72a79f5b44d16",
+          "definitionID": "sha256:6d68a3c27e1bf13adf88d63726bc12ee463abb6528bfdcd9c2ce768f8f42880a",
+          "owner": "inventory"
+        }
+      },
+      "libraryHash": "sha256:dd0f7cae88817eaacc2f291752da848f79f073fdf1ffd418b49e26bf65e48ad8",
+      "planHash": "sha256:bda4d39ef99645acc2ec431b45745ae4e41673e168b33e671816d4dd007d0a0c"
+    }
+  }
+}

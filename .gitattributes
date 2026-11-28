@@ -16,6 +16,12 @@ examples/*.cj1 -text !eol
 examples/allocation/*.cj1 -text !eol
 examples/concurrency/*.cj1 -text !eol
 examples/system/*.cj1 -text !eol
+examples/flow/** text=auto eol=lf
+examples/flow/**/*.cj1 -text !eol
+examples/flow/*.cj1 -text !eol
+examples/ownership/*.cj1 -text !eol
+examples/libraries/** text=auto eol=lf
+fixtures/core1/r9/** text=auto eol=lf
 fixtures/core1/r7/** text=auto eol=lf
 fixtures/core1/r7/*.cj1 -text !eol
 fixtures/core1/r6/*.cj1 -text !eol

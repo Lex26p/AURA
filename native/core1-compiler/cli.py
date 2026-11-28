@@ -9,12 +9,12 @@ import tempfile
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-DEFAULT = ROOT/"build/core1/r7/compiler/core1c"
+DEFAULT = ROOT/"build/core1/r9/compiler/core1c"
 R2_BUILD = "sha256:358469243a43d2abf8dcbaee817ac8362ad3b9cf30c28fd9519c9bb1abaea65d"
 R3_BUILD = "sha256:649201e9d82d5fc47da45e2a39e2b96a52689ed3de8a5a4ebf80d707d7a6dc4e"
 R4_BUILD = "sha256:b84a5b9ab788724d2a827060115292d7f4cc8931de15c52d11061bab5108c48a"
 sys.path.insert(0,str(ROOT/"tools"))
-from core1_profile import MAX_DOCUMENT_BYTES, ProfileError, generics_budget, read_project, uses_allocation, uses_generics, uses_slices, uses_tasks, uses_system
+from core1_profile import MAX_DOCUMENT_BYTES, ProfileError, generics_budget, read_project, uses_allocation, uses_generics, uses_slices, uses_tasks, uses_system, uses_flow
 from frontend import Diagnostic, admit
 from publication import canonical, destination, digest, file_hash, publish
 import wire
@@ -43,15 +43,17 @@ def pinned_compiler(path, model):
             correct_inputs = manifest["buildID"] == bootstrap.R5_BUILD
         elif version == "R6/1":
             correct_inputs = manifest["buildID"] == bootstrap.R6_BUILD
+        elif version == "R7/1":
+            correct_inputs = manifest["buildID"] == bootstrap.R7_BUILD
         else:
-            expected_producer = {"compilerVersion":"R6/1","buildID":bootstrap.R6_BUILD,
-                                 "artifactHash":bootstrap.R6_IMAGE,"hostArchive":bootstrap.R6_HOST_SHA,
-                                 "releasePackage":bootstrap.R6_PACKAGE_SHA}
-            correct_inputs = (version == "R7/1" and manifest["producer"]==expected_producer and
+            expected_producer = {"compilerVersion":"R7/1","buildID":bootstrap.R7_BUILD,
+                                 "artifactHash":bootstrap.R7_IMAGE,"hostArchive":bootstrap.R7_HOST_SHA,
+                                 "releasePackage":bootstrap.R7_PACKAGE_SHA}
+            correct_inputs = (version == "R9/1" and manifest["producer"]==expected_producer and
                               manifest["capabilities"]==json.loads((ROOT/"manifests/core1-profile.json").read_bytes())["capabilities"] and
                               manifest["inputs"] == {p.name:file_hash(p) for p in bootstrap.sources()})
         ok = (manifest["format"]=="AURA.Core1.CompilerBuild/1"
-              and correct_inputs and manifest["implementationProfile"]==("Core0 RC1 + Core1/1" if version in ("R6/1","R7/1") else "Core0 RC1")
+              and correct_inputs and manifest["implementationProfile"]==("Core0 RC1 + Core1/1" if version in ("R6/1","R7/1","R9/1") else "Core0 RC1")
               and manifest["targetLanguageProfile"]=="Core1/1"
               and manifest["artifactHash"]==file_hash(image)
               and manifest["buildID"]==digest(b"aura:core1-compiler:build:1\0"+canonical(without_id))
@@ -77,9 +79,9 @@ def build_compiler(path):
         for unit,_,_ in bootstrap.UNITS:
             receipts[unit+".manifest.json"] = work/unit/"compiler-unit.manifest.json"
             receipts[unit+".validation.json"] = work/unit/"core0-driver.json"
-        for unit in ("tasks","system"):
+        for unit in ("tasks","system","flow"):
             receipts[unit+".manifest.json"] = work/unit/"policy.manifest.json"
-            receipts[unit+".validation.json"] = work/unit/"r6-driver.json"
+            receipts[unit+".validation.json"] = work/unit/"r7-driver.json"
             receipts[unit+".backend.json"] = work/unit/"object-image.manifest.json"
             receipts[unit+".sir"] = work/unit/"policy.build/module.sir"
         return publish(target,image,manifest,receipts)
@@ -100,10 +102,44 @@ def run_backend(source,image,report,store=None):
     return result
 
 
-def build_program(model,output,compiler,work,provider_path=None,script_path=None):
+def checked_backend(work,producer,sir_file,lowered):
+    from native.driver.toolchain import build_id, validation_id
+    program, report = work/"program",work/"stage2.json"
+    checked = run_backend(lowered,program,report)
+    w5_path = work/"program.manifest.json"
+    w5 = json.loads(w5_path.read_bytes())
+    expected = producer["bootstrap"]
+    if (checked["compiler"]!=expected or w5["components"]["stage2"]!=expected
+            or checked["adapterAudit"]["pythonProducerCalls"]!=0 or checked["adapterAudit"]["nativeLibraryLoads"]!=0
+            or any(s!="Accepted" for s in checked["stages"].values())
+            or file_hash(program)!=w5["artifactHash"] or checked["artifactHash"]!=w5["artifactHash"]
+            or build_id(w5)!=w5["buildID"] or validation_id(w5)!=w5["validationID"]
+            or checked["buildID"]!=w5["buildID"] or checked["validationID"]!=w5["validationID"]):
+        raise Diagnostic("BackendIdentity","inconsistent backend receipt","elf","backend")
+    ir = work/"program.build"
+    artifacts = {"module.sir":sir_file,"carrier.cj1":lowered,"backend.manifest.json":w5_path}
+    for name in ("module.sir","module.oir","module.mir","module.s","elf-validation.json"):
+        if file_hash(ir/name)!=w5["intermediates"][name]:
+            raise Diagnostic("BackendIdentity",name,"elf","backend")
+        artifacts["backend.sir" if name=="module.sir" else name] = ir/name
+    if json.loads((ir/"sources.json").read_bytes()) != [json.loads(lowered.read_bytes())]:
+        raise Diagnostic("BackendIdentity","carrier source capture","elf","backend")
+    return program,ir,w5,expected,checked,artifacts
+
+
+def build_program(model,output,compiler,work,provider_path=None,script_path=None,library_receipt=None):
     import bootstrap
     import carrier
-    from native.driver.toolchain import build_id, validation_id
+    if uses_flow(model):
+        import flow_build
+        if provider_path or script_path or model["project"].get("system"):
+            raise Diagnostic("IncompatibleLinkInputs","R9 flow uses its declared platform adapter","profile",None)
+        if compiler is None and not os.path.lexists(DEFAULT):
+            build_compiler(DEFAULT)
+        image,producer = pinned_compiler(Path(compiler or DEFAULT), model)
+        return flow_build.build(model,output,work,image,producer,checked_backend,library_receipt)
+    if library_receipt is not None:
+        raise Diagnostic("MissingCapability","package resolution requires data-flow/1","profile",None)
     extended = uses_generics(model)
     memory = uses_slices(model)
     allocation = uses_allocation(model)
@@ -180,26 +216,7 @@ def build_program(model,output,compiler,work,provider_path=None,script_path=None
     sir_file,lowered = work/"core1.sir",work/"carrier.cj1"
     sir_file.write_bytes(canonical(sir))
     lowered.write_bytes(carrier_source)
-    program, report = work/"program",work/"stage2.json"
-    checked = run_backend(lowered,program,report)
-    w5_path = work/"program.manifest.json"
-    w5 = json.loads(w5_path.read_bytes())
-    expected = producer["bootstrap"]
-    if (checked["compiler"]!=expected or w5["components"]["stage2"]!=expected
-            or checked["adapterAudit"]["pythonProducerCalls"]!=0 or checked["adapterAudit"]["nativeLibraryLoads"]!=0
-            or any(s!="Accepted" for s in checked["stages"].values())
-            or file_hash(program)!=w5["artifactHash"] or checked["artifactHash"]!=w5["artifactHash"]
-            or build_id(w5)!=w5["buildID"] or validation_id(w5)!=w5["validationID"]
-            or checked["buildID"]!=w5["buildID"] or checked["validationID"]!=w5["validationID"]):
-        raise Diagnostic("BackendIdentity","inconsistent backend receipt","elf","backend")
-    ir = work/"program.build"
-    artifacts = {"module.sir":sir_file,"carrier.cj1":lowered,"backend.manifest.json":w5_path}
-    for name in ("module.sir","module.oir","module.mir","module.s","elf-validation.json"):
-        if file_hash(ir/name)!=w5["intermediates"][name]:
-            raise Diagnostic("BackendIdentity",name,"elf","backend")
-        artifacts["backend.sir" if name=="module.sir" else name] = ir/name
-    if json.loads((ir/"sources.json").read_bytes()) != [json.loads(lowered.read_bytes())]:
-        raise Diagnostic("BackendIdentity","carrier source capture","elf","backend")
+    program,ir,w5,expected,checked,artifacts = checked_backend(work,producer,sir_file,lowered)
     if allocation or system:
         if system:
             program,runtime_link = system_link.link(work,ir,w5,model,plan,
@@ -277,14 +294,18 @@ def build_program(model,output,compiler,work,provider_path=None,script_path=None
 
 
 def main():
+    import module_package
     parser = argparse.ArgumentParser(prog="aura")
     sub = parser.add_subparsers(dest="command",required=True)
+    module_package.add_commands(sub,DEFAULT)
     compiler = sub.add_parser("build-compiler")
     compiler.add_argument("--output",type=Path,default=DEFAULT)
     build = sub.add_parser("build")
     build.add_argument("source",type=Path)
     build.add_argument("--output",type=Path,required=True)
     build.add_argument("--compiler",type=Path)
+    build.add_argument("--lock",type=Path,help="exact dependency lock for library-modules/1")
+    build.add_argument("--package-store",type=Path,help="local directory of pinned library artifacts")
     build.add_argument("--ffi-provider",type=Path,help="owner-supplied SysV object provider declaration")
     build.add_argument("--linker-script",type=Path,help="owner-supplied GNU ld layout script")
     inspect = sub.add_parser("inspect")
@@ -292,10 +313,17 @@ def main():
     args = parser.parse_args()
     if args.command=="build-compiler":
         return build_compiler(args.output)
+    if args.command=="package":
+        if args.package_command=="build" and args.compiler==DEFAULT and not os.path.lexists(DEFAULT):
+            build_compiler(DEFAULT)
+        return module_package.dispatch(args,build_program,pinned_compiler)
     if args.command=="inspect":
         model,profile = read_project(args.source)
         if profile=="Core1":
-            if uses_system(model):
+            if uses_flow(model):
+                import flow_semantic
+                flow_semantic.inspect(model)
+            elif uses_system(model):
                 import system_semantic
                 system_semantic.inspect(model)
             elif uses_tasks(model):
@@ -326,6 +354,8 @@ def main():
             raise ProfileError("InvalidCJ1","cannot read input file","frontend") from exc
         model,profile = read_project(source)
         if profile=="Core0":
+            if args.lock is not None or args.package_store is not None:
+                raise Diagnostic("MissingCapability","package resolution requires library-modules/1","profile",None)
             if args.ffi_provider or args.linker_script:
                 raise Diagnostic("MissingCapability","Core0 does not request system link inputs","profile",None)
             # The archived driver sees the original pinned bytes and resolves
@@ -338,7 +368,10 @@ def main():
             manifest = json.loads((work/"program.manifest.json").read_bytes())
             artifacts = {p.name:p for p in (work/"program.build").iterdir() if p.is_file()}
             return {**receipt,**publish(output,program,manifest,artifacts)}
-        return build_program(model,output,args.compiler,work,args.ffi_provider,args.linker_script)
+        resolution = None
+        if args.lock is not None or args.package_store is not None:
+            model,resolution = module_package.resolve(model,args.lock,args.package_store)
+        return build_program(model,output,args.compiler,work,args.ffi_provider,args.linker_script,resolution)
 
 
 if __name__=="__main__":

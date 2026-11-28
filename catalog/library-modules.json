@@ -1,0 +1,7 @@
+{
+  "id": "library-modules",
+  "version": 1,
+  "imports": "Mod/1",
+  "integrity": "SHA-256 of package content, interfaces, definitions and dependencies",
+  "selection": "explicit locked transitive closure"
+}

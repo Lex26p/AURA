@@ -1,0 +1,104 @@
+{
+  "baseline": "sha256:9ddb83c88f23c6ddb00464d652ed22bf5a17286d80d43d889fb1a3b21a44417d",
+  "cases": [
+    {
+      "baselineELF": "sha256:39daa95b7d4d61c157cc340ba4517eaf2a7c36c284b04316c5f197ba130fa862",
+      "buildID": "sha256:cfd374437ee18b605f6df91252894944239cb67bda8e8d8b396ec9dfd3ce34e3",
+      "createdFiles": {},
+      "elf": "sha256:39daa95b7d4d61c157cc340ba4517eaf2a7c36c284b04316c5f197ba130fa862",
+      "exit": 57,
+      "id": "core0",
+      "pass": true,
+      "source": "archive/core0-rc1/native/stage2/examples/modules.cj1",
+      "stderrHex": "",
+      "stdoutHex": "3900"
+    },
+    {
+      "baselineELF": "sha256:e8c10f298d6776b8e03093b15694ddd1edc2b1e3b03433b52c2484748522e94e",
+      "buildID": "sha256:4f49c2111e5c20f7c3b6c38917fb4fe9a107eba700c84a868b14b50282817b09",
+      "createdFiles": {},
+      "elf": "sha256:e8c10f298d6776b8e03093b15694ddd1edc2b1e3b03433b52c2484748522e94e",
+      "exit": 41,
+      "id": "core1-r2",
+      "pass": true,
+      "source": "examples/lookup.cj1",
+      "stderrHex": "",
+      "stdoutHex": ""
+    },
+    {
+      "baselineELF": "sha256:26784e256ccd9c9f58341fe918525141afda57e48b682cf3adbd6d0dd1e95974",
+      "buildID": "sha256:27ba5f43058695c1bd37e42a5e9dea92e1461dac49f130756f3637b8a74c62ad",
+      "createdFiles": {},
+      "elf": "sha256:26784e256ccd9c9f58341fe918525141afda57e48b682cf3adbd6d0dd1e95974",
+      "exit": 43,
+      "id": "core1-r3",
+      "pass": true,
+      "source": "examples/generics.cj1",
+      "stderrHex": "",
+      "stdoutHex": ""
+    },
+    {
+      "baselineELF": "sha256:5fbddd5cea1a8c1f80de55c8a392afb8035564e78b8ea15eaaee3fb5cbf0cf31",
+      "buildID": "sha256:84018f011c5f91b3c7f3f2d3d3215e1af170e455273638dd1c286505c1894b38",
+      "createdFiles": {},
+      "elf": "sha256:5fbddd5cea1a8c1f80de55c8a392afb8035564e78b8ea15eaaee3fb5cbf0cf31",
+      "exit": 8,
+      "id": "r4-slices",
+      "pass": true,
+      "source": "examples/slices.cj1",
+      "stderrHex": "",
+      "stdoutHex": ""
+    },
+    {
+      "baselineELF": "sha256:b97e508fde2f8b3efebb535a1aacff86def4076a22da7d60f4e2c0e8c0dd550c",
+      "buildID": "sha256:4e3304692a716711649c59d07fe0a15ce492f24993aee3b6e74d599c9bae2ece",
+      "createdFiles": {},
+      "elf": "sha256:b97e508fde2f8b3efebb535a1aacff86def4076a22da7d60f4e2c0e8c0dd550c",
+      "exit": 5,
+      "id": "buffer",
+      "pass": true,
+      "source": "examples/allocation/buffer.cj1",
+      "stderrHex": "",
+      "stdoutHex": ""
+    },
+    {
+      "baselineELF": "sha256:f0867d77aeba76dafa4e6dbbd4146a8c8a407ee91d7a3b32580852df98c570db",
+      "buildID": "sha256:e35f85b3d80496786791b9748d420959c8dd4e72f11788d5a4bbf8e58362ddec",
+      "createdFiles": {},
+      "elf": "sha256:f0867d77aeba76dafa4e6dbbd4146a8c8a407ee91d7a3b32580852df98c570db",
+      "exit": 14,
+      "id": "resume",
+      "pass": true,
+      "source": "examples/concurrency/resume.cj1",
+      "stderrHex": "",
+      "stdoutHex": ""
+    },
+    {
+      "baselineELF": "sha256:b6d3248af6d8998f6ac23b49fbe193b8d95cb3428e6d3e159effc0b57734ab5f",
+      "buildID": "sha256:d7c1d5cee79a2e003c86e191107f6ab9083f7c264ce6c83cf18103a5c6bf8f42",
+      "createdFiles": {},
+      "elf": "sha256:b6d3248af6d8998f6ac23b49fbe193b8d95cb3428e6d3e159effc0b57734ab5f",
+      "exit": 4,
+      "id": "fifo",
+      "pass": true,
+      "source": "examples/concurrency/fifo.cj1",
+      "stderrHex": "",
+      "stdoutHex": ""
+    },
+    {
+      "baselineELF": "sha256:a128439ba0de5853aa274b6da94fa3ca73ca928b054f6d79cd8affb296efe936",
+      "buildID": "sha256:6f5f88806e4268a2beb11da592f16e4f565cd6437a16c7a02e56f3d302bd1b5a",
+      "createdFiles": {},
+      "elf": "sha256:a128439ba0de5853aa274b6da94fa3ca73ca928b054f6d79cd8affb296efe936",
+      "exit": 3,
+      "id": "integrated",
+      "pass": true,
+      "source": "examples/system/integrated.cj1",
+      "stderrHex": "",
+      "stdoutHex": ""
+    }
+  ],
+  "compiler": "sha256:5763da4ce94acffc78e5a2280cd081d9b2c2355f4dc8d2fc40ad74003a448613",
+  "format": "AURA.Core1.R9Compatibility/1",
+  "pass": true
+}

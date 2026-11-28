@@ -1,0 +1,173 @@
+{
+  "buildID": "sha256:579370e31b33985aa5a74f52471708989c848eb3b382a8c4db1f1ac9b59e01b8",
+  "cases": [
+    {
+      "completionCounts": {
+        "1": 1,
+        "2": 1,
+        "3": 1
+      },
+      "events": [
+        {
+          "id": 1,
+          "kind": "acquire",
+          "provider": 1,
+          "value": 11
+        },
+        {
+          "id": 2,
+          "kind": "acquire",
+          "provider": 2,
+          "value": 22
+        },
+        {
+          "id": 3,
+          "kind": "acquire",
+          "provider": 1,
+          "value": 33
+        },
+        {
+          "id": 2,
+          "kind": "drop",
+          "provider": 2,
+          "value": 22
+        },
+        {
+          "id": 1,
+          "kind": "drop",
+          "provider": 1,
+          "value": 11
+        },
+        {
+          "id": 3,
+          "kind": "drop",
+          "provider": 1,
+          "value": 33
+        }
+      ],
+      "exit": 0,
+      "mode": 1,
+      "remainingOwners": 0,
+      "stdoutWords": [
+        2,
+        33,
+        1,
+        3,
+        22,
+        11,
+        1,
+        0
+      ]
+    },
+    {
+      "completionCounts": {
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 1
+      },
+      "events": [
+        {
+          "id": 1,
+          "kind": "acquire",
+          "provider": 1,
+          "value": 11
+        },
+        {
+          "id": 2,
+          "kind": "acquire",
+          "provider": 2,
+          "value": 22
+        },
+        {
+          "id": 3,
+          "kind": "acquire",
+          "provider": 1,
+          "value": 33
+        },
+        {
+          "id": 4,
+          "kind": "acquire",
+          "provider": 2,
+          "value": 44
+        },
+        {
+          "id": 5,
+          "kind": "acquire",
+          "provider": 1,
+          "value": 77
+        },
+        {
+          "id": 2,
+          "kind": "drop",
+          "provider": 2,
+          "value": 22
+        },
+        {
+          "id": 1,
+          "kind": "drop",
+          "provider": 1,
+          "value": 11
+        },
+        {
+          "id": 3,
+          "kind": "drop",
+          "provider": 1,
+          "value": 33
+        },
+        {
+          "id": 4,
+          "kind": "drop",
+          "provider": 2,
+          "value": 44
+        },
+        {
+          "id": 5,
+          "kind": "drop",
+          "provider": 1,
+          "value": 77
+        }
+      ],
+      "exit": 0,
+      "mode": 2,
+      "remainingOwners": 0,
+      "stdoutWords": [
+        2,
+        33,
+        44,
+        77
+      ]
+    },
+    {
+      "completionCounts": {
+        "1": 1
+      },
+      "events": [
+        {
+          "id": 1,
+          "kind": "acquire",
+          "provider": 1,
+          "value": 55
+        },
+        {
+          "id": 1,
+          "kind": "drop",
+          "provider": 1,
+          "value": 55
+        }
+      ],
+      "exit": 0,
+      "mode": 3,
+      "remainingOwners": 0,
+      "stdoutWords": [
+        55
+      ]
+    }
+  ],
+  "countedBy": "independent reader of provider events after native process exit",
+  "elf": "sha256:5a2847f0ac0c7cdc5a0d0ef1bf46aaa06033d70ee7d39eb1c02b89a7635a7383",
+  "format": "AURA.Core1.OwnershipAcceptance/1",
+  "source": "sha256:c1b82e0febf0b196b410672f5cd2529fad1d97fbd339f4a454e7b5016bfee0e5",
+  "status": "Accepted"
+}

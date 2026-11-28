@@ -1,0 +1,192 @@
+{
+  "cases": [
+    {
+      "diagnostics": [
+        {
+          "code": "UseAfterMove",
+          "detail": {
+            "block": "entry",
+            "function": "app.existing",
+            "operation": "secondMove",
+            "resource": "a"
+          },
+          "stage": "flow"
+        }
+      ],
+      "id": "move-twice",
+      "lastAccepted": "frontend",
+      "published": false,
+      "sourceHash": "sha256:565dee37f6276eb2a5d8f846908bd881d897e353bf111d447dfa492d297394ab",
+      "stage": "flow",
+      "status": "Rejected"
+    },
+    {
+      "diagnostics": [
+        {
+          "code": "NonCopyValue",
+          "detail": {
+            "block": "entry",
+            "function": "app.existing",
+            "operation": "illegalCopy",
+            "resource": "a"
+          },
+          "stage": "flow"
+        }
+      ],
+      "id": "copy-lease",
+      "lastAccepted": "frontend",
+      "published": false,
+      "sourceHash": "sha256:fdaac8078c01b10313ae90eb7d030351a05e4811a44f2570b992bfda46bff5d7",
+      "stage": "flow",
+      "status": "Rejected"
+    },
+    {
+      "diagnostics": [
+        {
+          "code": "BorrowConflict",
+          "detail": {
+            "block": "entry",
+            "function": "app.existing",
+            "operation": "conflict",
+            "resource": "store"
+          },
+          "stage": "flow"
+        }
+      ],
+      "id": "move-borrowed-container",
+      "lastAccepted": "frontend",
+      "published": false,
+      "sourceHash": "sha256:097bc7a744787a9a951115103156f5a3a4c79793a11061541286b7f4c05f4767",
+      "stage": "flow",
+      "status": "Rejected"
+    },
+    {
+      "diagnostics": [
+        {
+          "code": "BorrowConflict",
+          "detail": {
+            "block": "entry",
+            "function": "app.existing",
+            "operation": "conflict",
+            "resource": "store"
+          },
+          "stage": "flow"
+        }
+      ],
+      "id": "drop-borrowed-container",
+      "lastAccepted": "frontend",
+      "published": false,
+      "sourceHash": "sha256:d2b184edcdb56192e1f37afb98bba7d9973534a231a82c27b2b9896913709dfc",
+      "stage": "flow",
+      "status": "Rejected"
+    },
+    {
+      "diagnostics": [
+        {
+          "code": "BorrowConflict",
+          "detail": {
+            "block": "entry",
+            "function": "app.existing",
+            "operation": "term",
+            "resource": "store"
+          },
+          "stage": "flow"
+        }
+      ],
+      "id": "grow-borrowed-container",
+      "lastAccepted": "frontend",
+      "published": false,
+      "sourceHash": "sha256:dc057384678b2636c90062ac2f6cee6c6177144e812aa15738dc10e1b97454b6",
+      "stage": "flow",
+      "status": "Rejected"
+    },
+    {
+      "diagnostics": [
+        {
+          "code": "UseAfterMove",
+          "detail": {
+            "block": "entry",
+            "function": "app.existing",
+            "operation": "term",
+            "resource": "c"
+          },
+          "stage": "flow"
+        }
+      ],
+      "id": "keep-inserted-owner",
+      "lastAccepted": "frontend",
+      "published": false,
+      "sourceHash": "sha256:0af76f7a2a36d2004d3379fb5a8842e6fb8b1111a19c6b9a9a016fe2f1e420a6",
+      "stage": "flow",
+      "status": "Rejected"
+    },
+    {
+      "diagnostics": [
+        {
+          "code": "UntransferredOwner",
+          "detail": {
+            "block": "entry",
+            "function": "app.existing",
+            "operation": "term",
+            "resources": [
+              "c"
+            ],
+            "target": "denied"
+          },
+          "stage": "flow"
+        }
+      ],
+      "id": "lose-refused-owner",
+      "lastAccepted": "frontend",
+      "published": false,
+      "sourceHash": "sha256:99c9cd6eaf68d0f68376da148881fbf5c0150c1d99253cb157bebb20fc4e2783",
+      "stage": "flow",
+      "status": "Rejected"
+    },
+    {
+      "diagnostics": [
+        {
+          "code": "UseAfterMove",
+          "detail": {
+            "block": "entry",
+            "function": "app.existing",
+            "operation": "term",
+            "resource": "c"
+          },
+          "stage": "flow"
+        }
+      ],
+      "id": "duplicate-refused-owner",
+      "lastAccepted": "frontend",
+      "published": false,
+      "sourceHash": "sha256:76e7174dc9091b0d35cee2c8f6391a785ca259cdfd808da48001f2293529dea9",
+      "stage": "flow",
+      "status": "Rejected"
+    },
+    {
+      "diagnostics": [
+        {
+          "code": "UndeclaredEffect",
+          "detail": {
+            "block": "entry",
+            "function": "app.run",
+            "operation": "watch",
+            "required": [
+              "output"
+            ]
+          },
+          "stage": "flow"
+        }
+      ],
+      "id": "output-required-for-provider-observer",
+      "lastAccepted": "frontend",
+      "published": false,
+      "sourceHash": "sha256:4f9dd9bf89cac87a5a9dc1b9794d4763c1ccacf189a98d167cb8d3c4d307dc8b",
+      "stage": "flow",
+      "status": "Rejected"
+    }
+  ],
+  "compiler": "sha256:5763da4ce94acffc78e5a2280cd081d9b2c2355f4dc8d2fc40ad74003a448613",
+  "format": "AURA.Core1.OwnerRefusals/1",
+  "status": "Accepted"
+}

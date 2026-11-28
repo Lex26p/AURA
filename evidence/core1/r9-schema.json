@@ -1,0 +1,23 @@
+{
+  "positive": [
+    "examples/flow/search.cj1",
+    "examples/lookup.cj1",
+    "examples/generics.cj1",
+    "examples/slices.cj1",
+    "examples/allocation/buffer.cj1",
+    "examples/concurrency/resume.cj1",
+    "examples/system/integrated.cj1",
+    "examples/ownership/container.cj1",
+    "examples/libraries/traits.cj1",
+    "examples/libraries/inventory.cj1",
+    "examples/libraries/inventory-v2.cj1",
+    "examples/libraries/client.cj1"
+  ],
+  "rejected": [
+    "missing block arguments",
+    "missing catalog",
+    "missing feature",
+    "unknown expression"
+  ],
+  "status": "Accepted"
+}
