@@ -1,0 +1,1 @@
+{"id":"async","version":1,"requires":["tasks/1"],"operations":["async.await","task.signal","task.await"],"frame":"owned resources and checked live scalars","cancellation":"cooperative at verified boundaries"}

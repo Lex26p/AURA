@@ -123,7 +123,11 @@ def inspect(model, extension=None):
                 name(v["id"])
                 signature(v["payload"],generic,extension)
         for fn in array(mod["functions"]):
-            shape(fn,("id","public","params","result","ops","ret"),("typeParams","version") if generic else ())
+            options=("typeParams","version") if generic else ()
+            if extension and hasattr(extension,"function"):
+                options+=("task",)
+                extension.function(fn)
+            shape(fn,("id","public","params","result","ops","ret"),options)
             name(fn["id"])
             require(type(fn["public"]) is bool,"expected function visibility")
             parameters(fn)
