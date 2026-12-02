@@ -1,0 +1,1084 @@
+{
+  "id": "buddy",
+  "types": [
+    {"id":"Span","fields":[["start","U64"],["pages","USize"]]},
+    {"id":"MergePath","fields":[["extent","Span"],["absorbed","USize"]]},
+    {"id":"FreeBlock","fields":[["extent","Span"],["order","USize"]]},
+    {"id":"Grant","fields":[["extent","Span"],["owner","U64"],["id","U64"],["order","USize"]]},
+    {"id":"AllocationRecord","fields":[["grant","Grant"],["active","Bool"]]},
+    {"id":"Reservation","fields":[["extent","Span"],["owner","U64"],["system","Bool"]]},
+    {
+      "id": "BuddyState",
+      "fields": [
+        ["base","U64"],
+        ["pages","USize"],
+        ["pageBytes","USize"],
+        ["budget","USize"],
+        ["nextId","U64"],
+        ["free","Vec<FreeBlock>"],
+        ["records","Vec<AllocationRecord>"],
+        ["reservations","Vec<Reservation>"]
+      ]
+    },
+    {
+      "id": "Stats",
+      "fields": [
+        ["total","USize"],
+        ["free","USize"],
+        ["busy","USize"],
+        ["reserved","USize"],
+        ["blocks","USize"],
+        ["longest","USize"],
+        ["byOrder","USize"],
+        ["freeBytes","USize"]
+      ]
+    },
+    {
+      "id": "Outcome",
+      "variants": [
+        ["Ok","Grant"],
+        ["NoSuitableBlock","Unit"],
+        ["InvalidSize","Unit"],
+        ["SizeOverflow","Unit"],
+        ["InvalidRange","Unit"],
+        ["AlreadyAllocated","Unit"],
+        ["UnknownAllocation","Unit"],
+        ["DoubleFree","Unit"],
+        ["SizeMismatch","Unit"],
+        ["Overlap","Unit"],
+        ["Reserved","Unit"],
+        ["CorruptFreeList","Unit"],
+        ["CorruptRecord","Unit"],
+        ["MetadataExhausted","Unit"],
+        ["PartialInitialization","Unit"],
+        ["MergeInvariant","Unit"],
+        ["WrongOwner","Unit"],
+        ["WrongOrder","Unit"],
+        ["NotReserved","Unit"],
+        ["StaleAllocation","Unit"]
+      ]
+    },
+    {"id":"MergePlan","variants":[["BadMerge","Unit"],["ReadyMerge","MergePath"]]}
+  ],
+  "functions": [
+    {
+      "id": "buddyOk",
+      "params": [],
+      "result": "Outcome",
+      "locals": [],
+      "body": [["return",["variant","Outcome","Ok",["record","Grant",["record","Span",0,["as","USize",0]],0,0,["as","USize",0]]]]]
+    },
+    {
+      "id": "isPower",
+      "params": [["p","USize"]],
+      "result": "Bool",
+      "locals": [],
+      "body": [
+        ["if",["==","p",["as","USize",0]],[["return",false]],[]],
+        ["while",["==",["%","p",["as","USize",2]],["as","USize",0]],[["set","p",["/","p",["as","USize",2]]]]],
+        ["return",["==","p",["as","USize",1]]]
+      ]
+    },
+    {
+      "id": "pageOrder",
+      "params": [["p","USize"]],
+      "result": "USize",
+      "locals": [["k","USize"]],
+      "body": [
+        ["set","k",["as","USize",0]],
+        ["while",[">","p",["as","USize",1]],[["set","p",["/","p",["as","USize",2]]],["set","k",["+","k",["as","USize",1]]]]],
+        ["return","k"]
+      ]
+    },
+    {
+      "id": "blockPages",
+      "params": [["pfn","U64"],["remaining","USize"]],
+      "result": "USize",
+      "locals": [["width","USize"]],
+      "body": [
+        ["set","width",["as","USize",1]],
+        [
+          "while",
+          ["and",["<=","width",["/","remaining",["as","USize",2]]],["==",["%","pfn",["as","U64",["*","width",["as","USize",2]]]],0]],
+          [["set","width",["*","width",["as","USize",2]]]]
+        ],
+        ["return","width"]
+      ]
+    },
+    {
+      "id": "chunkCount",
+      "params": [["pfn","U64"],["remaining","USize"]],
+      "result": "USize",
+      "locals": [["chunks","USize"],["width","USize"]],
+      "body": [
+        ["set","chunks",["as","USize",0]],
+        [
+          "while",
+          [">","remaining",["as","USize",0]],
+          [
+            ["set","width",["call","blockPages","pfn","remaining"]],
+            ["set","chunks",["+","chunks",["as","USize",1]]],
+            ["set","pfn",["+","pfn",["as","U64","width"]]],
+            ["set","remaining",["-","remaining","width"]]
+          ]
+        ],
+        ["return","chunks"]
+      ]
+    },
+    {
+      "id": "inside",
+      "params": [["s","BuddyState","mut"],["r","Span"]],
+      "result": "Bool",
+      "locals": [],
+      "body": [
+        [
+          "if",
+          ["or",["==","r.pages",["as","USize",0]],["or",["<","r.start","s.base"],["not",["add.ok","r.start",["as","U64","r.pages"]]]]],
+          [["return",false]],
+          []
+        ],
+        ["return",["<=",["+","r.start",["as","U64","r.pages"]],["+","s.base",["as","U64","s.pages"]]]]
+      ]
+    },
+    {
+      "id": "overlaps",
+      "params": [["a","Span"],["b","Span"]],
+      "result": "Bool",
+      "locals": [],
+      "body": [["return",["and",["<","a.start",["+","b.start",["as","U64","b.pages"]]],["<","b.start",["+","a.start",["as","U64","a.pages"]]]]]]
+    },
+    {
+      "id": "space",
+      "params": [["s","BuddyState","mut"],["f","USize"],["a","USize"],["r","USize"]],
+      "result": "Bool",
+      "locals": [],
+      "body": [
+        ["if",["or",["not",["add.ok","f","a"]],["or",["not",["add.ok",["+","f","a"],"r"]],[">",["+",["+","f","a"],"r"],"s.budget"]]],[["return",false]],[]],
+        ["return",["and",["reserve","s.free","f"],["and",["reserve","s.records","a"],["reserve","s.reservations","r"]]]]
+      ]
+    },
+    {
+      "id": "create",
+      "params": [["s","BuddyState","mut"],["base","U64"],["pages","USize"],["pageBytes","USize"],["budget","USize"]],
+      "result": "Outcome",
+      "locals": [],
+      "body": [
+        [
+          "if",
+          ["or",["!=","s.pages",["as","USize",0]],["or",["==","pages",["as","USize",0]],["not",["call","isPower","pageBytes"]]]],
+          [["return",["variant","Outcome","InvalidSize"]]],
+          []
+        ],
+        [
+          "if",
+          [
+            "or",
+            ["not",["mul.ok","pages","pageBytes"]],
+            [
+              "or",
+              ["not",["mul.ok","base",["as","U64","pageBytes"]]],
+              ["or",["not",["add.ok","base",["as","U64","pages"]]],["not",["add.ok",["*","base",["as","U64","pageBytes"]],["as","U64",["*","pages","pageBytes"]]]]]
+            ]
+          ],
+          [["return",["variant","Outcome","SizeOverflow"]]],
+          []
+        ],
+        ["if",["==","budget",["as","USize",0]],[["return",["variant","Outcome","MetadataExhausted"]]],[]],
+        ["set","s.base","base"],
+        ["set","s.pages","pages"],
+        ["set","s.pageBytes","pageBytes"],
+        ["set","s.budget","budget"],
+        ["set","s.nextId",1],
+        ["return",["call","buddyOk"]]
+      ]
+    },
+    {
+      "id": "eraseFree",
+      "params": [["s","BuddyState","mut"],["i","USize"]],
+      "result": "Unit",
+      "locals": [],
+      "body": [
+        [
+          "while",
+          ["<",["+","i",["as","USize",1]],["len","s.free"]],
+          [["put","s.free","i",["get","s.free",["+","i",["as","USize",1]]]],["set","i",["+","i",["as","USize",1]]]]
+        ],
+        ["pop","s.free"],
+        ["return"]
+      ]
+    },
+    {
+      "id": "seekFree",
+      "params": [["s","BuddyState","mut"],["start","U64"]],
+      "result": "USize",
+      "locals": [["lo","USize"],["hi","USize"],["mid","USize"]],
+      "body": [
+        ["set","lo",["as","USize",0]],
+        ["set","hi",["len","s.free"]],
+        [
+          "while",
+          ["<","lo","hi"],
+          [
+            ["set","mid",["+","lo",["/",["-","hi","lo"],["as","USize",2]]]],
+            ["if",["<",["field",["field",["get","s.free","mid"],"extent"],"start"],"start"],[["set","lo",["+","mid",["as","USize",1]]]],[["set","hi","mid"]]]
+          ]
+        ],
+        ["return","lo"]
+      ]
+    },
+    {
+      "id": "insertFree",
+      "params": [["s","BuddyState","mut"],["b","FreeBlock"]],
+      "result": "Unit",
+      "locals": [["i","USize"],["j","USize"]],
+      "body": [
+        ["set","i",["call","seekFree","s","b.extent.start"]],
+        ["set","j",["len","s.free"]],
+        ["push","s.free","b"],
+        ["while",[">","j","i"],[["put","s.free","j",["get","s.free",["-","j",["as","USize",1]]]],["set","j",["-","j",["as","USize",1]]]]],
+        ["put","s.free","i","b"],
+        ["return"]
+      ]
+    },
+    {
+      "id": "mergeBlock",
+      "params": [["s","BuddyState","mut"],["start","U64"],["pages","USize"]],
+      "result": "Unit",
+      "locals": [["again","Bool"],["peer","U64"],["i","USize"]],
+      "body": [
+        ["set","again",true],
+        [
+          "while",
+          "again",
+          [
+            ["set","peer",["xor","start",["as","U64","pages"]]],
+            ["set","i",["call","seekFree","s","peer"]],
+            [
+              "if",
+              [
+                "and",
+                ["<","i",["len","s.free"]],
+                [
+                  "and",
+                  ["==",["field",["field",["get","s.free","i"],"extent"],"start"],"peer"],
+                  ["==",["field",["field",["get","s.free","i"],"extent"],"pages"],"pages"]
+                ]
+              ],
+              [["do",["call","eraseFree","s","i"]],["if",["<","peer","start"],[["set","start","peer"]],[]],["set","pages",["*","pages",["as","USize",2]]]],
+              [["set","again",false]]
+            ]
+          ]
+        ],
+        ["do",["call","insertFree","s",["record","FreeBlock",["record","Span","start","pages"],["call","pageOrder","pages"]]]],
+        ["return"]
+      ]
+    },
+    {
+      "id": "seedFree",
+      "params": [["s","BuddyState","mut"],["start","U64"],["remaining","USize"]],
+      "result": "Unit",
+      "locals": [["width","USize"]],
+      "body": [
+        [
+          "while",
+          [">","remaining",["as","USize",0]],
+          [
+            ["set","width",["call","blockPages","start","remaining"]],
+            ["do",["call","mergeBlock","s","start","width"]],
+            ["set","start",["+","start",["as","U64","width"]]],
+            ["set","remaining",["-","remaining","width"]]
+          ]
+        ],
+        ["return"]
+      ]
+    },
+    {
+      "id": "rangeConflict",
+      "params": [["s","BuddyState","mut"],["r","Span"]],
+      "result": "Outcome",
+      "locals": [["i","USize"]],
+      "body": [
+        ["set","i",["as","USize",0]],
+        [
+          "while",
+          ["<","i",["len","s.records"]],
+          [
+            [
+              "if",
+              ["and",["field",["get","s.records","i"],"active"],["call","overlaps",["field",["field",["get","s.records","i"],"grant"],"extent"],"r"]],
+              [["return",["variant","Outcome","AlreadyAllocated"]]],
+              []
+            ],
+            ["set","i",["+","i",["as","USize",1]]]
+          ]
+        ],
+        ["set","i",["as","USize",0]],
+        [
+          "while",
+          ["<","i",["len","s.reservations"]],
+          [
+            ["if",["call","overlaps",["field",["get","s.reservations","i"],"extent"],"r"],[["return",["variant","Outcome","Reserved"]]],[]],
+            ["set","i",["+","i",["as","USize",1]]]
+          ]
+        ],
+        ["return",["call","buddyOk"]]
+      ]
+    },
+    {
+      "id": "addMapSpan",
+      "params": [["s","BuddyState","mut"],["start","U64"],["pages","USize"],["system","Bool"]],
+      "result": "Outcome",
+      "locals": [["r","Span"],["i","USize"],["existing","Outcome"]],
+      "body": [
+        ["set","r",["record","Span","start","pages"]],
+        ["if",["not",["call","inside","s","r"]],[["return",["variant","Outcome","InvalidRange"]]],[]],
+        ["set","i",["as","USize",0]],
+        [
+          "while",
+          ["<","i",["len","s.free"]],
+          [
+            ["if",["call","overlaps",["field",["get","s.free","i"],"extent"],"r"],[["return",["variant","Outcome","Overlap"]]],[]],
+            ["set","i",["+","i",["as","USize",1]]]
+          ]
+        ],
+        ["set","existing",["call","rangeConflict","s","r"]],
+        ["if",["not",["is","existing","Ok"]],[["return",["variant","Outcome","Overlap"]]],[]],
+        [
+          "if",
+          "system",
+          [
+            [
+              "if",
+              ["not",["call","space","s",["len","s.free"],["len","s.records"],["+",["len","s.reservations"],["as","USize",1]]]],
+              [["return",["variant","Outcome","MetadataExhausted"]]],
+              []
+            ],
+            ["push","s.reservations",["record","Reservation","r",0,true]]
+          ],
+          [
+            [
+              "if",
+              ["not",["call","space","s",["+",["len","s.free"],["call","chunkCount","start","pages"]],["len","s.records"],["len","s.reservations"]]],
+              [["return",["variant","Outcome","MetadataExhausted"]]],
+              []
+            ],
+            ["do",["call","seedFree","s","start","pages"]]
+          ]
+        ],
+        ["return",["call","buddyOk"]]
+      ]
+    },
+    {
+      "id": "addFree",
+      "params": [["s","BuddyState","mut"],["start","U64"],["pages","USize"]],
+      "result": "Outcome",
+      "locals": [],
+      "body": [["return",["call","addMapSpan","s","start","pages",false]]]
+    },
+    {
+      "id": "addSystem",
+      "params": [["s","BuddyState","mut"],["start","U64"],["pages","USize"]],
+      "result": "Outcome",
+      "locals": [],
+      "body": [["return",["call","addMapSpan","s","start","pages",true]]]
+    },
+    {
+      "id": "allocateFrom",
+      "params": [["s","BuddyState","mut"],["i","USize"],["requestedStart","U64"],["pages","USize"],["owner","U64"]],
+      "result": "Outcome",
+      "locals": [
+        ["parent","FreeBlock"],
+        ["start","U64"],
+        ["half","USize"],
+        ["order","USize"],
+        ["j","USize"],
+        ["slot","USize"],
+        ["needed","USize"],
+        ["sibling","U64"],
+        ["receipt","Grant"],
+        ["row","AllocationRecord"]
+      ],
+      "body": [
+        ["set","parent",["get","s.free","i"]],
+        ["set","start","parent.extent.start"],
+        ["set","half","parent.extent.pages"],
+        ["set","order",["call","pageOrder","pages"]],
+        ["if",["==","s.nextId",18446744073709551615],[["return",["variant","Outcome","SizeOverflow"]]],[]],
+        ["set","j",["as","USize",0]],
+        ["set","slot",["len","s.records"]],
+        [
+          "while",
+          ["<","j",["len","s.records"]],
+          [
+            [
+              "if",
+              [
+                "and",
+                ["not",["field",["get","s.records","j"],"active"]],
+                ["==",["field",["field",["field",["get","s.records","j"],"grant"],"extent"],"start"],"requestedStart"]
+              ],
+              [["set","slot","j"]],
+              []
+            ],
+            ["set","j",["+","j",["as","USize",1]]]
+          ]
+        ],
+        ["set","needed",["len","s.records"]],
+        ["if",["==","slot","needed"],[["set","needed",["+","needed",["as","USize",1]]]],[]],
+        [
+          "if",
+          ["not",["call","space","s",["+",["-",["len","s.free"],["as","USize",1]],["-","parent.order","order"]],"needed",["len","s.reservations"]]],
+          [["return",["variant","Outcome","MetadataExhausted"]]],
+          []
+        ],
+        ["do",["call","eraseFree","s","i"]],
+        [
+          "while",
+          [">","half","pages"],
+          [
+            ["set","half",["/","half",["as","USize",2]]],
+            ["set","sibling",["+","start",["as","U64","half"]]],
+            [
+              "if",
+              [">=","requestedStart","sibling"],
+              [["do",["call","insertFree","s",["record","FreeBlock",["record","Span","start","half"],["call","pageOrder","half"]]]],["set","start","sibling"]],
+              [["do",["call","insertFree","s",["record","FreeBlock",["record","Span","sibling","half"],["call","pageOrder","half"]]]]]
+            ]
+          ]
+        ],
+        ["set","receipt",["record","Grant",["record","Span","start","pages"],"owner","s.nextId","order"]],
+        ["set","s.nextId",["+","s.nextId",1]],
+        ["set","row",["record","AllocationRecord","receipt",true]],
+        ["if",["==","slot",["len","s.records"]],[["push","s.records","row"]],[["put","s.records","slot","row"]]],
+        ["return",["variant","Outcome","Ok","receipt"]]
+      ]
+    },
+    {
+      "id": "allocate",
+      "params": [["s","BuddyState","mut"],["pages","USize"],["owner","U64"]],
+      "result": "Outcome",
+      "locals": [["best","USize"],["i","USize"],["b","FreeBlock"]],
+      "body": [
+        ["if",["==","pages",["as","USize",0]],[["return",["variant","Outcome","InvalidSize"]]],[]],
+        ["if",["not",["call","isPower","pages"]],[["return",["variant","Outcome","WrongOrder"]]],[]],
+        ["if",["not",["mul.ok","pages","s.pageBytes"]],[["return",["variant","Outcome","SizeOverflow"]]],[]],
+        ["set","best",["len","s.free"]],
+        ["set","i",["as","USize",0]],
+        [
+          "while",
+          ["<","i",["len","s.free"]],
+          [
+            ["set","b",["get","s.free","i"]],
+            [
+              "if",
+              [
+                "and",
+                [">=","b.extent.pages","pages"],
+                ["or",["==","best",["len","s.free"]],["<","b.extent.pages",["field",["field",["get","s.free","best"],"extent"],"pages"]]]
+              ],
+              [["set","best","i"]],
+              []
+            ],
+            ["set","i",["+","i",["as","USize",1]]]
+          ]
+        ],
+        ["if",["==","best",["len","s.free"]],[["return",["variant","Outcome","NoSuitableBlock"]]],[]],
+        ["set","b",["get","s.free","best"]],
+        ["return",["call","allocateFrom","s","best","b.extent.start","pages","owner"]]
+      ]
+    },
+    {
+      "id": "allocateAt",
+      "params": [["s","BuddyState","mut"],["start","U64"],["pages","USize"],["owner","U64"]],
+      "result": "Outcome",
+      "locals": [["target","Span"],["problem","Outcome"],["i","USize"],["b","Span"]],
+      "body": [
+        ["if",["==","pages",["as","USize",0]],[["return",["variant","Outcome","InvalidSize"]]],[]],
+        ["if",["not",["call","isPower","pages"]],[["return",["variant","Outcome","WrongOrder"]]],[]],
+        [
+          "if",
+          ["or",["not",["mul.ok","pages","s.pageBytes"]],["not",["add.ok","start",["as","U64","pages"]]]],
+          [["return",["variant","Outcome","SizeOverflow"]]],
+          []
+        ],
+        ["set","target",["record","Span","start","pages"]],
+        ["if",["or",["not",["call","inside","s","target"]],["!=",["%","start",["as","U64","pages"]],0]],[["return",["variant","Outcome","InvalidRange"]]],[]],
+        ["set","problem",["call","rangeConflict","s","target"]],
+        ["if",["not",["is","problem","Ok"]],[["return","problem"]],[]],
+        ["set","i",["as","USize",0]],
+        [
+          "while",
+          ["<","i",["len","s.free"]],
+          [
+            ["set","b",["field",["get","s.free","i"],"extent"]],
+            [
+              "if",
+              ["and",["<=","b.start","start"],["<=",["+","start",["as","U64","pages"]],["+","b.start",["as","U64","b.pages"]]]],
+              [["return",["call","allocateFrom","s","i","start","pages","owner"]]],
+              []
+            ],
+            ["set","i",["+","i",["as","USize",1]]]
+          ]
+        ],
+        ["return",["variant","Outcome","NoSuitableBlock"]]
+      ]
+    },
+    {
+      "id": "releaseOrder",
+      "params": [["s","BuddyState","mut"],["start","U64"],["pages","USize"],["owner","U64"],["id","U64"],["order","USize"]],
+      "result": "Outcome",
+      "locals": [["target","Span"],["i","USize"],["row","AllocationRecord"],["plan","MergePlan"],["path","MergePath"]],
+      "body": [
+        ["if",["==","pages",["as","USize",0]],[["return",["variant","Outcome","InvalidSize"]]],[]],
+        ["set","target",["record","Span","start","pages"]],
+        ["if",["not",["call","inside","s","target"]],[["return",["variant","Outcome","InvalidRange"]]],[]],
+        ["set","i",["as","USize",0]],
+        [
+          "while",
+          ["<","i",["len","s.records"]],
+          [
+            ["set","row",["get","s.records","i"]],
+            [
+              "if",
+              ["==","row.grant.extent.start","start"],
+              [
+                ["if",["!=","row.grant.id","id"],[["return",["variant","Outcome","StaleAllocation"]]],[]],
+                ["if",["!=","row.grant.owner","owner"],[["return",["variant","Outcome","WrongOwner"]]],[]],
+                ["if",["!=","row.grant.extent.pages","pages"],[["return",["variant","Outcome","SizeMismatch"]]],[]],
+                ["if",["!=","row.grant.order","order"],[["return",["variant","Outcome","WrongOrder"]]],[]],
+                ["if",["not","row.active"],[["return",["variant","Outcome","DoubleFree"]]],[]],
+                ["set","plan",["call","planMerge","s","start","pages"]],
+                ["if",["is","plan","BadMerge"],[["return",["variant","Outcome","MergeInvariant"]]],[]],
+                ["set","path",["payload","plan","ReadyMerge"]],
+                [
+                  "if",
+                  ["not",["call","space","s",["+",["-",["len","s.free"],"path.absorbed"],["as","USize",1]],["len","s.records"],["len","s.reservations"]]],
+                  [["return",["variant","Outcome","MetadataExhausted"]]],
+                  []
+                ],
+                ["do",["call","mergeBlock","s","start","pages"]],
+                ["set","row.active",false],
+                ["put","s.records","i","row"],
+                ["return",["variant","Outcome","Ok","row.grant"]]
+              ],
+              []
+            ],
+            ["set","i",["+","i",["as","USize",1]]]
+          ]
+        ],
+        ["return",["variant","Outcome","UnknownAllocation"]]
+      ]
+    },
+    {
+      "id": "release",
+      "params": [["s","BuddyState","mut"],["start","U64"],["pages","USize"],["owner","U64"],["id","U64"]],
+      "result": "Outcome",
+      "locals": [],
+      "body": [["return",["call","releaseOrder","s","start","pages","owner","id",["call","pageOrder","pages"]]]]
+    },
+    {
+      "id": "reservePages",
+      "params": [["s","BuddyState","mut"],["start","U64"],["pages","USize"],["owner","U64"]],
+      "result": "Outcome",
+      "locals": [
+        ["target","Span"],
+        ["problem","Outcome"],
+        ["stop","U64"],
+        ["first","USize"],
+        ["last","USize"],
+        ["covered","USize"],
+        ["i","USize"],
+        ["b","Span"],
+        ["left","U64"],
+        ["right","U64"],
+        ["n","USize"],
+        ["needed","USize"]
+      ],
+      "body": [
+        ["if",["==","pages",["as","USize",0]],[["return",["variant","Outcome","InvalidSize"]]],[]],
+        [
+          "if",
+          ["or",["not",["add.ok","start",["as","U64","pages"]]],["not",["mul.ok","pages","s.pageBytes"]]],
+          [["return",["variant","Outcome","SizeOverflow"]]],
+          []
+        ],
+        ["set","target",["record","Span","start","pages"]],
+        ["if",["not",["call","inside","s","target"]],[["return",["variant","Outcome","InvalidRange"]]],[]],
+        ["set","problem",["call","rangeConflict","s","target"]],
+        ["if",["is","problem","Reserved"],[["return",["variant","Outcome","Overlap"]]],[]],
+        ["if",["not",["is","problem","Ok"]],[["return","problem"]],[]],
+        ["set","stop",["+","start",["as","U64","pages"]]],
+        ["set","first",["len","s.free"]],
+        ["set","last",["as","USize",0]],
+        ["set","covered",["as","USize",0]],
+        ["set","i",["as","USize",0]],
+        [
+          "while",
+          ["<","i",["len","s.free"]],
+          [
+            ["set","b",["field",["get","s.free","i"],"extent"]],
+            [
+              "if",
+              ["call","overlaps","target","b"],
+              [
+                ["if",["==","first",["len","s.free"]],[["set","first","i"]],[]],
+                ["set","last","i"],
+                ["set","left","b.start"],
+                ["set","right",["+","b.start",["as","U64","b.pages"]]],
+                ["if",["<","left","start"],[["set","left","start"]],[]],
+                ["if",[">","right","stop"],[["set","right","stop"]],[]],
+                ["set","covered",["+","covered",["as","USize",["-","right","left"]]]]
+              ],
+              []
+            ],
+            ["set","i",["+","i",["as","USize",1]]]
+          ]
+        ],
+        ["if",["!=","covered","pages"],[["return",["variant","Outcome","InvalidRange"]]],[]],
+        ["set","left",["field",["field",["get","s.free","first"],"extent"],"start"]],
+        ["set","b",["field",["get","s.free","last"],"extent"]],
+        ["set","right",["+","b.start",["as","U64","b.pages"]]],
+        ["set","n",["+",["-","last","first"],["as","USize",1]]],
+        [
+          "set",
+          "needed",
+          [
+            "+",
+            ["+",["-",["len","s.free"],"n"],["call","chunkCount","left",["as","USize",["-","start","left"]]]],
+            ["call","chunkCount","stop",["as","USize",["-","right","stop"]]]
+          ]
+        ],
+        [
+          "if",
+          ["not",["call","space","s","needed",["len","s.records"],["+",["len","s.reservations"],["as","USize",1]]]],
+          [["return",["variant","Outcome","MetadataExhausted"]]],
+          []
+        ],
+        ["while",[">","n",["as","USize",0]],[["do",["call","eraseFree","s","first"]],["set","n",["-","n",["as","USize",1]]]]],
+        ["do",["call","seedFree","s","left",["as","USize",["-","start","left"]]]],
+        ["do",["call","seedFree","s","stop",["as","USize",["-","right","stop"]]]],
+        ["push","s.reservations",["record","Reservation","target","owner",false]],
+        ["return",["call","buddyOk"]]
+      ]
+    },
+    {
+      "id": "unreserve",
+      "params": [["s","BuddyState","mut"],["start","U64"],["pages","USize"],["owner","U64"]],
+      "result": "Outcome",
+      "locals": [["i","USize"],["row","Reservation"]],
+      "body": [
+        ["if",["not",["call","inside","s",["record","Span","start","pages"]]],[["return",["variant","Outcome","InvalidRange"]]],[]],
+        ["set","i",["as","USize",0]],
+        [
+          "while",
+          ["<","i",["len","s.reservations"]],
+          [
+            ["set","row",["get","s.reservations","i"]],
+            [
+              "if",
+              ["==","row.extent.start","start"],
+              [
+                ["if",["!=","row.extent.pages","pages"],[["return",["variant","Outcome","SizeMismatch"]]],[]],
+                ["if","row.system",[["return",["variant","Outcome","Reserved"]]],[]],
+                ["if",["!=","row.owner","owner"],[["return",["variant","Outcome","WrongOwner"]]],[]],
+                [
+                  "if",
+                  [
+                    "not",
+                    ["call","space","s",["+",["len","s.free"],["call","chunkCount","start","pages"]],["len","s.records"],["-",["len","s.reservations"],["as","USize",1]]]
+                  ],
+                  [["return",["variant","Outcome","MetadataExhausted"]]],
+                  []
+                ],
+                ["put","s.reservations","i",["get","s.reservations",["-",["len","s.reservations"],["as","USize",1]]]],
+                ["pop","s.reservations"],
+                ["do",["call","seedFree","s","start","pages"]],
+                ["return",["call","buddyOk"]]
+              ],
+              []
+            ],
+            ["set","i",["+","i",["as","USize",1]]]
+          ]
+        ],
+        ["return",["variant","Outcome","NotReserved"]]
+      ]
+    },
+    {
+      "id": "statistics",
+      "params": [["s","BuddyState","mut"],["order","USize"]],
+      "result": "Stats",
+      "locals": [["out","Stats"],["i","USize"],["prev","U64"],["run","USize"],["b","FreeBlock"],["a","AllocationRecord"]],
+      "body": [
+        ["set","out.total","s.pages"],
+        ["set","i",["as","USize",0]],
+        ["set","prev",0],
+        ["set","run",["as","USize",0]],
+        [
+          "while",
+          ["<","i",["len","s.free"]],
+          [
+            ["set","b",["get","s.free","i"]],
+            ["if",["or",["==","i",["as","USize",0]],["!=","prev","b.extent.start"]],[["set","run",["as","USize",0]]],[]],
+            ["set","run",["+","run","b.extent.pages"]],
+            ["if",[">","run","out.longest"],[["set","out.longest","run"]],[]],
+            ["set","prev",["+","b.extent.start",["as","U64","b.extent.pages"]]],
+            ["set","out.free",["+","out.free","b.extent.pages"]],
+            ["if",["==","b.order","order"],[["set","out.byOrder",["+","out.byOrder",["as","USize",1]]]],[]],
+            ["set","i",["+","i",["as","USize",1]]]
+          ]
+        ],
+        ["set","i",["as","USize",0]],
+        [
+          "while",
+          ["<","i",["len","s.records"]],
+          [
+            ["set","a",["get","s.records","i"]],
+            ["if","a.active",[["set","out.busy",["+","out.busy","a.grant.extent.pages"]],["set","out.blocks",["+","out.blocks",["as","USize",1]]]],[]],
+            ["set","i",["+","i",["as","USize",1]]]
+          ]
+        ],
+        ["set","i",["as","USize",0]],
+        [
+          "while",
+          ["<","i",["len","s.reservations"]],
+          [["set","out.reserved",["+","out.reserved",["field",["field",["get","s.reservations","i"],"extent"],"pages"]]],["set","i",["+","i",["as","USize",1]]]]
+        ],
+        ["set","out.freeBytes",["*","out.free","s.pageBytes"]],
+        ["return","out"]
+      ]
+    },
+    {
+      "id": "validate",
+      "params": [["s","BuddyState","mut"]],
+      "result": "Outcome",
+      "locals": [
+        ["i","USize"],
+        ["b","FreeBlock"],
+        ["last","FreeBlock"],
+        ["pages","USize"],
+        ["j","USize"],
+        ["a","AllocationRecord"],
+        ["other","AllocationRecord"],
+        ["r","Reservation"]
+      ],
+      "body": [
+        ["if",["==","s.pages",["as","USize",0]],[["return",["variant","Outcome","PartialInitialization"]]],[]],
+        ["set","i",["as","USize",0]],
+        ["set","pages",["as","USize",0]],
+        [
+          "while",
+          ["<","i",["len","s.free"]],
+          [
+            ["set","b",["get","s.free","i"]],
+            [
+              "if",
+              [
+                "or",
+                ["not",["call","inside","s","b.extent"]],
+                [
+                  "or",
+                  ["not",["call","isPower","b.extent.pages"]],
+                  ["or",["!=",["%","b.extent.start",["as","U64","b.extent.pages"]],0],["!=","b.order",["call","pageOrder","b.extent.pages"]]]
+                ]
+              ],
+              [["return",["variant","Outcome","CorruptFreeList"]]],
+              []
+            ],
+            [
+              "if",
+              ["!=","i",["as","USize",0]],
+              [
+                ["if",[">",["+","last.extent.start",["as","U64","last.extent.pages"]],"b.extent.start"],[["return",["variant","Outcome","CorruptFreeList"]]],[]],
+                [
+                  "if",
+                  ["and",["==","last.extent.pages","b.extent.pages"],["==",["xor","last.extent.start",["as","U64","last.extent.pages"]],"b.extent.start"]],
+                  [["return",["variant","Outcome","MergeInvariant"]]],
+                  []
+                ]
+              ],
+              []
+            ],
+            ["set","last","b"],
+            ["set","pages",["+","pages","b.extent.pages"]],
+            ["set","i",["+","i",["as","USize",1]]]
+          ]
+        ],
+        ["set","i",["as","USize",0]],
+        [
+          "while",
+          ["<","i",["len","s.records"]],
+          [
+            ["set","a",["get","s.records","i"]],
+            [
+              "if",
+              "a.active",
+              [
+                [
+                  "if",
+                  [
+                    "or",
+                    ["not",["call","inside","s","a.grant.extent"]],
+                    [
+                      "or",
+                      ["not",["call","isPower","a.grant.extent.pages"]],
+                      [
+                        "or",
+                        ["!=",["%","a.grant.extent.start",["as","U64","a.grant.extent.pages"]],0],
+                        ["or",["!=","a.grant.order",["call","pageOrder","a.grant.extent.pages"]],["or",["==","a.grant.id",0],[">=","a.grant.id","s.nextId"]]]
+                      ]
+                    ]
+                  ],
+                  [["return",["variant","Outcome","CorruptRecord"]]],
+                  []
+                ],
+                ["set","j",["as","USize",0]],
+                [
+                  "while",
+                  ["<","j",["len","s.free"]],
+                  [
+                    ["if",["call","overlaps","a.grant.extent",["field",["get","s.free","j"],"extent"]],[["return",["variant","Outcome","CorruptRecord"]]],[]],
+                    ["set","j",["+","j",["as","USize",1]]]
+                  ]
+                ],
+                ["set","j",["as","USize",0]],
+                [
+                  "while",
+                  ["<","j","i"],
+                  [
+                    ["set","other",["get","s.records","j"]],
+                    [
+                      "if",
+                      ["and","other.active",["or",["==","other.grant.id","a.grant.id"],["call","overlaps","a.grant.extent","other.grant.extent"]]],
+                      [["return",["variant","Outcome","CorruptRecord"]]],
+                      []
+                    ],
+                    ["set","j",["+","j",["as","USize",1]]]
+                  ]
+                ],
+                ["set","pages",["+","pages","a.grant.extent.pages"]]
+              ],
+              []
+            ],
+            ["set","i",["+","i",["as","USize",1]]]
+          ]
+        ],
+        ["set","i",["as","USize",0]],
+        [
+          "while",
+          ["<","i",["len","s.reservations"]],
+          [
+            ["set","r",["get","s.reservations","i"]],
+            ["if",["not",["call","inside","s","r.extent"]],[["return",["variant","Outcome","CorruptRecord"]]],[]],
+            ["set","j",["as","USize",0]],
+            [
+              "while",
+              ["<","j",["len","s.free"]],
+              [
+                ["if",["call","overlaps","r.extent",["field",["get","s.free","j"],"extent"]],[["return",["variant","Outcome","CorruptFreeList"]]],[]],
+                ["set","j",["+","j",["as","USize",1]]]
+              ]
+            ],
+            ["set","j",["as","USize",0]],
+            [
+              "while",
+              ["<","j",["len","s.records"]],
+              [
+                ["set","other",["get","s.records","j"]],
+                ["if",["and","other.active",["call","overlaps","r.extent","other.grant.extent"]],[["return",["variant","Outcome","CorruptRecord"]]],[]],
+                ["set","j",["+","j",["as","USize",1]]]
+              ]
+            ],
+            ["set","j",["as","USize",0]],
+            [
+              "while",
+              ["<","j","i"],
+              [
+                ["if",["call","overlaps","r.extent",["field",["get","s.reservations","j"],"extent"]],[["return",["variant","Outcome","CorruptRecord"]]],[]],
+                ["set","j",["+","j",["as","USize",1]]]
+              ]
+            ],
+            ["set","pages",["+","pages","r.extent.pages"]],
+            ["set","i",["+","i",["as","USize",1]]]
+          ]
+        ],
+        ["if",["!=","pages","s.pages"],[["return",["variant","Outcome","PartialInitialization"]]],[]],
+        ["return",["call","buddyOk"]]
+      ]
+    },
+    {
+      "id": "diagnose",
+      "params": [["s","BuddyState","mut"],["kind","U64"]],
+      "result": "Outcome",
+      "locals": [
+        ["check","Outcome"],
+        ["i","USize"],
+        ["b","FreeBlock"],
+        ["saved","FreeBlock"],
+        ["a","AllocationRecord"],
+        ["savedA","AllocationRecord"],
+        ["half","USize"],
+        ["plan","MergePlan"]
+      ],
+      "body": [
+        ["set","check",["call","validate","s"]],
+        ["if",["not",["is","check","Ok"]],[["return","check"]],[]],
+        ["set","i",["as","USize",0]],
+        [
+          "if",
+          ["and",["==","kind",11],[">",["len","s.free"],["as","USize",0]]],
+          [
+            ["set","saved",["get","s.free","i"]],
+            ["set","b","saved"],
+            ["set","b.extent.pages",["as","USize",0]],
+            ["put","s.free","i","b"],
+            ["set","check",["call","validate","s"]],
+            ["put","s.free","i","saved"],
+            ["return","check"]
+          ],
+          []
+        ],
+        [
+          "if",
+          ["==","kind",12],
+          [
+            [
+              "while",
+              ["<","i",["len","s.records"]],
+              [
+                ["set","savedA",["get","s.records","i"]],
+                [
+                  "if",
+                  "savedA.active",
+                  [
+                    ["set","a","savedA"],
+                    ["set","a.grant.id",0],
+                    ["put","s.records","i","a"],
+                    ["set","check",["call","validate","s"]],
+                    ["put","s.records","i","savedA"],
+                    ["return","check"]
+                  ],
+                  []
+                ],
+                ["set","i",["+","i",["as","USize",1]]]
+              ]
+            ]
+          ],
+          []
+        ],
+        [
+          "if",
+          ["==","kind",15],
+          [
+            [
+              "while",
+              ["<","i",["len","s.free"]],
+              [
+                ["set","saved",["get","s.free","i"]],
+                [
+                  "if",
+                  [">","saved.extent.pages",["as","USize",1]],
+                  [
+                    ["set","half",["/","saved.extent.pages",["as","USize",2]]],
+                    ["set","b",["record","FreeBlock",["record","Span",["+","saved.extent.start",["as","U64","half"]],"half"],"saved.order"]],
+                    ["put","s.free","i","b"],
+                    ["set","plan",["call","planMerge","s","saved.extent.start","half"]],
+                    ["put","s.free","i","saved"],
+                    ["if",["is","plan","BadMerge"],[["return",["variant","Outcome","MergeInvariant"]]],[]],
+                    ["return",["call","buddyOk"]]
+                  ],
+                  []
+                ],
+                ["set","i",["+","i",["as","USize",1]]]
+              ]
+            ]
+          ],
+          []
+        ],
+        ["return",["variant","Outcome","InvalidRange"]]
+      ]
+    },
+    {
+      "id": "planMerge",
+      "params": [["s","BuddyState","mut"],["start","U64"],["pages","USize"]],
+      "result": "MergePlan",
+      "locals": [["absorbed","USize"],["peer","U64"],["i","USize"],["b","FreeBlock"],["inspect","Bool"]],
+      "body": [
+        ["set","absorbed",["as","USize",0]],
+        ["set","inspect",true],
+        [
+          "while",
+          "inspect",
+          [
+            ["set","peer",["xor","start",["as","U64","pages"]]],
+            ["set","i",["call","seekFree","s","peer"]],
+            [
+              "if",
+              ["and",["<","i",["len","s.free"]],["==",["field",["field",["get","s.free","i"],"extent"],"start"],"peer"]],
+              [
+                ["set","b",["get","s.free","i"]],
+                [
+                  "if",
+                  [
+                    "or",
+                    ["not",["call","inside","s","b.extent"]],
+                    [
+                      "or",
+                      ["not",["call","isPower","b.extent.pages"]],
+                      [
+                        "or",
+                        ["!=","b.order",["call","pageOrder","b.extent.pages"]],
+                        ["or",["!=",["%","b.extent.start",["as","U64","b.extent.pages"]],0],[">","b.extent.pages","pages"]]
+                      ]
+                    ]
+                  ],
+                  [["return",["variant","MergePlan","BadMerge"]]],
+                  []
+                ],
+                [
+                  "if",
+                  ["==","b.extent.pages","pages"],
+                  [
+                    ["if",["<","peer","start"],[["set","start","peer"]],[]],
+                    ["set","pages",["*","pages",["as","USize",2]]],
+                    ["set","absorbed",["+","absorbed",["as","USize",1]]]
+                  ],
+                  [["set","inspect",false]]
+                ]
+              ],
+              [["set","inspect",false]]
+            ]
+          ]
+        ],
+        ["return",["variant","MergePlan","ReadyMerge",["record","MergePath",["record","Span","start","pages"],"absorbed"]]]
+      ]
+    },
+    {
+      "id": "outcomeCode",
+      "params": [["value","Outcome"]],
+      "result": "U64",
+      "locals": [],
+      "body": [
+        ["if",["is","value","Ok"],[["return",0]],[]],
+        ["if",["is","value","NoSuitableBlock"],[["return",1]],[]],
+        ["if",["is","value","InvalidSize"],[["return",2]],[]],
+        ["if",["is","value","SizeOverflow"],[["return",3]],[]],
+        ["if",["is","value","InvalidRange"],[["return",4]],[]],
+        ["if",["is","value","AlreadyAllocated"],[["return",5]],[]],
+        ["if",["is","value","UnknownAllocation"],[["return",6]],[]],
+        ["if",["is","value","DoubleFree"],[["return",7]],[]],
+        ["if",["is","value","SizeMismatch"],[["return",8]],[]],
+        ["if",["is","value","Overlap"],[["return",9]],[]],
+        ["if",["is","value","Reserved"],[["return",10]],[]],
+        ["if",["is","value","CorruptFreeList"],[["return",11]],[]],
+        ["if",["is","value","CorruptRecord"],[["return",12]],[]],
+        ["if",["is","value","MetadataExhausted"],[["return",13]],[]],
+        ["if",["is","value","PartialInitialization"],[["return",14]],[]],
+        ["if",["is","value","MergeInvariant"],[["return",15]],[]],
+        ["if",["is","value","WrongOwner"],[["return",16]],[]],
+        ["if",["is","value","WrongOrder"],[["return",17]],[]],
+        ["if",["is","value","NotReserved"],[["return",18]],[]],
+        ["return",19]
+      ]
+    }
+  ]
+}

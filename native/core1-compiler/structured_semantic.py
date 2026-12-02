@@ -1,0 +1,321 @@
+"""Type-check mutable places and specialize statically bound operations in Core1."""
+from hashlib import sha256
+import json
+
+from frontend import Diagnostic, array, fields, name, require
+
+NUMBERS = {"U32", "U64", "USize"}
+SCALARS = (*sorted(NUMBERS), "Bool", "Unit")
+ARITHMETIC = {"+", "-", "*", "/", "%", "xor", "shl", "shr", "add.ok", "mul.ok"}
+COMPARISONS = {"==", "!=", "<", "<=", ">", ">="}
+
+
+def key(value):
+    return json.dumps(value, separators=(",", ":"), ensure_ascii=False)
+
+
+def demand(condition, code, detail):
+    if not condition:
+        raise Diagnostic(code, detail, "semantic", "frontend")
+
+
+def bindings(rows, *, mut=False):
+    seen = set()
+    for row in array(rows):
+        require(isinstance(row, list) and (len(row) == 2 or mut and len(row) == 3 and row[2] == "mut"),
+                "expected a named typed binding")
+        symbol = name(row[0])
+        require(isinstance(row[1], str), "type name required")
+        demand(symbol not in seen, "DuplicateBinding", symbol)
+        seen.add(symbol)
+    return rows
+
+
+class Analysis:
+    def __init__(self, model, policy):
+        self.policy = policy
+        self.types = {t: {"kind":"scalar", "words":1, "copy":True} for t in SCALARS}
+        self.decls = {}
+        self.funcs = {}
+        self.instances = {}
+        self.products = {}
+        self.working = set()
+        self.entry = model["project"]["entry"].split(".")
+        require(len(self.entry) == 2, "qualified structured entry required")
+        modules = set()
+        for module in array(model["modules"]):
+            fields(module, "id", "types", "functions")
+            mid = name(module["id"])
+            demand(mid not in modules, "DuplicateDefinition", mid)
+            modules.add(mid)
+            for decl in array(module["types"]):
+                require(isinstance(decl, dict), "expected a type declaration")
+                kind = "fields" if "fields" in decl else "variants"
+                fields(decl, "id", kind)
+                ident = name(decl["id"])
+                demand(ident not in self.decls and ident not in self.types, "DuplicateDefinition", ident)
+                require(bool(bindings(decl[kind])), "empty type declaration")
+                self.decls[ident] = decl
+            for f in array(module["functions"]):
+                require(isinstance(f, dict), "expected a function")
+                fields(f, "id", "params", "locals", "result", "body", *(k for k in ("typeParams","witnessParams") if k in f))
+                ident = name(f["id"])
+                demand(ident not in self.funcs, "DuplicateDefinition", ident)
+                bindings(f["params"], mut=True)
+                bindings(f["locals"])
+                array(f["body"])
+                require(isinstance(f["result"], str), "invalid result type")
+                ts = [name(x) for x in array(f.get("typeParams", []))]
+                demand(len(set(ts)) == len(ts), "DuplicateBinding", ident)
+                ws = {}
+                for w in array(f.get("witnessParams", [])):
+                    require(isinstance(w,list) and len(w)==3 and isinstance(w[2],str), "invalid witness signature")
+                    demand(name(w[0]) not in ws, "DuplicateBinding", w[0])
+                    ws[w[0]] = w
+                    require(all(isinstance(t,str) for t in array(w[1])), "invalid witness types")
+                self.funcs[ident] = (mid, f)
+        for t in self.decls:
+            self.layout(t)
+
+    def layout(self, t, active=()):
+        if t in self.types:
+            return self.types[t]
+        demand(t not in active and len(active)<64, "RecursiveValueLayout", t)
+        if t.startswith("Vec<") and t.endswith(">"):
+            element = t[4:-1]
+            demand(self.layout(element, (*active,t))["copy"], "NonCopyVectorElement", element)
+            self.types[t] = {"kind":"vec", "element":element, "words":3, "copy":False}
+        else:
+            demand(t in self.decls, "UnknownType", t)
+            decl = self.decls[t]
+            tag = "fields" if "fields" in decl else "variants"
+            items = [self.layout(child, (*active,t)) for _,child in decl[tag]]
+            copy = all(item["copy"] for item in items)
+            demand(tag == "fields" or copy, "OwnedSumPayload", t)
+            sizes = [item["words"] for item in items]
+            words = sum(sizes) if tag == "fields" else 1 + max(sizes)
+            demand(words <= 4096, "LayoutLimit", t)
+            self.types[t] = {"kind":"record" if tag=="fields" else "sum", tag:decl[tag], "copy":copy, "words":words}
+        return self.types[t]
+
+    def function(self, ident):
+        demand(isinstance(ident,str) and ident in self.funcs, "UnknownFunction", ident)
+        return self.funcs[ident][1]
+
+    def instance(self, ident, types, witnesses):
+        f = self.function(ident)
+        formal = f.get("typeParams", [])
+        specs = f.get("witnessParams", [])
+        demand(len(formal)==len(types) and len(specs)==len(witnesses), "SpecializationArity", ident)
+        env = dict(zip(formal,types))
+
+        def sub(t):
+            require(isinstance(t,str), "expected a type")
+            if t.startswith("Vec<") and t.endswith(">"):
+                return "Vec<"+sub(t[4:-1])+">"
+            return env.get(t,t)
+
+        for t in types:
+            self.layout(t)
+        for (_, args, result), target in zip(specs,witnesses):
+            sig = self.function(target)
+            demand(not sig.get("typeParams") and not sig.get("witnessParams") and
+                   sig["result"]==sub(result) and all(len(p)==2 for p in sig["params"]) and
+                   [p[1] for p in sig["params"]]==list(map(sub,args)), "WitnessSignature", target)
+        instance = ident
+        if types or witnesses:
+            signature = [ident,types,witnesses]
+            instance = "inst_"+sha256(key(signature).encode()).hexdigest()[:24]
+            demand(instance not in self.funcs and
+                   (len(self.instances)<256 or self.instances.get(instance)==signature),
+                   "SpecializationLimit", ident)
+            self.instances[instance] = signature
+        def bind(rows):
+            return [[p[0],sub(p[1]),*p[2:]] for p in rows]
+        params, locals_, result = bind(f["params"]), bind(f["locals"]), sub(f["result"])
+        if instance not in self.products and instance not in self.working:
+            demand(len(self.working)<96, "SpecializationDepth", ident)
+            self.working.add(instance)
+            checker = Body(self, params, locals_, result, sub, {w[0]:v for w,v in zip(specs,witnesses)})
+            body, returns = checker.block(f["body"])
+            demand(returns, "MissingReturn", ident)
+            self.products[instance] = {"id":instance,"params":params,"result":result,"locals":locals_,
+                                       "body":body,"exprTypes":checker.annotations}
+            self.working.remove(instance)
+        return instance,params,result
+
+    def run(self):
+        mid, entry = self.entry
+        f = self.function(entry)
+        demand(self.funcs[entry][0]==mid and not f["params"] and f["result"] in ("Unit","U64","U32"),
+               "InvalidEntry", self.entry)
+        for ident,(_,func) in self.funcs.items():
+            formals=set(func.get("typeParams",[]))
+            demand(not formals.intersection((*SCALARS,*self.decls)), "ShadowedType", ident)
+            for t in (func["result"],*(p[1] for p in [*func["params"],*func["locals"]]),
+                      *(t for _,args,result in func.get("witnessParams",[]) for t in [*args,result])):
+                while t.startswith("Vec<") and t.endswith(">"):
+                    t=t[4:-1]
+                demand(t in formals or t in self.decls or t in SCALARS, "UnknownType", t)
+            if not func.get("typeParams") and not func.get("witnessParams"):
+                self.instance(ident,[],[])
+        return {"format":"AURA.Core1.StructuredPlan/1","entry":entry,"types":self.types,
+                "functions":list(self.products.values()),"specializations":self.instances}
+
+
+class Body:
+    def __init__(self, program, params, locals_, result, substitute, witnesses):
+        self.p = program
+        self.sub = substitute
+        self.witnesses = witnesses
+        self.vars = {}
+        self.result = result
+        self.annotations = {}
+        demand(program.layout(result)["copy"], "OwnerEscape", result)
+        for param in params:
+            demand(len(param)==3 or program.layout(param[1])["copy"], "OwnerCopy", param[0])
+        for ident,t,*_ in [*params,*locals_]:
+            demand(ident not in self.vars, "DuplicateBinding", ident)
+            program.layout(t)
+            self.vars[ident] = t
+
+    def place(self, path):
+        require(isinstance(path,str), "assignable place required")
+        root,*parts = path.split(".")
+        demand(root in self.vars, "UnknownLocal", root)
+        t = self.vars[root]
+        for field in parts:
+            t = self.member(t,field,"fields")
+        return t
+
+    def member(self,t,member,kind):
+        name(member)
+        m = dict(self.p.layout(t).get(kind,[]))
+        demand(member in m, "UnknownMember", [t,member])
+        return m[member]
+
+    def expression(self,raw,expected=None):
+        if type(raw) is bool:
+            value,t = raw,"Bool"
+        elif type(raw) is int:
+            require(0<=raw<1<<64, "literal exceeds U64")
+            value,t = raw,"U64"
+        elif isinstance(raw,str):
+            value,t = raw,self.place(raw)
+            demand(self.p.layout(t)["copy"], "OwnerCopy", raw)
+        else:
+            require(isinstance(raw,list) and raw and isinstance(raw[0],str), "expected an expression")
+            value,t = self.operator(raw[0],raw[1:])
+        if expected is not None:
+            demand(t==expected, "StructuredTypeMismatch", [expected,t,raw])
+        self.annotations[key(value)] = t
+        return value,t
+
+    def expr(self,raw,expected):
+        return self.expression(raw,expected)[0]
+
+    def vector(self,path):
+        t=self.place(path)
+        layout=self.p.layout(t)
+        demand(layout["kind"]=="vec", "ExpectedVector", path)
+        return layout["element"]
+
+    def operator(self,op,args):
+        if op in ("apply","call","wcall"):
+            n=3 if op=="apply" else 1
+            require(len(args)>=n, "invalid call")
+            target=args[0]
+            if op=="wcall":
+                demand(isinstance(target,str) and target in self.witnesses, "UnknownWitness", target)
+                target=self.witnesses[target]
+            ts,ws=(list(map(self.sub,array(args[1]))),array(args[2])) if op=="apply" else ([],[])
+            target,params,result=self.p.instance(target,ts,ws)
+            demand(self.p.policy.edge(len(params),len(args)-n,len(params)==len(args)-n), "CallArity", target)
+            actual=[]
+            borrowed=set()
+            for p,arg in zip(params,args[n:]):
+                if len(p)==3:
+                    demand(self.place(arg)==p[1], "BorrowType", arg)
+                    demand(all(arg!=v and not arg.startswith(v+".") and not v.startswith(arg+".") for v in borrowed),
+                           "BorrowConflict", arg)
+                    borrowed.add(arg)
+                    actual.append(arg)
+                else:
+                    actual.append(self.expr(arg,p[1]))
+            return ["call",target,*actual],result
+        if op in ARITHMETIC|COMPARISONS|{"and","or"}:
+            require(len(args)==2,"binary operation arity")
+            a,t=self.expression(args[0])
+            b=self.expr(args[1],t)
+            allowed = t=="Bool" if op in ("and","or") else t in NUMBERS or (t=="Bool" and op in ("==","!="))
+            demand(allowed, "InvalidOperand", [op,t])
+            return [op,a,b],"Bool" if op in COMPARISONS|{"and","or","mul.ok","add.ok"} else t
+        if op=="not" and len(args)==1:
+            return [op,self.expr(args[0],"Bool")],"Bool"
+        if op=="as" and len(args)==2:
+            dest=self.sub(args[0])
+            v,t=self.expression(args[1])
+            demand(t in NUMBERS and (dest in ("USize","U64") or dest=="U32" and
+                   (t=="U32" or type(v) is int and v<1<<32)), "InvalidConversion", [t,dest])
+            return [op,dest,v],dest
+        if op=="record" and args:
+            t=self.sub(args[0])
+            layout=self.p.layout(t)
+            demand(layout["kind"]=="record" and layout["copy"], "OwnerCopy",t)
+            require(len(args)==1+len(layout["fields"]), "record arity")
+            return [op,t,*[self.expr(v,ft) for (_,ft),v in zip(layout["fields"],args[1:])]],t
+        if op=="field" and len(args)==2:
+            v,t=self.expression(args[0])
+            return [op,v,args[1]], self.member(t,args[1],"fields")
+        if op=="variant" and len(args) in (2,3):
+            t=self.sub(args[0])
+            ft=self.member(t,args[1],"variants")
+            if len(args)==2:
+                demand(ft=="Unit", "MissingPayload", args[1])
+            return [op,t,args[1],*([self.expr(args[2],ft)] if len(args)==3 else [])],t
+        if op in ("is","payload") and len(args)==2:
+            v,t=self.expression(args[0])
+            ft=self.member(t,args[1],"variants")
+            return [op,v,args[1]], "Bool" if op=="is" else ft
+        if op in ("len","get","reserve") and len(args)==(1 if op=="len" else 2):
+            elt=self.vector(args[0])
+            return [op,args[0],*([self.expr(args[1],"USize")] if len(args)==2 else [])], {"len":"USize","get":elt,"reserve":"Bool"}[op]
+        if op in ("eof","read") and not args:
+            return [op], "U64" if op=="read" else "Bool"
+        raise Diagnostic("UnknownStructuredOperation",[op,len(args)])
+
+    def block(self,rows):
+        result=[]
+        returns=False
+        for row in array(rows):
+            require(isinstance(row,list) and row and isinstance(row[0],str), "expected statement")
+            op,*args=row
+            if op=="return" and len(args)<=1:
+                demand(bool(args) or self.result=="Unit", "MissingResult", self.result)
+                result.append([op,*([self.expr(args[0],self.result)] if args else [])])
+                returns=True
+            elif op=="set" and len(args)==2:
+                t=self.place(args[0])
+                demand(self.p.layout(t)["copy"],"OwnerCopy",args[0])
+                result.append([op,args[0],self.expr(args[1],t)])
+            elif op in ("put","push","pop") and len(args)=={"put":3,"push":2,"pop":1}[op]:
+                t=self.vector(args[0])
+                result.append([op,args[0],*([self.expr(args[1],"USize")] if op=="put" else []),
+                               *([self.expr(args[-1],t)] if op!="pop" else [])])
+            elif op in ("if","while") and len(args)==(3 if op=="if" else 2):
+                cond=self.expr(args[0],"Bool")
+                demand(self.p.policy.edge(1,1,True),"RejectedCondition",op)
+                yes,yr=self.block(args[1])
+                if op=="if":
+                    no,nr=self.block(args[2])
+                    returns=returns or yr and nr
+                    result.append([op,cond,yes,no])
+                else:
+                    result.append([op,cond,yes])
+            elif op in ("write","do") and len(args)==1:
+                v,t=self.expression(args[0])
+                demand(op=="do" or t=="U64", "StructuredTypeMismatch", [op,t])
+                result.append([op,v])
+            else:
+                raise Diagnostic("UnknownStructuredStatement", [op,len(args)])
+        return result,returns

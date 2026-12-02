@@ -1,0 +1,60 @@
+{
+  "format": "AURA.Core1.StructuredSchemaAcceptance/1",
+  "refused": {
+    "catalog-version": [
+      "project",
+      "catalogs"
+    ],
+    "feature-version": [
+      "project",
+      "requires",
+      4
+    ],
+    "foreign-capability": [
+      "project",
+      "requires",
+      5
+    ],
+    "integer-too-wide": [
+      "modules",
+      0
+    ],
+    "invalid-payload": [
+      "modules",
+      0
+    ],
+    "missing-else": [
+      "modules",
+      0
+    ],
+    "module-path": [
+      "modules",
+      0
+    ],
+    "non-place-vector": [
+      "modules",
+      0
+    ],
+    "put-index-missing": [
+      "modules",
+      0
+    ],
+    "unknown-expression": [
+      "modules",
+      0
+    ]
+  },
+  "resolvedModules": [
+    "buddy",
+    "memoryMap",
+    "console"
+  ],
+  "schema": "sha256:b0688fce8a7ed523c5eac5103ea6d1e98ab0ed548efc978f9ebd27c7c3f81f06",
+  "status": "Accepted",
+  "valid": [
+    "project.cj1",
+    "resolved physical memory",
+    "flow/search.cj1",
+    "hardening/wideSizes.cj1"
+  ]
+}

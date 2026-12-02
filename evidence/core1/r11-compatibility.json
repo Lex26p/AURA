@@ -1,0 +1,114 @@
+{
+  "inspections": [
+    {
+      "profile": "Core0",
+      "source": "archive/core0-rc1/native/stage2/examples/modules.cj1",
+      "sourceHash": "sha256:0c9d44d9bada9e964d1c72296ec19677f3c4e6ab79a3b87c20d813ef811d484a"
+    },
+    {
+      "profile": "Core1",
+      "source": "examples/lookup.cj1",
+      "sourceHash": "sha256:bfe24b00dd43451ca4fa1e1016ce2603a27b2c568ae84e35ee4810e3958970d5"
+    },
+    {
+      "profile": "Core1",
+      "source": "examples/generics.cj1",
+      "sourceHash": "sha256:7a558340c9be8a9852739aa870262c02dc7c8e2a9537db2219ad5ace1b8de687"
+    },
+    {
+      "profile": "Core1",
+      "source": "examples/slices.cj1",
+      "sourceHash": "sha256:3d07fb623882a07652de42741382de5057623ccd4736ded28999ee274b131b2e"
+    },
+    {
+      "profile": "Core1",
+      "source": "examples/allocation/buffer.cj1",
+      "sourceHash": "sha256:5f79ac8ec113d1109e78f3dc2eeb309bc67d73d9e87bd2c8323fa3e0b4eaa87d"
+    },
+    {
+      "profile": "Core1",
+      "source": "examples/concurrency/resume.cj1",
+      "sourceHash": "sha256:28dfecf7c4f18b348df1026e367a77adaf5102611a94a267c50b6bb013341a1e"
+    },
+    {
+      "profile": "Core1",
+      "source": "examples/concurrency/fifo.cj1",
+      "sourceHash": "sha256:f6b514331db0661d7f6fdb034bbc9ea52495cfa59d71519fd827f125f4276a45"
+    },
+    {
+      "profile": "Core1",
+      "source": "examples/system/integrated.cj1",
+      "sourceHash": "sha256:db95ae248519803921359a5b5e65d07db9a9d45941f9086de589ff13d69d4647"
+    },
+    {
+      "profile": "Core1",
+      "source": "examples/flow/search.cj1",
+      "sourceHash": "sha256:eef42a02d5946f7e426a52e211fa0caceac953ff80efad40944e0b04791416ad"
+    },
+    {
+      "profile": "Core1",
+      "source": "examples/ownership/container.cj1",
+      "sourceHash": "sha256:c1b82e0febf0b196b410672f5cd2529fad1d97fbd339f4a454e7b5016bfee0e5"
+    },
+    {
+      "profile": "Core1",
+      "source": "examples/hardening/wideSizes.cj1",
+      "sourceHash": "sha256:ca066ec6d3f91811cfb472fccb2786b3fd86efa5ee419b55e72d182ad41a942c"
+    },
+    {
+      "profile": "Core1",
+      "source": "examples/hardening/ownership.cj1",
+      "sourceHash": "sha256:7790df20b33d527da7ec88993486735ee5e5ec42d92d8321e0d9684b8a0faf8c"
+    }
+  ],
+  "lookup": {
+    "elf": "sha256:95f7605dedd7e38c5c96278c40ac963d8f4eb338902c572639f94a88761d4049",
+    "observed": {
+      "createdFiles": {},
+      "exit": 41,
+      "stderrHex": "",
+      "stdoutHex": ""
+    }
+  },
+  "status": "Accepted",
+  "wideSizes": {
+    "elf": "sha256:882961ba00d787f75a4ce7519b11621f13a778de2d7fc09d19462ea5b03c563e",
+    "runs": [
+      {
+        "exit": 0,
+        "input": "0",
+        "stdout": "110000000000000000000000030000000000000003000000ffffffffffffffff"
+      },
+      {
+        "exit": 0,
+        "input": "7",
+        "stdout": "110000001c000000000000001f000000000000001f000000ffffffffffffffff"
+      },
+      {
+        "exit": 12,
+        "input": "4294967295",
+        "stdout": "11000000fcffffff03000000ffffffff03000000"
+      },
+      {
+        "exit": 12,
+        "input": "4294967296",
+        "stdout": "1100000000000000040000000300000004000000"
+      },
+      {
+        "exit": 12,
+        "input": "1152921504606846979",
+        "stdout": "110000000c000000000000400f00000000000040"
+      },
+      {
+        "exit": 11,
+        "input": "4611686018427387904",
+        "stdout": "11000000"
+      },
+      {
+        "exit": 13,
+        "input": "18446744073709551615",
+        "stdout": "11000000"
+      }
+    ]
+  }
+}

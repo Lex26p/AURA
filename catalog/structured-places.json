@@ -1,0 +1,11 @@
+{
+  "id": "structured-places",
+  "version": 1,
+  "platform": "linux-x64/1",
+  "values": ["Unit", "Bool", "U32", "U64", "USize", "record", "sum", "Vec<T>"],
+  "ownership": "Local owners with lexical destruction; exclusive mut parameters; copyable vector elements",
+  "expressions": ["as", "+", "-", "*", "/", "%", "xor", "shl", "shr", "add.ok", "mul.ok", "==", "!=", "<", "<=", ">", ">=", "and", "or", "not", "record", "field", "variant", "is", "payload", "call", "apply", "wcall", "len", "get", "reserve", "read", "eof"],
+  "statements": ["set", "put", "push", "pop", "if", "while", "return", "do", "write"],
+  "wire": "unsigned little-endian 64-bit words",
+  "lowering": "checked structured places with native 64-bit cells and SysV AMD64 platform calls"
+}

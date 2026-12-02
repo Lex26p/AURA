@@ -1,0 +1,79 @@
+{
+  "buildID": "sha256:c71061ddd2b9c3e9aa5a75415c3e47e373f9b392e32c3ed2219348d4872c555d",
+  "cases": [
+    {
+      "order": 0,
+      "pages": 0,
+      "powerOfTwo": false
+    },
+    {
+      "order": 0,
+      "pages": 1,
+      "powerOfTwo": true
+    },
+    {
+      "order": 1,
+      "pages": 2,
+      "powerOfTwo": true
+    },
+    {
+      "order": 2,
+      "pages": 7,
+      "powerOfTwo": false
+    },
+    {
+      "order": 3,
+      "pages": 9,
+      "powerOfTwo": false
+    },
+    {
+      "order": 4,
+      "pages": 16,
+      "powerOfTwo": true
+    },
+    {
+      "order": 40,
+      "pages": 1099511627776,
+      "powerOfTwo": true
+    },
+    {
+      "order": 49,
+      "pages": 844424930131968,
+      "powerOfTwo": false
+    },
+    {
+      "order": 63,
+      "pages": 9223372036854775808,
+      "powerOfTwo": true
+    },
+    {
+      "order": 63,
+      "pages": 18446744073709551615,
+      "powerOfTwo": false
+    }
+  ],
+  "elf": "sha256:b7e3ea1f06449a2a18c32a753ab1260c6e9a2ae237b289435be78e5b5b0ec7ce",
+  "format": "AURA.Core1.StructuredLanguageAcceptance/1",
+  "machineCalls": {
+    "evenFactor": {
+      "isPower": 1
+    },
+    "isPower": {
+      "evenFactor": 1
+    },
+    "pageOrder": {
+      "pageOrder": 1
+    }
+  },
+  "manifest": "sha256:f5b2ea680c27ae7776ba338167d3585da8b2885c887bce88cdb9a890388f9f27",
+  "publishedELFPreserved": true,
+  "rejections": {
+    "alias": "BorrowConflict",
+    "arity": "CallArity",
+    "layout": "RecursiveValueLayout",
+    "owner": "OwnerCopy",
+    "type": "StructuredTypeMismatch",
+    "witness": "WitnessSignature"
+  },
+  "status": "Accepted"
+}

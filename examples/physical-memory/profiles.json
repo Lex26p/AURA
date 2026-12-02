@@ -1,0 +1,23 @@
+{
+  "A": {
+    "pageBytes": 4096,
+    "baseBytes": 0,
+    "pages": 128,
+    "metadataBudget": 256,
+    "mapOffsetPagesCountKind": [[80,48,0],[64,16,1],[0,16,0],[16,8,1],[24,40,0]]
+  },
+  "B": {
+    "pageBytes": 4096,
+    "baseBytes": 8589934592,
+    "pages": 786432,
+    "metadataBudget": 2048,
+    "mapOffsetPagesCountKind": [[737280,16384,0],[245760,16384,0],[0,16384,0],[491520,16384,0]]
+  },
+  "C": {
+    "pageBytes": 4096,
+    "baseBytes": 34359738368,
+    "pages": 8388608,
+    "metadataBudget": 8192,
+    "mapOffsetPagesCountKind": [[1,8388607,0],[0,1,1]]
+  }
+}

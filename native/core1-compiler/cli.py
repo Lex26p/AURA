@@ -63,7 +63,7 @@ def pinned_compiler(path, model):
             raise ValueError("inconsistent identity or hash")
         available = manifest.get("capabilities", {"closed-sums":1})
         if version=="R9/1":
-            available = {**available,**HOST_EXTENSIONS}
+            available = {**available,**HOST_EXTENSIONS,"structured-places":1}
         for requested in model["project"]["requires"]:
             if available.get(requested["id"]) != requested["version"]:
                 raise Diagnostic("UnsupportedCompilerCapability",requested["id"]+"/1","bootstrap","frontend")
@@ -155,9 +155,17 @@ def checked_backend(work,producer,sir_file,lowered):
     return program,ir,w5,expected,checked,artifacts
 
 
-def build_program(model,output,compiler,work,provider_path=None,script_path=None,library_receipt=None):
+def build_program(model,output,compiler,work,provider_path=None,script_path=None,library_receipt=None,source_files=None):
     import bootstrap
     import carrier
+    if {"id":"structured-places","version":1} in model["project"]["requires"]:
+        import structured_build
+        if provider_path or script_path or library_receipt is not None:
+            raise Diagnostic("IncompatibleLinkInputs","structured-places uses explicit local modules","profile",None)
+        if compiler is None and not os.path.lexists(DEFAULT):
+            install_producer(DEFAULT)
+        image,producer = pinned_compiler(Path(compiler or DEFAULT),model)
+        return structured_build.build(model,output,work,image,producer,source_files or {})
     if uses_flow(model):
         import flow_build
         if provider_path or script_path or model["project"].get("system"):
@@ -351,7 +359,14 @@ def main():
     if args.command=="inspect":
         model,profile = read_project(args.source)
         if profile=="Core1":
-            if uses_flow(model):
+            if {"id":"structured-places","version":1} in model["project"]["requires"]:
+                import structured_build
+                resolved,_ = structured_build.resolve(model,args.source.resolve().parent)
+                if not os.path.lexists(DEFAULT):
+                    install_producer(DEFAULT)
+                image,_ = pinned_compiler(DEFAULT,model)
+                structured_build.analyze(resolved,image)
+            elif uses_flow(model):
                 import flow_semantic
                 flow_semantic.inspect(model)
             elif uses_system(model):
@@ -400,6 +415,12 @@ def main():
             artifacts = {p.name:p for p in (work/"program.build").iterdir() if p.is_file()}
             return {**receipt,**publish(output,program,manifest,artifacts)}
         resolution = None
+        if {"id":"structured-places","version":1} in model["project"]["requires"]:
+            import structured_build
+            if any((args.lock,args.package_store,args.ffi_provider,args.linker_script)):
+                raise Diagnostic("IncompatibleLinkInputs","structured-places uses explicit local modules","profile",None)
+            resolved,sources = structured_build.resolve(model,args.source.resolve().parent,output)
+            return build_program(resolved,output,args.compiler,work,source_files={"project":file_hash(source),**sources})
         if args.lock is not None or args.package_store is not None:
             model,resolution = module_package.resolve(model,args.lock,args.package_store)
         return build_program(model,output,args.compiler,work,args.ffi_provider,args.linker_script,resolution)

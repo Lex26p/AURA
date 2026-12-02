@@ -1,0 +1,168 @@
+{
+  "elf": "sha256:4fd7655c9e4c314030c32937fe3f7baa92c79f423cd422a57bebf037dca0347e",
+  "fixtures": "sha256:bf5199fffa7413c22cf775a748329133a04d892904d7013c6a3645220749ab6c",
+  "negatives": {
+    "already-allocated": 5,
+    "corrupt-allocation-record": 12,
+    "corrupt-free-block": 11,
+    "double-free": 7,
+    "external-fragmentation": 1,
+    "invalid-merge": 15,
+    "metadata-allocation": 13,
+    "no-suitable-block": 1,
+    "outside-window": 4,
+    "partial-initialization": 14,
+    "reservation-overlap": 9,
+    "size-mismatch": 8,
+    "size-overflow": 3,
+    "stale-receipt": 19,
+    "system-reservation-is-permanent": 10,
+    "system-reserved": 10,
+    "unknown-allocation": 6,
+    "unsupported-order": 17,
+    "user-reserved": 10,
+    "wrong-owner": 16,
+    "zero-count": 2
+  },
+  "oracle": "sha256:21f367d5669b0246ceb89866d946b4b8dfc4ff9301ac35c7160b73c7f97d46af",
+  "profiles": {
+    "A": {
+      "allocated": 2,
+      "automaticGrants": 0,
+      "baseBytes": 0,
+      "checkedReplies": 46,
+      "commands": 45,
+      "errors": {
+        "already-allocated": 5,
+        "corrupt-allocation-record": 12,
+        "corrupt-free-block": 11,
+        "double-free": 7,
+        "invalid-merge": 15,
+        "no-suitable-block": 1,
+        "outside-window": 4,
+        "reservation-overlap": 9,
+        "size-mismatch": 8,
+        "size-overflow": 3,
+        "stale-receipt": 19,
+        "system-reservation-is-permanent": 10,
+        "system-reserved": 10,
+        "unknown-allocation": 6,
+        "unsupported-order": 17,
+        "user-reserved": 10,
+        "wrong-owner": 16,
+        "zero-count": 2
+      },
+      "finalFreePages": 104,
+      "firstGrant": [
+        0,
+        1,
+        2
+      ],
+      "initialFreePages": 104,
+      "inputHash": "sha256:b0fd493beb5cf3db01bfde57a17879fa221aeaac1ca59b11aa11f08d07b4e19a",
+      "outputHash": "sha256:ade375e24694606d1536a8abdc3163f14982b261b64b7491fef5f1010cb8940f",
+      "pages": 128,
+      "windowBytes": 524288
+    },
+    "B": {
+      "allocated": 136,
+      "automaticGrants": 40,
+      "baseBytes": 8589934592,
+      "checkedReplies": 341,
+      "commands": 340,
+      "errors": {},
+      "finalFreePages": 65536,
+      "firstGrant": [
+        8589934592,
+        1,
+        1
+      ],
+      "initialFreePages": 65536,
+      "inputHash": "sha256:d174501ca70ef7a3cd48cc601c771270d85f6d80c436a3742331b482128a1d16",
+      "outputHash": "sha256:7c5586dc267b569c44410183834e82487adef26194027f626160eb1bf4cd10d1",
+      "pages": 786432,
+      "windowBytes": 3221225472
+    },
+    "C": {
+      "allocated": 256,
+      "automaticGrants": 0,
+      "baseBytes": 34359738368,
+      "checkedReplies": 564,
+      "commands": 563,
+      "errors": {
+        "external-fragmentation": 1
+      },
+      "finalFreePages": 8388607,
+      "firstGrant": [
+        34426847232,
+        1,
+        14
+      ],
+      "fragmentation": {
+        "freePages": 4194303,
+        "freeRuns": 256,
+        "largestFreeRun": 16384,
+        "requestPages": 32768
+      },
+      "initialFreePages": 8388607,
+      "inputHash": "sha256:863ab2b5908ea19c80e156a2a2aebd2c76da36ebccf4a23086f11ecce53191de",
+      "outputHash": "sha256:d4a99c9f8ebc6dd1faea255125d62d27616960a5688140cc33a9b8977321952d",
+      "pages": 8388608,
+      "windowBytes": 34359738368
+    }
+  },
+  "quota": {
+    "partialInitialization": {
+      "code": 14,
+      "inputHash": "sha256:019352aae984f69536a48eb466ad12b89de7e5468e76a06fba089a63a907767d",
+      "outputHash": "sha256:ab3fd79ec6b9b0f6b9555a5624b7b50561b1c4907fe1323b5e2adfc5e5d6f080"
+    },
+    "platformMetadataRefusal": {
+      "code": 13,
+      "requestedInputEntries": 67108864,
+      "rlimitAS": 25165824
+    },
+    "retainedState": {
+      "allocated": 1,
+      "automaticGrants": 1,
+      "baseBytes": 0,
+      "checkedReplies": 10,
+      "commands": 9,
+      "errors": {
+        "metadata-allocation": 13
+      },
+      "finalFreePages": 8,
+      "firstGrant": [
+        0,
+        1,
+        2
+      ],
+      "initialFreePages": 8,
+      "inputHash": "sha256:42744cd9fbf1d82da62b31e70ba2828bfb8418e49b0b1166f1935c1657a120f7",
+      "outputHash": "sha256:d8a5d5337b7b7f98216fd63330a4ae44f2e258d530abd1f30d78cc536c4abc72",
+      "pages": 8,
+      "windowBytes": 32768
+    },
+    "twoSlotCoalescence": {
+      "allocated": 1,
+      "automaticGrants": 1,
+      "baseBytes": 0,
+      "checkedReplies": 6,
+      "commands": 5,
+      "errors": {},
+      "finalFreePages": 2,
+      "firstGrant": [
+        0,
+        1,
+        0
+      ],
+      "initialFreePages": 2,
+      "inputHash": "sha256:366fc8b4bef30d9d7392807065da68797ed8568ea574bb75f261790a539bc528",
+      "outputHash": "sha256:b3deb2995760ce3a0283415785cc8435a1c80449299600fc3ee0bb643b220390",
+      "pages": 2,
+      "windowBytes": 8192
+    }
+  },
+  "status": "Accepted",
+  "target": "Linux x86-64"
+}

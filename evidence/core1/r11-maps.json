@@ -1,0 +1,60 @@
+{
+  "buildID": "sha256:151717d9728e65137c8700c2c6c31fd73b7a5318f1b0b8e764bb3e46785f223b",
+  "elf": "sha256:4fd7655c9e4c314030c32937fe3f7baa92c79f423cd422a57bebf037dca0347e",
+  "emptyMapRange": [
+    274877906944,
+    10,
+    1
+  ],
+  "frame": {
+    "extraWord": 22,
+    "missingWordExit": 64,
+    "partialWordExit": 64,
+    "truncatedOutputBytes": 0
+  },
+  "highAddress": 274877906944,
+  "normalizedRanges": [
+    [
+      274877906944,
+      1,
+      1
+    ],
+    [
+      274877911040,
+      6,
+      0
+    ],
+    [
+      274877935616,
+      3,
+      1
+    ]
+  ],
+  "rejected": {
+    "above-window": 4,
+    "below-window": 4,
+    "byte-count-overflow": 3,
+    "empty-entry": 2,
+    "end-address-overflow": 3,
+    "initial-metadata-refusal": 13,
+    "invalid-page-size": 4,
+    "overlap-after-sort": 9,
+    "partial-initialization": 14,
+    "unaligned-address": 4,
+    "unknown-map-kind": 20,
+    "window-overflow": 3,
+    "zero-page-size": 2
+  },
+  "statistics": [
+    10,
+    6,
+    0,
+    4,
+    0,
+    6,
+    24576,
+    2
+  ],
+  "status": "Accepted",
+  "testSource": "sha256:8f45309a641c26b3b3655bd00c6c96844d3723fa4e2e8e50c6467c942e7121de"
+}
