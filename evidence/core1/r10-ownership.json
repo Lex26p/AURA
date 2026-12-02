@@ -1,0 +1,229 @@
+{
+  "buildID": "sha256:a055cbee6a7aa9cbee212a7a23e5f9850aea62752f9a6e5bda7de97306c9a9cf",
+  "compiler": "sha256:5763da4ce94acffc78e5a2280cd081d9b2c2355f4dc8d2fc40ad74003a448613",
+  "controlledLink": {
+    "applicationBytes": 23854,
+    "applicationObjects": {
+      "start.o": "sha256:878d9668f22b9b462517b676f0221df9db592fc8fe31476a744eee2944e566a6",
+      "unit0001.o": "sha256:b3eed5e15a1d18464c56153b40767c9e5e7acf67128bf6dd007dc74a075fb92d",
+      "unit0002.o": "sha256:7c33f426b6929dee7e0b95ef6a51a5f0bc86e5c0ea2215bec225479fea821b85",
+      "unit0003.o": "sha256:6a84831858971d4a9e75725098df9747df961b4eb7e8b802d4ae374b69fc0f8d",
+      "unit0004.o": "sha256:d1d6cf404fe1b3aa285b371b35a6e54c982ab3c6f6dede6e7a9a342043e0d775",
+      "unit0005.o": "sha256:6a8fe545113e467ddac626b2e17a6afb770b377f4f9ba98cbe1081f754acde8d",
+      "unit0006.o": "sha256:b6f0cd854dfa55763cae0792f86b543c065d2430dc7478eabe11c5f016272432",
+      "unit0007.o": "sha256:a292605d0603dde15bf70e8d84e5f0f6f61af5f9e199d783a82bc9c53a347156",
+      "unit0008.o": "sha256:5b34433e2bfc4fc6857d225e6826f26be0a71ed881b7403353abb403952e0f88",
+      "unit0009.o": "sha256:86f7bd047eaa0c405f6d81818b8053ab05d483a46aceec8e113faaddfe0fd530",
+      "unit0010.o": "sha256:4f6fb6e353c483581d8cc68a1ec808ee083513934014567c6457cf98572b5272"
+    },
+    "elf": "sha256:2d259f0f958519442d270122d29d0ee3751af2f87f7389b46cd782c1c4d53b0f",
+    "fixtureObject": "sha256:acb8e0c3cb177abc4fd35c309098991b5df4fb12437796b641bc2478fe5a4660",
+    "fixtureSource": "sha256:5d3ed3a48d041894b239d3f1bc7a2aaeb064c34a010f63a3ed568077194d54df",
+    "ordinaryBuildID": "sha256:a055cbee6a7aa9cbee212a7a23e5f9850aea62752f9a6e5bda7de97306c9a9cf",
+    "relocations": 111,
+    "runtimeObjects": [
+      "sha256:521845c7c482b1de6a2b48635178644e5dfed301dce024f98702e9e8961441a0",
+      "sha256:2341c42263e81caa40f4230e734187b381595a0e70cbf0626dfd72f6a671a842"
+    ]
+  },
+  "elf": "sha256:1247b0a9358e1336b0c23a0208f4a212ec1db2019d4d7f42f7a6ecee21f569df",
+  "format": "AURA.Core1.ResourceAcceptance/1",
+  "interruptedPartial": {
+    "addressSpaceLimit": null,
+    "events": [
+      {
+        "action": 1,
+        "identity": 2,
+        "provider": 77,
+        "status": 0,
+        "value": 11
+      },
+      {
+        "action": 1,
+        "identity": 3,
+        "provider": 77,
+        "status": 0,
+        "value": 22
+      },
+      {
+        "action": 1,
+        "identity": 4,
+        "provider": 77,
+        "status": 0,
+        "value": 33
+      },
+      {
+        "action": 1,
+        "identity": 5,
+        "provider": 77,
+        "status": 0,
+        "value": 44
+      },
+      {
+        "action": 2,
+        "identity": 5,
+        "provider": 77,
+        "status": 0,
+        "value": 44
+      },
+      {
+        "action": 2,
+        "identity": 4,
+        "provider": 77,
+        "status": 0,
+        "value": 33
+      },
+      {
+        "action": 3,
+        "identity": 3,
+        "provider": 77,
+        "status": 8,
+        "value": 22
+      },
+      {
+        "action": 2,
+        "identity": 3,
+        "provider": 77,
+        "status": 0,
+        "value": 22
+      },
+      {
+        "action": 2,
+        "identity": 2,
+        "provider": 77,
+        "status": 0,
+        "value": 11
+      }
+    ],
+    "exit": 0,
+    "mode": 0,
+    "words": [
+      6,
+      8
+    ]
+  },
+  "largeVector": {
+    "addressSpaceLimit": null,
+    "events": [],
+    "exit": 0,
+    "mode": 3,
+    "words": [
+      1048577,
+      524288,
+      0
+    ]
+  },
+  "linuxOOM": {
+    "addressSpaceLimit": 50331648,
+    "events": [],
+    "exit": 0,
+    "mode": 1,
+    "words": [
+      1,
+      111
+    ]
+  },
+  "native": {
+    "elf": "sha256:19e1107a764155f26ce7008c97a2fb48d3047fec9ca2666b9610ee446f435deb",
+    "observations": [
+      "dynamic-owned-regions live=1200 stale=StaleIdentity",
+      "large-growth words=1048578 checked=start,middle,end",
+      "partial-release refusal=ReleaseFailed identity=preserved retry=Ok repeat=StaleIdentity",
+      "concurrent-release winner=1 stale=1",
+      "uncertain=ReleaseUncertain parked-exit=76 metadata=MetadataExhausted",
+      "64-bit-identity high=4294967296 exhausted=IdentifierExhausted size=SizeOverflow"
+    ],
+    "probe": "sha256:eaa20a42098ac2c016fadf8eee686dd9e78cdc6da635b170f4fc4568692b624a",
+    "runtime": "sha256:d6d01ac621926e4e845556979db464a15ae0331db7b2d43b80e410dbdaf94e30"
+  },
+  "ordinaryPartial": {
+    "addressSpaceLimit": null,
+    "events": [
+      {
+        "action": 1,
+        "identity": 2,
+        "provider": 77,
+        "status": 0,
+        "value": 11
+      },
+      {
+        "action": 1,
+        "identity": 3,
+        "provider": 77,
+        "status": 0,
+        "value": 22
+      },
+      {
+        "action": 1,
+        "identity": 4,
+        "provider": 77,
+        "status": 0,
+        "value": 33
+      },
+      {
+        "action": 1,
+        "identity": 5,
+        "provider": 77,
+        "status": 0,
+        "value": 44
+      },
+      {
+        "action": 2,
+        "identity": 5,
+        "provider": 77,
+        "status": 0,
+        "value": 44
+      },
+      {
+        "action": 2,
+        "identity": 4,
+        "provider": 77,
+        "status": 0,
+        "value": 33
+      },
+      {
+        "action": 2,
+        "identity": 3,
+        "provider": 77,
+        "status": 0,
+        "value": 22
+      },
+      {
+        "action": 2,
+        "identity": 2,
+        "provider": 77,
+        "status": 0,
+        "value": 11
+      }
+    ],
+    "exit": 0,
+    "mode": 0,
+    "words": [
+      6
+    ]
+  },
+  "refusals": {
+    "lose-recovery-ticket": {
+      "code": "UntransferredOwner",
+      "previousPreserved": true,
+      "published": false
+    },
+    "release-while-borrowed": {
+      "code": "BorrowConflict",
+      "previousPreserved": true,
+      "published": false
+    },
+    "ticket-used-as-live-lease": {
+      "code": "InvalidOwnershipType",
+      "previousPreserved": true,
+      "published": false
+    },
+    "unchecked-creation": {
+      "code": "FallibleResourceOperation",
+      "previousPreserved": true,
+      "published": false
+    }
+  },
+  "source": "sha256:7790df20b33d527da7ec88993486735ee5e5ec42d92d8321e0d9684b8a0faf8c",
+  "status": "Accepted"
+}

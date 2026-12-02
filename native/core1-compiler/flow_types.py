@@ -2,6 +2,8 @@
 from frontend import Diagnostic
 from generic_semantic import COPY, Program, digest
 
+INTEGER_BITS={"U8":8,"U32":32,"USize":64,"U64":64}
+WIDE=("USize","U64")
 
 def fail(code, detail):
     raise Diagnostic(code, detail, "flow", "frontend")
@@ -34,13 +36,31 @@ class Types:
         for scalar in ("U8","U32","Unit"):
             self.layouts[scalar]={"kind":"scalar","words":int(scalar!="Unit"),"copy":True,
                                   "typeID":digest("scalar-type",{"profile":"Core1/1","id":scalar})}
+        if self.capabilities.get("target-sizes")==1:
+            for scalar in WIDE:
+                self.layouts[scalar]={"kind":"scalar","words":2,"copy":True,
+                    "typeID":digest("target-scalar",["linux-sysv-amd64","target-sizes/1",scalar])}
+            self.layouts["SizeError"]={"kind":"sum","words":1,"copy":True,
+                "typeID":digest("target-scalar",["target-sizes/1","SizeError"]),
+                "variants":[{"id":name,"type":"Unit","tag":i}
+                            for i,name in enumerate(("SizeOverflow","InvalidConversion"))]}
+        self.owner_words=1
+        if self.capabilities.get("resource-results")==1:
+            from flow_ownership import ERRORS
+            self.owner_words=2
+            self.layouts["PendingRelease"]={"kind":"pending","words":2,"copy":False,
+                "typeID":digest("cleanup-ticket","resource-results/1")}
+            self.layouts["StorageError"]={"kind":"sum","words":1,"copy":True,
+                "typeID":digest("storage-error",["resource-results/1",ERRORS]),
+                "variants":[{"id":e,"type":"Unit","tag":i} for i,e in enumerate(ERRORS,1)]}
         for mid,m in self.mods.items():
             for decl in m.get("interfaces",[]):
                 if mid+"."+decl["id"]!="traits.Copy" or decl["version"]!=1 or self.copy_interface:
                     fail("UnknownConstraint",decl)
                 self.copy_interface=True
             for w in m.get("witnesses",[]):
-                if w["type"] not in ("U8","U32") or w["version"]!=1 or w["interface"]!=COPY:
+                if (not isinstance(w["type"],str) or w["type"] not in INTEGER_BITS or
+                        w["type"] not in self.layouts or w["version"]!=1 or w["interface"]!=COPY):
                     fail("InvalidWitness",w)
                 if mid!="traits":
                     fail("OrphanWitness",{"module":mid,"witness":w["id"],"interface":"traits.Copy"})
@@ -80,7 +100,7 @@ class Types:
                     fail("UnknownConstraint",qid)
                 if not self.layouts[arg]["copy"]:
                     fail("UnsatisfiedConstraint",{"definition":qid,"type":arg,"interface":"traits.Copy"})
-                if arg in ("U8","U32"):
+                if arg in INTEGER_BITS:
                     witnesses=[ident for owner,t,ident in self.copy_witnesses if t==arg and owner in self.visible[mid]]
                     if len(witnesses)!=1:
                         fail("AmbiguousWitness" if witnesses else "MissingWitness",{"type":arg,"definition":qid})
@@ -96,6 +116,10 @@ class Types:
 
     def resolve(self, t, env, mid):
         if isinstance(t,str):
+            if t in ("StorageError","PendingRelease") and t not in self.layouts:
+                fail("MissingCapability","resource-results/1")
+            if t in (*WIDE,"SizeError"):
+                self.size_profile()
             return t
         if "param" in t:
             if t["param"] not in env:
@@ -105,25 +129,32 @@ class Types:
             self.ownership_profile()
             if "lease" in t:
                 key="Lease"
-                self.layouts[key]={"kind":"lease","words":1,"copy":False,
-                                   "typeID":digest("owned-mapping","generic-ownership/1")}
+                self.layouts[key]={"kind":"lease","words":self.owner_words,"copy":False,
+                                   "typeID":digest("owned-mapping","resource-results/1" if self.owner_words==2 else "generic-ownership/1")}
                 return key
             elem=self.resolve(t["vec"],env,mid)
             desc=self.layouts[elem]
-            if elem=="Unit" or desc["kind"] in ("range","loan"):
+            if elem=="Unit" or desc["kind"] in ("range","loan","pending"):
                 fail("InvalidVecElement",elem)
             key="vec<"+elem+">"
-            self.layouts[key]={"kind":"vec","element":elem,"copy":False,"words":1,
-                               "typeID":digest("owning-vec",desc["typeID"])}
+            identity=["resource-results/1",desc["typeID"]] if self.owner_words==2 else desc["typeID"]
+            self.layouts[key]={"kind":"vec","element":elem,"copy":False,"words":self.owner_words,
+                               "typeID":digest("owning-vec",identity)}
             return key
         if "slice" in t:
             if self.capabilities.get("slices")!=1: fail("MissingCapability","slices/1")
             inner=self.resolve(t["slice"],env,mid)
             if not self.layouts[inner]["copy"] or inner=="Unit" or self.layouts[inner]["kind"]=="range":
                 fail("InvalidRangeElement",inner)
-            key="range<"+inner+">"
-            self.layouts[key]={"kind":"range","words":2,"element":inner,"copy":True,
-                               "typeID":digest("flow-range",self.layouts[inner]["typeID"])}
+            if "index" in t:
+                self.size_profile()
+                key="range<USize,"+inner+">"
+                self.layouts[key]={"kind":"range","words":4,"index":"USize","element":inner,"copy":True,
+                                   "typeID":digest("target-range",["target-sizes/1",self.layouts[inner]["typeID"]])}
+            else:
+                key="range<"+inner+">"
+                self.layouts[key]={"kind":"range","words":2,"element":inner,"copy":True,
+                                   "typeID":digest("flow-range",self.layouts[inner]["typeID"])}
             return key
         kind="record" if "record" in t else "sum"
         qid=t[kind]
@@ -137,9 +168,12 @@ class Types:
         for cap in ("allocation","generic-ownership"):
             if self.capabilities.get(cap)!=1: fail("MissingCapability",cap+"/1")
 
+    def size_profile(self):
+        if self.capabilities.get("target-sizes")!=1: fail("MissingCapability","target-sizes/1")
+
     def loan(self,vec):
         key="loan<"+self.layouts[vec]["element"]+">"
-        self.layouts[key]={"kind":"loan","element":self.layouts[vec]["element"],"words":1,"copy":False,
+        self.layouts[key]={"kind":"loan","element":self.layouts[vec]["element"],"words":self.owner_words,"copy":False,
                            "typeID":digest("vec-loan",self.layouts[vec]["typeID"])}
         return key
 
@@ -162,6 +196,7 @@ class Types:
         for i,item in enumerate(decl[prop]):
             field=self.resolve(item["type" if prop=="fields" else "payload"],env,mid)
             child=self.layouts[field]
+            if child["kind"]=="pending": fail("InvalidPendingStorage",qid+"."+item["id"])
             if child["kind"]=="range":
                 fail("BorrowEscape",qid+"."+item["id"])
             if field=="Unit" and prop=="fields":

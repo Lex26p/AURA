@@ -1,5 +1,6 @@
 """Lower an admitted Core1 flow graph to executable blocks in the existing W5 carrier."""
 from carrier import Function, binding, c, literal
+from flow_types import INTEGER_BITS, WIDE
 
 
 BRIDGE = "R9FlowPlatform"
@@ -10,6 +11,11 @@ BRIDGE_ABI = {
     "limit": ("aura_r9_limit",0), "read": ("aura_r9_read",1),
     "write": ("aura_r9_write",1), "fault": ("aura_r9_fault",0),
 }
+SIZE_ABI={name:("aura_r10_"+symbol,argc) for name,symbol,argc in (
+    ("lengthLow","length_low",0),("lengthHigh","length_high",0),
+    ("limitLow","limit_low",0),("limitHigh","limit_high",0),("readWide","read",2),("targetWide","target",0),
+    ("wideLow","arith_low",5),("wideHigh","arith_high",5),("wideOverflow","arith_overflow",5),
+    ("wideCompare","compare",5))}
 HOST_SOURCES = ("flow_backend.py","flow_link.py","allocation_link.py","carrier.py")
 
 
@@ -27,9 +33,30 @@ def names(plan):
     return {key:("m"+str(i),"f"+str(i)) for i,key in enumerate(ids)}
 
 
+def platform_abi(model):
+    features={cap["id"] for cap in model["project"]["requires"]}
+    abi=dict(BRIDGE_ABI)
+    if "target-sizes" in features: abi.update(SIZE_ABI)
+    if "generic-ownership" in features:
+        from owned_backend import STORAGE_ABI
+        abi.update(STORAGE_ABI)
+    if "resource-results" in features:
+        from resource_backend import RESOURCE_ABI
+        abi.update(RESOURCE_ABI)
+    return abi
+
+
 def bridge(abi=BRIDGE_ABI):
-    funcs=[c.linear(key,[c.param("a"+str(i),"U32") for i in range(arity)],"U32",[],c.ret(word(0)))
-           for key,(_,arity) in abi.items()]
+    funcs=[]
+    for key,signature in abi.items():
+        _,arity,*result_words=signature
+        params=[c.param("a"+str(i),"U32") for i in range(arity)]
+        if result_words:
+            result={"array":result_words[0],"element":"U32"}
+            seed=c.n("seed","array.make",result,[word(0)]*result_words[0])
+            funcs.append(c.linear(key,params,result,[seed],c.ret(c.v("seed"))))
+        else:
+            funcs.append(c.linear(key,params,"U32",[],c.ret(word(0))))
     return c.mod(BRIDGE,funcs,exports=abi)
 
 
@@ -37,6 +64,7 @@ class Emitter(Function):
     def __init__(self,fn,plan,symbols):
         super().__init__(fn)
         self.types=plan["types"]
+        self.wide_input=plan.get("inputWire")=="wide/1"
         self.symbols=symbols
         self.module,self.name=symbols[fn["id"]]
         self.imports=set()
@@ -111,13 +139,70 @@ class Emitter(Function):
     def ref(self,name):
         return self.values[name][1]
 
+    def integer_literal(self,typ,value):
+        if typ in WIDE:
+            return self.from_words(typ,[word(value & 0xffffffff),word(value >> 32)])
+        return literal(typ,value)
+
+    def lanes(self,name):
+        typ,value=self.values[name]
+        words=self.words(typ,value)
+        return words if typ in WIDE else [words[0],word(0)]
+
+    def sized_value(self,typ,parts):
+        return self.from_words(typ,parts if typ in WIDE else parts[:1])
+
+    def wide_parts(self,operator,left,right):
+        return [word(int(operator=="mul")),*left,*right]
+
+    def wide_result(self,typ,args):
+        return self.from_words(typ,[self.native("wideLow",*args),self.native("wideHigh",*args)])
+
+    def on_valid_size(self,args,error):
+        over=self.native("wideOverflow",*args)
+        yes=self.key()
+        self.finish(c.n(self.key(),"condbr",self.node("u32.eq",over,word(0)),c.edge(yes),error))
+        self.begin(yes)
+
+    def size_term(self,t):
+        converting=t["op"]=="size.convert"
+        error=self.from_words("SizeError",[word(int(converting))])
+        failed=self.edge(t["error"],{"$error":error})
+        if converting:
+            typ=t["type"]
+            parts=self.lanes(t["source"])
+            limit=(1<<INTEGER_BITS[typ])-1
+            too_large=self.native("wideCompare",word(1),word(limit & 0xffffffff),word(limit >> 32),*parts)
+            yes=self.key()
+            self.finish(c.n(self.key(),"condbr",self.node("u32.eq",too_large,word(0)),c.edge(yes),failed))
+            self.begin(yes)
+            value=self.sized_value(typ,parts)
+        else:
+            typ=self.values[t["left"]][0]
+            args=self.wide_parts(t["op"].split(".")[1],self.lanes(t["left"]),self.lanes(t["right"]))
+            self.on_valid_size(args,failed)
+            value=self.wide_result(typ,args)
+        self.finish(c.n(self.key(),"br",self.edge(t["ok"],{"$value":value})))
+
     def operation(self,op):
         tag,typ=op["op"],op["type"]
-        if tag=="const": return literal(typ,op["value"])
+        if tag=="const": return self.integer_literal(typ,op["value"])
         if tag=="copy": return self.ref(op["value"])
+        if tag=="size.widen": return self.sized_value(typ,self.lanes(op["value"]))
         if tag in ("eq","lt","add"):
             operand,left=self.values[op["left"]]
             right=self.ref(op["right"])
+            if operand in WIDE:
+                lhs,rhs=self.lanes(op["left"]),self.lanes(op["right"])
+                if tag!="add":
+                    return self.narrow(self.native("wideCompare",word(int(tag=="lt")),*lhs,*rhs))
+                args=self.wide_parts("add",lhs,rhs)
+                overflow,done=self.key(),self.key()
+                self.on_valid_size(args,c.edge(overflow))
+                self.finish(c.br(self.key(),done,self.wide_result(typ,args)))
+                self.begin(overflow)
+                self.finish(c.br(self.key(),done,self.integer_literal(typ,op["overflow"])))
+                return self.join(done,self.physical(typ))
             if tag=="add":
                 return self.arithmetic(typ,"add",left,right,op["overflow"])
             return self.cast_bit(self.node(operand.lower()+"."+tag,left,right))
@@ -142,12 +227,21 @@ class Emitter(Function):
             return self.invoke(*self.symbols[op["function"]],args)
         if tag=="input.range":
             return self.from_words(typ,[word(0),self.native("length")])
+        if tag=="input.size.range":
+            return self.from_words(typ,[word(0),word(0),self.native("lengthLow"),self.native("lengthHigh")])
+        if tag=="input.size.limit":
+            return self.from_words(typ,[self.native("limitLow"),self.native("limitHigh")])
         if tag in ("input.target","input.limit"):
+            if tag=="input.target" and self.wide_input: return self.native("targetWide")
             return self.native(tag.split(".")[1])
         if tag=="range.len":
-            return self.words(*self.values[op["source"]])[1]
+            length=self.words(*self.values[op["source"]])
+            return self.from_words(typ,length[len(length)//2:])
         if tag=="output.word":
             self.native("write",self.ref(op["value"]))
+            return None
+        if tag=="output.wide":
+            for part in self.lanes(op["value"]): self.native("write",part)
             return None
         raise ValueError("unknown admitted flow instruction "+tag)
 
@@ -179,6 +273,9 @@ class Emitter(Function):
 
     def read(self,term):
         typ,src=self.values[term["source"]]
+        if self.types[typ].get("index")=="USize":
+            self.read_wide(term,typ,src)
+            return
         base,length=self.words(typ,src)
         idx=self.ref(term["index"])
         normal=self.key()
@@ -196,6 +293,33 @@ class Emitter(Function):
         item=self.from_words(elem,words)
         self.finish(c.n(self.key(),"br",self.edge(term["ok"],{"$value":item})))
 
+    def read_wide(self,term,typ,src):
+        bl,bh,ll,lh=self.words(typ,src)
+        index=self.lanes(term["index"])
+        failed=self.edge(term["error"])
+        valid=self.key()
+        allow=self.native("wideCompare",word(1),*index,ll,lh)
+        self.finish(c.n(self.key(),"condbr",self.node("u32.ne",allow,word(0)),c.edge(valid),failed))
+        self.begin(valid)
+        elem=self.types[typ]["element"]
+        width=self.types[elem]["words"]
+        if width!=1:
+            args=self.wide_parts("mul",index,[word(width),word(0)])
+            self.on_valid_size(args,failed)
+            index=[self.native("wideLow",*args),self.native("wideHigh",*args)]
+        offset=self.wide_parts("add",[bl,bh],index)
+        self.on_valid_size(offset,failed)
+        address=[self.native("wideLow",*offset),self.native("wideHigh",*offset)]
+        words=[]
+        for i in range(width):
+            if i:
+                args=self.wide_parts("add",address,[word(1),word(0)])
+                self.on_valid_size(args,failed)
+                address=[self.native("wideLow",*args),self.native("wideHigh",*args)]
+            words.append(self.native("readWide",*address))
+        item=self.from_words(elem,words)
+        self.finish(c.n(self.key(),"br",self.edge(term["ok"],{"$value":item})))
+
     def terminate(self,term):
         tag=term["op"]
         if tag=="return":
@@ -209,6 +333,8 @@ class Emitter(Function):
             self.variant_branch(term)
         elif tag=="read":
             self.read(term)
+        elif tag in ("size.add","size.mul","size.convert"):
+            self.size_term(term)
         else:
             raise ValueError("unknown admitted flow terminator "+tag)
 
@@ -234,9 +360,11 @@ def encode(model,plan):
     symbols=names(plan)
     owned=any(cap["id"]=="generic-ownership" for cap in model["project"]["requires"])
     if owned:
-        from owned_backend import OwnedEmitter, Helpers, STORAGE_ABI
+        from owned_backend import OwnedEmitter, Helpers
+        if {"id":"resource-results","version":1} in model["project"]["requires"]:
+            from resource_backend import ResourceEmitter as OwnedEmitter, Resources as Helpers
         helpers=Helpers(plan)
-    modules={BRIDGE:bridge({**BRIDGE_ABI,**STORAGE_ABI} if owned else BRIDGE_ABI)}
+    modules={BRIDGE:bridge(platform_abi(model))}
     imports={}
     pid=model["project"]["id"]
     for fn in plan["functions"]:

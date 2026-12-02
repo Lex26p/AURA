@@ -10,6 +10,7 @@ import tempfile
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 DEFAULT = ROOT/"build/core1/r9/compiler/core1c"
+HOST_EXTENSIONS = {"target-sizes":1,"resource-results":1,"scalable-allocation":1}
 R2_BUILD = "sha256:358469243a43d2abf8dcbaee817ac8362ad3b9cf30c28fd9519c9bb1abaea65d"
 R3_BUILD = "sha256:649201e9d82d5fc47da45e2a39e2b96a52689ed3de8a5a4ebf80d707d7a6dc4e"
 R4_BUILD = "sha256:b84a5b9ab788724d2a827060115292d7f4cc8931de15c52d11061bab5108c48a"
@@ -50,7 +51,7 @@ def pinned_compiler(path, model):
                                  "artifactHash":bootstrap.R7_IMAGE,"hostArchive":bootstrap.R7_HOST_SHA,
                                  "releasePackage":bootstrap.R7_PACKAGE_SHA}
             correct_inputs = (version == "R9/1" and manifest["producer"]==expected_producer and
-                              manifest["capabilities"]==json.loads((ROOT/"manifests/core1-profile.json").read_bytes())["capabilities"] and
+                              manifest["buildID"]==bootstrap.R9_BUILD and manifest["artifactHash"]==bootstrap.R9_IMAGE and
                               manifest["inputs"] == {p.name:file_hash(p) for p in bootstrap.sources()})
         ok = (manifest["format"]=="AURA.Core1.CompilerBuild/1"
               and correct_inputs and manifest["implementationProfile"]==("Core0 RC1 + Core1/1" if version in ("R6/1","R7/1","R9/1") else "Core0 RC1")
@@ -61,6 +62,8 @@ def pinned_compiler(path, model):
         if not ok:
             raise ValueError("inconsistent identity or hash")
         available = manifest.get("capabilities", {"closed-sums":1})
+        if version=="R9/1":
+            available = {**available,**HOST_EXTENSIONS}
         for requested in model["project"]["requires"]:
             if available.get(requested["id"]) != requested["version"]:
                 raise Diagnostic("UnsupportedCompilerCapability",requested["id"]+"/1","bootstrap","frontend")
@@ -75,15 +78,40 @@ def build_compiler(path):
     with tempfile.TemporaryDirectory(prefix=".core1-compiler-",dir=target.parent) as temp:
         work = Path(temp)
         image,manifest = bootstrap.produce(work)
-        receipts = {}
-        for unit,_,_ in bootstrap.UNITS:
-            receipts[unit+".manifest.json"] = work/unit/"compiler-unit.manifest.json"
-            receipts[unit+".validation.json"] = work/unit/"core0-driver.json"
-        for unit in ("tasks","system","flow"):
-            receipts[unit+".manifest.json"] = work/unit/"policy.manifest.json"
-            receipts[unit+".validation.json"] = work/unit/"r7-driver.json"
-            receipts[unit+".backend.json"] = work/unit/"object-image.manifest.json"
-            receipts[unit+".sir"] = work/unit/"policy.build/module.sir"
+        accepted=json.loads((ROOT/"evidence/core1/r9-compiler.manifest.json").read_bytes())
+        objects=lambda m:{key:unit["object"] for key,unit in m["unitReceipts"].items()}
+        if (file_hash(image)!=bootstrap.R9_IMAGE or objects(manifest)!=objects(accepted)
+                or manifest["inputs"]!=accepted["inputs"] or manifest["producer"]!=accepted["producer"]):
+            raise Diagnostic("CompilerIdentity","rebuild differs from the accepted R9 producer","bootstrap",None)
+        published=install_producer(target)
+        published["localRebuild"]={"buildID":manifest["buildID"],"artifactHash":file_hash(image),
+                                   "verifiedUnits":sorted(manifest["unitReceipts"])}
+        return published
+
+
+def install_producer(path):
+    """Provision the verified native producer on first use, including its original receipts."""
+    import bootstrap
+    from zipfile import ZipFile
+    package=ROOT/"evidence/core1/r9-products.zip"
+    if file_hash(package)!=bootstrap.R9_PACKAGE_SHA:
+        raise Diagnostic("CompilerIdentity","R9 release archive checksum","bootstrap",None)
+    target=destination(path)
+    with tempfile.TemporaryDirectory(prefix=".r9-release-",dir=target.parent) as tmp, ZipFile(package) as archive:
+        work=Path(tmp)
+        image=work/"core1c"
+        image.write_bytes(archive.read("compiler/core1c"))
+        raw=archive.read("compiler/core1c.manifest.json")
+        manifest=json.loads(raw)
+        if (file_hash(image)!=bootstrap.R9_IMAGE or manifest["buildID"]!=bootstrap.R9_BUILD
+                or raw!=(ROOT/"evidence/core1/r9-compiler.manifest.json").read_bytes()):
+            raise Diagnostic("CompilerIdentity","R9 producer image or manifest","bootstrap",None)
+        receipts={}
+        for member in archive.namelist():
+            if member.startswith("compiler/bootstrap/"):
+                name=Path(member).name
+                receipts[name]=work/name
+                receipts[name].write_bytes(archive.read(member))
         return publish(target,image,manifest,receipts)
 
 
@@ -135,7 +163,7 @@ def build_program(model,output,compiler,work,provider_path=None,script_path=None
         if provider_path or script_path or model["project"].get("system"):
             raise Diagnostic("IncompatibleLinkInputs","R9 flow uses its declared platform adapter","profile",None)
         if compiler is None and not os.path.lexists(DEFAULT):
-            build_compiler(DEFAULT)
+            install_producer(DEFAULT)
         image,producer = pinned_compiler(Path(compiler or DEFAULT), model)
         return flow_build.build(model,output,work,image,producer,checked_backend,library_receipt)
     if library_receipt is not None:
@@ -165,7 +193,7 @@ def build_program(model,output,compiler,work,provider_path=None,script_path=None
     else:
         concrete = admit(model)
     if compiler is None and not os.path.lexists(DEFAULT):
-        build_compiler(DEFAULT)
+        install_producer(DEFAULT)
     image,producer = pinned_compiler(Path(compiler or DEFAULT), model)
     project = model["project"]
     if memory or system:
@@ -289,6 +317,9 @@ def build_program(model,output,compiler,work,provider_path=None,script_path=None
         manifest["system"] = {"capabilities":[r for r in project["requires"] if r["id"] in SYSTEM_CAPABILITIES],
                               "producer":producer["producer"],"runtimeLink":runtime_link,
                               "backendImage":w5["artifactHash"]}
+    if any(cap["id"] in HOST_EXTENSIONS for cap in project["requires"]):
+        manifest["hostProfile"]={"release":"R10/1","profileHash":host_hashes["core1-profile.json"],
+                                 "nativeProducer":producer["buildID"],"sealedRelease":bootstrap.R9_PACKAGE_SHA}
     manifest["buildID"] = digest(b"aura:core1-program:build:1\0"+canonical(manifest))
     return publish(output,program,manifest,artifacts)
 
@@ -315,7 +346,7 @@ def main():
         return build_compiler(args.output)
     if args.command=="package":
         if args.package_command=="build" and args.compiler==DEFAULT and not os.path.lexists(DEFAULT):
-            build_compiler(DEFAULT)
+            install_producer(DEFAULT)
         return module_package.dispatch(args,build_program,pinned_compiler)
     if args.command=="inspect":
         model,profile = read_project(args.source)

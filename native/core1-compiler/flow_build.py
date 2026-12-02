@@ -25,7 +25,7 @@ def encoding_gate(model, plan, carrier, encode):
                          "expected": digest(reproduced)}, "carrier", "sir")
 
 
-def host_sources(semantic, backend, linker, ownership, packages):
+def host_sources(semantic, backend, linker, ownership, packages, resources):
     filenames = {"cli.py", "frontend.py", "publication.py", "flow_build.py", "bootstrap.py",
                  "flow_wire.py", "wire.py", "carrier.py", "frame_layout.py",
                  *semantic.HOST_SOURCES, *backend.HOST_SOURCES, *linker.HOST_SOURCES}
@@ -33,6 +33,8 @@ def host_sources(semantic, backend, linker, ownership, packages):
         filenames.add("module_package.py")
     if ownership:
         filenames.add("owned_backend.py")
+    if resources:
+        filenames.add("resource_backend.py")
     paths = [HERE / filename for filename in sorted(filenames)]
     paths.extend([ROOT/"tools/core1_profile.py", ROOT/"manifests/core1-profile.json"])
     return {path.name:file_hash(path) for path in paths}
@@ -73,7 +75,13 @@ def build(model, output, work, image, producer, checked_backend, library_receipt
         artifacts["dependencies.json"] = record(work,"dependencies.json",library_receipt)
     catalog = {key:file_hash(ROOT/"catalog"/(key+".json")) for key in project["catalogs"]}
     ownership = {"id":"generic-ownership","version":1} in project["requires"]
-    host = host_sources(flow_semantic,flow_backend,flow_link,ownership,library_receipt)
+    resources = {"id":"resource-results","version":1} in project["requires"]
+    if resources:
+        for obj in link["applicationObjects"]:
+            artifacts[obj]=ir/obj
+        artifacts["flow-runtime.o"]=work/"flow-runtime.o"
+        artifacts["owned_storage-runtime.o"]=work/"owned_storage-runtime.o"
+    host = host_sources(flow_semantic,flow_backend,flow_link,ownership,library_receipt,resources)
     environment = {"producer":producer["buildID"],"abi":project["abi"], "catalogs":catalog,
                    "host":host,"plan":digest(plan_bytes),"dependencies":digest(canonical(library_receipt))}
     flow = {"phase":"data-flow/1","nativePolicy":"--flow","plan":digest(plan_bytes),
@@ -94,5 +102,7 @@ def build(model, output, work, image, producer, checked_backend, library_receipt
                 "artifactHash":file_hash(program)}
     if library_receipt:
         manifest["libraryModules"] = library_receipt
+    manifest["hostProfile"] = {"release":"R10/1","profileHash":host["core1-profile.json"],
+                               "nativeProducer":producer["buildID"],"sealedRelease":bootstrap.R9_PACKAGE_SHA}
     manifest["buildID"] = digest(b"aura:core1-program:build:1\0"+canonical(manifest))
     return publish(output,program,manifest,artifacts)

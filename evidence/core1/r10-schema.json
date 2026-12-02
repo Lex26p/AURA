@@ -1,0 +1,19 @@
+{
+  "rejected": {
+    "catalog-version": "CatalogVersionMismatch",
+    "feature-version": "UnknownCapability",
+    "without-wide-profile": "IntegerRange"
+  },
+  "status": "Accepted",
+  "valid": [
+    "examples/hardening/ownership.cj1",
+    "examples/hardening/registry-workers.cj1",
+    "examples/hardening/removal.cj1",
+    "examples/hardening/wideSearch.cj1",
+    "examples/hardening/wideSizes.cj1",
+    "examples/flow/search.cj1",
+    "examples/ownership/container.cj1",
+    "examples/system/integrated.cj1",
+    "examples/libraries/client.cj1"
+  ]
+}

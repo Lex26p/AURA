@@ -1,7 +1,7 @@
 """Lower checked task boundaries to ordinary W5 functions and one sealed Runtime ABI."""
 from enum import IntEnum
 
-from allocation_carrier import AllocationFunction, metadata_budget, operations
+from allocation_carrier import AllocationFunction, metadata_budget, operations, scalable_allocation
 from carrier import Function, PAIR, binding, c, literal
 from slice_carrier import word
 from task_frontend import TAGS
@@ -306,8 +306,9 @@ def encode(model,plan,*,function_type=TaskFunction,make_interface=interface,extr
     # synchronous calls. Worker entry points are reached only via SPAWN.
     signatures={key:{**fn,"dialect":"allocation"} if fn.get("dialect") in ("task","system") else fn
                 for key,fn in funcs.items()}
+    scalable=scalable_allocation(model)
     for root in {plan["entry"],*callback_ids(plan),*extra_roots}:
-        metadata_budget(funcs,root)
+        metadata_budget(funcs,root,scalable)
     capacities={"U8":1,"U32":1}
     for fn in funcs.values():
         for op in operations(fn):
@@ -325,6 +326,7 @@ def encode(model,plan,*,function_type=TaskFunction,make_interface=interface,extr
             calls={op["resolvedCallee"] for op in operations(fn) if op.get("lower")=="call"}
         else:
             emitter=function_type(fn,signatures,capacities,bridge,callback_ids(plan))
+            emitter.scalable=scalable
             definition=emitter.emit()
             calls=emitter.imports
         imports.setdefault(module,set()).update(f for f in calls if f.split(".")[0]!=module)

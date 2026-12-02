@@ -1,0 +1,181 @@
+{
+  "abi": "low/high U32 lanes, unsigned little endian",
+  "format": "AURA.Core1.SizeAcceptance/1",
+  "negative": {
+    "invalidWiden": {
+      "code": "InvalidSizeConversion",
+      "published": false,
+      "stage": "flow"
+    },
+    "oversizedLiteral": {
+      "code": "IntegerRange",
+      "published": false,
+      "stage": "frontend"
+    },
+    "sizeVersion": {
+      "code": "UnknownCapability",
+      "published": false,
+      "stage": "profile"
+    },
+    "twoInputFormats": {
+      "code": "IncompatibleInputFrame",
+      "published": false,
+      "stage": "flow"
+    },
+    "wideToSmall": {
+      "code": "InvalidLiteral",
+      "published": false,
+      "stage": "flow"
+    }
+  },
+  "products": {
+    "wideSearch": {
+      "buildID": "sha256:6303bb4fabd09865beaeba07ef53d77db65df7f4a3fb3c8743e2b784d352d18a",
+      "elf": "sha256:4e471ed8e5f146b1a358fb2d8c25cf43dc89eb6514372e89bb47b3806e45b770",
+      "intermediates": {
+        "backend.manifest.json": "sha256:189d6685c63c787239cfb5df008d5ff6ffc2df173dae57371927470d990befb1",
+        "backend.sir": "sha256:ed583da79878ea5dcc93298fcb5e95c5af877f0add45782c446715b15fadd78c",
+        "carrier.cj1": "sha256:bdecba55da905045639887aee1e564736ad3a953150c7ef3e7b6f102bba19cab",
+        "elf-validation.json": "sha256:62c33ea5011577ab93ec6caefb54bba9c9c948152a5e2b754565527802480e04",
+        "module.mir": "sha256:3e3fd6b68e526386886d15ef73f1bb866cd172b9cce941faad1c0c27ef2c357e",
+        "module.oir": "sha256:555cd650871981fb46cbeaae98289afb702d502a54c877157650516837033f23",
+        "module.s": "sha256:545a4a357ce298a985635563e9ab448ad081ee681612771cfd810e56d3e2ea3b",
+        "module.sir": "sha256:c38b8e864ab38626c7e6def62f6efc05ce3456ad2b65112a7d115f72463141aa",
+        "resolved.cj1": "sha256:dd7b7d7991104d44f02c2b0a6cc7d004695f8b07b8876245b506b9daf2fdd2af",
+        "runtime-link.json": "sha256:5a06ed59386264b6cca0db72d610169adffec84d50410c4c6ad73f29bc16386c",
+        "semantic-plan.json": "sha256:4b8b807bd884d12c9bc3c2c37a1a27e6bdade1c481e81d0a23dcb90f9d44f28c"
+      },
+      "producer": {
+        "artifactHash": "sha256:5763da4ce94acffc78e5a2280cd081d9b2c2355f4dc8d2fc40ad74003a448613",
+        "buildID": "sha256:c775e1b672ef8b7823e7124d556a29c7853006aa512582f7e2f6d669af47b072",
+        "compilerVersion": "R9/1",
+        "implementationProfile": "Core0 RC1 + Core1/1"
+      },
+      "source": "sha256:04106f6354a17b4020cb9b10d3e0b84547ca9249e59c223f3b15873893c3384d"
+    },
+    "wideSizes": {
+      "buildID": "sha256:9eb12eb21d839cdd4e8daff77a24b2936caa793fd344693bd723add336ea36e0",
+      "checkedWideCalls": {
+        "wideCompare": "aura_r10_compare",
+        "wideHigh": "aura_r10_arith_high",
+        "wideLow": "aura_r10_arith_low",
+        "wideOverflow": "aura_r10_arith_overflow"
+      },
+      "elf": "sha256:882961ba00d787f75a4ce7519b11621f13a778de2d7fc09d19462ea5b03c563e",
+      "intermediates": {
+        "backend.manifest.json": "sha256:7aba91e4759e16ec5de2453a492aef0d0262864e1e6aba4ffe631c2cb6c34a81",
+        "backend.sir": "sha256:7db825d49360277357808cef60b9b804c0d6642631116132cdead67c80e320bf",
+        "carrier.cj1": "sha256:6a63fad988ac482d8a2d53198c80560344cf241609f0c98250eaad3c3a7306c6",
+        "elf-validation.json": "sha256:c5386c4f6f93c224ebe75e90531d61bc0c5e223a80b73caef182a87daff52057",
+        "module.mir": "sha256:4f689a6e09eb82ba831db826a88c9ccef8a328595c52ae7a2397b17692c14658",
+        "module.oir": "sha256:789ca01568c749f91922ba0972257a84b2d33e780653bc1469a97bb1e06886a9",
+        "module.s": "sha256:e1dbfbb0b367283801f7c3b3bff56b9fffc504b5c72086b462ab878ce80eb866",
+        "module.sir": "sha256:e0ec4e8834ec687f148e852ff5c283bdc2f64a18c8e6e6f72fba769e4e4767ae",
+        "resolved.cj1": "sha256:daa3a268ce9b8416df3c6bc1282e1f04307a1752ad9bb374b36de1e00c2bd9d0",
+        "runtime-link.json": "sha256:a8eecd7827ef8e4fbb41a6d7e03c7313971153af8341c6ce62705ae384ee0154",
+        "semantic-plan.json": "sha256:ac20dbe87c7899e327f36d9cd8f7153541b8e225ff7b7ce7e90f996ac78f38fb"
+      },
+      "producer": {
+        "artifactHash": "sha256:5763da4ce94acffc78e5a2280cd081d9b2c2355f4dc8d2fc40ad74003a448613",
+        "buildID": "sha256:c775e1b672ef8b7823e7124d556a29c7853006aa512582f7e2f6d669af47b072",
+        "compilerVersion": "R9/1",
+        "implementationProfile": "Core0 RC1 + Core1/1"
+      },
+      "source": "sha256:ca066ec6d3f91811cfb472fccb2786b3fd86efa5ee419b55e72d182ad41a942c"
+    }
+  },
+  "search": [
+    {
+      "case": "empty",
+      "elements": 0,
+      "exit": 0,
+      "index": null,
+      "limit": 0,
+      "stdout": "02000000000000000000000000000000"
+    },
+    {
+      "case": "old-limit",
+      "elements": 1048576,
+      "exit": 0,
+      "index": 0,
+      "limit": 1048576,
+      "stdout": "01000000000000000000000011000000"
+    },
+    {
+      "case": "middle",
+      "elements": 1048577,
+      "exit": 0,
+      "index": 524288,
+      "limit": 1048577,
+      "stdout": "01000000000008000000000011000000"
+    },
+    {
+      "case": "end",
+      "elements": 3145729,
+      "exit": 0,
+      "index": 3145728,
+      "limit": 3145729,
+      "stdout": "01000000000030000000000011000000"
+    },
+    {
+      "case": "missing",
+      "elements": 1048578,
+      "exit": 0,
+      "index": null,
+      "limit": 1048578,
+      "stdout": "02000000000000000000000000000000"
+    },
+    {
+      "case": "bounds",
+      "elements": 2,
+      "exit": 0,
+      "index": null,
+      "limit": 4294967296,
+      "stdout": "03000000000000000000000000000000"
+    }
+  ],
+  "shortReads": "Accepted",
+  "status": "Accepted",
+  "transportOutOfMemory": 71,
+  "truncatedFrames": [
+    64,
+    64
+  ],
+  "wideArithmetic": [
+    {
+      "exit": 0,
+      "input": "0",
+      "stdout": "110000000000000000000000030000000000000003000000ffffffffffffffff"
+    },
+    {
+      "exit": 0,
+      "input": "7",
+      "stdout": "110000001c000000000000001f000000000000001f000000ffffffffffffffff"
+    },
+    {
+      "exit": 12,
+      "input": "4294967295",
+      "stdout": "11000000fcffffff03000000ffffffff03000000"
+    },
+    {
+      "exit": 12,
+      "input": "4294967296",
+      "stdout": "1100000000000000040000000300000004000000"
+    },
+    {
+      "exit": 12,
+      "input": "1152921504606846979",
+      "stdout": "110000000c000000000000400f00000000000040"
+    },
+    {
+      "exit": 11,
+      "input": "4611686018427387904",
+      "stdout": "11000000"
+    },
+    {
+      "exit": 13,
+      "input": "18446744073709551615",
+      "stdout": "11000000"
+    }
+  ]
+}

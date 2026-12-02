@@ -1,0 +1,6 @@
+{
+  "id":"target-sizes","version":1,"platform":"linux-x64/1",
+  "scalars":{"U64":{"bits":64},"USize":{"bits":64,"abi":"size_t"}},
+  "checked":["size.add","size.mul","size.convert"],"errors":["SizeOverflow","InvalidConversion"],
+  "representation":"two little-endian U32 lanes per wide value in W5"
+}

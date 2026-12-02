@@ -1,0 +1,98 @@
+{
+  "finalELF": "sha256:5763da4ce94acffc78e5a2280cd081d9b2c2355f4dc8d2fc40ad74003a448613",
+  "identicalObjects": {
+    "allocation": "sha256:daad65512b624b56f3b0848b16ccd2a5af1306c1914d5c56f9b78e3d5f1dca4a",
+    "core1": "sha256:96a0dcd85f06a09e6abc4c01d1ec1a5c6623d864475acf1c2aa959daa2b1e5ad",
+    "flow": "sha256:eccf9325c8084142f1d67cf755cf85f47acadb4fa6979aa322c60710f0979cfe",
+    "generics": "sha256:2792d569da21e42f5a8020104fccb737e118498baee2b3f7cd5265454dcf45f9",
+    "memory": "sha256:467154e55f04f1ed32e8f87bb1ae1f66748db66c513e99fba1531a5f4b03dddd",
+    "system": "sha256:b8568ad84415d39250ccbfcf4690ea3bb56fdf1ddd6e4a784231bfb76bec1dfc",
+    "tasks": "sha256:07bff57f0c8223373ef49d7672c2e59a7704a139e66cdcb41f21dd0667ef9438"
+  },
+  "localRebuildID": "sha256:65be2816e0f9df0c17a2d0fcf8321fa47f77be7b4614d7c9f6f8cf8e7bc25689",
+  "originalBuildID": "sha256:c775e1b672ef8b7823e7124d556a29c7853006aa512582f7e2f6d669af47b072",
+  "publishedProducer": "sha256:c775e1b672ef8b7823e7124d556a29c7853006aa512582f7e2f6d669af47b072",
+  "r9Release": "sha256:a318858b9331ed75f49cbde55127c7c9404c5b7baa31f39a13bc26e489be0867",
+  "status": "Accepted",
+  "w5ChangedIntermediates": [
+    "elf-validation.json",
+    "link.map",
+    "readelf.txt",
+    "start.o",
+    "start.s"
+  ],
+  "w5ChangedTools": {
+    "as": {
+      "local": {
+        "command": "as",
+        "sha256": "sha256:68e6a187a55c82e55fc5e4a1fe15cfff32c2fbef73d4876d6e5e071c1df5ce13",
+        "version": "GNU assembler (GNU Binutils for Ubuntu) 2.46"
+      },
+      "r9": {
+        "command": "as",
+        "sha256": "sha256:4e5fcaa3cdc160173cb5cfe7aa35dc39d7aa1f06ba8d75b8d923bbae5473991b",
+        "version": "GNU assembler (GNU Binutils for Ubuntu) 2.46"
+      }
+    },
+    "ld": {
+      "local": {
+        "command": "ld",
+        "sha256": "sha256:54faa28157794020d1eca7766cfc2264953cb7015d99859434c9366e8c1df543",
+        "version": "GNU ld (GNU Binutils for Ubuntu) 2.46"
+      },
+      "r9": {
+        "command": "ld",
+        "sha256": "sha256:97f48d93b8b076a92d2809ec29dcb17f0f37c8827358f832255e2ed22fef6075",
+        "version": "GNU ld (GNU Binutils for Ubuntu) 2.46"
+      }
+    },
+    "nm": {
+      "local": {
+        "command": "nm",
+        "sha256": "sha256:b0b94b828a17530554bcb876993883c2f89b6319bb2e863ae7a3bb1c6834009d",
+        "version": "GNU nm (GNU Binutils for Ubuntu) 2.46"
+      },
+      "r9": {
+        "command": "nm",
+        "sha256": "sha256:f04262bf48192a7cbb78a17ca49ae03f8930b0372bd0115576f957b2e2a57a01",
+        "version": "GNU nm (GNU Binutils for Ubuntu) 2.46"
+      }
+    },
+    "objcopy": {
+      "local": {
+        "command": "objcopy",
+        "sha256": "sha256:f9822587d78b68db3bcdfc6e5b0a640fce8491d48ff628d28d388f64eefe2a7c",
+        "version": "GNU objcopy (GNU Binutils for Ubuntu) 2.46"
+      },
+      "r9": {
+        "command": "objcopy",
+        "sha256": "sha256:05f4473d24f7330a9b13f43d007d619a2e792e33de453cd7533a2d97c30da770",
+        "version": "GNU objcopy (GNU Binutils for Ubuntu) 2.46"
+      }
+    },
+    "objdump": {
+      "local": {
+        "command": "objdump",
+        "sha256": "sha256:e704a8337428ce037b666a9ca6f4b22cc75b6e0acbcd065dfbfc81beec760e7a",
+        "version": "GNU objdump (GNU Binutils for Ubuntu) 2.46"
+      },
+      "r9": {
+        "command": "objdump",
+        "sha256": "sha256:44f07f8da860b15bd4dec909f229dec536595fb170a616fe3ab29c7b21c9736f",
+        "version": "GNU objdump (GNU Binutils for Ubuntu) 2.46"
+      }
+    },
+    "readelf": {
+      "local": {
+        "command": "readelf",
+        "sha256": "sha256:a13c29afdce2ec844558d8d18777fca6f1044f81b386bd5694d699c2a78f44cb",
+        "version": "GNU readelf (GNU Binutils for Ubuntu) 2.46"
+      },
+      "r9": {
+        "command": "readelf",
+        "sha256": "sha256:c857339616bbbfa5eba32733e22365048903fbaf6ed2126b897dd138bcb741fc",
+        "version": "GNU readelf (GNU Binutils for Ubuntu) 2.46"
+      }
+    }
+  }
+}

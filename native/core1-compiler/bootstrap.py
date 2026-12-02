@@ -43,6 +43,9 @@ R7_HOST_SHA = "sha256:64551f7f4051b502c12536c0f507da802e6ebda1156ca3db8e750cdb73
 R7_PACKAGE_SHA = "sha256:ba8f77ca46071dbf7ec57ec53a169e5f080a04a73edef7c954416257e8a74f6d"
 R7_BUILD = "sha256:12603c539dec5d2be15faf0baf1f746af2c1deab7e913a36b6da4e7a401c4e60"
 R7_IMAGE = "sha256:9ddb83c88f23c6ddb00464d652ed22bf5a17286d80d43d889fb1a3b21a44417d"
+R9_BUILD = "sha256:c775e1b672ef8b7823e7124d556a29c7853006aa512582f7e2f6d669af47b072"
+R9_IMAGE = "sha256:5763da4ce94acffc78e5a2280cd081d9b2c2355f4dc8d2fc40ad74003a448613"
+R9_PACKAGE_SHA = "sha256:a318858b9331ed75f49cbde55127c7c9404c5b7baa31f39a13bc26e489be0867"
 STAGE2 = ARCHIVE/"evidence/bootstrap/w8.10/aura-stage2"
 LAUNCH = ROOT/"tools/core0-stage2"
 UNITS = (("core1", SOURCE, "app"), ("generics", GENERIC, "generics"), ("memory", MEMORY, "memory"),
@@ -179,7 +182,7 @@ def finish(workdir: Path,previous,policies):
     manifest = {
         "format":"AURA.Core1.CompilerBuild/1",
         "compilerVersion":"R9/1","implementationProfile":"Core0 RC1 + Core1/1","targetLanguageProfile":"Core1/1",
-        "capabilities":parse(bounded(ROOT/"manifests/core1-profile.json"))["capabilities"],
+        "capabilities":parse(bounded(ROOT/"evidence/core1/r9-compiler.manifest.json"))["capabilities"],
         "bootstrap":producer,
         "producer":{"compilerVersion":"R7/1","buildID":previous["buildID"],"artifactHash":previous["artifactHash"],
                     "hostArchive":R7_HOST_SHA,"releasePackage":R7_PACKAGE_SHA},

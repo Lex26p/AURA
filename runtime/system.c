@@ -5,9 +5,11 @@
 #include <errno.h>
 #include <fcntl.h>
 #include <linux/memfd.h>
+#include <pthread.h>
 #include <stdatomic.h>
 #include <stddef.h>
 #include <stdint.h>
+#include <stdlib.h>
 #include <string.h>
 #include <sys/mman.h>
 #include <sys/stat.h>
@@ -17,8 +19,7 @@
 #endif
 
 typedef uint32_t W;
-enum { REGION_COUNT=64, POINTER_COUNT=256, DEVICE_COUNT=16, IRQ_COUNT=32, FILE_COUNT=32,
-       MAX_BYTES=1048576, MAX_ALIGNMENT=4096 };
+enum { MAX_ALIGNMENT=4096 };
 enum backing { LOCAL, IMPORTED, MAPPING, MMIO_RANGE, DMA_BUFFER, RETIRED_MAPPING };
 enum view_kind { POINTER, ADDRESS };
 typedef struct {
@@ -35,14 +36,39 @@ typedef struct { W id, read, write; int fd; } File;
    distinguish values allocated by different worker threads. Hardware-key
    exclusion is process-wide even when callers have separate registries. */
 static atomic_uint serial=16;
-static atomic_uint devices[DEVICE_COUNT];
-static _Thread_local W my_devices[DEVICE_COUNT],status,os_errno,in_irq,irq_fault;
-static _Thread_local Region regions[REGION_COUNT];
-static _Thread_local View views[POINTER_COUNT];
-static _Thread_local Irq irqs[IRQ_COUNT];
-static _Thread_local File files[FILE_COUNT];
+typedef struct Claim {
+    W id,key;
+    struct Claim *global_next,*local_next;
+} Claim;
+static pthread_mutex_t device_lock=PTHREAD_MUTEX_INITIALIZER;
+static Claim *claimed;
+static _Thread_local Claim *local_claims;
+static _Thread_local W status,os_errno,in_irq,irq_fault;
+typedef struct { void *rows; size_t capacity; } Table;
+static _Thread_local Table region_table,view_table,irq_table,file_table;
+#define regions ((Region *)region_table.rows)
+#define views ((View *)view_table.rows)
+#define irqs ((Irq *)irq_table.rows)
+#define files ((File *)file_table.rows)
 
 static W bad(W code) { status=code; return 0; }
+/* No address of a metadata row escapes the operation. External handles stay
+   valid across realloc and never identify a reused slot. */
+static void *grow(Table *t,size_t width) {
+    size_t old=t->capacity;
+    if (old>SIZE_MAX/width/2) { bad(S_LIMIT); return NULL; }
+    size_t next=old ? old*2 : 8;
+    unsigned char *p=realloc(t->rows,next*width);
+    if (!p) { os_errno=ENOMEM; bad(S_LINUX_ERROR); return NULL; }
+    memset(p+old*width,0,(next-old)*width);
+    t->rows=p;
+    t->capacity=next;
+    return p+old*width;
+}
+static void retire(Table *t) {
+    free(t->rows);
+    *t=(Table){0};
+}
 static W fresh(void) {
     W n=atomic_load_explicit(&serial,memory_order_relaxed);
     do {
@@ -69,21 +95,21 @@ static int alignment(W n) { return n && n<=MAX_ALIGNMENT && !(n&(n-1)); }
 static int width_ok(W n) { return n==1 || n==2 || n==4; }
 static int span(W size,W offset,W length) { return offset<=size && length<=size-offset; }
 static Region *find_region(W id) {
-    if (id) for (size_t i=0;i<REGION_COUNT;i++)
+    if (id) for (size_t i=0;i<region_table.capacity;i++)
         if (regions[i].id==id && regions[i].kind!=RETIRED_MAPPING) return &regions[i];
     bad(S_STALE); return NULL;
 }
 static Region *region_slot(void) {
-    for (size_t i=0;i<REGION_COUNT;i++) if (!regions[i].id) return &regions[i];
-    bad(S_LIMIT); return NULL;
+    for (size_t i=0;i<region_table.capacity;i++) if (!regions[i].id) return &regions[i];
+    return grow(&region_table,sizeof(Region));
 }
 static void expire_views(W owner) {
-    for (size_t i=0;i<POINTER_COUNT;i++) if (views[i].region==owner) views[i].id=0;
+    for (size_t i=0;i<view_table.capacity;i++) if (views[i].region==owner) views[i].id=0;
 }
 static int is_raw(Region *r) { return r->kind==LOCAL || r->kind==IMPORTED || r->kind==MAPPING; }
 static W allocate(enum backing kind,W bytes,W align) {
     if (!alignment(align)) return bad(S_ALIGNMENT);
-    if (!bytes || bytes>MAX_BYTES) return bad(S_BOUNDS);
+    if (!bytes) return bad(S_BOUNDS);
     Region *r=region_slot();
     if (!r) return 0;
     W id=fresh();
@@ -99,9 +125,9 @@ W aura_r7_region(void *base,W bytes,W align,W writable,W space) {
     if (!base) return bad(S_NULL_POINTER);
     if (!alignment(align) || (uintptr_t)base%align) return bad(S_ALIGNMENT);
     if ((space!=S_PROCESS && space!=S_EXTERNAL) || writable>1) return bad(S_PERMISSION);
-    if (!bytes || bytes>MAX_BYTES || UINTPTR_MAX-(uintptr_t)base<bytes) return bad(S_BOUNDS);
+    if (!bytes || UINTPTR_MAX-(uintptr_t)base<bytes) return bad(S_BOUNDS);
     uintptr_t start=(uintptr_t)base;
-    for (size_t i=0;i<REGION_COUNT;i++) {
+    for (size_t i=0;i<region_table.capacity;i++) {
         Region *old=&regions[i];
         uintptr_t prior=(uintptr_t)old->base;
         if (old->id && start<prior+old->size && prior<start+bytes) return bad(S_PROVENANCE);
@@ -116,10 +142,8 @@ W aura_r7_region(void *base,W bytes,W align,W writable,W space) {
 static W destroy(Region *r) {
     if (r->ticket) return bad(S_DEVICE_OWNS);
     if (r->kind!=IMPORTED && failed(linux6(SYS_munmap,(long)r->base,r->size,0,0,0,0))) {
-        if (r->kind==MAPPING) {
-            expire_views(r->id);
-            r->kind=RETIRED_MAPPING;
-        }
+        expire_views(r->id);
+        r->kind=RETIRED_MAPPING;
         return 0;
     }
     expire_views(r->id);
@@ -128,7 +152,7 @@ static W destroy(Region *r) {
 }
 static View *find_view(W id,enum view_kind kind) {
     if (!id) { bad(S_NULL_POINTER); return NULL; }
-    for (size_t i=0;i<POINTER_COUNT;i++) if (views[i].id==id) {
+    for (size_t i=0;i<view_table.capacity;i++) if (views[i].id==id) {
         if (views[i].kind!=kind) { bad(S_PROVENANCE); return NULL; }
         return &views[i];
     }
@@ -141,13 +165,14 @@ static W make_view(Region *r,W offset,W width,W writable,W space,enum view_kind 
     if (((uintptr_t)r->base+offset)%width) return bad(S_ALIGNMENT);
     /* Reuse an identical live derived capability, including its access mode. */
     View *slot=NULL;
-    for (size_t i=0;i<POINTER_COUNT;i++) {
+    for (size_t i=0;i<view_table.capacity;i++) {
         View *v=&views[i];
         if (!v->id) { if (!slot) slot=v; continue; }
         if (v->region==r->id && v->kind==kind && v->offset==offset && v->width==width &&
             v->writable==writable && v->space==space) return v->id;
     }
-    if (!slot) return bad(S_LIMIT);
+    if (!slot) slot=grow(&view_table,sizeof(View));
+    if (!slot) return 0;
     W id=fresh();
     if (id) *slot=(View){id,r->id,offset,width,writable,space,kind};
     return id;
@@ -222,37 +247,51 @@ static W pointer_op(W op,W a,W b,W c,W d) {
     return op==S_ADDR_HI ? (W)(value>>32) : (W)value;
 }
 
-static int device_index(W id) {
-    if (id) for (int i=0;i<DEVICE_COUNT;i++) if (my_devices[i]==id) return i;
-    bad(S_STALE); return -1;
-}
 static W claim_device(W key) {
-    if (!key || key>DEVICE_COUNT) return bad(S_BOUNDS);
-    W id=fresh(), old=0;
-    if (!id) return 0;
-    if (!atomic_compare_exchange_strong(&devices[key-1],&old,id)) return bad(S_DRIVER_BUSY);
-    my_devices[key-1]=id;
+    if (!key) return bad(S_BOUNDS);
+    pthread_mutex_lock(&device_lock);
+    for (Claim *c=claimed;c;c=c->global_next) if (c->key==key) {
+        pthread_mutex_unlock(&device_lock);
+        return bad(S_DRIVER_BUSY);
+    }
+    Claim *c=malloc(sizeof(*c));
+    W id=0;
+    if (!c) { os_errno=ENOMEM; bad(S_LINUX_ERROR); }
+    else if ((id=fresh())) {
+        *c=(Claim){id,key,claimed,local_claims};
+        claimed=local_claims=c;
+    } else free(c);
+    pthread_mutex_unlock(&device_lock);
     return id;
 }
-static W release_device(W id,int index) {
-    for (size_t i=0;i<REGION_COUNT;i++) if (regions[i].id && regions[i].device==id) return bad(S_LIVE);
-    for (size_t i=0;i<IRQ_COUNT;i++) if (irqs[i].id && irqs[i].device==id) return bad(S_LIVE);
-    my_devices[index]=0;
-    atomic_store(&devices[index],0);
+static W release_device(W id,Claim **local) {
+    for (size_t i=0;i<region_table.capacity;i++) if (regions[i].id && regions[i].device==id) return bad(S_LIVE);
+    for (size_t i=0;i<irq_table.capacity;i++) if (irqs[i].id && irqs[i].device==id) return bad(S_LIVE);
+    Claim *victim=*local;
+    pthread_mutex_lock(&device_lock);
+    Claim **p=&claimed;
+    while (*p && *p!=victim) p=&(*p)->global_next;
+    if (!*p) { pthread_mutex_unlock(&device_lock); return bad(S_STALE); }
+    *p=victim->global_next;
+    *local=victim->local_next;
+    pthread_mutex_unlock(&device_lock);
+    free(victim);
     return 1;
 }
 static W device_op(W op,W device,W bytes,W width,W access) {
-    int index=device_index(device);
-    if (index<0) return 0;
-    if (op==S_RELEASE) return release_device(device,index);
+    Claim **local=&local_claims;
+    while (*local && (*local)->id!=device) local=&(*local)->local_next;
+    if (!*local) return bad(S_STALE);
+    if (op==S_RELEASE) return release_device(device,local);
     if (op==S_IRQ) {
         if (!bytes) return bad(S_TYPE); /* bytes operand carries the handler ID here */
-        for (size_t i=0;i<IRQ_COUNT;i++) if (!irqs[i].id) {
-            W id=fresh();
-            if (id) irqs[i]=(Irq){id,device,bytes,1};
-            return id;
-        }
-        return bad(S_LIMIT);
+        Irq *slot=NULL;
+        for (size_t i=0;i<irq_table.capacity;i++) if (!irqs[i].id) { slot=&irqs[i]; break; }
+        if (!slot) slot=grow(&irq_table,sizeof(Irq));
+        if (!slot) return 0;
+        W id=fresh();
+        if (id) *slot=(Irq){id,device,bytes,1};
+        return id;
     }
     if (op==S_MMIO && (!width_ok(width) || bytes%width || access<1 || access>4)) return bad(S_MMIO_WIDTH);
     W id=allocate(op==S_MMIO ? MMIO_RANGE : DMA_BUFFER,bytes,width);
@@ -262,10 +301,9 @@ static W device_op(W op,W device,W bytes,W width,W access) {
     r->space=S_DEVICE_SPACE;
     r->width=width;
     r->access=access;
-    /* The test IOVA window is disjoint per resource slot within one device.
-       It is a modelled bus address; no physical address is inferred. */
-    r->bus=UINT64_C(0x400000000)+(uint64_t)index*REGION_COUNT*MAX_BYTES+
-           (uint64_t)(r-regions)*MAX_BYTES;
+    /* Each fresh U32 ID reserves a distinct 4 GiB simulated IOVA window.
+       Region size and offset are checked U32 in the system/1 ABI. */
+    r->bus=(uint64_t)id<<32;
     return id;
 }
 static W volatile_read(const volatile void *p,W width) {
@@ -334,7 +372,7 @@ static W dma_op(W op,Region *r,W b,W width,W value) {
 }
 static W interrupt_op(W op,W id,W value) {
     Irq *irq=NULL;
-    for (size_t i=0;id && i<IRQ_COUNT;i++) if (irqs[i].id==id) { irq=&irqs[i]; break; }
+    for (size_t i=0;id && i<irq_table.capacity;i++) if (irqs[i].id==id) { irq=&irqs[i]; break; }
     if (!irq) return bad(S_STALE);
     if (op==S_IEND) { *irq=(Irq){0}; return 1; }
     if (op==S_MASK) {
@@ -352,8 +390,9 @@ static W interrupt_op(W op,W id,W value) {
 }
 static W sys_open(W op,W ptr,W bytes,W mode) {
     File *slot=NULL;
-    for (size_t i=0;i<FILE_COUNT;i++) if (!files[i].id) { slot=&files[i]; break; }
-    if (!slot) return bad(S_LIMIT);
+    for (size_t i=0;i<file_table.capacity;i++) if (!files[i].id) { slot=&files[i]; break; }
+    if (!slot) slot=grow(&file_table,sizeof(File));
+    if (!slot) return 0;
     W id=fresh();
     if (!id) return 0;
     long fd;
@@ -384,7 +423,7 @@ static W sys_open(W op,W ptr,W bytes,W mode) {
 }
 static W sys_file(W op,W id,W ptr,W bytes) {
     File *f=NULL;
-    for (size_t i=0;id && i<FILE_COUNT;i++) if (files[i].id==id) { f=&files[i]; break; }
+    for (size_t i=0;id && i<file_table.capacity;i++) if (files[i].id==id) { f=&files[i]; break; }
     if (!f && !(op==S_WRITE && (id==1 || id==2))) return bad(S_STALE);
     long fd=f ? f->fd : (int)id, result;
     if (op==S_CLOSE) {
@@ -405,14 +444,15 @@ static W sys_file(W op,W id,W ptr,W bytes) {
 }
 static W shutdown_check(void) {
     W first_errno=0;
-    for (size_t i=0;i<REGION_COUNT;i++) {
+    for (size_t i=0;i<region_table.capacity;i++) {
         Region *r=&regions[i];
         if (r->kind==RETIRED_MAPPING && !destroy(r) && !first_errno) first_errno=os_errno;
     }
     if (first_errno) { os_errno=first_errno; return bad(S_LINUX_ERROR); }
-    for (size_t i=0;i<REGION_COUNT;i++) if (regions[i].id) return bad(S_LIVE);
-    for (size_t i=0;i<DEVICE_COUNT;i++) if (my_devices[i]) return bad(S_LIVE);
-    for (size_t i=0;i<FILE_COUNT;i++) if (files[i].id) return bad(S_LIVE);
+    for (size_t i=0;i<region_table.capacity;i++) if (regions[i].id) return bad(S_LIVE);
+    if (local_claims) return bad(S_LIVE);
+    for (size_t i=0;i<file_table.capacity;i++) if (files[i].id) return bad(S_LIVE);
+    retire(&region_table); retire(&view_table); retire(&file_table); retire(&irq_table);
     return 1;
 }
 static _Noreturn void terminate(W code) {

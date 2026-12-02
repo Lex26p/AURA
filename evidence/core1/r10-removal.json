@@ -1,0 +1,86 @@
+{
+  "buildID": "sha256:ed0a6cf277e60abe189ef42133fffeba9a814b699e5e03be0e61e1527b09f1ca",
+  "compiler": "sha256:5763da4ce94acffc78e5a2280cd081d9b2c2355f4dc8d2fc40ad74003a448613",
+  "controlledLink": {
+    "applicationBytes": 13275,
+    "applicationObjects": {
+      "start.o": "sha256:969728d136fd4347a564c139a438a59ae16b04b40c768ddb43c24dd4e8ae4224",
+      "unit0001.o": "sha256:acc935a9180d579f692e58f2b1a08edd9f9d8664f4f7b6b4d01d7f22a2701283",
+      "unit0002.o": "sha256:1171dacdf422f5762d7cb810ec301da2cd5c03683ba8acb77f722091167fbf86",
+      "unit0003.o": "sha256:14f13588f97a52a129a3c1eebc3103faf1d19206e20068af09f236c629b84c8a",
+      "unit0004.o": "sha256:1462ac701663333f7f50496e23aa0649903dfff69a9156af283cb96521befb07"
+    },
+    "elf": "sha256:99ee6815d71e7cb5c25dffcb52d12610d99f2e9281de682beb4b5a7d21963519",
+    "fixtureObject": "sha256:acb8e0c3cb177abc4fd35c309098991b5df4fb12437796b641bc2478fe5a4660",
+    "fixtureSource": "sha256:5d3ed3a48d041894b239d3f1bc7a2aaeb064c34a010f63a3ed568077194d54df",
+    "ordinaryBuildID": "sha256:ed0a6cf277e60abe189ef42133fffeba9a814b699e5e03be0e61e1527b09f1ca",
+    "relocations": 51,
+    "runtimeObjects": [
+      "sha256:521845c7c482b1de6a2b48635178644e5dfed301dce024f98702e9e8961441a0",
+      "sha256:2341c42263e81caa40f4230e734187b381595a0e70cbf0626dfd72f6a671a842"
+    ]
+  },
+  "elf": "sha256:aa5077688781ff9303bcb1fe85acd8cb33a87c50e4ae236de309902d593dc1f7",
+  "runs": {
+    "normal": {
+      "addressSpaceLimit": null,
+      "events": [
+        {
+          "action": 1,
+          "identity": 2,
+          "provider": 77,
+          "status": 0,
+          "value": 22
+        },
+        {
+          "action": 2,
+          "identity": 2,
+          "provider": 77,
+          "status": 0,
+          "value": 22
+        }
+      ],
+      "exit": 0,
+      "mode": 0,
+      "words": [
+        1,
+        2
+      ]
+    },
+    "refusal": {
+      "addressSpaceLimit": null,
+      "events": [
+        {
+          "action": 1,
+          "identity": 2,
+          "provider": 77,
+          "status": 0,
+          "value": 22
+        },
+        {
+          "action": 3,
+          "identity": 2,
+          "provider": 77,
+          "status": 8,
+          "value": 22
+        },
+        {
+          "action": 2,
+          "identity": 2,
+          "provider": 77,
+          "status": 0,
+          "value": 22
+        }
+      ],
+      "exit": 0,
+      "mode": 0,
+      "words": [
+        1,
+        8,
+        2
+      ]
+    }
+  },
+  "source": "sha256:c362034c9f0b06a3f3c5c2d8accdcf8db7f44e2639fa1ff48581e9dcd470b7cd",
+  "status": "Accepted"
+}

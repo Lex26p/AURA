@@ -1,0 +1,10 @@
+{
+  "id":"resource-results","version":1,"platform":"linux-x64/1",
+  "creation":["lease.create","vec.create"],
+  "release":["drop.checked","vec.remove.checked","release.retry","release.identity","release.park"],
+  "types":{"PendingRelease":{"ownership":"move","words":2},
+           "StorageError":{"variants":["OutOfMemory","ResourceLimit","InvalidSize","SizeOverflow",
+             "ProviderRefused","InsufficientCapacity","StaleIdentity","ReleaseFailed","ReleaseUncertain",
+             "IdentifierExhausted","InvalidState","MetadataExhausted"],"firstTag":1}},
+  "pending":"unconfirmed release retains an exclusive recovery obligation"
+}

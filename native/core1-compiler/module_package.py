@@ -356,6 +356,10 @@ def resolve(model,lock_path,store):
     all_caps={x["id"]:x["version"] for x in project["requires"]}
     for owner,pkg in sorted(packages.items()):
         profile=pkg["profile"]
+        package_caps={item["id"] for item in profile["requires"]}
+        if "generic-ownership" in package_caps:
+            check(("resource-results" in package_caps)==("resource-results" in all_caps),
+                  "PackageProfileMismatch",{"package":owner,"reason":"ownership handle and cleanup ABI"})
         check(all(profile[k]==project[k] for k in ("profile","profileVersion","abi")) and
               all(all_caps.get(x["id"])==x["version"] for x in profile["requires"]) and
               all(project["catalogs"].get(k)==v for k,v in profile["catalogs"].items()),"PackageProfileMismatch",owner)

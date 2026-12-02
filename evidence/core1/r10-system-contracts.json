@@ -1,0 +1,94 @@
+{
+  "format": "AURA.Core1.SystemNative/1",
+  "native": {
+    "compiler": "cc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+    "directExit": 43,
+    "elf": "sha256:f78907574edc1061008488e6599f14ef9757f5532d2c5f65ba3fe8b86bece924",
+    "exit": 0,
+    "flags": [
+      "-std=c11",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-pthread",
+      "-fno-pie",
+      "-no-pie"
+    ],
+    "observations": {
+      "alignment": {
+        "resource": 16,
+        "value": 3
+      },
+      "dma-conflict": {
+        "resource": 48,
+        "value": 12
+      },
+      "dma-release": {
+        "resource": 48,
+        "value": 12
+      },
+      "irq-context": {
+        "resource": 53,
+        "value": 16
+      },
+      "linux-enoent": {
+        "resource": 38,
+        "value": 2
+      },
+      "mmio-alignment": {
+        "resource": 45,
+        "value": 3
+      },
+      "mmio-width": {
+        "resource": 45,
+        "value": 11
+      },
+      "null": {
+        "resource": 0,
+        "value": 1
+      },
+      "provenance": {
+        "resource": 26,
+        "value": 4
+      },
+      "resources-closed": {
+        "resource": 0,
+        "value": 0
+      },
+      "space": {
+        "resource": 18,
+        "value": 6
+      },
+      "stale": {
+        "resource": 30,
+        "value": 5
+      },
+      "type": {
+        "resource": 17,
+        "value": 2
+      },
+      "unknown-op": {
+        "resource": 0,
+        "value": 19
+      }
+    },
+    "unmapFailure": {
+      "elf": "sha256:765a107e20dcb51aa9c533ab1cc3c417283a6a0eeef2d31f2dc8366cc91ef871",
+      "initialErrno": 38,
+      "injection": "unavailable syscall",
+      "kernelMappingReleased": true,
+      "retryErrno": 38,
+      "revoked": true,
+      "unmapCalls": 3
+    }
+  },
+  "pass": true,
+  "sources": {
+    "runtime/system.c": "sha256:ef4d5dcd58a30f93526c3aebf61a92fc64df0d987207d4f75ef34e3dabd9cc24",
+    "runtime/system.h": "sha256:4f087d94c17ab312e9ff4ca89750017464e0bc1ce94aac02f00bb32e1f8232ee",
+    "tests/core1/system_native_contracts.c": "sha256:c96464ed1d9fa6229fb0aad4a2697e68a0a3b60835e9a57bced33ecbefbd94b1",
+    "tests/core1/system_unmap_test.c": "sha256:d0415d3017092674d117a1dd7780b0657ce86e6d13308747a36f389c6feadbe9"
+  },
+  "target": "linux-x64"
+}

@@ -32,6 +32,12 @@ def _unsigned(token):
     return int(token)
 
 
+def _target_integer(token):
+    if token.startswith("-") or len(token)>20 or int(token)>0xffffffffffffffff:
+        raise ProfileError("IntegerRange","target integer exceeds U64","frontend")
+    return int(token)
+
+
 def _non_integer(_):
     raise ProfileError("IntegerRange", "CJ1 accepts integer numbers only", "frontend")
 
@@ -106,6 +112,8 @@ def load_profile(model):
         seen.add(key)
     if "closed-sums" not in seen:
         raise ProfileError("MissingCapability", "this Core1 profile requires closed-sums/1")
+    if "scalable-allocation" in seen and "data-flow" in seen:
+        raise ProfileError("IncompatibleProfile","the allocation/1 pool ABI requires the allocation driver")
     expected_catalogs = dict(profile["catalogs"])
     for capability in sorted(seen):
         extension = profile.get("extensions", {}).get(capability, {})
@@ -142,7 +150,13 @@ def read_project(path):
             return envelope, load_profile(envelope)
         if len(raw) > CORE1_DOCUMENT_BYTES:
             raise ProfileError("ResourceLimit", "Core1 document exceeds the reader budget", "frontend")
-        model = json.loads(text, object_pairs_hook=_unique, parse_int=_unsigned,
+        project = envelope.get("project") if isinstance(envelope,dict) else None
+        requested = project.get("requires") if isinstance(project,dict) else None
+        wide = isinstance(requested,list) and any(isinstance(cap,dict) and cap.get("id")=="target-sizes"
+                                                  for cap in requested)
+        if wide:
+            load_profile(envelope)
+        model = json.loads(text, object_pairs_hook=_unique, parse_int=_target_integer if wide else _unsigned,
                            parse_float=_non_integer, parse_constant=_non_integer)
         # Also reject isolated surrogate code points for documents in editable JSON.
         _encoded(model)

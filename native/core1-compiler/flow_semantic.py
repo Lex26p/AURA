@@ -2,7 +2,7 @@
 from collections import deque
 from flow_frontend import inspect
 import flow_ownership as ownership
-from flow_types import Types, fail, spelling
+from flow_types import INTEGER_BITS, WIDE, Types, fail, spelling
 from flow_wire import FlowPolicy
 from generic_semantic import digest
 
@@ -171,12 +171,17 @@ class Body:
             t=ownership.operation(self,op)
         elif kind=="const":
             t=self.typed(op["type"])
-            if t not in ("U8","U32") or (t=="U8" and op["value"]>255): self.error("InvalidLiteral",type=t)
+            if t not in INTEGER_BITS or op["value"] >= 1<<INTEGER_BITS[t]: self.error("InvalidLiteral",type=t)
         elif kind in ("eq","lt","add"):
             t=self.use(op["left"]); self.expect(self.use(op["right"]),t)
-            if t not in ("U8","U32"): self.error("InvalidScalarOperation",type=t)
-            if kind=="add" and t=="U8" and op["overflow"]>255: self.error("InvalidLiteral",type=t)
+            if t not in INTEGER_BITS: self.error("InvalidScalarOperation",type=t)
+            if kind=="add" and op["overflow"] >= 1<<INTEGER_BITS[t]: self.error("InvalidLiteral",type=t)
             if kind!="add": t="U8"
+        elif kind=="size.widen":
+            self.p.size_profile()
+            source=self.use(op["value"]); t=self.typed(op["type"])
+            if source not in INTEGER_BITS or t not in INTEGER_BITS or INTEGER_BITS[source]>INTEGER_BITS[t]:
+                self.error("InvalidSizeConversion",source=source,target=t)
         elif kind=="copy":
             t=self.use(op["value"])
             if not self.p.layouts[t]["copy"]: self.error("NonCopyValue",resource=op["value"])
@@ -207,13 +212,23 @@ class Body:
         elif kind in ("call","witness.call"):
             t,row=self.call(op)
         elif kind=="range.len":
-            if self.p.layouts[self.use(op["source"])]["kind"]!="range": self.error("ExpectedRange")
-            t="U32"
+            layout=self.p.layouts[self.use(op["source"])]
+            if layout["kind"]!="range": self.error("ExpectedRange")
+            t=layout.get("index","U32")
+        elif kind in ("input.size.range","input.size.limit"):
+            self.effect(["input"]); self.p.size_profile()
+            t=(self.typed({"slice":"U32","index":"USize","mode":"read","region":"input"})
+               if kind=="input.size.range" else "USize")
         elif kind.startswith("input."):
             self.effect(["input"])
             t=self.typed({"slice":"U32","mode":"read","region":"input"}) if kind=="input.range" else "U32"
         elif kind=="output.word":
             self.effect(["output"]); self.expect(self.use(op["value"]),"U32"); t="Unit"
+        elif kind=="output.wide":
+            self.effect(["output"]); self.p.size_profile()
+            t=self.use(op["value"])
+            if t not in WIDE: self.error("InvalidScalarOperation",type=t)
+            t="Unit"
         else:
             self.error("UnknownOperation",kind=kind)
         self.add_name(op["id"],t)
@@ -251,8 +266,19 @@ class Body:
         elif kind=="read":
             span=self.p.layouts[self.use(t["source"])]
             if span["kind"]!="range": self.error("ExpectedRange")
-            self.expect(self.use(t["index"]),"U32")
+            self.expect(self.use(t["index"]),span.get("index","U32"))
             self.edge(t["ok"],[("$value",span["element"])]); self.edge(t["error"])
+        elif kind in ("size.add","size.mul","size.convert"):
+            self.p.size_profile()
+            if kind=="size.convert":
+                source=self.use(t["source"]); result=self.typed(t["type"])
+                if source not in INTEGER_BITS or result not in INTEGER_BITS:
+                    self.error("InvalidSizeConversion",source=source,target=result)
+            else:
+                result=self.use(t["left"]); self.expect(self.use(t["right"]),result)
+                if result not in WIDE: self.error("InvalidScalarOperation",type=result)
+            self.edge(t["ok"],[("$value",result)])
+            self.edge(t["error"],[("$error","SizeError")])
         elif kind=="match":
             val=self.use(t["source"],consume=True); shape=self.p.layouts[val]
             if shape["kind"]!="sum": self.error("ExpectedSum")
@@ -298,5 +324,11 @@ def analyze(model,image,budget=None,owners=None):
     if not f or f["params"] or f["result"]!="U8" or not f["public"] or f.get("typeParams") or f.get("witnessParams"):
         fail("InvalidEntry",p.entry)
     entry=p.instance(p.entry,[],{})
+    functions=[p.products[q] for q in sorted(p.products)]
+    inputs={op["op"] for fn in functions for b in fn["blocks"] for op in b["ops"] if op["op"].startswith("input.")}
+    wide=bool(inputs & {"input.size.range","input.size.limit"})
+    if wide and inputs & {"input.range","input.limit"}:
+        fail("IncompatibleInputFrame","one stdin frame must have one header format")
     return {"format":"AURA.Core1.FlowSIR/1","project":p.project,"entry":entry,
-            "types":p.layouts,"functions":[p.products[q] for q in sorted(p.products)],"definitions":p.definitions}
+            **({"inputWire":"wide/1"} if wide else {}),
+            "types":p.layouts,"functions":functions,"definitions":p.definitions}

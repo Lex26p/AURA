@@ -17,9 +17,16 @@ enum aura_r5_operation {
     R5_NEW, R5_LEN, R5_CAP, R5_EMPTY, R5_READ, R5_WRITE, R5_PUSH, R5_POP,
     R5_RESIZE, R5_FREE, R5_MOVE, R5_IDENTITY, R5_PROBE, R5_BORROW, R5_SUB,
     R5_SPLIT, R5_RIGHT, R5_END, R5_VLEN, R5_VEMPTY, R5_VREAD, R5_VWRITE,
-    R5_STACK_END, R5_ABORT
+    R5_STACK_END, R5_ABORT,
+    /* Selects the sized-pool contract; R5_POOL keeps allocation/1's published quota. */
+    R5_POOL_SIZED, R5_TRIM, R5_DIAGNOSTIC
 };
 
+/* Private extended reason for an existing closed allocation/1 Result tag. */
+enum aura_r5_reason {
+    R5_REASON_NONE, R5_METADATA_EXHAUSTED, R5_IDENTITY_EXHAUSTED,
+    R5_INVALID_RECORD, R5_INVALID_PROVIDER_STATE, R5_RELEASE_UNCONFIRMED
+};
 uint32_t aura_r5(uint32_t op, uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t e);
 uint32_t aura_r5_stack(void *base, uint32_t length, uint32_t width);
 

@@ -5,7 +5,7 @@ from pathlib import Path
 import shutil
 
 from allocation_link import CC_FLAGS, LD_FLAGS, RUNTIME, checked, command, inspect_image, symbol
-from flow_backend import BRIDGE, BRIDGE_ABI, names
+from flow_backend import BRIDGE, names
 from frontend import Diagnostic
 from publication import file_hash
 from w5 import elf
@@ -18,10 +18,12 @@ def require(ok,detail):
 
 
 def targets(term):
+    if term["op"]=="vec.remove.checked": return [term[k] for k in ("ok","empty","error")]
     if term["op"]=="return": return []
     if term["op"] in ("jump","unpack"): return [term["to"]]
     if term["op"]=="branch": return [term["then"],term["else"]]
-    if term["op"] in ("read","vec.push","vec.take","vec.remove"): return [term["ok"],term["error"]]
+    if term["op"] in ("read","vec.push","vec.take","vec.remove","size.convert","size.add","size.mul",
+                      "lease.create","vec.create","drop.checked","release.retry"): return [term["ok"],term["error"]]
     if term["op"]=="match": return [arm["to"] for arm in term["arms"]]
     raise ValueError("unknown flow control transfer")
 
@@ -83,12 +85,10 @@ def link(work,ir,w5,model,plan):
     pid=model["project"]["id"]
     graph=verify_graph(plan,ir)
     bridge,=[k+".o" for k,v in w5["units"].items() if v==[pid,BRIDGE]]
-    abi=BRIDGE_ABI
+    from flow_backend import platform_abi
+    abi=platform_abi(model)
     owned=any(cap["id"]=="generic-ownership" for cap in model["project"]["requires"])
-    if owned:
-        from owned_backend import STORAGE_ABI
-        abi={**abi,**STORAGE_ABI}
-    aliases={symbol(pid,BRIDGE,k):impl for k,(impl,_) in abi.items()}
+    aliases={symbol(pid,BRIDGE,k):meta[0] for k,meta in abi.items()}
     units={}
     order=w5["objectOrder"]
     checked(set(order)==set(w5["objects"]) and len(order)==len(set(order)) and bridge in order,"flow W5 object set")

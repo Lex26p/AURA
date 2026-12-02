@@ -1,0 +1,5 @@
+{
+  "id":"scalable-allocation","version":1,"platform":"linux-x64/1",
+  "provider":"FixedPool capacity is supplied explicitly",
+  "representation":"allocation/1 checked U32 sizes and opaque handles"
+}

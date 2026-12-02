@@ -1,0 +1,153 @@
+{
+  "clients": {
+    "client": {
+      "buildID": "sha256:9ce8279c186d589554496d8084c745a5412dd6f103ee947444294020bb95cf00",
+      "elf": "sha256:0bbf73f1a4a94c6ab5aa1dc44514bba333a4e3e83b4ff7046283474a7e37cde3",
+      "incompatibleOwnershipABI": {
+        "code": "PackageProfileMismatch",
+        "detail": {
+          "package": "inventory",
+          "reason": "ownership handle and cleanup ABI"
+        },
+        "stage": "packages"
+      },
+      "observations": [
+        {
+          "exit": 0,
+          "input": [
+            5,
+            0,
+            7
+          ],
+          "stderr": "",
+          "stdout": "010000000100000000000000",
+          "target": 0
+        },
+        {
+          "exit": 0,
+          "input": [
+            9,
+            0,
+            0,
+            7
+          ],
+          "stderr": "",
+          "stdout": "010000000200000000000000",
+          "target": 0
+        }
+      ]
+    },
+    "owned": {
+      "buildID": "sha256:b7e6a6e3f8915b31eb4ac1258ea700bbd63bf543e245ac0ea5792bd2921054f6",
+      "elf": "sha256:1aa314eb9097afebfed87acc9a53758112ccd6d9a9555e113acbac360d711cc6",
+      "modes": [
+        1,
+        2,
+        3
+      ]
+    },
+    "search": {
+      "aboveR9Limit": {
+        "elements": 1048579,
+        "foundIndex": 1048578,
+        "stdout": "010000000200100011000000"
+      },
+      "buildID": "sha256:5074013a0578028c2db727fefc52b8a87aade2e8be30461742d58a9682268b35",
+      "elf": "sha256:dcc99bda4972a1f4c063594f01d074371086d4166fe350f0255b9d5ad2b92f51",
+      "runs": [
+        {
+          "case": "empty",
+          "elements": 0,
+          "exit": 0,
+          "inputHash": "sha256:220dde27afee4d537cac96d85d6546f825153b90e828931b74e103807541bc42",
+          "limit": 0,
+          "result": [
+            2,
+            0,
+            0
+          ],
+          "target": 12
+        },
+        {
+          "case": "found-zero",
+          "elements": 1,
+          "exit": 0,
+          "inputHash": "sha256:31190090408f837aa1dc44bf75404af354a0e5d5c965f1d407a97dd627554da5",
+          "limit": 1,
+          "result": [
+            1,
+            0,
+            0
+          ],
+          "target": 0
+        },
+        {
+          "case": "missing",
+          "elements": 3,
+          "exit": 0,
+          "inputHash": "sha256:4d868545f6ff497ae7659600072bd2f64932b7c91b0172f478d0b4b05a2764fa",
+          "limit": 3,
+          "result": [
+            2,
+            0,
+            0
+          ],
+          "target": 7
+        },
+        {
+          "case": "middle",
+          "elements": 5,
+          "exit": 0,
+          "inputHash": "sha256:ef5f8c8a80aa616029f9be6a6583b15ff2d5a472e2e0490ad29d886899541335",
+          "limit": 5,
+          "result": [
+            1,
+            2,
+            255
+          ],
+          "target": 255
+        },
+        {
+          "case": "bounds",
+          "elements": 2,
+          "exit": 0,
+          "inputHash": "sha256:8ee8b3c0c97cff5807af1c31e8e5e00c4f19db0cb43ea3acbc7e8fb61a0ffae7",
+          "limit": 3,
+          "result": [
+            3,
+            0,
+            0
+          ],
+          "target": 19
+        },
+        {
+          "case": "early-found-before-bounds",
+          "elements": 1,
+          "exit": 0,
+          "inputHash": "sha256:ed4e265809104d8893ae1722938c6954b8bf539e079e155564bc8c3c1d95b1bf",
+          "limit": 999,
+          "result": [
+            1,
+            0,
+            8
+          ],
+          "target": 8
+        },
+        {
+          "case": "long",
+          "elements": 40001,
+          "exit": 0,
+          "inputHash": "sha256:38f5d196c4cd03e24d565fa9347900ce92a7e48e993d8c1e1919b4a392251b13",
+          "limit": 40001,
+          "result": [
+            1,
+            40000,
+            100000
+          ],
+          "target": 100000
+        }
+      ]
+    }
+  },
+  "status": "Accepted"
+}

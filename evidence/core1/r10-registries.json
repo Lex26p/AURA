@@ -1,0 +1,175 @@
+{
+  "cCompiler": "cc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+  "client": {
+    "buildID": "sha256:c75e17990d1b3ce95eb01d920b05a88bf24eb3c1adc845e411b48c150f661cd7",
+    "callbackIDs": {
+      "app.pooled": 1
+    },
+    "compiler": {
+      "artifactHash": "sha256:5763da4ce94acffc78e5a2280cd081d9b2c2355f4dc8d2fc40ad74003a448613",
+      "buildID": "sha256:c775e1b672ef8b7823e7124d556a29c7853006aa512582f7e2f6d669af47b072",
+      "compilerVersion": "R9/1",
+      "implementationProfile": "Core0 RC1 + Core1/1"
+    },
+    "elf": "sha256:1b158bcfa3524469a5f765afde143e45a0fcdec417b6d31807c22a7cf9dfb393",
+    "exit": 19,
+    "intermediates": {
+      "backend.manifest.json": "sha256:b88fbfd1544ed5ece8161cb57c6912576f95653a42068f7ba3906d2abad06213",
+      "backend.sir": "sha256:184d206a0d14102e471ce414c180014f7ca25b4c108b1f228219bf5ebf63afeb",
+      "carrier.cj1": "sha256:65657f8c732a60306de02bddcb6203945eeb0b05ae138c83726e3a51a8e4fa6d",
+      "elf-validation.json": "sha256:fb93a5c189e7fefe41297bbcda584cadf261c56cd63ad7b3e422089d6441fea3",
+      "module.mir": "sha256:3dc520a397efa40f9a90db5abe7cfe7117de531c84b2241e72548fdb8168dd83",
+      "module.oir": "sha256:49fa3fb4c4aad45f7311717bb5608caaaa8952697e28b929e9c2f4b6775d8bd3",
+      "module.s": "sha256:f676923e373be174ed8c8e2d05e8cfd314d68356bb0b6aa32e1a2f729cdaa43b",
+      "module.sir": "sha256:f13f9587f9a358a3d4d6db5a25aca0cca3167103e98db607d163827324109ff2",
+      "runtime-link.json": "sha256:893162140d4cb49de79bc342e56f17e757522cfcfaec807c15e02f123a39163f"
+    },
+    "runtimeSources": {
+      "allocation.c": "sha256:4e5632d382ba1798d1b4e5494ffdb0f0897ea0512fd557f5a21c43d54e26cb12",
+      "allocation.h": "sha256:83b3113c3262054f88ee9d8bc2b1763a8df1db0601074f594d588c76d9827c46",
+      "concurrency.c": "sha256:b426534d5b1b7a22010e6a24ad30a6ebb285231904cfd666218e019b62ee0b11",
+      "concurrency.h": "sha256:aaa935411b2134b9e7843c6a3009212787979123260a0d1b2ab4aa43b982c3d5"
+    },
+    "source": "examples/hardening/registry-workers.cj1",
+    "sourceHash": "sha256:2cd167066e9409d2ce903ddbcd9b4b01c81c6d56140177c44e868a9ff918ab8b",
+    "stderr": "",
+    "stdout": "",
+    "workerConfigurations": [
+      1,
+      2
+    ]
+  },
+  "format": "AURA.Core1.RegistryAcceptance/1",
+  "previousAllocation": {
+    "ccFlags": [
+      "-std=c11",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-no-pie"
+    ],
+    "elf": "sha256:d825d1c648af78ea1beb187cc2f5a2e3844dadc71e80ec1c3c87ea34f9d50e2b",
+    "exit": 0,
+    "observations": [
+      "heap allocation, growth, move and exactly-once release: OK",
+      "failure preserves owner, identity, capacity and 37 initialized values: OK",
+      "pool exhaustion, origin and stale slot protection: OK",
+      "arena alignment, exhaustion, loan and child obligations, reset: OK",
+      "Buf and stack reference the original data through nested/split loans: OK",
+      "size, alignment, overflow, provider refusal and kernel ENOMEM: OK"
+    ],
+    "sources": {
+      "runtime/allocation.c": "sha256:4e5632d382ba1798d1b4e5494ffdb0f0897ea0512fd557f5a21c43d54e26cb12",
+      "runtime/allocation.h": "sha256:83b3113c3262054f88ee9d8bc2b1763a8df1db0601074f594d588c76d9827c46",
+      "tests/core1/runtime_contracts.c": "sha256:34bce5287282aae4d75013a4214e644258775e6b3e2917c7e717175b41209d26"
+    }
+  },
+  "previousConcurrency": {
+    "ccFlags": [
+      "-std=c11",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-no-pie",
+      "-pthread"
+    ],
+    "elf": "sha256:2bccc955de2f31411c058304c563dbef2c96e87f523a58c066692df7187365b2",
+    "exit": 0,
+    "observations": [
+      "negative 18 1 6 0 11",
+      "two simultaneous Linux pthreads, stable order, individual errors, missing terminal action: OK",
+      "parked frame releases sole worker, later task completes first, signal resumes saved word: OK",
+      "negative 7 10 0 2 1",
+      "negative 8 10 0 2 0",
+      "failed spawn preserves Buf, shared rights last to join, fresh owner on return: OK",
+      "negative 9 17 18 10 9",
+      "negative 16 17 18 10 8",
+      "cancel requested before child returns; capture remains live until cleanup acknowledgement: OK",
+      "negative 12 0 0 20 4",
+      "negative 13 0 0 20 5",
+      "bounded FIFO, Full/Closed retain sender, accepted Buf survives sender cancellation, drain and destroy: OK",
+      "protected U32 lock ownership and sum capture carrying distinct tag and full U32 payload: OK"
+    ],
+    "sources": {
+      "runtime/allocation.c": "sha256:4e5632d382ba1798d1b4e5494ffdb0f0897ea0512fd557f5a21c43d54e26cb12",
+      "runtime/allocation.h": "sha256:83b3113c3262054f88ee9d8bc2b1763a8df1db0601074f594d588c76d9827c46",
+      "runtime/concurrency.c": "sha256:b426534d5b1b7a22010e6a24ad30a6ebb285231904cfd666218e019b62ee0b11",
+      "runtime/concurrency.h": "sha256:aaa935411b2134b9e7843c6a3009212787979123260a0d1b2ab4aa43b982c3d5",
+      "tests/core1/concurrency_runtime.c": "sha256:a24061aeab984e69d382b989691c3b8f28c2714b9f3bbdb06a8f97957c1e3c0c"
+    }
+  },
+  "registries": {
+    "ccFlags": [
+      "-std=c11",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-no-pie"
+    ],
+    "elf": "sha256:a3cbcf2f9f276dfbd43a9de555c6e929d6fed5d49bc7075e5aed80d919eb9557",
+    "exit": 0,
+    "observations": [
+      "providers=80 owners=600 loans=1500 stale=StaleResource exhausted=PoolExhausted borrow=BorrowConflict",
+      "words=1100003 preserved=1100003 initial=OutOfMemory retry=same-process-same-limit",
+      "linux_munmap=EINVAL release=ReleaseUnconfirmed identity=retained quarantine=verified retry=Ok",
+      "metadata=MetadataExhausted id=IdentityExhausted swapped=InvalidRecord provider=InvalidProviderState arena=reset"
+    ],
+    "sources": {
+      "runtime/allocation.c": "sha256:4e5632d382ba1798d1b4e5494ffdb0f0897ea0512fd557f5a21c43d54e26cb12",
+      "runtime/allocation.h": "sha256:83b3113c3262054f88ee9d8bc2b1763a8df1db0601074f594d588c76d9827c46",
+      "tests/core1/r10_registries.c": "sha256:f733b777c2501c66fd0869d6948a9b0a04715fd944dffc65d0d248e4088acfa5"
+    }
+  },
+  "status": "Accepted",
+  "workerCleanup": {
+    "ccFlags": [
+      "-std=c11",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-no-pie",
+      "-pthread"
+    ],
+    "elf": "sha256:d9243b0064288d22dd39fe4c2ee7211887713fa3644debb60d0dc6b7ed7434ab",
+    "exit": 0,
+    "observations": [
+      "worker_release=RuntimeViolation cause=ProviderRefused repeated=RuntimeViolation group_and_custody=retained recovery=Ok"
+    ],
+    "sources": {
+      "runtime/allocation.c": "sha256:4e5632d382ba1798d1b4e5494ffdb0f0897ea0512fd557f5a21c43d54e26cb12",
+      "runtime/allocation.h": "sha256:83b3113c3262054f88ee9d8bc2b1763a8df1db0601074f594d588c76d9827c46",
+      "runtime/concurrency.c": "sha256:b426534d5b1b7a22010e6a24ad30a6ebb285231904cfd666218e019b62ee0b11",
+      "runtime/concurrency.h": "sha256:aaa935411b2134b9e7843c6a3009212787979123260a0d1b2ab4aa43b982c3d5",
+      "tests/core1/r10_worker_cleanup.c": "sha256:1133add237853bfe6dbcd052a38b9fc376fa6c70ed71c7fc757f8277c1989614"
+    }
+  },
+  "workers": {
+    "ccFlags": [
+      "-std=c11",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-no-pie",
+      "-pthread"
+    ],
+    "elf": "sha256:2d10c25a690c48e6f70a9290041c11b729ed6a7895f7bba541a8643f104326a4",
+    "exit": 0,
+    "observations": [
+      "workers=2 simultaneous_providers=80 simultaneous_buffers=600 simultaneous_loans=1240 unique_handles=1920",
+      "concurrent_release=Ok,StaleResource provider_usage=0",
+      "configured_cells=40 configured_ports=41 excess=ResourceLimit"
+    ],
+    "sources": {
+      "runtime/allocation.c": "sha256:4e5632d382ba1798d1b4e5494ffdb0f0897ea0512fd557f5a21c43d54e26cb12",
+      "runtime/allocation.h": "sha256:83b3113c3262054f88ee9d8bc2b1763a8df1db0601074f594d588c76d9827c46",
+      "runtime/concurrency.c": "sha256:b426534d5b1b7a22010e6a24ad30a6ebb285231904cfd666218e019b62ee0b11",
+      "runtime/concurrency.h": "sha256:aaa935411b2134b9e7843c6a3009212787979123260a0d1b2ab4aa43b982c3d5",
+      "tests/core1/r10_workers.c": "sha256:8996cc56d5eaf548c1d6d75117dc42eb1b21cc2758c197ea1d82fcf55c107fdd"
+    }
+  }
+}

@@ -21,6 +21,7 @@ examples/flow/**/*.cj1 -text !eol
 examples/flow/*.cj1 -text !eol
 examples/ownership/*.cj1 -text !eol
 examples/libraries/** text=auto eol=lf
+examples/hardening/** text=auto eol=lf
 fixtures/core1/r9/** text=auto eol=lf
 fixtures/core1/r7/** text=auto eol=lf
 fixtures/core1/r7/*.cj1 -text !eol

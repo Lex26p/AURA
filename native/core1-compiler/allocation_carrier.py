@@ -47,11 +47,15 @@ def interface(module, capacities):
     return c.mod(module,defs,exports=BRIDGE_FUNCTIONS)
 
 
-def metadata_budget(functions,entry):
+def scalable_allocation(model):
+    return {"id":"scalable-allocation","version":1} in model["project"]["requires"]
+
+
+def metadata_budget(functions,entry,scalable=False):
     """Bound implicit stack/loan descriptors and generation use, including repeated calls.
 
-    This coarse upper bound counts both terminal alternatives. Explicit provider
-    and buffer creations still return ordinary typed failures at the registry limit.
+    This coarse upper bound counts both terminal alternatives. Dynamic metadata
+    can fail; operations without a failure continuation retain the static proof.
     """
     memo={}
     def visit(fid,path):
@@ -60,32 +64,38 @@ def metadata_budget(functions,entry):
         if fid in memo:
             return memo[fid]
         stacks=owners=views=tokens=0
+        implicit_view=False
         for op in operations(functions[fid]):
             tag=op["op"]
             stacks+=tag=="array.new"
             owners+=tag in ("array.new","buf.new")
             views+=2 if tag=="slice.split" else int(tag in ("slice.borrow","slice.sub"))
+            if tag in ("slice.split","slice.borrow","slice.sub") and "onBounds" not in op:
+                implicit_view=True
             # Creating a buffer may need an owner and a separate allocation
             # identity; splitting consumes two IDs. Other operations use at most one.
             tokens+=2
             if tag=="call":
                 target=op.get("resolvedCallee",op["function"])
-                ts,tw,tv,tt=visit(target,path|{fid})
+                ts,tw,tv,tt,implicit=visit(target,path|{fid})
                 stacks+=ts
                 owners+=tw
-                views+=tv+int(any(isinstance(p["type"],dict) and "slice" in p["type"]
-                                  for p in functions[target]["params"]))
+                parameter_loan=any(isinstance(p["type"],dict) and "slice" in p["type"]
+                                   for p in functions[target]["params"])
+                views+=tv+int(parameter_loan)
+                implicit_view|=implicit or parameter_loan
                 tokens+=tt
-        memo[fid]=stacks,owners,views,tokens
+        memo[fid]=stacks,owners,views,tokens,implicit_view
         return memo[fid]
-    stacks,owners,views,tokens=visit(entry,set())
-    if (stacks and owners>512) or views>1024 or tokens>0xffffffff:
+    stacks,owners,views,tokens,implicit_view=visit(entry,set())
+    if (stacks and owners>512) or (views>1024 and (implicit_view or not scalable)) or tokens>0xffffffff:
         raise Diagnostic("ResourceLimit",{"definition":entry,"ownerUpperBound":owners,"viewUpperBound":views,
                          "tokenUpperBound":tokens,"reason":"implicit descriptor capacity is not established"},
                          "allocation","borrow")
 
 
 class AllocationFunction(SliceFunction):
+    scalable=False
     def __init__(self,fn,functions,capacities,bridge):
         Function.__init__(self,fn)
         self.declarations=functions
@@ -245,7 +255,7 @@ class AllocationFunction(SliceFunction):
         elif tag in ("provider.new","buf.new"):
             if tag=="provider.new":
                 kind=op["kind"]
-                code={"heap":1,"pool":2,"arena":3}[kind]
+                code={"heap":1,"pool":31 if self.scalable else 2,"arena":3}[kind]
                 args=([op["slots"],op["bytes"]] if kind=="pool" else [op.get("bytes",0)])
             else:
                 elem=op["element"]
@@ -367,7 +377,8 @@ class AllocationFunction(SliceFunction):
 def encode(model,plan):
     project=model["project"]["id"]
     functions={f["id"]:f for f in plan["functions"]}
-    metadata_budget(functions,plan["entry"])
+    scalable=scalable_allocation(model)
+    metadata_budget(functions,plan["entry"],scalable)
     capacities={"U8":1,"U32":1}
     for f in functions.values():
         for op in operations(f):
@@ -385,6 +396,7 @@ def encode(model,plan):
             calls={op["resolvedCallee"] for op in operations(fn) if op.get("lower")=="call"}
         else:
             emitter=AllocationFunction(fn,functions,capacities,bridge)
+            emitter.scalable=scalable
             definition=emitter.emit()
             calls=emitter.imports
         imports.setdefault(module,set()).update(x for x in calls if x.split(".")[0]!=module)
