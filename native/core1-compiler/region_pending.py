@@ -3,7 +3,7 @@ from data_ownership import is_place, overlaps, place_path
 from structured_semantic import demand
 
 
-def check_pending(program, body):
+def check_pending(program, body, observe=None):
     def copy(state):
         return state[0].copy(),state[1].copy()
 
@@ -28,9 +28,14 @@ def check_pending(program, body):
         if op in ("region.retry","region.park"):
             ticket=place_path(args[0])
             demand(ticket not in state[0],"PendingReleaseConsumed",args[0])
+            if observe is not None:
+                observe(expr,{"ticket":list(ticket),"atEntry":"not-known-consumed",
+                              "consumedOn":["Ok","Consumed"]})
             return ticket
         if op in ("region.close","region.collect"):
             forget(state,args[-1])
+            if observe is not None:
+                observe(expr,{"ticket":list(place_path(args[-1])),"atExit":"provider-defined"})
         if op in ("call","apply") and args[0] in program.funcs:
             actual=args[3:] if op=="apply" else args[1:]
             for arg,p in zip(actual,program.function(args[0])["params"]):

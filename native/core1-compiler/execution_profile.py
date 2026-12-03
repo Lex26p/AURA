@@ -67,7 +67,19 @@ def finish(program, plan):
                                    "machine.device"}
                            or op.startswith(("static.", "region.", "file.", "raw.", "irq.", "dma.", "mmio."))
                            or op.startswith("snapshot.") and op != "snapshot.get")
-            demand(not coordinator, "WorkerAffinity", [target, op])
+            if coordinator:
+                from frontend import Diagnostic
+                exc=Diagnostic("WorkerAffinity",[target,op],"semantic","frontend")
+                fn=funcs[target]
+                exc.context={"definition":fn["definition"],"operation":op}
+                for row in fn["operations"]:
+                    node=fn["body"]
+                    for i in row["path"]:
+                        node=node[i]
+                    if node is expr:
+                        exc.context.update(operation=row["sourceOp"],sourcePath=row["sourcePath"])
+                        break
+                raise exc
     plan["workerFunctions"] = sorted(reachable)
 
 

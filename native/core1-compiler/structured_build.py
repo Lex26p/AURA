@@ -6,7 +6,7 @@ from pathlib import Path
 from core1_profile import CORE1_DOCUMENT_BYTES, _non_integer, _target_integer, _unique
 from flow_wire import FlowPolicy
 from frontend import Diagnostic, array, name, qualified, require
-from publication import canonical, digest, file_hash, publish
+from publication import canonical, digest, file_hash
 from structured_semantic import Analysis
 
 HERE = Path(__file__).resolve().parent
@@ -80,15 +80,20 @@ def analyze(model,image):
     return Analysis(model,policy).run()
 
 
-def build(model, output, work, image, producer, origin, provider_path=None):
+def build(model, output, work, image, producer, origin, provider_path=None, *, source_path=None,compiler_path=None):
     import sys
     import data_profile
     import structured_backend
+    from consistency_inputs import capture, initial_environment, used_environment, match, RELEASE
+    from consistency_gate import chain, publish_verified
+    from consistency_link import reproduce
+    from consistency_semantic import sir as semantic_contract
+    env=initial_environment(model,image,provider_path)
+    artifacts=capture(source_path,model,origin,work)
     r10=ROOT/"evidence/core1/r10-build-manifest.json"
     if file_hash(r10)!=R10_RECEIPT or json.loads(r10.read_bytes())["nativeProducer"]!=producer["buildID"]:
         raise Diagnostic("CompilerIdentity","R10 accepted producer","bootstrap","frontend")
     plan=analyze(model,image)
-    artifacts={}
 
     def record(filename,value):
         path=work/filename
@@ -98,14 +103,24 @@ def build(model, output, work, image, producer, origin, provider_path=None):
 
     admitted=record("semantic-plan.json",plan)
     source=record("resolved.cj1",model)
+    sir=semantic_contract(plan)
+    typed=record("sir.json",sir)
+    early={k:file_hash(p) for k,p in artifacts.items()}
     persisted=json.loads(admitted.read_bytes())
     if persisted!=plan:
         raise Diagnostic("SemanticIdentity","persisted plan differs from admission","backend","semantic")
-    program,link,objects=structured_backend.compile_native(persisted,work,provider_path)
+    try:
+        program,link,objects=structured_backend.compile_native(persisted,work,provider_path,sir=json.loads(typed.read_bytes()))
+    except (RuntimeError,ValueError) as exc:
+        raise Diagnostic("BackendContract",str(exc),"backend","semantic") from exc
+    for k,pin in early.items():
+        match(artifacts[k],pin,"SemanticIdentity" if k=="semantic-plan.json" else "SIRIdentity" if k=="sir.json" else "SourceIdentity")
     if program.read_bytes()[:4]!=b"\x7fELF" or file_hash(program)!=link["artifactHash"]:
         raise Diagnostic("BackendIdentity","structured ELF","elf","backend")
     artifacts.update(objects)
     record("runtime-link.json",link)
+    rebuilt=reproduce(plan,work,link,program)
+    used=used_environment(env,model,image,link,provider_path)
     project=model["project"]
     hosts=[HERE/f for f in ("cli.py","structured_build.py","structured_semantic.py","structured_backend.py",
                              "flow_wire.py","wire.py","frontend.py","allocation_link.py","publication.py")]
@@ -142,14 +157,20 @@ def build(model, output, work, image, producer, origin, provider_path=None):
         backend="execution-model/1 linux-sysv-amd64 pthread"
     manifest={"format":"AURA.Core1.ProgramBuild/1","project":project["id"],"entry":project["entry"],
               "languageProfile":"Core1","profileVersion":project["profileVersion"],"abi":project["abi"],
+              "target":"linux-x86_64-sysv",
               "requires":project["requires"],"catalogs":project["catalogs"],"sourceHash":file_hash(source),
               "sourceFiles":origin,"catalogHashes":{k:file_hash(ROOT/"catalog"/(k+".json")) for k in project["catalogs"]},
               "hostSources":{p.name:file_hash(p) for p in hosts},"compiler":manifest_producer(producer),
               "hostProfile":profile,
               "nativePolicy":"--flow","backend":backend,
               "intermediates":{k:file_hash(v) for k,v in artifacts.items()},"artifactHash":file_hash(program)}
+    graph=chain(manifest["intermediates"],manifest,used,rebuilt)
+    attestation=record("provenance.json",graph)
+    pin=file_hash(attestation)
+    manifest["intermediates"]["provenance.json"]=pin
+    manifest["consistency"]={"release":"R16/1","provenance":pin,"previous":RELEASE,"root":graph["stages"]["link"]["id"]}
     manifest["buildID"]=digest(b"aura:core1-program:build:1\0"+canonical(manifest))
-    return publish(output,program,manifest,artifacts)
+    return publish_verified(output,program,manifest,artifacts,source_path,compiler_path,provider_path)
 
 
 def manifest_producer(producer):

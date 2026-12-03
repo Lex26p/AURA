@@ -1,0 +1,1186 @@
+{
+  "archive": "sha256:9a7a4b8aa0290c75a48ab33b169a30eb366b0b05c02d4911725640cc3083c634",
+  "archiveBytes": 1590169,
+  "baseline": "805ad02e1814b74046586d25bca7bccd0283cfb0",
+  "boundaries": {
+    "aggregate": {
+      "aggregateBytes": 36864,
+      "buildID": "sha256:cb0bdceae27d5a2e63d3bff4321457fbcedff40d978d4c784352e06fb07f527b",
+      "checkedArithmeticTraps": {
+        "1": 70,
+        "2": 70,
+        "3": 70,
+        "4": 70,
+        "5": 70,
+        "6": 70,
+        "7": 70
+      },
+      "elf": "sha256:6ca9c82d79e616f77474274fa24388c4ddc1c8595bd27f1661215a02d9026179",
+      "independentCLayout": {
+        "applicationObject": "sha256:b614e75a536f62b0e6e66bed2d36cb12602566f8be1d5b1cf943f10cc5dbfe54",
+        "cLayout": [
+          24,
+          8,
+          0,
+          2,
+          4,
+          8,
+          16
+        ],
+        "exit": 0,
+        "probe": "sha256:1478f9f032688b1b52cf6cd82494e0fdcf068915ef89e7a13430e0a8698b3c15"
+      },
+      "observations": 138,
+      "preservedLastField": 303,
+      "source": "sha256:25bad474ec61afc8731ae74b5dac35118931e2247f5f11c7c0523c9002720e58"
+    },
+    "atomic": {
+      "buildID": "sha256:b57934e8b9d6ede7d0a9980c49c8ca2c79be3eb65763b86577e4a4a325113abc",
+      "disassembly": {
+        "Bool": {
+          "bits": 8,
+          "hardwareFence": false,
+          "lockedCmpxchg": 5,
+          "lockedXadd": 0,
+          "naturallyAligned": true
+        },
+        "I16": {
+          "bits": 16,
+          "hardwareFence": false,
+          "lockedCmpxchg": 5,
+          "lockedXadd": 2,
+          "naturallyAligned": true
+        },
+        "I32": {
+          "bits": 32,
+          "hardwareFence": false,
+          "lockedCmpxchg": 5,
+          "lockedXadd": 2,
+          "naturallyAligned": true
+        },
+        "I64": {
+          "bits": 64,
+          "hardwareFence": false,
+          "lockedCmpxchg": 5,
+          "lockedXadd": 2,
+          "naturallyAligned": true
+        },
+        "I8": {
+          "bits": 8,
+          "hardwareFence": false,
+          "lockedCmpxchg": 5,
+          "lockedXadd": 2,
+          "naturallyAligned": true
+        },
+        "ISize": {
+          "bits": 64,
+          "hardwareFence": false,
+          "lockedCmpxchg": 5,
+          "lockedXadd": 2,
+          "naturallyAligned": true
+        },
+        "U16": {
+          "bits": 16,
+          "hardwareFence": false,
+          "lockedCmpxchg": 5,
+          "lockedXadd": 2,
+          "naturallyAligned": true
+        },
+        "U32": {
+          "bits": 32,
+          "hardwareFence": false,
+          "lockedCmpxchg": 5,
+          "lockedXadd": 2,
+          "naturallyAligned": true
+        },
+        "U64": {
+          "bits": 64,
+          "hardwareFence": false,
+          "lockedCmpxchg": 5,
+          "lockedXadd": 2,
+          "naturallyAligned": true
+        },
+        "U8": {
+          "bits": 8,
+          "hardwareFence": false,
+          "lockedCmpxchg": 5,
+          "lockedXadd": 2,
+          "naturallyAligned": true
+        },
+        "USize": {
+          "bits": 64,
+          "hardwareFence": false,
+          "lockedCmpxchg": 5,
+          "lockedXadd": 2,
+          "naturallyAligned": true
+        }
+      },
+      "elf": "sha256:b1731487d2347ab08d21e1664ba49df32715817356dce254db10e10339d6a762",
+      "observations": 130,
+      "source": "sha256:d832caea6f31be8255e67f2fa321a3896d54baee05541541709a927471300edd"
+    },
+    "foreign": {
+      "buildID": "sha256:7db276352892835b92fd174875c0a8c7e0140581c884463cb19e1030bced5a14",
+      "corruptedCallee": {
+        "exit": 74,
+        "words": []
+      },
+      "elf": "sha256:32dc3aa285b1fc2225aa980bea151660e1063544965b1d4620ee43fb41929a59",
+      "normal": {
+        "exit": 0,
+        "words": [
+          92,
+          17,
+          202,
+          40,
+          8,
+          1,
+          4294967312,
+          4294967312,
+          4612811918334230528,
+          41,
+          23,
+          14,
+          13294967312,
+          27,
+          249,
+          12345686,
+          1,
+          1,
+          55
+        ]
+      },
+      "provider": "sha256:f8a30e9bf9631bf87fae2d73d95feabf1a8560b6a6e2925743ed85af3ead3fea",
+      "providerObject": "sha256:31b2a0110775385b601885b1a93a623ae118c02808737c71cabe3065d60cedda"
+    },
+    "machine": {
+      "buildID": "sha256:bda6c9723b60740297741314ad1c604b7d0367f539fcf6bafcc0ffeb226fdab9",
+      "elf": "sha256:e1b33768680fa3cef4504a31b2a0ab54fdcb4daa058fabc68c33299448780158",
+      "observed": {
+        "exit": 0,
+        "mmio": [
+          129,
+          129,
+          43981,
+          43981,
+          2309737967,
+          2309737967,
+          18364758544493064720,
+          18364758544493064720
+        ],
+        "words": 47
+      }
+    },
+    "startup": {
+      "buildID": "sha256:002c2b865d580932f7d91e061f1fa4b9c9deb7669e4e2435b50a7ba5a8dbc6aa",
+      "elf": "sha256:c30080700e3f06fe07cca85f4275d29365656802b274d8798b6a5da4ae2abaca",
+      "observed": {
+        "exit": 0,
+        "words": [
+          1,
+          0,
+          65555,
+          0,
+          42
+        ]
+      }
+    },
+    "workerCreationFailure": {
+      "buildID": "sha256:aa656881a44e9555bad18dd7c9e71acf2719c7533b0bc72a53eb7f9f70cb31b7",
+      "elf": "sha256:539d6a636dc6e02f7eb9e77a85f597f00a5f1f431bc77ed40e7ac1e246aad7c0",
+      "words": [
+        11,
+        0,
+        0
+      ]
+    }
+  },
+  "compatibility": {
+    "inspected": {
+      "archive/core0-rc1/native/stage2/examples/modules.cj1": "Core0",
+      "examples/allocation/buffer.cj1": "Core1",
+      "examples/concurrency/fifo.cj1": "Core1",
+      "examples/concurrency/resume.cj1": "Core1",
+      "examples/elf64-loader/project.cj1": "Core1",
+      "examples/flow/search.cj1": "Core1",
+      "examples/generics.cj1": "Core1",
+      "examples/hardening/ownership.cj1": "Core1",
+      "examples/hardening/wideSizes.cj1": "Core1",
+      "examples/lookup.cj1": "Core1",
+      "examples/memory-regions/project.cj1": "Core1",
+      "examples/ownership/container.cj1": "Core1",
+      "examples/physical-memory/project.cj1": "Core1",
+      "examples/slices.cj1": "Core1",
+      "examples/system-machine/freestanding.cj1": "Core1",
+      "examples/system/integrated.cj1": "Core1",
+      "examples/virtual-memory/project.cj1": "Core1"
+    },
+    "r2": {
+      "archivedBackendStages": {
+        "backend.sir": "sha256:f3c2003c5eb264d63c1b9fbad529243d7c07cd86919f59a27000c43c04c23736",
+        "carrier.cj1": "sha256:ab0894ba624a797ccf9533da9a49a968159c369e83b21babf9f13573279ad29c",
+        "module.mir": "sha256:b3d6392076be71fea8291809390a84a00cee77ec80f68024ec1f294bb8df46f4",
+        "module.oir": "sha256:d7914ef991b8aaa07f9777b7e4de101877c8ac39f4273bf1398597fdd06f14eb",
+        "module.s": "sha256:49a2aaf6d9528188458559853ec5f0ff16a1709ebdae23eaf54e6b1be6d44e64",
+        "module.sir": "sha256:ee8f07e94cdbe55925ace885212d30333e33f54b20f65157efb1edfd1351f062"
+      },
+      "buildID": "sha256:6bcc0d76107aa53a5069a821f647c1c90bc8f110fc25b02bd54b074ad0b6a869",
+      "elf": "sha256:95f7605dedd7e38c5c96278c40ac963d8f4eb338902c572639f94a88761d4049",
+      "exit": 41,
+      "releaseArchive": "sha256:18071524418813a3444813ac32ea069e073d8671c49639b47a7b39732547f7d1"
+    }
+  },
+  "format": "AURA.Core1.CompilerConsistencyQualification/1",
+  "historicalTestSources": {
+    "r12_types": "sha256:ed3eb3a162207f9764490c0fe66303e4b332e373bcf8537fcd67aee151dd1262",
+    "r13_manager": "sha256:c1dc8ab40f6d13bba6373392af3101b8d431a57178de2697941c10dd502f623c",
+    "r14_abi": "sha256:14fd6e95fb3d2626b749924a71fd6e99c2dfff4c16302a279c925201e3705ae1",
+    "r14_elf": "sha256:456a3bc9fa368ca0b6cbf1dc174d20c6023732f6ce9daf5e9c6df38a4016f56d",
+    "r14_release": "sha256:27c08feda6df2d78e64efc79aa2c94cb1fd06398e699d711c5f5b01e9d637750",
+    "r15_atomics": "sha256:63bcc44da0ca1b851fa6db738ead7e1d7638bc599a1e57159d34aa90ee337416",
+    "r15_scheduler": "sha256:8ec3a7f5bf82fe4fa2bd883af1fd5675f13df84a8f2a378590ed852d6eb0f92a",
+    "r15_worker_failure": "sha256:137fcf7b25325ac09fe0b7c46451b134197ce4d645dc0cd2ae66f42fdc1fa61f"
+  },
+  "products": {
+    "elf": {
+      "baselineELF": "sha256:80cee39c5222166d04935dd453c79623e21bc604a15fa59eda77507878a7ddcc",
+      "baselineReceipt": "sha256:c1b20ecc8de56cbf39c75208ea6e0261102a9362e56b27f4075df5e2b0ce1913",
+      "buildID": "sha256:9a7575e91e03c5b17456bef15fc43f72087b746a3a7228a6d73c26329be4698d",
+      "byteIdenticalToPreviousELF": true,
+      "compiler": {
+        "artifactHash": "sha256:5763da4ce94acffc78e5a2280cd081d9b2c2355f4dc8d2fc40ad74003a448613",
+        "buildID": "sha256:c775e1b672ef8b7823e7124d556a29c7853006aa512582f7e2f6d669af47b072",
+        "compilerVersion": "R9/1",
+        "implementationProfile": "Core0 RC1 + Core1/1"
+      },
+      "consistency": {
+        "previous": "sha256:71098853f84335ce04136c11142e58e02969ea4222b30528538f8d2218770a2e",
+        "provenance": "sha256:59b0de426308b9efecd2737aa2dea4ac5023991384af3ac199615ff1ad36c6e7",
+        "release": "R16/1",
+        "root": "sha256:3695dcebe16d663fcaa981964a6cbe0cfc404d210b769d9d92d0cc803a25fd73"
+      },
+      "elf": "sha256:80cee39c5222166d04935dd453c79623e21bc604a15fa59eda77507878a7ddcc",
+      "hostProfile": {
+        "acceptedReleaseManifest": "sha256:c651c771de73852bccfc9c6273d48df739ea2cfd5b6b7e06ca178fd4ea2e9495",
+        "previous": "R13/1",
+        "projectBytesBudget": null,
+        "release": "R14/1",
+        "specializationBudget": null
+      },
+      "image": {
+        "entry": 4194304,
+        "executableStack": false,
+        "loadPermissions": [
+          5,
+          4,
+          6
+        ]
+      },
+      "independentVerification": {
+        "artifactHash": "sha256:80cee39c5222166d04935dd453c79623e21bc604a15fa59eda77507878a7ddcc",
+        "buildID": "sha256:9a7575e91e03c5b17456bef15fc43f72087b746a3a7228a6d73c26329be4698d",
+        "diagnostics": [],
+        "root": "sha256:3695dcebe16d663fcaa981964a6cbe0cfc404d210b769d9d92d0cc803a25fd73",
+        "stage": "verify",
+        "stages": [
+          "link",
+          "lowering",
+          "native-validation",
+          "objects",
+          "reader",
+          "resolve",
+          "semantic",
+          "sir"
+        ],
+        "status": "Accepted"
+      },
+      "intermediates": {
+        "input-module-0.cj1": "sha256:f225157977318dd220b245112d88ae7e29ae639e831c14f312b5a8fe9994fb68",
+        "input-module-1.cj1": "sha256:4a50dce9f0a085dedb9e419b34fc3f4f4edca53602fbc287bf2e83507324ea75",
+        "input-module-2.cj1": "sha256:96828223478282fc8902c993e9f3e54930004f25a949677eebb9ba9d1b5b1e27",
+        "input-module-3.cj1": "sha256:d6c3849d1b5400f66eababca606a5a4b8f415e86bd1c7595f447cd4070e9572c",
+        "input-module-4.cj1": "sha256:d36a5399df7a11cf5bb5e8499cd3ebfb7d2ef2f8a5c7baaae103070c5ccb9eb6",
+        "input-module-5.cj1": "sha256:7128fc4cf607f4c86232d16b496cf61cf0b0e24c76c7a644c4ec334275ed8e91",
+        "input-project.cj1": "sha256:8983277cb6ba5aba92928e932f63a0c7384691a0781a4053408cd5ad1bc45a95",
+        "lowering-map.json": "sha256:8b28336d9993a3cc489e8d81da8a4df46103cc90e5bb24c8d67209b71fc31448",
+        "native-control.json": "sha256:5c25aea7243a46f1146321db9865b5928ced3a72c02c29831da32360fe54a3bd",
+        "native-machine.json": "sha256:e00fbba34382f1cce84a581712e9455ea8ff10c824a7f0b2555c55d6a2d61212",
+        "provenance.json": "sha256:59b0de426308b9efecd2737aa2dea4ac5023991384af3ac199615ff1ad36c6e7",
+        "regions.o": "sha256:f9faa98587197e64444bc976a765401d385109b42f6f9dd2cd1f0183c21bb614",
+        "resolved.cj1": "sha256:e1f3486c192761a788e3dbd5406175a09c3a336e9641ce9203f8e7496bc4fe54",
+        "runtime-link.json": "sha256:98219298e78e73b31aeadde8fe79b2be7ef4284bf579cd9695082992000efd9b",
+        "semantic-plan.json": "sha256:0e9fec8b75b5ce102541bd983c2ba7d22fcfabe8efe6cd8ef988837bb32411ef",
+        "sir.json": "sha256:1d08f4f8b1da3023541342251716968607fd1486916ce087de30054c17c2c4eb",
+        "structured-runtime.o": "sha256:828541e94c4e5d9dcb2a93c312a31f1d86efd242fed53ceddfab98c4276e8d19",
+        "structured.o": "sha256:176cda7362b9f57ad5e1f0b83ebabbb9c8e4596d7bbd3190650ed5aee639432f",
+        "structured.s": "sha256:96aaa0972accb6b5abcff4fc723b0c2e2d2fd5597c274a3733eff88fbff0f766"
+      },
+      "manifest": "sha256:2859caee9c3ad73d1b73be89aa12ceda07dd7a54f18bba579c8369c670e9ac9b",
+      "nativeCoverage": {
+        "applicationFunctionBytes": 74363,
+        "branches": 1013,
+        "functions": 29,
+        "operations": 1677,
+        "relocations": 172
+      },
+      "observed": {
+        "archive": "sha256:8da0f85d539423dd66814119034628cefa0774607a0eae62f0ab78117d697beb",
+        "input": "sha256:012f125ce070c4a99dbd374d73078149541c6f6db41daa023853923be86e447f",
+        "response": {
+          "anonymousPermissions": [],
+          "areas": [
+            [
+              1048576,
+              64,
+              1,
+              1,
+              5,
+              12845252,
+              1,
+              0
+            ],
+            [
+              1052672,
+              65,
+              40,
+              40,
+              3,
+              3952609410,
+              0,
+              1
+            ],
+            [
+              1056768,
+              112,
+              0,
+              32,
+              3,
+              2097153,
+              0,
+              1
+            ],
+            [
+              1060864,
+              112,
+              4,
+              4,
+              1,
+              49021226,
+              1,
+              1
+            ]
+          ],
+          "entry": 0,
+          "kind": 1,
+          "live": 0,
+          "patchedWords": [
+            [
+              1,
+              0,
+              8,
+              1052675
+            ],
+            [
+              1,
+              8,
+              4,
+              4294963188
+            ],
+            [
+              1,
+              12,
+              4,
+              4294963184
+            ],
+            [
+              1,
+              16,
+              4,
+              1060864
+            ],
+            [
+              1,
+              20,
+              4,
+              1052672
+            ],
+            [
+              1,
+              24,
+              8,
+              0
+            ],
+            [
+              1,
+              32,
+              8,
+              1060864
+            ]
+          ],
+          "pending": 0,
+          "sections": 9,
+          "symbols": 7
+        }
+      },
+      "repeatedBuildID": "sha256:9a7575e91e03c5b17456bef15fc43f72087b746a3a7228a6d73c26329be4698d",
+      "source": "examples/elf64-loader/project.cj1",
+      "sources": {
+        "main.cj1": "sha256:7128fc4cf607f4c86232d16b496cf61cf0b0e24c76c7a644c4ec334275ed8e91",
+        "mapper.cj1": "sha256:d36a5399df7a11cf5bb5e8499cd3ebfb7d2ef2f8a5c7baaae103070c5ccb9eb6",
+        "project": "sha256:8983277cb6ba5aba92928e932f63a0c7384691a0781a4053408cd5ad1bc45a95",
+        "reader.cj1": "sha256:f225157977318dd220b245112d88ae7e29ae639e831c14f312b5a8fe9994fb68",
+        "relocations.cj1": "sha256:d6c3849d1b5400f66eababca606a5a4b8f415e86bd1c7595f447cd4070e9572c",
+        "symbols.cj1": "sha256:96828223478282fc8902c993e9f3e54930004f25a949677eebb9ba9d1b5b1e27",
+        "validator.cj1": "sha256:4a50dce9f0a085dedb9e419b34fc3f4f4edca53602fbc287bf2e83507324ea75"
+      }
+    },
+    "physical": {
+      "baselineELF": "sha256:4fd7655c9e4c314030c32937fe3f7baa92c79f423cd422a57bebf037dca0347e",
+      "baselineReceipt": "sha256:a915e31da0a96e46f070d63e38b0a9e11a1289a36e026f848c6c80ac897f35a1",
+      "buildID": "sha256:7ddad2e5627442925555d4de175e0fe26b721f4d8b54aa9c3aea8ba076020c00",
+      "byteIdenticalToPreviousELF": true,
+      "compiler": {
+        "artifactHash": "sha256:5763da4ce94acffc78e5a2280cd081d9b2c2355f4dc8d2fc40ad74003a448613",
+        "buildID": "sha256:c775e1b672ef8b7823e7124d556a29c7853006aa512582f7e2f6d669af47b072",
+        "compilerVersion": "R9/1",
+        "implementationProfile": "Core0 RC1 + Core1/1"
+      },
+      "consistency": {
+        "previous": "sha256:71098853f84335ce04136c11142e58e02969ea4222b30528538f8d2218770a2e",
+        "provenance": "sha256:8bb58c7013e55d2ecbc729d21cf0bc3d30bee575c86a04fa8edcd74b25792d07",
+        "release": "R16/1",
+        "root": "sha256:9cca7f49290e1dfe3bae0b34e1d74d7346bf681531338157d078839061b09013"
+      },
+      "elf": "sha256:4fd7655c9e4c314030c32937fe3f7baa92c79f423cd422a57bebf037dca0347e",
+      "hostProfile": {
+        "acceptedReleaseManifest": "sha256:8c1b3c794a0858f3e78799693218a9b221fecc6e36634f8afe42802d0ed2c99e",
+        "previous": "R10/1",
+        "release": "R11/1"
+      },
+      "image": {
+        "entry": 4194304,
+        "executableStack": false,
+        "loadPermissions": [
+          5,
+          4,
+          6
+        ]
+      },
+      "independentVerification": {
+        "artifactHash": "sha256:4fd7655c9e4c314030c32937fe3f7baa92c79f423cd422a57bebf037dca0347e",
+        "buildID": "sha256:7ddad2e5627442925555d4de175e0fe26b721f4d8b54aa9c3aea8ba076020c00",
+        "diagnostics": [],
+        "root": "sha256:9cca7f49290e1dfe3bae0b34e1d74d7346bf681531338157d078839061b09013",
+        "stage": "verify",
+        "stages": [
+          "link",
+          "lowering",
+          "native-validation",
+          "objects",
+          "reader",
+          "resolve",
+          "semantic",
+          "sir"
+        ],
+        "status": "Accepted"
+      },
+      "intermediates": {
+        "input-module-0.cj1": "sha256:917f93829c58e8f14de4e80ba30302054e5c5b4e3f2b225353b123e46189b1ad",
+        "input-module-1.cj1": "sha256:d529387d335ab9bd8f9f0c84f7af8284317fc2d42b6c74da51830c9eea58f7be",
+        "input-module-2.cj1": "sha256:8bbe4d6c68d971e39ca5f25f187dffd9e7b13aa4c1682d86b736d57f26d2cfc2",
+        "input-project.cj1": "sha256:ef414a56d7c5b95c7cc91ff3bf433e5938b6bd96edb5a7fb037734caff1edfdc",
+        "lowering-map.json": "sha256:bdb4cda5f4397b6618035ce1c63cd4683c740fb647ecd2b71c5b38f7853cf5c6",
+        "native-control.json": "sha256:8ad4c11ee140be049637eaab28f9c936da2878385e0f5c98bf71cc27cb764bd1",
+        "native-machine.json": "sha256:d89ad98f753d2005b23c8171b91e1102fe14b19f3f061c23cff48796029b99eb",
+        "provenance.json": "sha256:8bb58c7013e55d2ecbc729d21cf0bc3d30bee575c86a04fa8edcd74b25792d07",
+        "resolved.cj1": "sha256:79219836c6bdb8652cc434aab6613473d8dc895d1cbac047bd4a18c1fbd20cea",
+        "runtime-link.json": "sha256:1d9c7c98bfef769690148b508b5ac9301ddc788334d95e6ef76c1fa30dde8b0b",
+        "semantic-plan.json": "sha256:824ab0c9be7cbb865ce6352b12f35ea63911c5b725c828e68e953ef99cf467f2",
+        "sir.json": "sha256:583e7758feefc6a4af6a62a1e20f45d74409a0a93227ac19ef5f47156527758f",
+        "structured-runtime.o": "sha256:828541e94c4e5d9dcb2a93c312a31f1d86efd242fed53ceddfab98c4276e8d19",
+        "structured.o": "sha256:89077eeebd1e61251f2bc4c768f0f51cc1478b9bc0ce710217ea77f608fa8f41",
+        "structured.s": "sha256:1403aa26aff2aa826eef8d7f378699c8af49d85dfdf4bfbb0be98437457f1576"
+      },
+      "manifest": "sha256:3bf057b0da654dad786f89b75d8561f54e69614cfbe5fda345d8974f1deeb43c",
+      "nativeCoverage": {
+        "applicationFunctionBytes": 54574,
+        "branches": 886,
+        "functions": 41,
+        "operations": 1718,
+        "relocations": 188
+      },
+      "observed": {
+        "exit": 0,
+        "inputWords": [
+          4096,
+          0,
+          4,
+          64,
+          1,
+          2,
+          0,
+          4,
+          0,
+          1,
+          2,
+          17,
+          0,
+          0,
+          3,
+          0,
+          2,
+          17,
+          1
+        ],
+        "replies": [
+          [
+            0,
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0,
+            4,
+            16384,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            1,
+            4,
+            2,
+            2,
+            0,
+            1,
+            2,
+            8192,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0,
+            0,
+            4,
+            16384,
+            0
+          ]
+        ]
+      },
+      "repeatedBuildID": "sha256:7ddad2e5627442925555d4de175e0fe26b721f4d8b54aa9c3aea8ba076020c00",
+      "source": "examples/physical-memory/project.cj1",
+      "sources": {
+        "allocator.cj1": "sha256:917f93829c58e8f14de4e80ba30302054e5c5b4e3f2b225353b123e46189b1ad",
+        "main.cj1": "sha256:8bbe4d6c68d971e39ca5f25f187dffd9e7b13aa4c1682d86b736d57f26d2cfc2",
+        "map.cj1": "sha256:d529387d335ab9bd8f9f0c84f7af8284317fc2d42b6c74da51830c9eea58f7be",
+        "project": "sha256:ef414a56d7c5b95c7cc91ff3bf433e5938b6bd96edb5a7fb037734caff1edfdc"
+      }
+    },
+    "regions": {
+      "baselineELF": "sha256:d97a55ff96a14512c435827313c112ac5302c9cd94eba9680e3444e84ef0aff5",
+      "baselineReceipt": "sha256:c651c771de73852bccfc9c6273d48df739ea2cfd5b6b7e06ca178fd4ea2e9495",
+      "buildID": "sha256:f5c141aa0a1eb6d05998d17557a50ca8c4ba6a600fcc531a570c002b9989ec78",
+      "byteIdenticalToPreviousELF": true,
+      "compiler": {
+        "artifactHash": "sha256:5763da4ce94acffc78e5a2280cd081d9b2c2355f4dc8d2fc40ad74003a448613",
+        "buildID": "sha256:c775e1b672ef8b7823e7124d556a29c7853006aa512582f7e2f6d669af47b072",
+        "compilerVersion": "R9/1",
+        "implementationProfile": "Core0 RC1 + Core1/1"
+      },
+      "consistency": {
+        "previous": "sha256:71098853f84335ce04136c11142e58e02969ea4222b30528538f8d2218770a2e",
+        "provenance": "sha256:afc3fdafb1a84e243dde579fe882104bfae02b86d86f9b98df03d4edc977d863",
+        "release": "R16/1",
+        "root": "sha256:427c07177cc52903b587aa49458a62b8ff032565b1acbb9ccf3536f7b544b532"
+      },
+      "elf": "sha256:d97a55ff96a14512c435827313c112ac5302c9cd94eba9680e3444e84ef0aff5",
+      "hostProfile": {
+        "acceptedReleaseManifest": "sha256:0cd8f20fecb38d674734fd248e03e28e96c5ae294250def4c1acde5088bab86a",
+        "previous": "R12/1",
+        "projectBytesBudget": null,
+        "release": "R13/1",
+        "specializationBudget": null
+      },
+      "image": {
+        "entry": 4194304,
+        "executableStack": false,
+        "loadPermissions": [
+          5,
+          4,
+          6
+        ]
+      },
+      "independentVerification": {
+        "artifactHash": "sha256:d97a55ff96a14512c435827313c112ac5302c9cd94eba9680e3444e84ef0aff5",
+        "buildID": "sha256:f5c141aa0a1eb6d05998d17557a50ca8c4ba6a600fcc531a570c002b9989ec78",
+        "diagnostics": [],
+        "root": "sha256:427c07177cc52903b587aa49458a62b8ff032565b1acbb9ccf3536f7b544b532",
+        "stage": "verify",
+        "stages": [
+          "link",
+          "lowering",
+          "native-validation",
+          "objects",
+          "reader",
+          "resolve",
+          "semantic",
+          "sir"
+        ],
+        "status": "Accepted"
+      },
+      "intermediates": {
+        "input-module-0.cj1": "sha256:42cb098f7b9138d158cdaa1d4f54e8e17aa367d853085fd53fa16ae2aafdc28a",
+        "input-module-1.cj1": "sha256:54c3efaab8cab319c22652f68c70cc5f535639c8a609a63e4b4ad92fda680f56",
+        "input-module-2.cj1": "sha256:7311dbb99ced45eb44e87cfc5ab05281a798916a02fe339bb1ea9a243e381ab0",
+        "input-module-3.cj1": "sha256:c999aa542127cd6b023028e7ac21fccc408e65b821a2ca44ea307f04a0f6195e",
+        "input-module-4.cj1": "sha256:e615465d09f9b78435eaae09fe8a5bc3231416bc574c63b738e0855c5ae75d89",
+        "input-module-5.cj1": "sha256:3854d3de00455ce5d80ea28d89d124da5c1c0771a9cc663c7e62b48e414c8355",
+        "input-project.cj1": "sha256:4007648c991691c7424eebdc523153c845917ecaa5511bbaba40c6d7fa1d3d7a",
+        "lowering-map.json": "sha256:bb24d6f24ab9153d3c40bd54f56f8c39aa2a10460908e961f515810c7b3b93d8",
+        "native-control.json": "sha256:2be08ff0d8863dc6259df92a7d5c76f79d5d3a09a10494ae67392b3e8534479a",
+        "native-machine.json": "sha256:f952c09acc719f150cd34aa22b2dde2025a77b296bf9629d5dd922b09920783f",
+        "provenance.json": "sha256:afc3fdafb1a84e243dde579fe882104bfae02b86d86f9b98df03d4edc977d863",
+        "regions.o": "sha256:64e4bfabaca42f6593ffd39d72b442bf45f582cd762af2ce47c62df952737b35",
+        "resolved.cj1": "sha256:45108a89a7f2e61d92cceaa7fdfe36cbf9caaa321e4ee68da173c873e97fc2ae",
+        "runtime-link.json": "sha256:d9a47253210df4e4d95d2482f2fcedc4c5bdeb14cb46ec0eb4606b20a2d2429b",
+        "semantic-plan.json": "sha256:215e5bc2fbdbbd14720767fda48c525e8949f233b27a739bd2f0f121979bd1d4",
+        "sir.json": "sha256:28c1834fbb49a887353dbc8193b666ddd74e638f22ecbaa3f8ca2778331f2fa3",
+        "structured-runtime.o": "sha256:828541e94c4e5d9dcb2a93c312a31f1d86efd242fed53ceddfab98c4276e8d19",
+        "structured.o": "sha256:a2c22949b04ee4992a0903de05bf5a023fbfff2f0ac973281f5e03643836680b",
+        "structured.s": "sha256:39361573deb19c1bd7c19590dca5f56dbabee12754b80f8cac9384e2ec86ff2f"
+      },
+      "manifest": "sha256:52bc65e7f9991d7a9ea72c1ff8b83e0ae3c9bf0c2df0a0b11c877105895cafd3",
+      "nativeCoverage": {
+        "applicationFunctionBytes": 30726,
+        "branches": 413,
+        "functions": 27,
+        "operations": 619,
+        "relocations": 277
+      },
+      "observed": {
+        "borrowedAndPendingRelease": {
+          "events": [
+            [
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              2,
+              0,
+              2,
+              0
+            ],
+            [
+              20,
+              13,
+              1,
+              0
+            ],
+            [
+              21,
+              0,
+              1234605616436508552,
+              4096
+            ],
+            [
+              22,
+              0,
+              140737690784735,
+              3
+            ],
+            [
+              35,
+              0,
+              2,
+              4096
+            ],
+            [
+              41,
+              14,
+              2,
+              2
+            ],
+            [
+              43,
+              0,
+              2,
+              0
+            ],
+            [
+              42,
+              0,
+              1,
+              0
+            ],
+            [
+              50,
+              0,
+              0,
+              0
+            ]
+          ],
+          "exit": 0,
+          "request": [
+            2,
+            4096,
+            8192,
+            202424542,
+            4096,
+            4,
+            0,
+            24
+          ]
+        },
+        "exit": 0,
+        "inputWords": [
+          8,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "mmapENOMEM": {
+          "events": [
+            [
+              2,
+              12,
+              0,
+              12
+            ],
+            [
+              50,
+              0,
+              0,
+              0
+            ]
+          ],
+          "exit": 0,
+          "request": [
+            1,
+            4294967296,
+            8192,
+            73,
+            4096,
+            0,
+            0,
+            16
+          ]
+        },
+        "replies": [
+          [
+            80,
+            0,
+            1,
+            4
+          ],
+          [
+            81,
+            14,
+            3,
+            3
+          ],
+          [
+            82,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "repeatedBuildID": "sha256:f5c141aa0a1eb6d05998d17557a50ca8c4ba6a600fcc531a570c002b9989ec78",
+      "source": "examples/memory-regions/project.cj1",
+      "sources": {
+        "automatic.cj1": "sha256:e615465d09f9b78435eaae09fe8a5bc3231416bc574c63b738e0855c5ae75d89",
+        "file.cj1": "sha256:c999aa542127cd6b023028e7ac21fccc408e65b821a2ca44ea307f04a0f6195e",
+        "lifecycle.cj1": "sha256:7311dbb99ced45eb44e87cfc5ab05281a798916a02fe339bb1ea9a243e381ab0",
+        "manager.cj1": "sha256:3854d3de00455ce5d80ea28d89d124da5c1c0771a9cc663c7e62b48e414c8355",
+        "pointers.cj1": "sha256:54c3efaab8cab319c22652f68c70cc5f535639c8a609a63e4b4ad92fda680f56",
+        "project": "sha256:4007648c991691c7424eebdc523153c845917ecaa5511bbaba40c6d7fa1d3d7a",
+        "views.cj1": "sha256:42cb098f7b9138d158cdaa1d4f54e8e17aa367d853085fd53fa16ae2aafdc28a"
+      }
+    },
+    "scheduler": {
+      "baselineELF": "sha256:5aaddee35c150b22c4003e6a6a922858ae940803de8715e8a1599537d3302e87",
+      "baselineReceipt": "sha256:71098853f84335ce04136c11142e58e02969ea4222b30528538f8d2218770a2e",
+      "buildID": "sha256:8ffaa77ed12903ebdceb20b1dbdcfe862deffc2949f4d508a14646888b32c5f7",
+      "byteIdenticalToPreviousELF": true,
+      "compiler": {
+        "artifactHash": "sha256:5763da4ce94acffc78e5a2280cd081d9b2c2355f4dc8d2fc40ad74003a448613",
+        "buildID": "sha256:c775e1b672ef8b7823e7124d556a29c7853006aa512582f7e2f6d669af47b072",
+        "compilerVersion": "R9/1",
+        "implementationProfile": "Core0 RC1 + Core1/1"
+      },
+      "consistency": {
+        "previous": "sha256:71098853f84335ce04136c11142e58e02969ea4222b30528538f8d2218770a2e",
+        "provenance": "sha256:d054da8fa4fe8ad5c87daf861fece2b8da01378a8e0f5edbdd05eac0da04272a",
+        "release": "R16/1",
+        "root": "sha256:e257a74272cb8b3f1d5b179497cea40343426dc8a4c27b529d03abae78e7f966"
+      },
+      "elf": "sha256:5aaddee35c150b22c4003e6a6a922858ae940803de8715e8a1599537d3302e87",
+      "hostProfile": {
+        "acceptedReleaseManifest": "sha256:c1b20ecc8de56cbf39c75208ea6e0261102a9362e56b27f4075df5e2b0ce1913",
+        "previous": "R14/1",
+        "projectBytesBudget": null,
+        "release": "R15/1",
+        "specializationBudget": null
+      },
+      "image": {
+        "entry": 4200288,
+        "executableStack": false,
+        "loadPermissions": [
+          4,
+          5,
+          4,
+          6
+        ]
+      },
+      "independentVerification": {
+        "artifactHash": "sha256:5aaddee35c150b22c4003e6a6a922858ae940803de8715e8a1599537d3302e87",
+        "buildID": "sha256:8ffaa77ed12903ebdceb20b1dbdcfe862deffc2949f4d508a14646888b32c5f7",
+        "diagnostics": [],
+        "root": "sha256:e257a74272cb8b3f1d5b179497cea40343426dc8a4c27b529d03abae78e7f966",
+        "stage": "verify",
+        "stages": [
+          "link",
+          "lowering",
+          "native-validation",
+          "objects",
+          "reader",
+          "resolve",
+          "semantic",
+          "sir"
+        ],
+        "status": "Accepted"
+      },
+      "intermediates": {
+        "execution-atomics.o": "sha256:d23c24d3be69c1b72c7a3d6943d6cfdda9f012bf8603133f995ff3c904d43762",
+        "execution-atomics.s": "sha256:63b742dd509bae20a0214c1c5fff7b8025141d0dce7491f71d6637be72b7e25b",
+        "execution-ownership.o": "sha256:73bd8e09c661f698e6637a5abafb9b94cb7fb97633e95cbdf1ea88d8b8653079",
+        "execution-storage.o": "sha256:5f21aee8b371b2d8c17004a8347ab26770a297749f9ef074f1ca42e1fba5b6c9",
+        "execution-storage.s": "sha256:7098bca9a24b43a9d49e3da65ec897064a628d9f6b76d319affa17db346841fc",
+        "execution-worker-bindings.o": "sha256:b6148f668e0ae4971c0aefed49ef91e868980e1f249b5e910113ebf1307b91e9",
+        "execution-workers.o": "sha256:43ce5e6f81fb68f16ae9b5b0cd1abae82fb964a798212df710bc2e6e06b93704",
+        "execution-workers.s": "sha256:bb6e27658c92a04e69e5bb3d1864559b893c1588cf764bd9bc6a5a8c99092b6e",
+        "input-module-0.cj1": "sha256:21746ab8116460dd76b8d56cab689bb58ced0e2e4921b0d76befb52406d84b14",
+        "input-module-1.cj1": "sha256:7d7f1900528c3de0272806fa4f6fec6b75d8451bf692c70ba5d088215ab10956",
+        "input-module-2.cj1": "sha256:7aa640905999b46eb873de4566da475b0f2a484f3fe23b6b3fd306bcd2831a04",
+        "input-module-3.cj1": "sha256:8d616be7d7fa3f088d75d34a410ee184e3dfcefa89d5d5374e0aa15c4845beb3",
+        "input-module-4.cj1": "sha256:9d19eb7d7e28870cba1329dcad8d24501a42e3bec77feda36b1083adc2aab97f",
+        "input-module-5.cj1": "sha256:370836befa320f0e3d886720c83c42445b8f5202b650a76cca6ae40503a1a677",
+        "input-project.cj1": "sha256:b5dcca0af868e59e3e9313ab1db87b939c0c8639287a004affab4480c61636c4",
+        "lowering-map.json": "sha256:737833a498fdb8e47a7a93fff3a4c4dd2cfb41cac8624636902821ec95da0033",
+        "native-control.json": "sha256:812f63c8d7b9e5eb6399be494c25df8f124ed3058bc4a92588129ce964d49699",
+        "native-machine.json": "sha256:df7b0f4e0d58e4a2b93487d4218be49bf54bb994981d88f43a5c2966280cf42d",
+        "provenance.json": "sha256:d054da8fa4fe8ad5c87daf861fece2b8da01378a8e0f5edbdd05eac0da04272a",
+        "regions.o": "sha256:d9d486630291d4ca1335c6ddeb0aa8dcc88cf78f6be6fc41b4da4ae182750f06",
+        "resolved.cj1": "sha256:97750e390635fb69a7ba3b5e327d019ef2efe5417d8fc13089d3319ce7dfa01e",
+        "runtime-link.json": "sha256:e59735b5eb087415e86c2f2ac20a94ac4d86d9d239fb2cf38c52c7991fd7e855",
+        "semantic-plan.json": "sha256:02183ed7ea5cc5f78d97b203decce303326ce31ea52f983f0e89be37e43784f5",
+        "sir.json": "sha256:3eb4027ca832ace36f5b9ed9d0b15fcd188ace6c668190001b6656ecf1b36401",
+        "structured-runtime.o": "sha256:828541e94c4e5d9dcb2a93c312a31f1d86efd242fed53ceddfab98c4276e8d19",
+        "structured.o": "sha256:e5c66cd121c40858fdfccfa79b6b62d661a2d0b18004224c286de16ca062f973",
+        "structured.s": "sha256:663eb2587b0ab08ec51a67f6d991b5fe8892a1a0c086abd8659494539c56f0f7"
+      },
+      "manifest": "sha256:45b747a966a3214b226b7d69d6d429f316f6d2e7f13df6c1aa852dc36e72866f",
+      "nativeCoverage": {
+        "applicationFunctionBytes": 53992,
+        "branches": 794,
+        "functions": 32,
+        "operations": 1219,
+        "relocations": 496
+      },
+      "observed": {
+        "cancelCompleteOutcome": 7,
+        "cancelWithActiveParcel": 7,
+        "cpuNanoseconds": 186207747,
+        "earlySignalsCoalesced": {
+          "remaining": 0,
+          "signals": 2,
+          "task": 6,
+          "waits": 1
+        },
+        "elfAllocatedSectionBytes": 187,
+        "intervalUnionNanoseconds": 93925039,
+        "negativeResults": {
+          "afterClosure": 2,
+          "doubleComplete": 1,
+          "duplicate": 1,
+          "earlyTake": 1,
+          "publicationBeforeCleanup": 3,
+          "registrationCapacity": 3,
+          "secondResult": 2
+        },
+        "observedParallel": true,
+        "pageScores": [
+          12293,
+          8196,
+          8197,
+          12293,
+          8196,
+          8197,
+          12293,
+          8196,
+          8197,
+          12293,
+          8196,
+          8197,
+          8196,
+          8196,
+          12293
+        ],
+        "pendingRetried": 14,
+        "producerConsumerInterleaved": true,
+        "published": 63,
+        "registrations": 63,
+        "resourceHandlesClosed": 29,
+        "tasks": 63,
+        "workers": 2
+      },
+      "repeatedBuildID": "sha256:8ffaa77ed12903ebdceb20b1dbdcfe862deffc2949f4d508a14646888b32c5f7",
+      "source": "examples/process-scheduler/project.cj1",
+      "sources": {
+        "loads.cj1": "sha256:8d616be7d7fa3f088d75d34a410ee184e3dfcefa89d5d5374e0aa15c4845beb3",
+        "main.cj1": "sha256:370836befa320f0e3d886720c83c42445b8f5202b650a76cca6ae40503a1a677",
+        "project": "sha256:b5dcca0af868e59e3e9313ab1db87b939c0c8639287a004affab4480c61636c4",
+        "race.cj1": "sha256:21746ab8116460dd76b8d56cab689bb58ced0e2e4921b0d76befb52406d84b14",
+        "registry.cj1": "sha256:7d7f1900528c3de0272806fa4f6fec6b75d8451bf692c70ba5d088215ab10956",
+        "resources.cj1": "sha256:7aa640905999b46eb873de4566da475b0f2a484f3fe23b6b3fd306bcd2831a04",
+        "scheduler.cj1": "sha256:9d19eb7d7e28870cba1329dcad8d24501a42e3bec77feda36b1083adc2aab97f"
+      }
+    },
+    "virtual": {
+      "baselineELF": "sha256:e21aa2857f8c9d823500faf4fc557a76ba60020741b82ab5ad98861384a1bb6f",
+      "baselineReceipt": "sha256:0cd8f20fecb38d674734fd248e03e28e96c5ae294250def4c1acde5088bab86a",
+      "buildID": "sha256:a721275bbb26e819bcdee4767c8056d7f159ee765291ca37d74f8e03ce2575ed",
+      "byteIdenticalToPreviousELF": true,
+      "compiler": {
+        "artifactHash": "sha256:5763da4ce94acffc78e5a2280cd081d9b2c2355f4dc8d2fc40ad74003a448613",
+        "buildID": "sha256:c775e1b672ef8b7823e7124d556a29c7853006aa512582f7e2f6d669af47b072",
+        "compilerVersion": "R9/1",
+        "implementationProfile": "Core0 RC1 + Core1/1"
+      },
+      "consistency": {
+        "previous": "sha256:71098853f84335ce04136c11142e58e02969ea4222b30528538f8d2218770a2e",
+        "provenance": "sha256:c2c76be5f2783e775ca2641c7890838e2aeb79ac664e26298f9ed21afab9660b",
+        "release": "R16/1",
+        "root": "sha256:73c202156689be73fb299df492aebb148b160199080359b5d63a36a15e9f21f1"
+      },
+      "elf": "sha256:e21aa2857f8c9d823500faf4fc557a76ba60020741b82ab5ad98861384a1bb6f",
+      "hostProfile": {
+        "acceptedReleaseManifest": "sha256:a915e31da0a96e46f070d63e38b0a9e11a1289a36e026f848c6c80ac897f35a1",
+        "previous": "R11/1",
+        "projectBytesBudget": null,
+        "release": "R12/1",
+        "specializationBudget": null
+      },
+      "image": {
+        "entry": 4194304,
+        "executableStack": false,
+        "loadPermissions": [
+          5,
+          4,
+          6
+        ]
+      },
+      "independentVerification": {
+        "artifactHash": "sha256:e21aa2857f8c9d823500faf4fc557a76ba60020741b82ab5ad98861384a1bb6f",
+        "buildID": "sha256:a721275bbb26e819bcdee4767c8056d7f159ee765291ca37d74f8e03ce2575ed",
+        "diagnostics": [],
+        "root": "sha256:73c202156689be73fb299df492aebb148b160199080359b5d63a36a15e9f21f1",
+        "stage": "verify",
+        "stages": [
+          "link",
+          "lowering",
+          "native-validation",
+          "objects",
+          "reader",
+          "resolve",
+          "semantic",
+          "sir"
+        ],
+        "status": "Accepted"
+      },
+      "intermediates": {
+        "input-module-0.cj1": "sha256:917f93829c58e8f14de4e80ba30302054e5c5b4e3f2b225353b123e46189b1ad",
+        "input-module-1.cj1": "sha256:267a0c9d4ad1c8f22b95b280f5a15de96add5c7355d53779cbde19b8a5204287",
+        "input-module-2.cj1": "sha256:64661c3483ec872bbb6b697f05909979d533f23cee1f3905ec17325e4e872b52",
+        "input-module-3.cj1": "sha256:74c927956a91cbeaa667928f5a21a4fa0a106aca6377b7afa60f45234267d0d3",
+        "input-module-4.cj1": "sha256:5699088f2e45913e3d30f3378c927d05b0c36fedf772255d4638728abacddbae",
+        "input-project.cj1": "sha256:3e0271348a159e89141a2a6e49e2be70aaf8f9b0987720a86d6823cab765bd37",
+        "lowering-map.json": "sha256:22de6220db562821a295739ca77fdae6a4901dcb4c0e76f89c95a13d263860ff",
+        "native-control.json": "sha256:bbf88ab9832f310efd2fc4e1483c974c89c719174b0b38045a01309fda0ab566",
+        "native-machine.json": "sha256:b98cf386129c5711c098c4a53dbfe99a4e409b72152b6e48f438a0a45d55632b",
+        "provenance.json": "sha256:c2c76be5f2783e775ca2641c7890838e2aeb79ac664e26298f9ed21afab9660b",
+        "resolved.cj1": "sha256:6f07f4edc22db4b48fbd4bd1b5517cf396f1f2dbe3ca3df66e0d30cc1f041934",
+        "runtime-link.json": "sha256:3f0197a6064599f4af1a6369e1b772739d63fe2731e3543e6181ba58daa52273",
+        "semantic-plan.json": "sha256:dd8fad585ef80a5521f4cc8f5926966c6bfacadec314d449a26ee2841bf81648",
+        "sir.json": "sha256:d5441e6ffcc9c372dc98e22d218a1a4e3f2788e243177e2f8a5715df25cb401b",
+        "structured-runtime.o": "sha256:828541e94c4e5d9dcb2a93c312a31f1d86efd242fed53ceddfab98c4276e8d19",
+        "structured.o": "sha256:247352204f9d9d170c185bd30807a8610a4e17fb54a79f8e7a6bef6ca96a0895",
+        "structured.s": "sha256:f83366d0f969e9704050f08285d44f06774d688e0a2e3324d1d779ad752144e5"
+      },
+      "manifest": "sha256:7df8c3b4e3563cf916b050870a36936c6acb2384f4147ddf91ff24b7a385bf0d",
+      "nativeCoverage": {
+        "applicationFunctionBytes": 105071,
+        "branches": 1498,
+        "functions": 65,
+        "operations": 2651,
+        "relocations": 303
+      },
+      "observed": {
+        "exit": 0,
+        "inputWords": [
+          0,
+          64,
+          16,
+          4,
+          1,
+          9,
+          0,
+          0,
+          0,
+          0,
+          3,
+          9,
+          0,
+          4096,
+          7,
+          18446744073709551615,
+          4,
+          9,
+          77,
+          5,
+          0,
+          0,
+          2,
+          9,
+          0,
+          0,
+          0,
+          0
+        ],
+        "replies": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            64,
+            0,
+            0,
+            0,
+            16
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            63,
+            0,
+            0,
+            0,
+            15
+          ],
+          [
+            0,
+            4096,
+            7,
+            4096,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            5,
+            59,
+            1,
+            1,
+            0,
+            12
+          ],
+          [
+            0,
+            4173,
+            7,
+            4096,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            5,
+            59,
+            1,
+            1,
+            0,
+            12
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            64,
+            0,
+            0,
+            0,
+            16
+          ]
+        ]
+      },
+      "repeatedBuildID": "sha256:a721275bbb26e819bcdee4767c8056d7f159ee765291ca37d74f8e03ce2575ed",
+      "source": "examples/virtual-memory/project.cj1",
+      "sources": {
+        "entries.cj1": "sha256:267a0c9d4ad1c8f22b95b280f5a15de96add5c7355d53779cbde19b8a5204287",
+        "examples/physical-memory/allocator.cj1": "sha256:917f93829c58e8f14de4e80ba30302054e5c5b4e3f2b225353b123e46189b1ad",
+        "invariants.cj1": "sha256:74c927956a91cbeaa667928f5a21a4fa0a106aca6377b7afa60f45234267d0d3",
+        "main.cj1": "sha256:5699088f2e45913e3d30f3378c927d05b0c36fedf772255d4638728abacddbae",
+        "page-tables.cj1": "sha256:64661c3483ec872bbb6b697f05909979d533f23cee1f3905ec17325e4e872b52",
+        "project": "sha256:3e0271348a159e89141a2a6e49e2be70aaf8f9b0987720a86d6823cab765bd37"
+      }
+    }
+  },
+  "release": "R16/1",
+  "status": "Accepted",
+  "target": "linux-sysv-amd64.aura-core1/1",
+  "test": "sha256:a19830eccb794b166baf04791042fdb46543af77c7043afda338a182c3211a5d"
+}

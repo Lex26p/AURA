@@ -163,37 +163,6 @@ def configure(p,model):
                 demand(not f.get("typeParams") and not f.get("witnessParams") and
                        all(len(q)==2 for q in f["params"]) and [q[1] for q in f["params"]]==sig["params"]
                        and f["result"]==sig["result"],"FunctionSignature",ident)
-                seen=set()
-                def body_effects(fn):
-                    if fn in seen:
-                        return set()
-                    seen.add(fn)
-                    def walk(node):
-                        used=set()
-                        if isinstance(node,list):
-                            if node and isinstance(node[0],str):
-                                op=node[0]
-                                if op in ("read","write","eof"):
-                                    used.add("io")
-                                elif op.startswith("file."):
-                                    used.update(("io","memory"))
-                                elif op.startswith(("dma.","irq.","mmio.")):
-                                    used.update(("machine","memory"))
-                                elif op.startswith(("raw.","region.","static.")) or op in ("load.ref","store.ref","push","reserve","reserve.result","try.push"):
-                                    used.add("memory")
-                                elif op.startswith(("asm.","machine.","start.")) or op in ("unsafe","asm"):
-                                    used.add("machine")
-                                elif op=="fn.call" and len(node)>=3:
-                                    used.update(effects(node[2]))
-                                elif op in ("call","apply") and len(node)>1:
-                                    used.update(body_effects(node[1]))
-                                elif op=="wcall":
-                                    used.update(EFFECTS)
-                            for x in node:
-                                used.update(walk(x))
-                        return used
-                    return walk(p.function(fn)["body"])
-                demand(body_effects(f["id"])<=set(sig["effects"]),"ForeignEffect",ident)
             symbols.add(symbol)
             targets[ident]=dict(entry)
     p.foreign={"signatures":signatures,"bindings":targets}

@@ -67,6 +67,12 @@ class Function:
         return self.fn["exprTypes"][key]
 
     def field(self, typ, name):
+        if "offsets" in self.types[typ]:
+            layout = self.types[typ]
+            for (field, child), offset in zip(layout["fields"], layout["offsets"], strict=True):
+                if field == name:
+                    return child, offset
+            raise ValueError(f"unresolved checked field {typ}.{name}")
         offset = 0
         for field, part in self.types[typ]["fields"]:
             if field == name:
@@ -126,10 +132,9 @@ class Function:
         if op == "as":
             self.evaluate(args[1], dest)
         elif op == "record":
-            offset = 0
-            for sub, (_, field_type) in zip(args[1:], self.types[args[0]]["fields"], strict=True):
+            for sub, (field, _) in zip(args[1:], self.types[args[0]]["fields"], strict=True):
+                _, offset = self.field(args[0], field)
                 self.evaluate(sub, dest + offset)
-                offset += 8 * self.words(field_type)
         elif op == "field":
             source, field = args
             slot = self.value(source)
@@ -142,7 +147,7 @@ class Function:
             self.zero(dest, self.words(typ))
             self.emit(f"movq ${index},{out}")
             if payload:
-                self.evaluate(payload[0], dest + 8)
+                self.evaluate(payload[0], dest + self.types[typ].get("payloadOffset",8))
         elif op in ("is", "payload"):
             source, tag = args
             slot = self.value(source)
@@ -151,7 +156,8 @@ class Function:
             if op == "is":
                 self.emit("sete %al", "movzbq %al,%rax", f"movq %rax,{out}")
             else:
-                self.emit(f"jne {self.trap}", f"leaq {slot + 8}(%rbp),%rsi", f"leaq {out},%rdi")
+                offset=self.types[self.type_of(source)].get("payloadOffset",8)
+                self.emit(f"jne {self.trap}", f"leaq {slot + offset}(%rbp),%rsi", f"leaq {out},%rdi")
                 self.copy(self.words(payload))
         elif op == "call":
             self.call(args[0], args[1:], dest)
@@ -223,13 +229,18 @@ class Function:
     def call(self, callee, args, dest):
         params = self.functions[callee]["params"]
         argv = self.slot(max(1, len(params)))
+        sources=[]
         for i, (param, expr) in enumerate(zip(params, args, strict=True)):
             if len(param) == 3:
                 self.address(expr, "%rax")
+                sources.append(None)
             else:
                 arg = self.value(expr)
                 self.emit(f"leaq {arg}(%rbp),%rax")
+                sources.append(arg)
             self.emit(f"movq %rax,{argv + i * 8}(%rbp)")
+        if hasattr(self,"call_frames"):
+            self.call_frames[self.owner["id"]]=[dest,argv,sources]
         self.emit(f"leaq {dest}(%rbp),%rdi", f"leaq {argv}(%rbp),%rsi", "call " + asm_name(callee))
 
     def element_address(self, vec, index, reg):
@@ -307,9 +318,8 @@ class Function:
             self.emit(f"leaq {slot}(%rbp),%rdi", f"movq ${width},%rsi", "call aura_r11_drop")
         elif desc["kind"] == "record":
             parts = []
-            for _, member in desc["fields"]:
-                parts.append((member, slot))
-                slot += 8 * self.words(member)
+            for field, member in desc["fields"]:
+                parts.append((member, slot + self.field(typ, field)[1]))
             for member, addr in reversed(parts):
                 self.drop_at(member, addr)
 
@@ -334,7 +344,7 @@ class Function:
                 "movq %rsp,%rbp", f"subq ${frame},%rsp", *self.lines, f".size {name},.-{name}"]
 
 
-def encode(plan):
+def encode(plan, trace=None):
     entry = asm_name(plan["entry"])
     exit_status = ["call aura_region_finished", "testl %eax,%eax", "cmovzl (%rsp),%eax", "movl %eax,%edi"] if plan.get("regionModel") else ["movl (%rsp),%edi"]
     if plan.get("machineModel"):
@@ -364,8 +374,15 @@ def encode(plan):
     elif plan.get("dataModel"):
         from data_ownership_backend import DataOwnedFunction
         emitter = DataOwnedFunction
+    if trace is not None:
+        from consistency_trace import TracedEmitter
+        emitter = type("Checked" + emitter.__name__, (TracedEmitter, emitter), {})
     for fn in plan["functions"]:
-        lines.extend(emitter(plan, fn).assembly())
+        function = emitter(plan, fn)
+        machine = function.assembly()
+        if trace is not None:
+            trace[fn["id"]] = function.trace(len(lines), machine)
+        lines.extend(machine)
     lines.append(".section .note.GNU-stack,\"\",@progbits")
     return ("\n".join(lines) + "\n").encode("ascii")
 
@@ -430,7 +447,7 @@ def verify_calls(plan, obj):
     return summary
 
 
-def compile_native(plan, work, provider_path=None):
+def compile_native(plan, work, provider_path=None, *, sir=None):
     """Assemble admitted native bodies and verify their linked bytes and relocations."""
     work = Path(work).resolve()
     asm = work / "structured.s"
@@ -439,7 +456,8 @@ def compile_native(plan, work, provider_path=None):
     program = work / "structured-program"
     source = RUNTIME / "structured.c"
     script = HERE / "allocation.ld"
-    asm.write_bytes(encode(plan))
+    trace = {} if sir is not None else None
+    asm.write_bytes(encode(plan,trace))
     tools = {name:Path(shutil.which(name)).resolve(strict=True) for name in ("as","cc","ld","nm")}
     command([tools["as"],"--64",asm,"-o",app],work)
     command([tools["cc"],*CC_FLAGS,source,"-o",runtime],work)
@@ -495,4 +513,10 @@ def compile_native(plan, work, provider_path=None):
                "objectHashes":{p.name:file_hash(p) for p in objects},"ccFlags":CC_FLAGS,"ldFlags":flags,
                "tools":{name:{"hash":file_hash(path),"version":command([path,"--version"],work).splitlines()[0]}
                         for name,path in tools.items()}}
+    if sir is not None:
+        from consistency_native import attest
+        paths, report = attest(work, plan, sir, program, trace)
+        generated.extend(paths)
+        receipt["consistency"] = report
+        receipt["linkOrder"] = [path.name for path in objects]
     return program, receipt, {p.name:p for p in [*generated,*objects]}

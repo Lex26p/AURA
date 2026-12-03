@@ -1,7 +1,6 @@
 """Native byte-addressed aggregate and integer operations for data-model/1."""
 import json
 
-from data_layout import INTEGERS
 from frontend import Diagnostic
 from structured_backend import Function
 
@@ -49,8 +48,10 @@ class DataFunction(Function):
             elif offset:
                 self.emit(f"addq ${offset},{reg}")
             return typ
-        key=json.dumps(place,separators=(",",":"),ensure_ascii=False)
-        op,parent,part=self.fn.get("placeForms",{}).get(key,place)
+        if "operations" not in self.fn:
+            key=json.dumps(place,separators=(",",":"),ensure_ascii=False)
+            place=self.fn.get("placeForms",{}).get(key,place)
+        op,parent,part=place
         if op=="at":
             idx=self.value(part)
             return self.element_address(parent,idx,reg)
@@ -60,14 +61,18 @@ class DataFunction(Function):
             self.emit(f"movabsq ${offset},%r11",f"addq %r11,{reg}")
         return child
 
+    def integer_layout(self,t):
+        desc=self.types[t]
+        return desc.get("bits",self.size(t)*8),desc.get("signed",False)
+
     def load_rax(self,t,slot):
-        bits,signed=INTEGERS.get(t,(8,False))
+        bits,signed=self.integer_layout(t)
         op={8:"movsbq" if signed else "movzbq",16:"movswq" if signed else "movzwq",
             32:"movslq" if signed else "movl",64:"movq"}[bits]
         self.emit(f"{op} {slot}(%rbp),{'%eax' if op=='movl' else '%rax'}")
 
     def store_rax(self,t,dest):
-        bits,_=INTEGERS.get(t,(8,False))
+        bits,_=self.integer_layout(t)
         suffix,reg={8:("b","%al"),16:("w","%ax"),32:("l","%eax"),64:("q","%rax")}[bits]
         self.emit(f"mov{suffix} {reg},{dest}(%rbp)")
 
@@ -197,8 +202,8 @@ class DataFunction(Function):
             self.binary(op,args,dest)
 
     def convert(self,source,target,predicate):
-        source_bits,source_signed=INTEGERS[source]
-        target_bits,target_signed=INTEGERS[target]
+        source_bits,source_signed=self.integer_layout(source)
+        target_bits,target_signed=self.integer_layout(target)
         failed=self.label() if predicate else self.trap
         done=self.label()
         source_min=-(1<<(source_bits-1)) if source_signed else 0
@@ -216,7 +221,7 @@ class DataFunction(Function):
         left=self.value(args[0])
         right=self.value(args[1])
         t=self.type_of(args[0])
-        bits,signed=INTEGERS.get(t,(8,False))
+        bits,signed=self.integer_layout(t)
         self.emit(f"movq {left}(%rbp),%rax",f"movq {right}(%rbp),%rcx")
         comparisons={"==":"e","!=":"ne","<":"l" if signed else "b","<=":"le" if signed else "be",
                      ">":"g" if signed else "a",">=":"ge" if signed else "ae"}

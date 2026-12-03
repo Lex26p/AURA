@@ -1,0 +1,313 @@
+{
+  "buildID": "sha256:e014e83ac1c90fad777f74a3c5da60f410ac69eada111677429a428f2c97b401",
+  "call": {
+    "effects": [
+      "atomic"
+    ],
+    "id": "publish.user:body/0/1",
+    "inputs": [
+      {
+        "index": 2,
+        "kind": "value",
+        "ownership": "copy",
+        "path": [
+          2
+        ],
+        "type": "U64"
+      }
+    ],
+    "opcode": "call",
+    "path": [
+      0,
+      1
+    ],
+    "result": "U64",
+    "resultMode": "copy",
+    "role": "expression",
+    "sourceOp": "call",
+    "sourcePath": [
+      0,
+      1
+    ],
+    "target": "leaf",
+    "targetDefinition": "publish.leaf"
+  },
+  "elf": "sha256:d4d882cccb40bfa89c9353bd6682ec3cd9efc11afcecb8cdd5e4f77115ad3464",
+  "historicalShapeEntry": "U64",
+  "negative": {
+    "01-unknown-type": {
+      "diagnostic": {
+        "code": "UnknownType",
+        "definition": "publish.main",
+        "detail": "MissingType",
+        "operation": "signature-or-local",
+        "reason": "UnknownType",
+        "stage": "layout",
+        "type": "MissingType"
+      },
+      "expected": "UnknownType",
+      "source": "sha256:612376387e901e738e63b9cf10a82f4052c62d6f2e704a0e7ac51d28910c2297"
+    },
+    "02-signature": {
+      "diagnostic": {
+        "code": "CallArity",
+        "definition": "publish.main",
+        "detail": "leaf",
+        "operation": "call",
+        "reason": "CallArity",
+        "sourcePath": [
+          0,
+          1
+        ],
+        "stage": "semantic"
+      },
+      "expected": "CallArity",
+      "source": "sha256:fd690ec5a00da57642c0d6b943f523950a846079ba542677858996b711213612"
+    },
+    "03-result": {
+      "diagnostic": {
+        "code": "StructuredTypeMismatch",
+        "definition": "publish.main",
+        "detail": [
+          "U64",
+          "I64",
+          [
+            "int",
+            "I64",
+            "0"
+          ]
+        ],
+        "operation": "int",
+        "reason": "StructuredTypeMismatch",
+        "sourcePath": [
+          0,
+          1
+        ],
+        "stage": "semantic",
+        "types": [
+          "U64",
+          "I64"
+        ]
+      },
+      "expected": "StructuredTypeMismatch",
+      "source": "sha256:f090883c0343944cbd664b63dc4238a1e1e921c03c1f68b4f4f580d133e8ae32"
+    },
+    "04-match": {
+      "diagnostic": {
+        "code": "NonExhaustiveMatch",
+        "definition": "publish.main",
+        "detail": "RegionStatus",
+        "operation": "match",
+        "reason": "NonExhaustiveMatch",
+        "sourcePath": [
+          0
+        ],
+        "stage": "semantic"
+      },
+      "expected": "NonExhaustiveMatch",
+      "source": "sha256:39b3de41014469d92bf624e5297d8c7ba3d49eaedb0590135b3060570e8a16b7"
+    },
+    "05-move": {
+      "diagnostic": {
+        "code": "UseAfterMove",
+        "definition": "publish.main",
+        "detail": "x",
+        "operation": "move",
+        "reason": "UseAfterMove",
+        "resource": "x",
+        "sourcePath": [
+          1,
+          2
+        ],
+        "stage": "semantic"
+      },
+      "expected": "UseAfterMove",
+      "source": "sha256:add1ca33dd55f62f41304dcbfb929dc5948c5b784287ff0c1687b00f3640a2f5"
+    },
+    "06-borrow": {
+      "diagnostic": {
+        "code": "OverlappingLoans",
+        "definition": "publish.main",
+        "detail": [
+          "x"
+        ],
+        "operation": "loan",
+        "reason": "OverlappingLoans",
+        "resource": [
+          "x"
+        ],
+        "sourcePath": [
+          0,
+          3,
+          0,
+          2
+        ],
+        "stage": "semantic"
+      },
+      "expected": "OverlappingLoans",
+      "source": "sha256:ede3b0f56ba80a2e896dd822fa1686d4291ded1d8697b7a953bc44154453588e"
+    },
+    "07-effect": {
+      "diagnostic": {
+        "code": "WorkerAffinity",
+        "definition": "publish.leaf",
+        "detail": [
+          "leaf",
+          "write"
+        ],
+        "operation": "write",
+        "reason": "WorkerAffinity",
+        "sourcePath": [
+          0
+        ],
+        "stage": "semantic"
+      },
+      "expected": "WorkerAffinity",
+      "source": "sha256:54711a4d0958907bd6fe1159dd30325b21762ea6d9760b5e00032ab3b9a8bd53"
+    },
+    "08-order": {
+      "diagnostic": {
+        "code": "AtomicOrder",
+        "definition": "publish.main",
+        "detail": [
+          "atomic.load",
+          "Release"
+        ],
+        "operation": "atomic.load",
+        "reason": "AtomicOrder",
+        "sourcePath": [
+          0,
+          1
+        ],
+        "stage": "semantic"
+      },
+      "expected": "AtomicOrder",
+      "source": "sha256:d311b0770531633b7f473df7964c01ac497f3eb5523cfc53a7766da88d29dae7"
+    },
+    "09-send": {
+      "diagnostic": {
+        "code": "NotSend",
+        "definition": "publish.bad",
+        "detail": [
+          "publish.bad",
+          "Mapping"
+        ],
+        "operation": "declare-endpoint",
+        "reason": "NotSend",
+        "resource": "publish.bad",
+        "stage": "semantic",
+        "type": "Mapping"
+      },
+      "expected": "NotSend",
+      "source": "sha256:91314480b441a9fa4b49d47cd82e42cfa0340070b81146a37cf52ee94ec9c6af"
+    },
+    "10-sync": {
+      "diagnostic": {
+        "code": "NotSync",
+        "definition": "publish.main",
+        "detail": "TransferOwner",
+        "operation": "with.read",
+        "reason": "NotSync",
+        "resource": "TransferOwner",
+        "sourcePath": [
+          0
+        ],
+        "stage": "semantic"
+      },
+      "expected": "NotSync",
+      "source": "sha256:06453518462f4af04d97150f2850157fda20736580c9e6fe5101e0d0e6066dd8"
+    }
+  },
+  "observed": [
+    0
+  ],
+  "scopeDecisions": [
+    {
+      "effects": [],
+      "id": "publish.main:body/0/3/1/1",
+      "inputs": [
+        {
+          "index": 1,
+          "kind": "value",
+          "ownership": "copy",
+          "path": [
+            1
+          ],
+          "type": "U8"
+        },
+        {
+          "index": 2,
+          "kind": "value",
+          "ownership": "copy",
+          "path": [
+            2
+          ],
+          "type": "U8"
+        }
+      ],
+      "opcode": "add.ok",
+      "path": [
+        0,
+        3,
+        1,
+        1
+      ],
+      "result": "Bool",
+      "resultMode": "copy",
+      "role": "expression",
+      "sourceOp": "add.ok",
+      "sourcePath": [
+        0,
+        3,
+        1,
+        1
+      ]
+    },
+    {
+      "effects": [],
+      "id": "publish.main:body/1/3/1/1/1",
+      "inputs": [
+        {
+          "index": 1,
+          "kind": "value",
+          "ownership": "copy",
+          "path": [
+            1
+          ],
+          "type": "U64"
+        },
+        {
+          "index": 2,
+          "kind": "value",
+          "ownership": "copy",
+          "path": [
+            2
+          ],
+          "type": "U64"
+        }
+      ],
+      "opcode": "add.ok",
+      "path": [
+        1,
+        3,
+        1,
+        1,
+        1
+      ],
+      "result": "Bool",
+      "resultMode": "copy",
+      "role": "expression",
+      "sourceOp": "add.ok",
+      "sourcePath": [
+        1,
+        3,
+        1,
+        1,
+        1
+      ]
+    }
+  ],
+  "sources": "sha256:e1d528fa9d845e4a96c50a96a8162f940fc52962ab0e75c469fe9a63e035cfd1",
+  "status": "Accepted",
+  "test": "sha256:30714b4eef836c45231b0126c5af5e0bfc8f33013c08cbdc93a014e66f9a5fcf"
+}

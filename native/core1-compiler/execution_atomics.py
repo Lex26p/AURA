@@ -113,7 +113,7 @@ def objects(plan, work, tools):
     from allocation_link import command
     lines = []
     for key, decl in sorted(plan["atomics"].items()):
-        bits, _ = SCALARS[decl["scalar"]]
+        bits = plan["types"][decl["scalar"]]["size"] * 8
         getter = address_symbol(key)
         label = ".Latomic_" + key.encode("ascii").hex()
         lines.extend([".data", ".balign " + str(decl["align"]), label + ":",
@@ -133,7 +133,7 @@ def emit(fn, expr, dest):
     op, key, order, *args = expr
     action = op[7:]
     scalar = fn.plan["atomics"][key]["scalar"]
-    bits, _ = SCALARS[scalar]
+    bits = fn.types[scalar]["size"] * 8
     suffix, acc, operand, candidate, _ = WIDTH[bits]
     cas = action == "compareExchange"
     slots = [fn.value(arg) for arg in (args[1:] if cas else args)]
@@ -153,7 +153,7 @@ def emit(fn, expr, dest):
         return True
     elif cas:
         fn.emit(f"mov{suffix} {slots[0]}(%rbp),{acc}", f"lock cmpxchg{suffix} {operand},(%rdx)",
-                f"sete {dest + bits // 8}(%rbp)")
+                f"sete {dest + fn.field(compare_type(scalar),'exchanged')[1]}(%rbp)")
     elif action == "exchange":
         fn.emit(f"xchg{suffix} {operand},(%rdx)", f"mov{suffix} {operand},{acc}")
     elif action in ("fetchAdd", "fetchSub"):

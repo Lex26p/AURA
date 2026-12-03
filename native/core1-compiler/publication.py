@@ -44,10 +44,13 @@ def locked(directory):
         os.close(fd)
 
 
-def publish(output, image, manifest, artifacts=None):
+def publish(output, image, manifest, artifacts=None, *, validate=None):
     """A failed rebuild leaves the previous ELF, manifest and IR pointing at one revision."""
     output = destination(output)
     parts = artifacts or {}
+    pins = manifest.get("intermediates",{})
+    if any(Path(name).name!=name or name in ("",".","..") for name in parts):
+        raise Diagnostic("CorruptPublication","invalid artifact name","publish","elf")
     store = output.parent / (output.name + ".artifacts")
     revision = manifest["buildID"].removeprefix("sha256:")
     if len(revision) != 64 or any(c not in "0123456789abcdef" for c in revision):
@@ -82,10 +85,15 @@ def publish(output, image, manifest, artifacts=None):
                     ir.mkdir()
                     for name,source in parts.items():
                         shutil.copyfile(source,ir/name)
+                if validate is not None:
+                    validate(bundle)
                 os.rename(bundle,final)
+            elif validate is not None:
+                validate(final)
             if (file_hash(final/"image") != manifest["artifactHash"]
                     or json.loads((final/"manifest.json").read_bytes()) != manifest
-                    or any(file_hash(final/"ir"/name) != file_hash(source) for name,source in parts.items())):
+                    or any(file_hash(final/"ir"/name) != (pins[name] if name in pins else file_hash(source))
+                           for name,source in parts.items())):
                 raise Diagnostic("CorruptPublication",str(final),"publish","elf")
             installed = []
             try:

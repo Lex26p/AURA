@@ -155,7 +155,7 @@ def checked_backend(work,producer,sir_file,lowered):
     return program,ir,w5,expected,checked,artifacts
 
 
-def build_program(model,output,compiler,work,provider_path=None,script_path=None,library_receipt=None,source_files=None):
+def build_program(model,output,compiler,work,provider_path=None,script_path=None,library_receipt=None,source_files=None,source_path=None):
     import bootstrap
     import carrier
     if {"id":"structured-places","version":1} in model["project"]["requires"]:
@@ -166,7 +166,8 @@ def build_program(model,output,compiler,work,provider_path=None,script_path=None
         if compiler is None and not os.path.lexists(DEFAULT):
             install_producer(DEFAULT)
         image,producer = pinned_compiler(Path(compiler or DEFAULT),model)
-        return structured_build.build(model,output,work,image,producer,source_files or {},provider_path)
+        return structured_build.build(model,output,work,image,producer,source_files or {},provider_path,
+                                      source_path=source_path,compiler_path=Path(compiler or DEFAULT))
     if uses_flow(model):
         import flow_build
         if provider_path or script_path or model["project"].get("system"):
@@ -350,7 +351,19 @@ def main():
     build.add_argument("--linker-script",type=Path,help="owner-supplied GNU ld layout script")
     inspect = sub.add_parser("inspect")
     inspect.add_argument("source",type=Path)
+    verify = sub.add_parser("verify",help="verify a structured R16 product against its source and native inputs")
+    verify.add_argument("output",type=Path)
+    verify.add_argument("--source",type=Path,required=True)
+    verify.add_argument("--compiler",type=Path,default=DEFAULT)
+    verify.add_argument("--ffi-provider",type=Path)
+    verify.add_argument("--build-id",help="expected build identity from a trusted release")
     args = parser.parse_args()
+    if args.command=="verify":
+        import bootstrap
+        from consistency_gate import verify_output
+        if args.compiler==DEFAULT and not os.path.lexists(DEFAULT):
+            install_producer(DEFAULT)
+        return verify_output(args.output,args.source.absolute(),args.compiler,args.ffi_provider,args.build_id)
     if args.command=="build-compiler":
         return build_compiler(args.output)
     if args.command=="package":
@@ -421,10 +434,21 @@ def main():
             if any((args.lock,args.package_store,args.linker_script)):
                 raise Diagnostic("IncompatibleLinkInputs","structured-places uses explicit local modules","profile",None)
             resolved,sources = structured_build.resolve(model,args.source.resolve().parent,source_size,output)
-            return build_program(resolved,output,args.compiler,work,args.ffi_provider,source_files={"project":file_hash(source),**sources})
+            return build_program(resolved,output,args.compiler,work,args.ffi_provider,
+                                 source_files={"project":file_hash(source),**sources},source_path=args.source.absolute())
         if args.lock is not None or args.package_store is not None:
             model,resolution = module_package.resolve(model,args.lock,args.package_store)
         return build_program(model,output,args.compiler,work,args.ffi_provider,args.linker_script,resolution)
+
+
+def diagnostic_record(exc):
+    detail=getattr(exc,"detail",str(exc))
+    context=dict(getattr(exc,"context",{}))
+    if isinstance(detail,dict) and "operation" in detail:
+        site=str(detail["operation"])
+        context.setdefault("operation",site)
+        context.setdefault("definition",site.split(":body/",1)[0])
+    return {"code":exc.code,"stage":exc.stage,"detail":detail,"reason":exc.code,**context}
 
 
 if __name__=="__main__":
@@ -432,7 +456,7 @@ if __name__=="__main__":
         result = main()
     except (Diagnostic,ProfileError) as exc:
         result = {"status":"Rejected","stage":exc.stage,"lastAccepted":exc.last_accepted,"published":False,
-                  "diagnostics":[{"code":exc.code,"stage":exc.stage,"detail":getattr(exc,"detail",str(exc))}]}
+                  "diagnostics":[diagnostic_record(exc)]}
     except (MemoryError,RecursionError) as exc:
         result = {"status":"Rejected","stage":"driver","lastAccepted":None,"published":False,
                   "diagnostics":[{"code":"CompilerResourceExhausted","stage":"driver","detail":type(exc).__name__}]}

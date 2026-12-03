@@ -38,7 +38,8 @@ class Analysis:
         self.region_model = {"id":"memory-regions","version":1} in model["project"]["requires"]
         self.machine_model = {"id":"system-machine","version":1} in model["project"]["requires"]
         self.execution_model = {"id":"execution-model","version":1} in model["project"]["requires"]
-        self.types = {t: {"kind":"scalar", "words":1, "copy":True} for t in SCALARS}
+        self.types = {t: {"kind":"scalar", "words":1, "size":8, "align":8, "copy":True} for t in SCALARS}
+        self.type_origins = {}
         if self.data_model:
             from data_layout import scalars
             from data_profile import specialization_budget
@@ -83,6 +84,7 @@ class Analysis:
                 demand(ident not in self.decls and ident not in self.types, "DuplicateDefinition", ident)
                 require(bool(bindings(decl[kind])), "empty type declaration")
                 self.decls[ident] = decl
+                self.type_origins[ident] = mid+"."+ident
             for f in array(module["functions"]):
                 require(isinstance(f, dict), "expected a function")
                 optional=("typeParams","witnessParams","borrows") if self.region_model else ("typeParams","witnessParams")
@@ -107,7 +109,13 @@ class Analysis:
             configure(self,model)
         if self.execution_model:
             from execution_profile import configure as configure_execution
-            configure_execution(self,model)
+            try:
+                configure_execution(self,model)
+            except Diagnostic as exc:
+                if exc.code=="NotSend" and isinstance(exc.detail,list) and len(exc.detail)==2:
+                    resource,t=exc.detail
+                    exc.context={"definition":resource,"operation":"declare-endpoint","type":t,"resource":resource}
+                raise
         for t in self.decls:
             self.layout(t)
 
@@ -125,7 +133,7 @@ class Analysis:
         elif t.startswith("Vec<") and t.endswith(">"):
             element = t[4:-1]
             demand(self.layout(element, (*active,t))["copy"], "NonCopyVectorElement", element)
-            self.types[t] = {"kind":"vec", "element":element, "words":3, "copy":False}
+            self.types[t] = {"kind":"vec", "element":element, "words":3, "size":24, "align":8, "copy":False}
         else:
             demand(t in self.decls, "UnknownType", t)
             decl = self.decls[t]
@@ -136,7 +144,17 @@ class Analysis:
             sizes = [item["words"] for item in items]
             words = sum(sizes) if tag == "fields" else 1 + max(sizes)
             demand(words <= 4096, "LayoutLimit", t)
-            self.types[t] = {"kind":"record" if tag=="fields" else "sum", tag:decl[tag], "copy":copy, "words":words}
+            desc = {"kind":"record" if tag=="fields" else "sum", tag:decl[tag], "copy":copy,
+                    "words":words, "size":words*8, "align":8}
+            if tag=="fields":
+                offset=0
+                desc["offsets"]=[]
+                for size in sizes:
+                    desc["offsets"].append(offset)
+                    offset+=size*8
+            else:
+                desc.update(tagBytes=8,payloadOffset=8)
+            self.types[t] = desc
         return self.types[t]
 
     def function(self, ident):
@@ -197,16 +215,21 @@ class Analysis:
                 body_checker = OwnedBody
             else:
                 body_checker = Body
-            checker = body_checker(self, params, locals_, result, sub, {w[0]:v for w,v in zip(specs,witnesses)})
+            from consistency_semantic import recording
+            checker = recording(body_checker)(self, params, locals_, result, sub, {w[0]:v for w,v in zip(specs,witnesses)})
+            definition=self.funcs[ident][0]+"."+ident
+            checker.begin_capture(definition,instance,f["body"])
             if self.region_model:
                 checker.bind_contract(f)
             body, returns = checker.block(f["body"])
             if self.region_model:
                 from region_pending import check_pending
-                check_pending(self,f["body"])
+                check_pending(self,f["body"],checker.release_fact)
+            body=checker.admitted_body(body)
             demand(returns, "MissingReturn", ident)
             self.products[instance] = {"id":instance,"params":params,"result":result,"locals":locals_,
-                                       "body":body,"exprTypes":checker.annotations}
+                                       "body":body,"exprTypes":checker.annotations,"definition":definition,
+                                       "operations":checker.operations(body),"lifetimeBasis":getattr(checker,"basis",None)}
             if self.data_model:
                 self.products[instance]["placeForms"]=checker.place_forms
             self.working.remove(instance)
@@ -217,13 +240,17 @@ class Analysis:
         f = self.function(entry)
         demand(self.funcs[entry][0]==mid and not f["params"] and f["result"] in ("Unit","U64","U32"),
                "InvalidEntry", self.entry)
-        for ident,(_,func) in self.funcs.items():
+        for ident,(owner,func) in self.funcs.items():
             formals=set(func.get("typeParams",[]))
             demand(not formals.intersection((*self.scalar_names,*self.decls)), "ShadowedType", ident)
             for t in (func["result"],*(p[1] for p in [*func["params"],*func["locals"]]),
                       *(t for _,args,result in func.get("witnessParams",[]) for t in [*args,result])):
                 if self.region_model and not formals:
-                    self.layout(t)
+                    try:
+                        self.layout(t)
+                    except Diagnostic as exc:
+                        exc.context={"definition":owner+"."+ident,"operation":"signature-or-local","type":t}
+                        raise
                     continue
                 if self.data_model:
                     from data_layout import leaf_type
@@ -231,15 +258,20 @@ class Analysis:
                 else:
                     while t.startswith("Vec<") and t.endswith(">"):
                         t=t[4:-1]
-                demand(t in formals or t in self.decls or t in self.scalar_names, "UnknownType", t)
+                if t not in formals and t not in self.decls and t not in self.scalar_names:
+                    exc=Diagnostic("UnknownType",t,"semantic","frontend")
+                    exc.context={"definition":owner+"."+ident,"operation":"signature-or-local","type":t}
+                    raise exc
             if not func.get("typeParams") and not func.get("witnessParams"):
                 self.instance(ident,[],[])
         machine = {"machineModel":1,"startup":self.startup,"foreign":self.foreign} if self.machine_model else {}
-        result = {**machine,**({"regionModel":1} if self.region_model else {}), **({"dataModel":1} if self.data_model else {}),"format":"AURA.Core1.StructuredPlan/1","entry":entry,"types":self.types,
+        result = {**machine,**({"regionModel":1} if self.region_model else {}), **({"dataModel":1} if self.data_model else {}),"format":"AURA.Core1.StructuredPlan/2","entry":entry,"types":self.types,
                 "functions":list(self.products.values()),"specializations":self.instances}
         if self.execution_model:
             from execution_profile import finish
             finish(self,result)
+        from consistency_semantic import complete
+        complete(self,result)
         return result
 
 

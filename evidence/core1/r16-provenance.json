@@ -1,0 +1,67 @@
+{
+  "release": "R16/1",
+  "status": "Accepted",
+  "baselineBuild": "sha256:7ddad2e5627442925555d4de175e0fe26b721f4d8b54aa9c3aea8ba076020c00",
+  "elf": "sha256:4fd7655c9e4c314030c32937fe3f7baa92c79f423cd422a57bebf037dca0347e",
+  "cases": [
+    {
+      "case": 20,
+      "input": "input-project.cj1",
+      "code": "SourceIdentity",
+      "stage": "consistency",
+      "publicVerifier": "SourceIdentity",
+      "previousReleaseIntact": true
+    },
+    {
+      "case": 21,
+      "input": "sir.json",
+      "code": "SIRIdentity",
+      "stage": "consistency",
+      "publicVerifier": "SIRIdentity",
+      "previousReleaseIntact": true
+    },
+    {
+      "case": 22,
+      "input": "native-control.json",
+      "code": "ControlIdentity",
+      "stage": "consistency",
+      "publicVerifier": "ControlIdentity",
+      "previousReleaseIntact": true
+    },
+    {
+      "case": 23,
+      "input": "native-machine.json",
+      "code": "MachineIdentity",
+      "stage": "consistency",
+      "publicVerifier": "MachineIdentity",
+      "previousReleaseIntact": true
+    },
+    {
+      "case": 24,
+      "input": "runtime/structured.c",
+      "code": "RuntimeIdentity",
+      "stage": "consistency",
+      "publicVerifier": "RuntimeIdentity",
+      "previousReleaseIntact": true
+    },
+    {
+      "case": 25,
+      "input": "compilerVersion",
+      "code": "CompilerIdentity",
+      "stage": "bootstrap",
+      "publicVerifier": "CompilerIdentity",
+      "previousReleaseIntact": true
+    },
+    {
+      "case": 26,
+      "input": "ELF",
+      "code": "ELFIdentity",
+      "stage": "consistency",
+      "publicVerifier": "ELFIdentity",
+      "previousReleaseIntact": true
+    }
+  ],
+  "detachedBuildIDMismatch": "BuildIdentity",
+  "resealedDuplicateKey": "DuplicateKey",
+  "test": "sha256:82de8859da3c1c7cb7bb28959a0bee50f39b5d8658f781c3148efddb6ed80621"
+}
