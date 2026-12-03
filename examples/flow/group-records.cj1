@@ -1,0 +1,19 @@
+{"id":"grouping",
+ "types":[{"id":"ValueGroup","fields":[["key","U64"],["values","Vec<Value>"],["sent","Bool"]]},{"id":"Grouped","fields":[["groups","Vec<ValueGroup>"],["offered","ValueGroup"],["status","StorageStatus"]]}],
+ "functions":[
+    {"id":"groupRecords","params":[["count","USize"],["failAt","USize"]],"result":"Grouped","locals":[["i","USize"],["j","USize"],["capacity","USize"],["key","U64"],["v","Value"],["out","Grouped"]],
+     "body":[
+        ["while",["<","i","count"],[["set","key",["read"]],["set","v",["call","decode",["read"]]],["set","j",["as","USize",0]],["while",["and",["<","j",["len","out.groups"]],["!=",["member",["at","out.groups","j"],"key"],"key"]],[["set","j",["+","j",["as","USize",1]]]]],["if",["<","j",["len","out.groups"]],[["set","out.status",["reserve.result",["member",["at","out.groups","j"],"values"],["+",["len",["member",["at","out.groups","j"],"values"]],["as","USize",1]]]],["if",["not",["is","out.status","Ready"]],[["return",["move","out"]]],[]],["push",["member",["at","out.groups","j"],"values"],"v"]],[["set","out.offered.key","key"],["set","out.offered.values",["empty","Vec<Value>"]],["set","out.status",["reserve.result","out.offered.values",["as","USize",1]]],["if",["not",["is","out.status","Ready"]],[["return",["move","out"]]],[]],["push","out.offered.values","v"],["set","capacity",["+",["len","out.groups"],["as","USize",1]]],["if",["==","i","failAt"],[["set","capacity",["as","USize",1073741824]]],[]],["set","out.status",["reserve.result","out.groups","capacity"]],["if",["not",["is","out.status","Ready"]],[["return",["move","out"]]],[]],["push","out.groups",["move","out.offered"]],["set","out.offered",["empty","ValueGroup"]]]],["set","i",["+","i",["as","USize",1]]]]],
+        ["return",["move","out"]]
+     ]},
+    {"id":"main","params":[],"result":"U64","locals":[["count","USize"],["failAt","USize"],["out","Grouped"],["i","USize"],["j","USize"],["k","USize"],["best","USize"],["sum","Value"]],
+     "body":[
+        ["set","count",["as","USize",["read"]]],
+        ["set","failAt",["as","USize",["read"]]],
+        ["set","out",["call","groupRecords","count","failAt"]],
+        ["if",["is","out.status","OutOfMemory"],[["write",1],["write","out.offered.key"],["write",["call","encode",["get","out.offered.values",["as","USize",0]]]]],[["if",["is","out.status","SizeOverflow"],[["write",2]],[["write",0]]]]],
+        ["write",["as","U64",["len","out.groups"]]],
+        ["while",["<","i",["len","out.groups"]],[["set","best",["len","out.groups"]],["set","j",["as","USize",0]],["while",["<","j",["len","out.groups"]],[["if",["and",["not",["member",["at","out.groups","j"],"sent"]],["or",["==","best",["len","out.groups"]],["<",["member",["at","out.groups","j"],"key"],["member",["at","out.groups","best"],"key"]]]],[["set","best","j"]],[]],["set","j",["+","j",["as","USize",1]]]]],["write",["member",["at","out.groups","best"],"key"]],["set","sum",["call","decode",0]],["set","k",["as","USize",0]],["while",["<","k",["len",["member",["at","out.groups","best"],"values"]]],[["set","sum",["call","sumValues","sum",["get",["member",["at","out.groups","best"],"values"],"k"]]],["set","k",["+","k",["as","USize",1]]]]],["write",["call","encode","sum"]],["set",["member",["at","out.groups","best"],"sent"],true],["set","i",["+","i",["as","USize",1]]]]],
+        ["return",0]
+     ]}
+ ]}

@@ -31,7 +31,8 @@
     "memory-regions": 1,
     "system-machine": 1,
     "execution-model": 1,
-    "nominal-generics": 1
+    "nominal-generics": 1,
+    "scalar-fp": 1
   },
   "catalogs": {
     "types": 1,
@@ -40,6 +41,7 @@
   },
   "extensions": {
     "nominal-generics": {"catalogs":{"nominal-generics":1},"requires":["memory-regions"]},
+    "scalar-fp": {"catalogs":{"scalar-fp":1},"requires":["data-model"]},
     "execution-model": {"catalogs":{"execution-model":1},"requires":["system-machine"]},
     "system-machine": {"catalogs":{"system-machine":1},"requires":["memory-regions"]},
     "memory-regions": {"catalogs":{"memory-regions":1},"requires":["data-model"]},

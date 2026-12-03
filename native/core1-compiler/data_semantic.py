@@ -66,6 +66,9 @@ class DataBody(Body):
         return desc["element"]
 
     def operator(self,op,args):
+        if op.startswith("fp."):
+            from scalar_fp import operator
+            return operator(self,op,args)
         if op in ("at","member"):
             target=self.place([op,*args])
             demand(self.p.layout(target)["copy"],"OwnerCopy",target)

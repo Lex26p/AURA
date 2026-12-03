@@ -43,8 +43,14 @@ def chain(pins, manifest, environment, reproduced):
         ["resolve"],{"semantic-plan.json":pins["semantic-plan.json"]},
         {"hostProfile":manifest["hostProfile"],"route":manifest["backend"]})
     add("sir","AURA.Core1.SIR/2",host,["semantic"],{"sir.json":pins["sir.json"]})
+    prev="sir"
+    if "scalar-oir.json" in pins:
+        for stage in ("oir","mir"):
+            name="scalar-"+stage+".json"
+            add(stage,"AURA.Core1.Scalar"+stage.upper()+"/1",host,[prev],{name:pins[name]})
+            prev=stage
     mapping=["lowering-map.json",*[k for k in pins if k.endswith(".s")]]
-    add("lowering","AURA.Core1.StructuredLowering/1",host,["sir"],{k:pins[k] for k in mapping})
+    add("lowering","AURA.Core1.StructuredLowering/1",host,[prev],{k:pins[k] for k in mapping})
     add("objects","ELF64-x86-64/ET_REL",{k:environment["tools"][k] for k in ("as","cc","cc1")},
         ["lowering"],{k:v for k,v in pins.items() if k.endswith(".o")},
         {"platformInputs":environment["external"],"systemHeaders":digest(canonical(reproduced["headers"]))})

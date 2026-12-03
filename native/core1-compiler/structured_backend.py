@@ -344,7 +344,7 @@ class Function:
                 "movq %rsp,%rbp", f"subq ${frame},%rsp", *self.lines, f".size {name},.-{name}"]
 
 
-def encode(plan, trace=None):
+def encode(plan, trace=None, scalar_mir=None):
     entry = asm_name(plan["entry"])
     exit_status = ["call aura_region_finished", "testl %eax,%eax", "cmovzl (%rsp),%eax", "movl %eax,%edi"] if plan.get("regionModel") else ["movl (%rsp),%edi"]
     if plan.get("machineModel"):
@@ -379,6 +379,8 @@ def encode(plan, trace=None):
         emitter = type("Checked" + emitter.__name__, (TracedEmitter, emitter), {})
     for fn in plan["functions"]:
         function = emitter(plan, fn)
+        if scalar_mir is not None:
+            function.scalar_instructions=scalar_mir["operations"]
         machine = function.assembly()
         if trace is not None:
             trace[fn["id"]] = function.trace(len(lines), machine)
@@ -457,14 +459,24 @@ def compile_native(plan, work, provider_path=None, *, sir=None):
     source = RUNTIME / "structured.c"
     script = HERE / "allocation.ld"
     trace = {} if sir is not None else None
-    asm.write_bytes(encode(plan,trace))
+    scalar_mir=None
+    scalar_stages=[]
+    if plan.get("scalarFP"):
+        from scalar_fp import lower
+        from publication import canonical
+        oir,scalar_mir=lower(sir)
+        for name,stage in (("scalar-oir.json",oir),("scalar-mir.json",scalar_mir)):
+            path=work/name
+            path.write_bytes(canonical(stage))
+            scalar_stages.append(path)
+    asm.write_bytes(encode(plan,trace,scalar_mir))
     tools = {name:Path(shutil.which(name)).resolve(strict=True) for name in ("as","cc","ld","nm")}
     command([tools["as"],"--64",asm,"-o",app],work)
     command([tools["cc"],*CC_FLAGS,source,"-o",runtime],work)
     objects = [app, runtime]
     sources = [source, script]
     machine_receipt = {}
-    generated = [asm]
+    generated = [asm,*scalar_stages]
     if plan.get("regionModel"):
         provider = RUNTIME / "regions.c"
         if plan.get("machineModel"):

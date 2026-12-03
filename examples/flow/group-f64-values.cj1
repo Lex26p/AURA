@@ -1,0 +1,16 @@
+{"id":"values",
+ "types":[{"id":"Value","fields":[["n","F64"]]}],
+ "functions":[
+    {"id":"decode","params":[["wire","U64"]],"result":"Value","locals":[],
+     "body":[
+        ["return",["record","Value",["fp.fromBits","F64","wire"]]]
+     ]},
+    {"id":"encode","params":[["v","Value"]],"result":"U64","locals":[],
+     "body":[
+        ["return",["fp.bits","v.n"]]
+     ]},
+    {"id":"sumValues","params":[["x","Value"],["y","Value"]],"result":"Value","locals":[],
+     "body":[
+        ["return",["record","Value",["fp.add","x.n","y.n"]]]
+     ]}
+ ]}

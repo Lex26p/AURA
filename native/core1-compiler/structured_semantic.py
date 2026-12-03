@@ -35,6 +35,7 @@ class Analysis:
     def __init__(self, model, policy):
         self.policy = policy
         self.data_model = {"id":"data-model","version":1} in model["project"]["requires"]
+        self.scalar_fp = {"id":"scalar-fp","version":1} in model["project"]["requires"]
         self.nominal_generics = {"id":"nominal-generics","version":1} in model["project"]["requires"]
         self.region_model = {"id":"memory-regions","version":1} in model["project"]["requires"]
         self.machine_model = {"id":"system-machine","version":1} in model["project"]["requires"]
@@ -59,6 +60,10 @@ class Analysis:
             self.types.update(execution_types())
         self.scalar_names = set(self.types)
         self.decls = {}
+        if self.scalar_fp:
+            from scalar_fp import register
+            register(self)
+            self.scalar_names.update(("F32","F64"))
         if self.data_model:
             self.decls["StorageStatus"]={"id":"StorageStatus","variants":[[v,"Unit"] for v in
                                            ("Ready","SizeOverflow","OutOfMemory")]}
@@ -291,6 +296,8 @@ class Analysis:
         if self.execution_model:
             from execution_profile import finish
             finish(self,result)
+        if self.scalar_fp:
+            result["scalarFP"]=1
         if self.nominal_generics:
             result["nominalGenerics"]=1
         from consistency_semantic import complete

@@ -33,6 +33,8 @@ def resolve(model, directory, source_size, output=None):
                 supported=supported|{"execution-model"}
     if "library-modules" in requested:
         supported=supported|{"library-modules"}
+    if extended and "scalar-fp" in requested:
+        supported=supported|{"scalar-fp"}
     if "memory-regions" in supported and "nominal-generics" in requested:
         supported=supported|{"nominal-generics"}
     require(requested==supported,

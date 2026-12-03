@@ -1,0 +1,8 @@
+{
+  "id":"scalar-fp","version":1,"base":"data-model/1","target":"linux-x64/1",
+  "types":{"F32":"IEEE binary32","F64":"IEEE binary64"},
+  "operations":["fp.fromBits","fp.bits","fp.convert","fp.toInt","fp.add","fp.sub","fp.mul","fp.div","fp.eq","fp.ne","fp.lt","fp.le","fp.gt","fp.ge"],
+  "rounding":"roundTiesToEven","subnormal":"gradual","environment":"save/restore MXCSR for each computation",
+  "nan":"bit transport preserves payload; arithmetic and float conversion produce the positive quiet canonical NaN",
+  "integerConversion":"truncate toward zero; FpTo<Target> has alternatives Value(target) and Invalid(Unit)"
+}

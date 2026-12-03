@@ -117,7 +117,10 @@ class DataFunction(Function):
             self.emit_copy_to_slot(t,dest)
             return
         op,*args=expr
-        if op in ("at","member"):
+        if op.startswith("fp."):
+            from scalar_fp import emit
+            emit(self,expr,dest)
+        elif op in ("at","member"):
             self.address(expr,"%rsi")
             self.emit_copy_to_slot(t,dest)
         elif op in ("sizeof","alignof","offsetof"):
