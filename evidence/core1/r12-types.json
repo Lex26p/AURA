@@ -1,0 +1,45 @@
+{
+  "aggregateBytes": 36864,
+  "buildID": "sha256:34c16bb6cd6c46d8beb6ae8a498eb739068f7484a92b0349a2e3fbbd27bc693e",
+  "elf": "sha256:6ca9c82d79e616f77474274fa24388c4ddc1c8595bd27f1661215a02d9026179",
+  "nativeC": {
+    "applicationObject": "sha256:b614e75a536f62b0e6e66bed2d36cb12602566f8be1d5b1cf943f10cc5dbfe54",
+    "cLayout": [
+      24,
+      8,
+      0,
+      2,
+      4,
+      8,
+      16
+    ],
+    "exit": 0,
+    "probe": "sha256:1478f9f032688b1b52cf6cd82494e0fdcf068915ef89e7a13430e0a8698b3c15"
+  },
+  "numericOutputs": 138,
+  "specialization": {
+    "calls": 261,
+    "elf": "sha256:3ce389c809211b3e4c5635131f14aaa164ba26de4924c443bc4f06d6fdb223ad",
+    "explicitBudgetRefusal": "SpecializationLimit",
+    "instances": 260
+  },
+  "staticRefusals": {
+    "array-identity": "StructuredTypeMismatch",
+    "array-overflow": "LayoutOverflow",
+    "invalid-layout": "LayoutAlignment",
+    "mixed": "StructuredTypeMismatch",
+    "no-float-profile": "UnknownType",
+    "packed-reference": "UnalignedBorrow",
+    "too-wide": "IntegerRange"
+  },
+  "status": "Accepted",
+  "traps": [
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70
+  ]
+}

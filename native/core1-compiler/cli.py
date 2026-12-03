@@ -15,7 +15,7 @@ R2_BUILD = "sha256:358469243a43d2abf8dcbaee817ac8362ad3b9cf30c28fd9519c9bb1abaea
 R3_BUILD = "sha256:649201e9d82d5fc47da45e2a39e2b96a52689ed3de8a5a4ebf80d707d7a6dc4e"
 R4_BUILD = "sha256:b84a5b9ab788724d2a827060115292d7f4cc8931de15c52d11061bab5108c48a"
 sys.path.insert(0,str(ROOT/"tools"))
-from core1_profile import MAX_DOCUMENT_BYTES, ProfileError, generics_budget, read_project, uses_allocation, uses_generics, uses_slices, uses_tasks, uses_system, uses_flow
+from core1_profile import MAX_DOCUMENT_BYTES, ProfileError, generics_budget, read_project_with_size, uses_allocation, uses_generics, uses_slices, uses_tasks, uses_system, uses_flow
 from frontend import Diagnostic, admit
 from publication import canonical, destination, digest, file_hash, publish
 import wire
@@ -63,7 +63,7 @@ def pinned_compiler(path, model):
             raise ValueError("inconsistent identity or hash")
         available = manifest.get("capabilities", {"closed-sums":1})
         if version=="R9/1":
-            available = {**available,**HOST_EXTENSIONS,"structured-places":1}
+            available = {**available,**HOST_EXTENSIONS,"structured-places":1,"data-model":1}
         for requested in model["project"]["requires"]:
             if available.get(requested["id"]) != requested["version"]:
                 raise Diagnostic("UnsupportedCompilerCapability",requested["id"]+"/1","bootstrap","frontend")
@@ -357,11 +357,11 @@ def main():
             install_producer(DEFAULT)
         return module_package.dispatch(args,build_program,pinned_compiler)
     if args.command=="inspect":
-        model,profile = read_project(args.source)
+        model,profile,source_size = read_project_with_size(args.source)
         if profile=="Core1":
             if {"id":"structured-places","version":1} in model["project"]["requires"]:
                 import structured_build
-                resolved,_ = structured_build.resolve(model,args.source.resolve().parent)
+                resolved,_ = structured_build.resolve(model,args.source.resolve().parent,source_size)
                 if not os.path.lexists(DEFAULT):
                     install_producer(DEFAULT)
                 image,_ = pinned_compiler(DEFAULT,model)
@@ -398,7 +398,7 @@ def main():
                 source.write_bytes(stream.read(MAX_DOCUMENT_BYTES+1))
         except OSError as exc:
             raise ProfileError("InvalidCJ1","cannot read input file","frontend") from exc
-        model,profile = read_project(source)
+        model,profile,source_size = read_project_with_size(source)
         if profile=="Core0":
             if args.lock is not None or args.package_store is not None:
                 raise Diagnostic("MissingCapability","package resolution requires library-modules/1","profile",None)
@@ -419,7 +419,7 @@ def main():
             import structured_build
             if any((args.lock,args.package_store,args.ffi_provider,args.linker_script)):
                 raise Diagnostic("IncompatibleLinkInputs","structured-places uses explicit local modules","profile",None)
-            resolved,sources = structured_build.resolve(model,args.source.resolve().parent,output)
+            resolved,sources = structured_build.resolve(model,args.source.resolve().parent,source_size,output)
             return build_program(resolved,output,args.compiler,work,source_files={"project":file_hash(source),**sources})
         if args.lock is not None or args.package_store is not None:
             model,resolution = module_package.resolve(model,args.lock,args.package_store)
@@ -432,6 +432,9 @@ if __name__=="__main__":
     except (Diagnostic,ProfileError) as exc:
         result = {"status":"Rejected","stage":exc.stage,"lastAccepted":exc.last_accepted,"published":False,
                   "diagnostics":[{"code":exc.code,"stage":exc.stage,"detail":getattr(exc,"detail",str(exc))}]}
+    except (MemoryError,RecursionError) as exc:
+        result = {"status":"Rejected","stage":"driver","lastAccepted":None,"published":False,
+                  "diagnostics":[{"code":"CompilerResourceExhausted","stage":"driver","detail":type(exc).__name__}]}
     except (OSError,RuntimeError,ValueError,subprocess.SubprocessError) as exc:
         result = {"status":"Rejected","stage":"driver","lastAccepted":None,"published":False,
                   "diagnostics":[{"code":"ToolFailure","stage":"driver","detail":str(exc)}]}

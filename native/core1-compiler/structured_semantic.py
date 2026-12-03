@@ -34,8 +34,20 @@ def bindings(rows, *, mut=False):
 class Analysis:
     def __init__(self, model, policy):
         self.policy = policy
+        self.data_model = {"id":"data-model","version":1} in model["project"]["requires"]
         self.types = {t: {"kind":"scalar", "words":1, "copy":True} for t in SCALARS}
+        if self.data_model:
+            from data_layout import scalars
+            from data_profile import specialization_budget
+            self.types = scalars()
+            self.instance_limit = specialization_budget()
+        else:
+            self.instance_limit = 256
+        self.scalar_names = set(self.types)
         self.decls = {}
+        if self.data_model:
+            self.decls["StorageStatus"]={"id":"StorageStatus","variants":[[v,"Unit"] for v in
+                                           ("Ready","SizeOverflow","OutOfMemory")]}
         self.funcs = {}
         self.instances = {}
         self.products = {}
@@ -51,7 +63,7 @@ class Analysis:
             for decl in array(module["types"]):
                 require(isinstance(decl, dict), "expected a type declaration")
                 kind = "fields" if "fields" in decl else "variants"
-                fields(decl, "id", kind)
+                fields(decl, "id", kind, *(["layout"] if self.data_model and "layout" in decl else []))
                 ident = name(decl["id"])
                 demand(ident not in self.decls and ident not in self.types, "DuplicateDefinition", ident)
                 require(bool(bindings(decl[kind])), "empty type declaration")
@@ -80,8 +92,11 @@ class Analysis:
     def layout(self, t, active=()):
         if t in self.types:
             return self.types[t]
-        demand(t not in active and len(active)<64, "RecursiveValueLayout", t)
-        if t.startswith("Vec<") and t.endswith(">"):
+        demand(t not in active and (self.data_model or len(active)<64), "RecursiveValueLayout", t)
+        if self.data_model:
+            from data_layout import layout
+            self.types[t] = layout(self,t,(*active,t))
+        elif t.startswith("Vec<") and t.endswith(">"):
             element = t[4:-1]
             demand(self.layout(element, (*active,t))["copy"], "NonCopyVectorElement", element)
             self.types[t] = {"kind":"vec", "element":element, "words":3, "copy":False}
@@ -111,6 +126,9 @@ class Analysis:
 
         def sub(t):
             require(isinstance(t,str), "expected a type")
+            if self.data_model:
+                from data_layout import substitute_type
+                return substitute_type(t,env)
             if t.startswith("Vec<") and t.endswith(">"):
                 return "Vec<"+sub(t[4:-1])+">"
             return env.get(t,t)
@@ -125,22 +143,32 @@ class Analysis:
         instance = ident
         if types or witnesses:
             signature = [ident,types,witnesses]
-            instance = "inst_"+sha256(key(signature).encode()).hexdigest()[:24]
+            fingerprint=sha256(key(signature).encode()).hexdigest()
+            instance="inst_"+(fingerprint if self.data_model else fingerprint[:24])
+            if self.data_model and instance in self.instances:
+                demand(self.instances[instance]==signature, "ConflictingSpecialization", ident)
             demand(instance not in self.funcs and
-                   (len(self.instances)<256 or self.instances.get(instance)==signature),
+                   (self.instance_limit is None or len(self.instances)<self.instance_limit or self.instances.get(instance)==signature),
                    "SpecializationLimit", ident)
             self.instances[instance] = signature
         def bind(rows):
             return [[p[0],sub(p[1]),*p[2:]] for p in rows]
         params, locals_, result = bind(f["params"]), bind(f["locals"]), sub(f["result"])
         if instance not in self.products and instance not in self.working:
-            demand(len(self.working)<96, "SpecializationDepth", ident)
+            demand(self.data_model or len(self.working)<96, "SpecializationDepth", ident)
             self.working.add(instance)
-            checker = Body(self, params, locals_, result, sub, {w[0]:v for w,v in zip(specs,witnesses)})
+            if self.data_model:
+                from data_ownership import OwnedBody
+                body_checker = OwnedBody
+            else:
+                body_checker = Body
+            checker = body_checker(self, params, locals_, result, sub, {w[0]:v for w,v in zip(specs,witnesses)})
             body, returns = checker.block(f["body"])
             demand(returns, "MissingReturn", ident)
             self.products[instance] = {"id":instance,"params":params,"result":result,"locals":locals_,
                                        "body":body,"exprTypes":checker.annotations}
+            if self.data_model:
+                self.products[instance]["placeForms"]=checker.place_forms
             self.working.remove(instance)
         return instance,params,result
 
@@ -151,15 +179,19 @@ class Analysis:
                "InvalidEntry", self.entry)
         for ident,(_,func) in self.funcs.items():
             formals=set(func.get("typeParams",[]))
-            demand(not formals.intersection((*SCALARS,*self.decls)), "ShadowedType", ident)
+            demand(not formals.intersection((*self.scalar_names,*self.decls)), "ShadowedType", ident)
             for t in (func["result"],*(p[1] for p in [*func["params"],*func["locals"]]),
                       *(t for _,args,result in func.get("witnessParams",[]) for t in [*args,result])):
-                while t.startswith("Vec<") and t.endswith(">"):
-                    t=t[4:-1]
-                demand(t in formals or t in self.decls or t in SCALARS, "UnknownType", t)
+                if self.data_model:
+                    from data_layout import leaf_type
+                    t=leaf_type(t)
+                else:
+                    while t.startswith("Vec<") and t.endswith(">"):
+                        t=t[4:-1]
+                demand(t in formals or t in self.decls or t in self.scalar_names, "UnknownType", t)
             if not func.get("typeParams") and not func.get("witnessParams"):
                 self.instance(ident,[],[])
-        return {"format":"AURA.Core1.StructuredPlan/1","entry":entry,"types":self.types,
+        return {**({"dataModel":1} if self.data_model else {}),"format":"AURA.Core1.StructuredPlan/1","entry":entry,"types":self.types,
                 "functions":list(self.products.values()),"specializations":self.instances}
 
 
@@ -171,9 +203,9 @@ class Body:
         self.vars = {}
         self.result = result
         self.annotations = {}
-        demand(program.layout(result)["copy"], "OwnerEscape", result)
+        demand(program.layout(result)["copy"] or getattr(program,"data_model",False), "OwnerEscape", result)
         for param in params:
-            demand(len(param)==3 or program.layout(param[1])["copy"], "OwnerCopy", param[0])
+            demand(len(param)==3 or program.layout(param[1])["copy"] or getattr(program,"data_model",False), "OwnerCopy", param[0])
         for ident,t,*_ in [*params,*locals_]:
             demand(ident not in self.vars, "DuplicateBinding", ident)
             program.layout(t)
@@ -193,6 +225,11 @@ class Body:
         m = dict(self.p.layout(t).get(kind,[]))
         demand(member in m, "UnknownMember", [t,member])
         return m[member]
+
+    def check_borrow(self,arg,borrowed):
+        demand(all(arg!=v and not arg.startswith(v+".") and not v.startswith(arg+".") for v in borrowed),
+               "BorrowConflict", arg)
+        borrowed.add(arg)
 
     def expression(self,raw,expected=None):
         if type(raw) is bool:
@@ -236,9 +273,7 @@ class Body:
             for p,arg in zip(params,args[n:]):
                 if len(p)==3:
                     demand(self.place(arg)==p[1], "BorrowType", arg)
-                    demand(all(arg!=v and not arg.startswith(v+".") and not v.startswith(arg+".") for v in borrowed),
-                           "BorrowConflict", arg)
-                    borrowed.add(arg)
+                    self.check_borrow(arg,borrowed)
                     actual.append(arg)
                 else:
                     actual.append(self.expr(arg,p[1]))
@@ -261,7 +296,7 @@ class Body:
         if op=="record" and args:
             t=self.sub(args[0])
             layout=self.p.layout(t)
-            demand(layout["kind"]=="record" and layout["copy"], "OwnerCopy",t)
+            demand(layout["kind"]=="record" and (layout["copy"] or getattr(self.p,"data_model",False)), "OwnerCopy",t)
             require(len(args)==1+len(layout["fields"]), "record arity")
             return [op,t,*[self.expr(v,ft) for (_,ft),v in zip(layout["fields"],args[1:])]],t
         if op=="field" and len(args)==2:

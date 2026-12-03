@@ -15,31 +15,46 @@ FEATURES = {"closed-sums","generics","data-flow","target-sizes","structured-plac
 R10_RECEIPT = "sha256:8c1b3c794a0858f3e78799693218a9b221fecc6e36634f8afe42802d0ed2c99e"
 
 
-def resolve(model, directory, output=None):
+def resolve(model, directory, source_size, output=None):
+    from data_profile import budget, pinned_source, selected
+    extended=selected(model)
     name(model["project"]["id"])
     qualified(model["project"]["entry"])
-    require({c["id"] for c in model["project"]["requires"]} == FEATURES,
+    require({c["id"] for c in model["project"]["requires"]} == (FEATURES|{"data-model"} if extended else FEATURES),
             "incompatible capability in structured-places project")
     modules = []
     receipts = {}
-    size = len(canonical(model))
+    size = source_size if extended else len(canonical(model))
+    project_limit=budget("AURA_MAX_PROJECT_BYTES") if extended else CORE1_DOCUMENT_BYTES
+    if project_limit is not None and size>project_limit:
+        raise Diagnostic("ProjectBudgetExceeded",size,"frontend",None)
     require(bool(array(model["modules"])), "empty module list")
     for row in model["modules"]:
-        if not isinstance(row,dict) or set(row)!={"source"}:
+        pin=None
+        if extended and isinstance(row,dict) and "example" in row:
+            path,filename,pin=pinned_source(row,ROOT)
+        elif isinstance(row,dict) and set(row)=={"source"}:
+            filename = row["source"]
+            require(isinstance(filename,str) and re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_-]*\.cj1",filename),
+                    "expected a sibling CJ1 module")
+            path = (directory/filename).resolve()
+            require(path.parent==directory.resolve(), "module outside project directory")
+        else:
             modules.append(row)
             continue
-        filename = row["source"]
-        require(isinstance(filename,str) and re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_-]*\.cj1",filename)
-                and filename not in receipts, "expected a unique sibling CJ1 module")
-        path = (directory/filename).resolve()
-        require(path.parent==directory.resolve(), "module outside project directory")
+        require(filename not in receipts,"duplicate source module")
         if output is not None and path==output.resolve():
             raise Diagnostic("OutputConflict",str(output),"publish",None)
         try:
             with path.open("rb") as stream:
-                raw=stream.read(CORE1_DOCUMENT_BYTES-size+1)
+                raw=stream.read(CORE1_DOCUMENT_BYTES+1)
             size+=len(raw)
-            require(size<=CORE1_DOCUMENT_BYTES, "module set exceeds Core1 document budget")
+            require(len(raw)<=CORE1_DOCUMENT_BYTES,"module exceeds Core1 document budget")
+            if project_limit is not None and size>project_limit:
+                raise Diagnostic("ProjectBudgetExceeded" if extended else "InvalidCore1CJ1",
+                                 "module set exceeds project budget","frontend",None)
+            if pin is not None and digest(raw)!=pin:
+                raise Diagnostic("SourcePinMismatch",filename,"frontend",None)
             module=json.loads(raw.decode("utf8"),object_pairs_hook=_unique,parse_float=_non_integer,
                               parse_constant=_non_integer,parse_int=_target_integer)
         except (OSError,ValueError,RecursionError) as exc:
@@ -55,6 +70,8 @@ def analyze(model,image):
 
 
 def build(model, output, work, image, producer, origin):
+    import sys
+    import data_profile
     import structured_backend
     r10=ROOT/"evidence/core1/r10-build-manifest.json"
     if file_hash(r10)!=R10_RECEIPT or json.loads(r10.read_bytes())["nativeProducer"]!=producer["buildID"]:
@@ -83,14 +100,25 @@ def build(model, output, work, image, producer, origin):
                              "flow_wire.py","wire.py","frontend.py","allocation_link.py","publication.py")]
     hosts.extend((ROOT/"tools/core1_profile.py",ROOT/"manifests/core1-profile.json",
                   ROOT/"archive/core0-rc1/w5/elf.py"))
+    profile={"release":"R11/1","previous":"R10/1","acceptedReleaseManifest":R10_RECEIPT}
+    backend="structured-places/1 linux-sysv-amd64"
+    if data_profile.selected(model):
+        r11=ROOT/"evidence/core1/r11-build-manifest.json"
+        if file_hash(r11)!=data_profile.R11_RECEIPT or json.loads(r11.read_bytes())["producer"]["buildID"]!=producer["buildID"]:
+            raise Diagnostic("CompilerIdentity","R11 accepted producer","bootstrap","frontend")
+        hosts.extend(Path(module.__file__).resolve() for module in sys.modules.copy().values()
+                     if getattr(module,"__file__",None) and Path(module.__file__).resolve().parent==HERE)
+        profile={"release":"R12/1","previous":"R11/1","acceptedReleaseManifest":data_profile.R11_RECEIPT,
+                 "specializationBudget":data_profile.specialization_budget(),"projectBytesBudget":data_profile.budget("AURA_MAX_PROJECT_BYTES")}
+        backend="data-model/1 linux-sysv-amd64"
     manifest={"format":"AURA.Core1.ProgramBuild/1","project":project["id"],"entry":project["entry"],
               "languageProfile":"Core1","profileVersion":project["profileVersion"],"abi":project["abi"],
               "requires":project["requires"],"catalogs":project["catalogs"],"sourceHash":file_hash(source),
               "sourceFiles":origin,"catalogHashes":{k:file_hash(ROOT/"catalog"/(k+".json")) for k in project["catalogs"]},
               "hostSources":{p.name:file_hash(p) for p in hosts},"compiler":{k:producer[k] for k in
                   ("compilerVersion","buildID","artifactHash","implementationProfile")},
-              "hostProfile":{"release":"R11/1","previous":"R10/1","acceptedReleaseManifest":R10_RECEIPT},
-              "nativePolicy":"--flow","backend":"structured-places/1 linux-sysv-amd64",
+              "hostProfile":profile,
+              "nativePolicy":"--flow","backend":backend,
               "intermediates":{k:file_hash(v) for k,v in artifacts.items()},"artifactHash":file_hash(program)}
     manifest["buildID"]=digest(b"aura:core1-program:build:1\0"+canonical(manifest))
     return publish(output,program,manifest,artifacts)

@@ -1,0 +1,10 @@
+{
+  "id":"data-model",
+  "version":1,
+  "target":"linux-x64/1",
+  "base":"structured-places/1",
+  "integers":["U8","U16","U32","U64","USize","I8","I16","I32","I64","ISize"],
+  "layout":"little-endian LP64, byte offsets, declared field order, fixed array extents in type identity",
+  "ownership":"Move at acceptance, local initialization by place, exclusive loans, recursive destruction of active contents",
+  "sources":"separate bounded Core1 documents, content-pinned shared CJ1 modules"
+}

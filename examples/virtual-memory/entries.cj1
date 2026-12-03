@@ -1,0 +1,268 @@
+{
+  "id": "entries",
+  "types": [
+    {"id":"PageEntry","fields":[["bits","U64"]],"layout":"C"},
+    {"id":"LeafClaim","fields":[["slot","USize"],["ticket","Grant"]]},
+    {
+      "id": "TableImage",
+      "fields": [["claim","Grant"],["entries","Array<PageEntry,512>"],["level","U64"],["ownedLeaves","Vec<LeafClaim>"]]
+    },
+    {"id":"AddressSpace","fields":[["identity","U64"],["rootPFN","U64"],["tables","Vec<TableImage>"]]},
+    {"id":"VmState","fields":[["frames","BuddyState"],["spaces","Vec<AddressSpace>"],["tableBudget","USize"]]},
+    {"id":"Translation","fields":[["physical","U64"],["rights","U64"],["bytes","U64"]]},
+    {
+      "id": "VmResult",
+      "variants": [
+        ["Ok","Translation"],
+        ["UnknownSpace","Unit"],
+        ["DuplicateSpace","Unit"],
+        ["BadAddress","Unit"],
+        ["Alignment","Unit"],
+        ["Overflow","Unit"],
+        ["BadRights","Unit"],
+        ["Missing","Unit"],
+        ["Conflict","Unit"],
+        ["Denied","Unit"],
+        ["PhysicalExhausted","Unit"],
+        ["TableExhausted","Unit"],
+        ["InvalidSize","Unit"],
+        ["Corrupt","Unit"],
+        ["UnknownCommand","Unit"],
+        ["BadFrame","Unit"]
+      ]
+    },
+    {
+      "id": "TableSlot",
+      "fields": [["table","USize"],["slot","USize"],["level","U64"],["entry","PageEntry"],["inherited","U64"]]
+    },
+    {"id":"WalkResult","variants":[["Located","TableSlot"],["Damaged","Unit"]]},
+    {
+      "id": "VmCounters",
+      "fields": [
+        ["roots","U64"],
+        ["pdpt","U64"],
+        ["directories","U64"],
+        ["leaves","U64"],
+        ["mappings","U64"],
+        ["writable","U64"],
+        ["user","U64"],
+        ["executable","U64"]
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "id": "vmCanonical",
+      "params": [["v","U64"]],
+      "result": "Bool",
+      "locals": [],
+      "body": [["return",["or",["<","v",140737488355328],[">=","v",18446603336221196288]]]]
+    },
+    {
+      "id": "vmSlot",
+      "params": [["v","U64"],["level","U64"]],
+      "result": "USize",
+      "locals": [],
+      "body": [["return",["as","USize",["bit.and",["shr","v",["+",12,["*",["-","level",1],9]]],511]]]]
+    },
+    {
+      "id": "vmPageSize",
+      "params": [["level","U64"]],
+      "result": "U64",
+      "locals": [],
+      "body": [["return",["shl",1,["+",12,["*",["-","level",1],9]]]]]
+    },
+    {
+      "id": "vmLeaf",
+      "params": [["e","PageEntry"],["level","U64"]],
+      "result": "Bool",
+      "locals": [],
+      "body": [["return",["and",["!=",["bit.and","e.bits",1],0],["or",["==","level",1],["!=",["bit.and","e.bits",128],0]]]]]
+    },
+    {
+      "id": "vmPteFlags",
+      "params": [["e","PageEntry"]],
+      "result": "U64",
+      "locals": [["flags","U64"]],
+      "body": [
+        ["if",["not",["!=",["bit.and","e.bits",1],0]],[["return",0]],[]],
+        ["set","flags",["bit.or",1,["bit.and","e.bits",6]]],
+        ["if",["not",["!=",["bit.and","e.bits",9223372036854775808],0]],[["set","flags",["bit.or","flags",8]]],[]],
+        ["return","flags"]
+      ]
+    },
+    {
+      "id": "vmPack",
+      "params": [["pfn","U64"],["flags","U64"],["large","Bool"],["old","PageEntry"]],
+      "result": "PageEntry",
+      "locals": [["bits","U64"]],
+      "body": [
+        ["set","bits",["bit.or",["*","pfn",4096],["bit.or",["bit.and","flags",7],["bit.and","old.bits",96]]]],
+        ["if",["not",["!=",["bit.and","flags",8],0]],[["set","bits",["bit.or","bits",9223372036854775808]]],[]],
+        ["if","large",[["set","bits",["bit.or","bits",128]]],[]],
+        ["if",["!=",["bit.and","flags",16],0],[["set","bits",["bit.or","bits",8]]],[]],
+        ["if",["!=",["bit.and","flags",32],0],[["set","bits",["bit.or","bits",16]]],[]],
+        ["if",["!=",["bit.and","flags",64],0],[["set","bits",["bit.or","bits",256]]],[]],
+        ["return",["record","PageEntry","bits"]]
+      ]
+    },
+    {
+      "id": "vmStatus",
+      "params": [["r","VmResult"]],
+      "result": "U64",
+      "locals": [],
+      "body": [
+        ["if",["is","r","Ok"],[["return",0]],[]],
+        ["if",["is","r","UnknownSpace"],[["return",1]],[]],
+        ["if",["is","r","DuplicateSpace"],[["return",2]],[]],
+        ["if",["is","r","BadAddress"],[["return",3]],[]],
+        ["if",["is","r","Alignment"],[["return",4]],[]],
+        ["if",["is","r","Overflow"],[["return",5]],[]],
+        ["if",["is","r","BadRights"],[["return",6]],[]],
+        ["if",["is","r","Missing"],[["return",7]],[]],
+        ["if",["is","r","Conflict"],[["return",8]],[]],
+        ["if",["is","r","Denied"],[["return",9]],[]],
+        ["if",["is","r","PhysicalExhausted"],[["return",10]],[]],
+        ["if",["is","r","TableExhausted"],[["return",11]],[]],
+        ["if",["is","r","InvalidSize"],[["return",12]],[]],
+        ["if",["is","r","Corrupt"],[["return",13]],[]],
+        ["if",["is","r","UnknownCommand"],[["return",14]],[]],
+        ["return",15]
+      ]
+    },
+    {
+      "id": "vmTableIndex",
+      "params": [["s","AddressSpace","mut"],["pfn","U64"]],
+      "result": "USize",
+      "locals": [["i","USize"]],
+      "body": [
+        [
+          "while",
+          ["<","i",["len","s.tables"]],
+          [
+            ["with.elem","s.tables","i","t",[["if",["==","t.claim.extent.start","pfn"],[["return","i"]],[]]]],
+            ["set","i",["+","i",["as","USize",1]]]
+          ]
+        ],
+        ["return","i"]
+      ]
+    },
+    {
+      "id": "vmSpaceIndex",
+      "params": [["v","VmState","mut"],["id","U64"]],
+      "result": "USize",
+      "locals": [["i","USize"]],
+      "body": [
+        [
+          "while",
+          ["<","i",["len","v.spaces"]],
+          [
+            ["with.elem","v.spaces","i","s",[["if",["==","s.identity","id"],[["return","i"]],[]]]],
+            ["set","i",["+","i",["as","USize",1]]]
+          ]
+        ],
+        ["return","i"]
+      ]
+    },
+    {
+      "id": "vmCountTables",
+      "params": [["v","VmState","mut"]],
+      "result": "USize",
+      "locals": [["i","USize"],["count","USize"]],
+      "body": [
+        [
+          "while",
+          ["<","i",["len","v.spaces"]],
+          [
+            ["with.elem","v.spaces","i","s",[["set","count",["+","count",["len","s.tables"]]]]],
+            ["set","i",["+","i",["as","USize",1]]]
+          ]
+        ],
+        ["return","count"]
+      ]
+    },
+    {
+      "id": "vmWalk",
+      "params": [["s","AddressSpace","mut"],["va","U64"],["stop","U64"]],
+      "result": "WalkResult",
+      "locals": [["level","U64"],["index","USize"],["slot","USize"],["pfn","U64"],["flags","U64"],["e","PageEntry"]],
+      "body": [
+        ["set","level",4],
+        ["set","pfn","s.rootPFN"],
+        ["set","flags",15],
+        [
+          "while",
+          [">=","level",1],
+          [
+            ["set","index",["call","vmTableIndex","s","pfn"]],
+            ["if",["==","index",["len","s.tables"]],[["return",["variant","WalkResult","Damaged"]]],[]],
+            ["set","slot",["call","vmSlot","va","level"]],
+            [
+              "with.elem",
+              "s.tables",
+              "index",
+              "t",
+              [
+                ["if",["!=","t.level","level"],[["return",["variant","WalkResult","Damaged"]]],[]],
+                ["set","e",["get","t.entries","slot"]]
+              ]
+            ],
+            [
+              "if",
+              ["or",["==","level","stop"],["or",["not",["!=",["bit.and","e.bits",1],0]],["call","vmLeaf","e","level"]]],
+              [["return",["variant","WalkResult","Located",["record","TableSlot","index","slot","level","e","flags"]]]],
+              []
+            ],
+            ["set","flags",["bit.and","flags",["call","vmPteFlags","e"]]],
+            ["set","pfn",["/",["bit.and","e.bits",4503599627366400],4096]],
+            ["set","level",["-","level",1]]
+          ]
+        ],
+        ["return",["variant","WalkResult","Damaged"]]
+      ]
+    },
+    {
+      "id": "vmOwnTable",
+      "params": [["claim","Grant"],["level","U64"]],
+      "result": "TableImage",
+      "locals": [["out","TableImage"]],
+      "body": [["set","out.claim","claim"],["set","out.level","level"],["return",["move","out"]]]
+    },
+    {
+      "id": "vmOwnSpace",
+      "params": [["s","AddressSpace"]],
+      "result": "AddressSpace",
+      "locals": [],
+      "body": [["return",["move","s"]]]
+    },
+    {
+      "id": "vmReleaseGrant",
+      "params": [["frames","BuddyState","mut"],["g","Grant"]],
+      "result": "Bool",
+      "locals": [["o","Outcome"]],
+      "body": [
+        ["set","o",["call","release","frames","g.extent.start","g.extent.pages","g.owner","g.id"]],
+        ["return",["is","o","Ok"]]
+      ]
+    },
+    {
+      "id": "vmPrepareBuddy",
+      "params": [["frames","BuddyState","mut"]],
+      "result": "Bool",
+      "locals": [],
+      "body": [
+        [
+          "return",
+          [
+            "call",
+            "space",
+            "frames",
+            ["+",["len","frames.free"],["as","USize",160]],
+            ["+",["len","frames.records"],["as","USize",5]],
+            ["len","frames.reservations"]
+          ]
+        ]
+      ]
+    }
+  ]
+}

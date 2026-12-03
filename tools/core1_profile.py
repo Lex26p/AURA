@@ -138,6 +138,11 @@ def load_profile(model):
 
 
 def read_project(path):
+    model, profile, _ = read_project_with_size(path)
+    return model, profile
+
+
+def read_project_with_size(path):
     try:
         with Path(path).open("rb") as stream:
             raw = stream.read(MAX_DOCUMENT_BYTES + 1)
@@ -147,7 +152,7 @@ def read_project(path):
         envelope = json.loads(text, object_pairs_hook=_unique)
         if (isinstance(envelope, dict) and isinstance(envelope.get("project"), dict)
                 and envelope["project"].get("profile") == "Core0"):
-            return envelope, load_profile(envelope)
+            return envelope, load_profile(envelope), len(raw)
         if len(raw) > CORE1_DOCUMENT_BYTES:
             raise ProfileError("ResourceLimit", "Core1 document exceeds the reader budget", "frontend")
         project = envelope.get("project") if isinstance(envelope,dict) else None
@@ -164,4 +169,4 @@ def read_project(path):
         raise
     except (OSError, ValueError, UnicodeError, RecursionError) as exc:
         raise ProfileError("InvalidCJ1", "cannot read UTF-8 CJ1 project", "frontend") from exc
-    return model, load_profile(model)
+    return model, load_profile(model), len(raw)

@@ -1,0 +1,331 @@
+{
+  "archive": "sha256:e62ee13c20494036e1a44c1466e26ed9f349e4a76e260e33fa51fcefced41915",
+  "archivedRun": {
+    "exit": 0,
+    "inputWords": [
+      0,
+      64,
+      16,
+      4,
+      1,
+      9,
+      0,
+      0,
+      0,
+      0,
+      3,
+      9,
+      0,
+      4096,
+      7,
+      18446744073709551615,
+      4,
+      9,
+      77,
+      5,
+      0,
+      0,
+      2,
+      9,
+      0,
+      0,
+      0,
+      0
+    ],
+    "replies": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        64,
+        0,
+        0,
+        0,
+        16
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        63,
+        0,
+        0,
+        0,
+        15
+      ],
+      [
+        0,
+        4096,
+        7,
+        4096,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        5,
+        59,
+        1,
+        1,
+        0,
+        12
+      ],
+      [
+        0,
+        4173,
+        7,
+        4096,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        5,
+        59,
+        1,
+        1,
+        0,
+        12
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        64,
+        0,
+        0,
+        0,
+        16
+      ]
+    ]
+  },
+  "baseline": "1c8e1fd01dd6f75f5b0015194d651cff201f8248",
+  "buildID": "sha256:d87fb435d864f8b41a4faf1493c9683525839ce2e9164971b362ff465343d92d",
+  "checkedLayout": {
+    "pte": {
+      "align": 8,
+      "copy": true,
+      "fields": [
+        [
+          "bits",
+          "U64"
+        ]
+      ],
+      "kind": "record",
+      "offsets": [
+        0
+      ],
+      "representation": "C",
+      "size": 8,
+      "words": 1
+    },
+    "table": {
+      "align": 8,
+      "copy": true,
+      "element": "PageEntry",
+      "kind": "array",
+      "length": 512,
+      "size": 4096,
+      "words": 512
+    }
+  },
+  "elf": "sha256:e21aa2857f8c9d823500faf4fc557a76ba60020741b82ab5ad98861384a1bb6f",
+  "format": "AURA.Core1.DataModelQualification/1",
+  "hostProfile": {
+    "acceptedReleaseManifest": "sha256:a915e31da0a96e46f070d63e38b0a9e11a1289a36e026f848c6c80ac897f35a1",
+    "previous": "R11/1",
+    "projectBytesBudget": null,
+    "release": "R12/1",
+    "specializationBudget": null
+  },
+  "linkValidation": {
+    "applicationBytes": 105099,
+    "entry": 4194304,
+    "relocations": 305,
+    "runtimeBindings": {},
+    "segments": [
+      {
+        "address": 4194304,
+        "fileSize": 105728,
+        "flags": 5,
+        "memorySize": 105728,
+        "offset": 4096,
+        "type": 1
+      },
+      {
+        "address": 0,
+        "fileSize": 0,
+        "flags": 4,
+        "memorySize": 0,
+        "offset": 288,
+        "type": 1
+      },
+      {
+        "address": 4300800,
+        "fileSize": 0,
+        "flags": 6,
+        "memorySize": 16,
+        "offset": 4096,
+        "type": 1
+      },
+      {
+        "address": 0,
+        "fileSize": 0,
+        "flags": 6,
+        "memorySize": 0,
+        "offset": 0,
+        "type": 1685382481
+      }
+    ],
+    "undefinedSymbols": []
+  },
+  "nativeFunctions": 65,
+  "ownerTransfer": {
+    "archivedRun": {
+      "exit": 0,
+      "words": [
+        1,
+        4,
+        13,
+        17,
+        17,
+        0
+      ]
+    },
+    "buildID": "sha256:03c352792e4d38f47f6b6115dcae1b27bfbd09effc9b24bc72f086934fe74528",
+    "checkedLayout": {
+      "pte": {
+        "align": 8,
+        "copy": true,
+        "fields": [
+          [
+            "bits",
+            "U64"
+          ]
+        ],
+        "kind": "record",
+        "offsets": [
+          0
+        ],
+        "representation": "C",
+        "size": 8,
+        "words": 1
+      },
+      "table": {
+        "align": 8,
+        "copy": true,
+        "element": "PageEntry",
+        "kind": "array",
+        "length": 512,
+        "size": 4096,
+        "words": 512
+      }
+    },
+    "elf": "sha256:d9622815b939ca92a937028026fea6d2942648fd044e081b68889285949e1370",
+    "hostProfile": {
+      "acceptedReleaseManifest": "sha256:a915e31da0a96e46f070d63e38b0a9e11a1289a36e026f848c6c80ac897f35a1",
+      "previous": "R11/1",
+      "projectBytesBudget": null,
+      "release": "R12/1",
+      "specializationBudget": null
+    },
+    "linkValidation": {
+      "applicationBytes": 60753,
+      "entry": 4194304,
+      "relocations": 193,
+      "runtimeBindings": {},
+      "segments": [
+        {
+          "address": 4194304,
+          "fileSize": 61392,
+          "flags": 5,
+          "memorySize": 61392,
+          "offset": 4096,
+          "type": 1
+        },
+        {
+          "address": 0,
+          "fileSize": 0,
+          "flags": 4,
+          "memorySize": 0,
+          "offset": 288,
+          "type": 1
+        },
+        {
+          "address": 4255744,
+          "fileSize": 0,
+          "flags": 6,
+          "memorySize": 16,
+          "offset": 4096,
+          "type": 1
+        },
+        {
+          "address": 0,
+          "fileSize": 0,
+          "flags": 6,
+          "memorySize": 0,
+          "offset": 0,
+          "type": 1685382481
+        }
+      ],
+      "undefinedSymbols": []
+    },
+    "nativeFunctions": 48,
+    "producer": {
+      "artifactHash": "sha256:5763da4ce94acffc78e5a2280cd081d9b2c2355f4dc8d2fc40ad74003a448613",
+      "buildID": "sha256:c775e1b672ef8b7823e7124d556a29c7853006aa512582f7e2f6d669af47b072",
+      "compilerVersion": "R9/1",
+      "implementationProfile": "Core0 RC1 + Core1/1"
+    },
+    "programManifest": "sha256:f462afd67bf8ee63c0fc0c0aac8622c7f577956e2639064c055408b7cfbeaa72",
+    "sourceFiles": {
+      "entries.cj1": "sha256:267a0c9d4ad1c8f22b95b280f5a15de96add5c7355d53779cbde19b8a5204287",
+      "examples/physical-memory/allocator.cj1": "sha256:917f93829c58e8f14de4e80ba30302054e5c5b4e3f2b225353b123e46189b1ad",
+      "owner-transfer.cj1": "sha256:f7cee454bdc604abb943b9725562e4543b3847e63bfdfd94b463092d5f2ce2c9",
+      "project": "sha256:bc5caaed6d8f231ae8cad0a55e82d138506e8a996ed9c89da6af25204c73165b"
+    }
+  },
+  "platform": "Linux x86-64 System V AMD64",
+  "producer": {
+    "artifactHash": "sha256:5763da4ce94acffc78e5a2280cd081d9b2c2355f4dc8d2fc40ad74003a448613",
+    "buildID": "sha256:c775e1b672ef8b7823e7124d556a29c7853006aa512582f7e2f6d669af47b072",
+    "compilerVersion": "R9/1",
+    "implementationProfile": "Core0 RC1 + Core1/1"
+  },
+  "programManifest": "sha256:b571e22e1d04b54bb43932c02879f7c454d1d0e11e565ca77e6008b63d6e540a",
+  "sourceFiles": {
+    "entries.cj1": "sha256:267a0c9d4ad1c8f22b95b280f5a15de96add5c7355d53779cbde19b8a5204287",
+    "examples/physical-memory/allocator.cj1": "sha256:917f93829c58e8f14de4e80ba30302054e5c5b4e3f2b225353b123e46189b1ad",
+    "invariants.cj1": "sha256:74c927956a91cbeaa667928f5a21a4fa0a106aca6377b7afa60f45234267d0d3",
+    "main.cj1": "sha256:5699088f2e45913e3d30f3378c927d05b0c36fedf772255d4638728abacddbae",
+    "page-tables.cj1": "sha256:64661c3483ec872bbb6b697f05909979d533f23cee1f3905ec17325e4e872b52",
+    "project": "sha256:3e0271348a159e89141a2a6e49e2be70aaf8f9b0987720a86d6823cab765bd37"
+  },
+  "status": "Accepted"
+}

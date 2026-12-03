@@ -1,0 +1,109 @@
+{
+  "buildID": "sha256:03c352792e4d38f47f6b6115dcae1b27bfbd09effc9b24bc72f086934fe74528",
+  "elf": "sha256:d9622815b939ca92a937028026fea6d2942648fd044e081b68889285949e1370",
+  "forcedRefusal": {
+    "elf": "sha256:fa3e9bfdea8c3dbce6319d7e9cdab3123b979f89c9b953e13ef2f035df4b49fc",
+    "events": [
+      [
+        "A",
+        1
+      ],
+      [
+        "F",
+        0
+      ],
+      [
+        "D",
+        1
+      ]
+    ],
+    "probeObject": "sha256:5deb0327822f39c9b2b76bbae0d5710455bb04e640c7f28c6de5753684cc17d0",
+    "words": [
+      0,
+      4,
+      1
+    ]
+  },
+  "manifest": "sha256:f462afd67bf8ee63c0fc0c0aac8622c7f577956e2639064c055408b7cfbeaa72",
+  "native": [
+    1,
+    4,
+    13,
+    17,
+    17,
+    0
+  ],
+  "objects": {
+    "structured-runtime.o": "sha256:828541e94c4e5d9dcb2a93c312a31f1d86efd242fed53ceddfab98c4276e8d19",
+    "structured.o": "sha256:e7930c3abda000287192d970d7a8025ed0fead56302675c04b6f6191224decfd"
+  },
+  "observation": {
+    "elf": "sha256:710ca1c585fbe034af7d5cea2ecfba1600a33d74dbda65f225108bedf1cf201b",
+    "events": [
+      [
+        "A",
+        1
+      ],
+      [
+        "A",
+        2
+      ],
+      [
+        "A",
+        3
+      ],
+      [
+        "A",
+        4
+      ],
+      [
+        "G",
+        4
+      ],
+      [
+        "D",
+        1
+      ],
+      [
+        "D",
+        2
+      ],
+      [
+        "D",
+        4
+      ],
+      [
+        "D",
+        3
+      ]
+    ],
+    "probeObject": "sha256:9bce633a097d0c88934285e58b608b7edf126c584f4b16957eb92817e172618e",
+    "words": [
+      1,
+      4,
+      13,
+      17,
+      17,
+      0
+    ]
+  },
+  "observer": "sha256:525949d0da2f34b5b09e881572e23727b081275a3e4b590357b26eb49213a494",
+  "rejections": {
+    "active-slice": "BorrowConflict",
+    "array-length-mutation": "ExpectedVector",
+    "assignment-invalidates-target": "BorrowConflict",
+    "copy-element": "OwnerCopy",
+    "copy-owner": "OwnerCopy",
+    "index-consumes-owner": "BorrowConflict",
+    "loop-loses-owner": "LoopOwnership",
+    "missing-case": "NonExhaustiveMatch",
+    "move-in-one-branch": "UseAfterMove",
+    "partial-record": "UseAfterMove",
+    "read-after-move": "UseAfterMove",
+    "remove-index-consumes-owner": "BorrowConflict",
+    "scoped-borrow": "BorrowConflict"
+  },
+  "source": "sha256:f7cee454bdc604abb943b9725562e4543b3847e63bfdfd94b463092d5f2ce2c9",
+  "status": "Accepted",
+  "types": "sha256:267a0c9d4ad1c8f22b95b280f5a15de96add5c7355d53779cbde19b8a5204287"
+}

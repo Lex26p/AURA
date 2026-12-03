@@ -1,0 +1,97 @@
+{
+  "compatibility": {
+    "inspected": [
+      "archive/core0-rc1/native/stage2/examples/modules.cj1",
+      "examples/lookup.cj1",
+      "examples/generics.cj1",
+      "examples/slices.cj1",
+      "examples/allocation/buffer.cj1",
+      "examples/concurrency/resume.cj1",
+      "examples/concurrency/fifo.cj1",
+      "examples/system/integrated.cj1",
+      "examples/flow/search.cj1",
+      "examples/ownership/container.cj1",
+      "examples/hardening/wideSizes.cj1",
+      "examples/hardening/ownership.cj1"
+    ],
+    "installedR9Packages": {
+      "inventory-v2.aulib": "sha256:4e8d712f0d5908c39a4f4fe1509a3d9c698ef75c0a205ef4d9d4bd978f1addd1",
+      "traits.aulib": "sha256:0c5486a14ec6d46982cf7c01be2c382634429a1eb6b6cb57a7b56beafb97d203"
+    },
+    "r11": {
+      "actualELF": "sha256:4fd7655c9e4c314030c32937fe3f7baa92c79f423cd422a57bebf037dca0347e",
+      "expectedELF": "sha256:4fd7655c9e4c314030c32937fe3f7baa92c79f423cd422a57bebf037dca0347e",
+      "replies": [
+        [
+          0,
+          0,
+          0,
+          0,
+          4,
+          4,
+          0,
+          0,
+          0,
+          4,
+          16384,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          4,
+          2,
+          2,
+          0,
+          1,
+          2,
+          8192,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          4,
+          4,
+          0,
+          0,
+          0,
+          4,
+          16384,
+          0
+        ]
+      ]
+    }
+  },
+  "loading": {
+    "aggregateAccepted": 2480000,
+    "configuredLimit": 1048576,
+    "localDocumentBytes": [
+      620000,
+      620000,
+      620000,
+      620000
+    ],
+    "projectBytesIncludingDependencies": 2522193,
+    "rejections": [
+      "SourcePinMismatch",
+      "InvalidCore1CJ1",
+      "UnknownCapability",
+      "ProjectBudgetExceeded"
+    ],
+    "resolvedModules": [
+      "buddy",
+      "entries",
+      "pageTables",
+      "verifyTables",
+      "virtualMemory"
+    ],
+    "schema": "sha256:37d10dca35c0715b62493d0c3d5319dc865d44c79db48bf9b6407d6749055232",
+    "singleExtraSourceByteRefused": true
+  },
+  "status": "Accepted"
+}

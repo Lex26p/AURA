@@ -311,6 +311,9 @@ class Function:
             for member, addr in reversed(parts):
                 self.drop_at(member, addr)
 
+    def drop_parameters(self):
+        """The original structured ABI accepts owners only by lexical borrow."""
+
     def assembly(self):
         self.emit(f"movq %rdi,{self.result}(%rbp)")
         for i, (name, *_rest) in enumerate(self.fn["params"]):
@@ -321,6 +324,7 @@ class Function:
         self.emit(f"jmp {self.trap}", self.end + ":")
         for name, typ in reversed(self.fn["locals"]):
             self.drop_at(typ, self.places[name][1])
+        self.drop_parameters()
         self.emit("leave", "ret", self.trap + ":", "movl $70,%edi", "call aura_r11_stop", "ud2")
         name = asm_name(self.fn["id"])
         frame = rounded(self.high, 16)
@@ -334,8 +338,12 @@ def encode(plan):
                "_start:", "andq $-16,%rsp", "subq $16,%rsp", "movq %rsp,%rdi", "xorl %esi,%esi",
                "call " + entry, "movl (%rsp),%edi", "call aura_r11_stop", "ud2", ".size _start,.-_start"]
     lines = list(startup)
+    emitter = Function
+    if plan.get("dataModel"):
+        from data_ownership_backend import DataOwnedFunction
+        emitter = DataOwnedFunction
     for fn in plan["functions"]:
-        lines.extend(Function(plan, fn).assembly())
+        lines.extend(emitter(plan, fn).assembly())
     lines.append(".section .note.GNU-stack,\"\",@progbits")
     return ("\n".join(lines) + "\n").encode("ascii")
 

@@ -1,0 +1,173 @@
+{
+  "id": "virtualMemory",
+  "types": [{"id":"VmCommand","fields":[["op","U64"],["space","U64"],["va","U64"],["arg","U64"],["flags","U64"],["aux","U64"]]}],
+  "functions": [
+    {
+      "id": "vmDispatch",
+      "params": [["v","VmState","mut"],["c","VmCommand"]],
+      "result": "VmResult",
+      "locals": [["slot","USize"],["available","USize"],["result","VmResult"]],
+      "body": [
+        ["if",["==","c.op",1],[["return",["call","vmCreate","v","c.space"]]],[]],
+        ["if",["==","c.op",8],[["return",["call","vmValidate","v"]]],[]],
+        ["if",["==","c.op",9],[["return",["variant","VmResult","Ok",["record","Translation",0,0,0]]]],[]],
+        ["if",["or",["<","c.op",1],[">","c.op",11]],[["return",["variant","VmResult","UnknownCommand"]]],[]],
+        ["set","slot",["call","vmSpaceIndex","v","c.space"]],
+        ["if",["==","slot",["len","v.spaces"]],[["return",["variant","VmResult","UnknownSpace"]]],[]],
+        ["set","available",["-","v.tableBudget",["call","vmCountTables","v"]]],
+        [
+          "with.elem",
+          "v.spaces",
+          "slot",
+          "s",
+          [
+            [
+              "if",
+              ["==","c.op",2],
+              [["set","result",["call","vmDestroy","v.frames","s"]]],
+              [
+                [
+                  "if",
+                  ["or",["==","c.op",3],["==","c.op",10]],
+                  [
+                    [
+                      "return",
+                      ["call","vmMap","v.frames","s","c.va","c.arg","c.flags","c.aux",["==","c.op",10],"available"]
+                    ]
+                  ],
+                  []
+                ],
+                ["if",["==","c.op",4],[["return",["call","vmTranslate","s","c.va","c.arg"]]],[]],
+                ["if",["==","c.op",5],[["return",["call","vmProtect","s","c.va","c.flags"]]],[]],
+                ["if",["==","c.op",6],[["return",["call","vmUnmap","v.frames","s","c.va"]]],[]],
+                ["if",["==","c.op",7],[["return",["call","vmBranch","s","c.va","c.arg","c.flags"]]],[]],
+                ["if",["==","c.op",11],[["return",["call","vmInspect","s","c.va","c.arg"]]],[]],
+                ["return",["variant","VmResult","UnknownCommand"]]
+              ]
+            ]
+          ]
+        ],
+        ["if",["is","result","Ok"],[["remove","v.spaces","slot"]],[]],
+        ["return","result"]
+      ]
+    },
+    {
+      "id": "vmReport",
+      "params": [["v","VmState","mut"],["result","VmResult"]],
+      "result": "Unit",
+      "locals": [["c","VmCounters"],["value","Translation"],["i","USize"],["physical","Stats"],["tables","U64"]],
+      "body": [
+        ["if",["is","result","Ok"],[["set","value",["payload","result","Ok"]]],[]],
+        [
+          "while",
+          ["<","i",["len","v.spaces"]],
+          [
+            ["with.elem","v.spaces","i","s",[["do",["call","vmCountSpace","s","c"]]]],
+            ["set","i",["+","i",["as","USize",1]]]
+          ]
+        ],
+        ["set","physical",["call","statistics","v.frames",["as","USize",0]]],
+        ["set","tables",["+",["+","c.roots","c.pdpt"],["+","c.directories","c.leaves"]]],
+        ["write",["call","vmStatus","result"]],
+        ["write","value.physical"],
+        ["write","value.rights"],
+        ["write","value.bytes"],
+        ["write",["as","U64",["len","v.spaces"]]],
+        ["write","c.roots"],
+        ["write","c.pdpt"],
+        ["write","c.directories"],
+        ["write","c.leaves"],
+        ["write","c.mappings"],
+        ["write",["as","U64","physical.busy"]],
+        ["write",["as","U64","physical.free"]],
+        ["write","c.writable"],
+        ["write","c.user"],
+        ["write","c.executable"],
+        ["write",["-",["as","U64","v.tableBudget"],"tables"]],
+        ["return"]
+      ]
+    },
+    {
+      "id": "vmBadInput",
+      "params": [["code","U64"]],
+      "result": "Unit",
+      "locals": [["i","U64"]],
+      "body": [["write","code"],["while",["<","i",15],[["write",0],["set","i",["+","i",1]]]],["return"]]
+    },
+    {
+      "id": "virtualMain",
+      "params": [],
+      "result": "U64",
+      "locals": [
+        ["v","VmState"],
+        ["base","U64"],
+        ["pages","USize"],
+        ["limit","USize"],
+        ["count","USize"],
+        ["commands","Vec<VmCommand>"],
+        ["i","USize"],
+        ["c","VmCommand"],
+        ["o","Outcome"],
+        ["result","VmResult"]
+      ],
+      "body": [
+        ["set","base",["read"]],
+        ["set","pages",["as","USize",["read"]]],
+        ["set","limit",["as","USize",["read"]]],
+        ["set","count",["as","USize",["read"]]],
+        ["if",["==","pages",["as","USize",0]],[["do",["call","vmBadInput",12]],["return",0]],[]],
+        [
+          "if",
+          ["or",[">=","base",1099511627776],[">",["as","U64","pages"],["-",1099511627776,"base"]]],
+          [["do",["call","vmBadInput",5]],["return",0]],
+          []
+        ],
+        ["if",["not",["reserve","commands","count"]],[["do",["call","vmBadInput",15]],["return",0]],[]],
+        [
+          "while",
+          ["<","i","count"],
+          [
+            ["set","c",["record","VmCommand",["read"],["read"],["read"],["read"],["read"],["read"]]],
+            ["push","commands","c"],
+            ["set","i",["+","i",["as","USize",1]]]
+          ]
+        ],
+        ["if",["not",["eof"]],[["do",["call","vmBadInput",15]],["return",0]],[]],
+        ["set","o",["call","create","v.frames","base","pages",["as","USize",4096],["as","USize",18446744073709551615]]],
+        ["if",["not",["is","o","Ok"]],[["do",["call","vmBadInput",10]],["return",0]],[]],
+        ["set","o",["call","addFree","v.frames","base","pages"]],
+        ["if",["not",["is","o","Ok"]],[["do",["call","vmBadInput",10]],["return",0]],[]],
+        ["set","v.tableBudget","limit"],
+        ["set","result",["variant","VmResult","Ok",["record","Translation",0,0,0]]],
+        ["do",["call","vmReport","v","result"]],
+        ["set","i",["as","USize",0]],
+        [
+          "while",
+          ["<","i","count"],
+          [
+            ["set","c",["get","commands","i"]],
+            ["set","result",["call","vmDispatch","v","c"]],
+            ["do",["call","vmReport","v","result"]],
+            ["set","i",["+","i",["as","USize",1]]]
+          ]
+        ],
+        [
+          "while",
+          [">",["len","v.spaces"],["as","USize",0]],
+          [
+            [
+              "with.elem",
+              "v.spaces",
+              ["as","USize",0],
+              "remaining",
+              [["set","result",["call","vmDestroy","v.frames","remaining"]]]
+            ],
+            ["if",["not",["is","result","Ok"]],[["return",70]],[]],
+            ["remove","v.spaces",["as","USize",0]]
+          ]
+        ],
+        ["return",0]
+      ]
+    }
+  ]
+}
