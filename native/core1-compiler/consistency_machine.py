@@ -1,4 +1,5 @@
 """Read actual GNU as, object and loader boundaries for the structured x86-64 path."""
+from hashlib import sha256
 import os
 from pathlib import Path
 import re
@@ -25,10 +26,19 @@ def read_machine(work):
     source = work / "structured.s"
     app = work / "structured.o"
     raw = app.read_bytes()
+    source_lines = source.read_text("ascii").splitlines()
+    # GAS may truncate the displayed source to 199 bytes even with a larger
+    # --listing-rhs-width. Bind the complete line and its occurrence before
+    # assembly with a fixed-width comment. The tagged assembly must reproduce
+    # the complete original ELF object, including symbols and relocations.
+    tags = ["/*"+sha256(f"{number}\0{text}".encode("ascii")).hexdigest()+"*/"
+            for number,text in enumerate(source_lines,1)]
     with tempfile.TemporaryDirectory(prefix="aura-r16-as-") as temp:
         listing, rebuilt = (Path(temp)/name for name in ("listing","unit.o"))
-        tool(["as","--64","--listing-lhs-width=4","--listing-rhs-width=65536",
-              "-aln="+str(listing),source,"-o",rebuilt])
+        tagged = Path(temp)/source.name
+        tagged.write_bytes("".join(f"{tag} {text}\n" for tag,text in zip(tags,source_lines,strict=True)).encode("ascii"))
+        tool(["as","--64","--listing-lhs-width=4","--listing-rhs-width=80",
+              "-aln="+str(listing),tagged,"-o",rebuilt])
         require(rebuilt.read_bytes()==raw,"StageObjectMismatch",app.name,"reassembled bytes")
         lines = listing.read_text("ascii").splitlines()
     obj = elf.File(raw,1)
@@ -43,16 +53,19 @@ def read_machine(work):
             off = int(parts[0].strip()[:-1],16)
             instructions[section,off] = (bytes.fromhex(parts[1]),parts[2].strip())
 
-    source_lines = source.read_text("ascii").splitlines()
     section = None
     counters, labels, by_line = {}, {}, {}
+    last_line = 0
     for line in lines:
-        prefix, tab, text = line.partition("\t")
+        prefix, tab, display = line.partition("\t")
         fields = prefix.split()
         if not tab or not fields or not fields[0].isdigit():
             continue
         line_no = int(fields[0])
-        require(source_lines[line_no-1]==text,"StageObjectMismatch",line_no,"listing source")
+        require(line_no==last_line+1 and line_no<=len(tags),"StageObjectMismatch",line_no,"listing occurrence")
+        require(display.split(" ",1)[0]==tags[line_no-1],"StageObjectMismatch",line_no,"listing source identity")
+        last_line=line_no
+        text=source_lines[line_no-1]
         if text==".text":
             section = ".text"
         elif text.startswith(".section "):
@@ -69,6 +82,7 @@ def read_machine(work):
         require(off==counters.get(section,0),"StageObjectMismatch",line_no,"discontinuous application code")
         by_line[line_no]=(section,off,code,decoded[1],text)
         counters[section]=off+len(code)
+    require(last_line==len(source_lines),"StageObjectMismatch",app.name,"unmapped source lines")
     require(len(by_line)==len(instructions),"StageObjectMismatch",app.name,"unmapped instructions")
     return obj, labels, by_line
 
