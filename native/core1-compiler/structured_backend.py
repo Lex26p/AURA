@@ -347,9 +347,15 @@ def encode(plan):
     if plan.get("machineModel"):
         from machine_startup import entry as machine_entry
         startup=machine_entry(plan,startup)
+    if plan.get("executionModel"):
+        from execution_link import main_entry
+        startup = main_entry(entry,exit_status)
     lines = list(startup)
     emitter = Function
-    if plan.get("machineModel"):
+    if plan.get("executionModel"):
+        from execution_profile import ExecutionFunction
+        emitter = ExecutionFunction
+    elif plan.get("machineModel"):
         from machine_profile import MachineFunction
         emitter = MachineFunction
     elif plan.get("regionModel"):
@@ -376,10 +382,17 @@ def verify_calls(plan, obj):
         import machine_abi_backend, machine_ops, machine_startup
         platform.update(machine_abi_backend.symbols(plan),machine_ops.symbols(plan),machine_startup.symbols(plan["startup"]))
         platform.update(("aura_machine_file_io","aura_machine_protect","aura_machine_access"))
+    static_cells = set()
+    if plan.get("executionModel"):
+        from execution_profile import symbols as execution_symbols
+        from execution_ownership_backend import endpoint, payload
+        platform.update(execution_symbols(plan))
+        static_cells.update(endpoint(k) for k in (*plan["executionChannels"], *plan["executionMutexes"]))
+        static_cells.update(payload(k) for k in plan["executionMutexes"])
     external = {s.name for s in obj.by_name.values() if s.section == "UND"}
     if not external <= platform:
         raise ValueError(f"unadmitted platform calls: {external - platform}")
-    expected_symbols = set(symbols) | {"_start"}
+    expected_symbols = set(symbols) | {"main" if plan.get("executionModel") else "_start"}
     if plan.get("machineModel") and plan["startup"]:
         expected_symbols.add(plan["startup"]["symbol"])
     functions = {s.name for s in obj.by_name.values() if s.kind == 2 and s.section != "UND"}
@@ -402,6 +415,10 @@ def verify_calls(plan, obj):
             offset = site["offset"]
             if site["section"] != sym.section or not sym.address <= offset < sym.address + sym.size:
                 continue
+            if site["symbol"] in static_cells and site["kind"] == "R_X86_64_PC32":
+                instruction = obj.data(sym.section)[max(0, offset-3):offset]
+                if instruction in (b"\x48\x8d\x3d", b"\x48\x8d\x05"):
+                    continue
             if not offset or obj.data(sym.section)[offset-1] != 0xe8:
                 raise ValueError(f"invalid call site in {name}")
             callee = site["symbol"]
@@ -435,6 +452,9 @@ def compile_native(plan, work, provider_path=None):
         if plan.get("machineModel"):
             sources.append(provider)
             provider = RUNTIME / "machine_regions.c"
+        if plan.get("executionModel"):
+            sources.append(provider)
+            provider = RUNTIME / "execution_regions.c"
         region_object = work / "regions.o"
         command([tools["cc"],*CC_FLAGS,provider,"-o",region_object],work)
         objects.append(region_object)
@@ -458,15 +478,21 @@ def compile_native(plan, work, provider_path=None):
                 else:
                     sources.append(path)
             machine_receipt.update(details)
-    command([tools["ld"],*LD_FLAGS,"-T",script,*objects,"-o",program],work)
     entry = asm_name(plan["entry"])
     obj = elf.File(app.read_bytes(),1)
     calls = verify_calls(plan,obj)
-    validation = inspect_image(program,tools["nm"],{app.name:obj},{},entry)
+    flags = LD_FLAGS
+    if plan.get("executionModel"):
+        from execution_link import link
+        sources.remove(script)
+        validation,flags = link(plan,work,tools,program,app,obj,objects,sources,generated,machine_receipt)
+    else:
+        command([tools["ld"],*LD_FLAGS,"-T",script,*objects,"-o",program],work)
+        validation = inspect_image(program,tools["nm"],{app.name:obj},{},entry)
     receipt = {**machine_receipt,"format":"AURA.Core1.StructuredLink/1","entry":entry,"validation":validation,
                "functions":calls,
                "artifactHash":file_hash(program),"sources":{p.name:file_hash(p) for p in sources},
-               "objectHashes":{p.name:file_hash(p) for p in objects},"ccFlags":CC_FLAGS,"ldFlags":LD_FLAGS,
+               "objectHashes":{p.name:file_hash(p) for p in objects},"ccFlags":CC_FLAGS,"ldFlags":flags,
                "tools":{name:{"hash":file_hash(path),"version":command([path,"--version"],work).splitlines()[0]}
                         for name,path in tools.items()}}
     return program, receipt, {p.name:p for p in [*generated,*objects]}

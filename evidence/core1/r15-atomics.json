@@ -1,0 +1,128 @@
+{
+  "buildID": "sha256:4381f00eacfa43359ad7ea387ec3ce84487db13815700e8d34c217266cb49945",
+  "elf": "sha256:539d6a636dc6e02f7eb9e77a85f597f00a5f1f431bc77ed40e7ac1e246aad7c0",
+  "matrix": {
+    "buildID": "sha256:f744ba2920b118a9bba486b3d9d6804c5c037255d09e65f59c7a9edf8989b3f3",
+    "checkedWords": 130,
+    "code": {
+      "Bool": {
+        "bits": 8,
+        "hardwareFence": false,
+        "lockedCmpxchg": 5,
+        "lockedXadd": 0,
+        "naturallyAligned": true
+      },
+      "I16": {
+        "bits": 16,
+        "hardwareFence": false,
+        "lockedCmpxchg": 5,
+        "lockedXadd": 2,
+        "naturallyAligned": true
+      },
+      "I32": {
+        "bits": 32,
+        "hardwareFence": false,
+        "lockedCmpxchg": 5,
+        "lockedXadd": 2,
+        "naturallyAligned": true
+      },
+      "I64": {
+        "bits": 64,
+        "hardwareFence": false,
+        "lockedCmpxchg": 5,
+        "lockedXadd": 2,
+        "naturallyAligned": true
+      },
+      "I8": {
+        "bits": 8,
+        "hardwareFence": false,
+        "lockedCmpxchg": 5,
+        "lockedXadd": 2,
+        "naturallyAligned": true
+      },
+      "ISize": {
+        "bits": 64,
+        "hardwareFence": false,
+        "lockedCmpxchg": 5,
+        "lockedXadd": 2,
+        "naturallyAligned": true
+      },
+      "U16": {
+        "bits": 16,
+        "hardwareFence": false,
+        "lockedCmpxchg": 5,
+        "lockedXadd": 2,
+        "naturallyAligned": true
+      },
+      "U32": {
+        "bits": 32,
+        "hardwareFence": false,
+        "lockedCmpxchg": 5,
+        "lockedXadd": 2,
+        "naturallyAligned": true
+      },
+      "U64": {
+        "bits": 64,
+        "hardwareFence": false,
+        "lockedCmpxchg": 5,
+        "lockedXadd": 2,
+        "naturallyAligned": true
+      },
+      "U8": {
+        "bits": 8,
+        "hardwareFence": false,
+        "lockedCmpxchg": 5,
+        "lockedXadd": 2,
+        "naturallyAligned": true
+      },
+      "USize": {
+        "bits": 64,
+        "hardwareFence": false,
+        "lockedCmpxchg": 5,
+        "lockedXadd": 2,
+        "naturallyAligned": true
+      }
+    },
+    "elf": "sha256:b1731487d2347ab08d21e1664ba49df32715817356dce254db10e10339d6a762",
+    "source": "sha256:3c2c99bdd2738c3cc9691d75a9bd7fe4cac1a8c16e6e03f3412239f9fbb8e2b7"
+  },
+  "project": "sha256:43faaf052a1ade43da579e4d02fae9faef80adedaf8da5c1619439ad4b8eef65",
+  "publicationRuns": [
+    [
+      0,
+      4096,
+      4294967336
+    ],
+    [
+      0,
+      4096,
+      4294967336
+    ],
+    [
+      0,
+      4096,
+      4294967336
+    ],
+    [
+      0,
+      4096,
+      4294967336
+    ]
+  ],
+  "rejections": {
+    "bool-add": "AtomicOperation",
+    "failure-release": "AtomicFailureOrder",
+    "failure-stronger": "AtomicFailureOrder",
+    "initializer-range": "AtomicInitializer",
+    "load-release": "AtomicOrder",
+    "misaligned": "AtomicAlignment",
+    "ordinary-read": "UnknownLocal",
+    "store-acquire": "AtomicOrder",
+    "unavailable-width": "AtomicWidth",
+    "uninitialized": "AtomicUninitialized",
+    "unknown-order": "AtomicOrder",
+    "wrong-operand": "StructuredTypeMismatch"
+  },
+  "status": "Accepted",
+  "test": "sha256:63bcc44da0ca1b851fa6db738ead7e1d7638bc599a1e57159d34aa90ee337416"
+}

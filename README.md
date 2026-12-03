@@ -1,5 +1,16 @@
 # AURA Core1
 
+## R15. Конкурентное исполнение
+
+Process & Task Scheduler на AURA распределяет системные задачи между потоками Linux. Число workers и входные данные задаются после сборки. Профиль `execution-model/1` вводит атомарные места, порядки памяти, типизированную передачу владельцев и защищённые области доступа.
+
+```sh
+sh aura build examples/process-scheduler/project.cj1 --output build/core1/r15/scheduler
+python3 tests/core1/r15_scheduler.py
+```
+
+[Модель R15](spec/Core1-R15.md) · [Отчёт о приёмке и команды воспроизведения](evidence/core1/R15_ACCEPTANCE.md) · [Архив ELF](evidence/core1/r15-products.zip)
+
 ## R14. Системное программирование
 
 ELF64 Loader на AURA проверяет ELF, разрешает символы, рассчитывает релокации и размещает образ с проверенными правами страниц. Профиль `system-machine/1` также предоставляет границу вызовов SysV AMD64, типизированные указатели на функции и локальные машинные операции.

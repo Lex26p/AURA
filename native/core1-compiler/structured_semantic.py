@@ -37,6 +37,7 @@ class Analysis:
         self.data_model = {"id":"data-model","version":1} in model["project"]["requires"]
         self.region_model = {"id":"memory-regions","version":1} in model["project"]["requires"]
         self.machine_model = {"id":"system-machine","version":1} in model["project"]["requires"]
+        self.execution_model = {"id":"execution-model","version":1} in model["project"]["requires"]
         self.types = {t: {"kind":"scalar", "words":1, "copy":True} for t in SCALARS}
         if self.data_model:
             from data_layout import scalars
@@ -51,6 +52,9 @@ class Analysis:
         if self.machine_model:
             from machine_profile import types as machine_types
             self.types.update(machine_types())
+        if self.execution_model:
+            from execution_profile import types as execution_types
+            self.types.update(execution_types())
         self.scalar_names = set(self.types)
         self.decls = {}
         if self.data_model:
@@ -65,6 +69,8 @@ class Analysis:
         modules = set()
         for module in array(model["modules"]):
             extra = [k for k in ("foreign","startup") if self.machine_model and k in module]
+            if self.execution_model:
+                extra.extend(k for k in ("atomics","channels","mutexes") if k in module)
             fields(module, "id", "types", "functions", *extra)
             mid = name(module["id"])
             demand(mid not in modules, "DuplicateDefinition", mid)
@@ -99,6 +105,9 @@ class Analysis:
         if self.machine_model:
             from machine_profile import configure
             configure(self,model)
+        if self.execution_model:
+            from execution_profile import configure as configure_execution
+            configure_execution(self,model)
         for t in self.decls:
             self.layout(t)
 
@@ -174,7 +183,10 @@ class Analysis:
         if instance not in self.products and instance not in self.working:
             demand(self.data_model or len(self.working)<96, "SpecializationDepth", ident)
             self.working.add(instance)
-            if self.machine_model:
+            if self.execution_model:
+                from execution_profile import ExecutionBody
+                body_checker = ExecutionBody
+            elif self.machine_model:
                 from machine_profile import MachineBody
                 body_checker = MachineBody
             elif self.region_model:
@@ -223,8 +235,12 @@ class Analysis:
             if not func.get("typeParams") and not func.get("witnessParams"):
                 self.instance(ident,[],[])
         machine = {"machineModel":1,"startup":self.startup,"foreign":self.foreign} if self.machine_model else {}
-        return {**machine,**({"regionModel":1} if self.region_model else {}), **({"dataModel":1} if self.data_model else {}),"format":"AURA.Core1.StructuredPlan/1","entry":entry,"types":self.types,
+        result = {**machine,**({"regionModel":1} if self.region_model else {}), **({"dataModel":1} if self.data_model else {}),"format":"AURA.Core1.StructuredPlan/1","entry":entry,"types":self.types,
                 "functions":list(self.products.values()),"specializations":self.instances}
+        if self.execution_model:
+            from execution_profile import finish
+            finish(self,result)
+        return result
 
 
 class Body:

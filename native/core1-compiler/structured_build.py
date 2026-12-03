@@ -14,6 +14,7 @@ ROOT = HERE.parents[1]
 FEATURES = {"closed-sums","generics","data-flow","target-sizes","structured-places"}
 R10_RECEIPT = "sha256:8c1b3c794a0858f3e78799693218a9b221fecc6e36634f8afe42802d0ed2c99e"
 R12_RECEIPT = "sha256:0cd8f20fecb38d674734fd248e03e28e96c5ae294250def4c1acde5088bab86a"
+R14_RECEIPT = "sha256:c1b20ecc8de56cbf39c75208ea6e0261102a9362e56b27f4075df5e2b0ce1913"
 R13_RECEIPT = "sha256:c651c771de73852bccfc9c6273d48df739ea2cfd5b6b7e06ca178fd4ea2e9495"
 
 
@@ -28,6 +29,8 @@ def resolve(model, directory, source_size, output=None):
         supported=supported|{"memory-regions"}
         if "system-machine" in requested:
             supported=supported|{"system-machine"}
+            if "execution-model" in requested:
+                supported=supported|{"execution-model"}
     require(requested==supported,
             "incompatible capability in structured-places project")
     modules = []
@@ -131,6 +134,12 @@ def build(model, output, work, image, producer, origin, provider_path=None):
             raise Diagnostic("CompilerIdentity","R13 accepted producer","bootstrap","frontend")
         profile.update(release="R14/1",previous="R13/1",acceptedReleaseManifest=R13_RECEIPT)
         backend="system-machine/1 linux-sysv-amd64"
+    if plan.get("executionModel"):
+        previous=ROOT/"evidence/core1/r14-build-manifest.json"
+        if file_hash(previous)!=R14_RECEIPT:
+            raise Diagnostic("CompilerIdentity","R14 accepted release","bootstrap","frontend")
+        profile.update(release="R15/1",previous="R14/1",acceptedReleaseManifest=R14_RECEIPT)
+        backend="execution-model/1 linux-sysv-amd64 pthread"
     manifest={"format":"AURA.Core1.ProgramBuild/1","project":project["id"],"entry":project["entry"],
               "languageProfile":"Core1","profileVersion":project["profileVersion"],"abi":project["abi"],
               "requires":project["requires"],"catalogs":project["catalogs"],"sourceHash":file_hash(source),

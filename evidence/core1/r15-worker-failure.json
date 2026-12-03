@@ -1,0 +1,17 @@
+{
+  "cloneDenied": [
+    11,
+    0,
+    0
+  ],
+  "partialTeam": {
+    "applicationCallbacks": 0,
+    "joinedBeforeReturn": true,
+    "nextTeamCallbacks": 2,
+    "startsBeforeRefusal": 1
+  },
+  "publicELF": "sha256:539d6a636dc6e02f7eb9e77a85f597f00a5f1f431bc77ed40e7ac1e246aad7c0",
+  "status": "Accepted",
+  "test": "sha256:137fcf7b25325ac09fe0b7c46451b134197ce4d645dc0cd2ae66f42fdc1fa61f",
+  "workerObject": "sha256:43ce5e6f81fb68f16ae9b5b0cd1abae82fb964a798212df710bc2e6e06b93704"
+}

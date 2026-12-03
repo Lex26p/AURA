@@ -1,0 +1,47 @@
+{
+  "calculator": {
+    "elf": "sha256:81f090777d958dba42366d062fde0abbefc88cb513dcc9257827fa8939cdd68f",
+    "preservedAfterRefusal": true,
+    "resultWords": [
+      0,
+      83
+    ],
+    "workers": 2
+  },
+  "status": "Accepted",
+  "test": "sha256:644eae033af19d98826af931272164ce3f96b1d1f7673593ee30800153858620",
+  "transitiveRejections": {
+    "collect-coordinator-obligation": {
+      "code": "WorkerAffinity",
+      "detail": [
+        "leaf",
+        "resource.collect"
+      ],
+      "stage": "semantic"
+    },
+    "r13-provider": {
+      "code": "WorkerAffinity",
+      "detail": [
+        "leaf",
+        "region.provider.op"
+      ],
+      "stage": "semantic"
+    },
+    "r14-dma-close": {
+      "code": "WorkerAffinity",
+      "detail": [
+        "leaf",
+        "machine.device"
+      ],
+      "stage": "semantic"
+    },
+    "sealed-snapshot-write": {
+      "code": "WorkerAffinity",
+      "detail": [
+        "leaf",
+        "snapshot.set"
+      ],
+      "stage": "semantic"
+    }
+  }
+}

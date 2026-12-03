@@ -1,0 +1,17 @@
+{
+  "cancelledSenderKept": 22,
+  "elf": "sha256:7149de968bb7e26ac862f9d5909df17dcbe5eb2c1ecd58b9f60fa31f2de50d96",
+  "liveAfterJoin": 0,
+  "originalQueued": 11,
+  "send": "Full",
+  "status": "Accepted",
+  "test": "sha256:77e628185527435b843d6b30c0601386b7b2171f73b4f2cb2f8a8716e1ab974d",
+  "tryLock": "Busy",
+  "words": [
+    0,
+    11,
+    1,
+    0,
+    2
+  ]
+}

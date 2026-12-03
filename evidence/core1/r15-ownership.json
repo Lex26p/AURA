@@ -1,0 +1,89 @@
+{
+  "buildID": "sha256:ca3f5f320fb98fc432f66e513d86e1abf88f8425c6f66fef8385bccdeb755e18",
+  "elf": "sha256:508c361e2fc7447e3eb44ef19c8ed1d0517e21d023edbfd0d98d747039a988f7",
+  "provider": {
+    "concurrentReaders": 2,
+    "doubleUnlock": 6,
+    "fifo": [
+      51,
+      83
+    ],
+    "foreignCollect": "denied",
+    "foreignUnlock": 6,
+    "liveLinuxEventfdDelta": [
+      1,
+      0
+    ],
+    "providerObject": "sha256:73bd8e09c661f698e6637a5abafb9b94cb7fb97633e95cbdf1ea88d8b8653079",
+    "recursiveLock": 6,
+    "secondRelease": 6,
+    "staleGeneration": "denied",
+    "tryLockContention": 5
+  },
+  "rejections": {
+    "guard-reference": "GuardLoanEscape",
+    "hidden-wait": "WaitWithGuard",
+    "nested-lock": "NestedLock",
+    "nested-nonsend": "NotSend",
+    "no-lock-release-token": "MissingGuard",
+    "no-shared-owner": "NotSync",
+    "no-shared-write": "SharedWrite",
+    "post-send-owner": "UseAfterMove",
+    "send-with-loan": "ActiveRegionLoan",
+    "thread-affine-mapping": "NotSend",
+    "wait-with-guard": "WaitWithGuard"
+  },
+  "runs": {
+    "0": {
+      "exit": 0,
+      "words": [
+        0,
+        0,
+        1,
+        90,
+        0,
+        2,
+        90,
+        90,
+        5,
+        0,
+        1,
+        1,
+        2,
+        3,
+        14,
+        14,
+        0,
+        1,
+        0,
+        0,
+        0,
+        3
+      ]
+    },
+    "1": {
+      "exit": 79,
+      "words": [
+        0,
+        0,
+        1,
+        90,
+        0,
+        2,
+        90,
+        90,
+        5,
+        0,
+        1,
+        1,
+        2,
+        3,
+        14,
+        14,
+        0
+      ]
+    }
+  },
+  "status": "Accepted",
+  "test": "sha256:97fb83a3baa267fdaa9f605a290699a2a68f5a89de3ed795c58d17e69a2b67a5"
+}

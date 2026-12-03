@@ -29,7 +29,8 @@
     "structured-places": 1,
     "data-model": 1,
     "memory-regions": 1,
-    "system-machine": 1
+    "system-machine": 1,
+    "execution-model": 1
   },
   "catalogs": {
     "types": 1,
@@ -37,6 +38,7 @@
     "results": 1
   },
   "extensions": {
+    "execution-model": {"catalogs":{"execution-model":1},"requires":["system-machine"]},
     "system-machine": {"catalogs":{"system-machine":1},"requires":["memory-regions"]},
     "memory-regions": {"catalogs":{"memory-regions":1},"requires":["data-model"]},
     "data-model": {"catalogs":{"data-model":1},"requires":["structured-places"]},

@@ -27,6 +27,8 @@ examples/virtual-memory/** text=auto eol=lf
 examples/memory-regions/** text=auto eol=lf
 examples/elf64-loader/** text=auto eol=lf
 examples/system-machine/** text=auto eol=lf
+examples/process-scheduler/** text=auto eol=lf
+examples/execution-ownership/** text=auto eol=lf
 fixtures/core1/r9/** text=auto eol=lf
 fixtures/core1/r7/** text=auto eol=lf
 fixtures/core1/r7/*.cj1 -text !eol

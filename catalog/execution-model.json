@@ -1,0 +1,17 @@
+{
+  "id": "execution-model",
+  "version": 1,
+  "target": "linux-sysv-amd64.aura-core1/1",
+  "requires": ["system-machine/1"],
+  "host": "linux-pthread",
+  "atomicTypes": ["AtomicBool","AtomicU8","AtomicU16","AtomicU32","AtomicU64","AtomicUSize","AtomicI8","AtomicI16","AtomicI32","AtomicI64","AtomicISize"],
+  "orders": ["Relaxed","Acquire","Release","AcquireRelease","SequentiallyConsistent"],
+  "atomicOperations": ["atomic.load","atomic.store","atomic.exchange","atomic.compareExchange","atomic.fetchAdd","atomic.fetchSub","atomic.fetchAnd","atomic.fetchOr","atomic.fetchXor"],
+  "guards": ["with.lock","with.tryLock","with.read"],
+  "channelOperations": ["channel.open","channel.send","channel.receive","channel.close","channel.finish"],
+  "resourceType": "TransferOwner",
+  "resourceOperations": ["resource.acquire","resource.id","resource.ticket","resource.release","resource.park","resource.collect","resource.retry","resource.live","resource.parked","resource.released"],
+  "workerOperations": ["workers.run","group.epoch","group.wait","group.notify","snapshot.open","snapshot.set","snapshot.seal","snapshot.get","snapshot.close","worker.cpu","worker.trace"],
+  "lifetime": "lexical guard; joined Linux workers; exclusive move or retained sender on refusal",
+  "specification": "spec/Core1-R15.md"
+}

@@ -33,7 +33,7 @@ def glue_source(model,plan):
     return ("\n".join(lines)+"\n").encode()
 
 
-def hosted_image(image,nm,units,bindings,entry,callbacks,*,start="_start"):
+def hosted_image(image,nm,units,bindings,entry,callbacks,*,start="_start",platform=("aura_r6_step","pthread_create")):
     raw=image.read_bytes()
     ident,kind,machine,version,pc,phoff,_,_,ehsize,phsize,nseg,*_=elf.HEADER.unpack_from(raw)
     checked(ident[:7]==b"\x7fELF\x02\x01\x01" and (kind,machine,version)==(2,62,1),"hosted ELF identity")
@@ -54,7 +54,7 @@ def hosted_image(image,nm,units,bindings,entry,callbacks,*,start="_start"):
         address,_,name=line.split(None,2)
         symbols[name]=int(address,16)
     checked(symbols.get(start)==pc and all(s in symbols for s in
-            [entry,"main","aura_r6_step","pthread_create",*callbacks]),"native task/caller entry")
+            [entry,"main",*platform,*callbacks]),"native task/caller entry")
     checked(all(actual in symbols and symbols.get(alias)==symbols[actual] for alias,actual in bindings.items()),
             "runtime ABI bindings")
     byte_count=relocations=0

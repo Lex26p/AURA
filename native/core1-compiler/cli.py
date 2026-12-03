@@ -63,7 +63,7 @@ def pinned_compiler(path, model):
             raise ValueError("inconsistent identity or hash")
         available = manifest.get("capabilities", {"closed-sums":1})
         if version=="R9/1":
-            available = {**available,**HOST_EXTENSIONS,"structured-places":1,"data-model":1,"memory-regions":1,"system-machine":1}
+            available = {**available,**HOST_EXTENSIONS,"structured-places":1,"data-model":1,"memory-regions":1,"system-machine":1,"execution-model":1}
         for requested in model["project"]["requires"]:
             if available.get(requested["id"]) != requested["version"]:
                 raise Diagnostic("UnsupportedCompilerCapability",requested["id"]+"/1","bootstrap","frontend")

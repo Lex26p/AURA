@@ -1,0 +1,115 @@
+{
+  "archive": "sha256:fc1ed1f6bf60b9ab435a00b76f4c6728c1108864c9cc274e2bdab331189cb518",
+  "baseline": "7a580206623aaa39c6bfc1c3a515db2b6400f3fc",
+  "checks": {
+    "affinity": "sha256:e3dff7bf3ea1a2c53a093dbefaedabac6d9a9055d35cfa553a09e25f447118c7",
+    "cancel-wait": "sha256:6da184e72bd22d317bef43a74d59fa23d305cda4ece95434ecfdfe72b1324ab5",
+    "compatibility": "sha256:8ea7bdaef4b87faf758fb28466f265a9e1fc281c924bddd93ee088ee6a5abd45",
+    "worker-failure": "sha256:25649b215411f597e5e8c708a3a567d04b7201a81987f28a6341ab6b415542ed"
+  },
+  "format": "AURA.Core1.ExecutionQualification/1",
+  "predecessor": "sha256:c1b20ecc8de56cbf39c75208ea6e0261102a9362e56b27f4075df5e2b0ce1913",
+  "products": {
+    "atomics": {
+      "archivedRun": {
+        "exit": 0,
+        "words": [
+          0,
+          4096,
+          4294967336
+        ]
+      },
+      "buildID": "sha256:4381f00eacfa43359ad7ea387ec3ce84487db13815700e8d34c217266cb49945",
+      "elf": "sha256:539d6a636dc6e02f7eb9e77a85f597f00a5f1f431bc77ed40e7ac1e246aad7c0",
+      "hostedInputs": {
+        "crt1.o": "sha256:7b5004088b875754a5cd83f92fa7149c95f807c6d4663330828970c4c84e660e",
+        "crtbeginT.o": "sha256:089358d91a597f00c262502678b0c15fcd0784880f9c90f1c5a06086ea9ce1ac",
+        "crtend.o": "sha256:b4b7d9001893f0baf4ebfbe12df8d5cf0dd7f69643a5caae04d956d1a443b246",
+        "crti.o": "sha256:077ccb6c68db1794da3ee262c4a16a3c6f8e902845dd0829110ad4b7065e5aa3",
+        "crtn.o": "sha256:a2266079f95b84ccc2162ebbf279bcd78858a748aa1882e0bdb912316c76a58f",
+        "libc.a": "sha256:84e379c5362049d7259d3c03c433ef99cf85ac9c307b7a8834405f26b5d37b63",
+        "libgcc.a": "sha256:d9c2e7a0c0f3dbfc0ff2dec153b0d044cf49d66d64d736b5d1db8ae25ca9c75e",
+        "libgcc_eh.a": "sha256:050160c9613ecf99b449bb34743fb8b2f4aafb3ae03a38a63e69a6926f956140",
+        "libpthread.a": "sha256:f0a17a43c74d2fe5474fa2fd29c8f14799e777d7d75a2cc4d11c20a6e7b161c5"
+      },
+      "manifest": "sha256:8cdf0fa991b56344d4bba9da1c6e07227d46eb4b90a10dd95cf9b3101de02bf3",
+      "qualification": "sha256:49e6cfc5cd7a6c12e3667a30bfbb340aeeebbe9dc7f7e2a4d2d84e8414f711dc",
+      "source": "examples/concurrency/atomic-places.cj1"
+    },
+    "ownership": {
+      "archivedRun": {
+        "exit": 0,
+        "words": [
+          0,
+          0,
+          1,
+          90,
+          0,
+          2,
+          90,
+          90,
+          5,
+          0,
+          1,
+          1,
+          2,
+          3,
+          14,
+          14,
+          0,
+          1,
+          0,
+          0,
+          0,
+          3
+        ]
+      },
+      "buildID": "sha256:ca3f5f320fb98fc432f66e513d86e1abf88f8425c6f66fef8385bccdeb755e18",
+      "elf": "sha256:508c361e2fc7447e3eb44ef19c8ed1d0517e21d023edbfd0d98d747039a988f7",
+      "hostedInputs": {
+        "crt1.o": "sha256:7b5004088b875754a5cd83f92fa7149c95f807c6d4663330828970c4c84e660e",
+        "crtbeginT.o": "sha256:089358d91a597f00c262502678b0c15fcd0784880f9c90f1c5a06086ea9ce1ac",
+        "crtend.o": "sha256:b4b7d9001893f0baf4ebfbe12df8d5cf0dd7f69643a5caae04d956d1a443b246",
+        "crti.o": "sha256:077ccb6c68db1794da3ee262c4a16a3c6f8e902845dd0829110ad4b7065e5aa3",
+        "crtn.o": "sha256:a2266079f95b84ccc2162ebbf279bcd78858a748aa1882e0bdb912316c76a58f",
+        "libc.a": "sha256:84e379c5362049d7259d3c03c433ef99cf85ac9c307b7a8834405f26b5d37b63",
+        "libgcc.a": "sha256:d9c2e7a0c0f3dbfc0ff2dec153b0d044cf49d66d64d736b5d1db8ae25ca9c75e",
+        "libgcc_eh.a": "sha256:050160c9613ecf99b449bb34743fb8b2f4aafb3ae03a38a63e69a6926f956140",
+        "libpthread.a": "sha256:f0a17a43c74d2fe5474fa2fd29c8f14799e777d7d75a2cc4d11c20a6e7b161c5"
+      },
+      "manifest": "sha256:7dc19e6ceb040861d204530d268aa9a84d92a50c200730e24b85efe7b0409fc2",
+      "qualification": "sha256:10d4d498a6addef95fc8504c394dcbff606b08f4e928aa5db7ae1e8e5a3a9621",
+      "source": "examples/execution-ownership/project.cj1"
+    },
+    "scheduler": {
+      "archivedRun": {
+        "published": 31,
+        "resourceHandlesClosed": 13,
+        "tasks": 31,
+        "validated": true,
+        "workers": 1
+      },
+      "buildID": "sha256:c38a41dd32f1cfd56876c6afeee2e3f1720706539cfcd3ebf2eeabb6cbf1e62a",
+      "elf": "sha256:5aaddee35c150b22c4003e6a6a922858ae940803de8715e8a1599537d3302e87",
+      "hostedInputs": {
+        "crt1.o": "sha256:7b5004088b875754a5cd83f92fa7149c95f807c6d4663330828970c4c84e660e",
+        "crtbeginT.o": "sha256:089358d91a597f00c262502678b0c15fcd0784880f9c90f1c5a06086ea9ce1ac",
+        "crtend.o": "sha256:b4b7d9001893f0baf4ebfbe12df8d5cf0dd7f69643a5caae04d956d1a443b246",
+        "crti.o": "sha256:077ccb6c68db1794da3ee262c4a16a3c6f8e902845dd0829110ad4b7065e5aa3",
+        "crtn.o": "sha256:a2266079f95b84ccc2162ebbf279bcd78858a748aa1882e0bdb912316c76a58f",
+        "libc.a": "sha256:84e379c5362049d7259d3c03c433ef99cf85ac9c307b7a8834405f26b5d37b63",
+        "libgcc.a": "sha256:d9c2e7a0c0f3dbfc0ff2dec153b0d044cf49d66d64d736b5d1db8ae25ca9c75e",
+        "libgcc_eh.a": "sha256:050160c9613ecf99b449bb34743fb8b2f4aafb3ae03a38a63e69a6926f956140",
+        "libpthread.a": "sha256:f0a17a43c74d2fe5474fa2fd29c8f14799e777d7d75a2cc4d11c20a6e7b161c5"
+      },
+      "manifest": "sha256:f754d30e6e6cefd2820a45a73d3e2da6fd9ac3deea2e8198a39863d7dd0f0289",
+      "qualification": "sha256:c938cc627996f1e64302dcb62bc5b9ce5e70c912377961e05dc4e22998aa5628",
+      "source": "examples/process-scheduler/project.cj1"
+    }
+  },
+  "release": "R15/1",
+  "schema": "sha256:cff7b2c7033cded683cee0ebc68514ba4c34718c1e2ad3ea9439f184adf370d8",
+  "status": "Accepted",
+  "target": "linux-sysv-amd64.aura-core1/1",
+  "test": "sha256:a1233edd381814a328af5763f1aa4ffa7a9057d9eccd963c6079b2ebc967fbaa"
+}
