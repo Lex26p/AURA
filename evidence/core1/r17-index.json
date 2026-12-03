@@ -1,0 +1,88 @@
+{
+  "elf": {
+    "edges": 1495,
+    "nodes": {
+      "field": 59,
+      "function": 29,
+      "interface": 1,
+      "module": 6,
+      "operation": 1677,
+      "project": 1,
+      "type": 9,
+      "variant": 18
+    },
+    "resolvedFieldReferences": 387,
+    "semanticOccurrences": 1677
+  },
+  "physical": {
+    "closedCycle": [
+      "ai:62fdd181f97f5b8c5b9caf39:type:d64beca0b3e8f23e4e0eb56f",
+      "ai:62fdd181f97f5b8c5b9caf39:type:d64beca0b3e8f23e4e0eb56f"
+    ],
+    "edges": 2014,
+    "insertionPreservedSiblings": true,
+    "nodes": {
+      "field": 49,
+      "function": 41,
+      "interface": 1,
+      "module": 3,
+      "operation": 1718,
+      "project": 1,
+      "specialization": 1,
+      "type": 16,
+      "variant": 29
+    },
+    "partialBody": 25,
+    "privateChangeScope": 2,
+    "reorderingDetected": true,
+    "resolvedFieldReferences": 468,
+    "semanticOccurrences": 1718
+  },
+  "regions": {
+    "edges": 516,
+    "nodes": {
+      "field": 20,
+      "function": 27,
+      "interface": 1,
+      "module": 6,
+      "operation": 619,
+      "project": 1,
+      "type": 6,
+      "variant": 2
+    },
+    "resolvedFieldReferences": 101,
+    "semanticOccurrences": 619
+  },
+  "scheduler": {
+    "edges": 678,
+    "nodes": {
+      "atomic": 2,
+      "channel": 2,
+      "field": 2,
+      "function": 32,
+      "interface": 1,
+      "module": 6,
+      "mutex": 2,
+      "operation": 1219,
+      "project": 1,
+      "type": 1
+    },
+    "resolvedFieldReferences": 14,
+    "semanticOccurrences": 1219
+  },
+  "virtual": {
+    "edges": 3278,
+    "nodes": {
+      "field": 66,
+      "function": 65,
+      "interface": 1,
+      "module": 5,
+      "operation": 2651,
+      "project": 1,
+      "type": 21,
+      "variant": 40
+    },
+    "resolvedFieldReferences": 726,
+    "semanticOccurrences": 2651
+  }
+}

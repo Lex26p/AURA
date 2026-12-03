@@ -1,0 +1,159 @@
+{
+  "forms": [
+    "acknowledge",
+    "add",
+    "argument",
+    "block",
+    "fieldType",
+    "insert",
+    "move",
+    "remove",
+    "rename",
+    "replace",
+    "signature",
+    "visibility"
+  ],
+  "negative": {
+    "1": {
+      "code": "UnknownID",
+      "compilerCodes": [],
+      "oldRevisionAccessible": true,
+      "reason": "unknown or retired element",
+      "stage": "interface"
+    },
+    "2": {
+      "code": "UnknownID",
+      "compilerCodes": [],
+      "oldRevisionAccessible": true,
+      "reason": "unknown or retired element",
+      "stage": "interface"
+    },
+    "3": {
+      "code": "StaleID",
+      "compilerCodes": [],
+      "oldRevisionAccessible": true,
+      "reason": "unknown or retired element",
+      "stage": "interface"
+    },
+    "4": {
+      "code": "InvalidPatch",
+      "compilerCodes": [],
+      "duplicateLogicalID": "duplicate logical identity",
+      "oldRevisionAccessible": true,
+      "reason": "duplicate declaration",
+      "stage": "interface"
+    },
+    "5": {
+      "code": "UnknownID",
+      "compilerCodes": [],
+      "oldRevisionAccessible": true,
+      "reason": "outside project namespace",
+      "stage": "interface"
+    },
+    "6": {
+      "code": "RevisionConflict",
+      "compilerCodes": [],
+      "oldRevisionAccessible": true,
+      "reason": "target revision differs from base",
+      "stage": "interface"
+    },
+    "7": {
+      "code": "StaleID",
+      "compilerCodes": [],
+      "oldRevisionAccessible": true,
+      "reason": "precondition failed: parent",
+      "stage": "interface"
+    },
+    "8": {
+      "code": "StaleID",
+      "compilerCodes": [],
+      "oldRevisionAccessible": true,
+      "reason": "precondition failed: hash",
+      "stage": "interface"
+    },
+    "9": {
+      "code": "RevisionConflict",
+      "compilerCodes": [],
+      "oldRevisionAccessible": true,
+      "reason": "base revision mismatch",
+      "stage": "interface"
+    },
+    "10": {
+      "code": "DependencyConflict",
+      "compilerCodes": [],
+      "oldRevisionAccessible": true,
+      "reason": "removed declaration still in use",
+      "stage": "interface"
+    },
+    "11": {
+      "code": "DependencyConflict",
+      "compilerCodes": [],
+      "oldRevisionAccessible": true,
+      "reason": "removed declaration still in use",
+      "stage": "interface"
+    },
+    "12": {
+      "code": "DependencyConflict",
+      "compilerCodes": [],
+      "oldRevisionAccessible": true,
+      "reason": "rename would leave a resolved reference",
+      "stage": "interface"
+    },
+    "13": {
+      "code": "DependencyConflict",
+      "compilerCodes": [],
+      "oldRevisionAccessible": true,
+      "reason": "public contract changed for unchanged clients",
+      "stage": "interface"
+    },
+    "14": {
+      "code": "ValidationFailed",
+      "compilerCodes": [
+        "RecursiveValueLayout"
+      ],
+      "oldRevisionAccessible": true,
+      "reason": "RecursiveValueLayout",
+      "stage": "interface"
+    },
+    "15": {
+      "code": "ValidationFailed",
+      "compilerCodes": [
+        "WitnessSignature"
+      ],
+      "oldRevisionAccessible": true,
+      "reason": "WitnessSignature",
+      "stage": "interface"
+    },
+    "16": {
+      "changedHelper": "loads.rangeStart",
+      "code": "ValidationFailed",
+      "compilerCodes": [
+        "WorkerAffinity"
+      ],
+      "oldRevisionAccessible": true,
+      "reason": "WorkerAffinity",
+      "stage": "interface",
+      "workerRoot": "scheduler.dispatchLoop"
+    }
+  },
+  "projects": [
+    "physical-memory",
+    "process-scheduler"
+  ],
+  "publicABIRevalidated": true,
+  "resolvedRename": [
+    "buddy.isPower",
+    "buddy.Span",
+    "buddy.Span.start"
+  ],
+  "retainedRenamedID": "ai:bec621237b1f44dfb62428e9fa80f5f6:function:8bf141a8b19a92b909390945",
+  "revisions": [
+    "sha256:e4d941b125ebc42cf4e72880b25cba9c8bbd419433a6311bcc544cc142eea216",
+    "sha256:fe09b2a1f5de550e0807c72d87f5c133ab45ac53791b2c5dec0201262d3895e1",
+    "sha256:f3d6248bec128819ee1f1f0fcd4a0b03668a8fc40e288b377795c67a81b6e9f0",
+    "sha256:2437af23bb45f2e458fa0613d03ce734455a344b4b998654d6ee65f45bebe372"
+  ],
+  "status": "Accepted",
+  "test": "sha256:e13f44f5814a209ab550ab4ba36685a2602ea1a5309e2456380e0732a3b6baef",
+  "unrelatedNameIntact": "ai:bec621237b1f44dfb62428e9fa80f5f6:function:4be99cbcd8cd7d190f24e909"
+}

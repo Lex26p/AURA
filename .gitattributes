@@ -1,5 +1,6 @@
 * text=auto
 /aura text eol=lf
+/aura-ai text eol=lf
 /README.md text eol=lf
 tools/** text=auto eol=lf
 tests/** text=auto eol=lf
