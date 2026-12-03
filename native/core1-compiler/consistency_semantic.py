@@ -40,6 +40,10 @@ def effect_set(op):
         effects.add("resource")
     if op in ("loan","loan.raw","load.ref","store.ref","with.loan","with.elem","with.slice"):
         effects.add("borrow")
+    if op in ("bank.new","bank.link","bank.get","bank.swap","link.status"):
+        effects.add("memory")
+        if op in ("bank.swap","bank.new"):
+            effects.add("resource")
     return effects
 
 

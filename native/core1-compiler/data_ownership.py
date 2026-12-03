@@ -125,7 +125,7 @@ class OwnedBody(DataBody):
             return []
         op,*args=expr
         changed=[]
-        if op in ("move","take","take.variant","replace","reserve","reserve.result") and args and is_place(args[0]):
+        if op in ("move","take","take.variant","replace","reserve","reserve.result","bank.swap") and args and is_place(args[0]):
             changed.append(place_path(args[0]))
         if op in ("call","apply") and args and isinstance(args[0],str) and args[0] in self.p.funcs:
             actual=args[3:] if op=="apply" else args[1:]
@@ -137,6 +137,9 @@ class OwnedBody(DataBody):
         return changed
 
     def operator(self,op,args):
+        if op in ("bank.new","bank.link","bank.get","bank.swap","link.status"):
+            from nominal_generics import operation
+            return operation(self,op,args)
         if op in ("get","reserve","reserve.result","take","replace") and args and is_place(args[0]):
             self.stable_during(args[0],args[1:])
         if op in ("call","apply") and args and isinstance(args[0],str) and args[0] in self.p.funcs:

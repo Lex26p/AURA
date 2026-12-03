@@ -1,0 +1,28 @@
+{
+  "id":"nodes",
+  "types":[
+    {"id":"Node","typeParams":["T"],"fields":[["value","T"],["left","Descriptor<Node<T>>"],["right","Descriptor<Node<T>>"]]},
+    {"id":"Claim","typeParams":["T"],"variants":[["None","Unit"],["Some","T"]]},
+    {"id":"PointerNode","typeParams":["T"],"fields":[["value","T"],["child","Raw<PointerNode<T>>"]]},
+    {"id":"Total","fields":[["count","U64"],["sum","U64"]]}
+  ],
+  "functions":[
+    {"id":"word","params":[["n","U64"]],"result":"U64","locals":[],"body":[["return","n"]]},
+    {"id":"octet","params":[["n","U8"]],"result":"U64","locals":[],"body":[["return",["as","U64","n"]]]},
+    {"id":"weight","typeParams":["T"],"witnessParams":[["measure",["T"],"U64"]],
+     "params":[["item","Node<T>","mut"]],"result":"U64","locals":[],
+     "body":[["return",["wcall","measure","item.value"]]]},
+    {"id":"claimNode","params":[["owner","Node<Mapping>"]],"result":"Claim<Node<Mapping>>","locals":[],
+     "body":[["return",["variant","Claim<Node<Mapping>>","Some",["move","owner"]]]]},
+    {"id":"walk","params":[["bank","Bank<Node<U64>,16>","mut"],["root","Descriptor<Node<U64>>"],["limit","U64"]],
+     "result":"Total","locals":[["n","Node<U64>"],["a","Total"],["b","Total"]],
+     "body":[
+       ["if",["is",["link.status","bank","root"],"Null"],[["return",["record","Total",0,0]]],[]],
+       ["if",["==","limit",0],[["return",["record","Total",0,0]]],[]],
+       ["set","n",["bank.get","bank","root"]],
+       ["set","a",["call","walk","bank","n.left",["-","limit",1]]],
+       ["set","b",["call","walk","bank","n.right",["-","limit",1]]],
+       ["return",["record","Total",["+",1,["+","a.count","b.count"]],["+",["apply","weight",["U64"],["word"],"n"],["+","a.sum","b.sum"]]]]
+     ]}
+  ]
+}

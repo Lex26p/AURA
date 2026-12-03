@@ -35,6 +35,7 @@ class Analysis:
     def __init__(self, model, policy):
         self.policy = policy
         self.data_model = {"id":"data-model","version":1} in model["project"]["requires"]
+        self.nominal_generics = {"id":"nominal-generics","version":1} in model["project"]["requires"]
         self.region_model = {"id":"memory-regions","version":1} in model["project"]["requires"]
         self.machine_model = {"id":"system-machine","version":1} in model["project"]["requires"]
         self.execution_model = {"id":"execution-model","version":1} in model["project"]["requires"]
@@ -79,7 +80,10 @@ class Analysis:
             for decl in array(module["types"]):
                 require(isinstance(decl, dict), "expected a type declaration")
                 kind = "fields" if "fields" in decl else "variants"
-                fields(decl, "id", kind, *(["layout"] if self.data_model and "layout" in decl else []))
+                options=["layout"] if self.data_model and "layout" in decl else []
+                if self.nominal_generics and "typeParams" in decl:
+                    options.append("typeParams")
+                fields(decl, "id", kind, *options)
                 ident = name(decl["id"])
                 demand(ident not in self.decls and ident not in self.types, "DuplicateDefinition", ident)
                 require(bool(bindings(decl[kind])), "empty type declaration")
@@ -116,13 +120,23 @@ class Analysis:
                     resource,t=exc.detail
                     exc.context={"definition":resource,"operation":"declare-endpoint","type":t,"resource":resource}
                 raise
-        for t in self.decls:
-            self.layout(t)
+        if self.nominal_generics:
+            from nominal_generics import check_templates
+            check_templates(self)
+        for t,decl in self.decls.items():
+            if not decl.get("typeParams"):
+                self.layout(t)
 
     def layout(self, t, active=()):
         if t in self.types:
             return self.types[t]
         demand(t not in active and (self.data_model or len(active)<64), "RecursiveValueLayout", t)
+        if self.nominal_generics:
+            from nominal_generics import concrete_layout
+            desc=concrete_layout(self,t,(*active,t))
+            if desc is not None:
+                self.types[t]=desc
+                return desc
         if self.data_model:
             from data_layout import layout
             if self.region_model:
@@ -170,6 +184,9 @@ class Analysis:
 
         def sub(t):
             require(isinstance(t,str), "expected a type")
+            if self.nominal_generics:
+                from nominal_generics import substitute
+                return substitute(t,env)
             if self.data_model:
                 from data_layout import substitute_type
                 return substitute_type(t,env,self.region_model)
@@ -245,6 +262,10 @@ class Analysis:
             demand(not formals.intersection((*self.scalar_names,*self.decls)), "ShadowedType", ident)
             for t in (func["result"],*(p[1] for p in [*func["params"],*func["locals"]]),
                       *(t for _,args,result in func.get("witnessParams",[]) for t in [*args,result])):
+                if self.nominal_generics and formals:
+                    from nominal_generics import validate
+                    validate(self,t,formals)
+                    continue
                 if self.region_model and not formals:
                     try:
                         self.layout(t)
@@ -270,6 +291,8 @@ class Analysis:
         if self.execution_model:
             from execution_profile import finish
             finish(self,result)
+        if self.nominal_generics:
+            result["nominalGenerics"]=1
         from consistency_semantic import complete
         complete(self,result)
         return result
@@ -302,7 +325,9 @@ class Body:
 
     def member(self,t,member,kind):
         name(member)
-        m = dict(self.p.layout(t).get(kind,[]))
+        layout=self.p.layout(t)
+        demand(layout.get("intrinsic")!="bank","OpaqueBank",t)
+        m = dict(layout.get(kind,[]))
         demand(member in m, "UnknownMember", [t,member])
         return m[member]
 
@@ -376,6 +401,7 @@ class Body:
         if op=="record" and args:
             t=self.sub(args[0])
             layout=self.p.layout(t)
+            demand(layout.get("intrinsic")!="bank","OpaqueBank",t)
             demand(layout["kind"]=="record" and (layout["copy"] or getattr(self.p,"data_model",False)), "OwnerCopy",t)
             require(len(args)==1+len(layout["fields"]), "record arity")
             return [op,t,*[self.expr(v,ft) for (_,ft),v in zip(layout["fields"],args[1:])]],t

@@ -31,6 +31,8 @@ def resolve(model, directory, source_size, output=None):
             supported=supported|{"system-machine"}
             if "execution-model" in requested:
                 supported=supported|{"execution-model"}
+    if "memory-regions" in supported and "nominal-generics" in requested:
+        supported=supported|{"nominal-generics"}
     require(requested==supported,
             "incompatible capability in structured-places project")
     modules = []

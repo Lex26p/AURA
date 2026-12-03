@@ -1,0 +1,8 @@
+{
+  "id":"nominal-generics","version":1,"requires":{"memory-regions":1},
+  "declarations":["record","sum"],"parameterList":"typeParams",
+  "constructors":{"Descriptor":["nominal target"],"Bank":["nominal target","positive capacity"]},
+  "operations":["bank.new","bank.link","link.status","bank.get","bank.swap"],
+  "rights":{"Descriptor":"read","Bank":"exclusive mutation"},
+  "authority":"Mapping identity and live generation"
+}

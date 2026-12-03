@@ -143,6 +143,10 @@ class DataOwnedFunction(DataFunction):
         self.emit(f"movl %eax,{dest}(%rbp)")
 
     def expression(self,expr,dest):
+        if self.plan.get("nominalGenerics"):
+            from nominal_backend import emit
+            if emit(self,expr,dest):
+                return
         if not isinstance(expr,list):
             return super().expression(expr,dest)
         op,*args=expr

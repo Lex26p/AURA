@@ -6,9 +6,9 @@ from ai_index import at
 
 
 IDENT=re.compile(r"[A-Za-z][A-Za-z0-9_]*")
-TYPE_SELECTOR={"record","variant","as","as.ok","sizeof","alignof","offsetof","int","empty","loan","abi.bits"}
+TYPE_SELECTOR={"record","variant","as","as.ok","sizeof","alignof","offsetof","int","empty","loan","abi.bits","bank.new"}
 WRITES={"set","put","push","pop","remove","replace","take","drop","reserve","reserve.result",
-        "try.push","store.ref","raw.write","static.write","channel.receive","channel.send"}
+        "try.push","store.ref","raw.write","static.write","channel.receive","channel.send","bank.swap"}
 
 
 def connect(model,plan,nodes,names):
@@ -49,10 +49,11 @@ def connect(model,plan,nodes,names):
     def member(typ,key,group="fields"):
         if not isinstance(typ,str) or not isinstance(key,str):
             return None,None
-        definition=by_type.get(typ)
+        definition=by_type.get(typ) or by_type.get(typ.split("<",1)[0])
         if not definition:
             return None,None
-        t=dict(layout.get(typ,{}).get(group,[])).get(key)
+        declaration=layout.get(typ,layout.get(typ.split("<",1)[0],{}))
+        t=dict(declaration.get(group,[])).get(key)
         category="field" if group=="fields" else "variant"
         return names.get((category,nodes[definition]["qualified"]+"."+key)),t
 
@@ -257,7 +258,7 @@ def cycle_route(index):
             source=index["nodes"][edge["source"]]["signature"]
             if path:
                 typ=source[path[-3]][path[-2]][1]
-                if typ.startswith(("Ref<","Mut<","Raw<","Vec<","Slice<")):
+                if typ.startswith(("Ref<","Mut<","Raw<","Vec<","Slice<","Descriptor<")):
                     continue
             adjacent[edge["source"]].add(edge["target"])
     done=set()

@@ -65,7 +65,8 @@ def finish(program, plan):
                 pending.append(expr[1])
             coordinator = (op in {"workers.run", "read", "write", "eof", "fn.call", "resource.collect",
                                    "machine.device"}
-                           or op.startswith(("static.", "region.", "file.", "raw.", "irq.", "dma.", "mmio."))
+                           or op.startswith(("static.", "region.", "file.", "raw.", "irq.", "dma.", "mmio.",
+                                             "bank.", "link."))
                            or op.startswith("snapshot.") and op != "snapshot.get")
             if coordinator:
                 from frontend import Diagnostic

@@ -61,7 +61,7 @@ def substitute_type(t, env, regions=False):
     return env.get(t,t)
 
 
-def layout(program, t, active):
+def layout(program, t, active, declaration=None):
     parts=array_parts(t)
     if parts:
         element,length=parts
@@ -73,8 +73,8 @@ def layout(program, t, active):
         child=program.layout(element,active)
         check(child["kind"]!="slice","BorrowEscape",t)
         return describe(stem.lower(),24 if stem=="Vec" else 16,8,False,element=element)
-    check(t in program.decls,"UnknownType",t)
-    decl=program.decls[t]
+    check(declaration is not None or t in program.decls,"UnknownType",t)
+    decl=program.decls[t] if declaration is None else declaration
     tag="fields" if "fields" in decl else "variants"
     children=[program.layout(child,active) for _,child in decl[tag]]
     check(all(x["kind"]!="slice" for x in children),"BorrowEscape",t)
