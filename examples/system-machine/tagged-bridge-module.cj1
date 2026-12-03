@@ -1,0 +1,32 @@
+{
+  "id":"tagged",
+  "types":[{"id":"Tagged","layout":"C","fields":[["tag","U8"],["value","U64"]]}],
+  "foreign":{
+    "signatures":[
+      {"id":"TaggedMap","abi":"sysv-amd64/1","params":["Tagged"],"result":"Tagged","effects":[],"ownership":"borrow-call","scope":"image"},
+      {"id":"TaggedRound","abi":"sysv-amd64/1","params":["Fn<TaggedMap>","Tagged"],"result":"Tagged","effects":["ffi"],"ownership":"borrow-call","scope":"image"}
+    ],
+    "bindings":[
+      {"id":"taggedStep","signature":"TaggedMap","symbol":"bridge_tagged_step","function":"taggedStep"},
+      {"id":"taggedRound","signature":"TaggedRound","symbol":"owner_tagged_round","import":true}
+    ]
+  },
+  "functions":[
+    {"id":"taggedStep","params":[["s","Tagged"]],"result":"Tagged","locals":[],"body":[
+      ["return",["record","Tagged",["+", "s.tag", ["int","U8","1"]],["*","s.value",2]]]
+    ]},
+    {"id":"taggedMain","params":[],"result":"U64","locals":[["slots","Array<Tagged,2>"],["index","U64"],["result","Tagged"]],"body":[
+      ["set","index",["read"]],
+      ["put","slots",["as","USize",0],["record","Tagged",["int","U8","5"],7]],
+      ["put","slots",["as","USize",1],["record","Tagged",["int","U8","7"],4294967300]],
+      ["with.loan","slot",["loan","Ref<Tagged>","slots",["*","index",["as","U64",["sizeof","Tagged"]]],1],[
+        ["set","result",["load.ref","slot",0]]
+      ]],
+      ["set","result",["fn.call",["fn.addr","taggedRound"],["ffi"],["fn.addr","taggedStep"],"result"]],
+      ["write",["as","U64","result.tag"]],
+      ["write","result.value"],
+      ["write",["fn.call",["fn.addr","probe"],["ffi"]]],
+      ["return",0]
+    ]}
+  ]
+}
