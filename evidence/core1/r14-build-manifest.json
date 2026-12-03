@@ -1,0 +1,126 @@
+{
+  "archive": "sha256:f7124823e46584e542c8813f8d604eb5460a7084b15767b5c0926dbb1c99fe17",
+  "baseline": "9d5344c7b3279224737f19d117feb3e3161f0c21",
+  "compatibility": "sha256:6a6ee575791a8451ecd6cc8b4a088906114754f471de1298f10ab7bde35d1fca",
+  "format": "AURA.Core1.SystemMachineQualification/1",
+  "predecessor": "sha256:c651c771de73852bccfc9c6273d48df739ea2cfd5b6b7e06ca178fd4ea2e9495",
+  "products": {
+    "abi": {
+      "archivedRun": {
+        "exit": 0,
+        "words": [
+          92,
+          17,
+          202,
+          40,
+          8,
+          1,
+          4294967312,
+          4294967312,
+          4612811918334230528,
+          41,
+          23,
+          14,
+          13294967312,
+          27,
+          249,
+          12345686,
+          1,
+          1,
+          55
+        ]
+      },
+      "buildID": "sha256:7d5db6ee2ef4cb8503a4e5c027a09503a6748bccec49b7c77d5b71e7bf576d71",
+      "elf": "sha256:32dc3aa285b1fc2225aa980bea151660e1063544965b1d4620ee43fb41929a59",
+      "manifest": "sha256:5ab789de52c3c8d375c31832cdfc28f8556cdca393d09f03a80cc5fc130cda40",
+      "qualification": "sha256:817c4ccc79926883bdb607b7e665409a7dedb7edab7cb423820f0bb4c6a05eba",
+      "sources": {
+        "project": "sha256:5941543fc212565631fb2d0e6ce097680f3c4a8ac27985ed0b3ccfbbb9c50190"
+      }
+    },
+    "elf": {
+      "archivedRun": {
+        "anonymousPermissions": [],
+        "areas": [
+          [
+            1048576,
+            64,
+            1,
+            1,
+            5,
+            2818091,
+            1,
+            0
+          ]
+        ],
+        "entry": 0,
+        "kind": 1,
+        "live": 0,
+        "patchedWords": [],
+        "pending": 0,
+        "sections": 5,
+        "symbols": 0
+      },
+      "buildID": "sha256:6289c42cce0710a6f0cc356255414262071674e3dd3a5a20a56cf3efb1557c1e",
+      "elf": "sha256:80cee39c5222166d04935dd453c79623e21bc604a15fa59eda77507878a7ddcc",
+      "manifest": "sha256:d5c5ea9ceb8251c3cffbe6a3d88e18e7cf2ca59ce162eba06972fd02b2f6599d",
+      "qualification": "sha256:8e421e9b5777f4d27f74892231789c1a81629f49a5786ff4bb08c402a71319d3",
+      "sources": {
+        "main.cj1": "sha256:7128fc4cf607f4c86232d16b496cf61cf0b0e24c76c7a644c4ec334275ed8e91",
+        "mapper.cj1": "sha256:d36a5399df7a11cf5bb5e8499cd3ebfb7d2ef2f8a5c7baaae103070c5ccb9eb6",
+        "project": "sha256:8983277cb6ba5aba92928e932f63a0c7384691a0781a4053408cd5ad1bc45a95",
+        "reader.cj1": "sha256:f225157977318dd220b245112d88ae7e29ae639e831c14f312b5a8fe9994fb68",
+        "relocations.cj1": "sha256:d6c3849d1b5400f66eababca606a5a4b8f415e86bd1c7595f447cd4070e9572c",
+        "symbols.cj1": "sha256:96828223478282fc8902c993e9f3e54930004f25a949677eebb9ba9d1b5b1e27",
+        "validator.cj1": "sha256:4a50dce9f0a085dedb9e419b34fc3f4f4edca53602fbc287bf2e83507324ea75"
+      }
+    },
+    "machine": {
+      "archivedRun": {
+        "exit": 0,
+        "mmio": [
+          129,
+          129,
+          43981,
+          43981,
+          2309737967,
+          2309737967,
+          18364758544493064720,
+          18364758544493064720
+        ],
+        "words": 47
+      },
+      "buildID": "sha256:9310ddbbae1e7a2b1b06812701dfd3323257adbc1538225bc0568c47174674d1",
+      "elf": "sha256:fb67d3979423a4550544b89ae05b003a8f0913d6b146d2b68900d2d5354f7bd2",
+      "manifest": "sha256:a12fb48e3cf0c1f12ba1d1fbc5a893ad083c31c80e1c63be4b6fdfd591a4fe8e",
+      "qualification": "sha256:32835231f5ddf847670a9596163cd03b75b4893880d579af4451c5a37f188373",
+      "sources": {
+        "instructions-module.cj1": "sha256:79d87630e21fcba6c3cd3000f2cf1e6d3a3315a05a0ab760df1ce71d1cfc6069",
+        "project": "sha256:63d8a5cc2e5a811b40114dd42933ed3726d5d9b5891f18147378c235dce1d920"
+      }
+    },
+    "startup": {
+      "archivedRun": {
+        "exit": 0,
+        "words": [
+          1,
+          0,
+          65555,
+          0,
+          42
+        ]
+      },
+      "buildID": "sha256:31b62808d592a1d7f8ea169baef2ca692ec766337cc5413e6d34b24d35368ebe",
+      "elf": "sha256:c30080700e3f06fe07cca85f4275d29365656802b274d8798b6a5da4ae2abaca",
+      "manifest": "sha256:a85e33001684e2686dc42209345669be8abd80564e489df6d1f74e3882081535",
+      "qualification": "sha256:cb1f9c90b1ddf51b2b9e68ebdbb1f2519f1e21419712ddbd5ab202ec646c6e2a",
+      "sources": {
+        "project": "sha256:71918444dd6081db4edf8e13cfb026417aa289aa3f8313988db4cb65823171f1"
+      }
+    }
+  },
+  "release": "R14/1",
+  "schema": "sha256:6c197676af83fe16f4975082e0e1ff7611637954f8b53220fb0268df59f6e5f2",
+  "status": "Accepted",
+  "target": "linux-sysv-amd64.aura-core1/1"
+}

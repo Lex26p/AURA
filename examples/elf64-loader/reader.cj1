@@ -1,0 +1,377 @@
+{
+  "id": "reader",
+  "types": [
+    {
+      "id": "Elf64Ehdr",
+      "layout": "C",
+      "fields": [
+        ["ident","Array<U8,16>"],
+        ["kind","U16"],
+        ["machine","U16"],
+        ["version","U32"],
+        ["entry","U64"],
+        ["phoff","U64"],
+        ["shoff","U64"],
+        ["flags","U32"],
+        ["ehsize","U16"],
+        ["phsize","U16"],
+        ["phnum","U16"],
+        ["shsize","U16"],
+        ["shnum","U16"],
+        ["shstrings","U16"]
+      ]
+    },
+    {
+      "id": "Elf64Phdr",
+      "layout": "C",
+      "fields": [
+        ["kind","U32"],
+        ["flags","U32"],
+        ["offset","U64"],
+        ["vaddr","U64"],
+        ["paddr","U64"],
+        ["filesz","U64"],
+        ["memsz","U64"],
+        ["align","U64"]
+      ]
+    },
+    {
+      "id": "Elf64Shdr",
+      "layout": "C",
+      "fields": [
+        ["name","U32"],
+        ["kind","U32"],
+        ["flags","U64"],
+        ["addr","U64"],
+        ["offset","U64"],
+        ["bytes","U64"],
+        ["link","U32"],
+        ["info","U32"],
+        ["align","U64"],
+        ["entsize","U64"]
+      ]
+    },
+    {
+      "id": "Elf64Sym",
+      "layout": "C",
+      "fields": [["name","U32"],["info","U8"],["other","U8"],["section","U16"],["value","U64"],["bytes","U64"]]
+    },
+    {"id":"Elf64Rela","layout":"C","fields":[["offset","U64"],["info","U64"],["addend","I64"]]},
+    {
+      "id": "ElfResult",
+      "variants": [
+        ["Ok","Unit"],
+        ["InvalidMagic","Unit"],
+        ["UnsupportedClass","Unit"],
+        ["UnsupportedMachine","Unit"],
+        ["InvalidHeader","Unit"],
+        ["InvalidSection","Unit"],
+        ["InvalidSegment","Unit"],
+        ["BoundsViolation","Unit"],
+        ["AlignmentViolation","Unit"],
+        ["DuplicateSymbol","Unit"],
+        ["UndefinedSymbol","Unit"],
+        ["UnsupportedRelocation","Unit"],
+        ["RelocationOverflow","Unit"],
+        ["MappingFailed","Unit"],
+        ["PermissionDenied","Unit"],
+        ["InvalidEntryPoint","Unit"],
+        ["InvalidSymbol","Unit"],
+        ["ResourceLimit","Unit"]
+      ]
+    },
+    {
+      "id": "Area",
+      "fields": [["fileOffset","U64"],["fileSize","U64"],["virtualAddress","U64"],["memorySize","U64"],["rights","U64"]]
+    },
+    {"id":"Patch","fields":[["area","U64"],["offset","U64"],["width","U64"],["value","U64"]]},
+    {
+      "id": "LoadPlan",
+      "fields": [
+        ["areas","Array<Area,128>"],
+        ["count","U64"],
+        ["bases","Array<U64,128>"],
+        ["slots","Array<U64,128>"],
+        ["deltas","Array<U64,128>"],
+        ["symtab","U64"],
+        ["patches","Vec<Patch>"],
+        ["symbols","U64"],
+        ["budget","U64"]
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "id": "fits",
+      "params": [["offset","U64"],["length","U64"],["total","U64"]],
+      "result": "Bool",
+      "locals": [],
+      "body": [["return",["and",["<=","offset","total"],["<=","length",["-","total","offset"]]]]]
+    },
+    {
+      "id": "overlapsBytes",
+      "params": [["left","U64"],["leftBytes","U64"],["right","U64"],["rightBytes","U64"]],
+      "result": "Bool",
+      "locals": [],
+      "body": [
+        ["return",
+          ["and",
+            ["and",["and",["!=","leftBytes",0],["!=","rightBytes",0]],["<","left",["+","right","rightBytes"]]],
+            ["<","right",["+","left","leftBytes"]]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "powerOrZero",
+      "params": [["n","U64"]],
+      "result": "Bool",
+      "locals": [],
+      "body": [["return",["or",["<=","n",1],["==",["bit.and","n",["-","n",1]],0]]]]
+    },
+    {
+      "id": "readByte",
+      "params": [["m","Mapping","mut"],["offset","U64"]],
+      "result": "U64",
+      "locals": [],
+      "body": [["with.loan","cell",["loan","Ref<U8>","m","offset",1],[["return",["as","U64",["load.ref","cell",0]]]]]]
+    },
+    {
+      "id": "headerAt",
+      "params": [["m","Mapping","mut"]],
+      "result": "Elf64Ehdr",
+      "locals": [],
+      "body": [["with.loan","v",["loan","Ref<Elf64Ehdr>","m",0,1],[["return",["load.ref","v",0]]]]]
+    },
+    {
+      "id": "segmentAt",
+      "params": [["m","Mapping","mut"],["h","Elf64Ehdr"],["i","U64"]],
+      "result": "Elf64Phdr",
+      "locals": [],
+      "body": [
+        ["with.loan","v",
+          ["loan","Ref<Elf64Phdr>","m",["+","h.phoff",["*","i",["as","U64",["sizeof","Elf64Phdr"]]]],1],
+          [["return",["load.ref","v",0]]]
+        ]
+      ]
+    },
+    {
+      "id": "sectionAt",
+      "params": [["m","Mapping","mut"],["h","Elf64Ehdr"],["i","U64"]],
+      "result": "Elf64Shdr",
+      "locals": [],
+      "body": [
+        ["with.loan","v",
+          ["loan","Ref<Elf64Shdr>","m",["+","h.shoff",["*","i",["as","U64",["sizeof","Elf64Shdr"]]]],1],
+          [["return",["load.ref","v",0]]]
+        ]
+      ]
+    },
+    {
+      "id": "symbolAt",
+      "params": [["m","Mapping","mut"],["table","Elf64Shdr"],["i","U64"]],
+      "result": "Elf64Sym",
+      "locals": [],
+      "body": [
+        ["with.loan","v",
+          ["loan","Ref<Elf64Sym>","m",["+","table.offset",["*","i",["as","U64",["sizeof","Elf64Sym"]]]],1],
+          [["return",["load.ref","v",0]]]
+        ]
+      ]
+    },
+    {
+      "id": "relaAt",
+      "params": [["m","Mapping","mut"],["table","Elf64Shdr"],["i","U64"]],
+      "result": "Elf64Rela",
+      "locals": [],
+      "body": [
+        ["with.loan","v",
+          ["loan","Ref<Elf64Rela>","m",["+","table.offset",["*","i",["as","U64",["sizeof","Elf64Rela"]]]],1],
+          [["return",["load.ref","v",0]]]
+        ]
+      ]
+    },
+    {
+      "id": "boundedName",
+      "params": [["m","Mapping","mut"],["table","Elf64Shdr"],["offset","U64"]],
+      "result": "Bool",
+      "locals": [["i","U64"]],
+      "body": [
+        ["if",[">=","offset","table.bytes"],[["return",false]],[]],
+        ["set","i","offset"],
+        ["while",["<","i","table.bytes"],
+          [
+            ["if",["==",["call","readByte","m",["+","table.offset","i"]],0],[["return",true]],[]],
+            ["if",[">=",["-","i","offset"],255],[["return",false]],[]],
+            ["set","i",["+","i",1]]
+          ]
+        ],
+        ["return",false]
+      ]
+    },
+    {
+      "id": "elfStatusWord",
+      "params": [["s","ElfResult"]],
+      "result": "U64",
+      "locals": [],
+      "body": [
+        ["match","s",
+          [
+            ["Ok",[["return",0]]],
+            ["InvalidMagic",[["return",1]]],
+            ["UnsupportedClass",[["return",2]]],
+            ["UnsupportedMachine",[["return",3]]],
+            ["InvalidHeader",[["return",4]]],
+            ["InvalidSection",[["return",5]]],
+            ["InvalidSegment",[["return",6]]],
+            ["BoundsViolation",[["return",7]]],
+            ["AlignmentViolation",[["return",8]]],
+            ["DuplicateSymbol",[["return",9]]],
+            ["UndefinedSymbol",[["return",10]]],
+            ["UnsupportedRelocation",[["return",11]]],
+            ["RelocationOverflow",[["return",12]]],
+            ["MappingFailed",[["return",13]]],
+            ["PermissionDenied",[["return",14]]],
+            ["InvalidEntryPoint",[["return",15]]],
+            ["InvalidSymbol",[["return",16]]],
+            ["ResourceLimit",[["return",17]]]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "validateHeader",
+      "params": [["h","Elf64Ehdr"],["length","U64"]],
+      "result": "ElfResult",
+      "locals": [["i","U64"]],
+      "body": [
+        ["if",
+          ["or",
+            ["or",
+              ["or",
+                ["!=",["as","U64",["get","h.ident",["as","USize",0]]],127],
+                ["!=",["as","U64",["get","h.ident",["as","USize",1]]],69]
+              ],
+              ["!=",["as","U64",["get","h.ident",["as","USize",2]]],76]
+            ],
+            ["!=",["as","U64",["get","h.ident",["as","USize",3]]],70]
+          ],
+          [["return",["variant","ElfResult","InvalidMagic"]]],
+          []
+        ],
+        ["if",
+          ["!=",["as","U64",["get","h.ident",["as","USize",4]]],2],
+          [["return",["variant","ElfResult","UnsupportedClass"]]],
+          []
+        ],
+        ["if",["!=",["as","U64","h.machine"],62],[["return",["variant","ElfResult","UnsupportedMachine"]]],[]],
+        ["if",
+          ["or",
+            ["or",
+              ["or",
+                ["or",
+                  ["or",
+                    ["or",
+                      ["!=",["as","U64",["get","h.ident",["as","USize",5]]],1],
+                      ["!=",["as","U64",["get","h.ident",["as","USize",6]]],1]
+                    ],
+                    ["not",
+                      ["or",
+                        ["==",["as","U64",["get","h.ident",["as","USize",7]]],0],
+                        ["==",["as","U64",["get","h.ident",["as","USize",7]]],3]
+                      ]
+                    ]
+                  ],
+                  ["!=",["as","U64","h.version"],1]
+                ],
+                ["!=",["as","U64","h.flags"],0]
+              ],
+              ["not",["or",["==",["as","U64","h.kind"],1],["==",["as","U64","h.kind"],2]]]
+            ],
+            ["!=",["as","U64","h.ehsize"],["as","U64",["sizeof","Elf64Ehdr"]]]
+          ],
+          [["return",["variant","ElfResult","InvalidHeader"]]],
+          []
+        ],
+        ["set","i",8],
+        ["while",["<","i",16],
+          [
+            ["if",
+              ["!=",["as","U64",["get","h.ident",["as","USize","i"]]],0],
+              [["return",["variant","ElfResult","InvalidHeader"]]],
+              []
+            ],
+            ["set","i",["+","i",1]]
+          ]
+        ],
+        ["if",
+          ["or",[">",["as","U64","h.shnum"],128],[">",["as","U64","h.phnum"],128]],
+          [["return",["variant","ElfResult","ResourceLimit"]]],
+          []
+        ],
+        ["if",["==",["as","U64","h.shnum"],0],
+          [
+            ["if",
+              ["not",["or",["==",["as","U64","h.shsize"],0],["==",["as","U64","h.shsize"],64]]],
+              [["return",["variant","ElfResult","InvalidHeader"]]],
+              []
+            ],
+            ["if",
+              ["or",["or",["!=","h.shoff",0],["!=",["as","U64","h.shstrings"],0]],["==",["as","U64","h.kind"],1]],
+              [["return",["variant","ElfResult","InvalidHeader"]]],
+              []
+            ]
+          ],
+          [
+            ["if",
+              ["or",
+                ["or",["!=",["as","U64","h.shsize"],["as","U64",["sizeof","Elf64Shdr"]]],["<","h.shoff",64]],
+                [">=",["as","U64","h.shstrings"],["as","U64","h.shnum"]]
+              ],
+              [["return",["variant","ElfResult","InvalidSection"]]],
+              []
+            ],
+            ["if",["!=",["%","h.shoff",8],0],[["return",["variant","ElfResult","AlignmentViolation"]]],[]],
+            ["if",
+              ["not",["call","fits","h.shoff",["*",["as","U64","h.shnum"],64],"length"]],
+              [["return",["variant","ElfResult","BoundsViolation"]]],
+              []
+            ]
+          ]
+        ],
+        ["if",["==",["as","U64","h.phnum"],0],
+          [
+            ["if",
+              ["or",["or",["!=","h.phoff",0],["!=",["as","U64","h.phsize"],0]],["==",["as","U64","h.kind"],2]],
+              [["return",["variant","ElfResult","InvalidHeader"]]],
+              []
+            ]
+          ],
+          [
+            ["if",
+              ["or",
+                ["or",["==",["as","U64","h.kind"],1],["!=",["as","U64","h.phsize"],["as","U64",["sizeof","Elf64Phdr"]]]],
+                ["<","h.phoff",64]
+              ],
+              [["return",["variant","ElfResult","InvalidHeader"]]],
+              []
+            ],
+            ["if",["!=",["%","h.phoff",8],0],[["return",["variant","ElfResult","AlignmentViolation"]]],[]],
+            ["if",
+              ["not",["call","fits","h.phoff",["*",["as","U64","h.phnum"],56],"length"]],
+              [["return",["variant","ElfResult","BoundsViolation"]]],
+              []
+            ]
+          ]
+        ],
+        ["if",["and",["==",["as","U64","h.kind"],1],["!=","h.entry",0]],[["return",["variant","ElfResult","InvalidHeader"]]],[]],
+        ["if",
+          ["call","overlapsBytes","h.phoff",["*",["as","U64","h.phnum"],56],"h.shoff",["*",["as","U64","h.shnum"],64]],
+          [["return",["variant","ElfResult","InvalidHeader"]]],
+          []
+        ],
+        ["return",["variant","ElfResult","Ok"]]
+      ]
+    }
+  ]
+}

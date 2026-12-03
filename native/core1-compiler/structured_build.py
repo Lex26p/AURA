@@ -14,6 +14,7 @@ ROOT = HERE.parents[1]
 FEATURES = {"closed-sums","generics","data-flow","target-sizes","structured-places"}
 R10_RECEIPT = "sha256:8c1b3c794a0858f3e78799693218a9b221fecc6e36634f8afe42802d0ed2c99e"
 R12_RECEIPT = "sha256:0cd8f20fecb38d674734fd248e03e28e96c5ae294250def4c1acde5088bab86a"
+R13_RECEIPT = "sha256:c651c771de73852bccfc9c6273d48df739ea2cfd5b6b7e06ca178fd4ea2e9495"
 
 
 def resolve(model, directory, source_size, output=None):
@@ -25,6 +26,8 @@ def resolve(model, directory, source_size, output=None):
     supported=FEATURES|{"data-model"} if extended else FEATURES
     if "memory-regions" in requested and extended:
         supported=supported|{"memory-regions"}
+        if "system-machine" in requested:
+            supported=supported|{"system-machine"}
     require(requested==supported,
             "incompatible capability in structured-places project")
     modules = []
@@ -74,7 +77,7 @@ def analyze(model,image):
     return Analysis(model,policy).run()
 
 
-def build(model, output, work, image, producer, origin):
+def build(model, output, work, image, producer, origin, provider_path=None):
     import sys
     import data_profile
     import structured_backend
@@ -95,7 +98,7 @@ def build(model, output, work, image, producer, origin):
     persisted=json.loads(admitted.read_bytes())
     if persisted!=plan:
         raise Diagnostic("SemanticIdentity","persisted plan differs from admission","backend","semantic")
-    program,link,objects=structured_backend.compile_native(persisted,work)
+    program,link,objects=structured_backend.compile_native(persisted,work,provider_path)
     if program.read_bytes()[:4]!=b"\x7fELF" or file_hash(program)!=link["artifactHash"]:
         raise Diagnostic("BackendIdentity","structured ELF","elf","backend")
     artifacts.update(objects)
@@ -122,6 +125,12 @@ def build(model, output, work, image, producer, origin):
             raise Diagnostic("CompilerIdentity","R12 accepted producer","bootstrap","frontend")
         profile.update(release="R13/1",previous="R12/1",acceptedReleaseManifest=R12_RECEIPT)
         backend="memory-regions/1 linux-sysv-amd64"
+    if plan.get("machineModel"):
+        previous=ROOT/"evidence/core1/r13-build-manifest.json"
+        if file_hash(previous)!=R13_RECEIPT or json.loads(previous.read_bytes())["producer"]!=manifest_producer(producer):
+            raise Diagnostic("CompilerIdentity","R13 accepted producer","bootstrap","frontend")
+        profile.update(release="R14/1",previous="R13/1",acceptedReleaseManifest=R13_RECEIPT)
+        backend="system-machine/1 linux-sysv-amd64"
     manifest={"format":"AURA.Core1.ProgramBuild/1","project":project["id"],"entry":project["entry"],
               "languageProfile":"Core1","profileVersion":project["profileVersion"],"abi":project["abi"],
               "requires":project["requires"],"catalogs":project["catalogs"],"sourceHash":file_hash(source),

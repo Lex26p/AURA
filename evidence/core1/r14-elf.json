@@ -1,0 +1,508 @@
+{
+  "acceptedImages": {
+    "executable": {
+      "anonymousPermissions": [
+        "r--p",
+        "r-xp",
+        "rw-p"
+      ],
+      "areas": [
+        [
+          1048576,
+          4096,
+          1,
+          1,
+          5,
+          12845252,
+          1,
+          0
+        ],
+        [
+          1052672,
+          8192,
+          40,
+          40,
+          3,
+          3952609410,
+          0,
+          1
+        ],
+        [
+          1056768,
+          4096,
+          0,
+          32,
+          3,
+          2097153,
+          0,
+          1
+        ],
+        [
+          1060864,
+          12288,
+          4,
+          4,
+          1,
+          49021226,
+          1,
+          1
+        ]
+      ],
+      "entry": 1048576,
+      "kind": 2,
+      "live": 0,
+      "patchedWords": [],
+      "pending": 0,
+      "sections": 8,
+      "symbols": 6
+    },
+    "gnuTools": {
+      "as": "GNU assembler (GNU Binutils for Ubuntu) 2.46",
+      "executableSHA256": "ea58b44076a1138a0a8beb1de3784bd778fd986290451989945473806833e085",
+      "ld": "GNU ld (GNU Binutils for Ubuntu) 2.46",
+      "objectSHA256": "012f125ce070c4a99dbd374d73078149541c6f6db41daa023853923be86e447f",
+      "relocations": "\nRelocation section '.rela.data' at offset 0x148 contains 7 entries:\n    Offset             Info             Type               Symbol's Value  Symbol's Name + Addend\n0000000000000000  0000000400000001 R_X86_64_64            0000000000000000 datum + 3\n0000000000000008  0000000300000002 R_X86_64_PC32          0000000000000000 entry - 4\n000000000000000c  0000000300000004 R_X86_64_PLT32         0000000000000000 entry - 4\n0000000000000010  000000020000000a R_X86_64_32            0000000000000000 stamp + 0\n0000000000000014  000000040000000b R_X86_64_32S           0000000000000000 datum + 0\n0000000000000018  0000000500000001 R_X86_64_64            0000000000000000 optional + 0\n0000000000000020  0000000100000001 R_X86_64_64            0000000000000000 .rodata + 0\n",
+      "segments": "\nElf file type is EXEC (Executable file)\nEntry point 0x100000\nThere are 4 program headers, starting at offset 64\n\nProgram Headers:\n  Type           Offset   VirtAddr           PhysAddr           FileSiz  MemSiz   Flg Align\n  LOAD           0x001000 0x0000000000100000 0x0000000000100000 0x000001 0x000001 R E 0x1000\n  LOAD           0x002000 0x0000000000101000 0x0000000000101000 0x000028 0x000028 RW  0x1000\n  LOAD           0x001000 0x0000000000102000 0x0000000000102000 0x000000 0x000020 RW  0x1000\n  LOAD           0x003000 0x0000000000103000 0x0000000000103000 0x000004 0x000004 R   0x1000\n\n Section to Segment mapping:\n  Segment Sections...\n   00     .text \n   01     .data \n   02     .bss \n   03     .rodata \n",
+      "symbols": "\nSymbol table '.symtab' contains 7 entries:\n   Num:    Value          Size Type    Bind   Vis      Ndx Name\n     0: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT  UND \n     1: 0000000000000000     0 SECTION LOCAL  DEFAULT    5 .rodata\n     2: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT    5 stamp\n     3: 0000000000000000     1 FUNC    GLOBAL DEFAULT    1 entry\n     4: 0000000000000000     0 NOTYPE  GLOBAL HIDDEN     2 datum\n     5: 0000000000000000     0 NOTYPE  WEAK   DEFAULT  UND optional\n     6: 0000000000000000     0 NOTYPE  GLOBAL DEFAULT    4 scratch\n"
+    },
+    "minimal": {
+      "anonymousPermissions": [],
+      "areas": [
+        [
+          1048576,
+          64,
+          1,
+          1,
+          5,
+          2818091,
+          1,
+          0
+        ]
+      ],
+      "entry": 0,
+      "kind": 1,
+      "live": 0,
+      "patchedWords": [],
+      "pending": 0,
+      "sections": 5,
+      "symbols": 0
+    },
+    "object": {
+      "anonymousPermissions": [],
+      "areas": [
+        [
+          1048576,
+          64,
+          1,
+          1,
+          5,
+          12845252,
+          1,
+          0
+        ],
+        [
+          1052672,
+          65,
+          40,
+          40,
+          3,
+          3952609410,
+          0,
+          1
+        ],
+        [
+          1056768,
+          112,
+          0,
+          32,
+          3,
+          2097153,
+          0,
+          1
+        ],
+        [
+          1060864,
+          112,
+          4,
+          4,
+          1,
+          49021226,
+          1,
+          1
+        ]
+      ],
+      "entry": 0,
+      "kind": 1,
+      "live": 0,
+      "patchedWords": [
+        [
+          1,
+          0,
+          8,
+          1052675
+        ],
+        [
+          1,
+          8,
+          4,
+          4294963188
+        ],
+        [
+          1,
+          12,
+          4,
+          4294963184
+        ],
+        [
+          1,
+          16,
+          4,
+          1060864
+        ],
+        [
+          1,
+          20,
+          4,
+          1052672
+        ],
+        [
+          1,
+          24,
+          8,
+          0
+        ],
+        [
+          1,
+          32,
+          8,
+          1060864
+        ]
+      ],
+      "pending": 0,
+      "sections": 9,
+      "symbols": 7
+    },
+    "unalignedWithRelocations": {
+      "anonymousPermissions": [],
+      "areas": [
+        [
+          2097445,
+          293,
+          5,
+          5,
+          5,
+          112984557,
+          1,
+          0
+        ],
+        [
+          2105352,
+          4104,
+          40,
+          72,
+          3,
+          2634352382,
+          0,
+          1
+        ]
+      ],
+      "entry": 2097445,
+      "kind": 2,
+      "live": 0,
+      "patchedWords": [
+        [
+          1,
+          0,
+          8,
+          2105355
+        ],
+        [
+          1,
+          8,
+          4,
+          4294959377
+        ],
+        [
+          1,
+          12,
+          4,
+          4294959373
+        ],
+        [
+          1,
+          16,
+          4,
+          2097446
+        ],
+        [
+          1,
+          20,
+          4,
+          2105352
+        ],
+        [
+          1,
+          24,
+          8,
+          0
+        ],
+        [
+          1,
+          32,
+          8,
+          2097446
+        ]
+      ],
+      "pending": 0,
+      "sections": 8,
+      "symbols": 10
+    }
+  },
+  "buildID": "sha256:6289c42cce0710a6f0cc356255414262071674e3dd3a5a20a56cf3efb1557c1e",
+  "elf": "sha256:80cee39c5222166d04935dd453c79623e21bc604a15fa59eda77507878a7ddcc",
+  "inputArchive": "sha256:8da0f85d539423dd66814119034628cefa0774607a0eae62f0ab78117d697beb",
+  "rejections": {
+    "address-overflow": {
+      "denyMprotect": false,
+      "failOnMapping": 0,
+      "input": "errors/address-overflow.elf",
+      "live": 0,
+      "pending": 0,
+      "published": false,
+      "status": "BoundsViolation"
+    },
+    "alignment": {
+      "denyMprotect": false,
+      "failOnMapping": 0,
+      "input": "errors/alignment.elf",
+      "live": 0,
+      "pending": 0,
+      "published": false,
+      "status": "AlignmentViolation"
+    },
+    "architecture": {
+      "denyMprotect": false,
+      "failOnMapping": 0,
+      "input": "errors/architecture.elf",
+      "live": 0,
+      "pending": 0,
+      "published": false,
+      "status": "UnsupportedMachine"
+    },
+    "class": {
+      "denyMprotect": false,
+      "failOnMapping": 0,
+      "input": "errors/class.elf",
+      "live": 0,
+      "pending": 0,
+      "published": false,
+      "status": "UnsupportedClass"
+    },
+    "duplicate": {
+      "denyMprotect": false,
+      "failOnMapping": 0,
+      "input": "errors/duplicate.elf",
+      "live": 0,
+      "pending": 0,
+      "published": false,
+      "status": "DuplicateSymbol"
+    },
+    "entry": {
+      "denyMprotect": false,
+      "failOnMapping": 0,
+      "input": "errors/entry.elf",
+      "live": 0,
+      "pending": 0,
+      "published": false,
+      "status": "InvalidEntryPoint"
+    },
+    "header-size": {
+      "denyMprotect": false,
+      "failOnMapping": 0,
+      "input": "errors/header-size.elf",
+      "live": 0,
+      "pending": 0,
+      "published": false,
+      "status": "InvalidHeader"
+    },
+    "magic": {
+      "denyMprotect": false,
+      "failOnMapping": 0,
+      "input": "errors/magic.elf",
+      "live": 0,
+      "pending": 0,
+      "published": false,
+      "status": "InvalidMagic"
+    },
+    "mapping-denied-after-first": {
+      "denyMprotect": false,
+      "failOnMapping": 2,
+      "input": "errors/mapping-denied-after-first.elf",
+      "live": 0,
+      "pending": 0,
+      "published": false,
+      "status": "MappingFailed"
+    },
+    "mmap-rlimit-as": {
+      "addressSpaceLimit": 6291456,
+      "denyMprotect": false,
+      "enlargedImageWithoutLimit": "Ok",
+      "failOnMapping": 0,
+      "independentMmapErrno": 12,
+      "input": "errors/mmap-rlimit-as.elf",
+      "live": 0,
+      "mmapBytes": 8388616,
+      "pending": 0,
+      "published": false,
+      "segment": 2,
+      "smallImageUnderLimit": "Ok",
+      "status": "MappingFailed"
+    },
+    "mprotect-denied": {
+      "denyMprotect": true,
+      "failOnMapping": 0,
+      "input": "errors/mprotect-denied.elf",
+      "live": 0,
+      "pending": 0,
+      "published": false,
+      "status": "PermissionDenied"
+    },
+    "out-of-range-symbol-name": {
+      "denyMprotect": false,
+      "failOnMapping": 0,
+      "input": "errors/out-of-range-symbol-name.elf",
+      "live": 0,
+      "pending": 0,
+      "published": false,
+      "status": "InvalidSymbol"
+    },
+    "relocation-bounds": {
+      "denyMprotect": false,
+      "failOnMapping": 0,
+      "input": "errors/relocation-bounds.elf",
+      "live": 0,
+      "pending": 0,
+      "published": false,
+      "status": "BoundsViolation"
+    },
+    "relocation-overflow": {
+      "denyMprotect": false,
+      "failOnMapping": 0,
+      "input": "errors/relocation-overflow.elf",
+      "live": 0,
+      "pending": 0,
+      "published": false,
+      "status": "RelocationOverflow"
+    },
+    "section-table": {
+      "denyMprotect": false,
+      "failOnMapping": 0,
+      "input": "errors/section-table.elf",
+      "live": 0,
+      "pending": 0,
+      "published": false,
+      "status": "InvalidSection"
+    },
+    "segment-outside": {
+      "denyMprotect": false,
+      "failOnMapping": 0,
+      "input": "errors/segment-outside.elf",
+      "live": 0,
+      "pending": 0,
+      "published": false,
+      "status": "BoundsViolation"
+    },
+    "segment-overlap": {
+      "denyMprotect": false,
+      "failOnMapping": 0,
+      "input": "errors/segment-overlap.elf",
+      "live": 0,
+      "pending": 0,
+      "published": false,
+      "status": "InvalidSegment"
+    },
+    "shared-guest-page": {
+      "denyMprotect": false,
+      "failOnMapping": 0,
+      "input": "errors/shared-guest-page.elf",
+      "live": 0,
+      "pending": 0,
+      "published": false,
+      "status": "InvalidSegment"
+    },
+    "string-table-index": {
+      "denyMprotect": false,
+      "failOnMapping": 0,
+      "input": "errors/string-table-index.elf",
+      "live": 0,
+      "pending": 0,
+      "published": false,
+      "status": "InvalidSection"
+    },
+    "symbol-table": {
+      "denyMprotect": false,
+      "failOnMapping": 0,
+      "input": "errors/symbol-table.elf",
+      "live": 0,
+      "pending": 0,
+      "published": false,
+      "status": "InvalidSection"
+    },
+    "table-offset-overflow": {
+      "denyMprotect": false,
+      "failOnMapping": 0,
+      "input": "errors/table-offset-overflow.elf",
+      "live": 0,
+      "pending": 0,
+      "published": false,
+      "status": "BoundsViolation"
+    },
+    "unknown-external": {
+      "denyMprotect": false,
+      "failOnMapping": 0,
+      "input": "errors/unknown-external.elf",
+      "live": 0,
+      "pending": 0,
+      "published": false,
+      "status": "UndefinedSymbol"
+    },
+    "unknown-relocation": {
+      "denyMprotect": false,
+      "failOnMapping": 0,
+      "input": "errors/unknown-relocation.elf",
+      "live": 0,
+      "pending": 0,
+      "published": false,
+      "status": "UnsupportedRelocation"
+    },
+    "unused-undefined": {
+      "denyMprotect": false,
+      "failOnMapping": 0,
+      "input": "errors/unused-undefined.elf",
+      "live": 0,
+      "pending": 0,
+      "published": false,
+      "status": "UndefinedSymbol"
+    },
+    "writable-executable": {
+      "denyMprotect": false,
+      "failOnMapping": 0,
+      "input": "errors/writable-executable.elf",
+      "live": 0,
+      "pending": 0,
+      "published": false,
+      "status": "InvalidSegment"
+    }
+  },
+  "sourceFiles": {
+    "main.cj1": "sha256:7128fc4cf607f4c86232d16b496cf61cf0b0e24c76c7a644c4ec334275ed8e91",
+    "mapper.cj1": "sha256:d36a5399df7a11cf5bb5e8499cd3ebfb7d2ef2f8a5c7baaae103070c5ccb9eb6",
+    "project": "sha256:8983277cb6ba5aba92928e932f63a0c7384691a0781a4053408cd5ad1bc45a95",
+    "reader.cj1": "sha256:f225157977318dd220b245112d88ae7e29ae639e831c14f312b5a8fe9994fb68",
+    "relocations.cj1": "sha256:d6c3849d1b5400f66eababca606a5a4b8f415e86bd1c7595f447cd4070e9572c",
+    "symbols.cj1": "sha256:96828223478282fc8902c993e9f3e54930004f25a949677eebb9ba9d1b5b1e27",
+    "validator.cj1": "sha256:4a50dce9f0a085dedb9e419b34fc3f4f4edca53602fbc287bf2e83507324ea75"
+  },
+  "status": "Accepted",
+  "test": "sha256:456a3bc9fa368ca0b6cbf1dc174d20c6023732f6ce9daf5e9c6df38a4016f56d"
+}

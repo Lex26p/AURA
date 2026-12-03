@@ -1,0 +1,246 @@
+{
+  "id": "symbols",
+  "types": [],
+  "functions": [
+    {
+      "id": "sameName",
+      "params": [["m","Mapping","mut"],["strings","Elf64Shdr"],["a","U64"],["b","U64"]],
+      "result": "Bool",
+      "locals": [["x","U64"],["y","U64"]],
+      "body": [
+        ["set","a",["+","strings.offset","a"]],
+        ["set","b",["+","strings.offset","b"]],
+        ["while",true,
+          [
+            ["set","x",["call","readByte","m","a"]],
+            ["set","y",["call","readByte","m","b"]],
+            ["if",["!=","x","y"],[["return",false]],[]],
+            ["if",["==","x",0],[["return",true]],[]],
+            ["set","a",["+","a",1]],
+            ["set","b",["+","b",1]]
+          ]
+        ],
+        ["return",false]
+      ]
+    },
+    {
+      "id": "validateSymbol",
+      "params": [["m","Mapping","mut"],["h","Elf64Ehdr"],["table","Elf64Shdr"],["strings","Elf64Shdr"],["s","Elf64Sym"],["i","U64"]],
+      "result": "ElfResult",
+      "locals": [["sh","Elf64Shdr"],["bind","U64"],["typ","U64"],["offset","U64"]],
+      "body": [
+        ["set","bind",["shr",["as","U64","s.info"],4]],
+        ["set","typ",["bit.and",["as","U64","s.info"],15]],
+        ["if",
+          ["or",
+            ["or",["or",[">","bind",2],[">","typ",4]],[">",["as","U64","s.other"],3]],
+            ["!=",["<","i",["as","U64","table.info"]],["==","bind",0]]
+          ],
+          [["return",["variant","ElfResult","InvalidSymbol"]]],
+          []
+        ],
+        ["if",
+          ["not",["call","boundedName","m","strings",["as","U64","s.name"]]],
+          [["return",["variant","ElfResult","InvalidSymbol"]]],
+          []
+        ],
+        ["if",["==","i",0],
+          [
+            ["if",
+              ["or",
+                ["or",
+                  ["or",
+                    ["or",["or",["!=",["as","U64","s.name"],0],["!=",["as","U64","s.info"],0]],["!=",["as","U64","s.other"],0]],
+                    ["!=",["as","U64","s.section"],0]
+                  ],
+                  ["!=","s.value",0]
+                ],
+                ["!=","s.bytes",0]
+              ],
+              [["return",["variant","ElfResult","InvalidSymbol"]]],
+              []
+            ],
+            ["return",["variant","ElfResult","Ok"]]
+          ],
+          []
+        ],
+        ["if",
+          ["and",["==","typ",3],
+            ["or",
+              ["or",["!=","bind",0],["==",["as","U64","s.section"],0]],
+              [">=",["as","U64","s.section"],["as","U64","h.shnum"]]
+            ]
+          ],
+          [["return",["variant","ElfResult","InvalidSymbol"]]],
+          []
+        ],
+        ["if",
+          ["and",["==","typ",4],["or",["!=","bind",0],["!=",["as","U64","s.section"],65521]]],
+          [["return",["variant","ElfResult","InvalidSymbol"]]],
+          []
+        ],
+        ["if",
+          ["and",["!=","bind",0],["==",["call","readByte","m",["+","strings.offset",["as","U64","s.name"]]],0]],
+          [["return",["variant","ElfResult","InvalidSymbol"]]],
+          []
+        ],
+        ["if",["==",["as","U64","s.section"],0],
+          [
+            ["if",
+              ["or",["or",["==","bind",0],["!=","s.value",0]],["!=","s.bytes",0]],
+              [["return",["variant","ElfResult","InvalidSymbol"]]],
+              []
+            ],
+            ["return",["variant","ElfResult","Ok"]]
+          ],
+          []
+        ],
+        ["if",["==",["as","U64","s.section"],65521],[["return",["variant","ElfResult","Ok"]]],[]],
+        ["if",[">=",["as","U64","s.section"],["as","U64","h.shnum"]],[["return",["variant","ElfResult","InvalidSymbol"]]],[]],
+        ["set","sh",["call","sectionAt","m","h",["as","U64","s.section"]]],
+        ["set","offset","s.value"],
+        ["if",["==",["as","U64","h.kind"],2],
+          [
+            ["if",["<","offset","sh.addr"],[["return",["variant","ElfResult","InvalidSymbol"]]],[]],
+            ["set","offset",["-","offset","sh.addr"]]
+          ],
+          []
+        ],
+        ["if",["not",["call","fits","offset","s.bytes","sh.bytes"]],[["return",["variant","ElfResult","InvalidSymbol"]]],[]],
+        ["return",["variant","ElfResult","Ok"]]
+      ]
+    },
+    {
+      "id": "prepareSymbols",
+      "params": [["m","Mapping","mut"],["h","Elf64Ehdr"],["plan","LoadPlan","mut"]],
+      "result": "ElfResult",
+      "locals": [
+        ["table","Elf64Shdr"],
+        ["strings","Elf64Shdr"],
+        ["s","Elf64Sym"],
+        ["t","Elf64Sym"],
+        ["i","U64"],
+        ["j","U64"],
+        ["count","U64"],
+        ["res","ElfResult"],
+        ["checkedAddress","U64"]
+      ],
+      "body": [
+        ["if",["==","plan.symtab",0],[["return",["variant","ElfResult","Ok"]]],[]],
+        ["set","table",["call","sectionAt","m","h","plan.symtab"]],
+        ["set","strings",["call","sectionAt","m","h",["as","U64","table.link"]]],
+        ["set","count",["/","table.bytes",24]],
+        ["set","plan.symbols","count"],
+        ["set","i",0],
+        ["while",["<","i","count"],
+          [
+            ["set","s",["call","symbolAt","m","table","i"]],
+            ["set","res",["call","validateSymbol","m","h","table","strings","s","i"]],
+            ["if",["not",["is","res","Ok"]],[["return","res"]],[]],
+            ["if",
+              ["and",["!=",["as","U64","s.section"],0],["==",["shr",["as","U64","s.info"],4],1]],
+              [
+                ["set","j",["as","U64","table.info"]],
+                ["while",["<","j","i"],
+                  [
+                    ["set","t",["call","symbolAt","m","table","j"]],
+                    ["if",
+                      ["and",
+                        ["and",["!=",["as","U64","t.section"],0],["==",["shr",["as","U64","t.info"],4],1]],
+                        ["call","sameName","m","strings",["as","U64","s.name"],["as","U64","t.name"]]
+                      ],
+                      [["return",["variant","ElfResult","DuplicateSymbol"]]],
+                      []
+                    ],
+                    ["set","j",["+","j",1]]
+                  ]
+                ]
+              ],
+              []
+            ],
+            ["set","i",["+","i",1]]
+          ]
+        ],
+        ["set","i",["as","U64","table.info"]],
+        ["while",["<","i","count"],
+          [
+            ["set","s",["call","symbolAt","m","table","i"]],
+            ["if",["==",["as","U64","s.section"],0],
+              [
+                ["set","res",["call","symbolAddress","m","h","plan","i","checkedAddress"]],
+                ["if",["not",["is","res","Ok"]],[["return","res"]],[]]
+              ],
+              []
+            ],
+            ["set","i",["+","i",1]]
+          ]
+        ],
+        ["return",["variant","ElfResult","Ok"]]
+      ]
+    },
+    {
+      "id": "symbolAddress",
+      "params": [["m","Mapping","mut"],["h","Elf64Ehdr"],["plan","LoadPlan","mut"],["number","U64"],["address","U64","mut"]],
+      "result": "ElfResult",
+      "locals": [
+        ["table","Elf64Shdr"],
+        ["strings","Elf64Shdr"],
+        ["s","Elf64Sym"],
+        ["t","Elf64Sym"],
+        ["pick","Elf64Sym"],
+        ["i","U64"],
+        ["found","Bool"],
+        ["sh","Elf64Shdr"]
+      ],
+      "body": [
+        ["set","address",0],
+        ["if",["==","number",0],[["return",["variant","ElfResult","Ok"]]],[]],
+        ["if",[">=","number","plan.symbols"],[["return",["variant","ElfResult","InvalidSymbol"]]],[]],
+        ["set","table",["call","sectionAt","m","h","plan.symtab"]],
+        ["set","strings",["call","sectionAt","m","h",["as","U64","table.link"]]],
+        ["set","s",["call","symbolAt","m","table","number"]],
+        ["if",
+          ["!=",["shr",["as","U64","s.info"],4],0],
+          [
+            ["set","found",false],
+            ["set","i",["as","U64","table.info"]],
+            ["while",["<","i","plan.symbols"],
+              [
+                ["set","t",["call","symbolAt","m","table","i"]],
+                ["if",
+                  ["and",
+                    ["and",["!=",["as","U64","t.section"],0],
+                      ["call","sameName","m","strings",["as","U64","s.name"],["as","U64","t.name"]]
+                    ],
+                    ["or",["not","found"],["==",["shr",["as","U64","t.info"],4],1]]
+                  ],
+                  [["set","pick","t"],["set","found",true]],
+                  []
+                ],
+                ["set","i",["+","i",1]]
+              ]
+            ],
+            ["if",["not","found"],
+              [
+                ["if",["==",["shr",["as","U64","s.info"],4],2],[["return",["variant","ElfResult","Ok"]]],[]],
+                ["return",["variant","ElfResult","UndefinedSymbol"]]
+              ],
+              []
+            ],
+            ["set","s","pick"]
+          ],
+          []
+        ],
+        ["if",["==",["as","U64","s.section"],65521],[["set","address","s.value"],["return",["variant","ElfResult","Ok"]]],[]],
+        ["if",["==",["as","U64","s.section"],0],[["return",["variant","ElfResult","UndefinedSymbol"]]],[]],
+        ["set","sh",["call","sectionAt","m","h",["as","U64","s.section"]]],
+        ["if",["==",["bit.and","sh.flags",2],0],[["return",["variant","ElfResult","InvalidSymbol"]]],[]],
+        ["if",["==",["as","U64","h.kind"],1],
+          [["set","address",["+",["get","plan.bases",["as","USize",["as","U64","s.section"]]],"s.value"]]],
+          [["set","address","s.value"]]
+        ],
+        ["return",["variant","ElfResult","Ok"]]
+      ]
+    }
+  ]
+}

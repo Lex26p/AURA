@@ -337,12 +337,22 @@ class Function:
 def encode(plan):
     entry = asm_name(plan["entry"])
     exit_status = ["call aura_region_finished", "testl %eax,%eax", "cmovzl (%rsp),%eax", "movl %eax,%edi"] if plan.get("regionModel") else ["movl (%rsp),%edi"]
+    if plan.get("machineModel"):
+        import machine_ops
+        if "aura_machine_finished" in machine_ops.symbols(plan):
+            exit_status[1:1]=["testl %eax,%eax","jnz .Laura_root_status","call aura_machine_finished",".Laura_root_status:"]
     startup = [".section .text.start,\"ax\",@progbits", ".globl _start", ".type _start,@function",
                "_start:", "andq $-16,%rsp", "subq $16,%rsp", "movq %rsp,%rdi", "xorl %esi,%esi",
                "call " + entry, *exit_status, "call aura_r11_stop", "ud2", ".size _start,.-_start"]
+    if plan.get("machineModel"):
+        from machine_startup import entry as machine_entry
+        startup=machine_entry(plan,startup)
     lines = list(startup)
     emitter = Function
-    if plan.get("regionModel"):
+    if plan.get("machineModel"):
+        from machine_profile import MachineFunction
+        emitter = MachineFunction
+    elif plan.get("regionModel"):
         from region_backend import RegionFunction
         emitter = RegionFunction
     elif plan.get("dataModel"):
@@ -362,10 +372,16 @@ def verify_calls(plan, obj):
         from region_platform import PLATFORM_SYMBOLS
         platform.difference_update({"aura_r11_reserve","aura_r11_drop"})
         platform.update(PLATFORM_SYMBOLS)
+    if plan.get("machineModel"):
+        import machine_abi_backend, machine_ops, machine_startup
+        platform.update(machine_abi_backend.symbols(plan),machine_ops.symbols(plan),machine_startup.symbols(plan["startup"]))
+        platform.update(("aura_machine_file_io","aura_machine_protect","aura_machine_access"))
     external = {s.name for s in obj.by_name.values() if s.section == "UND"}
     if not external <= platform:
         raise ValueError(f"unadmitted platform calls: {external - platform}")
     expected_symbols = set(symbols) | {"_start"}
+    if plan.get("machineModel") and plan["startup"]:
+        expected_symbols.add(plan["startup"]["symbol"])
     functions = {s.name for s in obj.by_name.values() if s.kind == 2 and s.section != "UND"}
     if functions != expected_symbols:
         raise ValueError("native function set differs from admitted definitions")
@@ -397,7 +413,7 @@ def verify_calls(plan, obj):
     return summary
 
 
-def compile_native(plan, work):
+def compile_native(plan, work, provider_path=None):
     """Assemble admitted native bodies and verify their linked bytes and relocations."""
     work = Path(work).resolve()
     asm = work / "structured.s"
@@ -412,21 +428,45 @@ def compile_native(plan, work):
     command([tools["cc"],*CC_FLAGS,source,"-o",runtime],work)
     objects = [app, runtime]
     sources = [source, script]
+    machine_receipt = {}
+    generated = [asm]
     if plan.get("regionModel"):
         provider = RUNTIME / "regions.c"
+        if plan.get("machineModel"):
+            sources.append(provider)
+            provider = RUNTIME / "machine_regions.c"
         region_object = work / "regions.o"
         command([tools["cc"],*CC_FLAGS,provider,"-o",region_object],work)
         objects.append(region_object)
         sources.extend([provider, RUNTIME / "regions.h"])
+    if plan.get("machineModel"):
+        import machine_abi_backend, machine_ops, machine_startup
+        if plan["startup"]:
+            startup_s = work/"startup.s"
+            startup_o = work/"startup.o"
+            startup_s.write_bytes(machine_startup.assembly(plan["startup"]))
+            command([tools["as"],"--64",startup_s,"-o",startup_o],work)
+            objects.append(startup_o)
+            generated.append(startup_s)
+        for extra_objects,extra_sources,details in (
+                machine_abi_backend.objects(plan,work,tools,provider_path),
+                machine_ops.objects(plan,work,tools)):
+            objects.extend(extra_objects)
+            for path in extra_sources:
+                if path.parent == work:
+                    generated.append(path)
+                else:
+                    sources.append(path)
+            machine_receipt.update(details)
     command([tools["ld"],*LD_FLAGS,"-T",script,*objects,"-o",program],work)
     entry = asm_name(plan["entry"])
     obj = elf.File(app.read_bytes(),1)
     calls = verify_calls(plan,obj)
     validation = inspect_image(program,tools["nm"],{app.name:obj},{},entry)
-    receipt = {"format":"AURA.Core1.StructuredLink/1","entry":entry,"validation":validation,
+    receipt = {**machine_receipt,"format":"AURA.Core1.StructuredLink/1","entry":entry,"validation":validation,
                "functions":calls,
                "artifactHash":file_hash(program),"sources":{p.name:file_hash(p) for p in sources},
                "objectHashes":{p.name:file_hash(p) for p in objects},"ccFlags":CC_FLAGS,"ldFlags":LD_FLAGS,
                "tools":{name:{"hash":file_hash(path),"version":command([path,"--version"],work).splitlines()[0]}
                         for name,path in tools.items()}}
-    return program, receipt, {p.name:p for p in [asm,*objects]}
+    return program, receipt, {p.name:p for p in [*generated,*objects]}

@@ -1,0 +1,233 @@
+{
+  "id": "mapper",
+  "types": [],
+  "functions": [
+    {
+      "id": "copyBytes",
+      "params": [["m","Mapping","mut"],["d","Mapping","mut"],["offset","U64"],["destination","U64"],["length","U64"]],
+      "result": "Unit",
+      "locals": [["i","U64"]],
+      "body": [
+        ["if",["!=","length",0],
+          [
+            ["with.loan","src",
+              ["loan","Ref<U8>","m","offset","length"],
+              [
+                ["with.loan","dst",
+                  ["loan","Mut<U8>","d","destination","length"],
+                  [
+                    ["set","i",0],
+                    ["while",["<","i","length"],[["store.ref","dst","i",["load.ref","src","i"]],["set","i",["+","i",1]]]]
+                  ]
+                ]
+              ]
+            ]
+          ],
+          []
+        ],
+        ["return"]
+      ]
+    },
+    {
+      "id": "clearTail",
+      "params": [["d","Mapping","mut"],["first","U64"],["end","U64"]],
+      "result": "Unit",
+      "locals": [["i","U64"]],
+      "body": [
+        ["if",["<","first","end"],
+          [
+            ["with.loan","dst",
+              ["loan","Mut<U8>","d","first",["-","end","first"]],
+              [
+                ["set","i",0],
+                ["while",["<","i",["-","end","first"]],[["store.ref","dst","i",["as","U8",0]],["set","i",["+","i",1]]]]
+              ]
+            ]
+          ],
+          []
+        ],
+        ["return"]
+      ]
+    },
+    {
+      "id": "adler",
+      "params": [["d","Mapping","mut"],["first","U64"],["length","U64"]],
+      "result": "U64",
+      "locals": [["a","U64"],["b","U64"],["i","U64"]],
+      "body": [
+        ["set","a",1],
+        ["with.loan","span",["loan","Ref<U8>","d","first","length"],
+          [
+            ["set","i",0],
+            ["while",["<","i","length"],
+              [
+                ["set","a",["%",["+","a",["as","U64",["load.ref","span","i"]]],65521]],
+                ["set","b",["%",["+","b","a"],65521]],
+                ["set","i",["+","i",1]]
+              ]
+            ]
+          ]
+        ],
+        ["return",["+",["*","b",65536],"a"]]
+      ]
+    },
+    {
+      "id": "applyPatch",
+      "params": [["d","Mapping","mut"],["p","Patch"],["prefix","U64"]],
+      "result": "Unit",
+      "locals": [["i","U64"],["value","U64"]],
+      "body": [
+        ["set","value","p.value"],
+        ["with.loan","dst",
+          ["loan","Mut<U8>","d",["+","p.offset","prefix"],"p.width"],
+          [
+            ["set","i",0],
+            ["while",["<","i","p.width"],
+              [
+                ["store.ref","dst","i",["as","U8",["bit.and","value",255]]],
+                ["set","value",["shr","value",8]],
+                ["set","i",["+","i",1]]
+              ]
+            ]
+          ]
+        ],
+        ["return"]
+      ]
+    },
+    {
+      "id": "peekPatch",
+      "params": [["d","Mapping","mut"],["p","Patch"],["prefix","U64"]],
+      "result": "U64",
+      "locals": [["i","U64"],["result","U64"]],
+      "body": [
+        ["with.loan","src",
+          ["loan","Ref<U8>","d",["+","p.offset","prefix"],"p.width"],
+          [
+            ["set","i",0],
+            ["while",["<","i","p.width"],
+              [
+                ["set","result",["bit.or","result",["shl",["as","U64",["load.ref","src","i"]],["*","i",8]]]],
+                ["set","i",["+","i",1]]
+              ]
+            ]
+          ]
+        ],
+        ["return","result"]
+      ]
+    },
+    {
+      "id": "mapImage",
+      "params": [["m","Mapping","mut"],["h","Elf64Ehdr"],["plan","LoadPlan","mut"],["fault","U64"],["hold","U64"]],
+      "result": "ElfResult",
+      "locals": [
+        ["images","Array<Mapping,128>"],
+        ["i","U64"],
+        ["a","Area"],
+        ["p","Patch"],
+        ["status","RegionStatus"],
+        ["badWrite","U64"],
+        ["badExec","U64"],
+        ["provider","U64"],
+        ["value","U64"]
+      ],
+      "body": [
+        ["set","i",0],
+        ["while",["<","i","plan.count"],
+          [
+            ["set","a",["get","plan.areas",["as","USize","i"]]],
+            ["set","provider",0],
+            ["if",["==","fault",["+","i",1]],[["set","provider",1]],[]],
+            ["set","status",
+              ["region.anon",["at","images",["as","USize","i"]],
+                ["+","a.memorySize",["%","a.virtualAddress",4096]],
+                4096,
+                3,
+                "provider"
+              ]
+            ],
+            ["if",["not",["is","status","Ok"]],[["return",["variant","ElfResult","MappingFailed"]]],[]],
+            ["do",
+              ["call","copyBytes","m",["at","images",["as","USize","i"]],"a.fileOffset",["%","a.virtualAddress",4096],"a.fileSize"]
+            ],
+            ["do",
+              ["call","clearTail",["at","images",["as","USize","i"]],
+                ["+","a.fileSize",["%","a.virtualAddress",4096]],
+                ["+","a.memorySize",["%","a.virtualAddress",4096]]
+              ]
+            ],
+            ["set","i",["+","i",1]]
+          ]
+        ],
+        ["set","i",0],
+        ["while",
+          ["<","i",["as","U64",["len","plan.patches"]]],
+          [
+            ["set","p",["get","plan.patches",["as","USize","i"]]],
+            ["do",
+              ["call","applyPatch",["at","images",["as","USize","p.area"]],"p",
+                ["%",["field",["get","plan.areas",["as","USize","p.area"]],"virtualAddress"],4096]
+              ]
+            ],
+            ["set","i",["+","i",1]]
+          ]
+        ],
+        ["set","i",0],
+        ["while",["<","i","plan.count"],
+          [
+            ["set","a",["get","plan.areas",["as","USize","i"]]],
+            ["set","status",["region.protect",["at","images",["as","USize","i"]],"a.rights"]],
+            ["if",["not",["is","status","Ok"]],[["return",["variant","ElfResult","PermissionDenied"]]],[]],
+            ["set","i",["+","i",1]]
+          ]
+        ],
+        ["write",1],
+        ["write",["as","U64","h.kind"]],
+        ["write",["as","U64","h.shnum"]],
+        ["write","plan.count"],
+        ["write","plan.symbols"],
+        ["write",["as","U64",["len","plan.patches"]]],
+        ["write","h.entry"],
+        ["set","i",0],
+        ["while",["<","i","plan.count"],
+          [
+            ["set","a",["get","plan.areas",["as","USize","i"]]],
+            ["set","badWrite",0],
+            ["set","badExec",0],
+            ["set","status",["region.access",["at","images",["as","USize","i"]],["%","a.virtualAddress",4096],1,3]],
+            ["if",["is","status","Permission"],[["set","badWrite",1]],[]],
+            ["set","status",["region.access",["at","images",["as","USize","i"]],["%","a.virtualAddress",4096],1,4]],
+            ["if",["is","status","Permission"],[["set","badExec",1]],[]],
+            ["write","a.virtualAddress"],
+            ["write","a.fileOffset"],
+            ["write","a.fileSize"],
+            ["write","a.memorySize"],
+            ["write","a.rights"],
+            ["write",["call","adler",["at","images",["as","USize","i"]],["%","a.virtualAddress",4096],"a.memorySize"]],
+            ["write","badWrite"],
+            ["write","badExec"],
+            ["set","i",["+","i",1]]
+          ]
+        ],
+        ["set","i",0],
+        ["while",
+          ["<","i",["as","U64",["len","plan.patches"]]],
+          [
+            ["set","p",["get","plan.patches",["as","USize","i"]]],
+            ["set","value",
+              ["call","peekPatch",["at","images",["as","USize","p.area"]],"p",
+                ["%",["field",["get","plan.areas",["as","USize","p.area"]],"virtualAddress"],4096]
+              ]
+            ],
+            ["write","p.area"],
+            ["write","p.offset"],
+            ["write","p.width"],
+            ["write","value"],
+            ["set","i",["+","i",1]]
+          ]
+        ],
+        ["if",["==","hold",1],[["do",["read"]]],[]],
+        ["return",["variant","ElfResult","Ok"]]
+      ]
+    }
+  ]
+}

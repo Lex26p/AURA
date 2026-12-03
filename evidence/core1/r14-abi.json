@@ -1,0 +1,1086 @@
+{
+  "adapterObject": "sha256:5a9c9933f267e183bb915e92a930b3f764e9bd843734909faf124a066b7ad13f",
+  "adapterSource": "sha256:3f55e049f105177b37b0e13701ddd20839b0f8dfaf94a350b0b2d6749993dfb1",
+  "buildID": "sha256:7d5db6ee2ef4cb8503a4e5c027a09503a6748bccec49b7c77d5b71e7bf576d71",
+  "conventions": {
+    "BoxIdentity": {
+      "args": [
+        {
+          "align": 8,
+          "bytes": 24,
+          "classes": [
+            "MEMORY"
+          ],
+          "stack": 0,
+          "type": "Box"
+        }
+      ],
+      "classes": [
+        "MEMORY"
+      ],
+      "resultRegisters": [],
+      "sret": true,
+      "stackBytes": 32
+    },
+    "Mix": {
+      "args": [
+        {
+          "align": 8,
+          "bytes": 16,
+          "classes": [
+            "SSE",
+            "INTEGER"
+          ],
+          "registers": [
+            [
+              0,
+              "xmm0",
+              8
+            ],
+            [
+              8,
+              "rdi",
+              8
+            ]
+          ],
+          "type": "Mixed"
+        }
+      ],
+      "classes": [
+        "SSE",
+        "INTEGER"
+      ],
+      "resultRegisters": [
+        [
+          0,
+          "xmm0",
+          8
+        ],
+        [
+          8,
+          "rax",
+          8
+        ]
+      ],
+      "sret": false,
+      "stackBytes": 0
+    },
+    "Packed": {
+      "args": [
+        {
+          "align": 1,
+          "bytes": 9,
+          "classes": [
+            "MEMORY"
+          ],
+          "stack": 0,
+          "type": "PackedWord"
+        }
+      ],
+      "classes": [
+        "INTEGER"
+      ],
+      "resultRegisters": [
+        [
+          0,
+          "rax",
+          8
+        ]
+      ],
+      "sret": false,
+      "stackBytes": 16
+    },
+    "Padding": {
+      "args": [
+        {
+          "align": 16,
+          "bytes": 16,
+          "classes": [
+            "INTEGER",
+            "NO_CLASS"
+          ],
+          "registers": [
+            [
+              0,
+              "rdi",
+              8
+            ]
+          ],
+          "type": "Padded"
+        },
+        {
+          "align": 8,
+          "bytes": 8,
+          "classes": [
+            "INTEGER"
+          ],
+          "registers": [
+            [
+              0,
+              "rsi",
+              8
+            ]
+          ],
+          "type": "U64"
+        },
+        {
+          "align": 8,
+          "bytes": 8,
+          "classes": [
+            "INTEGER"
+          ],
+          "registers": [
+            [
+              0,
+              "rdx",
+              8
+            ]
+          ],
+          "type": "U64"
+        },
+        {
+          "align": 8,
+          "bytes": 8,
+          "classes": [
+            "INTEGER"
+          ],
+          "registers": [
+            [
+              0,
+              "rcx",
+              8
+            ]
+          ],
+          "type": "U64"
+        },
+        {
+          "align": 8,
+          "bytes": 8,
+          "classes": [
+            "INTEGER"
+          ],
+          "registers": [
+            [
+              0,
+              "r8",
+              8
+            ]
+          ],
+          "type": "U64"
+        },
+        {
+          "align": 8,
+          "bytes": 8,
+          "classes": [
+            "INTEGER"
+          ],
+          "registers": [
+            [
+              0,
+              "r9",
+              8
+            ]
+          ],
+          "type": "U64"
+        }
+      ],
+      "classes": [
+        "INTEGER",
+        "NO_CLASS"
+      ],
+      "resultRegisters": [
+        [
+          0,
+          "rax",
+          8
+        ]
+      ],
+      "sret": false,
+      "stackBytes": 0
+    },
+    "Pressure": {
+      "args": [
+        {
+          "align": 8,
+          "bytes": 8,
+          "classes": [
+            "INTEGER"
+          ],
+          "registers": [
+            [
+              0,
+              "rdi",
+              8
+            ]
+          ],
+          "type": "U64"
+        },
+        {
+          "align": 8,
+          "bytes": 8,
+          "classes": [
+            "INTEGER"
+          ],
+          "registers": [
+            [
+              0,
+              "rsi",
+              8
+            ]
+          ],
+          "type": "U64"
+        },
+        {
+          "align": 8,
+          "bytes": 8,
+          "classes": [
+            "INTEGER"
+          ],
+          "registers": [
+            [
+              0,
+              "rdx",
+              8
+            ]
+          ],
+          "type": "U64"
+        },
+        {
+          "align": 8,
+          "bytes": 8,
+          "classes": [
+            "INTEGER"
+          ],
+          "registers": [
+            [
+              0,
+              "rcx",
+              8
+            ]
+          ],
+          "type": "U64"
+        },
+        {
+          "align": 8,
+          "bytes": 8,
+          "classes": [
+            "INTEGER"
+          ],
+          "registers": [
+            [
+              0,
+              "r8",
+              8
+            ]
+          ],
+          "type": "U64"
+        },
+        {
+          "align": 8,
+          "bytes": 16,
+          "classes": [
+            "INTEGER",
+            "INTEGER"
+          ],
+          "stack": 0,
+          "type": "Pair"
+        },
+        {
+          "align": 8,
+          "bytes": 8,
+          "classes": [
+            "INTEGER"
+          ],
+          "registers": [
+            [
+              0,
+              "r9",
+              8
+            ]
+          ],
+          "type": "U64"
+        },
+        {
+          "align": 8,
+          "bytes": 8,
+          "classes": [
+            "SSE"
+          ],
+          "registers": [
+            [
+              0,
+              "xmm0",
+              8
+            ]
+          ],
+          "type": "F64Bits"
+        },
+        {
+          "align": 8,
+          "bytes": 8,
+          "classes": [
+            "SSE"
+          ],
+          "registers": [
+            [
+              0,
+              "xmm1",
+              8
+            ]
+          ],
+          "type": "F64Bits"
+        },
+        {
+          "align": 8,
+          "bytes": 8,
+          "classes": [
+            "SSE"
+          ],
+          "registers": [
+            [
+              0,
+              "xmm2",
+              8
+            ]
+          ],
+          "type": "F64Bits"
+        },
+        {
+          "align": 8,
+          "bytes": 8,
+          "classes": [
+            "SSE"
+          ],
+          "registers": [
+            [
+              0,
+              "xmm3",
+              8
+            ]
+          ],
+          "type": "F64Bits"
+        },
+        {
+          "align": 8,
+          "bytes": 8,
+          "classes": [
+            "SSE"
+          ],
+          "registers": [
+            [
+              0,
+              "xmm4",
+              8
+            ]
+          ],
+          "type": "F64Bits"
+        },
+        {
+          "align": 8,
+          "bytes": 8,
+          "classes": [
+            "SSE"
+          ],
+          "registers": [
+            [
+              0,
+              "xmm5",
+              8
+            ]
+          ],
+          "type": "F64Bits"
+        },
+        {
+          "align": 8,
+          "bytes": 8,
+          "classes": [
+            "SSE"
+          ],
+          "registers": [
+            [
+              0,
+              "xmm6",
+              8
+            ]
+          ],
+          "type": "F64Bits"
+        },
+        {
+          "align": 8,
+          "bytes": 8,
+          "classes": [
+            "SSE"
+          ],
+          "registers": [
+            [
+              0,
+              "xmm7",
+              8
+            ]
+          ],
+          "type": "F64Bits"
+        },
+        {
+          "align": 8,
+          "bytes": 8,
+          "classes": [
+            "SSE"
+          ],
+          "stack": 16,
+          "type": "F64Bits"
+        },
+        {
+          "align": 16,
+          "bytes": 16,
+          "classes": [
+            "SSE",
+            "SSEUP"
+          ],
+          "stack": 32,
+          "type": "V128Bits"
+        }
+      ],
+      "classes": [
+        "INTEGER"
+      ],
+      "resultRegisters": [
+        [
+          0,
+          "rax",
+          8
+        ]
+      ],
+      "sret": false,
+      "stackBytes": 48
+    },
+    "Private": {
+      "args": [
+        {
+          "align": 8,
+          "bytes": 8,
+          "classes": [
+            "INTEGER"
+          ],
+          "registers": [
+            [
+              0,
+              "rdi",
+              8
+            ]
+          ],
+          "type": "U64"
+        }
+      ],
+      "classes": [
+        "INTEGER"
+      ],
+      "resultRegisters": [
+        [
+          0,
+          "rax",
+          8
+        ]
+      ],
+      "sret": false,
+      "stackBytes": 0
+    },
+    "ReadWrite": {
+      "args": [
+        {
+          "align": 8,
+          "bytes": 8,
+          "classes": [
+            "INTEGER"
+          ],
+          "registers": [
+            [
+              0,
+              "rdi",
+              8
+            ]
+          ],
+          "type": "Mut<U64>"
+        }
+      ],
+      "classes": [
+        "INTEGER"
+      ],
+      "resultRegisters": [
+        [
+          0,
+          "rax",
+          8
+        ]
+      ],
+      "sret": false,
+      "stackBytes": 0
+    },
+    "Runner": {
+      "args": [
+        {
+          "align": 8,
+          "bytes": 8,
+          "classes": [
+            "INTEGER"
+          ],
+          "registers": [
+            [
+              0,
+              "rdi",
+              8
+            ]
+          ],
+          "type": "Fn<Transform>"
+        },
+        {
+          "align": 8,
+          "bytes": 16,
+          "classes": [
+            "INTEGER",
+            "INTEGER"
+          ],
+          "registers": [
+            [
+              0,
+              "rsi",
+              8
+            ],
+            [
+              8,
+              "rdx",
+              8
+            ]
+          ],
+          "type": "Pair"
+        }
+      ],
+      "classes": [
+        "INTEGER",
+        "INTEGER"
+      ],
+      "resultRegisters": [
+        [
+          0,
+          "rax",
+          8
+        ],
+        [
+          8,
+          "rdx",
+          8
+        ]
+      ],
+      "sret": false,
+      "stackBytes": 0
+    },
+    "StackProbe": {
+      "args": [],
+      "classes": [
+        "INTEGER"
+      ],
+      "resultRegisters": [
+        [
+          0,
+          "rax",
+          8
+        ]
+      ],
+      "sret": false,
+      "stackBytes": 0
+    },
+    "Transform": {
+      "args": [
+        {
+          "align": 8,
+          "bytes": 16,
+          "classes": [
+            "INTEGER",
+            "INTEGER"
+          ],
+          "registers": [
+            [
+              0,
+              "rdi",
+              8
+            ],
+            [
+              8,
+              "rsi",
+              8
+            ]
+          ],
+          "type": "Pair"
+        }
+      ],
+      "classes": [
+        "INTEGER",
+        "INTEGER"
+      ],
+      "resultRegisters": [
+        [
+          0,
+          "rax",
+          8
+        ],
+        [
+          8,
+          "rdx",
+          8
+        ]
+      ],
+      "sret": false,
+      "stackBytes": 0
+    },
+    "Update": {
+      "args": [
+        {
+          "align": 8,
+          "bytes": 8,
+          "classes": [
+            "INTEGER"
+          ],
+          "registers": [
+            [
+              0,
+              "rdi",
+              8
+            ]
+          ],
+          "type": "Mut<U64>"
+        },
+        {
+          "align": 8,
+          "bytes": 8,
+          "classes": [
+            "INTEGER"
+          ],
+          "registers": [
+            [
+              0,
+              "rsi",
+              8
+            ]
+          ],
+          "type": "Ref<U64>"
+        }
+      ],
+      "classes": [
+        "INTEGER"
+      ],
+      "resultRegisters": [
+        [
+          0,
+          "rax",
+          8
+        ]
+      ],
+      "sret": false,
+      "stackBytes": 0
+    },
+    "Vector": {
+      "args": [
+        {
+          "align": 16,
+          "bytes": 16,
+          "classes": [
+            "SSE",
+            "SSEUP"
+          ],
+          "registers": [
+            [
+              0,
+              "xmm0",
+              16
+            ]
+          ],
+          "type": "V128Bits"
+        }
+      ],
+      "classes": [
+        "SSE",
+        "SSEUP"
+      ],
+      "resultRegisters": [
+        [
+          0,
+          "xmm0",
+          16
+        ]
+      ],
+      "sret": false,
+      "stackBytes": 0
+    },
+    "Wide": {
+      "args": [
+        {
+          "align": 1,
+          "bytes": 1,
+          "classes": [
+            "INTEGER"
+          ],
+          "registers": [
+            [
+              0,
+              "rsi",
+              8
+            ]
+          ],
+          "type": "I8"
+        },
+        {
+          "align": 2,
+          "bytes": 2,
+          "classes": [
+            "INTEGER"
+          ],
+          "registers": [
+            [
+              0,
+              "rdx",
+              8
+            ]
+          ],
+          "type": "U16"
+        },
+        {
+          "align": 4,
+          "bytes": 4,
+          "classes": [
+            "INTEGER"
+          ],
+          "registers": [
+            [
+              0,
+              "rcx",
+              8
+            ]
+          ],
+          "type": "I32"
+        },
+        {
+          "align": 8,
+          "bytes": 8,
+          "classes": [
+            "INTEGER"
+          ],
+          "registers": [
+            [
+              0,
+              "r8",
+              8
+            ]
+          ],
+          "type": "U64"
+        },
+        {
+          "align": 1,
+          "bytes": 1,
+          "classes": [
+            "INTEGER"
+          ],
+          "registers": [
+            [
+              0,
+              "r9",
+              8
+            ]
+          ],
+          "type": "U8"
+        },
+        {
+          "align": 2,
+          "bytes": 2,
+          "classes": [
+            "INTEGER"
+          ],
+          "stack": 0,
+          "type": "U16"
+        },
+        {
+          "align": 8,
+          "bytes": 16,
+          "classes": [
+            "INTEGER",
+            "INTEGER"
+          ],
+          "stack": 8,
+          "type": "Pair"
+        },
+        {
+          "align": 8,
+          "bytes": 8,
+          "classes": [
+            "INTEGER"
+          ],
+          "stack": 24,
+          "type": "U64"
+        },
+        {
+          "align": 8,
+          "bytes": 8,
+          "classes": [
+            "SSE"
+          ],
+          "registers": [
+            [
+              0,
+              "xmm0",
+              8
+            ]
+          ],
+          "type": "F64Bits"
+        },
+        {
+          "align": 4,
+          "bytes": 4,
+          "classes": [
+            "SSE"
+          ],
+          "registers": [
+            [
+              0,
+              "xmm1",
+              8
+            ]
+          ],
+          "type": "F32Bits"
+        },
+        {
+          "align": 8,
+          "bytes": 16,
+          "classes": [
+            "SSE",
+            "INTEGER"
+          ],
+          "stack": 32,
+          "type": "Mixed"
+        },
+        {
+          "align": 16,
+          "bytes": 16,
+          "classes": [
+            "SSE",
+            "SSEUP"
+          ],
+          "registers": [
+            [
+              0,
+              "xmm2",
+              16
+            ]
+          ],
+          "type": "V128Bits"
+        }
+      ],
+      "classes": [
+        "MEMORY"
+      ],
+      "resultRegisters": [],
+      "sret": true,
+      "stackBytes": 48
+    },
+    "Widths": {
+      "args": [
+        {
+          "align": 1,
+          "bytes": 1,
+          "classes": [
+            "INTEGER"
+          ],
+          "registers": [
+            [
+              0,
+              "rdi",
+              8
+            ]
+          ],
+          "type": "U8"
+        },
+        {
+          "align": 1,
+          "bytes": 1,
+          "classes": [
+            "INTEGER"
+          ],
+          "registers": [
+            [
+              0,
+              "rsi",
+              8
+            ]
+          ],
+          "type": "I8"
+        },
+        {
+          "align": 2,
+          "bytes": 2,
+          "classes": [
+            "INTEGER"
+          ],
+          "registers": [
+            [
+              0,
+              "rdx",
+              8
+            ]
+          ],
+          "type": "U16"
+        },
+        {
+          "align": 2,
+          "bytes": 2,
+          "classes": [
+            "INTEGER"
+          ],
+          "registers": [
+            [
+              0,
+              "rcx",
+              8
+            ]
+          ],
+          "type": "I16"
+        },
+        {
+          "align": 4,
+          "bytes": 4,
+          "classes": [
+            "INTEGER"
+          ],
+          "registers": [
+            [
+              0,
+              "r8",
+              8
+            ]
+          ],
+          "type": "U32"
+        },
+        {
+          "align": 4,
+          "bytes": 4,
+          "classes": [
+            "INTEGER"
+          ],
+          "registers": [
+            [
+              0,
+              "r9",
+              8
+            ]
+          ],
+          "type": "I32"
+        },
+        {
+          "align": 8,
+          "bytes": 8,
+          "classes": [
+            "INTEGER"
+          ],
+          "stack": 0,
+          "type": "U64"
+        },
+        {
+          "align": 8,
+          "bytes": 8,
+          "classes": [
+            "INTEGER"
+          ],
+          "stack": 8,
+          "type": "I64"
+        },
+        {
+          "align": 8,
+          "bytes": 8,
+          "classes": [
+            "INTEGER"
+          ],
+          "stack": 16,
+          "type": "USize"
+        },
+        {
+          "align": 8,
+          "bytes": 8,
+          "classes": [
+            "INTEGER"
+          ],
+          "stack": 24,
+          "type": "ISize"
+        }
+      ],
+      "classes": [
+        "INTEGER"
+      ],
+      "resultRegisters": [
+        [
+          0,
+          "rax",
+          8
+        ]
+      ],
+      "sret": false,
+      "stackBytes": 32
+    }
+  },
+  "elf": "sha256:32dc3aa285b1fc2225aa980bea151660e1063544965b1d4620ee43fb41929a59",
+  "foreignObject": "sha256:31b2a0110775385b601885b1a93a623ae118c02808737c71cabe3065d60cedda",
+  "foreignSources": {
+    "bridge-probe.S": "sha256:b47b2a67229883af4b9b00d5b6fffa1559b80c8890617276c521c0b01a56b368",
+    "bridge-provider.c": "sha256:322ba0d331a717b26296bfc5a46973237fa1904b604544efff194295110eccd7"
+  },
+  "ownerManifest": "sha256:f8a30e9bf9631bf87fae2d73d95feabf1a8560b6a6e2925743ed85af3ead3fea",
+  "project": "sha256:5941543fc212565631fb2d0e6ce097680f3c4a8ac27985ed0b3ccfbbb9c50190",
+  "rejected": {
+    "bad-abi": "UnsupportedForeignABI",
+    "effectful-export": "ForeignEffect",
+    "effects": "ForeignEffect",
+    "embedded-callback": "ForeignType",
+    "provider-layout": "IncompatibleForeignABI",
+    "scope": "ForeignLifetime",
+    "signature": "FunctionSignature"
+  },
+  "runs": {
+    "0": {
+      "exit": 0,
+      "words": [
+        92,
+        17,
+        202,
+        40,
+        8,
+        1,
+        4294967312,
+        4294967312,
+        4612811918334230528,
+        41,
+        23,
+        14,
+        13294967312,
+        27,
+        249,
+        12345686,
+        1,
+        1,
+        55
+      ]
+    },
+    "1": {
+      "exit": 71,
+      "words": []
+    },
+    "2": {
+      "exit": 74,
+      "words": []
+    },
+    "3": {
+      "exit": 71,
+      "words": []
+    },
+    "4": {
+      "exit": 70,
+      "words": []
+    }
+  },
+  "status": "Accepted",
+  "test": "sha256:14fd6e95fb3d2626b749924a71fd6e99c2dfff4c16302a279c925201e3705ae1"
+}

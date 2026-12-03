@@ -1,0 +1,161 @@
+{
+  "format":"AURA.Core1.CJ1/1",
+  "project":{
+  "id": "bridge",
+  "entry": "bridge.runBridge",
+  "profile": "Core1",
+  "profileVersion": 1,
+  "abi": "linux-sysv-amd64.aura-core1/1",
+  "requires": [
+    {
+      "id": "closed-sums",
+      "version": 1
+    },
+    {
+      "id": "generics",
+      "version": 1
+    },
+    {
+      "id": "data-flow",
+      "version": 1
+    },
+    {
+      "id": "target-sizes",
+      "version": 1
+    },
+    {
+      "id": "structured-places",
+      "version": 1
+    },
+    {
+      "id": "data-model",
+      "version": 1
+    },
+    {
+      "id": "memory-regions",
+      "version": 1
+    },
+    {
+      "id": "system-machine",
+      "version": 1
+    }
+  ],
+  "catalogs": {
+    "types": 1,
+    "operations": 1,
+    "results": 1,
+    "generics": 1,
+    "data-flow": 1,
+    "target-sizes": 1,
+    "structured-places": 1,
+    "data-model": 1,
+    "memory-regions": 1,
+    "system-machine": 1
+  }
+},
+  "modules":[{
+    "id":"bridge",
+    "foreign":{
+      "signatures":[
+        {"id":"Transform","abi":"sysv-amd64/1","params":["Pair"],"result":"Pair","effects":[],"ownership":"borrow-call","scope":"image"},
+        {"id":"Runner","abi":"sysv-amd64/1","params":["Fn<Transform>","Pair"],"result":"Pair","effects":["ffi"],"ownership":"borrow-call","scope":"image"},
+        {"id":"StackProbe","abi":"sysv-amd64/1","params":[],"result":"U64","effects":["ffi"],"ownership":"borrow-call","scope":"image"},
+        {"id":"Pressure","abi":"sysv-amd64/1","params":["U64","U64","U64","U64","U64","Pair","U64","F64Bits","F64Bits","F64Bits","F64Bits","F64Bits","F64Bits","F64Bits","F64Bits","F64Bits","V128Bits"],"result":"U64","effects":["ffi"],"ownership":"borrow-call","scope":"image"},
+        {"id":"Widths","abi":"sysv-amd64/1","params":["U8","I8","U16","I16","U32","I32","U64","I64","USize","ISize"],"result":"U64","effects":["ffi"],"ownership":"borrow-call","scope":"image"},
+        {"id":"Update","abi":"sysv-amd64/1","params":["Mut<U64>","Ref<U64>"],"result":"U64","effects":["memory"],"ownership":"borrow-call","scope":"image"},
+        {"id":"Mix","abi":"sysv-amd64/1","params":["Mixed"],"result":"Mixed","effects":["ffi"],"ownership":"borrow-call","scope":"image"},
+        {"id":"Vector","abi":"sysv-amd64/1","params":["V128Bits"],"result":"V128Bits","effects":["ffi"],"ownership":"borrow-call","scope":"image"},
+        {"id":"Wide","abi":"sysv-amd64/1","params":["I8","U16","I32","U64","U8","U16","Pair","U64","F64Bits","F32Bits","Mixed","V128Bits"],"result":"Box","effects":["ffi"],"ownership":"borrow-call","scope":"image"},
+        {"id":"ReadWrite","abi":"sysv-amd64/1","params":["Mut<U64>"],"result":"U64","effects":["ffi"],"ownership":"borrow-call","scope":"image"},
+        {"id":"Padding","abi":"sysv-amd64/1","params":["Padded","U64","U64","U64","U64","U64"],"result":"Padded","effects":["ffi"],"ownership":"borrow-call","scope":"image"},
+        {"id":"Private","abi":"aura-private/1","params":["U64"],"result":"U64","effects":[],"ownership":"borrow-call","scope":"image"},
+        {"id":"BoxIdentity","abi":"sysv-amd64/1","params":["Box"],"result":"Box","effects":[],"ownership":"borrow-call","scope":"image"},
+        {"id":"Packed","abi":"sysv-amd64/1","params":["PackedWord"],"result":"U64","effects":["ffi"],"ownership":"borrow-call","scope":"image"}
+      ],
+      "bindings":[
+        {"id":"swap","signature":"Transform","symbol":"bridge_swap","function":"swap"},
+        {"id":"run","signature":"Runner","symbol":"owner_run","import":true},
+        {"id":"pressure","signature":"Pressure","symbol":"owner_pressure","import":true},
+        {"id":"widths","signature":"Widths","symbol":"owner_widths","import":true},
+        {"id":"update","signature":"Update","symbol":"bridge_update","function":"update"},
+        {"id":"overlap","signature":"StackProbe","symbol":"owner_overlap","import":true},
+        {"id":"stack","signature":"StackProbe","symbol":"owner_stack","import":true},
+        {"id":"smash","signature":"StackProbe","symbol":"owner_break","import":true},
+        {"id":"probe","signature":"StackProbe","symbol":"owner_probe","import":true},
+        {"id":"mix","signature":"Mix","symbol":"owner_mix","import":true},
+        {"id":"vector","signature":"Vector","symbol":"owner_vector","import":true},
+        {"id":"wide","signature":"Wide","symbol":"owner_wide","import":true},
+        {"id":"rw","signature":"ReadWrite","symbol":"owner_rw","import":true},
+        {"id":"pad","signature":"Padding","symbol":"owner_padding","import":true},
+        {"id":"increment","signature":"Private","symbol":"bridge_private","function":"increment"},
+        {"id":"box","signature":"BoxIdentity","symbol":"bridge_box","function":"box"},
+        {"id":"packed","signature":"Packed","symbol":"owner_packed","import":true},
+        {"id":"expired","signature":"StackProbe","symbol":"owner_expired","import":true}
+      ]
+    },
+    "types":[
+      {"id":"Pair","fields":[["x","U64"],["y","U64"]],"layout":"C"},
+      {"id":"Mixed","fields":[["d","F64Bits"],["n","U64"]],"layout":"C"},
+      {"id":"Padded","fields":[["n","U64"]],"layout":{"size":16,"align":16,"offsets":[0]}},
+      {"id":"Box","fields":[["pair","Pair"],["tag","Array<U8,8>"]],"layout":"C"},
+      {"id":"PackedWord","fields":[["tag","U8"],["n","U64"]],"layout":"packed"},
+      {"id":"Table","fields":[["items","Array<Fn<Transform>,2>"]]}
+    ],
+    "functions":[
+      {"id":"swap","params":[["p","Pair"]],"result":"Pair","locals":[],"body":[
+        ["return",["record","Pair",["+","p.y",1],"p.x"]]
+      ]},
+      {"id":"box","params":[["b","Box"]],"result":"Box","locals":[],"body":[
+        ["return","b"]
+      ]},
+      {"id":"increment","params":[["x","U64"]],"result":"U64","locals":[],"body":[
+        ["return",["+","x",1]]
+      ]},
+      {"id":"keep","params":[["f","Fn<Transform>"]],"result":"Fn<Transform>","locals":[],"body":[
+        ["return","f"]
+      ]},
+      {"id":"update","params":[["dest","Mut<U64>"],["inc","Ref<U64>"]],"result":"U64","locals":[],"body":[
+        ["store.ref","dest",0,["+",["load.ref","dest",0],["load.ref","inc",0]]],
+        ["return",["load.ref","dest",0]]
+      ]},
+      {"id":"runBridge","params":[],"result":"U64","locals":[["mode","U64"],["p","Pair"],["b","Box"],["m","Mixed"],["v","V128Bits"],["table","Table"],["value","U64"]],"body":[
+        ["set","mode",["read"]],
+        ["if",["==","mode",1],[["do",["fn.call",["fn.null","Transform"],[],["record","Pair",1,2]]],["return",3]],[]],
+        ["if",["==","mode",2],[["do",["fn.call",["fn.addr","smash"],["ffi"]]],["return",4]],[]],
+        ["if",["==","mode",4],[["do",["fn.call",["fn.addr","overlap"],["ffi"]]],["return",5]],[]],
+        ["put","table.items",["as","USize",0],["fn.null","Transform"]],
+        ["put","table.items",["as","USize",1],["call","keep",["fn.addr","swap"]]],
+        ["if",["not",["fn.isNull",["at","table.items",["as","USize",0]]]],[["return",6]],[]],
+        ["if",["fn.isNull",["at","table.items",["as","USize",1]]],[["return",6]],[]],
+        ["set","p",["fn.call",["fn.addr","run"],["ffi"],["at","table.items",["as","USize",1]],["record","Pair",17,91]]],
+        ["if",["==","mode",3],[["do",["fn.call",["fn.addr","run"],["ffi"],["fn.addr","swap"],["record","Pair",0,0]]],["do",["fn.call",["fn.addr","expired"],["ffi"]]],["return",7]],[]],
+        ["write","p.x"],
+        ["write","p.y"],
+        ["set","p",["fn.call",["at","table.items",["as","USize",1]],[],["record","Pair",100,201]]],
+        ["write","p.x"],
+        ["write",["fn.call",["fn.addr","increment"],[],39]],
+        ["write",["fn.call",["fn.addr","stack"],["ffi"]]],
+        ["write",["fn.call",["fn.addr","probe"],["ffi"]]],
+        ["set","value",4294967305],
+        ["with.loan","w",["loan","Mut<U64>","value",0,1],[["write",["fn.call",["fn.addr","rw"],["ffi"],"w"]]]],
+        ["write","value"],
+        ["set","m",["record","Mixed",["abi.bits","F64Bits",4607182418800017408],23]],
+        ["set","m",["fn.call",["fn.addr","mix"],["ffi"],"m"]],
+        ["write",["abi.word","m.d",0]],
+        ["write","m.n"],
+        ["set","v",["fn.call",["fn.addr","vector"],["ffi"],["abi.bits","V128Bits",11,22]]],
+        ["write",["abi.word","v",0]],
+        ["write",["abi.word","v",1]],
+        ["set","b",["fn.call",["fn.addr","wide"],["ffi"],["int","I8","-17"],["int","U16","65530"],["int","I32","-2147483647"],4294967311,["int","U8","249"],["int","U16","303"],["record","Pair",13,14],9000000001,["abi.bits","F64Bits",4607182418800017408],["abi.bits","F32Bits",["int","U32","1073741824"]],"m",["abi.bits","V128Bits",11,22]]],
+        ["write","b.pair.x"],
+        ["write","b.pair.y"],
+        ["write",["as","U64",["get","b.tag",["as","USize",7]]]],
+        ["write",["fn.call",["fn.addr","packed"],["ffi"],["record","PackedWord",["int","U8","8"],12345678]]],
+        ["write",["fn.call",["fn.addr","pressure"],["ffi"],1,2,3,4,5,["record","Pair",61,63],7,"m.d","m.d","m.d","m.d","m.d","m.d","m.d","m.d",["abi.bits","F64Bits",4607182418800017408],"v"]],
+        ["write",["fn.call",["fn.addr","widths"],["ffi"],["int","U8","255"],["int","I8","-127"],["int","U16","65535"],["int","I16","-32767"],["int","U32","4294967295"],["int","I32","-2147483647"],4294967311,["int","I64","-4294967311"],["int","USize","9000000001"],["int","ISize","-9000000001"]]],
+        ["write",["field",["fn.call",["fn.addr","pad"],["ffi"],["record","Padded",40],1,2,3,4,5],"n"]],
+        ["return",0]
+      ]}
+    ]
+  }]
+}

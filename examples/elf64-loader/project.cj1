@@ -1,0 +1,40 @@
+{
+  "format": "AURA.Core1.CJ1/1",
+  "project": {
+    "id": "elf64Loader",
+    "entry": "loader.loadMain",
+    "profile": "Core1",
+    "profileVersion": 1,
+    "abi": "linux-sysv-amd64.aura-core1/1",
+    "requires": [
+      {"id":"closed-sums","version":1},
+      {"id":"generics","version":1},
+      {"id":"data-flow","version":1},
+      {"id":"target-sizes","version":1},
+      {"id":"structured-places","version":1},
+      {"id":"data-model","version":1},
+      {"id":"memory-regions","version":1},
+      {"id":"system-machine","version":1}
+    ],
+    "catalogs": {
+      "types": 1,
+      "operations": 1,
+      "results": 1,
+      "generics": 1,
+      "data-flow": 1,
+      "target-sizes": 1,
+      "structured-places": 1,
+      "data-model": 1,
+      "memory-regions": 1,
+      "system-machine": 1
+    }
+  },
+  "modules": [
+    {"source":"reader.cj1"},
+    {"source":"validator.cj1"},
+    {"source":"symbols.cj1"},
+    {"source":"relocations.cj1"},
+    {"source":"mapper.cj1"},
+    {"source":"main.cj1"}
+  ]
+}

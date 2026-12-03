@@ -94,7 +94,8 @@ def layout(program, t, active):
         check(set(layout_mode)=={"size","align","offsets"} and isinstance(layout_mode["offsets"],list)
               and len(layout_mode["offsets"])==len(children),"InvalidLayout",t)
         requested=layout_mode["align"]
-        check(type(requested) is int and requested in (1,2,4,8) and requested>=alignment,"LayoutAlignment",t)
+        supported=(1,2,4,8,16) if getattr(program,"machine_model",False) else (1,2,4,8)
+        check(type(requested) is int and requested in supported and requested>=alignment,"LayoutAlignment",t)
         alignment=requested
     else:
         check(layout_mode in ("native","C","packed"),"InvalidLayout",t)
@@ -116,6 +117,8 @@ def layout(program, t, active):
 
 def c_compatible(program,t):
     desc=program.types[t]
+    if desc["kind"] in ("abi-value","fnptr"):
+        return True
     if desc["kind"]=="array":
         return c_compatible(program,desc["element"])
     return t in INTEGERS or t=="Bool" or desc.get("representation")=="C"

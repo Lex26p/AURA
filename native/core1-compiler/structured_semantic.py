@@ -36,6 +36,7 @@ class Analysis:
         self.policy = policy
         self.data_model = {"id":"data-model","version":1} in model["project"]["requires"]
         self.region_model = {"id":"memory-regions","version":1} in model["project"]["requires"]
+        self.machine_model = {"id":"system-machine","version":1} in model["project"]["requires"]
         self.types = {t: {"kind":"scalar", "words":1, "copy":True} for t in SCALARS}
         if self.data_model:
             from data_layout import scalars
@@ -47,6 +48,9 @@ class Analysis:
         if self.region_model:
             from region_platform import types as platform_types
             self.types.update(platform_types())
+        if self.machine_model:
+            from machine_profile import types as machine_types
+            self.types.update(machine_types())
         self.scalar_names = set(self.types)
         self.decls = {}
         if self.data_model:
@@ -60,7 +64,8 @@ class Analysis:
         require(len(self.entry) == 2, "qualified structured entry required")
         modules = set()
         for module in array(model["modules"]):
-            fields(module, "id", "types", "functions")
+            extra = [k for k in ("foreign","startup") if self.machine_model and k in module]
+            fields(module, "id", "types", "functions", *extra)
             mid = name(module["id"])
             demand(mid not in modules, "DuplicateDefinition", mid)
             modules.add(mid)
@@ -91,6 +96,9 @@ class Analysis:
                     ws[w[0]] = w
                     require(all(isinstance(t,str) for t in array(w[1])), "invalid witness types")
                 self.funcs[ident] = (mid, f)
+        if self.machine_model:
+            from machine_profile import configure
+            configure(self,model)
         for t in self.decls:
             self.layout(t)
 
@@ -166,7 +174,10 @@ class Analysis:
         if instance not in self.products and instance not in self.working:
             demand(self.data_model or len(self.working)<96, "SpecializationDepth", ident)
             self.working.add(instance)
-            if self.region_model:
+            if self.machine_model:
+                from machine_profile import MachineBody
+                body_checker = MachineBody
+            elif self.region_model:
                 from region_semantic import RegionBody
                 body_checker = RegionBody
             elif self.data_model:
@@ -211,7 +222,8 @@ class Analysis:
                 demand(t in formals or t in self.decls or t in self.scalar_names, "UnknownType", t)
             if not func.get("typeParams") and not func.get("witnessParams"):
                 self.instance(ident,[],[])
-        return {**({"regionModel":1} if self.region_model else {}), **({"dataModel":1} if self.data_model else {}),"format":"AURA.Core1.StructuredPlan/1","entry":entry,"types":self.types,
+        machine = {"machineModel":1,"startup":self.startup,"foreign":self.foreign} if self.machine_model else {}
+        return {**machine,**({"regionModel":1} if self.region_model else {}), **({"dataModel":1} if self.data_model else {}),"format":"AURA.Core1.StructuredPlan/1","entry":entry,"types":self.types,
                 "functions":list(self.products.values()),"specializations":self.instances}
 
 

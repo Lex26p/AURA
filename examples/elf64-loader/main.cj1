@@ -1,0 +1,77 @@
+{
+  "id": "loader",
+  "types": [],
+  "functions": [
+    {
+      "id": "loadFile",
+      "params": [["length","U64"],["fault","U64"],["hold","U64"]],
+      "result": "ElfResult",
+      "locals": [
+        ["file","FileOwner"],
+        ["source","Mapping"],
+        ["m","Mapping"],
+        ["h","Elf64Ehdr"],
+        ["plan","LoadPlan"],
+        ["path","Array<U8,9>"],
+        ["status","RegionStatus"],
+        ["ticket","PendingRelease"],
+        ["res","ElfResult"]
+      ],
+      "body": [
+        ["if",["<","length",64],[["return",["variant","ElfResult","InvalidHeader"]]],[]],
+        ["if",[">","length",16777216],[["return",["variant","ElfResult","ResourceLimit"]]],[]],
+        ["put","path",["as","USize",0],["as","U8",105]],
+        ["put","path",["as","USize",1],["as","U8",109]],
+        ["put","path",["as","USize",2],["as","U8",97]],
+        ["put","path",["as","USize",3],["as","U8",103]],
+        ["put","path",["as","USize",4],["as","U8",101]],
+        ["put","path",["as","USize",5],["as","U8",46]],
+        ["put","path",["as","USize",6],["as","U8",101]],
+        ["put","path",["as","USize",7],["as","U8",108]],
+        ["put","path",["as","USize",8],["as","U8",102]],
+        ["set","status",["region.open","file","path",9,1,0]],
+        ["if",["not",["is","status","Ok"]],[["return",["variant","ElfResult","MappingFailed"]]],[]],
+        ["set","status",["region.file","source","file","length",4096,1,0,0]],
+        ["if",["not",["is","status","Ok"]],[["return",["variant","ElfResult","MappingFailed"]]],[]],
+        ["set","status",["region.anon","m","length",4096,3,0]],
+        ["if",["not",["is","status","Ok"]],[["return",["variant","ElfResult","MappingFailed"]]],[]],
+        ["do",["call","copyBytes","source","m",0,0,"length"]],
+        ["set","status",["region.close","source","ticket"]],
+        ["if",["not",["is","status","Ok"]],[["return",["variant","ElfResult","MappingFailed"]]],[]],
+        ["set","status",["region.close","file","ticket"]],
+        ["if",["not",["is","status","Ok"]],[["return",["variant","ElfResult","MappingFailed"]]],[]],
+        ["set","h",["call","headerAt","m"]],
+        ["set","res",["call","validateHeader","h","length"]],
+        ["if",["not",["is","res","Ok"]],[["return","res"]],[]],
+        ["set","res",["call","prepareSegments","m","h","plan","length"]],
+        ["if",["not",["is","res","Ok"]],[["return","res"]],[]],
+        ["set","res",["call","validateSections","m","h","plan","length"]],
+        ["if",["not",["is","res","Ok"]],[["return","res"]],[]],
+        ["set","res",["call","prepareSymbols","m","h","plan"]],
+        ["if",["not",["is","res","Ok"]],[["return","res"]],[]],
+        ["set","res",["call","planRelocations","m","h","plan"]],
+        ["if",["not",["is","res","Ok"]],[["return","res"]],[]],
+        ["return",["call","mapImage","m","h","plan","fault","hold"]]
+      ]
+    },
+    {
+      "id": "loadMain",
+      "params": [],
+      "result": "U64",
+      "locals": [["length","U64"],["fault","U64"],["hold","U64"],["res","ElfResult"]],
+      "body": [
+        ["set","length",["read"]],
+        ["set","fault",["read"]],
+        ["set","hold",["read"]],
+        ["if",[">","hold",1],[["return",64]],[]],
+        ["set","res",["call","loadFile","length","fault","hold"]],
+        ["write",2],
+        ["write",["call","elfStatusWord","res"]],
+        ["write",["region.live"]],
+        ["write",["region.queued"]],
+        ["if",["not",["eof"]],[["return",64]],[]],
+        ["return",0]
+      ]
+    }
+  ]
+}

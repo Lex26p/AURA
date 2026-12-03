@@ -1,0 +1,43 @@
+{
+  "exit": 0,
+  "inspected": {
+    "archive/core0-rc1/native/stage2/examples/modules.cj1": "sha256:0c9d44d9bada9e964d1c72296ec19677f3c4e6ab79a3b87c20d813ef811d484a",
+    "examples/allocation/buffer.cj1": "sha256:5f79ac8ec113d1109e78f3dc2eeb309bc67d73d9e87bd2c8323fa3e0b4eaa87d",
+    "examples/concurrency/fifo.cj1": "sha256:f6b514331db0661d7f6fdb034bbc9ea52495cfa59d71519fd827f125f4276a45",
+    "examples/concurrency/resume.cj1": "sha256:28dfecf7c4f18b348df1026e367a77adaf5102611a94a267c50b6bb013341a1e",
+    "examples/flow/search.cj1": "sha256:eef42a02d5946f7e426a52e211fa0caceac953ff80efad40944e0b04791416ad",
+    "examples/generics.cj1": "sha256:7a558340c9be8a9852739aa870262c02dc7c8e2a9537db2219ad5ace1b8de687",
+    "examples/hardening/ownership.cj1": "sha256:7790df20b33d527da7ec88993486735ee5e5ec42d92d8321e0d9684b8a0faf8c",
+    "examples/hardening/wideSizes.cj1": "sha256:ca066ec6d3f91811cfb472fccb2786b3fd86efa5ee419b55e72d182ad41a942c",
+    "examples/lookup.cj1": "sha256:bfe24b00dd43451ca4fa1e1016ce2603a27b2c568ae84e35ee4810e3958970d5",
+    "examples/memory-regions/project.cj1": "sha256:4007648c991691c7424eebdc523153c845917ecaa5511bbaba40c6d7fa1d3d7a",
+    "examples/ownership/container.cj1": "sha256:c1b82e0febf0b196b410672f5cd2529fad1d97fbd339f4a454e7b5016bfee0e5",
+    "examples/physical-memory/project.cj1": "sha256:ef414a56d7c5b95c7cc91ff3bf433e5938b6bd96edb5a7fb037734caff1edfdc",
+    "examples/slices.cj1": "sha256:3d07fb623882a07652de42741382de5057623ccd4736ded28999ee274b131b2e",
+    "examples/system/integrated.cj1": "sha256:db95ae248519803921359a5b5e65d07db9a9d45941f9086de589ff13d69d4647",
+    "examples/virtual-memory/project.cj1": "sha256:3e0271348a159e89141a2a6e49e2be70aaf8f9b0987720a86d6823cab765bd37"
+  },
+  "observations": [
+    [
+      80,
+      0,
+      1,
+      4
+    ],
+    [
+      81,
+      14,
+      3,
+      3
+    ],
+    [
+      82,
+      0,
+      0,
+      0
+    ]
+  ],
+  "r13ELF": "sha256:d97a55ff96a14512c435827313c112ac5302c9cd94eba9680e3444e84ef0aff5",
+  "status": "Accepted",
+  "test": "sha256:0128fc534ca739534ec0878861cf79327a32fe00ee97544e92b1b6734b53c568"
+}

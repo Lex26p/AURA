@@ -1,0 +1,128 @@
+{
+  "buildID": "sha256:9310ddbbae1e7a2b1b06812701dfd3323257adbc1538225bc0568c47174674d1",
+  "elf": "sha256:fb67d3979423a4550544b89ae05b003a8f0913d6b146d2b68900d2d5354f7bd2",
+  "machine": {
+    "fences": {
+      "lfence": 1,
+      "mfence": 2,
+      "sfence": 1
+    },
+    "gateExecuted": false,
+    "gateObject": "sha256:a3a6543e2f14ae802c5b6b90f8f290282e780a2062068c9b1a898e54b84b8ae1",
+    "gateReturn": "iretq",
+    "gateSavedRegisters": [
+      "rax",
+      "rbx",
+      "rcx",
+      "rdx",
+      "rsi",
+      "rdi",
+      "rbp",
+      "r8",
+      "r9",
+      "r10",
+      "r11",
+      "r12",
+      "r13",
+      "r14",
+      "r15"
+    ],
+    "stackAndRbxPreserved": true,
+    "volatileTransactionsInObject": {
+      "BYTE": {
+        "loads": 3,
+        "stores": 1
+      },
+      "DWORD": {
+        "loads": 3,
+        "stores": 1
+      },
+      "QWORD": {
+        "loads": 3,
+        "stores": 1
+      },
+      "WORD": {
+        "loads": 3,
+        "stores": 1
+      }
+    }
+  },
+  "native": {
+    "boundsExit": 70,
+    "cpuLeafZero": [
+      28,
+      1970169159,
+      1818588270,
+      1231384169
+    ],
+    "dmaAndInterrupt": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      8198552921648689,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      365,
+      1,
+      1
+    ],
+    "mmioReadback": [
+      129,
+      129,
+      43981,
+      43981,
+      2309737967,
+      2309737967,
+      18364758544493064720,
+      18364758544493064720
+    ],
+    "mxcsr": 8064,
+    "observations": 47,
+    "pinRefusal": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "tscNonzero": true,
+    "unacknowledgedExit": 76
+  },
+  "rejections": {
+    "clobbers": "MachineAsmClobbers",
+    "flags": "MachineAsmEffects",
+    "foreign-ticket": "DeviceOperands",
+    "irq-effects": "InterruptHandlerEffect",
+    "memory": "MachineAsmEffects",
+    "outside": "UnsafeMachineRequired",
+    "readonly": "ReadOnlyLoan",
+    "register": "MachineAsmOperands",
+    "width": "StructuredTypeMismatch"
+  },
+  "status": "Accepted",
+  "test": "sha256:0bdf1815595ae33d424b0ef8069bbcb53ad7ad2a33972db9035ad2783fa4073d"
+}

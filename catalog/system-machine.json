@@ -1,0 +1,15 @@
+{
+  "id":"system-machine",
+  "version":1,
+  "requires":["memory-regions/1"],
+  "target":"linux-sysv-amd64.aura-core1/1",
+  "externalABI":"sysv-amd64/1",
+  "startup":"Linux x86-64 static ELF, explicit entry, System V initial stack, no CRT",
+  "resourceOperations":["region.protect","region.access","file.read","file.write","file.pread","file.pwrite"],
+  "functionOperations":["fn.addr","fn.null","fn.isNull","fn.call","abi.bits","abi.word"],
+  "machineOperations":["unsafe.machine","machine.asm","machine.barrier","mmio.read","mmio.write"],
+  "deviceOperations":["dma.create","dma.start","dma.ack","dma.close","dma.bus","dma.collect","dma.read","dma.write","dma.addressEq","irq.bind","irq.mask","irq.deliver","irq.close"],
+  "startupOperations":["start.argc","start.alignment","static.read","static.write"],
+  "protection":{"read":1,"write":2,"execute":4,"allowed":[1,3,5]},
+  "hardwareQualification":"Linux userspace device contract"
+}
