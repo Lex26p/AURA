@@ -31,6 +31,8 @@ def resolve(model, directory, source_size, output=None):
             supported=supported|{"system-machine"}
             if "execution-model" in requested:
                 supported=supported|{"execution-model"}
+    if "library-modules" in requested:
+        supported=supported|{"library-modules"}
     if "memory-regions" in supported and "nominal-generics" in requested:
         supported=supported|{"nominal-generics"}
     require(requested==supported,
@@ -82,7 +84,7 @@ def analyze(model,image):
     return Analysis(model,policy).run()
 
 
-def build(model, output, work, image, producer, origin, provider_path=None, *, source_path=None,compiler_path=None):
+def build(model, output, work, image, producer, origin, provider_path=None, *, source_path=None,compiler_path=None,delivery=None):
     import sys
     import data_profile
     import structured_backend
@@ -92,10 +94,16 @@ def build(model, output, work, image, producer, origin, provider_path=None, *, s
     from consistency_semantic import sir as semantic_contract
     env=initial_environment(model,image,provider_path)
     artifacts=capture(source_path,model,origin,work)
+    if delivery is not None:
+        from system_modules import persist
+        artifacts.update(persist(delivery,work))
     r10=ROOT/"evidence/core1/r10-build-manifest.json"
     if file_hash(r10)!=R10_RECEIPT or json.loads(r10.read_bytes())["nativeProducer"]!=producer["buildID"]:
         raise Diagnostic("CompilerIdentity","R10 accepted producer","bootstrap","frontend")
     plan=analyze(model,image)
+    if delivery is not None:
+        from system_modules import verify_contracts
+        verify_contracts(plan,delivery["identity"])
 
     def record(filename,value):
         path=work/filename

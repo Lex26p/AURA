@@ -87,6 +87,9 @@ def verify_sources(project, artifacts, manifest):
         else:
             modules.append(row)
     resolved = {**parts,"modules":modules}
+    if {"id":"library-modules","version":1} in parts["project"]["requires"]:
+        from system_modules import replay
+        resolved=replay(resolved,artifacts)
     ensure(found == set(origin) and digest(canonical(resolved))==manifest["sourceHash"],
            "SourceIdentity", "resolved.cj1")
     return resolved

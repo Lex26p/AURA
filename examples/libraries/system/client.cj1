@@ -1,0 +1,59 @@
+{
+  "format": "AURA.Core1.CJ1/1",
+  "project": {
+    "id": "systemClient",
+    "entry": "client.main",
+    "profile": "Core1",
+    "profileVersion": 1,
+    "abi": "linux-sysv-amd64.aura-core1/1",
+    "requires": [
+      {"id":"closed-sums","version":1},
+      {"id":"generics","version":1},
+      {"id":"data-flow","version":1},
+      {"id":"target-sizes","version":1},
+      {"id":"structured-places","version":1},
+      {"id":"data-model","version":1},
+      {"id":"library-modules","version":1}
+    ],
+    "catalogs": {
+      "types": 1,
+      "operations": 1,
+      "results": 1,
+      "generics": 1,
+      "data-flow": 1,
+      "target-sizes": 1,
+      "structured-places": 1,
+      "data-model": 1,
+      "library-modules": 1
+    }
+  },
+  "modules": [
+    {
+      "id": "client",
+      "imports": ["alpha","beta","values"],
+      "types": [],
+      "functions": [
+        {
+          "id": "main",
+          "public": true,
+          "params": [],
+          "result": "U64",
+          "locals": [["x","U64"],["a","values.Sample"],["b","values.Sample"],["batch","values.Batch"]],
+          "body": [
+            ["set","x",["read"]],
+            ["set","a",["apply","values.through",["values.Sample"],["values.pass"],["call","alpha.create","x"]]],
+            ["set","b",["call","beta.create","x"]],
+            ["write","a.value"],
+            ["write","b.value"],
+            ["if",["not",["reserve","batch.items",["as","USize",1]]],[["return",1]],[]],
+            ["push","batch.items","a.value"],
+            ["set","batch",["call","alpha.forward",["move","batch"]]],
+            ["set","batch",["call","beta.forward",["move","batch"]]],
+            ["write",["get","batch.items",["as","USize",0]]],
+            ["return",0]
+          ]
+        }
+      ]
+    }
+  ]
+}

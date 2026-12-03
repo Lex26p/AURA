@@ -1,0 +1,8 @@
+{
+  "format": "AURA.Core1.LibraryProject/1",
+  "id": "systemValues",
+  "version": "1.0.0",
+  "source": "values.cj1",
+  "modules": ["values"],
+  "dependencies": []
+}

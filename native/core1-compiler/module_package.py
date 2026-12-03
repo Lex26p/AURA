@@ -153,7 +153,8 @@ def separate(modules):
         for fn in mod["functions"]:
             q=mod["id"]+"."+fn["id"]
             check(q not in bodies,"DuplicateDefinition",q)
-            body={k:v for k,v in fn.items() if k in ("blocks","ops","ret")}
+            body_keys=("body","locals") if "body" in fn else ("blocks","ops","ret")
+            body={k:v for k,v in fn.items() if k in body_keys}
             check(bool(body),"MissingPackageBody",q)
             bodies[q]=body
             unit["functions"].append({k:v for k,v in fn.items() if k not in body})
@@ -180,8 +181,9 @@ def project_api(owner,profile,units,bodies):
                     exports[key]={"id":stable,"signature":decl}
                 if kind=="functions":
                     check(q not in used and q in bodies,"MissingPackageBody",q)
-                    check(not {"blocks","ops","ret"}.intersection(decl) and isinstance(bodies[q],dict)
-                          and set(bodies[q]) in ({"blocks"},{"ops","ret"}),"InvalidPackageBody",q)
+                    forms=({"body","locals"},) if {"id":"structured-places","version":1} in profile["requires"] else ({"blocks"},{"ops","ret"})
+                    check(not set().union(*forms).intersection(decl) and isinstance(bodies[q],dict)
+                          and set(bodies[q]) in forms,"InvalidPackageBody",q)
                     used.add(q)
                     if decl.get("typeParams") or decl.get("witnessParams"):
                         generics[q]={"id":stable,"version":decl.get("version",1),
@@ -255,6 +257,10 @@ def admit(data,expected=None):
         public,generics=project_api(owner,profile,pkg["units"],pkg["bodies"])
     except (KeyError,TypeError,AttributeError) as exc:
         raise Diagnostic("InvalidPackage",owner,"packages","profile") from exc
+    if {"id":"structured-places","version":1} in profile["requires"]:
+        check(isinstance(pkg["validation"],dict) and isinstance(pkg["validation"].get("contracts"),dict),
+              "PackageValidationMismatch","missing public system contracts")
+        public["contracts"]=pkg["validation"]["contracts"]
     check(public==pkg["public"],"PackageInterfaceMismatch",owner)
     check(generics==pkg["generics"],"PackageGenericBodyMismatch",owner)
     producer=pkg["producer"]
@@ -262,7 +268,9 @@ def admit(data,expected=None):
     for name in ("buildID","artifactHash","packagerHash"):
         typed(HASH,producer[name],"producer "+name)
     validation=pkg["validation"]
-    fields(validation,("buildID","planHash","artifactHash","libraryHash","checkedDefinitions"),"validation")
+    structured={"id":"structured-places","version":1} in profile["requires"]
+    validation_keys=("buildID","planHash","artifactHash","libraryHash","checkedDefinitions")
+    fields(validation,(*validation_keys,"contracts") if structured else validation_keys,"validation")
     for k in ("buildID","planHash","artifactHash","libraryHash"):
         typed(HASH,validation[k],k)
     check(validation["libraryHash"]==hashed("library-input",[owner,profile,pkg["units"],pkg["bodies"],pkg["requires"]]),
@@ -281,7 +289,7 @@ def installed(store,package_id,version,expected=None):
     return admit(read(key_path(store,package_id,version),"PackageMissing"),expected)
 
 
-def graph(store,roots):
+def graph(store,roots,reader=installed):
     packages={}
     pins={}
     active=set()
@@ -293,7 +301,7 @@ def graph(store,roots):
             check(pins[owner]==pin,"PackageDependencyConflict",owner)
             return
         check(len(pins)<MAX_PACKAGES,"PackageLimit","dependency closure")
-        pkg,verified=installed(store,owner,pin["version"],pin)
+        pkg,verified=reader(store,owner,pin["version"],pin)
         active.add(owner)
         pins[owner]=verified
         packages[owner]=pkg
@@ -305,7 +313,7 @@ def graph(store,roots):
     return packages,pins
 
 
-def load_lock(data,store):
+def load_lock(data,store,reader=installed):
     doc=decode(data,"InvalidPackageLock")
     fields(doc,("format","roots","packages"),"lockfile")
     check(doc["format"]==LOCK and isinstance(doc["packages"],dict) and canonical(doc)==data,
@@ -314,7 +322,7 @@ def load_lock(data,store):
     check(roots and roots==doc["roots"] and all(k in doc["packages"] for k in roots),"InvalidPackageLock","roots")
     for owner,pin in doc["packages"].items():
         check(checked_pin(pin)["id"]==owner,"InvalidPackageLock",owner)
-    packages,pins=graph(store,[doc["packages"][k] for k in roots])
+    packages,pins=graph(store,[doc["packages"][k] for k in roots],reader)
     check(pins==doc["packages"],"PackageLockClosure","transitive pins differ")
     return doc,packages
 
@@ -350,6 +358,11 @@ def resolve(model,lock_path,store):
     project=model["project"]
     check(CAP in project["requires"],"MissingCapability","library-modules/1")
     lock,packages=load_lock(read(lock_path,"InvalidPackageLock"),store)
+    return merge(model,lock,packages)
+
+
+def merge(model,lock,packages):
+    project=model["project"]
     owners={}
     merged=list(model["modules"])
     local={m["id"] for m in merged}
@@ -357,6 +370,8 @@ def resolve(model,lock_path,store):
     for owner,pkg in sorted(packages.items()):
         profile=pkg["profile"]
         package_caps={item["id"] for item in profile["requires"]}
+        check(("structured-places" in package_caps)==("structured-places" in all_caps),
+              "PackageProfileMismatch",{"package":owner,"reason":"incompatible body profile"})
         if "generic-ownership" in package_caps:
             check(("resource-results" in package_caps)==("resource-results" in all_caps),
                   "PackageProfileMismatch",{"package":owner,"reason":"ownership handle and cleanup ABI"})
@@ -397,9 +412,19 @@ def library_build(args,build_program,pin_compiler):
     project=source["project"]
     check(profile_name=="Core1" and project["id"]==owner and CAP in project["requires"],
           "PackageProfileMismatch","library ID and library profile required")
+    structured={"id":"structured-places","version":1} in project["requires"]
+    if structured:
+        from structured_build import resolve as local_modules
+        path=args.source.parent/src
+        source,_=local_modules(source,path.parent,path.stat().st_size)
     modules=[m for m in source["modules"] if m["id"] in mids]
     check(sorted(m["id"] for m in modules)==mids,"UnknownPackageModule",owner)
-    merged,resolution=resolve(source,args.lock,args.package_store)
+    if structured:
+        from system_modules import prepare,contracts
+        merged,delivery=prepare(source,args.lock,args.package_store)
+        resolution=delivery["identity"]["resolution"]
+    else:
+        merged,resolution=resolve(source,args.lock,args.package_store)
     check(dependencies==(resolution["roots"] if resolution else []),"PackageDependencyConflict",dependencies)
     check(owner not in (resolution or {}).get("packages",{}),"PackageDependencyCycle",owner)
     external=(resolution or {}).get("moduleOwners",{})
@@ -412,16 +437,29 @@ def library_build(args,build_program,pin_compiler):
     with TemporaryDirectory(prefix=".library-",dir=output.parent) as tmp:
         work=Path(tmp)
         exe=work/"checked"
-        result=build_program(merged,exe,args.compiler,work,library_receipt=resolution)
+        if structured:
+            from structured_build import resolve as local_modules
+            raw=read(path,"LibrarySourceMissing")
+            (work/"source.cj1").write_bytes(raw)
+            _,pins=local_modules(decode(raw,"InvalidLibraryProject"),path.parent,len(raw))
+            result=build_program(merged,exe,args.compiler,work,library_receipt=delivery,
+                                 source_files={"project":digest(raw),**pins},source_path=path)
+        else:
+            result=build_program(merged,exe,args.compiler,work,library_receipt=resolution)
         check(result["status"]=="Accepted","LibraryValidationFailed",result)
         manifest=decode(read(Path(str(exe)+".manifest.json"),"LibraryValidationFailed"),"LibraryValidationFailed")
-        sir_raw=read(Path(str(exe)+".build")/"module.sir","LibraryValidationFailed")
+        plan_name="semantic-plan.json" if structured else "module.sir"
+        sir_raw=read(Path(str(exe)+".build")/plan_name,"LibraryValidationFailed")
         sir=decode(sir_raw,"LibraryValidationFailed")
-        check(digest(sir_raw)==manifest["intermediates"]["module.sir"] and
+        check(digest(sir_raw)==manifest["intermediates"][plan_name] and
               manifest["compiler"]["buildID"]==compiler["buildID"] and result["artifactHash"]==manifest["artifactHash"],
               "PackageValidationMismatch","independent producer evidence")
         evidence=origins(owner,modules)
-        verify_definitions(sir["definitions"],evidence)
+        if structured:
+            checked_contracts=contracts(sir,delivery["identity"],set(mids))
+            verify_definitions(delivery["identity"]["definitions"],evidence)
+        else:
+            verify_definitions(sir["definitions"],evidence)
     profile={k:project[k] for k in META}
     profile["requires"]=sorted(project["requires"],key=lambda row:row["id"])
     units,bodies=separate(modules)
@@ -430,6 +468,9 @@ def library_build(args,build_program,pin_compiler):
     validation={"buildID":manifest["buildID"],"planHash":digest(sir_raw),"artifactHash":result["artifactHash"],
                 "checkedDefinitions":evidence,
                 "libraryHash":hashed("library-input",[owner,profile,units,bodies,requires])}
+    if structured:
+        validation["contracts"]=checked_contracts
+        public["contracts"]=checked_contracts
     bundle={"format":PACKAGE,"id":owner,"version":version,"profile":profile,
             "producer":{**{k:compiler[k] for k in ("compilerVersion","buildID","artifactHash")},
                         "packagerHash":digest(Path(__file__).read_bytes())},

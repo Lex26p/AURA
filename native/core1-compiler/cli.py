@@ -63,7 +63,8 @@ def pinned_compiler(path, model):
             raise ValueError("inconsistent identity or hash")
         available = manifest.get("capabilities", {"closed-sums":1})
         if version=="R9/1":
-            available = {**available,**HOST_EXTENSIONS,"structured-places":1,"data-model":1,"memory-regions":1,"system-machine":1,"execution-model":1,"nominal-generics":1}
+            available = {**available,**HOST_EXTENSIONS,"structured-places":1,"data-model":1,"memory-regions":1,
+                         "system-machine":1,"execution-model":1,"library-modules":1,"nominal-generics":1}
         for requested in model["project"]["requires"]:
             if available.get(requested["id"]) != requested["version"]:
                 raise Diagnostic("UnsupportedCompilerCapability",requested["id"]+"/1","bootstrap","frontend")
@@ -161,13 +162,13 @@ def build_program(model,output,compiler,work,provider_path=None,script_path=None
     if {"id":"structured-places","version":1} in model["project"]["requires"]:
         import structured_build
         machine = {"id":"system-machine","version":1} in model["project"]["requires"]
-        if (provider_path and not machine) or script_path or library_receipt is not None:
+        if (provider_path and not machine) or script_path:
             raise Diagnostic("IncompatibleLinkInputs","structured-places uses explicit local modules","profile",None)
         if compiler is None and not os.path.lexists(DEFAULT):
             install_producer(DEFAULT)
         image,producer = pinned_compiler(Path(compiler or DEFAULT),model)
         return structured_build.build(model,output,work,image,producer,source_files or {},provider_path,
-                                      source_path=source_path,compiler_path=Path(compiler or DEFAULT))
+                                      source_path=source_path,compiler_path=Path(compiler or DEFAULT),delivery=library_receipt)
     if uses_flow(model):
         import flow_build
         if provider_path or script_path or model["project"].get("system"):
@@ -351,6 +352,8 @@ def main():
     build.add_argument("--linker-script",type=Path,help="owner-supplied GNU ld layout script")
     inspect = sub.add_parser("inspect")
     inspect.add_argument("source",type=Path)
+    inspect.add_argument("--lock",type=Path)
+    inspect.add_argument("--package-store",type=Path)
     verify = sub.add_parser("verify",help="verify a structured R16 product against its source and native inputs")
     verify.add_argument("output",type=Path)
     verify.add_argument("--source",type=Path,required=True)
@@ -372,16 +375,28 @@ def main():
         return module_package.dispatch(args,build_program,pinned_compiler)
     if args.command=="inspect":
         model,profile,source_size = read_project_with_size(args.source)
+        extra={}
+        if (args.lock or args.package_store) and (profile!="Core1" or module_package.CAP not in model["project"]["requires"]):
+            raise Diagnostic("MissingCapability","package resolution requires library-modules/1","profile",None)
         if profile=="Core1":
             if {"id":"structured-places","version":1} in model["project"]["requires"]:
                 import structured_build
                 resolved,_ = structured_build.resolve(model,args.source.resolve().parent,source_size)
+                delivery=None
+                if module_package.CAP in model["project"]["requires"]:
+                    from system_modules import prepare,verify_contracts
+                    resolved,delivery=prepare(resolved,args.lock,args.package_store)
+                    extra["moduleDefinitions"]=delivery["identity"]["definitions"]
                 if not os.path.lexists(DEFAULT):
                     install_producer(DEFAULT)
                 image,_ = pinned_compiler(DEFAULT,model)
-                structured_build.analyze(resolved,image)
+                plan=structured_build.analyze(resolved,image)
+                if delivery is not None:
+                    verify_contracts(plan,delivery["identity"])
             elif uses_flow(model):
                 import flow_semantic
+                if args.lock or args.package_store:
+                    model,_=module_package.resolve(model,args.lock,args.package_store)
                 flow_semantic.inspect(model)
             elif uses_system(model):
                 import system_semantic
@@ -400,7 +415,7 @@ def main():
                 generics.inspect(model)
             else:
                 admit(model)
-        return {"status":"Accepted","profile":profile,"project":model["project"].get("id")}
+        return {"status":"Accepted","profile":profile,"project":model["project"].get("id"),**extra}
     output = destination(args.output)
     if output.resolve()==args.source.resolve():
         raise Diagnostic("OutputConflict",str(output),"publish",None)
@@ -431,11 +446,16 @@ def main():
         resolution = None
         if {"id":"structured-places","version":1} in model["project"]["requires"]:
             import structured_build
-            if any((args.lock,args.package_store,args.linker_script)):
+            libraries=module_package.CAP in model["project"]["requires"]
+            if args.linker_script or not libraries and (args.lock or args.package_store):
                 raise Diagnostic("IncompatibleLinkInputs","structured-places uses explicit local modules","profile",None)
             resolved,sources = structured_build.resolve(model,args.source.resolve().parent,source_size,output)
+            if libraries:
+                from system_modules import prepare
+                resolved,resolution=prepare(resolved,args.lock,args.package_store)
             return build_program(resolved,output,args.compiler,work,args.ffi_provider,
-                                 source_files={"project":file_hash(source),**sources},source_path=args.source.absolute())
+                                 library_receipt=resolution,source_files={"project":file_hash(source),**sources},
+                                 source_path=args.source.absolute())
         if args.lock is not None or args.package_store is not None:
             model,resolution = module_package.resolve(model,args.lock,args.package_store)
         return build_program(model,output,args.compiler,work,args.ffi_provider,args.linker_script,resolution)

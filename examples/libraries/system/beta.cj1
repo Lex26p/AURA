@@ -1,0 +1,80 @@
+{
+  "format": "AURA.Core1.CJ1/1",
+  "project": {
+    "id": "systemBeta",
+    "entry": "localProbe.run",
+    "profile": "Core1",
+    "profileVersion": 1,
+    "abi": "linux-sysv-amd64.aura-core1/1",
+    "requires": [
+      {"id":"closed-sums","version":1},
+      {"id":"generics","version":1},
+      {"id":"data-flow","version":1},
+      {"id":"target-sizes","version":1},
+      {"id":"structured-places","version":1},
+      {"id":"data-model","version":1},
+      {"id":"library-modules","version":1}
+    ],
+    "catalogs": {
+      "types": 1,
+      "operations": 1,
+      "results": 1,
+      "generics": 1,
+      "data-flow": 1,
+      "target-sizes": 1,
+      "structured-places": 1,
+      "data-model": 1,
+      "library-modules": 1
+    }
+  },
+  "modules": [
+    {
+      "id": "beta",
+      "imports": ["values"],
+      "types": [{"id":"State","public":false,"fields":[["value","U64"]]}],
+      "functions": [
+        {
+          "id": "init",
+          "public": false,
+          "params": [["x","U64"]],
+          "result": "State",
+          "locals": [],
+          "body": [["return",["record","State","x"]]]
+        },
+        {
+          "id": "step",
+          "public": false,
+          "params": [["x","U64"]],
+          "result": "U64",
+          "locals": [],
+          "body": [["return",["+","x",2]]]
+        },
+        {
+          "id": "create",
+          "public": true,
+          "params": [["x","U64"]],
+          "result": "values.Sample",
+          "locals": [["state","State"]],
+          "body": [
+            ["set","state",["call","init","x"]],
+            ["return",["record","values.Sample",["as","U8",1],["call","step","state.value"]]]
+          ]
+        },
+        {
+          "id": "forward",
+          "public": true,
+          "params": [["b","values.Batch"]],
+          "result": "values.Batch",
+          "locals": [],
+          "body": [["return",["call","values.carry",["move","b"]]]]
+        }
+      ]
+    },
+    {
+      "id": "localProbe",
+      "imports": [],
+      "types": [],
+      "functions": [{"id":"run","public":false,"params":[],"result":"U64","locals":[],"body":[["return",0]]}]
+    }
+  ]
+}

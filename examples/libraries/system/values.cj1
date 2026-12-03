@@ -1,0 +1,73 @@
+{
+  "format": "AURA.Core1.CJ1/1",
+  "project": {
+    "id": "systemValues",
+    "entry": "localProbe.run",
+    "profile": "Core1",
+    "profileVersion": 1,
+    "abi": "linux-sysv-amd64.aura-core1/1",
+    "requires": [
+      {"id":"closed-sums","version":1},
+      {"id":"generics","version":1},
+      {"id":"data-flow","version":1},
+      {"id":"target-sizes","version":1},
+      {"id":"structured-places","version":1},
+      {"id":"data-model","version":1},
+      {"id":"library-modules","version":1}
+    ],
+    "catalogs": {
+      "types": 1,
+      "operations": 1,
+      "results": 1,
+      "generics": 1,
+      "data-flow": 1,
+      "target-sizes": 1,
+      "structured-places": 1,
+      "data-model": 1,
+      "library-modules": 1
+    }
+  },
+  "modules": [
+    {
+      "id": "values",
+      "types": [
+        {"id":"Sample","public":true,"layout":"C","fields":[["tag","U8"],["value","U64"]]},
+        {"id":"Batch","public":true,"fields":[["items","Vec<U64>"]]}
+      ],
+      "functions": [
+        {
+          "id": "pass",
+          "public": true,
+          "params": [["sample","Sample"]],
+          "result": "Sample",
+          "locals": [],
+          "body": [["return","sample"]]
+        },
+        {
+          "id": "carry",
+          "public": true,
+          "params": [["batch","Batch"]],
+          "result": "Batch",
+          "locals": [],
+          "body": [["return",["move","batch"]]]
+        },
+        {
+          "id": "through",
+          "public": true,
+          "params": [["arg","T"]],
+          "result": "T",
+          "locals": [],
+          "body": [["return",["wcall","mapper","arg"]]],
+          "typeParams": ["T"],
+          "witnessParams": [["mapper",["T"],"T"]]
+        }
+      ]
+    },
+    {
+      "id": "localProbe",
+      "imports": [],
+      "types": [],
+      "functions": [{"id":"run","public":false,"params":[],"result":"U64","locals":[],"body":[["return",0]]}]
+    }
+  ]
+}

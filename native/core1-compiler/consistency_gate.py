@@ -37,7 +37,8 @@ def chain(pins, manifest, environment, reproduced):
     host={"implementation":identity,"python":environment["tools"]["python"]}
     add("reader","AURA.Core1.CJ1/1",host,[],{k:v for k,v in pins.items() if k.startswith("input-")},
         {"capabilities":manifest["requires"],"catalogs":catalog,"target":manifest["target"]})
-    add("resolve","AURA.Core1.CJ1/1",host,["reader"],{"resolved.cj1":pins["resolved.cj1"]})
+    resolution={k:pins[k] for k in ("resolved.cj1","module-identity.json") if k in pins}
+    add("resolve","AURA.Core1.CJ1/1",host,["reader"],resolution)
     add("semantic","AURA.Core1.StructuredPlan/2",{**host,"nativeFlow":manifest["compiler"]},
         ["resolve"],{"semantic-plan.json":pins["semantic-plan.json"]},
         {"hostProfile":manifest["hostProfile"],"route":manifest["backend"]})
@@ -77,6 +78,9 @@ def verify_ir(directory, image, manifest, source, compiler, provider, *, semanti
         document,profile,size=read_project_with_size(source)
         ensure(profile=="Core1","SourceIdentity","reader profile")
         admitted,module_pins=resolve(document,source.resolve().parent,size)
+        if {"id":"library-modules","version":1} in document["project"]["requires"]:
+            from system_modules import replay
+            admitted=replay(admitted,artifacts)
         ensure(admitted==resolved and {"project":file_hash(source),**module_pins}==manifest["sourceFiles"],
                "SourceIdentity","replayed reader and module resolution")
     project=resolved["project"]
@@ -109,6 +113,9 @@ def verify_ir(directory, image, manifest, source, compiler, provider, *, semanti
         ensure(pins.get(name)==pin,"ObjectIdentity",name)
     ensure(env["libraries"]==link.get("hostedInputs",{}),"RuntimeIdentity","hosted inputs")
     plan=json_file(artifacts["semantic-plan.json"],"SemanticIdentity")
+    if "module-identity.json" in artifacts:
+        from system_modules import verify_contracts
+        verify_contracts(plan,json_file(artifacts["module-identity.json"],"SourceIdentity"))
     sir=json_file(artifacts["sir.json"],"SIRIdentity")
     from consistency_semantic import sir as semantic_contract
     if semantic_replay:
