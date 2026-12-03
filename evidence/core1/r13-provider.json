@@ -1,0 +1,36 @@
+{
+  "observations": {
+    "closeErrno": {
+      "errno": 9,
+      "quarantineExit": 76,
+      "reusedDescriptorStillOpen": true
+    },
+    "dependencyOrder": {
+      "deferredChild": 2,
+      "finalOutstanding": 0,
+      "originalHead": 1
+    },
+    "lexicalRaw": {
+      "alignment": 3,
+      "expired": 5,
+      "otherScope": 4,
+      "readonly": 9,
+      "sameAddressNewIdentity": true
+    },
+    "sameFileDistinctOwners": {
+      "disjointRanges": 0,
+      "growthConflict": 13,
+      "overlappingReaders": 0,
+      "overlappingWrite": 13,
+      "preservedByte": 65
+    },
+    "unmapErrno": {
+      "errno": 12,
+      "kernelMappingExists": true,
+      "retainedIdentity": 1
+    }
+  },
+  "source": "sha256:1d2acd88b1593add335d172b9822ac3ed0dfa06bfef7aaccbcf09f71127141d5",
+  "status": "Accepted",
+  "test": "sha256:1274f70512f12ebdd8200f60378137ef6639ffe4403c41d66136f0ac0901d883"
+}

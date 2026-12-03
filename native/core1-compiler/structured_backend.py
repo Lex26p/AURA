@@ -29,6 +29,8 @@ def rounded(n, alignment):
 class Function:
     def __init__(self, plan, function):
         self.plan = plan
+        self.vec_reserve = "aura_region_vec_reserve" if plan.get("regionModel") else "aura_r11_reserve"
+        self.vec_drop = "aura_region_vec_finish" if plan.get("regionModel") else "aura_r11_drop"
         self.fn = function
         self.types = plan["types"]
         self.functions = {f["id"]: f for f in plan["functions"]}
@@ -334,12 +336,16 @@ class Function:
 
 def encode(plan):
     entry = asm_name(plan["entry"])
+    exit_status = ["call aura_region_finished", "testl %eax,%eax", "cmovzl (%rsp),%eax", "movl %eax,%edi"] if plan.get("regionModel") else ["movl (%rsp),%edi"]
     startup = [".section .text.start,\"ax\",@progbits", ".globl _start", ".type _start,@function",
                "_start:", "andq $-16,%rsp", "subq $16,%rsp", "movq %rsp,%rdi", "xorl %esi,%esi",
-               "call " + entry, "movl (%rsp),%edi", "call aura_r11_stop", "ud2", ".size _start,.-_start"]
+               "call " + entry, *exit_status, "call aura_r11_stop", "ud2", ".size _start,.-_start"]
     lines = list(startup)
     emitter = Function
-    if plan.get("dataModel"):
+    if plan.get("regionModel"):
+        from region_backend import RegionFunction
+        emitter = RegionFunction
+    elif plan.get("dataModel"):
         from data_ownership_backend import DataOwnedFunction
         emitter = DataOwnedFunction
     for fn in plan["functions"]:
@@ -352,6 +358,10 @@ def verify_calls(plan, obj):
     """Compare application call sites from admitted bodies to relocated CALL instructions."""
     symbols = {asm_name(fn["id"]):fn["id"] for fn in plan["functions"]}
     platform = {"aura_r11_" + op for op in ("reserve","drop","stop","read","write","eof")}
+    if plan.get("regionModel"):
+        from region_platform import PLATFORM_SYMBOLS
+        platform.difference_update({"aura_r11_reserve","aura_r11_drop"})
+        platform.update(PLATFORM_SYMBOLS)
     external = {s.name for s in obj.by_name.values() if s.section == "UND"}
     if not external <= platform:
         raise ValueError(f"unadmitted platform calls: {external - platform}")
@@ -400,15 +410,23 @@ def compile_native(plan, work):
     tools = {name:Path(shutil.which(name)).resolve(strict=True) for name in ("as","cc","ld","nm")}
     command([tools["as"],"--64",asm,"-o",app],work)
     command([tools["cc"],*CC_FLAGS,source,"-o",runtime],work)
-    command([tools["ld"],*LD_FLAGS,"-T",script,app,runtime,"-o",program],work)
+    objects = [app, runtime]
+    sources = [source, script]
+    if plan.get("regionModel"):
+        provider = RUNTIME / "regions.c"
+        region_object = work / "regions.o"
+        command([tools["cc"],*CC_FLAGS,provider,"-o",region_object],work)
+        objects.append(region_object)
+        sources.extend([provider, RUNTIME / "regions.h"])
+    command([tools["ld"],*LD_FLAGS,"-T",script,*objects,"-o",program],work)
     entry = asm_name(plan["entry"])
     obj = elf.File(app.read_bytes(),1)
     calls = verify_calls(plan,obj)
     validation = inspect_image(program,tools["nm"],{app.name:obj},{},entry)
     receipt = {"format":"AURA.Core1.StructuredLink/1","entry":entry,"validation":validation,
                "functions":calls,
-               "artifactHash":file_hash(program),"sources":{p.name:file_hash(p) for p in (source,script)},
-               "objectHashes":{p.name:file_hash(p) for p in (app,runtime)},"ccFlags":CC_FLAGS,"ldFlags":LD_FLAGS,
+               "artifactHash":file_hash(program),"sources":{p.name:file_hash(p) for p in sources},
+               "objectHashes":{p.name:file_hash(p) for p in objects},"ccFlags":CC_FLAGS,"ldFlags":LD_FLAGS,
                "tools":{name:{"hash":file_hash(path),"version":command([path,"--version"],work).splitlines()[0]}
                         for name,path in tools.items()}}
-    return program, receipt, {p.name:p for p in (asm,app,runtime)}
+    return program, receipt, {p.name:p for p in [asm,*objects]}

@@ -35,6 +35,7 @@ class Analysis:
     def __init__(self, model, policy):
         self.policy = policy
         self.data_model = {"id":"data-model","version":1} in model["project"]["requires"]
+        self.region_model = {"id":"memory-regions","version":1} in model["project"]["requires"]
         self.types = {t: {"kind":"scalar", "words":1, "copy":True} for t in SCALARS}
         if self.data_model:
             from data_layout import scalars
@@ -43,6 +44,9 @@ class Analysis:
             self.instance_limit = specialization_budget()
         else:
             self.instance_limit = 256
+        if self.region_model:
+            from region_platform import types as platform_types
+            self.types.update(platform_types())
         self.scalar_names = set(self.types)
         self.decls = {}
         if self.data_model:
@@ -70,7 +74,8 @@ class Analysis:
                 self.decls[ident] = decl
             for f in array(module["functions"]):
                 require(isinstance(f, dict), "expected a function")
-                fields(f, "id", "params", "locals", "result", "body", *(k for k in ("typeParams","witnessParams") if k in f))
+                optional=("typeParams","witnessParams","borrows") if self.region_model else ("typeParams","witnessParams")
+                fields(f, "id", "params", "locals", "result", "body", *(k for k in optional if k in f))
                 ident = name(f["id"])
                 demand(ident not in self.funcs, "DuplicateDefinition", ident)
                 bindings(f["params"], mut=True)
@@ -95,7 +100,11 @@ class Analysis:
         demand(t not in active and (self.data_model or len(active)<64), "RecursiveValueLayout", t)
         if self.data_model:
             from data_layout import layout
-            self.types[t] = layout(self,t,(*active,t))
+            if self.region_model:
+                from region_semantic import region_layout
+                self.types[t] = region_layout(self,t,(*active,t))
+            else:
+                self.types[t] = layout(self,t,(*active,t))
         elif t.startswith("Vec<") and t.endswith(">"):
             element = t[4:-1]
             demand(self.layout(element, (*active,t))["copy"], "NonCopyVectorElement", element)
@@ -128,7 +137,7 @@ class Analysis:
             require(isinstance(t,str), "expected a type")
             if self.data_model:
                 from data_layout import substitute_type
-                return substitute_type(t,env)
+                return substitute_type(t,env,self.region_model)
             if t.startswith("Vec<") and t.endswith(">"):
                 return "Vec<"+sub(t[4:-1])+">"
             return env.get(t,t)
@@ -157,13 +166,21 @@ class Analysis:
         if instance not in self.products and instance not in self.working:
             demand(self.data_model or len(self.working)<96, "SpecializationDepth", ident)
             self.working.add(instance)
-            if self.data_model:
+            if self.region_model:
+                from region_semantic import RegionBody
+                body_checker = RegionBody
+            elif self.data_model:
                 from data_ownership import OwnedBody
                 body_checker = OwnedBody
             else:
                 body_checker = Body
             checker = body_checker(self, params, locals_, result, sub, {w[0]:v for w,v in zip(specs,witnesses)})
+            if self.region_model:
+                checker.bind_contract(f)
             body, returns = checker.block(f["body"])
+            if self.region_model:
+                from region_pending import check_pending
+                check_pending(self,f["body"])
             demand(returns, "MissingReturn", ident)
             self.products[instance] = {"id":instance,"params":params,"result":result,"locals":locals_,
                                        "body":body,"exprTypes":checker.annotations}
@@ -182,16 +199,19 @@ class Analysis:
             demand(not formals.intersection((*self.scalar_names,*self.decls)), "ShadowedType", ident)
             for t in (func["result"],*(p[1] for p in [*func["params"],*func["locals"]]),
                       *(t for _,args,result in func.get("witnessParams",[]) for t in [*args,result])):
+                if self.region_model and not formals:
+                    self.layout(t)
+                    continue
                 if self.data_model:
                     from data_layout import leaf_type
-                    t=leaf_type(t)
+                    t=leaf_type(t,self.region_model)
                 else:
                     while t.startswith("Vec<") and t.endswith(">"):
                         t=t[4:-1]
                 demand(t in formals or t in self.decls or t in self.scalar_names, "UnknownType", t)
             if not func.get("typeParams") and not func.get("witnessParams"):
                 self.instance(ident,[],[])
-        return {**({"dataModel":1} if self.data_model else {}),"format":"AURA.Core1.StructuredPlan/1","entry":entry,"types":self.types,
+        return {**({"regionModel":1} if self.region_model else {}), **({"dataModel":1} if self.data_model else {}),"format":"AURA.Core1.StructuredPlan/1","entry":entry,"types":self.types,
                 "functions":list(self.products.values()),"specializations":self.instances}
 
 

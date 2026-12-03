@@ -1,6 +1,6 @@
 """CJ1 shapes of the three opt-in concurrency capabilities."""
 from allocation_frontend import Syntax as AllocationSyntax
-from frontend import array, fields, name, number, qualified, require
+from frontend import Diagnostic, array, fields, name, number, qualified, require
 from generic_frontend import shape, type_expression
 import slice_frontend
 
@@ -38,6 +38,13 @@ class Syntax(AllocationSyntax):
         shape(t,("kind","capture","returns","errors"),("element",))
         require(t["kind"] in ("sync","async") and t["returns"] in ("value","capture"),"invalid task exit contract")
         require(t["capture"] in ("value","move","share","mutex","channel"),"invalid capture mode")
+        for parameter in array(fn.get("params", [])):
+            typ = parameter.get("type") if isinstance(parameter,dict) else None
+            if isinstance(typ,str) and (typ in ("Mapping","FileOwner","PendingRelease","AddressToken")
+                                         or typ.startswith(("Ref<","Mut<","Raw<"))):
+                code = "SyncConstraintViolation" if t["capture"]=="share" else "SendConstraintViolation"
+                raise Diagnostic(code,{"type":typ,"task":fn["id"],"capture":t["capture"],
+                                       "reason":"region rights are local to their owner context"},"concurrency","frontend")
         codes=array(t["errors"])
         for code in codes:
             number(code)

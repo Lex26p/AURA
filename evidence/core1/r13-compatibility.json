@@ -1,0 +1,328 @@
+{
+  "cancelWithReleaseRefusal": {
+    "elf": "sha256:0399d72a77b79efaf0d0b8e33d748b01db5734d62d2d87c2e3c7aecd9585a44f",
+    "observation": "cancelled=2 identity=3 borrowClosed=1 pending=1 retry=1 live=0",
+    "source": "sha256:4aada44f0b92abfc0f40d0f10129dae0ce4d7326eb3d090baf7b56fd536a1908"
+  },
+  "inspected": {
+    "archive/core0-rc1/native/stage2/examples/modules.cj1": "sha256:0c9d44d9bada9e964d1c72296ec19677f3c4e6ab79a3b87c20d813ef811d484a",
+    "examples/allocation/buffer.cj1": "sha256:5f79ac8ec113d1109e78f3dc2eeb309bc67d73d9e87bd2c8323fa3e0b4eaa87d",
+    "examples/concurrency/fifo.cj1": "sha256:f6b514331db0661d7f6fdb034bbc9ea52495cfa59d71519fd827f125f4276a45",
+    "examples/concurrency/resume.cj1": "sha256:28dfecf7c4f18b348df1026e367a77adaf5102611a94a267c50b6bb013341a1e",
+    "examples/flow/search.cj1": "sha256:eef42a02d5946f7e426a52e211fa0caceac953ff80efad40944e0b04791416ad",
+    "examples/generics.cj1": "sha256:7a558340c9be8a9852739aa870262c02dc7c8e2a9537db2219ad5ace1b8de687",
+    "examples/hardening/ownership.cj1": "sha256:7790df20b33d527da7ec88993486735ee5e5ec42d92d8321e0d9684b8a0faf8c",
+    "examples/hardening/wideSizes.cj1": "sha256:ca066ec6d3f91811cfb472fccb2786b3fd86efa5ee419b55e72d182ad41a942c",
+    "examples/lookup.cj1": "sha256:bfe24b00dd43451ca4fa1e1016ce2603a27b2c568ae84e35ee4810e3958970d5",
+    "examples/ownership/container.cj1": "sha256:c1b82e0febf0b196b410672f5cd2529fad1d97fbd339f4a454e7b5016bfee0e5",
+    "examples/slices.cj1": "sha256:3d07fb623882a07652de42741382de5057623ccd4736ded28999ee274b131b2e",
+    "examples/system/integrated.cj1": "sha256:db95ae248519803921359a5b5e65d07db9a9d45941f9086de589ff13d69d4647"
+  },
+  "nativeControls": {
+    "r4Slices": {
+      "baselineReceipt": "sha256:f1271ec381af7a3b11a34b9cb2dbdc83eab45ad77dfd8be17b3e3a31d0d6a9b4",
+      "buildID": "sha256:c26b811c90b4505b912d3a457ac6b28e171ebeac34e7f1621b885cda10b2c75e",
+      "elf": "sha256:fd2e2c9182338ebdf75079b0844d7eccb84220d4d4455e68cb2eac13cc8f5211",
+      "exit": 8,
+      "releaseELF": "sha256:5fbddd5cea1a8c1f80de55c8a392afb8035564e78b8ea15eaaee3fb5cbf0cf31",
+      "source": "examples/slices.cj1",
+      "sourceHash": "sha256:3d07fb623882a07652de42741382de5057623ccd4736ded28999ee274b131b2e",
+      "stderrHex": "",
+      "stdoutHex": ""
+    },
+    "r7Provenance": {
+      "baselineReceipt": "sha256:751342c765692234c9f020f104e303175c69d7e4546a92f717642d079bf6384b",
+      "buildID": "sha256:5c87df5cf487bfcc919e1af1557d22cf7db7a75ce5f9e10df253c26dc958a8bf",
+      "elf": "sha256:4ffef0c419a4b42bf63796585ae69685eda2ecbdb631e1572b8518e3a7303c68",
+      "exit": 2,
+      "releaseELF": "sha256:b8b8001f862a08b702724d4f253527b783b67736bc8ee307e4d026167b313db4",
+      "source": "examples/system/rawPointer.cj1",
+      "sourceHash": "sha256:646dc031f114ea53a72bf5018bd09391b5f33930456230abbfc1d5c4b28430d1",
+      "stderrHex": "",
+      "stdoutHex": ""
+    }
+  },
+  "r12": {
+    "elf": "sha256:e21aa2857f8c9d823500faf4fc557a76ba60020741b82ab5ad98861384a1bb6f",
+    "replies": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        64,
+        0,
+        0,
+        0,
+        16
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        63,
+        0,
+        0,
+        0,
+        15
+      ],
+      [
+        0,
+        4096,
+        7,
+        4096,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        5,
+        59,
+        1,
+        1,
+        0,
+        12
+      ],
+      [
+        0,
+        4173,
+        7,
+        4096,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        5,
+        59,
+        1,
+        1,
+        0,
+        12
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        64,
+        0,
+        0,
+        0,
+        16
+      ]
+    ]
+  },
+  "status": "Accepted",
+  "taskRejections": [
+    {
+      "diagnostics": [
+        {
+          "code": "SendConstraintViolation",
+          "detail": {
+            "capture": "move",
+            "definition": "app.run",
+            "group": "g",
+            "kind": "arenaBuf",
+            "operation": "t",
+            "path": [
+              "entry"
+            ],
+            "provider": "h",
+            "reason": "no sealed witness for this transfer",
+            "resource": "b",
+            "task": "t"
+          },
+          "stage": "concurrency"
+        }
+      ],
+      "id": "nonSend",
+      "lastAccepted": "frontend",
+      "pass": true,
+      "published": false,
+      "sourceHash": "sha256:eac627d5ed2d93be4e4159b224354588c7c6ecad13dc4baee240e3ef2b5c623e",
+      "stage": "concurrency",
+      "status": "Rejected"
+    },
+    {
+      "diagnostics": [
+        {
+          "code": "CaptureConflict",
+          "detail": {
+            "definition": "app.run",
+            "group": "g",
+            "operation": "conflict",
+            "path": [
+              "entry"
+            ],
+            "reason": "shared read capture is live through Join All",
+            "resource": "b",
+            "task": "t"
+          },
+          "stage": "concurrency"
+        }
+      ],
+      "id": "captureConflict",
+      "lastAccepted": "frontend",
+      "pass": true,
+      "published": false,
+      "sourceHash": "sha256:a53a0d4532645b63909c42497eb344909726f0cb60a6cd1241c2ea40ffde6d62",
+      "stage": "concurrency",
+      "status": "Rejected"
+    },
+    {
+      "diagnostics": [
+        {
+          "code": "SendConstraintViolation",
+          "detail": {
+            "capture": "value",
+            "definition": "app.run",
+            "group": "g",
+            "kind": "slice",
+            "operation": "first",
+            "path": [
+              "entry"
+            ],
+            "provider": null,
+            "reason": "no sealed witness for this transfer",
+            "resource": "view",
+            "task": "first"
+          },
+          "stage": "concurrency"
+        }
+      ],
+      "id": "sendSlice",
+      "lastAccepted": "frontend",
+      "pass": true,
+      "published": false,
+      "sourceHash": "sha256:7e0c964cf3a08a46e1f4c35bf4a1341a9f306f3a036bb32166b43995da9136a8",
+      "stage": "concurrency",
+      "status": "Rejected"
+    },
+    {
+      "diagnostics": [
+        {
+          "code": "SendConstraintViolation",
+          "detail": {
+            "capture": "move",
+            "reason": "region rights are local to their owner context",
+            "task": "change",
+            "type": "Mapping"
+          },
+          "stage": "concurrency"
+        }
+      ],
+      "id": "mapping-to-worker",
+      "lastAccepted": "frontend",
+      "pass": true,
+      "published": false,
+      "sourceHash": "sha256:35a78a35322239542682ed485bd3426b118c5456574bbd9ce0509b5113247f3b",
+      "stage": "concurrency",
+      "status": "Rejected"
+    }
+  ],
+  "tasks": [
+    {
+      "buildID": "sha256:342c8b54f22415fe43dc6e50e9f1ebe9727e6fd9acd2a3423600b4d4b0bde713",
+      "elf": "sha256:ac502bd2415dc39e758059aa5d28d4650993c4bc9d630af05ac70810a90491b0",
+      "expected": 1,
+      "id": "moveBuffer",
+      "pass": true,
+      "published": true,
+      "receipt": "sha256:0ca8b088d30f078192fb782a03264abd87c36ec921f00e6958aef74c19eb7484",
+      "runs": [
+        {
+          "exit": 1,
+          "stderrHex": "",
+          "stdoutHex": "",
+          "workers": 1
+        },
+        {
+          "exit": 1,
+          "stderrHex": "",
+          "stdoutHex": "",
+          "workers": 2
+        }
+      ],
+      "runtimeObject": "sha256:8fde8333ee01ae22ac6276ffa4fbba11be0e2916796b27e3f1a7bf6d0d6e04c3",
+      "sourceHash": "sha256:73de1ea81a6c9d7d0ee9754be200b677dfe82a6bf2358eed02636a6aadc2c02d",
+      "status": "Accepted"
+    },
+    {
+      "buildID": "sha256:4c79a4e004ef2cf9d63b22c147d1d97d26701c3e9992b9523d5c23b9e09eab6d",
+      "elf": "sha256:9b115529f7870b0a22678d27a26ab8997be41e7a697c22ecd0606a79f5eda5aa",
+      "expected": 1,
+      "id": "cancel",
+      "pass": true,
+      "published": true,
+      "receipt": "sha256:27f0ab1e040db8f0954afbec167e39f7afb4ac9353c9f05bd162ad5329dcb6e7",
+      "runs": [
+        {
+          "exit": 1,
+          "stderrHex": "",
+          "stdoutHex": "",
+          "workers": 1
+        },
+        {
+          "exit": 1,
+          "stderrHex": "",
+          "stdoutHex": "",
+          "workers": 2
+        }
+      ],
+      "runtimeObject": "sha256:8fde8333ee01ae22ac6276ffa4fbba11be0e2916796b27e3f1a7bf6d0d6e04c3",
+      "sourceHash": "sha256:b32f23027606603b16fbbddadadc46890e66b58b114c7892b1f26ae000228326",
+      "status": "Accepted"
+    },
+    {
+      "buildID": "sha256:961f00246f5248ce6037d48f9bf78e4fc8bffda65c2eadcf016e662ada74d6d3",
+      "elf": "sha256:a62ebbe25f295aedeea216656e59ffe6eb0d6ea5e276df5c5a0308685f8b4947",
+      "expected": 2,
+      "id": "rollback",
+      "pass": true,
+      "published": true,
+      "receipt": "sha256:0f6abaa6f3f36ca49021ebbf16e2bc358ce6b4d6983bb9ae6682b6062dff9cf7",
+      "runs": [
+        {
+          "exit": 2,
+          "stderrHex": "",
+          "stdoutHex": "",
+          "workers": 1
+        },
+        {
+          "exit": 2,
+          "stderrHex": "",
+          "stdoutHex": "",
+          "workers": 2
+        }
+      ],
+      "runtimeObject": "sha256:8fde8333ee01ae22ac6276ffa4fbba11be0e2916796b27e3f1a7bf6d0d6e04c3",
+      "sourceHash": "sha256:93b9756a0b82e727414b531e3bb8aa1224b597fcbfead18be2bdff50760751b4",
+      "status": "Accepted"
+    }
+  ]
+}

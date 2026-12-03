@@ -13,6 +13,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 FEATURES = {"closed-sums","generics","data-flow","target-sizes","structured-places"}
 R10_RECEIPT = "sha256:8c1b3c794a0858f3e78799693218a9b221fecc6e36634f8afe42802d0ed2c99e"
+R12_RECEIPT = "sha256:0cd8f20fecb38d674734fd248e03e28e96c5ae294250def4c1acde5088bab86a"
 
 
 def resolve(model, directory, source_size, output=None):
@@ -20,7 +21,11 @@ def resolve(model, directory, source_size, output=None):
     extended=selected(model)
     name(model["project"]["id"])
     qualified(model["project"]["entry"])
-    require({c["id"] for c in model["project"]["requires"]} == (FEATURES|{"data-model"} if extended else FEATURES),
+    requested={c["id"] for c in model["project"]["requires"]}
+    supported=FEATURES|{"data-model"} if extended else FEATURES
+    if "memory-regions" in requested and extended:
+        supported=supported|{"memory-regions"}
+    require(requested==supported,
             "incompatible capability in structured-places project")
     modules = []
     receipts = {}
@@ -111,14 +116,23 @@ def build(model, output, work, image, producer, origin):
         profile={"release":"R12/1","previous":"R11/1","acceptedReleaseManifest":data_profile.R11_RECEIPT,
                  "specializationBudget":data_profile.specialization_budget(),"projectBytesBudget":data_profile.budget("AURA_MAX_PROJECT_BYTES")}
         backend="data-model/1 linux-sysv-amd64"
+    if plan.get("regionModel"):
+        previous=ROOT/"evidence/core1/r12-build-manifest.json"
+        if file_hash(previous)!=R12_RECEIPT or json.loads(previous.read_bytes())["producer"]!=manifest_producer(producer):
+            raise Diagnostic("CompilerIdentity","R12 accepted producer","bootstrap","frontend")
+        profile.update(release="R13/1",previous="R12/1",acceptedReleaseManifest=R12_RECEIPT)
+        backend="memory-regions/1 linux-sysv-amd64"
     manifest={"format":"AURA.Core1.ProgramBuild/1","project":project["id"],"entry":project["entry"],
               "languageProfile":"Core1","profileVersion":project["profileVersion"],"abi":project["abi"],
               "requires":project["requires"],"catalogs":project["catalogs"],"sourceHash":file_hash(source),
               "sourceFiles":origin,"catalogHashes":{k:file_hash(ROOT/"catalog"/(k+".json")) for k in project["catalogs"]},
-              "hostSources":{p.name:file_hash(p) for p in hosts},"compiler":{k:producer[k] for k in
-                  ("compilerVersion","buildID","artifactHash","implementationProfile")},
+              "hostSources":{p.name:file_hash(p) for p in hosts},"compiler":manifest_producer(producer),
               "hostProfile":profile,
               "nativePolicy":"--flow","backend":backend,
               "intermediates":{k:file_hash(v) for k,v in artifacts.items()},"artifactHash":file_hash(program)}
     manifest["buildID"]=digest(b"aura:core1-program:build:1\0"+canonical(manifest))
     return publish(output,program,manifest,artifacts)
+
+
+def manifest_producer(producer):
+    return {name:producer[name] for name in ("compilerVersion","buildID","artifactHash","implementationProfile")}

@@ -1,0 +1,24 @@
+{
+  "format": "AURA.Core1.CJ1/1",
+  "project": {
+    "id": "memoryRegions",
+    "entry": "manager.regionMain",
+    "profile": "Core1",
+    "profileVersion": 1,
+    "abi": "linux-sysv-amd64.aura-core1/1",
+    "requires": [
+      {"id":"closed-sums","version":1}, {"id":"generics","version":1},
+      {"id":"data-flow","version":1}, {"id":"target-sizes","version":1},
+      {"id":"structured-places","version":1}, {"id":"data-model","version":1},
+      {"id":"memory-regions","version":1}
+    ],
+    "catalogs": {
+      "types":1, "operations":1, "results":1, "generics":1, "data-flow":1,
+      "target-sizes":1, "structured-places":1, "data-model":1, "memory-regions":1
+    }
+  },
+  "modules": [
+    {"source":"views.cj1"}, {"source":"pointers.cj1"}, {"source":"lifecycle.cj1"},
+    {"source":"file.cj1"}, {"source":"automatic.cj1"}, {"source":"manager.cj1"}
+  ]
+}

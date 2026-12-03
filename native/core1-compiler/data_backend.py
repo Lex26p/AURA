@@ -171,7 +171,7 @@ class DataFunction(Function):
             slot=self.value(count)
             typ=self.address(place,"%rdi")
             width=self.size(self.types[typ]["element"])
-            self.emit(f"movabsq ${width},%rsi",f"movq {slot}(%rbp),%rdx","call aura_r11_reserve")
+            self.emit(f"movabsq ${width},%rsi",f"movq {slot}(%rbp),%rdx","call "+self.vec_reserve)
             self.store_rax(t,dest)
         elif op=="get":
             vec,index=args

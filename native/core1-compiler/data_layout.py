@@ -38,24 +38,26 @@ def array_parts(t):
     return parts[0],int(parts[1])
 
 
-def leaf_type(t):
+def leaf_type(t, regions=False):
+    constructors=("Slice<","Vec<","Ref<","Mut<","Raw<") if regions else ("Slice<","Vec<")
     while True:
         parts=array_parts(t)
         if parts:
             t=parts[0]
-        elif t.startswith(("Slice<","Vec<")) and t.endswith(">"):
+        elif t.startswith(constructors) and t.endswith(">"):
             t=t[t.index("<")+1:-1]
         else:
             return t
 
 
-def substitute_type(t, env):
+def substitute_type(t, env, regions=False):
     parts=array_parts(t)
     if parts:
-        return f"Array<{substitute_type(parts[0],env)},{parts[1]}>"
-    if t.startswith(("Slice<","Vec<")) and t.endswith(">"):
+        return f"Array<{substitute_type(parts[0],env,regions)},{parts[1]}>"
+    constructors=("Slice<","Vec<","Ref<","Mut<","Raw<") if regions else ("Slice<","Vec<")
+    if t.startswith(constructors) and t.endswith(">"):
         stem,element=t[:-1].split("<",1)
-        return stem+"<"+substitute_type(element,env)+">"
+        return stem+"<"+substitute_type(element,env,regions)+">"
     return env.get(t,t)
 
 

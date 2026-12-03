@@ -27,7 +27,8 @@
     "resource-results": 1,
     "scalable-allocation": 1,
     "structured-places": 1,
-    "data-model": 1
+    "data-model": 1,
+    "memory-regions": 1
   },
   "catalogs": {
     "types": 1,
@@ -35,6 +36,7 @@
     "results": 1
   },
   "extensions": {
+    "memory-regions": {"catalogs":{"memory-regions":1},"requires":["data-model"]},
     "data-model": {"catalogs":{"data-model":1},"requires":["structured-places"]},
     "structured-places": {"catalogs":{"structured-places":1},"requires":["target-sizes","generics"]},
     "target-sizes": {"catalogs":{"target-sizes":1},"requires":["data-flow"]},

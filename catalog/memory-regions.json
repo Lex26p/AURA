@@ -1,0 +1,21 @@
+{
+  "id": "memory-regions",
+  "version": 1,
+  "target": "linux-sysv-amd64.aura-core1/1",
+  "requires": ["data-model/1"],
+  "owners": ["Mapping", "FileOwner", "PendingRelease"],
+  "views": ["Ref<T>", "Mut<T>"],
+  "pointers": ["Raw<T>", "AddressToken"],
+  "loanOperations": ["with.loan", "loan", "loan.raw", "load.ref", "store.ref"],
+  "providerOperations": [
+    "region.anon", "region.open", "region.file", "region.resize", "region.sync", "region.close",
+    "region.retry", "region.park", "region.check", "region.id", "region.length", "region.generation",
+    "region.errno", "region.live", "region.parked", "region.collect", "region.queued", "region.provider",
+    "raw.of", "raw.add", "raw.token", "raw.from", "raw.cast", "raw.read", "raw.write"
+  ],
+  "restorationBasis": ["Mapping", "Ref<T>", "Mut<T>"],
+  "lifetimes": "A returned view borrows a declared or inferred input. Borrowed fields share the lifetime of their backing storage.",
+  "access": "Typed provenance, half-open byte ranges, generation, address space, alignment and access mode.",
+  "release": "A confirmed release retires one identity. An unconfirmed release retains a linear obligation.",
+  "tasks": "Only a sealed Send witness grants cross-task transfer. Mapping, descriptor, raw pointer, view and pending release are thread-affine."
+}

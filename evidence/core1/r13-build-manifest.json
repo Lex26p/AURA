@@ -1,0 +1,129 @@
+{
+  "archive": "sha256:ed942a2fdb8beee6109fa0a4a47efba16d9b6b6d2a4f981843d2408f5efdedc4",
+  "archivedAutomaticCleanup": {
+    "exit": 0,
+    "input": [
+      8,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "replies": [
+      [
+        80,
+        0,
+        1,
+        4
+      ],
+      [
+        81,
+        14,
+        3,
+        3
+      ],
+      [
+        82,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "baseline": "388ad325d5a1a81b2bff3627a9dc0b35def9cf85",
+  "buildID": "sha256:ad6db8ad35974b5c06f2e4bb3b0d8b18f11c99092866b1d40ec229b006665b9e",
+  "elf": "sha256:d97a55ff96a14512c435827313c112ac5302c9cd94eba9680e3444e84ef0aff5",
+  "executionTests": {
+    "events": 200,
+    "sessions": 17
+  },
+  "format": "AURA.Core1.MemoryRegionQualification/1",
+  "hostProfile": {
+    "acceptedReleaseManifest": "sha256:0cd8f20fecb38d674734fd248e03e28e96c5ae294250def4c1acde5088bab86a",
+    "previous": "R12/1",
+    "projectBytesBudget": null,
+    "release": "R13/1",
+    "specializationBudget": null
+  },
+  "linkValidation": {
+    "applicationBytes": 30764,
+    "entry": 4194304,
+    "relocations": 280,
+    "runtimeBindings": {},
+    "segments": [
+      {
+        "address": 4194304,
+        "fileSize": 40682,
+        "flags": 5,
+        "memorySize": 40682,
+        "offset": 4096,
+        "type": 1
+      },
+      {
+        "address": 4235264,
+        "fileSize": 152,
+        "flags": 4,
+        "memorySize": 152,
+        "offset": 45056,
+        "type": 1
+      },
+      {
+        "address": 4239360,
+        "fileSize": 0,
+        "flags": 6,
+        "memorySize": 3560,
+        "offset": 4096,
+        "type": 1
+      },
+      {
+        "address": 0,
+        "fileSize": 0,
+        "flags": 6,
+        "memorySize": 0,
+        "offset": 0,
+        "type": 1685382481
+      }
+    ],
+    "undefinedSymbols": []
+  },
+  "manifest": "sha256:a259afa1348d7986f2aa4ee02dfdeefcd35b8a7ce1628b7914e922135a041f5e",
+  "platform": "Linux x86-64 System V AMD64",
+  "producer": {
+    "artifactHash": "sha256:5763da4ce94acffc78e5a2280cd081d9b2c2355f4dc8d2fc40ad74003a448613",
+    "buildID": "sha256:c775e1b672ef8b7823e7124d556a29c7853006aa512582f7e2f6d669af47b072",
+    "compilerVersion": "R9/1",
+    "implementationProfile": "Core0 RC1 + Core1/1"
+  },
+  "qualification": {
+    "compatibility": {
+      "receipt": "sha256:7667a6375122343ab1209dd5718e9ccba016927ea878d77f85d584d823fa0467",
+      "test": "sha256:f05852668dc06edd512f93583a667e4569bfcb3b2a800d5fca0bd7e28e9b87c8"
+    },
+    "lifetimes": {
+      "receipt": "sha256:77a31bb6313f01615a6492e4204e66bbe2ef17bc0464cf88b343ae8051e3ea0a",
+      "test": "sha256:0730cace9af0c242340bd1bd7704ebadc6863b8f6c88bd4f469778d015fa8ac1"
+    },
+    "manager": {
+      "receipt": "sha256:747b3fe93cb1705b4ee8d9a2366fb7b4c957c82d2ae842545d4e47e399a31fd3",
+      "test": "sha256:c1dc8ab40f6d13bba6373392af3101b8d431a57178de2697941c10dd502f623c"
+    },
+    "provider": {
+      "receipt": "sha256:44e18206f67ae493066e52834c160c1c9d93e87df1abf59dd4ef8a18454dcf9d",
+      "test": "sha256:1274f70512f12ebdd8200f60378137ef6639ffe4403c41d66136f0ac0901d883"
+    }
+  },
+  "schema": "sha256:352efe9115883b4c830ef4b70c64147958d85f9fcc90cdf3bae83f4ba7190b56",
+  "sourceFiles": {
+    "automatic.cj1": "sha256:e615465d09f9b78435eaae09fe8a5bc3231416bc574c63b738e0855c5ae75d89",
+    "file.cj1": "sha256:c999aa542127cd6b023028e7ac21fccc408e65b821a2ca44ea307f04a0f6195e",
+    "lifecycle.cj1": "sha256:7311dbb99ced45eb44e87cfc5ab05281a798916a02fe339bb1ea9a243e381ab0",
+    "manager.cj1": "sha256:3854d3de00455ce5d80ea28d89d124da5c1c0771a9cc663c7e62b48e414c8355",
+    "pointers.cj1": "sha256:54c3efaab8cab319c22652f68c70cc5f535639c8a609a63e4b4ad92fda680f56",
+    "project": "sha256:4007648c991691c7424eebdc523153c845917ecaa5511bbaba40c6d7fa1d3d7a",
+    "views.cj1": "sha256:42cb098f7b9138d158cdaa1d4f54e8e17aa367d853085fd53fa16ae2aafdc28a"
+  },
+  "status": "Accepted"
+}

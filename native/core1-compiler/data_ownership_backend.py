@@ -11,6 +11,9 @@ class DataOwnedFunction(DataFunction):
         self.emit(f"movq {reg},{slot}(%rbp)")
         return slot
 
+    def transfer_identity(self,t,reg):
+        """Hook for providers that invalidate outstanding pointer generations on handoff."""
+
     def clear_object(self,t,reg):
         self.emit(f"movq {reg},%rdi",f"movq ${self.size(t)},%rcx","xorl %eax,%eax","rep stosb")
 
@@ -24,6 +27,7 @@ class DataOwnedFunction(DataFunction):
     def transfer(self,t,place,dest):
         self.address(place,"%rsi")
         saved=self.save_ptr("%rsi")
+        self.transfer_identity(t,"%rsi")
         self.addr_slot(dest,"%rdi")
         self.copy_type(t)
         self.emit(f"movq {saved}(%rbp),%rdi")
@@ -89,7 +93,7 @@ class DataOwnedFunction(DataFunction):
             if desc["kind"]=="vec":
                 self.emit(f"movq {saved}(%rbp),%rdi",f"cmpq $0,(%rdi)")
                 skip=self.label()
-                self.emit(f"je {skip}",f"movq ${self.size(ft)},%rsi","call aura_r11_drop",skip+":")
+                self.emit(f"je {skip}",f"movq ${self.size(ft)},%rsi","call "+self.vec_drop,skip+":")
 
     def drop_at(self,t,slot):
         if not self.types[t]["copy"]:
@@ -110,6 +114,7 @@ class DataOwnedFunction(DataFunction):
         if dest is None:
             self.close_ptr(t,"%r8")
         else:
+            self.transfer_identity(t,"%r8")
             self.emit("movq %r8,%rsi")
             self.addr_slot(dest,"%rdi")
             self.copy_type(t)
@@ -133,7 +138,7 @@ class DataOwnedFunction(DataFunction):
         else:
             self.emit(f"movq {count}(%rbp),%rdx")
         self.emit(f"movabsq ${((1<<63)-1)//width},%rax","cmpq %rax,%rdx",f"ja {too_large}",
-                  f"movq ${width},%rsi","call aura_r11_reserve","testq %rax,%rax","setz %al",
+                  f"movq ${width},%rsi","call "+self.vec_reserve,"testq %rax,%rax","setz %al",
                   "movzbl %al,%eax","addl %eax,%eax",f"jmp {finish}",too_large+":","movl $1,%eax",finish+":")
         self.emit(f"movl %eax,{dest}(%rbp)")
 
@@ -161,6 +166,8 @@ class DataOwnedFunction(DataFunction):
                 self.emit(f"jne {self.trap}")
                 saved=self.save_ptr("%rsi")
                 self.emit(f"addq ${self.types[t]['payloadOffset']},%rsi")
+                if op=="take.variant":
+                    self.transfer_identity(ft,"%rsi")
                 self.addr_slot(dest,"%rdi")
                 self.copy_type(ft)
                 if op=="take.variant":
@@ -174,6 +181,7 @@ class DataOwnedFunction(DataFunction):
             old=self.save_ptr("%r8")
             new=self.value(args[2])
             self.emit(f"movq {old}(%rbp),%rsi")
+            self.transfer_identity(t,"%rsi")
             self.addr_slot(dest,"%rdi")
             self.copy_type(t)
             self.addr_slot(new,"%rsi")
@@ -272,6 +280,7 @@ class DataOwnedFunction(DataFunction):
             hdr=self.save_ptr("%rdx")
             self.address(owner,"%rsi")
             src=self.save_ptr("%rsi")
+            self.transfer_identity(t,"%rsi")
             self.emit(f"movq {dst}(%rbp),%rdi")
             self.copy_type(t)
             self.emit(f"movq {src}(%rbp),%rdi")
