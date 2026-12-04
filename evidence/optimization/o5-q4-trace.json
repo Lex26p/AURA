@@ -1,0 +1,3371 @@
+{
+  "format": "AURA.O5.Q4SchedulerDiagnostics/1",
+  "base": "0364d1cc160c3415df827ab0d169978e5ae27334",
+  "quantiles": "empirical nearest rank; all durations ns except explicitly named TSC ticks",
+  "instrumentation": "paired CLOCK_MONOTONIC, thread CPU for phases, per-thread lane buffers; five alternating warmed end-to-end pairs exclude ASCII export; separate full export run supplies distributions",
+  "sources": {
+    "q4_build.py": "8433cc449116e75edff7bad8a6ae29ed0d615f67b6326dd4b3d1db6c661945a6",
+    "q4_probe.c": "5e0c90891575389eb5e6ca24cd6885489ea088c91c53886513876c494ea4336c",
+    "q4_probe.h": "1a7d341de1c57920bd4d25f3b4d5cbcd5dfaa0bc834738f39949718d4fdb4428",
+    "q4_trace.py": "a7af189c2802c5013e3d1e4fc8c0a6d100ac6d72270806720705076c39c2de67"
+  },
+  "inputs": {
+    "q4Values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "r15Tasks": 31,
+    "r15WorkCpuBudgetNs": 100000
+  },
+  "q4": {
+    "stockSHA256": "e6a5cd83805c61eacb28b001847cf802bc37e45174050a8f3847a04260813c8c",
+    "diagnosticSHA256": "9b4d0780cca57ffc0666c696fc729e9a5eb7109f007a71fc95ebc7f6ccbd227e",
+    "identicalUninstrumentedRelink": true,
+    "runs": [
+      {
+        "workers": 1,
+        "inputSHA256": "db96e19df4946275e473696ff41d2689e316a6184eee38ee64b0401390dd1ff8",
+        "cpuAffinity": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "observerPairsWallNs": [
+          {
+            "plain": 514081,
+            "diagnostic": 542934
+          },
+          {
+            "diagnostic": 507201,
+            "plain": 527557
+          },
+          {
+            "plain": 475641,
+            "diagnostic": 467093
+          },
+          {
+            "diagnostic": 486920,
+            "plain": 482804
+          },
+          {
+            "plain": 513769,
+            "diagnostic": 493435
+          }
+        ],
+        "diagnosticWithTraceExportWallNs": 558740,
+        "observerDeltaWallNs": {
+          "n": 5,
+          "p50": -8548,
+          "p95": 28853,
+          "max": 28853,
+          "total": -16269
+        },
+        "diagnostic": {
+          "fifoVerified": true,
+          "started": 8,
+          "completed": 8,
+          "completedWithoutSuspension": 8,
+          "zeroResidenceTasks": 0,
+          "emptyToNonempty": 1,
+          "postJoinCancellationStates": [
+            1,
+            2,
+            3,
+            6,
+            7
+          ],
+          "postJoinOnlyRunningToSuspendedNs": 596,
+          "postJoinOnlySuspendedToRequeueNs": 541,
+          "readyToTakeNs": {
+            "n": 8,
+            "p50": 80296,
+            "p95": 83040,
+            "max": 83040,
+            "total": 645131
+          },
+          "readyToRunningNs": {
+            "n": 8,
+            "p50": 80385,
+            "p95": 83128,
+            "max": 83128,
+            "total": 647152
+          },
+          "publicationAndStartBySlotNs": [
+            [
+              0,
+              0,
+              77170
+            ],
+            [
+              1,
+              818,
+              80299
+            ],
+            [
+              2,
+              1741,
+              81682
+            ],
+            [
+              3,
+              2557,
+              82942
+            ],
+            [
+              4,
+              3364,
+              85306
+            ],
+            [
+              5,
+              4217,
+              86550
+            ],
+            [
+              6,
+              4999,
+              87771
+            ],
+            [
+              7,
+              5813,
+              88941
+            ]
+          ],
+          "registrationSendNs": {
+            "n": 8,
+            "p50": 66,
+            "p95": 132,
+            "max": 132,
+            "total": 596
+          },
+          "extractionNs": {
+            "n": 8,
+            "p50": 63,
+            "p95": 234,
+            "max": 234,
+            "total": 689
+          },
+          "receivedToServiceNs": {
+            "n": 8,
+            "p50": 89,
+            "p95": 1257,
+            "max": 1257,
+            "total": 2021
+          },
+          "runningToSuspendedNs": {
+            "n": 0
+          },
+          "suspendedToReadyNs": {
+            "n": 0
+          },
+          "serviceIncludingPublishAndRelease": {
+            "jobs": 8,
+            "wallNs": {
+              "n": 8,
+              "p50": 854,
+              "p95": 2671,
+              "max": 2671,
+              "total": 8741
+            },
+            "threadCpuNs": {
+              "n": 8,
+              "p50": 860,
+              "p95": 2669,
+              "max": 2669,
+              "total": 8751
+            }
+          },
+          "payloadMultiplyTscTicks": {
+            "n": 8,
+            "p50": 47,
+            "p95": 49,
+            "max": 49,
+            "total": 384
+          },
+          "emptyTscBracketTicks": {
+            "n": 8,
+            "p50": 47,
+            "p95": 51,
+            "max": 51,
+            "total": 386
+          },
+          "releaseOwnerNs": {
+            "n": 8,
+            "p50": 484,
+            "p95": 1977,
+            "max": 1977,
+            "total": 5387
+          },
+          "waits": {
+            "epochs": 0,
+            "notify": 0,
+            "notifyPerJob": 0.0,
+            "waitCalls": 0,
+            "waitsActuallyBlocked": 0,
+            "condReturns": 0,
+            "distinctThreadLanesAwakened": 0,
+            "sameGenerationReparks": 0,
+            "gateCondReturns": 0,
+            "afterGroupWait": {},
+            "groupWaitNs": {
+              "n": 0
+            }
+          },
+          "teams": [
+            {
+              "group": "application",
+              "workers": 1,
+              "runNs": 100652,
+              "allocationNs": 49,
+              "pthreadCreateNs": {
+                "n": 1,
+                "p50": 29978,
+                "p95": 29978,
+                "max": 29978,
+                "total": 29978
+              },
+              "toGateOpenNs": 30336,
+              "gateOpenToCallbackNs": {
+                "n": 1,
+                "p50": 23951,
+                "p95": 23951,
+                "max": 23951,
+                "total": 23951
+              },
+              "callbackNs": {
+                "n": 1,
+                "p50": 14064,
+                "p95": 14064,
+                "max": 14064,
+                "total": 14064
+              },
+              "joinNs": {
+                "n": 1,
+                "p50": 70074,
+                "p95": 70074,
+                "max": 70074,
+                "total": 70074
+              },
+              "lastCallbackToJoinEndNs": 32146,
+              "cleanupNs": 95,
+              "lastTaskEndToJoinEndNs": 32414
+            }
+          ],
+          "wholeProcessLocks": {
+            "channel": {
+              "acquireCalls": 20,
+              "condReacquisitions": 0,
+              "waitNs": {
+                "n": 20,
+                "p50": 19,
+                "p95": 64,
+                "max": 112,
+                "total": 508
+              },
+              "holdNs": {
+                "n": 20,
+                "p50": 46,
+                "p95": 93,
+                "max": 111,
+                "total": 1017
+              }
+            },
+            "guard": {
+              "acquireCalls": 9,
+              "condReacquisitions": 0,
+              "waitNs": {
+                "n": 9,
+                "p50": 21,
+                "p95": 99,
+                "max": 99,
+                "total": 293
+              },
+              "holdNs": {
+                "n": 9,
+                "p50": 21,
+                "p95": 1694,
+                "max": 1694,
+                "total": 1893
+              }
+            },
+            "ticket": {
+              "acquireCalls": 21,
+              "condReacquisitions": 0,
+              "waitNs": {
+                "n": 21,
+                "p50": 20,
+                "p95": 46,
+                "max": 68,
+                "total": 488
+              },
+              "holdNs": {
+                "n": 21,
+                "p50": 31,
+                "p95": 1028,
+                "max": 1729,
+                "total": 5976
+              }
+            },
+            "region": {
+              "acquireCalls": 3,
+              "condReacquisitions": 0,
+              "waitNs": {
+                "n": 3,
+                "p50": 58,
+                "p95": 70,
+                "max": 70,
+                "total": 166
+              },
+              "holdNs": {
+                "n": 3,
+                "p50": 2041,
+                "p95": 6590,
+                "max": 6590,
+                "total": 8770
+              }
+            },
+            "epoch": {
+              "acquireCalls": 0,
+              "condReacquisitions": 0,
+              "waitNs": {
+                "n": 0
+              },
+              "holdNs": {
+                "n": 0
+              }
+            },
+            "gate": {
+              "acquireCalls": 2,
+              "condReacquisitions": 0,
+              "waitNs": {
+                "n": 2,
+                "p50": 34,
+                "p95": 329,
+                "max": 329,
+                "total": 363
+              },
+              "holdNs": {
+                "n": 2,
+                "p50": 60,
+                "p95": 75,
+                "max": 75,
+                "total": 135
+              }
+            }
+          },
+          "workerTeamLocks": {
+            "channel": {
+              "acquireCalls": 8,
+              "condReacquisitions": 0,
+              "waitNs": {
+                "n": 8,
+                "p50": 20,
+                "p95": 112,
+                "max": 112,
+                "total": 250
+              },
+              "holdNs": {
+                "n": 8,
+                "p50": 44,
+                "p95": 93,
+                "max": 93,
+                "total": 409
+              }
+            },
+            "guard": {
+              "acquireCalls": 8,
+              "condReacquisitions": 0,
+              "waitNs": {
+                "n": 8,
+                "p50": 21,
+                "p95": 42,
+                "max": 42,
+                "total": 194
+              },
+              "holdNs": {
+                "n": 8,
+                "p50": 21,
+                "p95": 46,
+                "max": 46,
+                "total": 199
+              }
+            },
+            "ticket": {
+              "acquireCalls": 8,
+              "condReacquisitions": 0,
+              "waitNs": {
+                "n": 8,
+                "p50": 20,
+                "p95": 68,
+                "max": 68,
+                "total": 208
+              },
+              "holdNs": {
+                "n": 8,
+                "p50": 411,
+                "p95": 1729,
+                "max": 1729,
+                "total": 4631
+              }
+            },
+            "region": {
+              "acquireCalls": 0,
+              "condReacquisitions": 0,
+              "waitNs": {
+                "n": 0
+              },
+              "holdNs": {
+                "n": 0
+              }
+            },
+            "epoch": {
+              "acquireCalls": 0,
+              "condReacquisitions": 0,
+              "waitNs": {
+                "n": 0
+              },
+              "holdNs": {
+                "n": 0
+              }
+            },
+            "gate": {
+              "acquireCalls": 2,
+              "condReacquisitions": 0,
+              "waitNs": {
+                "n": 2,
+                "p50": 34,
+                "p95": 329,
+                "max": 329,
+                "total": 363
+              },
+              "holdNs": {
+                "n": 2,
+                "p50": 60,
+                "p95": 75,
+                "max": 75,
+                "total": 135
+              }
+            }
+          }
+        }
+      },
+      {
+        "workers": 2,
+        "inputSHA256": "52902904846e6f08994b9c3c2140536788b879ad1f2356d1b187cb27e45a0ac2",
+        "cpuAffinity": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "observerPairsWallNs": [
+          {
+            "plain": 571697,
+            "diagnostic": 694205
+          },
+          {
+            "diagnostic": 869350,
+            "plain": 1006625
+          },
+          {
+            "plain": 770852,
+            "diagnostic": 774006
+          },
+          {
+            "diagnostic": 777156,
+            "plain": 773334
+          },
+          {
+            "plain": 765509,
+            "diagnostic": 736849
+          }
+        ],
+        "diagnosticWithTraceExportWallNs": 647217,
+        "observerDeltaWallNs": {
+          "n": 5,
+          "p50": 3154,
+          "p95": 122508,
+          "max": 122508,
+          "total": -36451
+        },
+        "diagnostic": {
+          "fifoVerified": true,
+          "started": 8,
+          "completed": 8,
+          "completedWithoutSuspension": 8,
+          "zeroResidenceTasks": 0,
+          "emptyToNonempty": 1,
+          "postJoinCancellationStates": [
+            1,
+            2,
+            3,
+            6,
+            7
+          ],
+          "postJoinOnlyRunningToSuspendedNs": 672,
+          "postJoinOnlySuspendedToRequeueNs": 565,
+          "readyToTakeNs": {
+            "n": 8,
+            "p50": 161302,
+            "p95": 188611,
+            "max": 188611,
+            "total": 1370060
+          },
+          "readyToRunningNs": {
+            "n": 8,
+            "p50": 161449,
+            "p95": 188770,
+            "max": 188770,
+            "total": 1371478
+          },
+          "publicationAndStartBySlotNs": [
+            [
+              0,
+              0,
+              151303
+            ],
+            [
+              1,
+              930,
+              158551
+            ],
+            [
+              2,
+              1655,
+              161323
+            ],
+            [
+              3,
+              2433,
+              163882
+            ],
+            [
+              4,
+              3170,
+              183635
+            ],
+            [
+              5,
+              3979,
+              189261
+            ],
+            [
+              6,
+              4813,
+              191733
+            ],
+            [
+              7,
+              5618,
+              194388
+            ]
+          ],
+          "registrationSendNs": {
+            "n": 8,
+            "p50": 67,
+            "p95": 139,
+            "max": 139,
+            "total": 605
+          },
+          "extractionNs": {
+            "n": 8,
+            "p50": 154,
+            "p95": 494,
+            "max": 494,
+            "total": 1819
+          },
+          "receivedToServiceNs": {
+            "n": 8,
+            "p50": 159,
+            "p95": 223,
+            "max": 223,
+            "total": 1418
+          },
+          "runningToSuspendedNs": {
+            "n": 0
+          },
+          "suspendedToReadyNs": {
+            "n": 0
+          },
+          "serviceIncludingPublishAndRelease": {
+            "jobs": 8,
+            "wallNs": {
+              "n": 8,
+              "p50": 1751,
+              "p95": 6203,
+              "max": 6203,
+              "total": 21369
+            },
+            "threadCpuNs": {
+              "n": 8,
+              "p50": 1764,
+              "p95": 6153,
+              "max": 6153,
+              "total": 21446
+            }
+          },
+          "payloadMultiplyTscTicks": {
+            "n": 8,
+            "p50": 90,
+            "p95": 94,
+            "max": 94,
+            "total": 723
+          },
+          "emptyTscBracketTicks": {
+            "n": 8,
+            "p50": 90,
+            "p95": 92,
+            "max": 92,
+            "total": 725
+          },
+          "releaseOwnerNs": {
+            "n": 8,
+            "p50": 990,
+            "p95": 4565,
+            "max": 4565,
+            "total": 14102
+          },
+          "waits": {
+            "epochs": 0,
+            "notify": 0,
+            "notifyPerJob": 0.0,
+            "waitCalls": 0,
+            "waitsActuallyBlocked": 0,
+            "condReturns": 0,
+            "distinctThreadLanesAwakened": 0,
+            "sameGenerationReparks": 0,
+            "gateCondReturns": 1,
+            "afterGroupWait": {},
+            "groupWaitNs": {
+              "n": 0
+            }
+          },
+          "teams": [
+            {
+              "group": "application",
+              "workers": 2,
+              "runNs": 191308,
+              "allocationNs": 76,
+              "pthreadCreateNs": {
+                "n": 2,
+                "p50": 30402,
+                "p95": 55598,
+                "max": 55598,
+                "total": 86000
+              },
+              "toGateOpenNs": 86668,
+              "gateOpenToCallbackNs": {
+                "n": 2,
+                "p50": 38439,
+                "p95": 70734,
+                "max": 70734,
+                "total": 109173
+              },
+              "callbackNs": {
+                "n": 2,
+                "p50": 15055,
+                "p95": 22384,
+                "max": 22384,
+                "total": 37439
+              },
+              "joinNs": {
+                "n": 2,
+                "p50": 85,
+                "p95": 94505,
+                "max": 94505,
+                "total": 94590
+              },
+              "lastCallbackToJoinEndNs": 18748,
+              "cleanupNs": 79,
+              "lastTaskEndToJoinEndNs": 19272
+            }
+          ],
+          "wholeProcessLocks": {
+            "channel": {
+              "acquireCalls": 20,
+              "condReacquisitions": 0,
+              "waitNs": {
+                "n": 20,
+                "p50": 20,
+                "p95": 113,
+                "max": 172,
+                "total": 786
+              },
+              "holdNs": {
+                "n": 20,
+                "p50": 51,
+                "p95": 238,
+                "max": 321,
+                "total": 1857
+              }
+            },
+            "guard": {
+              "acquireCalls": 9,
+              "condReacquisitions": 0,
+              "waitNs": {
+                "n": 9,
+                "p50": 52,
+                "p95": 212,
+                "max": 212,
+                "total": 721
+              },
+              "holdNs": {
+                "n": 9,
+                "p50": 47,
+                "p95": 1698,
+                "max": 1698,
+                "total": 2090
+              }
+            },
+            "ticket": {
+              "acquireCalls": 21,
+              "condReacquisitions": 0,
+              "waitNs": {
+                "n": 21,
+                "p50": 23,
+                "p95": 79,
+                "max": 98,
+                "total": 746
+              },
+              "holdNs": {
+                "n": 21,
+                "p50": 30,
+                "p95": 3217,
+                "max": 4130,
+                "total": 13714
+              }
+            },
+            "region": {
+              "acquireCalls": 3,
+              "condReacquisitions": 0,
+              "waitNs": {
+                "n": 3,
+                "p50": 32,
+                "p95": 48,
+                "max": 48,
+                "total": 109
+              },
+              "holdNs": {
+                "n": 3,
+                "p50": 1511,
+                "p95": 5227,
+                "max": 5227,
+                "total": 6844
+              }
+            },
+            "epoch": {
+              "acquireCalls": 0,
+              "condReacquisitions": 0,
+              "waitNs": {
+                "n": 0
+              },
+              "holdNs": {
+                "n": 0
+              }
+            },
+            "gate": {
+              "acquireCalls": 3,
+              "condReacquisitions": 1,
+              "waitNs": {
+                "n": 3,
+                "p50": 237,
+                "p95": 240,
+                "max": 240,
+                "total": 541
+              },
+              "holdNs": {
+                "n": 4,
+                "p50": 85,
+                "p95": 9857,
+                "max": 9857,
+                "total": 10362
+              }
+            }
+          },
+          "workerTeamLocks": {
+            "channel": {
+              "acquireCalls": 8,
+              "condReacquisitions": 0,
+              "waitNs": {
+                "n": 8,
+                "p50": 42,
+                "p95": 172,
+                "max": 172,
+                "total": 535
+              },
+              "holdNs": {
+                "n": 8,
+                "p50": 111,
+                "p95": 321,
+                "max": 321,
+                "total": 1251
+              }
+            },
+            "guard": {
+              "acquireCalls": 8,
+              "condReacquisitions": 0,
+              "waitNs": {
+                "n": 8,
+                "p50": 43,
+                "p95": 118,
+                "max": 118,
+                "total": 509
+              },
+              "holdNs": {
+                "n": 8,
+                "p50": 46,
+                "p95": 73,
+                "max": 73,
+                "total": 392
+              }
+            },
+            "ticket": {
+              "acquireCalls": 8,
+              "condReacquisitions": 0,
+              "waitNs": {
+                "n": 8,
+                "p50": 41,
+                "p95": 98,
+                "max": 98,
+                "total": 410
+              },
+              "holdNs": {
+                "n": 8,
+                "p50": 833,
+                "p95": 4130,
+                "max": 4130,
+                "total": 12436
+              }
+            },
+            "region": {
+              "acquireCalls": 0,
+              "condReacquisitions": 0,
+              "waitNs": {
+                "n": 0
+              },
+              "holdNs": {
+                "n": 0
+              }
+            },
+            "epoch": {
+              "acquireCalls": 0,
+              "condReacquisitions": 0,
+              "waitNs": {
+                "n": 0
+              },
+              "holdNs": {
+                "n": 0
+              }
+            },
+            "gate": {
+              "acquireCalls": 3,
+              "condReacquisitions": 1,
+              "waitNs": {
+                "n": 3,
+                "p50": 237,
+                "p95": 240,
+                "max": 240,
+                "total": 541
+              },
+              "holdNs": {
+                "n": 4,
+                "p50": 85,
+                "p95": 9857,
+                "max": 9857,
+                "total": 10362
+              }
+            }
+          }
+        }
+      },
+      {
+        "workers": 4,
+        "inputSHA256": "cd1db203c7b1e9b49cacfcab080e7f1ec8074c89aa48f37371b6b1d2bbd4521c",
+        "cpuAffinity": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "observerPairsWallNs": [
+          {
+            "plain": 624197,
+            "diagnostic": 639037
+          },
+          {
+            "diagnostic": 593969,
+            "plain": 577917
+          },
+          {
+            "plain": 618866,
+            "diagnostic": 628339
+          },
+          {
+            "diagnostic": 607351,
+            "plain": 635728
+          },
+          {
+            "plain": 770787,
+            "diagnostic": 650891
+          }
+        ],
+        "diagnosticWithTraceExportWallNs": 730792,
+        "observerDeltaWallNs": {
+          "n": 5,
+          "p50": 9473,
+          "p95": 16052,
+          "max": 16052,
+          "total": -107908
+        },
+        "diagnostic": {
+          "fifoVerified": true,
+          "started": 8,
+          "completed": 8,
+          "completedWithoutSuspension": 8,
+          "zeroResidenceTasks": 0,
+          "emptyToNonempty": 1,
+          "postJoinCancellationStates": [
+            1,
+            2,
+            3,
+            6,
+            7
+          ],
+          "postJoinOnlyRunningToSuspendedNs": 622,
+          "postJoinOnlySuspendedToRequeueNs": 560,
+          "readyToTakeNs": {
+            "n": 8,
+            "p50": 162319,
+            "p95": 218128,
+            "max": 218128,
+            "total": 1408235
+          },
+          "readyToRunningNs": {
+            "n": 8,
+            "p50": 162416,
+            "p95": 218276,
+            "max": 218276,
+            "total": 1409426
+          },
+          "publicationAndStartBySlotNs": [
+            [
+              0,
+              0,
+              155078
+            ],
+            [
+              1,
+              1001,
+              158036
+            ],
+            [
+              2,
+              1689,
+              161925
+            ],
+            [
+              3,
+              2359,
+              164775
+            ],
+            [
+              4,
+              2999,
+              174257
+            ],
+            [
+              5,
+              3730,
+              176803
+            ],
+            [
+              6,
+              4418,
+              216472
+            ],
+            [
+              7,
+              5205,
+              223481
+            ]
+          ],
+          "registrationSendNs": {
+            "n": 8,
+            "p50": 64,
+            "p95": 140,
+            "max": 140,
+            "total": 581
+          },
+          "extractionNs": {
+            "n": 8,
+            "p50": 166,
+            "p95": 445,
+            "max": 445,
+            "total": 1574
+          },
+          "receivedToServiceNs": {
+            "n": 8,
+            "p50": 146,
+            "p95": 228,
+            "max": 228,
+            "total": 1191
+          },
+          "runningToSuspendedNs": {
+            "n": 0
+          },
+          "suspendedToReadyNs": {
+            "n": 0
+          },
+          "serviceIncludingPublishAndRelease": {
+            "jobs": 8,
+            "wallNs": {
+              "n": 8,
+              "p50": 2138,
+              "p95": 6037,
+              "max": 6037,
+              "total": 18207
+            },
+            "threadCpuNs": {
+              "n": 8,
+              "p50": 2117,
+              "p95": 6053,
+              "max": 6053,
+              "total": 18158
+            }
+          },
+          "payloadMultiplyTscTicks": {
+            "n": 8,
+            "p50": 47,
+            "p95": 91,
+            "max": 91,
+            "total": 465
+          },
+          "emptyTscBracketTicks": {
+            "n": 8,
+            "p50": 49,
+            "p95": 96,
+            "max": 96,
+            "total": 475
+          },
+          "releaseOwnerNs": {
+            "n": 8,
+            "p50": 1485,
+            "p95": 4946,
+            "max": 4946,
+            "total": 13141
+          },
+          "waits": {
+            "epochs": 0,
+            "notify": 0,
+            "notifyPerJob": 0.0,
+            "waitCalls": 0,
+            "waitsActuallyBlocked": 0,
+            "condReturns": 0,
+            "distinctThreadLanesAwakened": 0,
+            "sameGenerationReparks": 0,
+            "gateCondReturns": 3,
+            "afterGroupWait": {},
+            "groupWaitNs": {
+              "n": 0
+            }
+          },
+          "teams": [
+            {
+              "group": "application",
+              "workers": 4,
+              "runNs": 246307,
+              "allocationNs": 54,
+              "pthreadCreateNs": {
+                "n": 4,
+                "p50": 21127,
+                "p95": 29271,
+                "max": 29271,
+                "total": 96048
+              },
+              "toGateOpenNs": 96595,
+              "gateOpenToCallbackNs": {
+                "n": 4,
+                "p50": 43755,
+                "p95": 97272,
+                "max": 97272,
+                "total": 234721
+              },
+              "callbackNs": {
+                "n": 4,
+                "p50": 5210,
+                "p95": 12044,
+                "max": 12044,
+                "total": 27337
+              },
+              "joinNs": {
+                "n": 4,
+                "p50": 64,
+                "p95": 109705,
+                "max": 109705,
+                "total": 109946
+              },
+              "lastCallbackToJoinEndNs": 40277,
+              "cleanupNs": 88,
+              "lastTaskEndToJoinEndNs": 40806
+            }
+          ],
+          "wholeProcessLocks": {
+            "channel": {
+              "acquireCalls": 20,
+              "condReacquisitions": 0,
+              "waitNs": {
+                "n": 20,
+                "p50": 19,
+                "p95": 92,
+                "max": 161,
+                "total": 750
+              },
+              "holdNs": {
+                "n": 20,
+                "p50": 48,
+                "p95": 171,
+                "max": 265,
+                "total": 1571
+              }
+            },
+            "guard": {
+              "acquireCalls": 9,
+              "condReacquisitions": 0,
+              "waitNs": {
+                "n": 9,
+                "p50": 41,
+                "p95": 202,
+                "max": 202,
+                "total": 788
+              },
+              "holdNs": {
+                "n": 9,
+                "p50": 29,
+                "p95": 1673,
+                "max": 1673,
+                "total": 1923
+              }
+            },
+            "ticket": {
+              "acquireCalls": 21,
+              "condReacquisitions": 0,
+              "waitNs": {
+                "n": 21,
+                "p50": 20,
+                "p95": 93,
+                "max": 97,
+                "total": 771
+              },
+              "holdNs": {
+                "n": 21,
+                "p50": 31,
+                "p95": 1468,
+                "max": 4214,
+                "total": 12348
+              }
+            },
+            "region": {
+              "acquireCalls": 3,
+              "condReacquisitions": 0,
+              "waitNs": {
+                "n": 3,
+                "p50": 28,
+                "p95": 132,
+                "max": 132,
+                "total": 180
+              },
+              "holdNs": {
+                "n": 3,
+                "p50": 1904,
+                "p95": 5629,
+                "max": 5629,
+                "total": 7765
+              }
+            },
+            "epoch": {
+              "acquireCalls": 0,
+              "condReacquisitions": 0,
+              "waitNs": {
+                "n": 0
+              },
+              "holdNs": {
+                "n": 0
+              }
+            },
+            "gate": {
+              "acquireCalls": 5,
+              "condReacquisitions": 3,
+              "waitNs": {
+                "n": 5,
+                "p50": 101,
+                "p95": 45171,
+                "max": 45171,
+                "total": 45597
+              },
+              "holdNs": {
+                "n": 8,
+                "p50": 82,
+                "p95": 30508,
+                "max": 30508,
+                "total": 31478
+              }
+            }
+          },
+          "workerTeamLocks": {
+            "channel": {
+              "acquireCalls": 8,
+              "condReacquisitions": 0,
+              "waitNs": {
+                "n": 8,
+                "p50": 42,
+                "p95": 161,
+                "max": 161,
+                "total": 495
+              },
+              "holdNs": {
+                "n": 8,
+                "p50": 123,
+                "p95": 265,
+                "max": 265,
+                "total": 1001
+              }
+            },
+            "guard": {
+              "acquireCalls": 8,
+              "condReacquisitions": 0,
+              "waitNs": {
+                "n": 8,
+                "p50": 41,
+                "p95": 202,
+                "max": 202,
+                "total": 641
+              },
+              "holdNs": {
+                "n": 8,
+                "p50": 28,
+                "p95": 44,
+                "max": 44,
+                "total": 250
+              }
+            },
+            "ticket": {
+              "acquireCalls": 8,
+              "condReacquisitions": 0,
+              "waitNs": {
+                "n": 8,
+                "p50": 43,
+                "p95": 97,
+                "max": 97,
+                "total": 444
+              },
+              "holdNs": {
+                "n": 8,
+                "p50": 1295,
+                "p95": 4214,
+                "max": 4214,
+                "total": 11194
+              }
+            },
+            "region": {
+              "acquireCalls": 0,
+              "condReacquisitions": 0,
+              "waitNs": {
+                "n": 0
+              },
+              "holdNs": {
+                "n": 0
+              }
+            },
+            "epoch": {
+              "acquireCalls": 0,
+              "condReacquisitions": 0,
+              "waitNs": {
+                "n": 0
+              },
+              "holdNs": {
+                "n": 0
+              }
+            },
+            "gate": {
+              "acquireCalls": 5,
+              "condReacquisitions": 3,
+              "waitNs": {
+                "n": 5,
+                "p50": 101,
+                "p95": 45171,
+                "max": 45171,
+                "total": 45597
+              },
+              "holdNs": {
+                "n": 8,
+                "p50": 82,
+                "p95": 30508,
+                "max": 30508,
+                "total": 31478
+              }
+            }
+          }
+        }
+      },
+      {
+        "workers": 6,
+        "inputSHA256": "e31a624f8cab666eb1d617bdf6f3f443f5c393d74ded0700942bb5fa6d1d5922",
+        "cpuAffinity": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "observerPairsWallNs": [
+          {
+            "plain": 847462,
+            "diagnostic": 727174
+          },
+          {
+            "diagnostic": 761362,
+            "plain": 944317
+          },
+          {
+            "plain": 707332,
+            "diagnostic": 791223
+          },
+          {
+            "diagnostic": 750739,
+            "plain": 668861
+          },
+          {
+            "plain": 818938,
+            "diagnostic": 692201
+          }
+        ],
+        "diagnosticWithTraceExportWallNs": 772240,
+        "observerDeltaWallNs": {
+          "n": 5,
+          "p50": -120288,
+          "p95": 83891,
+          "max": 83891,
+          "total": -264211
+        },
+        "diagnostic": {
+          "fifoVerified": true,
+          "started": 8,
+          "completed": 8,
+          "completedWithoutSuspension": 8,
+          "zeroResidenceTasks": 0,
+          "emptyToNonempty": 1,
+          "postJoinCancellationStates": [
+            1,
+            2,
+            3,
+            6,
+            7
+          ],
+          "postJoinOnlyRunningToSuspendedNs": 654,
+          "postJoinOnlySuspendedToRequeueNs": 584,
+          "readyToTakeNs": {
+            "n": 8,
+            "p50": 268406,
+            "p95": 282021,
+            "max": 282021,
+            "total": 2162420
+          },
+          "readyToRunningNs": {
+            "n": 8,
+            "p50": 268503,
+            "p95": 282161,
+            "max": 282161,
+            "total": 2163691
+          },
+          "publicationAndStartBySlotNs": [
+            [
+              0,
+              0,
+              253619
+            ],
+            [
+              1,
+              869,
+              264648
+            ],
+            [
+              2,
+              1594,
+              267768
+            ],
+            [
+              3,
+              2306,
+              270809
+            ],
+            [
+              4,
+              3052,
+              275482
+            ],
+            [
+              5,
+              3801,
+              281481
+            ],
+            [
+              6,
+              4576,
+              283921
+            ],
+            [
+              7,
+              5477,
+              287638
+            ]
+          ],
+          "registrationSendNs": {
+            "n": 8,
+            "p50": 65,
+            "p95": 141,
+            "max": 141,
+            "total": 608
+          },
+          "extractionNs": {
+            "n": 8,
+            "p50": 212,
+            "p95": 349,
+            "max": 349,
+            "total": 1663
+          },
+          "receivedToServiceNs": {
+            "n": 8,
+            "p50": 146,
+            "p95": 264,
+            "max": 264,
+            "total": 1271
+          },
+          "runningToSuspendedNs": {
+            "n": 0
+          },
+          "suspendedToReadyNs": {
+            "n": 0
+          },
+          "serviceIncludingPublishAndRelease": {
+            "jobs": 8,
+            "wallNs": {
+              "n": 8,
+              "p50": 1823,
+              "p95": 3031,
+              "max": 3031,
+              "total": 15249
+            },
+            "threadCpuNs": {
+              "n": 8,
+              "p50": 1824,
+              "p95": 3016,
+              "max": 3016,
+              "total": 15246
+            }
+          },
+          "payloadMultiplyTscTicks": {
+            "n": 8,
+            "p50": 48,
+            "p95": 49,
+            "max": 49,
+            "total": 384
+          },
+          "emptyTscBracketTicks": {
+            "n": 8,
+            "p50": 48,
+            "p95": 49,
+            "max": 49,
+            "total": 386
+          },
+          "releaseOwnerNs": {
+            "n": 8,
+            "p50": 1313,
+            "p95": 2157,
+            "max": 2157,
+            "total": 10748
+          },
+          "waits": {
+            "epochs": 0,
+            "notify": 0,
+            "notifyPerJob": 0.0,
+            "waitCalls": 0,
+            "waitsActuallyBlocked": 0,
+            "condReturns": 0,
+            "distinctThreadLanesAwakened": 0,
+            "sameGenerationReparks": 0,
+            "gateCondReturns": 5,
+            "afterGroupWait": {},
+            "groupWaitNs": {
+              "n": 0
+            }
+          },
+          "teams": [
+            {
+              "group": "application",
+              "workers": 6,
+              "runNs": 296552,
+              "allocationNs": 69,
+              "pthreadCreateNs": {
+                "n": 6,
+                "p50": 25326,
+                "p95": 44120,
+                "max": 44120,
+                "total": 171573
+              },
+              "toGateOpenNs": 172278,
+              "gateOpenToCallbackNs": {
+                "n": 6,
+                "p50": 73471,
+                "p95": 93874,
+                "max": 93874,
+                "total": 466022
+              },
+              "callbackNs": {
+                "n": 6,
+                "p50": 3543,
+                "p95": 5542,
+                "max": 5542,
+                "total": 24667
+              },
+              "joinNs": {
+                "n": 6,
+                "p50": 130,
+                "p95": 62636,
+                "max": 62636,
+                "total": 75515
+              },
+              "lastCallbackToJoinEndNs": 27306,
+              "cleanupNs": 95,
+              "lastTaskEndToJoinEndNs": 27698
+            }
+          ],
+          "wholeProcessLocks": {
+            "channel": {
+              "acquireCalls": 20,
+              "condReacquisitions": 0,
+              "waitNs": {
+                "n": 20,
+                "p50": 19,
+                "p95": 76,
+                "max": 96,
+                "total": 720
+              },
+              "holdNs": {
+                "n": 20,
+                "p50": 51,
+                "p95": 181,
+                "max": 254,
+                "total": 1724
+              }
+            },
+            "guard": {
+              "acquireCalls": 9,
+              "condReacquisitions": 0,
+              "waitNs": {
+                "n": 9,
+                "p50": 96,
+                "p95": 146,
+                "max": 146,
+                "total": 792
+              },
+              "holdNs": {
+                "n": 9,
+                "p50": 28,
+                "p95": 1772,
+                "max": 1772,
+                "total": 2034
+              }
+            },
+            "ticket": {
+              "acquireCalls": 21,
+              "condReacquisitions": 0,
+              "waitNs": {
+                "n": 21,
+                "p50": 20,
+                "p95": 69,
+                "max": 72,
+                "total": 697
+              },
+              "holdNs": {
+                "n": 21,
+                "p50": 29,
+                "p95": 1509,
+                "max": 1931,
+                "total": 10176
+              }
+            },
+            "region": {
+              "acquireCalls": 3,
+              "condReacquisitions": 0,
+              "waitNs": {
+                "n": 3,
+                "p50": 49,
+                "p95": 62,
+                "max": 62,
+                "total": 143
+              },
+              "holdNs": {
+                "n": 3,
+                "p50": 1472,
+                "p95": 4165,
+                "max": 4165,
+                "total": 5881
+              }
+            },
+            "epoch": {
+              "acquireCalls": 0,
+              "condReacquisitions": 0,
+              "waitNs": {
+                "n": 0
+              },
+              "holdNs": {
+                "n": 0
+              }
+            },
+            "gate": {
+              "acquireCalls": 7,
+              "condReacquisitions": 5,
+              "waitNs": {
+                "n": 7,
+                "p50": 82,
+                "p95": 47720,
+                "max": 47720,
+                "total": 48344
+              },
+              "holdNs": {
+                "n": 12,
+                "p50": 63,
+                "p95": 40045,
+                "max": 40045,
+                "total": 41135
+              }
+            }
+          },
+          "workerTeamLocks": {
+            "channel": {
+              "acquireCalls": 8,
+              "condReacquisitions": 0,
+              "waitNs": {
+                "n": 8,
+                "p50": 64,
+                "p95": 96,
+                "max": 96,
+                "total": 473
+              },
+              "holdNs": {
+                "n": 8,
+                "p50": 132,
+                "p95": 254,
+                "max": 254,
+                "total": 1096
+              }
+            },
+            "guard": {
+              "acquireCalls": 8,
+              "condReacquisitions": 0,
+              "waitNs": {
+                "n": 8,
+                "p50": 78,
+                "p95": 146,
+                "max": 146,
+                "total": 667
+              },
+              "holdNs": {
+                "n": 8,
+                "p50": 28,
+                "p95": 54,
+                "max": 54,
+                "total": 262
+              }
+            },
+            "ticket": {
+              "acquireCalls": 8,
+              "condReacquisitions": 0,
+              "waitNs": {
+                "n": 8,
+                "p50": 60,
+                "p95": 72,
+                "max": 72,
+                "total": 423
+              },
+              "holdNs": {
+                "n": 8,
+                "p50": 1112,
+                "p95": 1931,
+                "max": 1931,
+                "total": 8821
+              }
+            },
+            "region": {
+              "acquireCalls": 0,
+              "condReacquisitions": 0,
+              "waitNs": {
+                "n": 0
+              },
+              "holdNs": {
+                "n": 0
+              }
+            },
+            "epoch": {
+              "acquireCalls": 0,
+              "condReacquisitions": 0,
+              "waitNs": {
+                "n": 0
+              },
+              "holdNs": {
+                "n": 0
+              }
+            },
+            "gate": {
+              "acquireCalls": 7,
+              "condReacquisitions": 5,
+              "waitNs": {
+                "n": 7,
+                "p50": 82,
+                "p95": 47720,
+                "max": 47720,
+                "total": 48344
+              },
+              "holdNs": {
+                "n": 12,
+                "p50": 63,
+                "p95": 40045,
+                "max": 40045,
+                "total": 41135
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "r15": {
+    "stockSHA256": "5aaddee35c150b22c4003e6a6a922858ae940803de8715e8a1599537d3302e87",
+    "diagnosticSHA256": "789bbf4bd0fe7bb04722fd135597744d3cb1c4698f33e4782b8e27f469402c66",
+    "identicalUninstrumentedRelink": true,
+    "runs": [
+      {
+        "workers": 1,
+        "inputSHA256": "8d1dbb5715c54c0b3fc486305231a01e4c370a29ccb44fc198c1ef94b3ebf527",
+        "cpuAffinity": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "observerPairsWallNs": [
+          {
+            "plain": 4284362,
+            "diagnostic": 4420638
+          },
+          {
+            "diagnostic": 4690806,
+            "plain": 4221500
+          },
+          {
+            "plain": 4910970,
+            "diagnostic": 4489517
+          },
+          {
+            "diagnostic": 4286635,
+            "plain": 4171223
+          },
+          {
+            "plain": 4262588,
+            "diagnostic": 4474720
+          }
+        ],
+        "diagnosticWithTraceExportWallNs": 4896915,
+        "observerDeltaWallNs": {
+          "n": 5,
+          "p50": 136276,
+          "p95": 469306,
+          "max": 469306,
+          "total": 511673
+        },
+        "diagnostic": {
+          "fifoVerified": true,
+          "fifoOrdinalsSha256": "d1c04f771ac598e054aff3df338940a3483c60d094f538201317caf0cdb9c8a8",
+          "enqueues": 39,
+          "dispatches": 39,
+          "maxFifoDepth": 23,
+          "emptyToNonempty": 2,
+          "completed": 31,
+          "completedWithoutSuspension": 26,
+          "terminalStates": {
+            "4": 25,
+            "7": 5,
+            "5": 1
+          },
+          "zeroResidenceDispatches": 0,
+          "stateReads": 330,
+          "sameValueReadsSinceLastStateWrite": 189,
+          "stateWrites": 110,
+          "verifiedResourceOwnersReleased": 13,
+          "stateIntervalNs": {
+            "readyToRunning": {
+              "n": 39,
+              "p50": 821118,
+              "p95": 2263449,
+              "max": 2267323,
+              "total": 36832317
+            },
+            "enqueueToFirstUsefulPhase": {
+              "n": 30,
+              "p50": 1128530,
+              "p95": 2263754,
+              "max": 2267640,
+              "total": 35005339
+            },
+            "runningToSuspended": {
+              "n": 5,
+              "p50": 103702,
+              "p95": 104886,
+              "max": 104886,
+              "total": 516609
+            },
+            "suspendedToEnqueue": {
+              "n": 5,
+              "p50": 267482,
+              "p95": 1940603,
+              "max": 1940603,
+              "total": 3523598
+            },
+            "runningToDone": {
+              "n": 25,
+              "p50": 102172,
+              "p95": 104715,
+              "max": 145918,
+              "total": 2200994
+            },
+            "runningToCancelled": {
+              "n": 5,
+              "p50": 766,
+              "p95": 908,
+              "max": 908,
+              "total": 3821
+            },
+            "runningToFailed": {
+              "n": 1,
+              "p50": 102129,
+              "p95": 102129,
+              "max": 102129,
+              "total": 102129
+            }
+          },
+          "registerTaskNs": {
+            "n": 34,
+            "p50": 294,
+            "p95": 473,
+            "max": 1251,
+            "total": 10520
+          },
+          "takeReadyNs": {
+            "n": 41,
+            "p50": 471,
+            "p95": 5406,
+            "max": 6339,
+            "total": 47567
+          },
+          "taskIndexNs": {
+            "n": 1115,
+            "p50": 26,
+            "p95": 30,
+            "max": 1465,
+            "total": 38656
+          },
+          "publishTaskNs": {
+            "n": 68,
+            "p50": 197,
+            "p95": 1074,
+            "max": 1483,
+            "total": 18418
+          },
+          "cancelTaskNs": {
+            "n": 6,
+            "p50": 211,
+            "p95": 1423,
+            "max": 1423,
+            "total": 3457
+          },
+          "applicationLocks": {
+            "channel": {
+              "acquireCalls": 19,
+              "condReacquisitions": 0,
+              "waitNs": {
+                "n": 19,
+                "p50": 21,
+                "p95": 113,
+                "max": 113,
+                "total": 604
+              },
+              "holdNs": {
+                "n": 19,
+                "p50": 32,
+                "p95": 267,
+                "max": 267,
+                "total": 1039
+              }
+            },
+            "guard": {
+              "acquireCalls": 208,
+              "condReacquisitions": 0,
+              "waitNs": {
+                "n": 208,
+                "p50": 20,
+                "p95": 23,
+                "max": 2142,
+                "total": 6616
+              },
+              "holdNs": {
+                "n": 208,
+                "p50": 330,
+                "p95": 1747,
+                "max": 153611,
+                "total": 309656
+              }
+            },
+            "ticket": {
+              "acquireCalls": 48,
+              "condReacquisitions": 0,
+              "waitNs": {
+                "n": 48,
+                "p50": 20,
+                "p95": 27,
+                "max": 47,
+                "total": 1029
+              },
+              "holdNs": {
+                "n": 48,
+                "p50": 24,
+                "p95": 1349,
+                "max": 1523,
+                "total": 10669
+              }
+            },
+            "region": {
+              "acquireCalls": 16,
+              "condReacquisitions": 0,
+              "waitNs": {
+                "n": 16,
+                "p50": 21,
+                "p95": 49,
+                "max": 49,
+                "total": 375
+              },
+              "holdNs": {
+                "n": 16,
+                "p50": 1604,
+                "p95": 9382,
+                "max": 9382,
+                "total": 49475
+              }
+            },
+            "epoch": {
+              "acquireCalls": 72,
+              "condReacquisitions": 0,
+              "waitNs": {
+                "n": 72,
+                "p50": 20,
+                "p95": 26,
+                "max": 36,
+                "total": 1492
+              },
+              "holdNs": {
+                "n": 72,
+                "p50": 39,
+                "p95": 59,
+                "max": 1206,
+                "total": 4152
+              }
+            },
+            "gate": {
+              "acquireCalls": 4,
+              "condReacquisitions": 0,
+              "waitNs": {
+                "n": 4,
+                "p50": 44,
+                "p95": 83,
+                "max": 83,
+                "total": 213
+              },
+              "holdNs": {
+                "n": 4,
+                "p50": 42,
+                "p95": 121,
+                "max": 121,
+                "total": 259
+              }
+            }
+          },
+          "waits": {
+            "epochs": 31,
+            "notify": 41,
+            "notifyPerJob": 1.3225806451612903,
+            "waitCalls": 0,
+            "waitsActuallyBlocked": 0,
+            "condReturns": 0,
+            "distinctThreadLanesAwakened": 0,
+            "sameGenerationReparks": 0,
+            "gateCondReturns": 0,
+            "afterGroupWait": {},
+            "groupWaitNs": {
+              "n": 0
+            }
+          },
+          "workInterval": {
+            "jobs": 30,
+            "wallNs": {
+              "n": 30,
+              "p50": 100865,
+              "p95": 101555,
+              "max": 102652,
+              "total": 3028804
+            },
+            "threadCpuNs": {
+              "n": 30,
+              "p50": 100854,
+              "p95": 101408,
+              "max": 102646,
+              "total": 3027812
+            }
+          },
+          "teams": [
+            {
+              "group": "application",
+              "workers": 1,
+              "runNs": 3378252,
+              "allocationNs": 38,
+              "pthreadCreateNs": {
+                "n": 1,
+                "p50": 35045,
+                "p95": 35045,
+                "max": 35045,
+                "total": 35045
+              },
+              "toGateOpenNs": 35347,
+              "gateOpenToCallbackNs": {
+                "n": 1,
+                "p50": 46949,
+                "p95": 46949,
+                "max": 46949,
+                "total": 46949
+              },
+              "callbackNs": {
+                "n": 1,
+                "p50": 3256731,
+                "p95": 3256731,
+                "max": 3256731,
+                "total": 3256731
+              },
+              "joinNs": {
+                "n": 1,
+                "p50": 3342352,
+                "p95": 3342352,
+                "max": 3342352,
+                "total": 3342352
+              },
+              "lastCallbackToJoinEndNs": 38764,
+              "cleanupNs": 395,
+              "lastTaskEndToJoinEndNs": 43458
+            },
+            {
+              "group": "application",
+              "workers": 1,
+              "runNs": 86395,
+              "allocationNs": 129,
+              "pthreadCreateNs": {
+                "n": 1,
+                "p50": 27777,
+                "p95": 27777,
+                "max": 27777,
+                "total": 27777
+              },
+              "toGateOpenNs": 28522,
+              "gateOpenToCallbackNs": {
+                "n": 1,
+                "p50": 15679,
+                "p95": 15679,
+                "max": 15679,
+                "total": 15679
+              },
+              "callbackNs": {
+                "n": 1,
+                "p50": 11346,
+                "p95": 11346,
+                "max": 11346,
+                "total": 11346
+              },
+              "joinNs": {
+                "n": 1,
+                "p50": 56942,
+                "p95": 56942,
+                "max": 56942,
+                "total": 56942
+              },
+              "lastCallbackToJoinEndNs": 30052,
+              "cleanupNs": 650,
+              "lastTaskEndToJoinEndNs": 30445
+            }
+          ]
+        }
+      },
+      {
+        "workers": 2,
+        "inputSHA256": "8b610aa980785d85383cdafb1a8b60d4a907f7896445d5ee9de0e548c9bbf8ef",
+        "cpuAffinity": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "observerPairsWallNs": [
+          {
+            "plain": 2705828,
+            "diagnostic": 3487829
+          },
+          {
+            "diagnostic": 3150432,
+            "plain": 2752826
+          },
+          {
+            "plain": 2772045,
+            "diagnostic": 2980034
+          },
+          {
+            "diagnostic": 3464030,
+            "plain": 3135578
+          },
+          {
+            "plain": 2829635,
+            "diagnostic": 3033427
+          }
+        ],
+        "diagnosticWithTraceExportWallNs": 3424510,
+        "observerDeltaWallNs": {
+          "n": 5,
+          "p50": 328452,
+          "p95": 782001,
+          "max": 782001,
+          "total": 1919840
+        },
+        "diagnostic": {
+          "fifoVerified": true,
+          "fifoOrdinalsSha256": "3c1b34ab4b7e357d349c120bea5ca2aec0e8b182414a5c7868d1d04f56feb13b",
+          "enqueues": 37,
+          "dispatches": 37,
+          "maxFifoDepth": 19,
+          "emptyToNonempty": 2,
+          "completed": 31,
+          "completedWithoutSuspension": 28,
+          "terminalStates": {
+            "4": 25,
+            "5": 1,
+            "7": 5
+          },
+          "zeroResidenceDispatches": 0,
+          "stateReads": 325,
+          "sameValueReadsSinceLastStateWrite": 189,
+          "stateWrites": 105,
+          "verifiedResourceOwnersReleased": 13,
+          "stateIntervalNs": {
+            "readyToRunning": {
+              "n": 37,
+              "p50": 335976,
+              "p95": 915183,
+              "max": 977173,
+              "total": 15950111
+            },
+            "enqueueToFirstUsefulPhase": {
+              "n": 29,
+              "p50": 529770,
+              "p95": 915483,
+              "max": 977498,
+              "total": 15112134
+            },
+            "runningToDone": {
+              "n": 25,
+              "p50": 102083,
+              "p95": 103541,
+              "max": 104089,
+              "total": 2267317
+            },
+            "runningToFailed": {
+              "n": 1,
+              "p50": 102646,
+              "p95": 102646,
+              "max": 102646,
+              "total": 102646
+            },
+            "runningToCancelled": {
+              "n": 5,
+              "p50": 757,
+              "p95": 2492,
+              "max": 2492,
+              "total": 6373
+            },
+            "runningToSuspended": {
+              "n": 3,
+              "p50": 103131,
+              "p95": 103742,
+              "max": 103742,
+              "total": 309672
+            },
+            "suspendedToEnqueue": {
+              "n": 3,
+              "p50": 342752,
+              "p95": 557419,
+              "max": 557419,
+              "total": 1031167
+            }
+          },
+          "registerTaskNs": {
+            "n": 34,
+            "p50": 308,
+            "p95": 1510,
+            "max": 1543,
+            "total": 14743
+          },
+          "takeReadyNs": {
+            "n": 42,
+            "p50": 441,
+            "p95": 4531,
+            "max": 6428,
+            "total": 40670
+          },
+          "taskIndexNs": {
+            "n": 1089,
+            "p50": 27,
+            "p95": 30,
+            "max": 17381,
+            "total": 59339
+          },
+          "publishTaskNs": {
+            "n": 68,
+            "p50": 197,
+            "p95": 488,
+            "max": 1712,
+            "total": 18941
+          },
+          "cancelTaskNs": {
+            "n": 6,
+            "p50": 196,
+            "p95": 374,
+            "max": 374,
+            "total": 1407
+          },
+          "applicationLocks": {
+            "channel": {
+              "acquireCalls": 18,
+              "condReacquisitions": 0,
+              "waitNs": {
+                "n": 18,
+                "p50": 24,
+                "p95": 50,
+                "max": 50,
+                "total": 565
+              },
+              "holdNs": {
+                "n": 18,
+                "p50": 35,
+                "p95": 114,
+                "max": 114,
+                "total": 804
+              }
+            },
+            "guard": {
+              "acquireCalls": 209,
+              "condReacquisitions": 0,
+              "waitNs": {
+                "n": 209,
+                "p50": 20,
+                "p95": 51,
+                "max": 15945,
+                "total": 35334
+              },
+              "holdNs": {
+                "n": 209,
+                "p50": 353,
+                "p95": 1847,
+                "max": 118517,
+                "total": 234284
+              }
+            },
+            "ticket": {
+              "acquireCalls": 48,
+              "condReacquisitions": 0,
+              "waitNs": {
+                "n": 48,
+                "p50": 20,
+                "p95": 50,
+                "max": 63,
+                "total": 1150
+              },
+              "holdNs": {
+                "n": 48,
+                "p50": 25,
+                "p95": 1158,
+                "max": 1885,
+                "total": 10914
+              }
+            },
+            "region": {
+              "acquireCalls": 17,
+              "condReacquisitions": 0,
+              "waitNs": {
+                "n": 17,
+                "p50": 21,
+                "p95": 17701,
+                "max": 17701,
+                "total": 18122
+              },
+              "holdNs": {
+                "n": 17,
+                "p50": 3458,
+                "p95": 15508,
+                "max": 15508,
+                "total": 59439
+              }
+            },
+            "epoch": {
+              "acquireCalls": 75,
+              "condReacquisitions": 1,
+              "waitNs": {
+                "n": 75,
+                "p50": 21,
+                "p95": 57,
+                "max": 93,
+                "total": 2424
+              },
+              "holdNs": {
+                "n": 76,
+                "p50": 40,
+                "p95": 88,
+                "max": 11695,
+                "total": 16920
+              }
+            },
+            "gate": {
+              "acquireCalls": 6,
+              "condReacquisitions": 2,
+              "waitNs": {
+                "n": 6,
+                "p50": 93,
+                "p95": 15348,
+                "max": 15348,
+                "total": 15871
+              },
+              "holdNs": {
+                "n": 8,
+                "p50": 53,
+                "p95": 8872,
+                "max": 8872,
+                "total": 17395
+              }
+            }
+          },
+          "waits": {
+            "epochs": 32,
+            "notify": 42,
+            "notifyPerJob": 1.3548387096774193,
+            "waitCalls": 1,
+            "waitsActuallyBlocked": 1,
+            "condReturns": 1,
+            "distinctThreadLanesAwakened": 1,
+            "sameGenerationReparks": 0,
+            "gateCondReturns": 2,
+            "afterGroupWait": {
+              "blocked.terminal": 1
+            },
+            "groupWaitNs": {
+              "n": 1,
+              "p50": 48858,
+              "p95": 48858,
+              "max": 48858,
+              "total": 48858
+            }
+          },
+          "workInterval": {
+            "jobs": 29,
+            "wallNs": {
+              "n": 29,
+              "p50": 100806,
+              "p95": 101125,
+              "max": 101163,
+              "total": 2923567
+            },
+            "threadCpuNs": {
+              "n": 29,
+              "p50": 100789,
+              "p95": 101124,
+              "max": 101156,
+              "total": 2922762
+            }
+          },
+          "teams": [
+            {
+              "group": "raceControl",
+              "workers": 2,
+              "runNs": 170345,
+              "allocationNs": 58,
+              "pthreadCreateNs": {
+                "n": 2,
+                "p50": 19087,
+                "p95": 37168,
+                "max": 37168,
+                "total": 56255
+              },
+              "toGateOpenNs": 104512,
+              "gateOpenToCallbackNs": {
+                "n": 2,
+                "p50": 23003,
+                "p95": 36671,
+                "max": 36671,
+                "total": 59674
+              },
+              "callbackNs": {
+                "n": 2,
+                "p50": 10504,
+                "p95": 31846,
+                "max": 31846,
+                "total": 42350
+              },
+              "joinNs": {
+                "n": 2,
+                "p50": 81,
+                "p95": 38708,
+                "max": 38708,
+                "total": 38789
+              },
+              "lastCallbackToJoinEndNs": 10562,
+              "cleanupNs": 393,
+              "lastTaskEndToJoinEndNs": 18572
+            },
+            {
+              "group": "application",
+              "workers": 2,
+              "runNs": 1728251,
+              "allocationNs": 49,
+              "pthreadCreateNs": {
+                "n": 2,
+                "p50": 16434,
+                "p95": 18905,
+                "max": 18905,
+                "total": 35339
+              },
+              "toGateOpenNs": 35727,
+              "gateOpenToCallbackNs": {
+                "n": 2,
+                "p50": 26389,
+                "p95": 30855,
+                "max": 30855,
+                "total": 57244
+              },
+              "callbackNs": {
+                "n": 2,
+                "p50": 1615894,
+                "p95": 1620864,
+                "max": 1620864,
+                "total": 3236758
+              },
+              "joinNs": {
+                "n": 2,
+                "p50": 167,
+                "p95": 1683738,
+                "max": 1683738,
+                "total": 1683905
+              },
+              "lastCallbackToJoinEndNs": 40613,
+              "cleanupNs": 166,
+              "lastTaskEndToJoinEndNs": 80028
+            },
+            {
+              "group": "application",
+              "workers": 2,
+              "runNs": 101124,
+              "allocationNs": 187,
+              "pthreadCreateNs": {
+                "n": 2,
+                "p50": 14466,
+                "p95": 29269,
+                "max": 29269,
+                "total": 43735
+              },
+              "toGateOpenNs": 44843,
+              "gateOpenToCallbackNs": {
+                "n": 2,
+                "p50": 13783,
+                "p95": 25244,
+                "max": 25244,
+                "total": 39027
+              },
+              "callbackNs": {
+                "n": 2,
+                "p50": 17956,
+                "p95": 26160,
+                "max": 26160,
+                "total": 44116
+              },
+              "joinNs": {
+                "n": 2,
+                "p50": 81,
+                "p95": 38075,
+                "max": 38075,
+                "total": 38156
+              },
+              "lastCallbackToJoinEndNs": 12996,
+              "cleanupNs": 63,
+              "lastTaskEndToJoinEndNs": 16782
+            }
+          ]
+        }
+      },
+      {
+        "workers": 4,
+        "inputSHA256": "914812fc10da55d22399c393c98c7ec56215da23b1a03b0137f582339b28f894",
+        "cpuAffinity": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "observerPairsWallNs": [
+          {
+            "plain": 2274431,
+            "diagnostic": 2414746
+          },
+          {
+            "diagnostic": 2354888,
+            "plain": 2542267
+          },
+          {
+            "plain": 2402269,
+            "diagnostic": 2280565
+          },
+          {
+            "diagnostic": 2410965,
+            "plain": 2133311
+          },
+          {
+            "plain": 2082864,
+            "diagnostic": 2180589
+          }
+        ],
+        "diagnosticWithTraceExportWallNs": 3363936,
+        "observerDeltaWallNs": {
+          "n": 5,
+          "p50": 97725,
+          "p95": 277654,
+          "max": 277654,
+          "total": 206611
+        },
+        "diagnostic": {
+          "fifoVerified": true,
+          "fifoOrdinalsSha256": "24364057786c9a53b5d4709911b0e89c7e6da7861462e1ee6a35bb84ae570231",
+          "enqueues": 38,
+          "dispatches": 38,
+          "maxFifoDepth": 20,
+          "emptyToNonempty": 2,
+          "completed": 31,
+          "completedWithoutSuspension": 27,
+          "terminalStates": {
+            "4": 24,
+            "7": 6,
+            "5": 1
+          },
+          "zeroResidenceDispatches": 0,
+          "stateReads": 328,
+          "sameValueReadsSinceLastStateWrite": 188,
+          "stateWrites": 109,
+          "verifiedResourceOwnersReleased": 13,
+          "stateIntervalNs": {
+            "readyToRunning": {
+              "n": 38,
+              "p50": 192045,
+              "p95": 487349,
+              "max": 513472,
+              "total": 9064805
+            },
+            "enqueueToFirstUsefulPhase": {
+              "n": 29,
+              "p50": 264778,
+              "p95": 513861,
+              "max": 558851,
+              "total": 7559629
+            },
+            "runningToDone": {
+              "n": 24,
+              "p50": 102630,
+              "p95": 108159,
+              "max": 140791,
+              "total": 2141661
+            },
+            "runningToCancelled": {
+              "n": 6,
+              "p50": 968,
+              "p95": 104144,
+              "max": 104144,
+              "total": 112949
+            },
+            "runningToSuspended": {
+              "n": 4,
+              "p50": 103736,
+              "p95": 105819,
+              "max": 105819,
+              "total": 415761
+            },
+            "suspendedToEnqueue": {
+              "n": 4,
+              "p50": 197681,
+              "p95": 529102,
+              "max": 529102,
+              "total": 1266021
+            },
+            "runningToFailed": {
+              "n": 1,
+              "p50": 102297,
+              "p95": 102297,
+              "max": 102297,
+              "total": 102297
+            }
+          },
+          "registerTaskNs": {
+            "n": 34,
+            "p50": 341,
+            "p95": 747,
+            "max": 5943,
+            "total": 18701
+          },
+          "takeReadyNs": {
+            "n": 53,
+            "p50": 480,
+            "p95": 4844,
+            "max": 17796,
+            "total": 62910
+          },
+          "taskIndexNs": {
+            "n": 1103,
+            "p50": 28,
+            "p95": 47,
+            "max": 3866,
+            "total": 50607
+          },
+          "publishTaskNs": {
+            "n": 68,
+            "p50": 306,
+            "p95": 1160,
+            "max": 3490,
+            "total": 26148
+          },
+          "cancelTaskNs": {
+            "n": 6,
+            "p50": 254,
+            "p95": 1508,
+            "max": 1508,
+            "total": 3126
+          },
+          "applicationLocks": {
+            "channel": {
+              "acquireCalls": 19,
+              "condReacquisitions": 0,
+              "waitNs": {
+                "n": 19,
+                "p50": 43,
+                "p95": 211,
+                "max": 211,
+                "total": 887
+              },
+              "holdNs": {
+                "n": 19,
+                "p50": 34,
+                "p95": 224,
+                "max": 224,
+                "total": 1492
+              }
+            },
+            "guard": {
+              "acquireCalls": 228,
+              "condReacquisitions": 0,
+              "waitNs": {
+                "n": 228,
+                "p50": 21,
+                "p95": 90,
+                "max": 37426,
+                "total": 101129
+              },
+              "holdNs": {
+                "n": 228,
+                "p50": 383,
+                "p95": 1910,
+                "max": 110163,
+                "total": 276687
+              }
+            },
+            "ticket": {
+              "acquireCalls": 48,
+              "condReacquisitions": 0,
+              "waitNs": {
+                "n": 48,
+                "p50": 21,
+                "p95": 102,
+                "max": 214,
+                "total": 1733
+              },
+              "holdNs": {
+                "n": 48,
+                "p50": 29,
+                "p95": 2711,
+                "max": 4703,
+                "total": 20440
+              }
+            },
+            "region": {
+              "acquireCalls": 17,
+              "condReacquisitions": 0,
+              "waitNs": {
+                "n": 17,
+                "p50": 53,
+                "p95": 54431,
+                "max": 54431,
+                "total": 117429
+              },
+              "holdNs": {
+                "n": 17,
+                "p50": 4901,
+                "p95": 16432,
+                "max": 16432,
+                "total": 99278
+              }
+            },
+            "epoch": {
+              "acquireCalls": 96,
+              "condReacquisitions": 7,
+              "waitNs": {
+                "n": 96,
+                "p50": 26,
+                "p95": 76,
+                "max": 21592,
+                "total": 25085
+              },
+              "holdNs": {
+                "n": 103,
+                "p50": 46,
+                "p95": 285,
+                "max": 26574,
+                "total": 74391
+              }
+            },
+            "gate": {
+              "acquireCalls": 10,
+              "condReacquisitions": 7,
+              "waitNs": {
+                "n": 10,
+                "p50": 121,
+                "p95": 151232,
+                "max": 151232,
+                "total": 186503
+              },
+              "holdNs": {
+                "n": 17,
+                "p50": 53,
+                "p95": 43131,
+                "max": 43131,
+                "total": 68188
+              }
+            }
+          },
+          "waits": {
+            "epochs": 45,
+            "notify": 44,
+            "notifyPerJob": 1.4193548387096775,
+            "waitCalls": 7,
+            "waitsActuallyBlocked": 7,
+            "condReturns": 7,
+            "distinctThreadLanesAwakened": 4,
+            "sameGenerationReparks": 0,
+            "gateCondReturns": 7,
+            "afterGroupWait": {
+              "blocked.empty": 3,
+              "blocked.terminal": 4
+            },
+            "groupWaitNs": {
+              "n": 7,
+              "p50": 63748,
+              "p95": 80279,
+              "max": 80279,
+              "total": 374157
+            }
+          },
+          "workInterval": {
+            "jobs": 29,
+            "wallNs": {
+              "n": 29,
+              "p50": 100867,
+              "p95": 101910,
+              "max": 102365,
+              "total": 2929246
+            },
+            "threadCpuNs": {
+              "n": 29,
+              "p50": 100857,
+              "p95": 101762,
+              "max": 102103,
+              "total": 2927977
+            }
+          },
+          "teams": [
+            {
+              "group": "raceControl",
+              "workers": 2,
+              "runNs": 275455,
+              "allocationNs": 207,
+              "pthreadCreateNs": {
+                "n": 2,
+                "p50": 22848,
+                "p95": 48683,
+                "max": 48683,
+                "total": 71531
+              },
+              "toGateOpenNs": 161816,
+              "gateOpenToCallbackNs": {
+                "n": 2,
+                "p50": 32963,
+                "p95": 44889,
+                "max": 44889,
+                "total": 77852
+              },
+              "callbackNs": {
+                "n": 2,
+                "p50": 36019,
+                "p95": 49672,
+                "max": 49672,
+                "total": 85691
+              },
+              "joinNs": {
+                "n": 2,
+                "p50": 132,
+                "p95": 83629,
+                "max": 83629,
+                "total": 83761
+              },
+              "lastCallbackToJoinEndNs": 30480,
+              "cleanupNs": 494,
+              "lastTaskEndToJoinEndNs": 30915
+            },
+            {
+              "group": "application",
+              "workers": 4,
+              "runNs": 1348307,
+              "allocationNs": 49,
+              "pthreadCreateNs": {
+                "n": 4,
+                "p50": 21041,
+                "p95": 24068,
+                "max": 24068,
+                "total": 83418
+              },
+              "toGateOpenNs": 235400,
+              "gateOpenToCallbackNs": {
+                "n": 4,
+                "p50": 66542,
+                "p95": 115204,
+                "max": 115204,
+                "total": 306361
+              },
+              "callbackNs": {
+                "n": 4,
+                "p50": 1000152,
+                "p95": 1019828,
+                "max": 1019828,
+                "total": 3948140
+              },
+              "joinNs": {
+                "n": 4,
+                "p50": 73,
+                "p95": 1060168,
+                "max": 1060168,
+                "total": 1060421
+              },
+              "lastCallbackToJoinEndNs": 23945,
+              "cleanupNs": 142,
+              "lastTaskEndToJoinEndNs": 138111
+            },
+            {
+              "group": "application",
+              "workers": 4,
+              "runNs": 199941,
+              "allocationNs": 161,
+              "pthreadCreateNs": {
+                "n": 4,
+                "p50": 15767,
+                "p95": 20147,
+                "max": 20147,
+                "total": 67999
+              },
+              "toGateOpenNs": 69232,
+              "gateOpenToCallbackNs": {
+                "n": 4,
+                "p50": 49139,
+                "p95": 92351,
+                "max": 92351,
+                "total": 236464
+              },
+              "callbackNs": {
+                "n": 4,
+                "p50": 23608,
+                "p95": 41637,
+                "max": 41637,
+                "total": 107322
+              },
+              "joinNs": {
+                "n": 4,
+                "p50": 126,
+                "p95": 63263,
+                "max": 63263,
+                "total": 98055
+              },
+              "lastCallbackToJoinEndNs": 35677,
+              "cleanupNs": 92,
+              "lastTaskEndToJoinEndNs": 67026
+            }
+          ]
+        }
+      },
+      {
+        "workers": 6,
+        "inputSHA256": "7fc1e440132575d473bba96a6e1cbd9b6f03292978fe06f691313df6439fa996",
+        "cpuAffinity": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "observerPairsWallNs": [
+          {
+            "plain": 2638081,
+            "diagnostic": 2804693
+          },
+          {
+            "diagnostic": 2376525,
+            "plain": 2450010
+          },
+          {
+            "plain": 2357469,
+            "diagnostic": 2248656
+          },
+          {
+            "diagnostic": 2590146,
+            "plain": 2376284
+          },
+          {
+            "plain": 2496853,
+            "diagnostic": 2630667
+          }
+        ],
+        "diagnosticWithTraceExportWallNs": 2967631,
+        "observerDeltaWallNs": {
+          "n": 5,
+          "p50": 133814,
+          "p95": 213862,
+          "max": 213862,
+          "total": 331990
+        },
+        "diagnostic": {
+          "fifoVerified": true,
+          "fifoOrdinalsSha256": "c64d8415ab57fcd94cc6b863e797d81e5e2fdf6146fd939fec0fcae9cca05046",
+          "enqueues": 38,
+          "dispatches": 38,
+          "maxFifoDepth": 16,
+          "emptyToNonempty": 2,
+          "completed": 31,
+          "completedWithoutSuspension": 27,
+          "terminalStates": {
+            "7": 6,
+            "4": 24,
+            "5": 1
+          },
+          "zeroResidenceDispatches": 0,
+          "stateReads": 328,
+          "sameValueReadsSinceLastStateWrite": 191,
+          "stateWrites": 106,
+          "verifiedResourceOwnersReleased": 13,
+          "stateIntervalNs": {
+            "readyToRunning": {
+              "n": 38,
+              "p50": 177259,
+              "p95": 288501,
+              "max": 305670,
+              "total": 6534688
+            },
+            "runningToCancelled": {
+              "n": 6,
+              "p50": 1097,
+              "p95": 4023,
+              "max": 4023,
+              "total": 12863
+            },
+            "enqueueToFirstUsefulPhase": {
+              "n": 29,
+              "p50": 191470,
+              "p95": 288847,
+              "max": 305993,
+              "total": 5149403
+            },
+            "runningToDone": {
+              "n": 24,
+              "p50": 103155,
+              "p95": 121186,
+              "max": 139783,
+              "total": 2276921
+            },
+            "runningToFailed": {
+              "n": 1,
+              "p50": 102609,
+              "p95": 102609,
+              "max": 102609,
+              "total": 102609
+            },
+            "runningToSuspended": {
+              "n": 4,
+              "p50": 104542,
+              "p95": 124303,
+              "max": 124303,
+              "total": 436886
+            },
+            "suspendedToEnqueue": {
+              "n": 4,
+              "p50": 286059,
+              "p95": 627729,
+              "max": 627729,
+              "total": 1487936
+            }
+          },
+          "registerTaskNs": {
+            "n": 34,
+            "p50": 364,
+            "p95": 1661,
+            "max": 3147,
+            "total": 18963
+          },
+          "takeReadyNs": {
+            "n": 58,
+            "p50": 482,
+            "p95": 6775,
+            "max": 12084,
+            "total": 64826
+          },
+          "taskIndexNs": {
+            "n": 1103,
+            "p50": 28,
+            "p95": 53,
+            "max": 21073,
+            "total": 80415
+          },
+          "publishTaskNs": {
+            "n": 68,
+            "p50": 255,
+            "p95": 1702,
+            "max": 5398,
+            "total": 32953
+          },
+          "cancelTaskNs": {
+            "n": 6,
+            "p50": 270,
+            "p95": 535,
+            "max": 535,
+            "total": 1881
+          },
+          "applicationLocks": {
+            "channel": {
+              "acquireCalls": 19,
+              "condReacquisitions": 0,
+              "waitNs": {
+                "n": 19,
+                "p50": 43,
+                "p95": 149,
+                "max": 149,
+                "total": 915
+              },
+              "holdNs": {
+                "n": 19,
+                "p50": 55,
+                "p95": 257,
+                "max": 257,
+                "total": 1887
+              }
+            },
+            "guard": {
+              "acquireCalls": 239,
+              "condReacquisitions": 0,
+              "waitNs": {
+                "n": 239,
+                "p50": 23,
+                "p95": 4039,
+                "max": 27311,
+                "total": 156170
+              },
+              "holdNs": {
+                "n": 239,
+                "p50": 356,
+                "p95": 2305,
+                "max": 117791,
+                "total": 281636
+              }
+            },
+            "ticket": {
+              "acquireCalls": 48,
+              "condReacquisitions": 0,
+              "waitNs": {
+                "n": 48,
+                "p50": 22,
+                "p95": 75,
+                "max": 112,
+                "total": 1730
+              },
+              "holdNs": {
+                "n": 48,
+                "p50": 34,
+                "p95": 1681,
+                "max": 3193,
+                "total": 17446
+              }
+            },
+            "region": {
+              "acquireCalls": 17,
+              "condReacquisitions": 0,
+              "waitNs": {
+                "n": 17,
+                "p50": 54,
+                "p95": 101571,
+                "max": 101571,
+                "total": 122616
+              },
+              "holdNs": {
+                "n": 17,
+                "p50": 5253,
+                "p95": 39578,
+                "max": 39578,
+                "total": 126698
+              }
+            },
+            "epoch": {
+              "acquireCalls": 105,
+              "condReacquisitions": 7,
+              "waitNs": {
+                "n": 105,
+                "p50": 41,
+                "p95": 125,
+                "max": 85828,
+                "total": 168426
+              },
+              "holdNs": {
+                "n": 112,
+                "p50": 53,
+                "p95": 386,
+                "max": 25645,
+                "total": 70409
+              }
+            },
+            "gate": {
+              "acquireCalls": 14,
+              "condReacquisitions": 10,
+              "waitNs": {
+                "n": 14,
+                "p50": 92,
+                "p95": 46549,
+                "max": 46549,
+                "total": 87711
+              },
+              "holdNs": {
+                "n": 24,
+                "p50": 66,
+                "p95": 33565,
+                "max": 40395,
+                "total": 75993
+              }
+            }
+          },
+          "waits": {
+            "epochs": 51,
+            "notify": 46,
+            "notifyPerJob": 1.4838709677419355,
+            "waitCalls": 8,
+            "waitsActuallyBlocked": 7,
+            "condReturns": 7,
+            "distinctThreadLanesAwakened": 4,
+            "sameGenerationReparks": 0,
+            "gateCondReturns": 10,
+            "afterGroupWait": {
+              "blocked.empty": 3,
+              "blocked.terminal": 4,
+              "epochAlreadyChanged.empty": 1
+            },
+            "groupWaitNs": {
+              "n": 8,
+              "p50": 43011,
+              "p95": 104540,
+              "max": 104540,
+              "total": 395769
+            }
+          },
+          "workInterval": {
+            "jobs": 29,
+            "wallNs": {
+              "n": 29,
+              "p50": 100977,
+              "p95": 136902,
+              "max": 147043,
+              "total": 3011906
+            },
+            "threadCpuNs": {
+              "n": 29,
+              "p50": 100919,
+              "p95": 101997,
+              "max": 102037,
+              "total": 2928487
+            }
+          },
+          "teams": [
+            {
+              "group": "raceControl",
+              "workers": 2,
+              "runNs": 133188,
+              "allocationNs": 63,
+              "pthreadCreateNs": {
+                "n": 2,
+                "p50": 15990,
+                "p95": 39618,
+                "max": 39618,
+                "total": 55608
+              },
+              "toGateOpenNs": 55945,
+              "gateOpenToCallbackNs": {
+                "n": 2,
+                "p50": 23495,
+                "p95": 41532,
+                "max": 41532,
+                "total": 65027
+              },
+              "callbackNs": {
+                "n": 2,
+                "p50": 14418,
+                "p95": 45794,
+                "max": 45794,
+                "total": 60212
+              },
+              "joinNs": {
+                "n": 2,
+                "p50": 99,
+                "p95": 76676,
+                "max": 76676,
+                "total": 76775
+              },
+              "lastCallbackToJoinEndNs": 7626,
+              "cleanupNs": 278,
+              "lastTaskEndToJoinEndNs": 21333
+            },
+            {
+              "group": "application",
+              "workers": 6,
+              "runNs": 1111406,
+              "allocationNs": 55,
+              "pthreadCreateNs": {
+                "n": 6,
+                "p50": 18214,
+                "p95": 44252,
+                "max": 44252,
+                "total": 147684
+              },
+              "toGateOpenNs": 148308,
+              "gateOpenToCallbackNs": {
+                "n": 6,
+                "p50": 102287,
+                "p95": 265392,
+                "max": 265392,
+                "total": 876541
+              },
+              "callbackNs": {
+                "n": 6,
+                "p50": 732947,
+                "p95": 806400,
+                "max": 806400,
+                "total": 4327095
+              },
+              "joinNs": {
+                "n": 6,
+                "p50": 167,
+                "p95": 901844,
+                "max": 901844,
+                "total": 913807
+              },
+              "lastCallbackToJoinEndNs": 33314,
+              "cleanupNs": 103,
+              "lastTaskEndToJoinEndNs": 174318
+            },
+            {
+              "group": "application",
+              "workers": 6,
+              "runNs": 275143,
+              "allocationNs": 132,
+              "pthreadCreateNs": {
+                "n": 6,
+                "p50": 19054,
+                "p95": 21586,
+                "max": 21586,
+                "total": 110621
+              },
+              "toGateOpenNs": 111561,
+              "gateOpenToCallbackNs": {
+                "n": 6,
+                "p50": 60291,
+                "p95": 134192,
+                "max": 134192,
+                "total": 490750
+              },
+              "callbackNs": {
+                "n": 6,
+                "p50": 1428,
+                "p95": 57776,
+                "max": 57776,
+                "total": 157620
+              },
+              "joinNs": {
+                "n": 6,
+                "p50": 3528,
+                "p95": 77576,
+                "max": 77576,
+                "total": 121236
+              },
+              "lastCallbackToJoinEndNs": 28439,
+              "cleanupNs": 69,
+              "lastTaskEndToJoinEndNs": 75570
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
