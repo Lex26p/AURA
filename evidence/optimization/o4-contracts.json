@@ -1,0 +1,672 @@
+{
+  "base": {
+    "cc": "cc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+    "runtime": {
+      "runtime/allocation.c": "sha256:4e5632d382ba1798d1b4e5494ffdb0f0897ea0512fd557f5a21c43d54e26cb12",
+      "runtime/allocation.h": "sha256:83b3113c3262054f88ee9d8bc2b1763a8df1db0601074f594d588c76d9827c46",
+      "runtime/concurrency.c": "sha256:b426534d5b1b7a22010e6a24ad30a6ebb285231904cfd666218e019b62ee0b11",
+      "runtime/concurrency.h": "sha256:aaa935411b2134b9e7843c6a3009212787979123260a0d1b2ab4aa43b982c3d5"
+    },
+    "suites": {
+      "concurrency_runtime": {
+        "elf": "sha256:2bccc955de2f31411c058304c563dbef2c96e87f523a58c066692df7187365b2",
+        "exit": 0,
+        "flags": [
+          "-std=c11",
+          "-O2",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-no-pie",
+          "-pthread"
+        ],
+        "observations": [
+          "negative 18 1 6 0 11",
+          "two simultaneous Linux pthreads, stable order, individual errors, missing terminal action: OK",
+          "parked frame releases sole worker, later task completes first, signal resumes saved word: OK",
+          "negative 7 10 0 2 1",
+          "negative 8 10 0 2 0",
+          "failed spawn preserves Buf, shared rights last to join, fresh owner on return: OK",
+          "negative 9 17 18 10 9",
+          "negative 16 17 18 10 8",
+          "cancel requested before child returns; capture remains live until cleanup acknowledgement: OK",
+          "negative 12 0 0 20 4",
+          "negative 13 0 0 20 5",
+          "bounded FIFO, Full/Closed retain sender, accepted Buf survives sender cancellation, drain and destroy: OK",
+          "protected U32 lock ownership and sum capture carrying distinct tag and full U32 payload: OK"
+        ],
+        "source": "tests/core1/concurrency_runtime.c",
+        "sourceHash": "sha256:a24061aeab984e69d382b989691c3b8f28c2714b9f3bbdb06a8f97957c1e3c0c",
+        "stdoutHash": "sha256:54ef3d475aa36cece09f3e1ec17a9f49e9eeef544961bb3f7254cee878dbf05c"
+      },
+      "o4_read_contracts": {
+        "elf": "sha256:4bd5de363fe0ff91092ac4d4c7aa5106ad7b9796464bf202ac69c64efc120d05",
+        "exit": 0,
+        "flags": [
+          "-std=c11",
+          "-O2",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-no-pie",
+          "-pthread"
+        ],
+        "observations": {
+          "after-free": {
+            "reason": 0,
+            "right": 0,
+            "status": 8,
+            "value": 0
+          },
+          "after-move-read": {
+            "reason": 0,
+            "right": 0,
+            "status": 0,
+            "value": 0
+          },
+          "before-move-id": {
+            "reason": 0,
+            "right": 0,
+            "status": 8,
+            "value": 0
+          },
+          "bounds": {
+            "reason": 0,
+            "right": 0,
+            "status": 11,
+            "value": 0
+          },
+          "close-provider": {
+            "reason": 0,
+            "right": 0,
+            "status": 0,
+            "value": 1
+          },
+          "first-worker-read": {
+            "reason": 0,
+            "right": 0,
+            "status": 0,
+            "value": 70001
+          },
+          "free-after-join": {
+            "reason": 0,
+            "right": 0,
+            "status": 0,
+            "value": 1
+          },
+          "free-before-join": {
+            "reason": 0,
+            "right": 0,
+            "status": 10,
+            "value": 0
+          },
+          "fresh-allocation": {
+            "reason": 0,
+            "right": 0,
+            "status": 0,
+            "value": 0
+          },
+          "length-over-capacity": {
+            "reason": 3,
+            "right": 0,
+            "status": 5,
+            "value": 0
+          },
+          "mut-loan-disjoint": {
+            "reason": 0,
+            "right": 0,
+            "status": 0,
+            "value": 4294967295
+          },
+          "mut-loan-overlap": {
+            "reason": 0,
+            "right": 0,
+            "status": 10,
+            "value": 0
+          },
+          "null-id": {
+            "reason": 0,
+            "right": 0,
+            "status": 8,
+            "value": 0
+          },
+          "old-id-after-reuse": {
+            "reason": 0,
+            "right": 0,
+            "status": 8,
+            "value": 0
+          },
+          "parent-before-cancel": {
+            "reason": 0,
+            "right": 0,
+            "status": 0,
+            "value": 70001
+          },
+          "pending": {
+            "reason": 0,
+            "right": 0,
+            "status": 5,
+            "value": 0
+          },
+          "previous-custodian": {
+            "reason": 0,
+            "right": 0,
+            "status": 8,
+            "value": 0
+          },
+          "provider-usage": {
+            "reason": 0,
+            "right": 0,
+            "status": 0,
+            "value": 0
+          },
+          "read-after-other-done": {
+            "reason": 0,
+            "right": 0,
+            "status": 0,
+            "value": 70001
+          },
+          "read-after-refusal": {
+            "reason": 0,
+            "right": 0,
+            "status": 0,
+            "value": 0
+          },
+          "read-loan-denies-write": {
+            "reason": 0,
+            "right": 0,
+            "status": 10,
+            "value": 0
+          },
+          "returned-to-parent": {
+            "reason": 0,
+            "right": 0,
+            "status": 0,
+            "value": 70002
+          },
+          "second-worker-read": {
+            "reason": 0,
+            "right": 0,
+            "status": 0,
+            "value": 70001
+          },
+          "storage-size": {
+            "reason": 3,
+            "right": 0,
+            "status": 5,
+            "value": 0
+          },
+          "u32-last": {
+            "reason": 0,
+            "right": 0,
+            "status": 0,
+            "value": 4294967295
+          },
+          "u32-middle": {
+            "reason": 0,
+            "right": 0,
+            "status": 0,
+            "value": 80001
+          },
+          "u32-repeated": {
+            "reason": 0,
+            "right": 0,
+            "status": 0,
+            "value": 4294967295
+          },
+          "u8-first": {
+            "reason": 0,
+            "right": 0,
+            "status": 0,
+            "value": 0
+          },
+          "u8-last": {
+            "reason": 0,
+            "right": 0,
+            "status": 0,
+            "value": 255
+          },
+          "u8-middle": {
+            "reason": 0,
+            "right": 0,
+            "status": 0,
+            "value": 127
+          },
+          "unissued-id": {
+            "reason": 0,
+            "right": 0,
+            "status": 8,
+            "value": 0
+          },
+          "worker-after-handoff": {
+            "reason": 0,
+            "right": 0,
+            "status": 0,
+            "value": 70002
+          },
+          "wrong-custody-live-id": {
+            "reason": 0,
+            "right": 0,
+            "status": 8,
+            "value": 0
+          },
+          "wrong-origin": {
+            "reason": 3,
+            "right": 0,
+            "status": 5,
+            "value": 0
+          },
+          "wrong-provider-free": {
+            "reason": 0,
+            "right": 0,
+            "status": 9,
+            "value": 0
+          },
+          "wrong-width": {
+            "reason": 3,
+            "right": 0,
+            "status": 5,
+            "value": 0
+          },
+          "zero-clears-invalid-record": {
+            "reason": 0,
+            "right": 0,
+            "status": 0,
+            "value": 0
+          },
+          "zero-clears-split-right": {
+            "reason": 0,
+            "right": 0,
+            "status": 0,
+            "value": 0
+          }
+        },
+        "source": "tests/core1/o4_read_contracts.c",
+        "sourceHash": "sha256:15c925ee67ba0b4723dc07ab9904c216eeccb3093aaeca6d419f4f454076abc3",
+        "stdoutHash": "sha256:fee3ba457764a2041698b9c973953742c6f540f5205bb120d078fe362558b098"
+      },
+      "r10_workers": {
+        "elf": "sha256:f7125db389936cc2e2161dd12944cc848565e3311143a474b18dbddc35d40b80",
+        "exit": 0,
+        "flags": [
+          "-std=c11",
+          "-O2",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-no-pie",
+          "-pthread"
+        ],
+        "observations": [
+          "workers=2 simultaneous_providers=80 simultaneous_buffers=600 simultaneous_loans=1240 unique_handles=1920",
+          "concurrent_release=Ok,StaleResource provider_usage=0",
+          "configured_cells=40 configured_ports=41 excess=ResourceLimit"
+        ],
+        "source": "tests/core1/r10_workers.c",
+        "sourceHash": "sha256:8996cc56d5eaf548c1d6d75117dc42eb1b21cc2758c197ea1d82fcf55c107fdd",
+        "stdoutHash": "sha256:70c7a2d7504023097b6b81331b74e7a167a92544dd19a82df0c7c084236ff3cf"
+      },
+      "runtime_contracts": {
+        "elf": "sha256:d825d1c648af78ea1beb187cc2f5a2e3844dadc71e80ec1c3c87ea34f9d50e2b",
+        "exit": 0,
+        "flags": [
+          "-std=c11",
+          "-O2",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-no-pie"
+        ],
+        "observations": [
+          "heap allocation, growth, move and exactly-once release: OK",
+          "failure preserves owner, identity, capacity and 37 initialized values: OK",
+          "pool exhaustion, origin and stale slot protection: OK",
+          "arena alignment, exhaustion, loan and child obligations, reset: OK",
+          "Buf and stack reference the original data through nested/split loans: OK",
+          "size, alignment, overflow, provider refusal and kernel ENOMEM: OK"
+        ],
+        "source": "tests/core1/runtime_contracts.c",
+        "sourceHash": "sha256:34bce5287282aae4d75013a4214e644258775e6b3e2917c7e717175b41209d26",
+        "stdoutHash": "sha256:473f7f50cc30124f486e4510d84c85abd93bb9cc2dcda2848f5d55a1bc8b30e7"
+      }
+    },
+    "workers": 2
+  },
+  "baseRevision": "c82f9280da5d53a07df015d9520f0303a8095f47",
+  "candidate": {
+    "cc": "cc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+    "runtime": {
+      "runtime/allocation.c": "sha256:d67be66bc97e9526404544b6223492c506bf4354526e01def985709618532fda",
+      "runtime/allocation.h": "sha256:83b3113c3262054f88ee9d8bc2b1763a8df1db0601074f594d588c76d9827c46",
+      "runtime/concurrency.c": "sha256:2d61df6605c181c8b8e13f8ce228c26876286a17360869527f0bbe1ed0eb22f2",
+      "runtime/concurrency.h": "sha256:aaa935411b2134b9e7843c6a3009212787979123260a0d1b2ab4aa43b982c3d5"
+    },
+    "suites": {
+      "concurrency_runtime": {
+        "elf": "sha256:a92d65c66ea3fceb70491e743c99a25891ac34c2fa4113aac25764e55629c751",
+        "exit": 0,
+        "flags": [
+          "-std=c11",
+          "-O2",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-no-pie",
+          "-pthread"
+        ],
+        "observations": [
+          "negative 18 1 6 0 11",
+          "two simultaneous Linux pthreads, stable order, individual errors, missing terminal action: OK",
+          "parked frame releases sole worker, later task completes first, signal resumes saved word: OK",
+          "negative 7 10 0 2 1",
+          "negative 8 10 0 2 0",
+          "failed spawn preserves Buf, shared rights last to join, fresh owner on return: OK",
+          "negative 9 17 18 10 9",
+          "negative 16 17 18 10 8",
+          "cancel requested before child returns; capture remains live until cleanup acknowledgement: OK",
+          "negative 12 0 0 20 4",
+          "negative 13 0 0 20 5",
+          "bounded FIFO, Full/Closed retain sender, accepted Buf survives sender cancellation, drain and destroy: OK",
+          "protected U32 lock ownership and sum capture carrying distinct tag and full U32 payload: OK"
+        ],
+        "source": "tests/core1/concurrency_runtime.c",
+        "sourceHash": "sha256:a24061aeab984e69d382b989691c3b8f28c2714b9f3bbdb06a8f97957c1e3c0c",
+        "stdoutHash": "sha256:54ef3d475aa36cece09f3e1ec17a9f49e9eeef544961bb3f7254cee878dbf05c"
+      },
+      "o4_read_contracts": {
+        "elf": "sha256:2350b02491f4c499765bea994c485f676f72e74d6e6a9926347bc982f39bd340",
+        "exit": 0,
+        "flags": [
+          "-std=c11",
+          "-O2",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-no-pie",
+          "-pthread"
+        ],
+        "observations": {
+          "after-free": {
+            "reason": 0,
+            "right": 0,
+            "status": 8,
+            "value": 0
+          },
+          "after-move-read": {
+            "reason": 0,
+            "right": 0,
+            "status": 0,
+            "value": 0
+          },
+          "before-move-id": {
+            "reason": 0,
+            "right": 0,
+            "status": 8,
+            "value": 0
+          },
+          "bounds": {
+            "reason": 0,
+            "right": 0,
+            "status": 11,
+            "value": 0
+          },
+          "close-provider": {
+            "reason": 0,
+            "right": 0,
+            "status": 0,
+            "value": 1
+          },
+          "first-worker-read": {
+            "reason": 0,
+            "right": 0,
+            "status": 0,
+            "value": 70001
+          },
+          "free-after-join": {
+            "reason": 0,
+            "right": 0,
+            "status": 0,
+            "value": 1
+          },
+          "free-before-join": {
+            "reason": 0,
+            "right": 0,
+            "status": 10,
+            "value": 0
+          },
+          "fresh-allocation": {
+            "reason": 0,
+            "right": 0,
+            "status": 0,
+            "value": 0
+          },
+          "length-over-capacity": {
+            "reason": 3,
+            "right": 0,
+            "status": 5,
+            "value": 0
+          },
+          "mut-loan-disjoint": {
+            "reason": 0,
+            "right": 0,
+            "status": 0,
+            "value": 4294967295
+          },
+          "mut-loan-overlap": {
+            "reason": 0,
+            "right": 0,
+            "status": 10,
+            "value": 0
+          },
+          "null-id": {
+            "reason": 0,
+            "right": 0,
+            "status": 8,
+            "value": 0
+          },
+          "old-id-after-reuse": {
+            "reason": 0,
+            "right": 0,
+            "status": 8,
+            "value": 0
+          },
+          "parent-before-cancel": {
+            "reason": 0,
+            "right": 0,
+            "status": 0,
+            "value": 70001
+          },
+          "pending": {
+            "reason": 0,
+            "right": 0,
+            "status": 5,
+            "value": 0
+          },
+          "previous-custodian": {
+            "reason": 0,
+            "right": 0,
+            "status": 8,
+            "value": 0
+          },
+          "provider-usage": {
+            "reason": 0,
+            "right": 0,
+            "status": 0,
+            "value": 0
+          },
+          "read-after-other-done": {
+            "reason": 0,
+            "right": 0,
+            "status": 0,
+            "value": 70001
+          },
+          "read-after-refusal": {
+            "reason": 0,
+            "right": 0,
+            "status": 0,
+            "value": 0
+          },
+          "read-loan-denies-write": {
+            "reason": 0,
+            "right": 0,
+            "status": 10,
+            "value": 0
+          },
+          "returned-to-parent": {
+            "reason": 0,
+            "right": 0,
+            "status": 0,
+            "value": 70002
+          },
+          "second-worker-read": {
+            "reason": 0,
+            "right": 0,
+            "status": 0,
+            "value": 70001
+          },
+          "storage-size": {
+            "reason": 3,
+            "right": 0,
+            "status": 5,
+            "value": 0
+          },
+          "u32-last": {
+            "reason": 0,
+            "right": 0,
+            "status": 0,
+            "value": 4294967295
+          },
+          "u32-middle": {
+            "reason": 0,
+            "right": 0,
+            "status": 0,
+            "value": 80001
+          },
+          "u32-repeated": {
+            "reason": 0,
+            "right": 0,
+            "status": 0,
+            "value": 4294967295
+          },
+          "u8-first": {
+            "reason": 0,
+            "right": 0,
+            "status": 0,
+            "value": 0
+          },
+          "u8-last": {
+            "reason": 0,
+            "right": 0,
+            "status": 0,
+            "value": 255
+          },
+          "u8-middle": {
+            "reason": 0,
+            "right": 0,
+            "status": 0,
+            "value": 127
+          },
+          "unissued-id": {
+            "reason": 0,
+            "right": 0,
+            "status": 8,
+            "value": 0
+          },
+          "worker-after-handoff": {
+            "reason": 0,
+            "right": 0,
+            "status": 0,
+            "value": 70002
+          },
+          "wrong-custody-live-id": {
+            "reason": 0,
+            "right": 0,
+            "status": 8,
+            "value": 0
+          },
+          "wrong-origin": {
+            "reason": 3,
+            "right": 0,
+            "status": 5,
+            "value": 0
+          },
+          "wrong-provider-free": {
+            "reason": 0,
+            "right": 0,
+            "status": 9,
+            "value": 0
+          },
+          "wrong-width": {
+            "reason": 3,
+            "right": 0,
+            "status": 5,
+            "value": 0
+          },
+          "zero-clears-invalid-record": {
+            "reason": 0,
+            "right": 0,
+            "status": 0,
+            "value": 0
+          },
+          "zero-clears-split-right": {
+            "reason": 0,
+            "right": 0,
+            "status": 0,
+            "value": 0
+          }
+        },
+        "source": "tests/core1/o4_read_contracts.c",
+        "sourceHash": "sha256:15c925ee67ba0b4723dc07ab9904c216eeccb3093aaeca6d419f4f454076abc3",
+        "stdoutHash": "sha256:fee3ba457764a2041698b9c973953742c6f540f5205bb120d078fe362558b098"
+      },
+      "r10_workers": {
+        "elf": "sha256:e822644ebc0b32bc481a55080befe2cc4e49509269597051c3f703c00b497d3f",
+        "exit": 0,
+        "flags": [
+          "-std=c11",
+          "-O2",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-no-pie",
+          "-pthread"
+        ],
+        "observations": [
+          "workers=2 simultaneous_providers=80 simultaneous_buffers=600 simultaneous_loans=1240 unique_handles=1920",
+          "concurrent_release=Ok,StaleResource provider_usage=0",
+          "configured_cells=40 configured_ports=41 excess=ResourceLimit"
+        ],
+        "source": "tests/core1/r10_workers.c",
+        "sourceHash": "sha256:8996cc56d5eaf548c1d6d75117dc42eb1b21cc2758c197ea1d82fcf55c107fdd",
+        "stdoutHash": "sha256:70c7a2d7504023097b6b81331b74e7a167a92544dd19a82df0c7c084236ff3cf"
+      },
+      "runtime_contracts": {
+        "elf": "sha256:72ebf004e2a740fb7f3515e15da36db9005058623dad1c8571de730267b7a1f2",
+        "exit": 0,
+        "flags": [
+          "-std=c11",
+          "-O2",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-no-pie"
+        ],
+        "observations": [
+          "heap allocation, growth, move and exactly-once release: OK",
+          "failure preserves owner, identity, capacity and 37 initialized values: OK",
+          "pool exhaustion, origin and stale slot protection: OK",
+          "arena alignment, exhaustion, loan and child obligations, reset: OK",
+          "Buf and stack reference the original data through nested/split loans: OK",
+          "size, alignment, overflow, provider refusal and kernel ENOMEM: OK"
+        ],
+        "source": "tests/core1/runtime_contracts.c",
+        "sourceHash": "sha256:34bce5287282aae4d75013a4214e644258775e6b3e2917c7e717175b41209d26",
+        "stdoutHash": "sha256:473f7f50cc30124f486e4510d84c85abd93bb9cc2dcda2848f5d55a1bc8b30e7"
+      }
+    },
+    "workers": 2
+  },
+  "format": "AURA.O4.Contracts/1",
+  "observationsIdentical": true,
+  "status": "Accepted"
+}

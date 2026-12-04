@@ -1,0 +1,58 @@
+{
+  "format": "AURA.Core1.CJ1/1",
+  "project": {
+    "id": "guardedRead", "entry": "app.run", "profile": "Core1", "profileVersion": 1,
+    "abi": "linux-sysv-amd64.aura-core1/1",
+    "requires": [{"id":"closed-sums","version":1},{"id":"slices","version":1},{"id":"allocation","version":1},{"id":"tasks","version":1}],
+    "catalogs": {"types":1,"operations":1,"results":1,"slices":1,"allocation":1,"tasks":1}
+  },
+  "modules": [{"id":"app","types":[],"functions":[
+    {
+      "id":"run","public":true,"params":[],"result":"U8","ret":"score",
+      "ops":[
+        {"id":"heap","op":"provider.new","kind":"heap","onError":201},
+        {"id":"words","op":"buf.new","provider":"heap","element":"U32","capacity":3,"alignment":4,"onError":202},
+        {"id":"first","op":"const","type":"U32","value":0},
+        {"id":"middle","op":"const","type":"U32","value":71001},
+        {"id":"last","op":"const","type":"U32","value":4294967295},
+        {"id":"a","op":"buf.push","source":"words","value":"first"},
+        {"id":"b","op":"buf.push","source":"words","value":"middle"},
+        {"id":"c","op":"buf.push","source":"words","value":"last"},
+        {"id":"group","op":"group.new","limit":2,"onError":203},
+        {"id":"one","op":"task.spawn","function":"app.readThree","group":"group","arg":"words","onError":204},
+        {"id":"two","op":"task.spawn","function":"app.readThree","group":"group","arg":"words","onError":205},
+        {"id":"joined","op":"group.joinAll","source":"group"},
+        {"id":"x","op":"group.at","source":"group","index":0,"onError":206},
+        {"id":"y","op":"group.at","source":"group","index":1,"onError":207},
+        {"id":"ended","op":"group.end","source":"group"},
+        {"id":"again","op":"buf.read","source":"words","index":1},
+        {"id":"word","op":"result.value","source":"again","onError":208},
+        {"id":"ok","op":"eq","left":"word","right":"middle"},
+        {"id":"free","op":"buf.free","source":"words"},
+        {"id":"closed","op":"provider.close","source":"heap"},
+        {"id":"workers","op":"add","left":"x","right":"y","type":"U8","overflow":209},
+        {"id":"score","op":"add","left":"workers","right":"ok","type":"U8","overflow":210}
+      ]
+    },
+    {
+      "id":"readThree","public":true,"params":[{"id":"words","type":{"buf":"U32","mode":"read","region":"r"}}],
+      "task":{"capture":"share","returns":"value","kind":"sync","errors":[]},"result":"U8","ret":"sum",
+      "ops":[
+        {"id":"first","op":"buf.read","source":"words","index":0},
+        {"id":"middle","op":"buf.read","source":"words","index":1},
+        {"id":"last","op":"buf.read","source":"words","index":2},
+        {"id":"x","op":"result.value","source":"first","onError":211},
+        {"id":"y","op":"result.value","source":"middle","onError":212},
+        {"id":"z","op":"result.value","source":"last","onError":213},
+        {"id":"zero","op":"const","type":"U32","value":0},
+        {"id":"wide","op":"const","type":"U32","value":71001},
+        {"id":"max","op":"const","type":"U32","value":4294967295},
+        {"id":"one","op":"eq","left":"x","right":"zero"},
+        {"id":"two","op":"eq","left":"y","right":"wide"},
+        {"id":"three","op":"eq","left":"z","right":"max"},
+        {"id":"pair","op":"add","type":"U8","left":"one","right":"two","overflow":214},
+        {"id":"sum","op":"add","type":"U8","left":"pair","right":"three","overflow":215}
+      ]
+    }
+  ]}]
+}
