@@ -1,0 +1,858 @@
+{
+  "test": "sha256:ed77b002a9efc63487f9617051b0ebb537273ef28c6fa4f9ee66da57c2b43413",
+  "sourceModule": "sha256:f6fe90eeb9e62ad9f3066d19c817257ababb9e210ba2d955fa74a49f9e4e56ca",
+  "environment": {
+    "kernel": "6.18.40.1-microsoft-standard-WSL2",
+    "architecture": "x86_64",
+    "python": "3.14.4",
+    "gdb": "GNU gdb (Ubuntu 17.1-2ubuntu1) 17.1",
+    "timingCpu": 0,
+    "loadavgBeforeTiming": [
+      0.54931640625,
+      0.3076171875,
+      0.1220703125
+    ],
+    "loadavgAfterTiming": [
+      0.58544921875,
+      0.3193359375,
+      0.126953125
+    ]
+  },
+  "method": {
+    "calls": "GDB entry at linked encode; grouped by actual caller return PC.",
+    "rss": "Inferior /proc/PID/status VmHWM in KiB at exit syscall, in separate GDB run.",
+    "wall": "Pinned posix_spawn to wait4, includes process launch, U64 file I/O and exit. One warm-up per ELF, four A/A pairs, eight alternating AB/BA pairs. ELFs copied to Linux temporary filesystem. No cache flushing.",
+    "criterion": "Wall benefit requires all eight paired changes in the same direction, median improvement of at least 5% of baseline time, and a median delta outside the range of baseline A/A differences."
+  },
+  "products": {
+    "base": {
+      "q1": {
+        "elf": "sha256:fc52895328157c57a3f62d3c07c0366d4c58a153bd124dd9985f09bf2024c12f",
+        "buildID": "sha256:be394fc693ea87a2b32400bd4b6702af43c175aea9995aaff0f955930ef901d7",
+        "cases": {
+          "empty": {
+            "input": [
+              0,
+              18446744073709551615
+            ],
+            "output": [
+              0,
+              0
+            ],
+            "exit": 0,
+            "rlimitAsBytes": null,
+            "encodeCalls": 0,
+            "callerReturnPC": {},
+            "vmHwmKiB": 28
+          },
+          "group": {
+            "input": [
+              3,
+              18446744073709551615,
+              2,
+              5,
+              1,
+              7,
+              2,
+              3
+            ],
+            "output": [
+              0,
+              2,
+              1,
+              7,
+              2,
+              8
+            ],
+            "exit": 0,
+            "rlimitAsBytes": null,
+            "encodeCalls": 2,
+            "callerReturnPC": {
+              "aura_place_6d61696e@0x40174b": 2
+            },
+            "vmHwmKiB": 28
+          },
+          "permuted": {
+            "input": [
+              3,
+              18446744073709551615,
+              2,
+              3,
+              2,
+              5,
+              1,
+              7
+            ],
+            "output": [
+              0,
+              2,
+              1,
+              7,
+              2,
+              8
+            ],
+            "exit": 0,
+            "rlimitAsBytes": null,
+            "encodeCalls": 2,
+            "callerReturnPC": {
+              "aura_place_6d61696e@0x40174b": 2
+            },
+            "vmHwmKiB": 28
+          },
+          "refused-owner": {
+            "input": [
+              2,
+              1,
+              2,
+              5,
+              1,
+              7
+            ],
+            "output": [
+              1,
+              1,
+              7,
+              1,
+              2,
+              5
+            ],
+            "exit": 0,
+            "rlimitAsBytes": 33554432,
+            "encodeCalls": 2,
+            "callerReturnPC": {
+              "aura_place_6d61696e@0x401056": 1,
+              "aura_place_6d61696e@0x40174b": 1
+            },
+            "vmHwmKiB": 28
+          },
+          "zero": {
+            "input": [
+              1,
+              18446744073709551615,
+              35,
+              0
+            ],
+            "output": [
+              0,
+              1,
+              35,
+              0
+            ],
+            "exit": 0,
+            "rlimitAsBytes": null,
+            "encodeCalls": 1,
+            "callerReturnPC": {
+              "aura_place_6d61696e@0x40174b": 1
+            },
+            "vmHwmKiB": 28
+          },
+          "max": {
+            "input": [
+              1,
+              18446744073709551615,
+              35,
+              18446744073709551615
+            ],
+            "output": [
+              0,
+              1,
+              35,
+              18446744073709551615
+            ],
+            "exit": 0,
+            "rlimitAsBytes": null,
+            "encodeCalls": 1,
+            "callerReturnPC": {
+              "aura_place_6d61696e@0x40174b": 1
+            },
+            "vmHwmKiB": 28
+          }
+        }
+      },
+      "probe": {
+        "elf": "sha256:d312b29f7393d78f394b268a6437949db43ebdddde69467def5c10bdee35ff47",
+        "buildID": "sha256:9f31a17f507136cc557311a652da31a2c67d21c63439d5b4df83593cc962602e",
+        "cases": {
+          "ordinary": {
+            "input": [
+              27,
+              11,
+              0
+            ],
+            "output": [
+              27,
+              11,
+              0
+            ],
+            "exit": 0,
+            "rlimitAsBytes": null,
+            "encodeCalls": 2,
+            "callerReturnPC": {
+              "aura_place_6d61696e@0x400198": 1,
+              "aura_place_6d61696e@0x4001db": 1
+            },
+            "vmHwmKiB": 24
+          },
+          "zero-max": {
+            "input": [
+              0,
+              18446744073709551615,
+              0
+            ],
+            "output": [
+              0,
+              18446744073709551615,
+              0
+            ],
+            "exit": 0,
+            "rlimitAsBytes": null,
+            "encodeCalls": 2,
+            "callerReturnPC": {
+              "aura_place_6d61696e@0x400198": 1,
+              "aura_place_6d61696e@0x4001db": 1
+            },
+            "vmHwmKiB": 24
+          },
+          "repeated": {
+            "input": [
+              18446744073709551615,
+              0,
+              17
+            ],
+            "output": [
+              18446744073709551615,
+              0,
+              153
+            ],
+            "exit": 0,
+            "rlimitAsBytes": null,
+            "encodeCalls": 19,
+            "callerReturnPC": {
+              "aura_place_6d61696e@0x400198": 1,
+              "aura_place_6d61696e@0x4001db": 1,
+              "aura_place_6d61696e@0x4002ac": 17
+            },
+            "vmHwmKiB": 24
+          }
+        }
+      }
+    },
+    "candidate": {
+      "q1": {
+        "elf": "sha256:04a234784996a01b8b0d65d526d1ee572253103e7c331b9562964d746af8415b",
+        "buildID": "sha256:92fc75b4af4e540181827815ddc9029ebcb2f2b6e4f3f2fa5c376b7c8b4a30c0",
+        "cases": {
+          "empty": {
+            "input": [
+              0,
+              18446744073709551615
+            ],
+            "output": [
+              0,
+              0
+            ],
+            "exit": 0,
+            "rlimitAsBytes": null,
+            "encodeCalls": 0,
+            "callerReturnPC": {},
+            "vmHwmKiB": 32
+          },
+          "group": {
+            "input": [
+              3,
+              18446744073709551615,
+              2,
+              5,
+              1,
+              7,
+              2,
+              3
+            ],
+            "output": [
+              0,
+              2,
+              1,
+              7,
+              2,
+              8
+            ],
+            "exit": 0,
+            "rlimitAsBytes": null,
+            "encodeCalls": 2,
+            "callerReturnPC": {
+              "aura_place_6d61696e@0x40173d": 2
+            },
+            "vmHwmKiB": 28
+          },
+          "permuted": {
+            "input": [
+              3,
+              18446744073709551615,
+              2,
+              3,
+              2,
+              5,
+              1,
+              7
+            ],
+            "output": [
+              0,
+              2,
+              1,
+              7,
+              2,
+              8
+            ],
+            "exit": 0,
+            "rlimitAsBytes": null,
+            "encodeCalls": 2,
+            "callerReturnPC": {
+              "aura_place_6d61696e@0x40173d": 2
+            },
+            "vmHwmKiB": 28
+          },
+          "refused-owner": {
+            "input": [
+              2,
+              1,
+              2,
+              5,
+              1,
+              7
+            ],
+            "output": [
+              1,
+              1,
+              7,
+              1,
+              2,
+              5
+            ],
+            "exit": 0,
+            "rlimitAsBytes": 33554432,
+            "encodeCalls": 2,
+            "callerReturnPC": {
+              "aura_place_6d61696e@0x401048": 1,
+              "aura_place_6d61696e@0x40173d": 1
+            },
+            "vmHwmKiB": 28
+          },
+          "zero": {
+            "input": [
+              1,
+              18446744073709551615,
+              35,
+              0
+            ],
+            "output": [
+              0,
+              1,
+              35,
+              0
+            ],
+            "exit": 0,
+            "rlimitAsBytes": null,
+            "encodeCalls": 1,
+            "callerReturnPC": {
+              "aura_place_6d61696e@0x40173d": 1
+            },
+            "vmHwmKiB": 32
+          },
+          "max": {
+            "input": [
+              1,
+              18446744073709551615,
+              35,
+              18446744073709551615
+            ],
+            "output": [
+              0,
+              1,
+              35,
+              18446744073709551615
+            ],
+            "exit": 0,
+            "rlimitAsBytes": null,
+            "encodeCalls": 1,
+            "callerReturnPC": {
+              "aura_place_6d61696e@0x40173d": 1
+            },
+            "vmHwmKiB": 32
+          }
+        }
+      },
+      "probe": {
+        "elf": "sha256:a8203d31a6fb143520b1ed46de3e51f6cd77cc0308ff58d96dbb6681f13233c8",
+        "buildID": "sha256:245d77eb16ab7420f69584849a354381b7e1f2bbb505aecfeb6fe43d7cf68e9e",
+        "cases": {
+          "ordinary": {
+            "input": [
+              27,
+              11,
+              0
+            ],
+            "output": [
+              27,
+              11,
+              0
+            ],
+            "exit": 0,
+            "rlimitAsBytes": null,
+            "encodeCalls": 2,
+            "callerReturnPC": {
+              "aura_place_6d61696e@0x40018a": 1,
+              "aura_place_6d61696e@0x4001cd": 1
+            },
+            "vmHwmKiB": 24
+          },
+          "zero-max": {
+            "input": [
+              0,
+              18446744073709551615,
+              0
+            ],
+            "output": [
+              0,
+              18446744073709551615,
+              0
+            ],
+            "exit": 0,
+            "rlimitAsBytes": null,
+            "encodeCalls": 2,
+            "callerReturnPC": {
+              "aura_place_6d61696e@0x40018a": 1,
+              "aura_place_6d61696e@0x4001cd": 1
+            },
+            "vmHwmKiB": 24
+          },
+          "repeated": {
+            "input": [
+              18446744073709551615,
+              0,
+              17
+            ],
+            "output": [
+              18446744073709551615,
+              0,
+              153
+            ],
+            "exit": 0,
+            "rlimitAsBytes": null,
+            "encodeCalls": 19,
+            "callerReturnPC": {
+              "aura_place_6d61696e@0x40018a": 1,
+              "aura_place_6d61696e@0x4001cd": 1,
+              "aura_place_6d61696e@0x40029e": 17
+            },
+            "vmHwmKiB": 24
+          }
+        }
+      }
+    }
+  },
+  "timings": {
+    "q1": {
+      "input": [
+        3,
+        18446744073709551615,
+        2,
+        5,
+        1,
+        7,
+        2,
+        3
+      ],
+      "expected": [
+        0,
+        2,
+        1,
+        7,
+        2,
+        8
+      ],
+      "calibrationAA": [
+        [
+          {
+            "wallNs": 117461,
+            "cpuUs": 63
+          },
+          {
+            "wallNs": 95609,
+            "cpuUs": 54
+          }
+        ],
+        [
+          {
+            "wallNs": 89078,
+            "cpuUs": 50
+          },
+          {
+            "wallNs": 87403,
+            "cpuUs": 51
+          }
+        ],
+        [
+          {
+            "wallNs": 84287,
+            "cpuUs": 49
+          },
+          {
+            "wallNs": 88007,
+            "cpuUs": 50
+          }
+        ],
+        [
+          {
+            "wallNs": 83888,
+            "cpuUs": 48
+          },
+          {
+            "wallNs": 84667,
+            "cpuUs": 48
+          }
+        ]
+      ],
+      "pairs": [
+        {
+          "order": [
+            "base",
+            "candidate"
+          ],
+          "runs": {
+            "base": {
+              "wallNs": 83510,
+              "cpuUs": 47
+            },
+            "candidate": {
+              "wallNs": 85616,
+              "cpuUs": 50
+            }
+          }
+        },
+        {
+          "order": [
+            "candidate",
+            "base"
+          ],
+          "runs": {
+            "candidate": {
+              "wallNs": 85918,
+              "cpuUs": 48
+            },
+            "base": {
+              "wallNs": 82544,
+              "cpuUs": 48
+            }
+          }
+        },
+        {
+          "order": [
+            "base",
+            "candidate"
+          ],
+          "runs": {
+            "base": {
+              "wallNs": 106467,
+              "cpuUs": 68
+            },
+            "candidate": {
+              "wallNs": 93843,
+              "cpuUs": 49
+            }
+          }
+        },
+        {
+          "order": [
+            "candidate",
+            "base"
+          ],
+          "runs": {
+            "candidate": {
+              "wallNs": 85267,
+              "cpuUs": 47
+            },
+            "base": {
+              "wallNs": 86454,
+              "cpuUs": 47
+            }
+          }
+        },
+        {
+          "order": [
+            "base",
+            "candidate"
+          ],
+          "runs": {
+            "base": {
+              "wallNs": 83600,
+              "cpuUs": 47
+            },
+            "candidate": {
+              "wallNs": 82825,
+              "cpuUs": 47
+            }
+          }
+        },
+        {
+          "order": [
+            "candidate",
+            "base"
+          ],
+          "runs": {
+            "candidate": {
+              "wallNs": 135600,
+              "cpuUs": 56
+            },
+            "base": {
+              "wallNs": 91428,
+              "cpuUs": 48
+            }
+          }
+        },
+        {
+          "order": [
+            "base",
+            "candidate"
+          ],
+          "runs": {
+            "base": {
+              "wallNs": 86728,
+              "cpuUs": 47
+            },
+            "candidate": {
+              "wallNs": 81892,
+              "cpuUs": 47
+            }
+          }
+        },
+        {
+          "order": [
+            "candidate",
+            "base"
+          ],
+          "runs": {
+            "candidate": {
+              "wallNs": 85986,
+              "cpuUs": 50
+            },
+            "base": {
+              "wallNs": 80490,
+              "cpuUs": 46
+            }
+          }
+        }
+      ],
+      "minMaxAADifferenceNs": [
+        -21852,
+        3720
+      ],
+      "medianDeltaCandidateMinusBaseNs": 665.5,
+      "minMaxDifferenceNs": [
+        -12624,
+        44172
+      ],
+      "medianWallNs": {
+        "base": 85027.0,
+        "candidate": 85767.0
+      }
+    },
+    "probe": {
+      "input": [
+        18446744073709551615,
+        17,
+        5000000
+      ],
+      "expected": [
+        18446744073709551615,
+        17,
+        12500087500000
+      ],
+      "calibrationAA": [
+        [
+          {
+            "wallNs": 32642507,
+            "cpuUs": 32450
+          },
+          {
+            "wallNs": 35755968,
+            "cpuUs": 35560
+          }
+        ],
+        [
+          {
+            "wallNs": 55706992,
+            "cpuUs": 55510
+          },
+          {
+            "wallNs": 40890608,
+            "cpuUs": 40675
+          }
+        ],
+        [
+          {
+            "wallNs": 43901063,
+            "cpuUs": 43671
+          },
+          {
+            "wallNs": 51068656,
+            "cpuUs": 50802
+          }
+        ],
+        [
+          {
+            "wallNs": 56100064,
+            "cpuUs": 55726
+          },
+          {
+            "wallNs": 99587983,
+            "cpuUs": 99256
+          }
+        ]
+      ],
+      "pairs": [
+        {
+          "order": [
+            "base",
+            "candidate"
+          ],
+          "runs": {
+            "base": {
+              "wallNs": 188326808,
+              "cpuUs": 160651
+            },
+            "candidate": {
+              "wallNs": 197977074,
+              "cpuUs": 196748
+            }
+          }
+        },
+        {
+          "order": [
+            "candidate",
+            "base"
+          ],
+          "runs": {
+            "candidate": {
+              "wallNs": 173120811,
+              "cpuUs": 171460
+            },
+            "base": {
+              "wallNs": 194743859,
+              "cpuUs": 182565
+            }
+          }
+        },
+        {
+          "order": [
+            "base",
+            "candidate"
+          ],
+          "runs": {
+            "base": {
+              "wallNs": 137680266,
+              "cpuUs": 136770
+            },
+            "candidate": {
+              "wallNs": 90994311,
+              "cpuUs": 90472
+            }
+          }
+        },
+        {
+          "order": [
+            "candidate",
+            "base"
+          ],
+          "runs": {
+            "candidate": {
+              "wallNs": 113316002,
+              "cpuUs": 112848
+            },
+            "base": {
+              "wallNs": 141141818,
+              "cpuUs": 140410
+            }
+          }
+        },
+        {
+          "order": [
+            "base",
+            "candidate"
+          ],
+          "runs": {
+            "base": {
+              "wallNs": 120045894,
+              "cpuUs": 119447
+            },
+            "candidate": {
+              "wallNs": 82190049,
+              "cpuUs": 81509
+            }
+          }
+        },
+        {
+          "order": [
+            "candidate",
+            "base"
+          ],
+          "runs": {
+            "candidate": {
+              "wallNs": 142017463,
+              "cpuUs": 141262
+            },
+            "base": {
+              "wallNs": 217046035,
+              "cpuUs": 214491
+            }
+          }
+        },
+        {
+          "order": [
+            "base",
+            "candidate"
+          ],
+          "runs": {
+            "base": {
+              "wallNs": 176043087,
+              "cpuUs": 175285
+            },
+            "candidate": {
+              "wallNs": 121234985,
+              "cpuUs": 120474
+            }
+          }
+        },
+        {
+          "order": [
+            "candidate",
+            "base"
+          ],
+          "runs": {
+            "candidate": {
+              "wallNs": 161012118,
+              "cpuUs": 157123
+            },
+            "base": {
+              "wallNs": 181523858,
+              "cpuUs": 180553
+            }
+          }
+        }
+      ],
+      "minMaxAADifferenceNs": [
+        -14816384,
+        43487919
+      ],
+      "medianDeltaCandidateMinusBaseNs": -32840830.5,
+      "minMaxDifferenceNs": [
+        -75028572,
+        9650266
+      ],
+      "medianWallNs": {
+        "base": 178783472.5,
+        "candidate": 131626224.0
+      },
+      "derivedCallsPerRun": 5000002
+    }
+  }
+}
