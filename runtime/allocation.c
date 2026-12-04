@@ -466,6 +466,14 @@ static Word view_op(Word op, View *v, Word arg, Word value) {
     return op==R5_VREAD ? read_at(b,v->start+arg) : write_at(b,v->start+arg,value);
 }
 
+/* The caller has resolved this ID with buffer_by_id. In the hosted profile
+   registry_lock protects that lookup and the entire operation below. */
+static Word resolved_buffer_op(Word op, Buffer *owner, Word b, Word c, Word d) {
+    if (owner->pending && op!=R5_FREE && op!=R5_IDENTITY) return fail(R5_PROVIDER_REFUSED);
+    if (op==R5_BORROW) return borrow(owner,0,b,c,d);
+    return buffer_op(op,owner,b,c);
+}
+
 Word aura_r5(Word op, Word a, Word b, Word c, Word d, Word e) {
     (void)e;
     if (op == R5_STATUS) return last_status;
@@ -503,10 +511,7 @@ Word aura_r5(Word op, Word a, Word b, Word c, Word d, Word e) {
     }
     if ((op>=R5_LEN && op<=R5_IDENTITY) || op==R5_BORROW || op==R5_STACK_END) {
         Buffer *owner=buffer_by_id(a);
-        if (!owner) return 0;
-        if (owner->pending && op!=R5_FREE && op!=R5_IDENTITY) return fail(R5_PROVIDER_REFUSED);
-        if (op==R5_BORROW) return borrow(owner,0,b,c,d);
-        return buffer_op(op,owner,b,c);
+        return owner ? resolved_buffer_op(op,owner,b,c,d) : 0;
     }
     if (op>=R5_SUB && op<=R5_VWRITE) {
         View *v=view_by_id(a);

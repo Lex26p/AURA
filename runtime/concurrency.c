@@ -128,6 +128,7 @@ static Word guarded_r5(Word op,Word a,Word b,Word c,Word d,Word e) {
             if (!readable) return fail(R5_BORROW_CONFLICT);
         }
         if (!readable && shared_frozen(a)) return fail(R5_BORROW_CONFLICT);
+        if (op==R5_READ) return resolved_buffer_op(R5_READ,own,b,c,d);
     } else if (provider_op(op)) {
         Provider *p=provider_by_id(a);
         if (!p) return 0;
