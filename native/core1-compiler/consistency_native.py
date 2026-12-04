@@ -53,8 +53,9 @@ def observe(work,plan,sir,image,mapping):
     control={"format":"AURA.Core1.NativeControl/1","parent":digest(canonical(mapping)),"functions":{}}
     machine={"format":"AURA.Core1.NativeMachine/1","object":file_hash(work/"structured.o"),
              "image":file_hash(image),"functions":{}}
+    edges_by_owner={}
     for name,fn in targets.items():
-        cfg,body=inspect_function(plan,fn,mapping["functions"][name],labels,by_line,obj,symbols,targets)
+        cfg,body=inspect_function(plan,fn,mapping["functions"][name],labels,by_line,obj,symbols,targets,edges_by_owner)
         control["functions"][name]=cfg
         machine["functions"][name]=body
     machine["parent"]=digest(canonical(control))

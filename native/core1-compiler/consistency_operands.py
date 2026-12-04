@@ -118,7 +118,7 @@ def atomic(plan,row,instructions):
             "StageAtomicMismatch",row["id"],{"place":contract["place"],"bits":bits,"order":contract["order"]})
 
 
-def inspect_function(plan,fn,trace,labels,by_line,obj,symbols,targets):
+def inspect_function(plan,fn,trace,labels,by_line,obj,symbols,targets,edges_by_owner):
     fid=fn["id"]
     symbol=asm_name(fid)
     require(symbol in obj.by_name,"StageSymbolMismatch",fid,symbol)
@@ -152,7 +152,9 @@ def inspect_function(plan,fn,trace,labels,by_line,obj,symbols,targets):
                 mnemonic,label=line.split()
                 require(labels.get(label)==(section,target) and sym.address<=target<sym.address+sym.size,
                         "StageControlMismatch",owner or fid,"branch outside admitted label scope")
-                edges.append([off,target,mnemonic,owner])
+                edge=[off,target,mnemonic,owner]
+                edges.append(edge)
+                edges_by_owner.setdefault((fid,owner),[]).append(edge)
     require(instructions and spans[0][0]==sym.address and spans[-1][1]==sym.address+sym.size
             and all(a[1]==b[0] for a,b in zip(spans,spans[1:])),"StageControlMismatch",fid,"code coverage")
     abi_prologue([r[2] for r in instructions],fn,trace,16 if plan.get("machineModel") else 8)
@@ -172,7 +174,7 @@ def inspect_function(plan,fn,trace,labels,by_line,obj,symbols,targets):
         kind=row["opcode"]
         require(op in visited,"StageControlMismatch",op,"lowering omitted")
         owned=own.get(op,[])
-        op_edges=[e for e in edges if e[3]==op]
+        op_edges=edges_by_owner.get((fid,op),())
         if kind in ("if","while","match"):
             path=row["path"]
             extent=[(rec[1],rec[1]+len(rec[2])) for child,rs in own.items() if child and
