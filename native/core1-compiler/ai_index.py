@@ -59,6 +59,24 @@ def source_ops(body):
     yield from block(body,(),None)
 
 
+def attach_lowering(index,lowering):
+    """Bind verified assembly ranges to the transaction's admitted source occurrences."""
+    spans={}
+    for name,trace in lowering.get("functions",{}).items():
+        if trace:
+            by_site=defaultdict(list)
+            for start,end,site in trace.get("lines",[]):
+                if site:
+                    by_site[site].append([start,end])
+            spans[name]=by_site
+    nodes=index["nodes"]
+    for row in nodes.values():
+        for binding in row.get("origin",[]):
+            name=nodes[binding["instance"]]["name"]
+            if name in spans:
+                binding["assemblyLines"]=spans[name].get(binding["producerID"],[])
+
+
 def build(model,plan,*,namespace=None,anchors=None,seed="initial",lowering=None,visibility=None):
     """Index one resolved, immutable CJ1 value using the compiler's exact decisions."""
     from ai_graph import connect
@@ -157,16 +175,9 @@ def build(model,plan,*,namespace=None,anchors=None,seed="initial",lowering=None,
             semantics[instance]=sig
             if spec:
                 sr["semantic"]=sig
-            traces=(lowering or {}).get("functions",{}).get(f["id"],{})
-            spans=defaultdict(list)
-            for start,end,site in traces.get("lines",[]):
-                if site:
-                    spans[site].append([start,end])
             for op in f["operations"]:
                 fact={k:v for k,v in op.items() if k not in ("id","path","sourcePath","sourceOp")}
                 binding={"instance":instance,"producerID":op["id"],"planPath":op["path"],"facts":fact}
-                if traces:
-                    binding["assemblyLines"]=spans.get(op["id"],[])
                 from_source[tuple(op["sourcePath"])].append(binding)
         row["semantic"]={"instances":semantics,"effects":sorted({e for sig in semantics.values() for e in sig["effects"]})}
         raw_paths={p:(parent,block,obj) for p,parent,block,obj in source_ops(fn["body"])}
@@ -238,5 +249,8 @@ def build(model,plan,*,namespace=None,anchors=None,seed="initial",lowering=None,
             interface["version"]=pin("interface-version",[interface["id"],interface["hash"]])
             row["interface"]=interface["id"]
     edges=connect(model,plan,nodes,names)
-    return {"format":"AURA.Core1.StructuralIndex/1","project":namespace,"requires":project["requires"],
-            "catalogs":project["catalogs"],"abi":project["abi"],"entry":project["entry"],"nodes":nodes,"edges":edges}
+    index={"format":"AURA.Core1.StructuralIndex/1","project":namespace,"requires":project["requires"],
+           "catalogs":project["catalogs"],"abi":project["abi"],"entry":project["entry"],"nodes":nodes,"edges":edges}
+    if lowering:
+        attach_lowering(index,lowering)
+    return index

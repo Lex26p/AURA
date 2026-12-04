@@ -129,7 +129,7 @@ def analysis_result(stats,req,token):
 
 def transact(store,req,old,action):
     from ai_incremental import build as build_program
-    from ai_index import build as index_model
+    from ai_index import attach_lowering, build as index_model
     from ai_patch import apply_patch,check_contracts
     if old:
         from ai_query import diff
@@ -163,8 +163,8 @@ def transact(store,req,old,action):
         index=index_model(model,plan,namespace=namespace,anchors=anchors,seed=seed,visibility=visibility)
         if old:
             check_contracts(old.index,index,changes)
-        change=diff(old.index,index) if old else {}
         if action=="validate":
+            change=diff(old.index,index)
             old.check_inputs()
             require(head(store)==old.id,"RevisionConflict","base revision changed")
             return old.id,{"validated":True,"published":False,"analysis":analysis_result(stats,req,seed),
@@ -176,8 +176,7 @@ def transact(store,req,old,action):
                             provider=Path(provider) if provider else None,compare=req.get("compareFull",False))
         ir=Path(str(program)+".build")
         require(load(ir/"semantic-plan.json")==plan,"VerificationFailed","R16 plan differs from admitted plan")
-        index=index_model(model,plan,namespace=namespace,anchors=anchors,seed=seed,
-                          visibility=visibility,lowering=load(ir/"lowering-map.json"))
+        attach_lowering(index,load(ir/"lowering-map.json"))
         change=diff(old.index,index) if old else {}
         if old:
             retired=sorted(set(retired)|(old.index["nodes"].keys()-index["nodes"].keys()))
@@ -276,13 +275,7 @@ def dispatch(store,req,action):
         require(uid is None or isinstance(uid,str),"InvalidRequest","id must be a string")
         if uid in rev.item("retired"):
             raise Fault("StaleID","element was removed or replaced",element=req["id"])
-        node=rev.index["nodes"].get(uid,{})
-        part=req.get("part")
-        source_needed=action=="get" and (req.get("body") is True or
-                      isinstance(part,list) and part[:1]==["source"] or
-                      node.get("kind")=="operation" and ("fields" not in req or "operands" in (req["fields"] or [])))
-        model=rev.model if source_needed else None
-        return rev.id,read(rev.index,model,action,req,rev.id)
+        return rev.id,read(rev.index,lambda:rev.model,action,req,rev.id)
     raise Fault("InvalidRequest","unknown action",actual=action)
 
 

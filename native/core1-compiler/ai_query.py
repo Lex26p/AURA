@@ -84,6 +84,10 @@ def source_page(index,model,row,req,token):
 
 
 def read(index,model,command,request,revision):
+    # A Revision loads and verifies its source tree on first access.
+    def source():
+        return model() if callable(model) else model
+
     action=command.lower()
     nodes=index["nodes"]
     req=request
@@ -100,7 +104,7 @@ def read(index,model,command,request,revision):
         if "part" in req:
             part=req["part"]
             require(isinstance(part,list) and part and isinstance(part[0],str),"InvalidRequest","expected property path")
-            value=at(model,row["path"]) if part[0]=="source" and row["path"] is not None else row.get(part[0])
+            value=at(source(),row["path"]) if part[0]=="source" and row["path"] is not None else row.get(part[0])
             for step in part[1:]:
                 require(isinstance(value,dict) and isinstance(step,str) and step in value or
                         isinstance(value,list) and type(step) is int and 0<=step<len(value),
@@ -126,12 +130,12 @@ def read(index,model,command,request,revision):
                 if isinstance(value,list):
                     return [operand(v,path+(i,)) for i,v in enumerate(value)]
                 return value
-            obj=at(model,row["path"])
+            obj=at(source(),row["path"])
             result["operands"]=[preview(operand(v,tuple(row["path"])+(i,)),["source",i])
                                 for i,v in enumerate(obj[1:],1)] if len(obj)<=32 else {"part":["source"],"total":len(obj)}
         if body:
             require(row["kind"] in ("operation","function"),"InvalidRequest","body available on operations and functions")
-            result["body"]=source_page(index,model,row,req,token)
+            result["body"]=source_page(index,source(),row,req,token)
         # Dependencies are their own page, selected by Query. A count does not
         # copy an entire body or unbounded reverse reference list into Get.
         result["dependencyCount"]=len({e["target"] for e in index["edges"] if e["source"]==uid or e.get("operation")==uid})

@@ -188,6 +188,31 @@ def staging(store):
         yield path
 
 
+def check_provider(bundle,receipt):
+    """Recheck the two owner inputs of the independently verified R16 build."""
+    from consistency_gate import DOMAIN
+    from publication import digest
+    manifest=load(bundle/"program.manifest.json")
+    build_id=manifest.pop("buildID")
+    require(build_id==receipt["buildID"]==digest(DOMAIN+canonical(manifest)),
+            "VerificationFailed","provider build identity")
+    graph=checked_json(bundle/"program.build/provenance.json",manifest["intermediates"]["provenance.json"],
+                       "VerificationFailed")
+    pins=graph["environment"]["external"]
+    declaration=Path(receipt["provider"])
+    owner=declaration.parent.resolve()
+    require(declaration.resolve().parent==owner,"RevisionConflict","provider declaration outside owner directory")
+    doc=checked_json(declaration,pins["declaration"],"RevisionConflict")
+    obj=(owner/json_file_name(doc["object"])).resolve()
+    require(obj.parent==owner,"RevisionConflict","provider object outside owner directory")
+    try:
+        actual=file_hash(obj)
+    except OSError:
+        actual="unavailable"
+    require(actual==pins["provider"],"RevisionConflict","provider object changed",
+            expected=pins["provider"],actual=actual)
+
+
 def publish(store,bundle,receipt,previous):
     rid=identity("revision",receipt)
     write(bundle/"revision.json",receipt)
@@ -198,6 +223,8 @@ def publish(store,bundle,receipt,previous):
             Revision(store,previous).check_inputs()
         same_sources(Path(receipt["origin"]),receipt["originPins"])
         same_sources(bundle/"source"/receipt["entryFile"],receipt["sources"])
+        if receipt["provider"]:
+            check_provider(bundle,receipt)
         final=store/"revisions"/rid[7:]
         if final.exists():
             _,prior=record_at(store,rid)
