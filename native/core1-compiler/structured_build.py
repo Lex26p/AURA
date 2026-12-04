@@ -1,4 +1,5 @@
 """Resolve the structured Core1 modules and publish the checked native program."""
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -86,6 +87,18 @@ def analyze(model,image):
     return Analysis(model,policy).run()
 
 
+def verify_linked_image(program, expected_hash):
+    with program.open("rb", buffering=0) as stream:
+        magic = stream.read(4)
+        if magic == b"\x7fELF":
+            # Continue from this descriptor and include the bytes already read.
+            checksum = hashlib.sha256(magic)
+            hashlib.file_digest(stream, lambda: checksum)
+            if "sha256:" + checksum.hexdigest() == expected_hash:
+                return
+    raise Diagnostic("BackendIdentity", "structured ELF", "elf", "backend")
+
+
 def build(model, output, work, image, producer, origin, provider_path=None, *, source_path=None,compiler_path=None,delivery=None):
     import sys
     import data_profile
@@ -127,8 +140,7 @@ def build(model, output, work, image, producer, origin, provider_path=None, *, s
         raise Diagnostic("BackendContract",str(exc),"backend","semantic") from exc
     for k,pin in early.items():
         match(artifacts[k],pin,"SemanticIdentity" if k=="semantic-plan.json" else "SIRIdentity" if k=="sir.json" else "SourceIdentity")
-    if program.read_bytes()[:4]!=b"\x7fELF" or file_hash(program)!=link["artifactHash"]:
-        raise Diagnostic("BackendIdentity","structured ELF","elf","backend")
+    verify_linked_image(program, link["artifactHash"])
     artifacts.update(objects)
     record("runtime-link.json",link)
     rebuilt=reproduce(plan,work,link,program)
@@ -175,7 +187,7 @@ def build(model, output, work, image, producer, origin, provider_path=None, *, s
               "hostSources":{p.name:file_hash(p) for p in hosts},"compiler":manifest_producer(producer),
               "hostProfile":profile,
               "nativePolicy":"--flow","backend":backend,
-              "intermediates":{k:file_hash(v) for k,v in artifacts.items()},"artifactHash":file_hash(program)}
+              "intermediates":{k:file_hash(v) for k,v in artifacts.items()},"artifactHash":link["artifactHash"]}
     graph=chain(manifest["intermediates"],manifest,used,rebuilt)
     attestation=record("provenance.json",graph)
     pin=file_hash(attestation)
