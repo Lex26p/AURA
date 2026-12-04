@@ -1,0 +1,28 @@
+{
+  "format":"AURA.Core1.CJ1/1",
+  "project":{
+    "id":"encodeProbe","entry":"probe.main","profile":"Core1","profileVersion":1,
+    "abi":"linux-sysv-amd64.aura-core1/1",
+    "requires":[{"id":"closed-sums","version":1},{"id":"generics","version":1},
+      {"id":"data-flow","version":1},{"id":"target-sizes","version":1},
+      {"id":"structured-places","version":1},{"id":"data-model","version":1}],
+    "catalogs":{"types":1,"operations":1,"results":1,"generics":1,
+      "data-flow":1,"target-sizes":1,"structured-places":1,"data-model":1}
+  },
+  "modules":[
+    {"source":"group-u64-values.cj1"},
+    {"id":"probe","types":[],"functions":[
+      {"id":"main","params":[],"result":"U64",
+       "locals":[["v","Value"],["count","U64"],["i","U64"],["total","U64"]],
+       "body":[
+         ["set","v.n",["read"]],["write",["call","encode","v"]],
+         ["set","v.n",["read"]],["write",["call","encode","v"]],
+         ["set","count",["read"]],
+         ["while",["<","i","count"],[
+           ["set","v.n",["+","v.n",1]],
+           ["set","total",["+","total",["call","encode","v"]]],
+           ["set","i",["+","i",1]]]],
+         ["write","total"],["return",0]]}
+    ]}
+  ]
+}
