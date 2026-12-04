@@ -13,6 +13,10 @@ research/** text=auto eol=lf
 evidence/core1/** text=auto eol=lf
 evidence/core1/*.json -text !eol
 evidence/core1/*.zip binary
+evidence/optimization/** text=auto eol=lf
+evidence/optimization/**/*.json -text !eol
+evidence/optimization/*.json -text !eol
+evidence/optimization/*.zip binary
 examples/*.cj1 -text !eol
 examples/allocation/*.cj1 -text !eol
 examples/concurrency/*.cj1 -text !eol

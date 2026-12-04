@@ -1,0 +1,348 @@
+{
+  "duplicate": {
+    "code": "DuplicateDefinition",
+    "definition": "buddyOk"
+  },
+  "elfIO": {
+    "elf": "sha256:e6a5cd83805c61eacb28b001847cf802bc37e45174050a8f3847a04260813c8c",
+    "guards": {
+      "corrupt": {
+        "logicalBytes": 1054160,
+        "opens": 1,
+        "ops": [
+          [
+            [
+              "read",
+              4,
+              4
+            ],
+            [
+              "readinto",
+              262144,
+              262144
+            ],
+            [
+              "readinto",
+              262144,
+              262144
+            ],
+            [
+              "readinto",
+              262144,
+              262144
+            ],
+            [
+              "readinto",
+              262144,
+              262144
+            ],
+            [
+              "readinto",
+              262144,
+              5580
+            ],
+            [
+              "readinto",
+              262144,
+              0
+            ]
+          ]
+        ],
+        "status": "BackendIdentity"
+      },
+      "foreign-format": {
+        "logicalBytes": 4,
+        "opens": 1,
+        "ops": [
+          [
+            [
+              "read",
+              4,
+              4
+            ]
+          ]
+        ],
+        "pythonPeakBytes": 1165,
+        "status": "BackendIdentity"
+      },
+      "truncated-body": {
+        "logicalBytes": 64,
+        "opens": 1,
+        "ops": [
+          [
+            [
+              "read",
+              4,
+              4
+            ],
+            [
+              "readinto",
+              262144,
+              60
+            ],
+            [
+              "readinto",
+              262144,
+              0
+            ]
+          ]
+        ],
+        "status": "BackendIdentity"
+      },
+      "truncated-prefix": {
+        "logicalBytes": 3,
+        "opens": 1,
+        "ops": [
+          [
+            [
+              "read",
+              4,
+              3
+            ]
+          ]
+        ],
+        "status": "BackendIdentity"
+      },
+      "valid": {
+        "logicalBytes": 1054160,
+        "opens": 1,
+        "ops": [
+          [
+            [
+              "read",
+              4,
+              4
+            ],
+            [
+              "readinto",
+              262144,
+              262144
+            ],
+            [
+              "readinto",
+              262144,
+              262144
+            ],
+            [
+              "readinto",
+              262144,
+              262144
+            ],
+            [
+              "readinto",
+              262144,
+              262144
+            ],
+            [
+              "readinto",
+              262144,
+              5580
+            ],
+            [
+              "readinto",
+              262144,
+              0
+            ]
+          ]
+        ],
+        "pythonPeakBytes": 263262,
+        "status": "Accepted"
+      },
+      "wrong-sha": {
+        "logicalBytes": 1054160,
+        "opens": 1,
+        "ops": [
+          [
+            [
+              "read",
+              4,
+              4
+            ],
+            [
+              "readinto",
+              262144,
+              262144
+            ],
+            [
+              "readinto",
+              262144,
+              262144
+            ],
+            [
+              "readinto",
+              262144,
+              262144
+            ],
+            [
+              "readinto",
+              262144,
+              262144
+            ],
+            [
+              "readinto",
+              262144,
+              5580
+            ],
+            [
+              "readinto",
+              262144,
+              0
+            ]
+          ]
+        ],
+        "status": "BackendIdentity"
+      }
+    },
+    "imageBytes": 1054160,
+    "oldExecutable": "sha256:834242989872fd5b20f1611ea1ccd1be3f9d25ea4a0f4be01c2926935aa7955a",
+    "replacementAfterHash": "ELFIdentity",
+    "replacementAfterPrefix": {
+      "logicalBytes": 1054160,
+      "opens": 1,
+      "ops": [
+        [
+          [
+            "read",
+            4,
+            4
+          ],
+          [
+            "readinto",
+            262144,
+            262144
+          ],
+          [
+            "readinto",
+            262144,
+            262144
+          ],
+          [
+            "readinto",
+            262144,
+            262144
+          ],
+          [
+            "readinto",
+            262144,
+            262144
+          ],
+          [
+            "readinto",
+            262144,
+            5580
+          ],
+          [
+            "readinto",
+            262144,
+            0
+          ]
+        ]
+      ],
+      "publication": "ELFIdentity",
+      "status": "Accepted"
+    },
+    "replacementDuringCopy": "ELFIdentity"
+  },
+  "emission": {
+    "r16-products/elf": {
+      "assembly": "sha256:96aaa0972accb6b5abcff4fc723b0c2e2d2fd5597c274a3733eff88fbff0f766",
+      "builds": 1,
+      "elf": "sha256:80cee39c5222166d04935dd453c79623e21bc604a15fa59eda77507878a7ddcc",
+      "emissionNs": 26636368,
+      "functions": 29,
+      "insertions": 29,
+      "object": "sha256:176cda7362b9f57ad5e1f0b83ebabbb9c8e4596d7bbd3190650ed5aee639432f",
+      "plan": "sha256:0e9fec8b75b5ce102541bd983c2ba7d22fcfabe8efe6cd8ef988837bb32411ef",
+      "source": "sha256:8983277cb6ba5aba92928e932f63a0c7384691a0781a4053408cd5ad1bc45a95"
+    },
+    "r16-products/physical": {
+      "assembly": "sha256:1403aa26aff2aa826eef8d7f378699c8af49d85dfdf4bfbb0be98437457f1576",
+      "builds": 1,
+      "elf": "sha256:4fd7655c9e4c314030c32937fe3f7baa92c79f423cd422a57bebf037dca0347e",
+      "emissionNs": 15072895,
+      "functions": 41,
+      "insertions": 41,
+      "object": "sha256:89077eeebd1e61251f2bc4c768f0f51cc1478b9bc0ce710217ea77f608fa8f41",
+      "plan": "sha256:824ab0c9be7cbb865ce6352b12f35ea63911c5b725c828e68e953ef99cf467f2",
+      "source": "sha256:ef414a56d7c5b95c7cc91ff3bf433e5938b6bd96edb5a7fb037734caff1edfdc"
+    },
+    "r16-products/regions": {
+      "assembly": "sha256:39361573deb19c1bd7c19590dca5f56dbabee12754b80f8cac9384e2ec86ff2f",
+      "builds": 1,
+      "elf": "sha256:d97a55ff96a14512c435827313c112ac5302c9cd94eba9680e3444e84ef0aff5",
+      "emissionNs": 10318091,
+      "functions": 27,
+      "insertions": 27,
+      "object": "sha256:a2c22949b04ee4992a0903de05bf5a023fbfff2f0ac973281f5e03643836680b",
+      "plan": "sha256:215e5bc2fbdbbd14720767fda48c525e8949f233b27a739bd2f0f121979bd1d4",
+      "source": "sha256:4007648c991691c7424eebdc523153c845917ecaa5511bbaba40c6d7fa1d3d7a"
+    },
+    "r16-products/scheduler": {
+      "assembly": "sha256:663eb2587b0ab08ec51a67f6d991b5fe8892a1a0c086abd8659494539c56f0f7",
+      "builds": 1,
+      "elf": "sha256:5aaddee35c150b22c4003e6a6a922858ae940803de8715e8a1599537d3302e87",
+      "emissionNs": 21895126,
+      "functions": 32,
+      "insertions": 32,
+      "object": "sha256:e5c66cd121c40858fdfccfa79b6b62d661a2d0b18004224c286de16ca062f973",
+      "plan": "sha256:02183ed7ea5cc5f78d97b203decce303326ce31ea52f983f0e89be37e43784f5",
+      "source": "sha256:b5dcca0af868e59e3e9313ab1db87b939c0c8639287a004affab4480c61636c4"
+    },
+    "r16-products/virtual": {
+      "assembly": "sha256:f83366d0f969e9704050f08285d44f06774d688e0a2e3324d1d779ad752144e5",
+      "builds": 1,
+      "elf": "sha256:e21aa2857f8c9d823500faf4fc557a76ba60020741b82ab5ad98861384a1bb6f",
+      "emissionNs": 33980711,
+      "functions": 65,
+      "insertions": 65,
+      "object": "sha256:247352204f9d9d170c185bd30807a8610a4e17fb54a79f8e7a6bef6ca96a0895",
+      "plan": "sha256:dd8fad585ef80a5521f4cc8f5926966c6bfacadec314d449a26ee2841bf81648",
+      "source": "sha256:3e0271348a159e89141a2a6e49e2be70aaf8f9b0987720a86d6823cab765bd37"
+    },
+    "r19-g01-products/physical": {
+      "assembly": "sha256:29cf8c72421819951a10dda5863bd1b5bd1e2a834f01a5eabd32118de9f81203",
+      "builds": 1,
+      "elf": "sha256:834242989872fd5b20f1611ea1ccd1be3f9d25ea4a0f4be01c2926935aa7955a",
+      "emissionNs": 21821476,
+      "functions": 41,
+      "insertions": 41,
+      "object": "sha256:d07b9e519332e0357447e2d84d137fcfd056419bc9302eeb1b96328833051ac9",
+      "plan": "sha256:dc43bb9df06eeacd4a4a0b67635ce3be54cae2c3ff65e936f7beb4994aeadb53",
+      "source": "sha256:096686390657f54f718442b98b62022b1371eb52c5d052240fe54f7e3a6003cc"
+    },
+    "r19-modules/old": {
+      "assembly": "sha256:85bb947ad0623a43400e9b6e769232372350fce53d6d6ccde0c74d4a114d308d",
+      "builds": 1,
+      "elf": "sha256:0cd4ea2ebc0d53ef11b74761cecbab114e7785a287e86e1673af00cc55066ea8",
+      "emissionNs": 892141,
+      "functions": 12,
+      "insertions": 12,
+      "object": "sha256:0720e332038ede27ef9958a0d576bb940dfc79d064269ac4d20efb508224ab8c",
+      "plan": "sha256:ef815a0e2ea56545522d5c6b58035689c174af908258bfba7879febab3acb8cd",
+      "source": "sha256:c33ef5454dcf9bb247edad25a6cbbdf6550825cf5af7a0bd51ce951f70f3eaab"
+    },
+    "r19-modules/updated": {
+      "assembly": "sha256:fcb625aacb04d198110206eb85872243bf9da24fbe4334d2c4d098bd6d356858",
+      "builds": 1,
+      "elf": "sha256:cdb6a987a8e0d0dc5c6f882d339ff18e0bcf3f0bd4b21c0a529f3bd4d7825ff8",
+      "emissionNs": 871895,
+      "functions": 12,
+      "insertions": 12,
+      "object": "sha256:d6584c0eb211d0cd92aba7f8ff5803c7f59653c08a66459c42952fcfa81853e7",
+      "plan": "sha256:0b91b1953ecbd5501243a74c9dfac8b424be668d14ea1a6973d7d0d5c2b055c2",
+      "source": "sha256:c33ef5454dcf9bb247edad25a6cbbdf6550825cf5af7a0bd51ce951f70f3eaab"
+    },
+    "r19-q8-products/q8": {
+      "assembly": "sha256:8a1596c7ee8533143b5fdcf8dc6a0dd1373537d00c8611ed6691cdf29e449acf",
+      "builds": 1,
+      "elf": "sha256:c1345715919855ba57724b867cdbf6820dde01f3de8a565f744c22a5b4efc180",
+      "emissionNs": 1864295,
+      "functions": 6,
+      "insertions": 6,
+      "object": "sha256:09ad2d8a5891e55fc065ed97c24dadbf2f03dbf620f0af6f0df8fd54aa0268e1",
+      "plan": "sha256:da7053b2c9b304b74d3d537e1ee31e33cea34a558ca2b25eaa2d2a16325ab27a",
+      "source": "sha256:8d4482769838c5094dda7a95b096255edd825258cbb5681ff7d4bd640cd69fa0"
+    }
+  },
+  "test": "sha256:2b7e1747bd8213953031956836bf7cf7b149d2b65b88d98f829742e93a06b613"
+}
