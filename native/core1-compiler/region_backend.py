@@ -3,8 +3,8 @@ from data_ownership_backend import DataOwnedFunction
 
 
 class RegionFunction(DataOwnedFunction):
-    def __init__(self,plan,fn):
-        super().__init__(plan,fn)
+    def __init__(self,plan,fn,functions=None):
+        super().__init__(plan,fn,functions)
         self.cookies={}
         for ident,typ,*_ in fn["params"]:
             self.cookies.update(self.scope_slots(ident,typ))

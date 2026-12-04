@@ -27,13 +27,13 @@ def rounded(n, alignment):
 
 
 class Function:
-    def __init__(self, plan, function):
+    def __init__(self, plan, function, functions=None):
         self.plan = plan
         self.vec_reserve = "aura_region_vec_reserve" if plan.get("regionModel") else "aura_r11_reserve"
         self.vec_drop = "aura_region_vec_finish" if plan.get("regionModel") else "aura_r11_drop"
         self.fn = function
         self.types = plan["types"]
-        self.functions = {f["id"]: f for f in plan["functions"]}
+        self.functions = functions if functions is not None else {f["id"]: f for f in plan["functions"]}
         self.lines = []
         self.depth = self.high = self.serial = 0
         self.places = {}
@@ -377,8 +377,11 @@ def encode(plan, trace=None, scalar_mir=None):
     if trace is not None:
         from consistency_trace import TracedEmitter
         emitter = type("Checked" + emitter.__name__, (TracedEmitter, emitter), {})
+    functions = {fn["id"]: fn for fn in plan["functions"]}
+    if len(functions) != len(plan["functions"]):
+        raise ValueError("duplicate function ID in admitted plan")
     for fn in plan["functions"]:
-        function = emitter(plan, fn)
+        function = emitter(plan, fn, functions)
         if scalar_mir is not None:
             function.scalar_instructions=scalar_mir["operations"]
         machine = function.assembly()

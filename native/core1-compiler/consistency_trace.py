@@ -12,8 +12,8 @@ def at(root,path):
 
 
 class TracedEmitter:
-    def __init__(self,plan,fn):
-        super().__init__(plan,fn)
+    def __init__(self,plan,fn,functions=None):
+        super().__init__(plan,fn,functions)
         self.rows={}
         for row in fn["operations"]:
             value=at(fn["body"],row["path"])

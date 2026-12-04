@@ -145,7 +145,8 @@ def assembly(plan):
     class Finalizer(ExecutionOwnedFunction,MachineFunction):
         pass
 
-    cleanup=Finalizer(plan,{"id":"@execution.cleanup","params":[],"locals":[]})
+    # The platform finalizer emits only runtime calls and has no application callees.
+    cleanup=Finalizer(plan,{"id":"@execution.cleanup","params":[],"locals":[]},{})
     code=[".bss"]
     for key in (*plan["executionChannels"],*plan["executionMutexes"]):
         sym=endpoint(key)
