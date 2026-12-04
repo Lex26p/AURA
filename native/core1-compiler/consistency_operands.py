@@ -1,4 +1,5 @@
 """Check the structured private ABI and control/atomic rules against decoded code."""
+from consistency_destination import check_destination
 from consistency_machine import branch_target, require
 from consistency_trace import at
 from structured_backend import asm_name
@@ -158,6 +159,7 @@ def inspect_function(plan,fn,trace,labels,by_line,obj,symbols,targets,edges_by_o
     require(instructions and spans[0][0]==sym.address and spans[-1][1]==sym.address+sym.size
             and all(a[1]==b[0] for a,b in zip(spans,spans[1:])),"StageControlMismatch",fid,"code coverage")
     abi_prologue([r[2] for r in instructions],fn,trace,16 if plan.get("machineModel") else 8)
+    destination = check_destination(plan, fn, trace, instructions, own, labels)
     reloc_sites={r["offset"]:r for r in obj.relocs if r["section"]==sym.section
                  and sym.address<=r["offset"]<sym.address+sym.size}
     for owner,rows in own.items():
@@ -222,4 +224,5 @@ def inspect_function(plan,fn,trace,labels,by_line,obj,symbols,targets,edges_by_o
             atomic(plan,row,owned)
     return {"edges":edges,"entry":sym.address,"epilogue":labels[trace["end"]][1],"trap":labels[trace["trap"]][1]}, {
         "symbol":symbol,"address":symbols[symbol],"size":sym.size,"section":sym.section,
-        "spans":spans,"relocations":relocations,"argumentFrames":trace["calls"]}
+        "spans":spans,"relocations":relocations,"argumentFrames":trace["calls"],
+        **({"directDestination":destination} if destination is not None else {})}

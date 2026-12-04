@@ -5,6 +5,54 @@ from frontend import Diagnostic
 from structured_backend import Function
 
 
+def direct_u64_field(plan, fn, stmt):
+    """Recognize a checked, infallible return of an entire Copy U64 field."""
+    if (len(stmt) != 2 or not isinstance(stmt[1], str) or fn["body"] != [stmt]
+            or fn["result"] != "U64" or fn.get("resultMode") != "copy"
+            or fn.get("parameterModes") != ["copy"] or len(fn["params"]) != 1
+            or fn.get("abi") != "aura-private/1" or fn.get("domain") != "entry-or-private"
+            or fn["id"] == plan["entry"] or fn.get("lifetimeBasis") is not None
+            or any(fn.get(key) != [] for key in ("locals", "calls", "cleanup", "effects", "directEffects"))):
+        return None
+    other_profiles = ("regionModel", "machineModel", "executionModel", "scalarFP",
+                      "nominalGenerics", "libraryModules")
+    if (plan.get("format") != "AURA.Core1.StructuredPlan/2" or plan.get("dataModel") != 1
+            or any(plan.get(key) for key in other_profiles)):
+        return None
+
+    param = fn["params"][0]
+    path = stmt[1].split(".")
+    if (len(param) != 2 or len(path) != 2 or path[0] != param[0]
+            or fn.get("exprTypes", {}).get(json.dumps(stmt[1], ensure_ascii=False)) != "U64"):
+        return None
+    record = plan["types"][param[1]]
+    scalar = plan["types"]["U64"]
+    for layout in (record, scalar):
+        if (layout.get("version") != 1 or layout.get("copy") is not True or layout.get("ownership") != "copy"
+                or layout.get("lifetime") != "owned-value"
+                or (layout.get("size"), layout.get("align"), layout.get("words")) != (8, 8, 1)):
+            return None
+    if (record.get("kind") != "record" or record.get("representation") != "native"
+            or not record.get("identity") or record.get("fields") != [[path[1], "U64"]]
+            or record.get("offsets") != [0] or scalar.get("identity") != "core.U64"
+            or scalar.get("kind") != "scalar" or scalar.get("representation") != "scalar"
+            or scalar.get("bits") != 64 or scalar.get("signed") is not False):
+        return None
+
+    operations = fn.get("operations", [])
+    if len(operations) != 1 or not fn.get("definition"):
+        return None
+    row = operations[0]
+    operand = {"index": 1, "kind": "value", "ownership": "copy", "path": [1], "type": "U64"}
+    expected = {"id": fn["definition"] + ":body/0", "role": "statement", "opcode": "return",
+                "sourceOp": "return", "sourcePath": [0], "path": [0], "inputs": [operand],
+                "result": "Unit", "resultMode": "copy", "effects": [], "lifetimeBasis": None}
+    if stmt[0] != "return" or row != expected:
+        return None
+    return {"rule": "copy-u64-field-return/1", "source": row["id"], "operandPath": [0, 1],
+            "place": stmt[1], "destination": "abi.result", "elided": "temporary-copy"}
+
+
 class DataFunction(Function):
     def size(self,t):
         return self.types[t]["size"]
@@ -301,8 +349,14 @@ class DataFunction(Function):
             self.emit("incq 8(%rdx)")
         elif op=="return":
             if args:
-                val=self.value(args[0])
-                self.emit(f"leaq {val}(%rbp),%rsi",f"movq {self.result}(%rbp),%rdi")
+                direct = direct_u64_field(self.plan, self.fn, stmt)
+                if direct is None:
+                    val=self.value(args[0])
+                    self.emit(f"leaq {val}(%rbp),%rsi")
+                else:
+                    self.address(args[0], "%rsi")
+                    self.direct_destination = direct
+                self.emit(f"movq {self.result}(%rbp),%rdi")
                 self.copy_type(self.fn["result"])
             else:
                 self.emit(f"movq {self.result}(%rbp),%rax","movb $0,(%rax)")

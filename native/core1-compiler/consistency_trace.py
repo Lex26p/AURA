@@ -84,6 +84,10 @@ class TracedEmitter:
             end=line+sum(1 for _ in items)
             runs.append([line,end,owner])
             line=end
-        return {"lines":runs,"results":self.slots,"visited":sorted(self.visited),
+        trace = {"lines":runs,"results":self.slots,"visited":sorted(self.visited),
                 "calls":self.call_frames,"end":self.end,"trap":self.trap,"frameBytes":(self.high+15)//16*16,
                 "params":[[p[0],p[1],self.places[p[0]][1]] for p in self.fn["params"]]}
+        direct = getattr(self, "direct_destination", None)
+        if direct is not None:
+            trace["directDestination"] = direct
+        return trace

@@ -90,5 +90,8 @@ def verify(work,plan,sir,image):
         require(rows["symbol"]==claimed.get("symbol"),"StageSymbolMismatch",name,"machine symbol")
         require(rows["argumentFrames"]==claimed.get("argumentFrames"),"StageOperandMismatch",name,"argument table")
         require(rows["relocations"]==claimed.get("relocations"),"StageRelocationMismatch",name,"object relocations")
+        if "directDestination" in rows:
+            require(canonical(rows["directDestination"]) == canonical(claimed.get("directDestination")),
+                    "StageObjectMismatch",name,"direct destination decoded range / source operand")
     require(machine==claimed_machine,"StageObjectMismatch","native-machine","linked image / operands / spans")
     return summary(mapping,ctrl,machine)
