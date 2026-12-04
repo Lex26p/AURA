@@ -42,6 +42,9 @@ def read_machine(work):
         require(rebuilt.read_bytes()==raw,"StageObjectMismatch",app.name,"reassembled bytes")
         lines = listing.read_text("ascii").splitlines()
     obj = elf.File(raw,1)
+    # File validated every section extent in these immutable object bytes.
+    view = memoryview(raw)
+    sections = {s.name:view[s.offset:s.offset+s.size] for s in obj.sections.values() if s.flags & 4}
     instructions = {}
     section = None
     for line in tool(["objdump","-dw","--insn-width=16",app]).splitlines():
@@ -77,7 +80,9 @@ def read_machine(work):
         off = int(fields[1],16)
         code = bytes.fromhex("".join(fields[2:]))
         decoded = instructions.get((section,off))
-        require(decoded is not None and code==decoded[0] and obj.data(section)[off:off+len(code)]==code,
+        block = sections.get(section)
+        require(decoded is not None and code==decoded[0] and block is not None and
+                0<=off<=len(block)-len(code) and block[off:off+len(code)]==code,
                 "StageObjectMismatch",line_no,"listing / disassembly boundary")
         require(off==counters.get(section,0),"StageObjectMismatch",line_no,"discontinuous application code")
         by_line[line_no]=(section,off,code,decoded[1],text)
