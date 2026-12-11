@@ -11,6 +11,7 @@ from publication import canonical, digest, file_hash
 FORMAT = "AURA.Core1.StructuredProvenance/1"
 DOMAIN = b"aura:core1-program:build:1\0"
 STAGE = {"semantic-plan.json":"SemanticIdentity", "sir.json":"SIRIdentity",
+         "sh3-index.json":"SH3ReceiptIdentity","sh3-definitions.json":"SH3IndexIdentity",
          "lowering-map.json":"LoweringIdentity", "native-control.json":"ControlIdentity",
          "native-machine.json":"MachineIdentity", "resolved.cj1":"SourceIdentity",
          "runtime-link.json":"LinkIdentity", "provenance.json":"ProvenanceIdentity"}
@@ -40,6 +41,9 @@ def chain(pins, manifest, environment, reproduced):
     resolution={k:pins[k] for k in ("resolved.cj1","module-identity.json") if k in pins}
     if "sh2Control" in manifest:
         resolution["sh2-module.json"] = pins["sh2-module.json"]
+    if "sh3Index" in manifest:
+        for name in ("sh3-index.json","sh3-definitions.json"):
+            resolution[name] = pins[name]
     add("resolve","AURA.Core1.CJ1/1",host,["reader"],resolution)
     add("semantic","AURA.Core1.StructuredPlan/2",{**host,"nativeFlow":manifest["compiler"]},
         ["resolve"],{"semantic-plan.json":pins["semantic-plan.json"]},
@@ -128,7 +132,18 @@ def verify_ir(directory, image, manifest, source, compiler, provider, *, semanti
     from consistency_semantic import sir as semantic_contract
     has_control = "sh2-module.json" in artifacts
     ensure(has_control == ("sh2Control" in manifest), "SH2ControlIdentity", "control receipt")
-    if has_control:
+    indexed = "sh3Index" in manifest
+    ensure(indexed == ("sh3-index.json" in artifacts) == ("sh3-definitions.json" in artifacts)
+           and not (indexed and has_control), "SH3ReceiptIdentity", "definition index artifacts")
+    if indexed:
+        from sh3_control import verify_receipt
+        receipt = json_file(artifacts["sh3-index.json"],"SH3ReceiptIdentity")
+        ensure(receipt["result"] == json_file(artifacts["sh3-definitions.json"],"SH3IndexIdentity"),
+               "SH3IndexIdentity","definition index result")
+        replayed = verify_receipt(receipt,artifacts,manifest,resolved,native,replay=semantic_replay)
+        if semantic_replay:
+            ensure(replayed == plan,"SemanticIdentity","replayed native index admission")
+    elif has_control:
         from sh2_control import verify_receipt
         replayed = verify_receipt(json_file(artifacts["sh2-module.json"], "SH2ControlIdentity"),
                                   artifacts, manifest, resolved, native, replay=semantic_replay)

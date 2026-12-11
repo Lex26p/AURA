@@ -1,0 +1,31 @@
+{
+  "format": "AURA.SH3.ReferenceProducts/1",
+  "indexed": {
+    "buildID": "sha256:57ca7ab3f136a059e332758af1475e7523522654ef2ec241c211879a84800603",
+    "elf": "sha256:4fd7655c9e4c314030c32937fe3f7baa92c79f423cd422a57bebf037dca0347e",
+    "ir": {
+      "semantic-plan.json": "sha256:824ab0c9be7cbb865ce6352b12f35ea63911c5b725c828e68e953ef99cf467f2",
+      "sir.json": "sha256:583e7758feefc6a4af6a62a1e20f45d74409a0a93227ac19ef5f47156527758f"
+    },
+    "root": "sha256:baa813aef4d2a5eaec38b9dd12d410089cfc4cc5f8f668e7160623bb71616092"
+  },
+  "observed": {
+    "buildID": "sha256:bc5d377c0359bba52ab0b528a0c563465d90df6dfe39afe617c0a31c0360b503",
+    "elf": "sha256:4fd7655c9e4c314030c32937fe3f7baa92c79f423cd422a57bebf037dca0347e",
+    "ir": {
+      "semantic-plan.json": "sha256:824ab0c9be7cbb865ce6352b12f35ea63911c5b725c828e68e953ef99cf467f2",
+      "sir.json": "sha256:583e7758feefc6a4af6a62a1e20f45d74409a0a93227ac19ef5f47156527758f"
+    },
+    "root": "sha256:222ecf6d8007a8268cbd5fa77d1d295988e56f9a1daa472fe816ea6950d77dc8"
+  },
+  "ordinary": {
+    "buildID": "sha256:4b566badd1bc00ef667f06373e0c01f158416ba4c9f349143b511fd16cae782a",
+    "elf": "sha256:4fd7655c9e4c314030c32937fe3f7baa92c79f423cd422a57bebf037dca0347e",
+    "ir": {
+      "semantic-plan.json": "sha256:824ab0c9be7cbb865ce6352b12f35ea63911c5b725c828e68e953ef99cf467f2",
+      "sir.json": "sha256:583e7758feefc6a4af6a62a1e20f45d74409a0a93227ac19ef5f47156527758f"
+    },
+    "root": "sha256:b048c012ebb96b309d188d755b882c21da64c9e4c48f070a2085d520df201651"
+  },
+  "sourceHash": "sha256:ef414a56d7c5b95c7cc91ff3bf433e5938b6bd96edb5a7fb037734caff1edfdc"
+}

@@ -32,7 +32,7 @@ def bindings(rows, *, mut=False):
 
 
 class Analysis:
-    def __init__(self, model, policy):
+    def __init__(self, model, policy, *, selected=None, register=None):
         self.policy = policy
         self.data_model = {"id":"data-model","version":1} in model["project"]["requires"]
         self.scalar_fp = {"id":"scalar-fp","version":1} in model["project"]["requires"]
@@ -61,8 +61,8 @@ class Analysis:
         self.scalar_names = set(self.types)
         self.decls = {}
         if self.scalar_fp:
-            from scalar_fp import register
-            register(self)
+            from scalar_fp import register as register_scalars
+            register_scalars(self)
             self.scalar_names.update(("F32","F64"))
         if self.data_model:
             self.decls["StorageStatus"]={"id":"StorageStatus","variants":[[v,"Unit"] for v in
@@ -82,37 +82,10 @@ class Analysis:
             mid = name(module["id"])
             demand(mid not in modules, "DuplicateDefinition", mid)
             modules.add(mid)
-            for decl in array(module["types"]):
-                require(isinstance(decl, dict), "expected a type declaration")
-                kind = "fields" if "fields" in decl else "variants"
-                options=["layout"] if self.data_model and "layout" in decl else []
-                if self.nominal_generics and "typeParams" in decl:
-                    options.append("typeParams")
-                fields(decl, "id", kind, *options)
-                ident = name(decl["id"])
-                demand(ident not in self.decls and ident not in self.types, "DuplicateDefinition", ident)
-                require(bool(bindings(decl[kind])), "empty type declaration")
-                self.decls[ident] = decl
-                self.type_origins[ident] = mid+"."+ident
-            for f in array(module["functions"]):
-                require(isinstance(f, dict), "expected a function")
-                optional=("typeParams","witnessParams","borrows") if self.region_model else ("typeParams","witnessParams")
-                fields(f, "id", "params", "locals", "result", "body", *(k for k in optional if k in f))
-                ident = name(f["id"])
-                demand(ident not in self.funcs, "DuplicateDefinition", ident)
-                bindings(f["params"], mut=True)
-                bindings(f["locals"])
-                array(f["body"])
-                require(isinstance(f["result"], str), "invalid result type")
-                ts = [name(x) for x in array(f.get("typeParams", []))]
-                demand(len(set(ts)) == len(ts), "DuplicateBinding", ident)
-                ws = {}
-                for w in array(f.get("witnessParams", [])):
-                    require(isinstance(w,list) and len(w)==3 and isinstance(w[2],str), "invalid witness signature")
-                    demand(name(w[0]) not in ws, "DuplicateBinding", w[0])
-                    ws[w[0]] = w
-                    require(all(isinstance(t,str) for t in array(w[1])), "invalid witness types")
-                self.funcs[ident] = (mid, f)
+            if register is not None and module is selected:
+                register(self, module, mid)
+            else:
+                self.legacy_registration(module, mid)
         if self.machine_model:
             from machine_profile import configure
             configure(self,model)
@@ -131,6 +104,51 @@ class Analysis:
         for t,decl in self.decls.items():
             if not decl.get("typeParams"):
                 self.layout(t)
+
+    def declaration_name(self, kind, definition):
+        if kind == "type":
+            require(isinstance(definition, dict), "expected a type declaration")
+            tag = "fields" if "fields" in definition else "variants"
+            optional = ["layout"] if self.data_model and "layout" in definition else []
+            if self.nominal_generics and "typeParams" in definition:
+                optional.append("typeParams")
+            fields(definition, "id", tag, *optional)
+        else:
+            require(isinstance(definition, dict), "expected a function")
+            optional = ("typeParams","witnessParams","borrows") if self.region_model else ("typeParams","witnessParams")
+            fields(definition, "id", "params", "locals", "result", "body", *(k for k in optional if k in definition))
+        return name(definition["id"])
+
+    def declaration_content(self, kind, definition):
+        if kind == "type":
+            tag = "fields" if "fields" in definition else "variants"
+            require(bool(bindings(definition[tag])), "empty type declaration")
+            return
+        bindings(definition["params"], mut=True)
+        bindings(definition["locals"])
+        array(definition["body"])
+        require(isinstance(definition["result"], str), "invalid result type")
+        ts = [name(x) for x in array(definition.get("typeParams", []))]
+        demand(len(set(ts)) == len(ts), "DuplicateBinding", definition["id"])
+        ws = {}
+        for w in array(definition.get("witnessParams", [])):
+            require(isinstance(w,list) and len(w)==3 and isinstance(w[2],str), "invalid witness signature")
+            demand(name(w[0]) not in ws, "DuplicateBinding", w[0])
+            ws[w[0]] = w
+            require(all(isinstance(t,str) for t in array(w[1])), "invalid witness types")
+
+    def legacy_registration(self, module, mid):
+        for decl in array(module["types"]):
+            ident = self.declaration_name("type", decl)
+            demand(ident not in self.decls and ident not in self.types, "DuplicateDefinition", ident)
+            self.declaration_content("type", decl)
+            self.decls[ident] = decl
+            self.type_origins[ident] = mid+"."+ident
+        for f in array(module["functions"]):
+            ident = self.declaration_name("function", f)
+            demand(ident not in self.funcs, "DuplicateDefinition", ident)
+            self.declaration_content("function", f)
+            self.funcs[ident] = (mid, f)
 
     def layout(self, t, active=()):
         if t in self.types:

@@ -25,24 +25,33 @@ def bounded(path, limit, field):
     # O_NONBLOCK also permits a controlled rejection when given a FIFO.
     try:
         fd = os.open(path, os.O_RDONLY | os.O_CLOEXEC | os.O_NONBLOCK)
-        with os.fdopen(fd, "rb") as stream:
-            info = os.fstat(stream.fileno())
+        try:
+            info = os.fstat(fd)
             if not stat.S_ISREG(info.st_mode) or info.st_size > limit:
                 fail(field)
-            data = stream.read(info.st_size + 1)
-            if len(data) != info.st_size:
-                fail(field)
+            with os.fdopen(fd, "rb", closefd=False) as stream:
+                data = stream.read(info.st_size + 1)
+                if len(data) != info.st_size:
+                    fail(field)
+        finally:
+            os.close(fd)
     except (OSError, ValueError):
         fail(field)
     return data
 
 
 def trusted_authority():
-    raw = bounded(POLICY, MAX_METADATA, "ownerPolicy")
+    return read_authority(POLICY,"AURA.SH2.SuccessorAdmission/1",ROLE,"AURA.SH2.ModuleProbe/1",
+                          b"aura:sh2:admission:1\0")
+
+
+def read_authority(policy,format_name,role,interface,domain):
+    raw = bounded(policy, MAX_METADATA, "ownerPolicy")
     try:
         rule = json.loads(raw)
-        if (rule["format"] != "AURA.SH2.SuccessorAdmission/1" or rule["role"] != ROLE or
-                rule["interface"] != "AURA.SH2.ModuleProbe/1" or rule["elfBytes"] not in range(1, MAX_ELF + 1)):
+        if (rule["format"] != format_name or rule["role"] != role or
+                rule["interface"] != interface or type(rule["elfBytes"]) is not int or
+                not 0 < rule["elfBytes"] <= MAX_ELF):
             fail("ownerPolicy")
         verifier = rule["verifier"]
         report = verifier["result"]
@@ -51,16 +60,21 @@ def trusted_authority():
             fail("ownerReceipt")
     except (ValueError, KeyError, TypeError):
         fail("ownerPolicy")
-    return {**rule, "admissionID":digest(b"aura:sh2:admission:1\0" + canonical(rule))}
+    return {**rule, "admissionID":digest(domain + canonical(rule))}
 
 
 @contextmanager
 def admitted_component(path, role=ROLE):
     if role != ROLE:
         fail("role")
-    authority = trusted_authority()
+    with sealed_component(path,trusted_authority(),".sh2.json") as admitted:
+        yield admitted
+
+
+@contextmanager
+def sealed_component(path, authority, descriptor_suffix):
     path = Path(path)
-    descriptor_raw = bounded(str(path) + ".sh2.json", MAX_METADATA, "descriptor")
+    descriptor_raw = bounded(str(path) + descriptor_suffix, MAX_METADATA, "descriptor")
     try:
         declared = json.loads(descriptor_raw)
     except (ValueError, UnicodeError, RecursionError):
@@ -85,7 +99,7 @@ def admitted_component(path, role=ROLE):
     fd = None
     try:
         try:
-            fd = os.memfd_create("aura-sh2-module", os.MFD_CLOEXEC | os.MFD_ALLOW_SEALING | getattr(os,"MFD_EXEC",0))
+            fd = os.memfd_create("aura-component", os.MFD_CLOEXEC | os.MFD_ALLOW_SEALING | getattr(os,"MFD_EXEC",0))
             os.fchmod(fd, 0o500)
             with os.fdopen(fd, "wb", closefd=False) as copy:
                 copy.write(image)

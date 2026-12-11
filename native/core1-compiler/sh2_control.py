@@ -52,6 +52,11 @@ def profile(model):
 
 
 class ModuleControl:
+    module_name = MODULE
+    receipt_file = RECEIPT
+    manifest_key = "sh2Control"
+    diagnostic_prefix = "SH2"
+
     def __init__(self, path):
         self.path = path
         self.raw = None

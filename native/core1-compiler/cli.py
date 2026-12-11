@@ -347,6 +347,7 @@ def main():
     build.add_argument("--output",type=Path,required=True)
     build.add_argument("--compiler",type=Path)
     build.add_argument("--sh2-component",type=Path,help="require the admitted SH2 observation for local map.cj1")
+    build.add_argument("--sh3-index",type=Path,help="use the admitted native definition index for local map.cj1")
     build.add_argument("--lock",type=Path,help="exact dependency lock for library-modules/1")
     build.add_argument("--package-store",type=Path,help="local directory of pinned library artifacts")
     build.add_argument("--ffi-provider",type=Path,help="owner-supplied SysV object provider declaration")
@@ -418,14 +419,20 @@ def main():
                 admit(model)
         return {"status":"Accepted","profile":profile,"project":model["project"].get("id"),**extra}
     component = args.sh2_component if args.sh2_component is not None else os.environ.get("AURA_SH2_COMPONENT")
-    if component is None:
+    if args.sh3_index is not None:
+        if component is not None:
+            raise Diagnostic("IncompatibleIndexMode","choose one local module producer","profile",None)
+        from sh3_control import ModuleIndex
+        control = ModuleIndex(args.sh3_index)
+    elif component is not None:
+        from sh2_control import ModuleControl
+        control = ModuleControl(component)
+    else:
         return build_source(args)
-    from sh2_control import ModuleControl
-    control = ModuleControl(component)
     try:
         return build_source(args,control)
     except (Diagnostic,ProfileError) as exc:
-        exc.context = {**getattr(exc,"context",{}),"sh2Invocation":control.invocation}
+        exc.context = {**getattr(exc,"context",{}),control.diagnostic_prefix.lower()+"Invocation":control.invocation}
         raise
 
 
@@ -445,7 +452,7 @@ def build_source(args,control=None):
         model,profile,source_size = read_project_with_size(source)
         if control is not None:
             if profile!="Core1" or {"id":"structured-places","version":1} not in model["project"]["requires"]:
-                raise Diagnostic("SH2Profile","structured Core1 required","profile",None)
+                raise Diagnostic(control.diagnostic_prefix+"Profile","structured Core1 required","profile",None)
         if profile=="Core0":
             if args.lock is not None or args.package_store is not None:
                 raise Diagnostic("MissingCapability","package resolution requires library-modules/1","profile",None)
@@ -469,7 +476,8 @@ def build_source(args,control=None):
                 raise Diagnostic("IncompatibleLinkInputs","structured-places uses explicit local modules","profile",None)
             resolved,sources = structured_build.resolve(model,args.source.resolve().parent,source_size,output,control=control)
             if control is not None and libraries:
-                raise Diagnostic("SH2Profile","SH2 observes local structured modules","profile",None)
+                detail = "SH2 observes local structured modules" if control.manifest_key=="sh2Control" else "local structured modules required"
+                raise Diagnostic(control.diagnostic_prefix+"Profile", detail,"profile",None)
             if libraries:
                 from system_modules import prepare
                 resolved,resolution=prepare(resolved,args.lock,args.package_store)

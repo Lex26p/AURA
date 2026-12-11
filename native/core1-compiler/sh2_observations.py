@@ -13,27 +13,19 @@ def _registered(analysis, selected):
     rows = []
     if not isinstance(selected, dict):
         return rows
-    # Dictionary insertion order is the existing registration order within each table.
-    # Match the actual declaration object: two modules with the same id can be rejected.
-    for kind, declarations in (("type", selected.get("types")), ("function", selected.get("functions"))):
-        if not isinstance(declarations, list):
-            continue
-        for definition in declarations:
-            if not isinstance(definition, dict):
-                continue
-            key = definition.get("id")
-            if not isinstance(key, str):
-                continue
-            if kind == "type":
-                if getattr(analysis, "decls", {}).get(key) is not definition:
-                    continue
-                origin = analysis.type_origins[key]
-            else:
-                record = getattr(analysis, "funcs", {}).get(key)
-                if record is None or record[1] is not definition:
-                    continue
-                origin = record[0] + "." + key
-            rows.append({"kind": kind, "key": key, "qualified": origin, "ordinal": len(rows)})
+    # Select by object identity but take order only from the actual consumer tables.
+    # Two distinct accepted or rejected declarations can have identical JSON values.
+    def members(field):
+        items = selected.get(field)
+        return {id(item) for item in items} if isinstance(items,list) else set()
+    types = members("types")
+    for key, definition in getattr(analysis,"decls",{}).items():
+        if id(definition) in types:
+            rows.append({"kind":"type", "key":key, "qualified":analysis.type_origins[key], "ordinal":len(rows)})
+    functions = members("functions")
+    for key, (owner, definition) in getattr(analysis,"funcs",{}).items():
+        if id(definition) in functions:
+            rows.append({"kind":"function", "key":key, "qualified":owner+"."+key, "ordinal":len(rows)})
     return rows
 
 

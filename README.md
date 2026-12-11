@@ -1,5 +1,9 @@
 # AURA Core1
 
+## SH3. Нативный индекс определений
+
+Команда `sh aura build PROJECT --output PROGRAM --sh3-index INDEX` передаёт регистрацию типов и функций локального `map.cj1` компоненту на AURA. Для полного воспроизведения под Linux x86-64 выполните `python3 -B tests/core1/sh3_qualification.py` из полного Git checkout. [Контракт индексатора](spec/SH3-Definition-Index.md) · [Акт SH3 и результаты](evidence/self-hosting/SH3_ACCEPTANCE.md)
+
 ## SH2. Контрольная передача модуля нативному компоненту
 
 На Linux x86-64 команда `python3 -B tests/core1/sh2_qualification.py` собирает контрольный компонент на Core1 и проверяет передачу локального модуля физической памяти, допуск производителя, публикацию и воспроизводимость. Для исторических сборок нужна полная история Git. [Спецификация и границы доверия](spec/SH2-Module-Boundary.md) · [Акт и команды воспроизведения](evidence/self-hosting/SH2_ACCEPTANCE.md)

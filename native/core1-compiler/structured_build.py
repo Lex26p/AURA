@@ -110,9 +110,7 @@ def build(model, output, work, image, producer, origin, provider_path=None, *, s
     from consistency_link import reproduce
     from consistency_semantic import sir as semantic_contract
     env=initial_environment(model,image,provider_path)
-    if control is not None:
-        from sh2_control import MODULE, RECEIPT
-    captured = {MODULE: control.raw} if control is not None and control.raw is not None else {}
+    captured = {control.module_name: control.raw} if control is not None and control.raw is not None else {}
     artifacts=capture(source_path,model,origin,work,captured=captured)
     if delivery is not None:
         from system_modules import persist
@@ -133,7 +131,9 @@ def build(model, output, work, image, producer, origin, provider_path=None, *, s
 
     admitted=record("semantic-plan.json",plan)
     if control is not None:
-        record(RECEIPT, control.receipt)
+        record(control.receipt_file, control.receipt)
+        if control.manifest_key == "sh3Index":
+            record("sh3-definitions.json",control.receipt["result"])
     source=record("resolved.cj1",model)
     sir=semantic_contract(plan)
     typed=record("sir.json",sir)
@@ -196,7 +196,7 @@ def build(model, output, work, image, producer, origin, provider_path=None, *, s
               "nativePolicy":"--flow","backend":backend,
               "intermediates":{k:file_hash(v) for k,v in artifacts.items()},"artifactHash":link["artifactHash"]}
     if control is not None:
-        manifest["sh2Control"] = control.receipt["authority"]["admissionID"]
+        manifest[control.manifest_key] = control.receipt["authority"]["admissionID"]
     graph=chain(manifest["intermediates"],manifest,used,rebuilt)
     attestation=record("provenance.json",graph)
     pin=file_hash(attestation)
