@@ -38,6 +38,8 @@ def chain(pins, manifest, environment, reproduced):
     add("reader","AURA.Core1.CJ1/1",host,[],{k:v for k,v in pins.items() if k.startswith("input-")},
         {"capabilities":manifest["requires"],"catalogs":catalog,"target":manifest["target"]})
     resolution={k:pins[k] for k in ("resolved.cj1","module-identity.json") if k in pins}
+    if "sh2Control" in manifest:
+        resolution["sh2-module.json"] = pins["sh2-module.json"]
     add("resolve","AURA.Core1.CJ1/1",host,["reader"],resolution)
     add("semantic","AURA.Core1.StructuredPlan/2",{**host,"nativeFlow":manifest["compiler"]},
         ["resolve"],{"semantic-plan.json":pins["semantic-plan.json"]},
@@ -124,7 +126,15 @@ def verify_ir(directory, image, manifest, source, compiler, provider, *, semanti
         verify_contracts(plan,json_file(artifacts["module-identity.json"],"SourceIdentity"))
     sir=json_file(artifacts["sir.json"],"SIRIdentity")
     from consistency_semantic import sir as semantic_contract
-    if semantic_replay:
+    has_control = "sh2-module.json" in artifacts
+    ensure(has_control == ("sh2Control" in manifest), "SH2ControlIdentity", "control receipt")
+    if has_control:
+        from sh2_control import verify_receipt
+        replayed = verify_receipt(json_file(artifacts["sh2-module.json"], "SH2ControlIdentity"),
+                                  artifacts, manifest, resolved, native, replay=semantic_replay)
+        if semantic_replay:
+            ensure(replayed == plan, "SemanticIdentity", "replayed SH2 admission")
+    elif semantic_replay:
         from structured_build import analyze
         ensure(analyze(resolved,native)==plan,"SemanticIdentity","replayed admission")
     ensure(sir==semantic_contract(plan),"SIRIdentity","semantic contract")

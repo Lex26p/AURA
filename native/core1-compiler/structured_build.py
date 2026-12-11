@@ -19,7 +19,7 @@ R14_RECEIPT = "sha256:c1b20ecc8de56cbf39c75208ea6e0261102a9362e56b27f4075df5e2b0
 R13_RECEIPT = "sha256:c651c771de73852bccfc9c6273d48df739ea2cfd5b6b7e06ca178fd4ea2e9495"
 
 
-def resolve(model, directory, source_size, output=None):
+def resolve(model, directory, source_size, output=None, *, control=None):
     from data_profile import budget, pinned_source, selected
     extended=selected(model)
     name(model["project"]["id"])
@@ -73,6 +73,8 @@ def resolve(model, directory, source_size, output=None):
                                  "module set exceeds project budget","frontend",None)
             if pin is not None and digest(raw)!=pin:
                 raise Diagnostic("SourcePinMismatch",filename,"frontend",None)
+            if control is not None:
+                control.capture(filename, len(modules), raw)
             module=json.loads(raw.decode("utf8"),object_pairs_hook=_unique,parse_float=_non_integer,
                               parse_constant=_non_integer,parse_int=_target_integer)
         except (OSError,ValueError,RecursionError) as exc:
@@ -99,7 +101,7 @@ def verify_linked_image(program, expected_hash):
     raise Diagnostic("BackendIdentity", "structured ELF", "elf", "backend")
 
 
-def build(model, output, work, image, producer, origin, provider_path=None, *, source_path=None,compiler_path=None,delivery=None):
+def build(model, output, work, image, producer, origin, provider_path=None, *, source_path=None,compiler_path=None,delivery=None,control=None):
     import sys
     import data_profile
     import structured_backend
@@ -108,14 +110,17 @@ def build(model, output, work, image, producer, origin, provider_path=None, *, s
     from consistency_link import reproduce
     from consistency_semantic import sir as semantic_contract
     env=initial_environment(model,image,provider_path)
-    artifacts=capture(source_path,model,origin,work)
+    if control is not None:
+        from sh2_control import MODULE, RECEIPT
+    captured = {MODULE: control.raw} if control is not None and control.raw is not None else {}
+    artifacts=capture(source_path,model,origin,work,captured=captured)
     if delivery is not None:
         from system_modules import persist
         artifacts.update(persist(delivery,work))
     r10=ROOT/"evidence/core1/r10-build-manifest.json"
     if file_hash(r10)!=R10_RECEIPT or json.loads(r10.read_bytes())["nativeProducer"]!=producer["buildID"]:
         raise Diagnostic("CompilerIdentity","R10 accepted producer","bootstrap","frontend")
-    plan=analyze(model,image)
+    plan=control.analyze(model,image) if control is not None else analyze(model,image)
     if delivery is not None:
         from system_modules import verify_contracts
         verify_contracts(plan,delivery["identity"])
@@ -127,6 +132,8 @@ def build(model, output, work, image, producer, origin, provider_path=None, *, s
         return path
 
     admitted=record("semantic-plan.json",plan)
+    if control is not None:
+        record(RECEIPT, control.receipt)
     source=record("resolved.cj1",model)
     sir=semantic_contract(plan)
     typed=record("sir.json",sir)
@@ -188,6 +195,8 @@ def build(model, output, work, image, producer, origin, provider_path=None, *, s
               "hostProfile":profile,
               "nativePolicy":"--flow","backend":backend,
               "intermediates":{k:file_hash(v) for k,v in artifacts.items()},"artifactHash":link["artifactHash"]}
+    if control is not None:
+        manifest["sh2Control"] = control.receipt["authority"]["admissionID"]
     graph=chain(manifest["intermediates"],manifest,used,rebuilt)
     attestation=record("provenance.json",graph)
     pin=file_hash(attestation)

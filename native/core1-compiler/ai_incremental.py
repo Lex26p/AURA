@@ -17,6 +17,7 @@ from structured_semantic import Analysis, demand
 
 
 FORMAT = "AURA.AI.SemanticCache/1"
+CURRENT_COMPONENT = object()
 
 
 def native(model, compiler):
@@ -26,7 +27,7 @@ def native(model, compiler):
     return pinned_compiler(path,model)[0]
 
 
-def environment(model,image):
+def environment(model,image,*,component=CURRENT_COMPONENT):
     # The whole semantic implementation is an explicit compiler boundary. New
     # declarations, budgets and features are considered separately below.
     sources=[p for p in HERE.glob("*.py") if not p.name.startswith("ai_")]
@@ -34,8 +35,14 @@ def environment(model,image):
                     ROOT/"manifests/core1-profile.json",ROOT/"evidence/core1/r16-build-manifest.json"))
     sources.extend(ROOT/"catalog"/(name+".json") for name in model["project"]["catalogs"])
     budgets={name:os.environ.get(name) for name in ("AURA_MAX_SPECIALIZATIONS","AURA_MAX_PROJECT_BYTES")}
-    return identity("semantic-environment",{"sources":{p.name:file_hash(p) for p in sources},"flow":file_hash(image),
-                   "python":file_hash(sys.executable),"budgets":budgets})
+    inputs={"sources":{p.name:file_hash(p) for p in sources},"flow":file_hash(image),
+            "python":file_hash(sys.executable),"budgets":budgets}
+    if component is CURRENT_COMPONENT:
+        from sh2_control import configured_identity
+        component=configured_identity()
+    if component is not None:
+        inputs["sh2Control"]=component
+    return identity("semantic-environment",inputs)
 
 
 def cache_seal(cache):
@@ -176,7 +183,9 @@ def tuple_key(request):
 
 def analyze(model,*,cache=None,expected_cache=None,compiler=None):
     image=native(model,compiler)
-    env=environment(model,image)
+    from sh2_control import configured_identity
+    component=configured_identity()
+    env=environment(model,image,component=component)
     if cache is not None or expected_cache is not None:
         check_cache(cache,expected_cache)
         require(env==cache["environment"],"ValidationFailed","compiler or admission settings changed",
@@ -191,6 +200,8 @@ def analyze(model,*,cache=None,expected_cache=None,compiler=None):
     plan=a.run()
     current={"format":FORMAT,"source":digest(canonical(model)),"plan":digest(canonical(plan)),
              "environment":env,"context":scope,"entries":a.entries}
+    if component is not None:
+        current["sh2Control"]=component
     current["seal"]=cache_seal(current)
     removed=sorted(previous.keys()-a.entries.keys())
     specializations=set(plan["specializations"])
@@ -232,6 +243,15 @@ def build(source,output,*,plan,cache,expected_cache,previous=None,compiler=None,
           compare=False,previous_id=None):
     from consistency_gate import publish_verified
     check_cache(cache,expected_cache)
+    from sh2_control import configured_identity
+    if cache.get("sh2Control") != configured_identity():
+        from ai_workspace import read_sources
+        _,model,_=read_sources(Path(source))
+        fresh,cache,_=analyze(model,compiler=compiler)
+        require(fresh==plan,"ValidationFailed","changed producer returned a different plan",reason="StaleSemanticPlan")
+        expected_cache=cache["seal"]
+        previous=None
+        previous_id=None
     require(digest(canonical(plan))==cache["plan"],"ValidationFailed",
             "semantic plan differs from admission",reason="StaleSemanticPlan",expected=cache["plan"])
     source=Path(source).absolute()

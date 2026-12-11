@@ -1,0 +1,17 @@
+{
+  "controlled": {
+    "artifactHash": "sha256:4fd7655c9e4c314030c32937fe3f7baa92c79f423cd422a57bebf037dca0347e",
+    "buildID": "sha256:d2ddfd5c30c4c8c9ab9397e2b6da83c4e88f801980ba4e9f66181281f670aad6",
+    "root": "sha256:37bf0d09d96a421e0fac50f5a345e9ce604d3f59b6e0aa1c5d378d86b6b3edfe",
+    "status": "Accepted"
+  },
+  "format": "AURA.SH2.ReferenceProducts/1",
+  "historicalELF": "sha256:4fd7655c9e4c314030c32937fe3f7baa92c79f423cd422a57bebf037dca0347e",
+  "ordinary": {
+    "artifactHash": "sha256:4fd7655c9e4c314030c32937fe3f7baa92c79f423cd422a57bebf037dca0347e",
+    "buildID": "sha256:4aab914f79b9f2866a68de173c95f03fc1a15ccc45891cb698a58adaf5a12708",
+    "root": "sha256:570fa0159fee6882b4f2faf0bf6a3a3c39b8463b6e12fce22b467252da912e24",
+    "status": "Accepted"
+  },
+  "project": "sha256:ef414a56d7c5b95c7cc91ff3bf433e5938b6bd96edb5a7fb037734caff1edfdc"
+}

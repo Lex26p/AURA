@@ -32,7 +32,7 @@ def binding(module,name,value):
 
 
 class ObjectReuse:
-    def __init__(self,previous,expected,compiler,provider):
+    def __init__(self,previous,expected,compiler,provider,component=None):
         self.pins={}
         self.sources={}
         self.link={}
@@ -49,6 +49,8 @@ class ObjectReuse:
                 self.ir=Path(str(output)+".build")
                 receipt=Path(str(output)+".manifest.json")
             m=json.loads(receipt.read_bytes())
+            if m.get("sh2Control") != component:
+                return
             verify_ir(self.ir,image,m,None,compiler,provider,expected_id=expected)
             self.pins=m["intermediates"]
             self.link=json.loads((self.ir/"runtime-link.json").read_bytes())
@@ -108,7 +110,10 @@ def main(request):
         shutil.copyfile(source,captured)
         model,profile,size=read_project_with_size(captured)
         require(profile=="Core1","BuildFailed","structured Core1 project required")
-        model,modules=structured_build.resolve(model,source.resolve().parent,size)
+        from sh2_control import ModuleControl, configured_identity, configured_path
+        path=configured_path()
+        control=ModuleControl(path) if path is not None else None
+        model,modules=structured_build.resolve(model,source.resolve().parent,size,control=control)
         image,producer=cli.pinned_compiler(compiler,model)
         plan=request["plan"]
         def admission(resolved,native):
@@ -117,13 +122,18 @@ def main(request):
             require(environment(resolved,native)==request["environment"],"ValidationFailed",
                     "compiler changed after admission",reason="StaleCache")
             return plan
-        reuse=ObjectReuse(request.get("previous"),request.get("previousID"),compiler,provider)
+        if control is not None:
+            admission(model,image)
+        reuse=ObjectReuse(request.get("previous"),request.get("previousID"),compiler,provider,configured_identity())
         origin={"project":file_hash(captured),**modules}
         original=structured_backend.compile_native
         with binding(structured_build,"analyze",admission),binding(structured_backend,"compile_native",
                 lambda *a,**kw:reuse.compile(original,*a,**kw)):
             result=structured_build.build(model,output,work,image,producer,origin,provider,
-                                          source_path=source,compiler_path=compiler)
+                                          source_path=source,compiler_path=compiler,control=control)
+            if control is not None:
+                require(json.loads((work/"semantic-plan.json").read_bytes())==plan,"ValidationFailed",
+                        "controlled admission differs from the accepted plan",reason="StaleSemanticPlan")
         return {**result,"objects":{"rebuilt":reuse.rebuilt,"reused":reuse.reused}}
 
 

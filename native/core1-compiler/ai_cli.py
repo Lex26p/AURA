@@ -52,11 +52,13 @@ def admit(model,old,anchors,visibility,seed):
     if old:
         require(cache["source"]==digest(canonical(old.model)),"StaleCache","cache source revision")
     try:
-        if old and any(model["project"][k]!=old.model["project"][k] for k in ("catalogs","requires")):
+        from sh2_control import configured_identity
+        if old and (cache.get("sh2Control") != configured_identity() or
+                    any(model["project"][k]!=old.model["project"][k] for k in ("catalogs","requires"))):
             # The owner changed the language capabilities. Authenticate the old
             # cache in its own environment before admitting the new profile cold.
             check_cache(cache,old.receipt["cacheSeal"])
-            previous_env=environment(old.model,native(old.model,None))
+            previous_env=environment(old.model,native(old.model,None),component=cache.get("sh2Control"))
             require(previous_env==cache["environment"],"ValidationFailed","previous admission environment changed",
                     reason="StaleCache",expected=cache["environment"],actual=previous_env)
             previous_plan=old.item("plan")

@@ -17,6 +17,8 @@ evidence/optimization/** text=auto eol=lf
 evidence/optimization/**/*.json -text !eol
 evidence/optimization/*.json -text !eol
 evidence/optimization/*.zip binary
+evidence/self-hosting/** text=auto eol=lf
+evidence/self-hosting/*.json -text !eol
 examples/*.cj1 -text !eol
 examples/allocation/*.cj1 -text !eol
 examples/concurrency/*.cj1 -text !eol

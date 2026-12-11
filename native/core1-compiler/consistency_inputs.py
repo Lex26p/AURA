@@ -43,7 +43,7 @@ def module_path(project_path, row):
     return key, path
 
 
-def capture(project, resolved, origin, work):
+def capture(project, resolved, origin, work, *, captured=None):
     """Project and external-module snapshots must match the bytes admitted by resolve()."""
     original = (work/"source.cj1").read_bytes() if project else canonical(resolved)
     raw = json.loads(original)
@@ -59,7 +59,8 @@ def capture(project, resolved, origin, work):
     for i,row in enumerate(raw["modules"]):
         if "source" in row or "example" in row:
             key,path = module_path(project,row)
-            add(key, f"input-module-{i}.cj1", path.read_bytes())
+            data = captured[key] if captured is not None and key in captured else path.read_bytes()
+            add(key, f"input-module-{i}.cj1", data)
     return parts
 
 

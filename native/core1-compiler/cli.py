@@ -156,7 +156,7 @@ def checked_backend(work,producer,sir_file,lowered):
     return program,ir,w5,expected,checked,artifacts
 
 
-def build_program(model,output,compiler,work,provider_path=None,script_path=None,library_receipt=None,source_files=None,source_path=None):
+def build_program(model,output,compiler,work,provider_path=None,script_path=None,library_receipt=None,source_files=None,source_path=None,control=None):
     import bootstrap
     import carrier
     if {"id":"structured-places","version":1} in model["project"]["requires"]:
@@ -168,7 +168,7 @@ def build_program(model,output,compiler,work,provider_path=None,script_path=None
             install_producer(DEFAULT)
         image,producer = pinned_compiler(Path(compiler or DEFAULT),model)
         return structured_build.build(model,output,work,image,producer,source_files or {},provider_path,
-                                      source_path=source_path,compiler_path=Path(compiler or DEFAULT),delivery=library_receipt)
+                                      source_path=source_path,compiler_path=Path(compiler or DEFAULT),delivery=library_receipt,control=control)
     if uses_flow(model):
         import flow_build
         if provider_path or script_path or model["project"].get("system"):
@@ -346,6 +346,7 @@ def main():
     build.add_argument("source",type=Path)
     build.add_argument("--output",type=Path,required=True)
     build.add_argument("--compiler",type=Path)
+    build.add_argument("--sh2-component",type=Path,help="require the admitted SH2 observation for local map.cj1")
     build.add_argument("--lock",type=Path,help="exact dependency lock for library-modules/1")
     build.add_argument("--package-store",type=Path,help="local directory of pinned library artifacts")
     build.add_argument("--ffi-provider",type=Path,help="owner-supplied SysV object provider declaration")
@@ -416,6 +417,20 @@ def main():
             else:
                 admit(model)
         return {"status":"Accepted","profile":profile,"project":model["project"].get("id"),**extra}
+    component = args.sh2_component if args.sh2_component is not None else os.environ.get("AURA_SH2_COMPONENT")
+    if component is None:
+        return build_source(args)
+    from sh2_control import ModuleControl
+    control = ModuleControl(component)
+    try:
+        return build_source(args,control)
+    except (Diagnostic,ProfileError) as exc:
+        exc.context = {**getattr(exc,"context",{}),"sh2Invocation":control.invocation}
+        raise
+
+
+def build_source(args,control=None):
+    import module_package
     output = destination(args.output)
     if output.resolve()==args.source.resolve():
         raise Diagnostic("OutputConflict",str(output),"publish",None)
@@ -428,6 +443,9 @@ def main():
         except OSError as exc:
             raise ProfileError("InvalidCJ1","cannot read input file","frontend") from exc
         model,profile,source_size = read_project_with_size(source)
+        if control is not None:
+            if profile!="Core1" or {"id":"structured-places","version":1} not in model["project"]["requires"]:
+                raise Diagnostic("SH2Profile","structured Core1 required","profile",None)
         if profile=="Core0":
             if args.lock is not None or args.package_store is not None:
                 raise Diagnostic("MissingCapability","package resolution requires library-modules/1","profile",None)
@@ -449,13 +467,15 @@ def main():
             libraries=module_package.CAP in model["project"]["requires"]
             if args.linker_script or not libraries and (args.lock or args.package_store):
                 raise Diagnostic("IncompatibleLinkInputs","structured-places uses explicit local modules","profile",None)
-            resolved,sources = structured_build.resolve(model,args.source.resolve().parent,source_size,output)
+            resolved,sources = structured_build.resolve(model,args.source.resolve().parent,source_size,output,control=control)
+            if control is not None and libraries:
+                raise Diagnostic("SH2Profile","SH2 observes local structured modules","profile",None)
             if libraries:
                 from system_modules import prepare
                 resolved,resolution=prepare(resolved,args.lock,args.package_store)
             return build_program(resolved,output,args.compiler,work,args.ffi_provider,
                                  library_receipt=resolution,source_files={"project":file_hash(source),**sources},
-                                 source_path=args.source.absolute())
+                                 source_path=args.source.absolute(),control=control)
         if args.lock is not None or args.package_store is not None:
             model,resolution = module_package.resolve(model,args.lock,args.package_store)
         return build_program(model,output,args.compiler,work,args.ffi_provider,args.linker_script,resolution)
