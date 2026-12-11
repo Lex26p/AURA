@@ -1,0 +1,531 @@
+{
+  "format": "AURA.SH2.R17Qualification/1",
+  "status": "Accepted",
+  "test": "T8",
+  "command": [
+    "python3",
+    "-B",
+    "tests/core1/sh2_r17.py",
+    "--component",
+    "$COMPONENT",
+    "--output",
+    "$OUTPUT"
+  ],
+  "platform": "Linux x86_64",
+  "python": "3.14.4",
+  "environment": {
+    "LC_ALL": "C",
+    "PYTHONHASHSEED": "11",
+    "AURA_SH2_COMPONENT": "/tmp/aura-sh2-owner-probe-1/program",
+    "AURA_MAX_PROJECT_BYTES": null,
+    "AURA_MAX_SPECIALIZATIONS": null
+  },
+  "component": "sha256:2ac6cb909fd3818338b747921fa47f7281871daf4ce6efc2a2ef5862ba153101",
+  "componentELF": "sha256:5cfea45fcd999b195827d04aaf67ca8a6de59098a8287a23ea4def322681748d",
+  "tamperedELF": "sha256:212175b427af807541b9497b5facd5d9c0cce1ead926392ad34d4f880489de1c",
+  "initial": {
+    "current": "revisions/46b8af73f857781d06cd4e2db364efc21817741b43268e426bdf717f14429045",
+    "manifestHash": "sha256:f562d3ff4e6949677448148b90c7b9a4c1928b8ed7735271c1ca258955cf4dea",
+    "artifactHash": "sha256:4fd7655c9e4c314030c32937fe3f7baa92c79f423cd422a57bebf037dca0347e",
+    "revisionHash": "sha256:d425dac0396e46491b7b1dfe489459e53b8c3cf7d423d82f935d0ef30248e4c3",
+    "revisions": [
+      "46b8af73f857781d06cd4e2db364efc21817741b43268e426bdf717f14429045"
+    ],
+    "history": [
+      {
+        "buildID": "sha256:b431f4350ce56dd71d2e1fb9758df1e09ee96502023c17ec1d9bdab7943e5fb4",
+        "parent": null,
+        "previousSourceHash": null,
+        "reason": "SH2 OFF baseline",
+        "revision": "sha256:46b8af73f857781d06cd4e2db364efc21817741b43268e426bdf717f14429045",
+        "sourceHash": "sha256:79219836c6bdb8652cc434aab6613473d8dc895d1cbac047bd4a18c1fbd20cea",
+        "validation": "Accepted"
+      }
+    ]
+  },
+  "unchangedSource": {
+    "sourceHash": "sha256:79219836c6bdb8652cc434aab6613473d8dc895d1cbac047bd4a18c1fbd20cea",
+    "offELF": "sha256:4fd7655c9e4c314030c32937fe3f7baa92c79f423cd422a57bebf037dca0347e",
+    "onELF": "sha256:4fd7655c9e4c314030c32937fe3f7baa92c79f423cd422a57bebf037dca0347e",
+    "offBuildID": "sha256:b431f4350ce56dd71d2e1fb9758df1e09ee96502023c17ec1d9bdab7943e5fb4",
+    "onBuildID": "sha256:320e6b595c36ac19441127e74eb9aca83d97bb2a6224410374ae77e57189de3a",
+    "bytesEqual": true,
+    "offCacheSeal": "sha256:571319cf7aa4c3c62da54a480c15d1a9180a23b8949e32d08bd88b66f91383a6",
+    "onCacheSeal": "sha256:aa60dfd639eb5a2a1e44cd5e55671dc12cf20d53b98656c71c31ec0eb61ac3bb",
+    "objects": {
+      "rebuilt": [
+        "structured.o",
+        "structured-runtime.o"
+      ],
+      "reused": []
+    }
+  },
+  "patch": {
+    "oldSemanticEnvironment": "sha256:64a41605651bedc43b9d1bfa787168123391cb28ca0ef665fff9a584842db960",
+    "newSemanticEnvironment": "sha256:cee2e0be624d630fe08f723a60376d4fba33aee7f9f92eea3cbe313d16789085",
+    "analysis": {
+      "analyzed": [
+        "buddyOk",
+        "isPower",
+        "pageOrder",
+        "blockPages",
+        "chunkCount",
+        "inside",
+        "overlaps",
+        "space",
+        "create",
+        "eraseFree",
+        "seekFree",
+        "insertFree",
+        "mergeBlock",
+        "seedFree",
+        "rangeConflict",
+        "addMapSpan",
+        "addFree",
+        "addSystem",
+        "allocateFrom",
+        "allocate",
+        "allocateAt",
+        "planMerge",
+        "releaseOrder",
+        "release",
+        "reservePages",
+        "unreserve",
+        "statistics",
+        "validate",
+        "diagnose",
+        "outcomeCode",
+        "mapCode",
+        "mapWindowStatus",
+        "mapEarlier",
+        "mapAppend",
+        "inst_8533a734d5078c5ac1e82a5d",
+        "mapNormalize",
+        "mapPopulate",
+        "wireFrame",
+        "wireExecute",
+        "wireEmit",
+        "main"
+      ],
+      "globalChecks": [
+        "declarations",
+        "layouts",
+        "signatures",
+        "call-effects",
+        "worker-affinity",
+        "export-ABI"
+      ],
+      "invalidated": [
+        "addFree",
+        "addMapSpan",
+        "addSystem",
+        "allocate",
+        "allocateAt",
+        "allocateFrom",
+        "blockPages",
+        "buddyOk",
+        "chunkCount",
+        "create",
+        "diagnose",
+        "eraseFree",
+        "insertFree",
+        "inside",
+        "inst_8533a734d5078c5ac1e82a5d",
+        "isPower",
+        "main",
+        "mapAppend",
+        "mapCode",
+        "mapEarlier",
+        "mapNormalize",
+        "mapPopulate",
+        "mapWindowStatus",
+        "mergeBlock",
+        "outcomeCode",
+        "overlaps",
+        "pageOrder",
+        "planMerge",
+        "rangeConflict",
+        "release",
+        "releaseOrder",
+        "reservePages",
+        "seedFree",
+        "seekFree",
+        "space",
+        "statistics",
+        "unreserve",
+        "validate",
+        "wireEmit",
+        "wireExecute",
+        "wireFrame"
+      ],
+      "removed": [],
+      "reused": [],
+      "specializations": {
+        "analyzed": [
+          "inst_8533a734d5078c5ac1e82a5d"
+        ],
+        "removed": [],
+        "reused": []
+      }
+    },
+    "objects": {
+      "rebuilt": [
+        "structured.o",
+        "structured-runtime.o"
+      ],
+      "reused": []
+    }
+  },
+  "afterSuccess": {
+    "current": "revisions/78dc716c1ce5ed57e8f633369d935269d3e923ae3fe83d9aa37137fe85ddb479",
+    "manifestHash": "sha256:968fbb0403cd4491ba72291de29f1ea2ac1b748af25bbb7fd73d85f7a91de785",
+    "artifactHash": "sha256:012791ace13e3b5b6144a0ffc39dab4afb9178b4d697f31afad944177ff64eb3",
+    "revisionHash": "sha256:efcffc2eedfa76e9be426872f499c865332a9f648cf3e27a0ace2b16ce6ddd8d",
+    "revisions": [
+      "46b8af73f857781d06cd4e2db364efc21817741b43268e426bdf717f14429045",
+      "78dc716c1ce5ed57e8f633369d935269d3e923ae3fe83d9aa37137fe85ddb479"
+    ],
+    "history": [
+      {
+        "buildID": "sha256:f13b25376aeedff62f433fcd552b5e0538db18289beaea5be81295d90b071456",
+        "parent": "sha256:46b8af73f857781d06cd4e2db364efc21817741b43268e426bdf717f14429045",
+        "previousSourceHash": "sha256:79219836c6bdb8652cc434aab6613473d8dc895d1cbac047bd4a18c1fbd20cea",
+        "reason": "SH2 use inclusive start ordering",
+        "revision": "sha256:78dc716c1ce5ed57e8f633369d935269d3e923ae3fe83d9aa37137fe85ddb479",
+        "sourceHash": "sha256:bd6e01cc31100aedc063dba1fdfc124648388496c41756c2ed5091bcf259b930",
+        "validation": "Accepted"
+      },
+      {
+        "buildID": "sha256:b431f4350ce56dd71d2e1fb9758df1e09ee96502023c17ec1d9bdab7943e5fb4",
+        "parent": null,
+        "previousSourceHash": null,
+        "reason": "SH2 OFF baseline",
+        "revision": "sha256:46b8af73f857781d06cd4e2db364efc21817741b43268e426bdf717f14429045",
+        "sourceHash": "sha256:79219836c6bdb8652cc434aab6613473d8dc895d1cbac047bd4a18c1fbd20cea",
+        "validation": "Accepted"
+      }
+    ]
+  },
+  "afterRejection": {
+    "current": "revisions/78dc716c1ce5ed57e8f633369d935269d3e923ae3fe83d9aa37137fe85ddb479",
+    "manifestHash": "sha256:968fbb0403cd4491ba72291de29f1ea2ac1b748af25bbb7fd73d85f7a91de785",
+    "artifactHash": "sha256:012791ace13e3b5b6144a0ffc39dab4afb9178b4d697f31afad944177ff64eb3",
+    "revisionHash": "sha256:efcffc2eedfa76e9be426872f499c865332a9f648cf3e27a0ace2b16ce6ddd8d",
+    "revisions": [
+      "46b8af73f857781d06cd4e2db364efc21817741b43268e426bdf717f14429045",
+      "78dc716c1ce5ed57e8f633369d935269d3e923ae3fe83d9aa37137fe85ddb479"
+    ],
+    "history": [
+      {
+        "buildID": "sha256:f13b25376aeedff62f433fcd552b5e0538db18289beaea5be81295d90b071456",
+        "parent": "sha256:46b8af73f857781d06cd4e2db364efc21817741b43268e426bdf717f14429045",
+        "previousSourceHash": "sha256:79219836c6bdb8652cc434aab6613473d8dc895d1cbac047bd4a18c1fbd20cea",
+        "reason": "SH2 use inclusive start ordering",
+        "revision": "sha256:78dc716c1ce5ed57e8f633369d935269d3e923ae3fe83d9aa37137fe85ddb479",
+        "sourceHash": "sha256:bd6e01cc31100aedc063dba1fdfc124648388496c41756c2ed5091bcf259b930",
+        "validation": "Accepted"
+      },
+      {
+        "buildID": "sha256:b431f4350ce56dd71d2e1fb9758df1e09ee96502023c17ec1d9bdab7943e5fb4",
+        "parent": null,
+        "previousSourceHash": null,
+        "reason": "SH2 OFF baseline",
+        "revision": "sha256:46b8af73f857781d06cd4e2db364efc21817741b43268e426bdf717f14429045",
+        "sourceHash": "sha256:79219836c6bdb8652cc434aab6613473d8dc895d1cbac047bd4a18c1fbd20cea",
+        "validation": "Accepted"
+      }
+    ]
+  },
+  "afterConflict": {
+    "current": "revisions/78dc716c1ce5ed57e8f633369d935269d3e923ae3fe83d9aa37137fe85ddb479",
+    "manifestHash": "sha256:968fbb0403cd4491ba72291de29f1ea2ac1b748af25bbb7fd73d85f7a91de785",
+    "artifactHash": "sha256:012791ace13e3b5b6144a0ffc39dab4afb9178b4d697f31afad944177ff64eb3",
+    "revisionHash": "sha256:efcffc2eedfa76e9be426872f499c865332a9f648cf3e27a0ace2b16ce6ddd8d",
+    "revisions": [
+      "46b8af73f857781d06cd4e2db364efc21817741b43268e426bdf717f14429045",
+      "78dc716c1ce5ed57e8f633369d935269d3e923ae3fe83d9aa37137fe85ddb479"
+    ],
+    "history": [
+      {
+        "buildID": "sha256:f13b25376aeedff62f433fcd552b5e0538db18289beaea5be81295d90b071456",
+        "parent": "sha256:46b8af73f857781d06cd4e2db364efc21817741b43268e426bdf717f14429045",
+        "previousSourceHash": "sha256:79219836c6bdb8652cc434aab6613473d8dc895d1cbac047bd4a18c1fbd20cea",
+        "reason": "SH2 use inclusive start ordering",
+        "revision": "sha256:78dc716c1ce5ed57e8f633369d935269d3e923ae3fe83d9aa37137fe85ddb479",
+        "sourceHash": "sha256:bd6e01cc31100aedc063dba1fdfc124648388496c41756c2ed5091bcf259b930",
+        "validation": "Accepted"
+      },
+      {
+        "buildID": "sha256:b431f4350ce56dd71d2e1fb9758df1e09ee96502023c17ec1d9bdab7943e5fb4",
+        "parent": null,
+        "previousSourceHash": null,
+        "reason": "SH2 OFF baseline",
+        "revision": "sha256:46b8af73f857781d06cd4e2db364efc21817741b43268e426bdf717f14429045",
+        "sourceHash": "sha256:79219836c6bdb8652cc434aab6613473d8dc895d1cbac047bd4a18c1fbd20cea",
+        "validation": "Accepted"
+      }
+    ]
+  },
+  "verify": {
+    "status": "Accepted",
+    "buildID": "sha256:f13b25376aeedff62f433fcd552b5e0538db18289beaea5be81295d90b071456",
+    "artifactHash": "sha256:012791ace13e3b5b6144a0ffc39dab4afb9178b4d697f31afad944177ff64eb3",
+    "diagnostics": []
+  },
+  "privatePolicyRotation": {
+    "from": "sha256:2ac6cb909fd3818338b747921fa47f7281871daf4ce6efc2a2ef5862ba153101",
+    "toPrivateFixture": "sha256:da12df3f1aa4982e81931c017e05928a6b1f6965ae91716599f901996027661e",
+    "sameComponentELF": "sha256:5cfea45fcd999b195827d04aaf67ca8a6de59098a8287a23ea4def322681748d",
+    "previousProductBuildID": "sha256:f13b25376aeedff62f433fcd552b5e0538db18289beaea5be81295d90b071456",
+    "reused": [],
+    "pins": {},
+    "verifierCallsOnPreviousProduct": 0
+  },
+  "events": [
+    {
+      "request": {
+        "action": "Init",
+        "source": "/mnt/c/Projects/AURA/examples/physical-memory/project.cj1",
+        "reason": "SH2 OFF baseline"
+      },
+      "component": "OFF",
+      "exit": 0,
+      "status": "Accepted",
+      "revision": "sha256:46b8af73f857781d06cd4e2db364efc21817741b43268e426bdf717f14429045"
+    },
+    {
+      "request": {
+        "action": "History"
+      },
+      "component": "ON",
+      "exit": 0,
+      "status": "Accepted",
+      "revision": "sha256:46b8af73f857781d06cd4e2db364efc21817741b43268e426bdf717f14429045"
+    },
+    {
+      "request": {
+        "action": "Build"
+      },
+      "component": "ON",
+      "exit": 0,
+      "status": "Accepted",
+      "revision": "sha256:46b8af73f857781d06cd4e2db364efc21817741b43268e426bdf717f14429045"
+    },
+    {
+      "request": {
+        "action": "History"
+      },
+      "component": "ON",
+      "exit": 0,
+      "status": "Accepted",
+      "revision": "sha256:46b8af73f857781d06cd4e2db364efc21817741b43268e426bdf717f14429045"
+    },
+    {
+      "request": {
+        "action": "Query",
+        "relation": "find",
+        "kind": "function",
+        "name": "mapEarlier"
+      },
+      "component": "ON",
+      "exit": 0,
+      "status": "Accepted",
+      "revision": "sha256:46b8af73f857781d06cd4e2db364efc21817741b43268e426bdf717f14429045"
+    },
+    {
+      "request": {
+        "action": "Query",
+        "relation": "operations",
+        "id": "ai:61f3409bd8fc45b89f47a2aea74ebbdd:function:da0bb4e49590baaaf03d9ee2",
+        "limit": 1000,
+        "fields": [
+          "id",
+          "hash",
+          "name"
+        ]
+      },
+      "component": "ON",
+      "exit": 0,
+      "status": "Accepted",
+      "revision": "sha256:46b8af73f857781d06cd4e2db364efc21817741b43268e426bdf717f14429045"
+    },
+    {
+      "request": {
+        "action": "Patch",
+        "baseRevision": "sha256:46b8af73f857781d06cd4e2db364efc21817741b43268e426bdf717f14429045",
+        "changes": [
+          {
+            "op": "replace",
+            "target": "ai:61f3409bd8fc45b89f47a2aea74ebbdd:operation:e7f62c58cf1d6c0398469758",
+            "expect": {
+              "hash": "sha256:c889b98a35f01949936cc10b4f6037689862829c01175c0d21671a44f8715700"
+            },
+            "value": [
+              "<=",
+              "a.start",
+              "b.start"
+            ]
+          }
+        ],
+        "reason": "SH2 use inclusive start ordering"
+      },
+      "component": "ON",
+      "exit": 0,
+      "status": "Accepted",
+      "revision": "sha256:78dc716c1ce5ed57e8f633369d935269d3e923ae3fe83d9aa37137fe85ddb479"
+    },
+    {
+      "request": {
+        "action": "History"
+      },
+      "component": "ON",
+      "exit": 0,
+      "status": "Accepted",
+      "revision": "sha256:78dc716c1ce5ed57e8f633369d935269d3e923ae3fe83d9aa37137fe85ddb479"
+    },
+    {
+      "request": {
+        "action": "Query",
+        "relation": "find",
+        "kind": "function",
+        "name": "mapEarlier"
+      },
+      "component": "ON",
+      "exit": 0,
+      "status": "Accepted",
+      "revision": "sha256:78dc716c1ce5ed57e8f633369d935269d3e923ae3fe83d9aa37137fe85ddb479"
+    },
+    {
+      "request": {
+        "action": "Query",
+        "relation": "operations",
+        "id": "ai:61f3409bd8fc45b89f47a2aea74ebbdd:function:da0bb4e49590baaaf03d9ee2",
+        "limit": 1000,
+        "fields": [
+          "id",
+          "hash",
+          "name"
+        ]
+      },
+      "component": "ON",
+      "exit": 0,
+      "status": "Accepted",
+      "revision": "sha256:78dc716c1ce5ed57e8f633369d935269d3e923ae3fe83d9aa37137fe85ddb479"
+    },
+    {
+      "request": {
+        "action": "Patch",
+        "baseRevision": "sha256:78dc716c1ce5ed57e8f633369d935269d3e923ae3fe83d9aa37137fe85ddb479",
+        "changes": [
+          {
+            "op": "replace",
+            "target": "ai:61f3409bd8fc45b89f47a2aea74ebbdd:operation:886c0ced772038a62f5b0608",
+            "expect": {
+              "hash": "sha256:e037191a78f02332416d4309752b19fff28e9822191bf4ee634eff0761248b43"
+            },
+            "value": [
+              "<",
+              "a.start",
+              "b.start"
+            ]
+          }
+        ],
+        "reason": "Must reject an unadmitted component"
+      },
+      "component": "tampered",
+      "exit": 1,
+      "status": "Rejected",
+      "revision": "sha256:78dc716c1ce5ed57e8f633369d935269d3e923ae3fe83d9aa37137fe85ddb479",
+      "response": {
+        "action": "patch",
+        "diagnostics": [
+          {
+            "causeID": "sha256:9863591147c60b97df8d9a0fac516cf2d11fd169325eb96733fb06b0a70cea54",
+            "code": "BuildFailed",
+            "detail": {
+              "code": "ComponentAdmission",
+              "context": {},
+              "detail": "elfHash",
+              "stage": "bootstrap",
+              "status": "Rejected"
+            },
+            "reason": "CompilerRejected",
+            "stage": "interface"
+          }
+        ],
+        "format": "AURA.StructuralInterface/1",
+        "published": false,
+        "revision": "sha256:78dc716c1ce5ed57e8f633369d935269d3e923ae3fe83d9aa37137fe85ddb479",
+        "status": "Rejected"
+      }
+    },
+    {
+      "request": {
+        "action": "History"
+      },
+      "component": "ON",
+      "exit": 0,
+      "status": "Accepted",
+      "revision": "sha256:78dc716c1ce5ed57e8f633369d935269d3e923ae3fe83d9aa37137fe85ddb479"
+    },
+    {
+      "request": {
+        "action": "Patch",
+        "baseRevision": "sha256:46b8af73f857781d06cd4e2db364efc21817741b43268e426bdf717f14429045",
+        "changes": [
+          {
+            "op": "replace",
+            "target": "ai:61f3409bd8fc45b89f47a2aea74ebbdd:operation:e7f62c58cf1d6c0398469758",
+            "expect": {
+              "hash": "sha256:c889b98a35f01949936cc10b4f6037689862829c01175c0d21671a44f8715700"
+            },
+            "value": [
+              "<=",
+              "a.start",
+              "b.start"
+            ]
+          }
+        ]
+      },
+      "component": "ON",
+      "exit": 1,
+      "status": "Rejected",
+      "revision": "sha256:78dc716c1ce5ed57e8f633369d935269d3e923ae3fe83d9aa37137fe85ddb479",
+      "response": {
+        "action": "patch",
+        "diagnostics": [
+          {
+            "actual": "sha256:78dc716c1ce5ed57e8f633369d935269d3e923ae3fe83d9aa37137fe85ddb479",
+            "causeID": "sha256:f6c91b4ef0080c319850510fbd4ea775e840af046aeaddf6e9c317f3de325bee",
+            "code": "RevisionConflict",
+            "expected": "sha256:46b8af73f857781d06cd4e2db364efc21817741b43268e426bdf717f14429045",
+            "reason": "base revision mismatch",
+            "stage": "interface"
+          }
+        ],
+        "format": "AURA.StructuralInterface/1",
+        "published": false,
+        "revision": "sha256:78dc716c1ce5ed57e8f633369d935269d3e923ae3fe83d9aa37137fe85ddb479",
+        "status": "Rejected"
+      }
+    },
+    {
+      "request": {
+        "action": "History"
+      },
+      "component": "ON",
+      "exit": 0,
+      "status": "Accepted",
+      "revision": "sha256:78dc716c1ce5ed57e8f633369d935269d3e923ae3fe83d9aa37137fe85ddb479"
+    },
+    {
+      "request": {
+        "action": "Verify"
+      },
+      "component": "ON",
+      "exit": 0,
+      "status": "Accepted",
+      "revision": "sha256:78dc716c1ce5ed57e8f633369d935269d3e923ae3fe83d9aa37137fe85ddb479"
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "accepted": {
+    "buildID": "sha256:d2ddfd5c30c4c8c9ab9397e2b6da83c4e88f801980ba4e9f66181281f670aad6",
+    "elfHash": "sha256:4fd7655c9e4c314030c32937fe3f7baa92c79f423cd422a57bebf037dca0347e",
+    "moduleBytes": 7223,
+    "moduleHash": "sha256:d529387d335ab9bd8f9f0c84f7af8284317fc2d42b6c74da51830c9eea58f7be",
+    "receiptHash": "sha256:fea77370462a098e5f80e0ef2e3f04d596980c0fc895819fbaf36711f9bcdc44",
+    "stage": "publish"
+  },
+  "changedParticipant": {
+    "buildID": "sha256:1741f0ab784e426e2693c3ad87d7a1b28a0e4db45b25c0478f2adc4fb3bf0000",
+    "elfHash": "sha256:212175b427af807541b9497b5facd5d9c0cce1ead926392ad34d4f880489de1c",
+    "manifestHash": "sha256:95c3584e7fe8d382a8fb811119f9ced33e7d71be2693ff2d19e73ecfbb963952"
+  },
+  "commands": [
+    {
+      "argv": "sh aura build $SOURCE --output $PMM --sh2-component $COMPONENT",
+      "exit": 0
+    },
+    {
+      "argv": "sh aura verify $PMM --source $SOURCE --build-id $EXPECTED_ID",
+      "exit": 0
+    },
+    {
+      "argv": "$PMM < R11.archivedRun",
+      "exit": 0
+    },
+    {
+      "argv": "sh aura build $SOURCE --output $PMM --sh2-component $CHANGED",
+      "exit": 1
+    },
+    {
+      "argv": "sh aura build $MALFORMED --output $PMM --sh2-component $COMPONENT",
+      "exit": 1
+    },
+    {
+      "argv": "sh aura verify $PMM --source $SOURCE --build-id $EXPECTED_ID",
+      "exit": 0
+    },
+    {
+      "argv": "$PMM < R11.archivedRun",
+      "exit": 0
+    }
+  ],
+  "earlyFrontendRefusal": {
+    "code": "InvalidCJ1",
+    "detail": "cannot read UTF-8 CJ1 project",
+    "reason": "InvalidCJ1",
+    "sh2Invocation": "not-started",
+    "stage": "frontend"
+  },
+  "environment": {
+    "LANG": "C",
+    "LC_ALL": "C",
+    "PATH": "/usr/bin:/bin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONHASHSEED": "11"
+  },
+  "executionBeforeAndAfter": {
+    "exit": 0,
+    "inputHash": "sha256:16499b10c4f3feec4836cd4c27008c2129e209dee3d0d352aadae81933c9939d",
+    "oracle": "evidence/core1/r11-build-manifest.json#archivedRun",
+    "outputHash": "sha256:3173262d1d85345b8473883de764b1ff959d50fba4e95a6c45bfcf486e37b074"
+  },
+  "expectedProductBuildID": "sha256:d2ddfd5c30c4c8c9ab9397e2b6da83c4e88f801980ba4e9f66181281f670aad6",
+  "findings": [
+    {
+      "area": "controlled driver diagnostics",
+      "defect": "an envelope or admission refusal before process creation lacked the invocation phase",
+      "regression": [
+        "earlyFrontendRefusal",
+        "refusal"
+      ],
+      "resolution": "one public driver boundary records the observed phase"
+    },
+    {
+      "area": "R17 object reuse",
+      "defect": "a previous controlled bundle was verified under the new owner's identity before cache exclusion",
+      "regression": "T8",
+      "resolution": "skip incompatible object cache before verifying it for reuse"
+    }
+  ],
+  "format": "AURA.SH2.IndependentReview/1",
+  "ownerComponentBuildID": "sha256:934eadd9e481cde1cfacef3d9289ab81c812c9adc4fec84902294c220d9fba2e",
+  "pinSource": "evidence/self-hosting/sh2-products.json#controlled.buildID",
+  "publicationAfter": {
+    "bundleHash": "sha256:a9f7e04bdf2c1399e82c27bd6be619ec486e4731e4e0b7090cb3483516bf0fb0",
+    "current": "d2ddfd5c30c4c8c9ab9397e2b6da83c4e88f801980ba4e9f66181281f670aad6",
+    "elfHash": "sha256:4fd7655c9e4c314030c32937fe3f7baa92c79f423cd422a57bebf037dca0347e",
+    "files": 18,
+    "publishedLinks": {
+      "pmm": "pmm.artifacts/current/image",
+      "pmm.build": "pmm.artifacts/current/ir",
+      "pmm.manifest.json": "pmm.artifacts/current/manifest.json"
+    },
+    "storeEntries": [
+      ".aura-r2",
+      "current",
+      "d2ddfd5c30c4c8c9ab9397e2b6da83c4e88f801980ba4e9f66181281f670aad6"
+    ]
+  },
+  "publicationBefore": {
+    "bundleHash": "sha256:a9f7e04bdf2c1399e82c27bd6be619ec486e4731e4e0b7090cb3483516bf0fb0",
+    "current": "d2ddfd5c30c4c8c9ab9397e2b6da83c4e88f801980ba4e9f66181281f670aad6",
+    "elfHash": "sha256:4fd7655c9e4c314030c32937fe3f7baa92c79f423cd422a57bebf037dca0347e",
+    "files": 18,
+    "publishedLinks": {
+      "pmm": "pmm.artifacts/current/image",
+      "pmm.build": "pmm.artifacts/current/ir",
+      "pmm.manifest.json": "pmm.artifacts/current/manifest.json"
+    },
+    "storeEntries": [
+      ".aura-r2",
+      "current",
+      "d2ddfd5c30c4c8c9ab9397e2b6da83c4e88f801980ba4e9f66181281f670aad6"
+    ]
+  },
+  "refusal": {
+    "diagnostic": {
+      "code": "ComponentAdmission",
+      "detail": "buildID",
+      "reason": "ComponentAdmission",
+      "sh2Invocation": "not-started",
+      "stage": "bootstrap"
+    },
+    "published": false
+  },
+  "reviewed": [
+    "controlled public driver",
+    "owner admission",
+    "atomic publication",
+    "standalone verifier"
+  ],
+  "source": "examples/physical-memory/project.cj1",
+  "status": "Accepted",
+  "verificationBeforeAndAfter": {
+    "artifactHash": "sha256:4fd7655c9e4c314030c32937fe3f7baa92c79f423cd422a57bebf037dca0347e",
+    "buildID": "sha256:d2ddfd5c30c4c8c9ab9397e2b6da83c4e88f801980ba4e9f66181281f670aad6",
+    "diagnostics": [],
+    "root": "sha256:37bf0d09d96a421e0fac50f5a345e9ce604d3f59b6e0aa1c5d378d86b6b3edfe",
+    "stage": "verify",
+    "stages": [
+      "link",
+      "lowering",
+      "native-validation",
+      "objects",
+      "reader",
+      "resolve",
+      "semantic",
+      "sir"
+    ],
+    "status": "Accepted"
+  }
+}

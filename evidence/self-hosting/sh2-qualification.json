@@ -1,0 +1,2213 @@
+{
+  "baseline": "27df20171f5182889212acd7a54c715327351d3a",
+  "checkout": {
+    "revision": "8775d2f3b977b9fc8fb09d70daaa4b7160167646",
+    "workingTreeClean": true
+  },
+  "commands": {
+    "admission": {
+      "actualExit": 0,
+      "argv": [
+        "python3",
+        "-B",
+        "tests/core1/sh2_admission_test.py",
+        "--component",
+        "/tmp/aura-sh2-qualification-uarq1hyq/participant/program",
+        "--r9",
+        "--output",
+        "/tmp/aura-sh2-qualification-uarq1hyq/admission.json"
+      ],
+      "expectedExit": 0,
+      "result": {
+        "authorityID": "sha256:2ac6cb909fd3818338b747921fa47f7281871daf4ce6efc2a2ef5862ba153101",
+        "elfHash": "sha256:5cfea45fcd999b195827d04aaf67ca8a6de59098a8287a23ea4def322681748d",
+        "expected": "Only owner-approved probe bytes execute for the module-control role",
+        "explicitRecovery": {
+          "exit": 0,
+          "inputHash": "sha256:6bd04d6064921e286a802f65221eaae742ca649dc2c052a87a30c2437c631246",
+          "responseHash": "sha256:25999f9c6fda7cd82b7965731836472b13dfe155f727ecd07a082196be8ff90b"
+        },
+        "faults": {
+          "abi": {
+            "actualField": "abi",
+            "code": "ComponentAdmission",
+            "executed": false,
+            "expectedField": "abi",
+            "input": {
+              ".manifest.json": "sha256:7d5cdf2dec2f9099d1ca1f0e37edef52d0edb4e67607044a401062ac11478b88",
+              ".sh2.json": "sha256:391dd85f692220843516f3838f62c2c7174fe9a2a57807640ccacdd5c67fb1a2",
+              "ELF": "sha256:5cfea45fcd999b195827d04aaf67ca8a6de59098a8287a23ea4def322681748d"
+            },
+            "requestedRole": "sh2.module-control/1",
+            "stage": "bootstrap"
+          },
+          "alternativeVerificationReceipt": {
+            "actualField": "verifier",
+            "code": "ComponentAdmission",
+            "executed": false,
+            "expectedField": "verifier",
+            "input": {
+              ".manifest.json": "sha256:7d5cdf2dec2f9099d1ca1f0e37edef52d0edb4e67607044a401062ac11478b88",
+              ".sh2.json": "sha256:a097eb0135b4ea67809a1a468692c351e3aaf7956ab699ae03b958bb88cfdfac",
+              "ELF": "sha256:5cfea45fcd999b195827d04aaf67ca8a6de59098a8287a23ea4def322681748d"
+            },
+            "requestedRole": "sh2.module-control/1",
+            "stage": "bootstrap"
+          },
+          "alternativeVerifier": {
+            "actualField": "verifier",
+            "code": "ComponentAdmission",
+            "executed": false,
+            "expectedField": "verifier",
+            "input": {
+              ".manifest.json": "sha256:7d5cdf2dec2f9099d1ca1f0e37edef52d0edb4e67607044a401062ac11478b88",
+              ".sh2.json": "sha256:6e5dac3bfffc66a9913028f93d04944785820c4d3e78e5404f5ae7fd207169ba",
+              "ELF": "sha256:5cfea45fcd999b195827d04aaf67ca8a6de59098a8287a23ea4def322681748d"
+            },
+            "requestedRole": "sh2.module-control/1",
+            "stage": "bootstrap"
+          },
+          "buildID": {
+            "actualField": "buildID",
+            "code": "ComponentAdmission",
+            "executed": false,
+            "expectedField": "buildID",
+            "input": {
+              ".manifest.json": "sha256:7d5cdf2dec2f9099d1ca1f0e37edef52d0edb4e67607044a401062ac11478b88",
+              ".sh2.json": "sha256:d7112c636cb1d848d7fccc1ab1f0a999ae95986e8a6523a8cba4d78630b53119",
+              "ELF": "sha256:5cfea45fcd999b195827d04aaf67ca8a6de59098a8287a23ea4def322681748d"
+            },
+            "requestedRole": "sh2.module-control/1",
+            "stage": "bootstrap"
+          },
+          "changedImage": {
+            "actualField": "elfHash",
+            "code": "ComponentAdmission",
+            "executed": false,
+            "expectedField": "elfHash",
+            "input": {
+              ".manifest.json": "sha256:7d5cdf2dec2f9099d1ca1f0e37edef52d0edb4e67607044a401062ac11478b88",
+              ".sh2.json": "sha256:7f6b61622c22daa8428c1ae520a0690bcc3da7efc926168168267bf265c721e1",
+              "ELF": "sha256:212175b427af807541b9497b5facd5d9c0cce1ead926392ad34d4f880489de1c"
+            },
+            "requestedRole": "sh2.module-control/1",
+            "stage": "bootstrap"
+          },
+          "interface": {
+            "actualField": "interface",
+            "code": "ComponentAdmission",
+            "executed": false,
+            "expectedField": "interface",
+            "input": {
+              ".manifest.json": "sha256:7d5cdf2dec2f9099d1ca1f0e37edef52d0edb4e67607044a401062ac11478b88",
+              ".sh2.json": "sha256:a8f6c5c8a05ea939f239caa2f2bb2858eb1c8c88b594ecd58dc2bb1667a67626",
+              "ELF": "sha256:5cfea45fcd999b195827d04aaf67ca8a6de59098a8287a23ea4def322681748d"
+            },
+            "requestedRole": "sh2.module-control/1",
+            "stage": "bootstrap"
+          },
+          "ordinaryCompilerRole": {
+            "code": "CompilerIdentity",
+            "exit": 1,
+            "published": false
+          },
+          "parent": {
+            "actualField": "parent",
+            "code": "ComponentAdmission",
+            "executed": false,
+            "expectedField": "parent",
+            "input": {
+              ".manifest.json": "sha256:7d5cdf2dec2f9099d1ca1f0e37edef52d0edb4e67607044a401062ac11478b88",
+              ".sh2.json": "sha256:44abf12369e06da5b6ef94f4d7bdca0102d77b0f3c66de10bd41a29ae9f8add3",
+              "ELF": "sha256:5cfea45fcd999b195827d04aaf67ca8a6de59098a8287a23ea4def322681748d"
+            },
+            "requestedRole": "sh2.module-control/1",
+            "stage": "bootstrap"
+          },
+          "profile": {
+            "actualField": "profile",
+            "code": "ComponentAdmission",
+            "executed": false,
+            "expectedField": "profile",
+            "input": {
+              ".manifest.json": "sha256:7d5cdf2dec2f9099d1ca1f0e37edef52d0edb4e67607044a401062ac11478b88",
+              ".sh2.json": "sha256:360db52104c9d111d7d7dfeeb9b16f6982d5801685d591496fe6405d207a1a56",
+              "ELF": "sha256:5cfea45fcd999b195827d04aaf67ca8a6de59098a8287a23ea4def322681748d"
+            },
+            "requestedRole": "sh2.module-control/1",
+            "stage": "bootstrap"
+          },
+          "provenance": {
+            "actualField": "provenance",
+            "code": "ComponentAdmission",
+            "executed": false,
+            "expectedField": "provenance",
+            "input": {
+              ".manifest.json": "sha256:7d5cdf2dec2f9099d1ca1f0e37edef52d0edb4e67607044a401062ac11478b88",
+              ".sh2.json": "sha256:e5ed017fd4f2f5c1358d99d98a8f2b558dc0cbe9386bdb4639e17d86e04146ce",
+              "ELF": "sha256:5cfea45fcd999b195827d04aaf67ca8a6de59098a8287a23ea4def322681748d"
+            },
+            "requestedRole": "sh2.module-control/1",
+            "stage": "bootstrap"
+          },
+          "rehashedManifest": {
+            "actualField": "manifestHash",
+            "code": "ComponentAdmission",
+            "executed": false,
+            "expectedField": "manifestHash",
+            "input": {
+              ".manifest.json": "sha256:95c3584e7fe8d382a8fb811119f9ced33e7d71be2693ff2d19e73ecfbb963952",
+              ".sh2.json": "sha256:7f6b61622c22daa8428c1ae520a0690bcc3da7efc926168168267bf265c721e1",
+              "ELF": "sha256:212175b427af807541b9497b5facd5d9c0cce1ead926392ad34d4f880489de1c"
+            },
+            "requestedRole": "sh2.module-control/1",
+            "stage": "bootstrap"
+          },
+          "rehashedManifestAndClaim": {
+            "actualField": "buildID",
+            "code": "ComponentAdmission",
+            "executed": false,
+            "expectedField": "buildID",
+            "input": {
+              ".manifest.json": "sha256:95c3584e7fe8d382a8fb811119f9ced33e7d71be2693ff2d19e73ecfbb963952",
+              ".sh2.json": "sha256:a62ac38346172ef4767e9c495ba3a9fe13a4b6b68f868084afd790b35822ce8e",
+              "ELF": "sha256:212175b427af807541b9497b5facd5d9c0cce1ead926392ad34d4f880489de1c"
+            },
+            "requestedRole": "sh2.module-control/1",
+            "stage": "bootstrap"
+          },
+          "role": {
+            "actualField": "role",
+            "code": "ComponentAdmission",
+            "executed": false,
+            "expectedField": "role",
+            "input": {
+              ".manifest.json": "sha256:7d5cdf2dec2f9099d1ca1f0e37edef52d0edb4e67607044a401062ac11478b88",
+              ".sh2.json": "sha256:a83a4ed8a73a6d18a860c2c475c3979ec86b028c644771c953ddaa38347e78c3",
+              "ELF": "sha256:5cfea45fcd999b195827d04aaf67ca8a6de59098a8287a23ea4def322681748d"
+            },
+            "requestedRole": "sh2.module-control/1",
+            "stage": "bootstrap"
+          },
+          "sources": {
+            "actualField": "sources",
+            "code": "ComponentAdmission",
+            "executed": false,
+            "expectedField": "sources",
+            "input": {
+              ".manifest.json": "sha256:7d5cdf2dec2f9099d1ca1f0e37edef52d0edb4e67607044a401062ac11478b88",
+              ".sh2.json": "sha256:34f98fca8c03355cc706264a2e95ab166b65027dbb5f9a58867ef79b9a84004e",
+              "ELF": "sha256:5cfea45fcd999b195827d04aaf67ca8a6de59098a8287a23ea4def322681748d"
+            },
+            "requestedRole": "sh2.module-control/1",
+            "stage": "bootstrap"
+          },
+          "subsequentLinkResolution": {
+            "actualField": "elfHash",
+            "code": "ComponentAdmission",
+            "executed": false,
+            "expectedField": "elfHash",
+            "input": {
+              ".manifest.json": "sha256:7d5cdf2dec2f9099d1ca1f0e37edef52d0edb4e67607044a401062ac11478b88",
+              ".sh2.json": "sha256:7f6b61622c22daa8428c1ae520a0690bcc3da7efc926168168267bf265c721e1",
+              "ELF": "sha256:212175b427af807541b9497b5facd5d9c0cce1ead926392ad34d4f880489de1c"
+            },
+            "requestedRole": "sh2.module-control/1",
+            "stage": "bootstrap"
+          },
+          "target": {
+            "actualField": "target",
+            "code": "ComponentAdmission",
+            "executed": false,
+            "expectedField": "target",
+            "input": {
+              ".manifest.json": "sha256:7d5cdf2dec2f9099d1ca1f0e37edef52d0edb4e67607044a401062ac11478b88",
+              ".sh2.json": "sha256:eaea922301ae31421523edc766581ba6484483fe46e372f9ead2a83ad2dead0b",
+              "ELF": "sha256:5cfea45fcd999b195827d04aaf67ca8a6de59098a8287a23ea4def322681748d"
+            },
+            "requestedRole": "sh2.module-control/1",
+            "stage": "bootstrap"
+          },
+          "tools": {
+            "actualField": "tools",
+            "code": "ComponentAdmission",
+            "executed": false,
+            "expectedField": "tools",
+            "input": {
+              ".manifest.json": "sha256:7d5cdf2dec2f9099d1ca1f0e37edef52d0edb4e67607044a401062ac11478b88",
+              ".sh2.json": "sha256:75399012d2caa0c782037f231fa7558d481261a5b21f38bb5a058a5566ecf248",
+              "ELF": "sha256:5cfea45fcd999b195827d04aaf67ca8a6de59098a8287a23ea4def322681748d"
+            },
+            "requestedRole": "sh2.module-control/1",
+            "stage": "bootstrap"
+          },
+          "wrongRequestedRole": {
+            "actualField": "role",
+            "code": "ComponentAdmission",
+            "executed": false,
+            "expectedField": "role",
+            "input": {
+              ".manifest.json": "sha256:7d5cdf2dec2f9099d1ca1f0e37edef52d0edb4e67607044a401062ac11478b88",
+              ".sh2.json": "sha256:7f6b61622c22daa8428c1ae520a0690bcc3da7efc926168168267bf265c721e1",
+              "ELF": "sha256:5cfea45fcd999b195827d04aaf67ca8a6de59098a8287a23ea4def322681748d"
+            },
+            "requestedRole": "compiler",
+            "stage": "bootstrap"
+          }
+        },
+        "format": "AURA.SH2.T6/1",
+        "historicalRecovery": {
+          "archiveBuildID": "sha256:c775e1b672ef8b7823e7124d556a29c7853006aa512582f7e2f6d669af47b072",
+          "command": [
+            "sh",
+            "aura",
+            "build-compiler",
+            "--output",
+            "$RECOVERED_R9"
+          ],
+          "elfHash": "sha256:5763da4ce94acffc78e5a2280cd081d9b2c2355f4dc8d2fc40ad74003a448613",
+          "exit": 0,
+          "localRebuild": {
+            "artifactHash": "sha256:5763da4ce94acffc78e5a2280cd081d9b2c2355f4dc8d2fc40ad74003a448613",
+            "buildID": "sha256:65be2816e0f9df0c17a2d0fcf8321fa47f77be7b4614d7c9f6f8cf8e7bc25689",
+            "verifiedUnits": [
+              "allocation",
+              "core1",
+              "flow",
+              "generics",
+              "memory",
+              "system",
+              "tasks"
+            ]
+          },
+          "publishedFrom": "evidence/core1/r9-products.zip",
+          "version": "AURA Core1 Compiler R9/1; producer Core1 R7/1"
+        },
+        "successAfterFileMutation": {
+          "exit": 0,
+          "inputHash": "sha256:6bd04d6064921e286a802f65221eaae742ca649dc2c052a87a30c2437c631246",
+          "responseHash": "sha256:25999f9c6fda7cd82b7965731836472b13dfe155f727ecd07a082196be8ff90b",
+          "seals": 15
+        },
+        "successAfterLinkSwap": {
+          "exit": 0,
+          "inputHash": "sha256:6bd04d6064921e286a802f65221eaae742ca649dc2c052a87a30c2437c631246",
+          "responseHash": "sha256:25999f9c6fda7cd82b7965731836472b13dfe155f727ecd07a082196be8ff90b"
+        }
+      }
+    },
+    "boundary": {
+      "actualExit": 0,
+      "argv": [
+        "python3",
+        "-B",
+        "tests/core1/sh2_boundary.py",
+        "--component",
+        "/tmp/aura-sh2-qualification-uarq1hyq/participant/program",
+        "--output",
+        "/tmp/aura-sh2-qualification-uarq1hyq/boundary.json"
+      ],
+      "expectedExit": 0,
+      "result": {
+        "cases": {
+          "badUTF8": {
+            "actual": "Rejected",
+            "bytes": 1,
+            "expected": "Rejected",
+            "first": [
+              {
+                "code": "InvalidCJ1",
+                "detail": "map.cj1",
+                "reason": "InvalidCJ1",
+                "stage": "frontend"
+              }
+            ],
+            "invocation": "not-started",
+            "rawHash": "sha256:a8100ae6aa1940d0b663bb31cd466142ebbdbd5187131b92d93818987832eb89"
+          },
+          "bothKeys": {
+            "actual": "Rejected",
+            "bytes": 7240,
+            "expected": "Rejected",
+            "first": [
+              {
+                "code": "InvalidCJ1",
+                "detail": "map.cj1",
+                "reason": "InvalidCJ1",
+                "stage": "frontend"
+              }
+            ],
+            "invocation": "not-started",
+            "rawHash": "sha256:d3604e779bdb4026b2be10e65b72993611813dcb5209749b4109e1700a7df777"
+          },
+          "duplicateFunction": {
+            "actual": "Rejected",
+            "bytes": 6543,
+            "declarationCount": 11,
+            "expected": "Rejected",
+            "first": [
+              {
+                "code": "DuplicateDefinition",
+                "detail": "mapCode",
+                "reason": "DuplicateDefinition",
+                "stage": "semantic"
+              }
+            ],
+            "invocation": "returned",
+            "metadataHash": "sha256:80a17be8388cabd4a1cb58124f3e520e782bfe75092347fc5b3d625b525afda6",
+            "modelHash": "sha256:e69c3a00bb618822067038466eb7bb94400c596fea5351dae65c8ad977aab1a7",
+            "rawHash": "sha256:e69c3a00bb618822067038466eb7bb94400c596fea5351dae65c8ad977aab1a7"
+          },
+          "duplicateType": {
+            "actual": "Rejected",
+            "bytes": 6236,
+            "declarationCount": 4,
+            "expected": "Rejected",
+            "first": [
+              {
+                "code": "DuplicateDefinition",
+                "detail": "MapWindow",
+                "reason": "DuplicateDefinition",
+                "stage": "semantic"
+              }
+            ],
+            "invocation": "returned",
+            "metadataHash": "sha256:6765395cebc3444d82c76335cf4e789aa593b8cc2c6e75475e79067000d7d070",
+            "modelHash": "sha256:5f925b464d48ff3759c9d95c0cd01fa23915436f51fcd46beb4122860a2e0f9a",
+            "rawHash": "sha256:5f925b464d48ff3759c9d95c0cd01fa23915436f51fcd46beb4122860a2e0f9a"
+          },
+          "escapedId": {
+            "actual": "Accepted",
+            "bytes": 7228,
+            "declarationCount": 11,
+            "expected": "Accepted",
+            "first": [],
+            "invocation": "returned",
+            "metadataHash": "sha256:3211ed759a767a7dd1a7bb5a8c20cc5d72bb49b6d08be86b0e70ce2ba247597a",
+            "modelHash": "sha256:ecafe75462fce9fc2ab585ea82b32dbe6afb5a1d1b25017457bc36609684e840",
+            "rawHash": "sha256:fc89dc69bd9ed271d596f3895cdaf141d84e1447f5cadc3ef93c16e18577184f"
+          },
+          "escapedKeyA": {
+            "actual": "Rejected",
+            "bytes": 7234,
+            "declarationCount": 0,
+            "expected": "Rejected",
+            "first": [
+              {
+                "code": "InvalidCore1CJ1",
+                "detail": "expected fields id, types, functions",
+                "reason": "InvalidCore1CJ1",
+                "stage": "frontend"
+              }
+            ],
+            "invocation": "returned",
+            "metadataHash": "sha256:1c6de79fef68426cb48a79c9dde57018a3316571311f2631bce21e79fb4fe54b",
+            "modelHash": "sha256:5c545dca4fda4d87a33cc49ee2741f88270e5133f531ea41c052f2a9b1baa975",
+            "rawHash": "sha256:0a9a012215507cb0de1b8ee8192fc654ba95a75fc697bd147de3868f4db2d246"
+          },
+          "keyA": {
+            "actual": "Rejected",
+            "bytes": 7229,
+            "declarationCount": 0,
+            "expected": "Rejected",
+            "first": [
+              {
+                "code": "InvalidCore1CJ1",
+                "detail": "expected fields id, types, functions",
+                "reason": "InvalidCore1CJ1",
+                "stage": "frontend"
+              }
+            ],
+            "invocation": "returned",
+            "metadataHash": "sha256:1c6de79fef68426cb48a79c9dde57018a3316571311f2631bce21e79fb4fe54b",
+            "modelHash": "sha256:5c545dca4fda4d87a33cc49ee2741f88270e5133f531ea41c052f2a9b1baa975",
+            "rawHash": "sha256:c72fce0e716a3585442ea0cdecacea1352de1e21f2a39c0983f08e79115e2787"
+          },
+          "moduleAtLimit": {
+            "actual": "Rejected",
+            "bytes": 1048576,
+            "expected": "Rejected",
+            "first": [
+              {
+                "code": "InvalidCore1CJ1",
+                "detail": "module set exceeds project budget",
+                "reason": "InvalidCore1CJ1",
+                "stage": "frontend"
+              }
+            ],
+            "invocation": "not-started",
+            "rawHash": "sha256:29bef37c43c8f8c01faea157427bebc9317e05d57c554d1925b96223405d5af3"
+          },
+          "moduleOverLimit": {
+            "actual": "Rejected",
+            "bytes": 1048577,
+            "expected": "Rejected",
+            "first": [
+              {
+                "code": "InvalidCore1CJ1",
+                "detail": "module exceeds Core1 document budget",
+                "reason": "InvalidCore1CJ1",
+                "stage": "frontend"
+              }
+            ],
+            "invocation": "not-started",
+            "rawHash": "sha256:6f2436609b5e15204bc3e0e81bd0cbd9e5a62f79a8c3881f344bf325ece1c2d0"
+          },
+          "over16KiB": {
+            "actual": "Accepted",
+            "bytes": 20480,
+            "declarationCount": 11,
+            "expected": "Accepted",
+            "first": [],
+            "invocation": "returned",
+            "metadataHash": "sha256:3211ed759a767a7dd1a7bb5a8c20cc5d72bb49b6d08be86b0e70ce2ba247597a",
+            "modelHash": "sha256:ecafe75462fce9fc2ab585ea82b32dbe6afb5a1d1b25017457bc36609684e840",
+            "rawHash": "sha256:7b539fd262dab2b3173e5a2f899d032522a399f771ceb7ac15102e1abccfefc9"
+          },
+          "projectAtLimit": {
+            "actual": "Accepted",
+            "bytes": 999985,
+            "declarationCount": 11,
+            "expected": "Accepted",
+            "first": [],
+            "invocation": "returned",
+            "metadataHash": "sha256:3211ed759a767a7dd1a7bb5a8c20cc5d72bb49b6d08be86b0e70ce2ba247597a",
+            "modelHash": "sha256:ecafe75462fce9fc2ab585ea82b32dbe6afb5a1d1b25017457bc36609684e840",
+            "rawHash": "sha256:20bb4fa50cab20ba3fbf7cf8c05ddce1975dec16d69e8033c143accc410dcab9"
+          },
+          "projectOverLimit": {
+            "actual": "Rejected",
+            "bytes": 999986,
+            "expected": "Rejected",
+            "first": [
+              {
+                "code": "InvalidCore1CJ1",
+                "detail": "module set exceeds project budget",
+                "reason": "InvalidCore1CJ1",
+                "stage": "frontend"
+              }
+            ],
+            "invocation": "not-started",
+            "rawHash": "sha256:079f2cec48db6a47052e5f7bc14ef3178caf4a7d1fe741aab655556e05e3ea69"
+          },
+          "real": {
+            "actual": "Accepted",
+            "bytes": 7223,
+            "declarationCount": 11,
+            "expected": "Accepted",
+            "first": [],
+            "invocation": "returned",
+            "metadataHash": "sha256:3211ed759a767a7dd1a7bb5a8c20cc5d72bb49b6d08be86b0e70ce2ba247597a",
+            "modelHash": "sha256:ecafe75462fce9fc2ab585ea82b32dbe6afb5a1d1b25017457bc36609684e840",
+            "rawHash": "sha256:d529387d335ab9bd8f9f0c84f7af8284317fc2d42b6c74da51830c9eea58f7be"
+          },
+          "separateTables": {
+            "actual": "Accepted",
+            "bytes": 6231,
+            "declarationCount": 12,
+            "expected": "Accepted",
+            "first": [],
+            "invocation": "returned",
+            "metadataHash": "sha256:6e0e82e3df3701ec8fe0a9682f07be617034da8728ce11447675d8ffce048398",
+            "modelHash": "sha256:4f8c63c63e725972b6e2dd47d116d50f52232d110f5d333c97a942ddab1535c8",
+            "rawHash": "sha256:4f8c63c63e725972b6e2dd47d116d50f52232d110f5d333c97a942ddab1535c8"
+          },
+          "singleSurrogate": {
+            "actual": "Rejected",
+            "bytes": 7222,
+            "declarationCount": 4,
+            "expected": "Rejected",
+            "first": [
+              {
+                "code": "InvalidCore1CJ1",
+                "detail": "invalid identifier",
+                "reason": "InvalidCore1CJ1",
+                "stage": "frontend"
+              }
+            ],
+            "invocation": "returned",
+            "metadataHash": "sha256:94c65326dbfa878095bc3620bbfc62704c5f40c864cd29e48efb9fc6607cf6fd",
+            "modelHash": null,
+            "rawHash": "sha256:8387de22d6d9e0ef30ea417796a95c1de6a68c894eff213064d6ab1f8d79c23e"
+          },
+          "space": {
+            "actual": "Accepted",
+            "bytes": 7223,
+            "declarationCount": 11,
+            "expected": "Accepted",
+            "first": [],
+            "invocation": "returned",
+            "metadataHash": "sha256:3211ed759a767a7dd1a7bb5a8c20cc5d72bb49b6d08be86b0e70ce2ba247597a",
+            "modelHash": "sha256:ecafe75462fce9fc2ab585ea82b32dbe6afb5a1d1b25017457bc36609684e840",
+            "rawHash": "sha256:fa6311abc63e5563851f38a01735b2f005b8aef0b14e49fe5e8cae279aec3a32"
+          },
+          "surrogatePair": {
+            "actual": "Rejected",
+            "bytes": 7228,
+            "declarationCount": 4,
+            "expected": "Rejected",
+            "first": [
+              {
+                "code": "InvalidCore1CJ1",
+                "detail": "invalid identifier",
+                "reason": "InvalidCore1CJ1",
+                "stage": "frontend"
+              }
+            ],
+            "invocation": "returned",
+            "metadataHash": "sha256:94c65326dbfa878095bc3620bbfc62704c5f40c864cd29e48efb9fc6607cf6fd",
+            "modelHash": "sha256:5843f0e145ee0b7d5d7017f6f85f8ffc105689eb333e509694f29e41d9cec0ef",
+            "rawHash": "sha256:9b054fe3424dae2e4ad136b3ba8230de0fd2e4d2fe4eadb8bde1f929c3df6b6c"
+          },
+          "truncatedJSON": {
+            "actual": "Rejected",
+            "bytes": 7221,
+            "expected": "Rejected",
+            "first": [
+              {
+                "code": "InvalidCJ1",
+                "detail": "map.cj1",
+                "reason": "InvalidCJ1",
+                "stage": "frontend"
+              }
+            ],
+            "invocation": "not-started",
+            "rawHash": "sha256:602dc6bd9ee38bf8d9643eb4a52ad2dfa96530bab126800620e1013e569a39ea"
+          },
+          "twoDefects": {
+            "actual": "Rejected",
+            "bytes": 6628,
+            "declarationCount": 4,
+            "expected": "Rejected",
+            "first": [
+              {
+                "code": "DuplicateDefinition",
+                "detail": "MapWindow",
+                "reason": "DuplicateDefinition",
+                "stage": "semantic"
+              }
+            ],
+            "invocation": "returned",
+            "metadataHash": "sha256:6765395cebc3444d82c76335cf4e789aa593b8cc2c6e75475e79067000d7d070",
+            "modelHash": "sha256:a6e47a0789ec6846b888120dba406fe291bd5c5529cca2710935e4532bd5ad91",
+            "rawHash": "sha256:a6e47a0789ec6846b888120dba406fe291bd5c5529cca2710935e4532bd5ad91"
+          },
+          "u64Max": {
+            "actual": "Accepted",
+            "bytes": 6250,
+            "declarationCount": 12,
+            "expected": "Accepted",
+            "first": [],
+            "invocation": "returned",
+            "metadataHash": "sha256:6e0e82e3df3701ec8fe0a9682f07be617034da8728ce11447675d8ffce048398",
+            "modelHash": "sha256:fba8be9112acccd919170f0e3f167cf249021197fd5c69c458395066383fa86d",
+            "rawHash": "sha256:fba8be9112acccd919170f0e3f167cf249021197fd5c69c458395066383fa86d"
+          },
+          "u64Next": {
+            "actual": "Rejected",
+            "bytes": 6250,
+            "expected": "Rejected",
+            "first": [
+              {
+                "code": "InvalidCJ1",
+                "detail": "map.cj1",
+                "reason": "InvalidCJ1",
+                "stage": "frontend"
+              }
+            ],
+            "invocation": "not-started",
+            "rawHash": "sha256:177ee9f910992257ca921481aaf99db573f2f70ed7aee7b89ffe886543b6099d"
+          },
+          "utf8Scalar": {
+            "actual": "Rejected",
+            "bytes": 7220,
+            "declarationCount": 4,
+            "expected": "Rejected",
+            "first": [
+              {
+                "code": "InvalidCore1CJ1",
+                "detail": "invalid identifier",
+                "reason": "InvalidCore1CJ1",
+                "stage": "frontend"
+              }
+            ],
+            "invocation": "returned",
+            "metadataHash": "sha256:94c65326dbfa878095bc3620bbfc62704c5f40c864cd29e48efb9fc6607cf6fd",
+            "modelHash": "sha256:5843f0e145ee0b7d5d7017f6f85f8ffc105689eb333e509694f29e41d9cec0ef",
+            "rawHash": "sha256:d0ceaaddc88a6d2775055726069de4509d13f4e6382ec7eb3c4be934ba46bd6a"
+          }
+        },
+        "oracle": "sha256:5124ff7bd60653713e732bb0ac4e2472a134d9a3d7889a390e3e0d5c18b47b18",
+        "snapshot": {
+          "closed": "SH2StaleReference",
+          "first": {
+            "key": "MapWindow",
+            "kind": "type",
+            "ordinal": 0,
+            "qualified": "memoryMap.MapWindow"
+          },
+          "foreign": "SH2StaleReference",
+          "tableBytesAfter": 168,
+          "tableBytesBefore": 72
+        },
+        "sourceReplacement": {
+          "expectedAndActual": [
+            "sha256:d529387d335ab9bd8f9f0c84f7af8284317fc2d42b6c74da51830c9eea58f7be",
+            "sha256:fa6311abc63e5563851f38a01735b2f005b8aef0b14e49fe5e8cae279aec3a32"
+          ]
+        }
+      }
+    },
+    "golden": {
+      "actualExit": 0,
+      "argv": [
+        "python3",
+        "-B",
+        "tests/core1/sh2_golden.py"
+      ],
+      "expectedExit": 0,
+      "result": "Verified 22 module cases and 12 reader/budget cases."
+    },
+    "historical": {
+      "actualExit": 0,
+      "argv": [
+        "python3",
+        "-B",
+        "tests/core1/sh2_golden.py",
+        "--historical"
+      ],
+      "expectedExit": 0,
+      "result": "Verified 22 module cases and 12 reader/budget cases."
+    },
+    "prepare": {
+      "actualExit": 0,
+      "argv": [
+        "python3",
+        "-B",
+        "tools/sh2_prepare.py",
+        "--output",
+        "/tmp/aura-sh2-qualification-uarq1hyq/participant/program"
+      ],
+      "expectedExit": 0,
+      "result": {
+        "buildID": "sha256:934eadd9e481cde1cfacef3d9289ab81c812c9adc4fec84902294c220d9fba2e",
+        "elfHash": "sha256:5cfea45fcd999b195827d04aaf67ca8a6de59098a8287a23ea4def322681748d",
+        "environment": {
+          "LANG": "C",
+          "LC_ALL": "C",
+          "PATH": "/usr/bin:/bin",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONHASHSEED": "0"
+        },
+        "mode": "reproduction",
+        "parentGit": "0a22a2cd195712aea44bd6eaa7d6258bc2f70961",
+        "status": "Accepted",
+        "verifierRoot": "sha256:928c37c0ae4c5477789a07370c570f9319fae135fa880e1c737e893cc26cb5e6"
+      }
+    },
+    "products": {
+      "actualExit": 0,
+      "argv": [
+        "python3",
+        "-B",
+        "tests/core1/sh2_products.py",
+        "--component",
+        "/tmp/aura-sh2-qualification-uarq1hyq/participant/program",
+        "--output",
+        "/tmp/aura-sh2-qualification-uarq1hyq/products.json"
+      ],
+      "expectedExit": 0,
+      "result": {
+        "T7": {
+          "buildExit": 0,
+          "damage": {
+            "program": {
+              "actual": "ELFIdentity",
+              "after": "sha256:e91fe3225bb733949f9d5635dbcae65cae7e3ab75435037be1492c643fc83308",
+              "before": "sha256:4fd7655c9e4c314030c32937fe3f7baa92c79f423cd422a57bebf037dca0347e",
+              "exit": 1,
+              "expected": "ELFIdentity",
+              "previousVerifyExit": 0
+            },
+            "structured.o": {
+              "actual": "ObjectIdentity",
+              "after": "sha256:c18cd298dec9e1448700f1e2ec03f3f6385b5c4d1306cd7cbbc1399db83c6ba5",
+              "before": "sha256:89077eeebd1e61251f2bc4c768f0f51cc1478b9bc0ce710217ea77f608fa8f41",
+              "exit": 1,
+              "expected": "ObjectIdentity",
+              "previousVerifyExit": 0
+            }
+          },
+          "duplicate": {
+            "exit": 1,
+            "expected": "DuplicateDefinition",
+            "lastAccepted": "frontend",
+            "rawHash": "sha256:c4caf5215f34604bf4eb01a094cddccf592cd06a48cd16743b4d25104f2650b1",
+            "returned": {
+              "declarations": [
+                {
+                  "key": "MapWindow",
+                  "kind": "type",
+                  "ordinal": 0,
+                  "qualified": "memoryMap.MapWindow"
+                },
+                {
+                  "key": "MapEntry",
+                  "kind": "type",
+                  "ordinal": 1,
+                  "qualified": "memoryMap.MapEntry"
+                },
+                {
+                  "key": "MapRun",
+                  "kind": "type",
+                  "ordinal": 2,
+                  "qualified": "memoryMap.MapRun"
+                },
+                {
+                  "key": "MapStatus",
+                  "kind": "type",
+                  "ordinal": 3,
+                  "qualified": "memoryMap.MapStatus"
+                },
+                {
+                  "key": "mapCode",
+                  "kind": "function",
+                  "ordinal": 4,
+                  "qualified": "memoryMap.mapCode"
+                },
+                {
+                  "key": "mapWindowStatus",
+                  "kind": "function",
+                  "ordinal": 5,
+                  "qualified": "memoryMap.mapWindowStatus"
+                },
+                {
+                  "key": "mapEarlier",
+                  "kind": "function",
+                  "ordinal": 6,
+                  "qualified": "memoryMap.mapEarlier"
+                },
+                {
+                  "key": "mapSort",
+                  "kind": "function",
+                  "ordinal": 7,
+                  "qualified": "memoryMap.mapSort"
+                },
+                {
+                  "key": "mapAppend",
+                  "kind": "function",
+                  "ordinal": 8,
+                  "qualified": "memoryMap.mapAppend"
+                },
+                {
+                  "key": "mapNormalize",
+                  "kind": "function",
+                  "ordinal": 9,
+                  "qualified": "memoryMap.mapNormalize"
+                },
+                {
+                  "key": "mapPopulate",
+                  "kind": "function",
+                  "ordinal": 10,
+                  "qualified": "memoryMap.mapPopulate"
+                }
+              ],
+              "diagnostics": [
+                {
+                  "code": "DuplicateDefinition",
+                  "detail": "mapCode",
+                  "reason": "DuplicateDefinition",
+                  "stage": "semantic"
+                }
+              ],
+              "lastAccepted": "frontend",
+              "module": "memoryMap",
+              "status": "Rejected"
+            }
+          },
+          "explicitOrdinaryRecovery": "sha256:4aab914f79b9f2866a68de173c95f03fc1a15ccc45891cb698a58adaf5a12708",
+          "externalVerifyExit": 0,
+          "previousAfterRefusal": "d2ddfd5c30c4c8c9ab9397e2b6da83c4e88f801980ba4e9f66181281f670aad6",
+          "previousBefore": "d2ddfd5c30c4c8c9ab9397e2b6da83c4e88f801980ba4e9f66181281f670aad6",
+          "readerBeforeCall": {
+            "code": "InvalidCJ1",
+            "detail": "map.cj1",
+            "reason": "InvalidCJ1",
+            "sh2Invocation": "not-started",
+            "stage": "frontend"
+          },
+          "trusted": {
+            "artifactHash": "sha256:4fd7655c9e4c314030c32937fe3f7baa92c79f423cd422a57bebf037dca0347e",
+            "buildID": "sha256:d2ddfd5c30c4c8c9ab9397e2b6da83c4e88f801980ba4e9f66181281f670aad6",
+            "root": "sha256:37bf0d09d96a421e0fac50f5a345e9ce604d3f59b6e0aa1c5d378d86b6b3edfe",
+            "status": "Accepted"
+          }
+        },
+        "T9": {
+          "allIntermediateHashesEqual": true,
+          "controlled": {
+            "buildID": "sha256:d2ddfd5c30c4c8c9ab9397e2b6da83c4e88f801980ba4e9f66181281f670aad6",
+            "current": "d2ddfd5c30c4c8c9ab9397e2b6da83c4e88f801980ba4e9f66181281f670aad6",
+            "elf": "sha256:4fd7655c9e4c314030c32937fe3f7baa92c79f423cd422a57bebf037dca0347e",
+            "files": {
+              "input-module-0.cj1": "sha256:917f93829c58e8f14de4e80ba30302054e5c5b4e3f2b225353b123e46189b1ad",
+              "input-module-1.cj1": "sha256:d529387d335ab9bd8f9f0c84f7af8284317fc2d42b6c74da51830c9eea58f7be",
+              "input-module-2.cj1": "sha256:8bbe4d6c68d971e39ca5f25f187dffd9e7b13aa4c1682d86b736d57f26d2cfc2",
+              "input-project.cj1": "sha256:ef414a56d7c5b95c7cc91ff3bf433e5938b6bd96edb5a7fb037734caff1edfdc",
+              "lowering-map.json": "sha256:bdb4cda5f4397b6618035ce1c63cd4683c740fb647ecd2b71c5b38f7853cf5c6",
+              "native-control.json": "sha256:8ad4c11ee140be049637eaab28f9c936da2878385e0f5c98bf71cc27cb764bd1",
+              "native-machine.json": "sha256:d89ad98f753d2005b23c8171b91e1102fe14b19f3f061c23cff48796029b99eb",
+              "provenance.json": "sha256:2b23d5cde751613e4b84d2885d8f4f3464b40ec6bc5193f035f8513b705fa193",
+              "resolved.cj1": "sha256:79219836c6bdb8652cc434aab6613473d8dc895d1cbac047bd4a18c1fbd20cea",
+              "runtime-link.json": "sha256:1d9c7c98bfef769690148b508b5ac9301ddc788334d95e6ef76c1fa30dde8b0b",
+              "semantic-plan.json": "sha256:824ab0c9be7cbb865ce6352b12f35ea63911c5b725c828e68e953ef99cf467f2",
+              "sh2-module.json": "sha256:fea77370462a098e5f80e0ef2e3f04d596980c0fc895819fbaf36711f9bcdc44",
+              "sir.json": "sha256:583e7758feefc6a4af6a62a1e20f45d74409a0a93227ac19ef5f47156527758f",
+              "structured-runtime.o": "sha256:828541e94c4e5d9dcb2a93c312a31f1d86efd242fed53ceddfab98c4276e8d19",
+              "structured.o": "sha256:89077eeebd1e61251f2bc4c768f0f51cc1478b9bc0ce710217ea77f608fa8f41",
+              "structured.s": "sha256:1403aa26aff2aa826eef8d7f378699c8af49d85dfdf4bfbb0be98437457f1576"
+            },
+            "manifest": "sha256:c48096914e716b5fc27a48a18681d92e05224a07c4bc5f8dd533e555e9898db9"
+          },
+          "environment": {
+            "OUTPUT": "/tmp/aura-sh2-products-di4g1b8j/first/program",
+            "PROJECT": "/tmp/aura-sh2-qualified-checkout-20261211/examples/physical-memory/project.cj1",
+            "TRUSTED_PRODUCT_BUILD_ID": "sha256:d2ddfd5c30c4c8c9ab9397e2b6da83c4e88f801980ba4e9f66181281f670aad6"
+          },
+          "independentClean": "sha256:d2ddfd5c30c4c8c9ab9397e2b6da83c4e88f801980ba4e9f66181281f670aad6",
+          "ordinary": "sha256:4aab914f79b9f2866a68de173c95f03fc1a15ccc45891cb698a58adaf5a12708",
+          "repeated": "sha256:d2ddfd5c30c4c8c9ab9397e2b6da83c4e88f801980ba4e9f66181281f670aad6"
+        },
+        "expected": "R16 pin and all intermediate bytes identical in independent directories and after recovery"
+      }
+    },
+    "r17": {
+      "actualExit": 0,
+      "argv": [
+        "python3",
+        "-B",
+        "tests/core1/sh2_r17.py",
+        "--component",
+        "/tmp/aura-sh2-qualification-uarq1hyq/participant/program",
+        "--output",
+        "/tmp/aura-sh2-qualification-uarq1hyq/r17.json"
+      ],
+      "expectedExit": 0,
+      "result": {
+        "afterConflict": {
+          "artifactHash": "sha256:012791ace13e3b5b6144a0ffc39dab4afb9178b4d697f31afad944177ff64eb3",
+          "current": "revisions/fcc090878b21042091e6f52d3ecd1a60c95e25cb1162d619901e4c4bc92cefea",
+          "history": [
+            {
+              "buildID": "sha256:f13b25376aeedff62f433fcd552b5e0538db18289beaea5be81295d90b071456",
+              "parent": "sha256:a07255e1074d24906ebac238382040d6f8cea1d5b9042ef5bd3ad48ff0aa9ff0",
+              "previousSourceHash": "sha256:79219836c6bdb8652cc434aab6613473d8dc895d1cbac047bd4a18c1fbd20cea",
+              "reason": "SH2 use inclusive start ordering",
+              "revision": "sha256:fcc090878b21042091e6f52d3ecd1a60c95e25cb1162d619901e4c4bc92cefea",
+              "sourceHash": "sha256:bd6e01cc31100aedc063dba1fdfc124648388496c41756c2ed5091bcf259b930",
+              "validation": "Accepted"
+            },
+            {
+              "buildID": "sha256:b431f4350ce56dd71d2e1fb9758df1e09ee96502023c17ec1d9bdab7943e5fb4",
+              "parent": null,
+              "previousSourceHash": null,
+              "reason": "SH2 OFF baseline",
+              "revision": "sha256:a07255e1074d24906ebac238382040d6f8cea1d5b9042ef5bd3ad48ff0aa9ff0",
+              "sourceHash": "sha256:79219836c6bdb8652cc434aab6613473d8dc895d1cbac047bd4a18c1fbd20cea",
+              "validation": "Accepted"
+            }
+          ],
+          "manifestHash": "sha256:968fbb0403cd4491ba72291de29f1ea2ac1b748af25bbb7fd73d85f7a91de785",
+          "revisionHash": "sha256:8fac82287eed49b3be6d800f7ab21d61f8ebf35a460edaa7f557e9806c5b0f8e",
+          "revisions": [
+            "a07255e1074d24906ebac238382040d6f8cea1d5b9042ef5bd3ad48ff0aa9ff0",
+            "fcc090878b21042091e6f52d3ecd1a60c95e25cb1162d619901e4c4bc92cefea"
+          ]
+        },
+        "afterRejection": {
+          "artifactHash": "sha256:012791ace13e3b5b6144a0ffc39dab4afb9178b4d697f31afad944177ff64eb3",
+          "current": "revisions/fcc090878b21042091e6f52d3ecd1a60c95e25cb1162d619901e4c4bc92cefea",
+          "history": [
+            {
+              "buildID": "sha256:f13b25376aeedff62f433fcd552b5e0538db18289beaea5be81295d90b071456",
+              "parent": "sha256:a07255e1074d24906ebac238382040d6f8cea1d5b9042ef5bd3ad48ff0aa9ff0",
+              "previousSourceHash": "sha256:79219836c6bdb8652cc434aab6613473d8dc895d1cbac047bd4a18c1fbd20cea",
+              "reason": "SH2 use inclusive start ordering",
+              "revision": "sha256:fcc090878b21042091e6f52d3ecd1a60c95e25cb1162d619901e4c4bc92cefea",
+              "sourceHash": "sha256:bd6e01cc31100aedc063dba1fdfc124648388496c41756c2ed5091bcf259b930",
+              "validation": "Accepted"
+            },
+            {
+              "buildID": "sha256:b431f4350ce56dd71d2e1fb9758df1e09ee96502023c17ec1d9bdab7943e5fb4",
+              "parent": null,
+              "previousSourceHash": null,
+              "reason": "SH2 OFF baseline",
+              "revision": "sha256:a07255e1074d24906ebac238382040d6f8cea1d5b9042ef5bd3ad48ff0aa9ff0",
+              "sourceHash": "sha256:79219836c6bdb8652cc434aab6613473d8dc895d1cbac047bd4a18c1fbd20cea",
+              "validation": "Accepted"
+            }
+          ],
+          "manifestHash": "sha256:968fbb0403cd4491ba72291de29f1ea2ac1b748af25bbb7fd73d85f7a91de785",
+          "revisionHash": "sha256:8fac82287eed49b3be6d800f7ab21d61f8ebf35a460edaa7f557e9806c5b0f8e",
+          "revisions": [
+            "a07255e1074d24906ebac238382040d6f8cea1d5b9042ef5bd3ad48ff0aa9ff0",
+            "fcc090878b21042091e6f52d3ecd1a60c95e25cb1162d619901e4c4bc92cefea"
+          ]
+        },
+        "afterSuccess": {
+          "artifactHash": "sha256:012791ace13e3b5b6144a0ffc39dab4afb9178b4d697f31afad944177ff64eb3",
+          "current": "revisions/fcc090878b21042091e6f52d3ecd1a60c95e25cb1162d619901e4c4bc92cefea",
+          "history": [
+            {
+              "buildID": "sha256:f13b25376aeedff62f433fcd552b5e0538db18289beaea5be81295d90b071456",
+              "parent": "sha256:a07255e1074d24906ebac238382040d6f8cea1d5b9042ef5bd3ad48ff0aa9ff0",
+              "previousSourceHash": "sha256:79219836c6bdb8652cc434aab6613473d8dc895d1cbac047bd4a18c1fbd20cea",
+              "reason": "SH2 use inclusive start ordering",
+              "revision": "sha256:fcc090878b21042091e6f52d3ecd1a60c95e25cb1162d619901e4c4bc92cefea",
+              "sourceHash": "sha256:bd6e01cc31100aedc063dba1fdfc124648388496c41756c2ed5091bcf259b930",
+              "validation": "Accepted"
+            },
+            {
+              "buildID": "sha256:b431f4350ce56dd71d2e1fb9758df1e09ee96502023c17ec1d9bdab7943e5fb4",
+              "parent": null,
+              "previousSourceHash": null,
+              "reason": "SH2 OFF baseline",
+              "revision": "sha256:a07255e1074d24906ebac238382040d6f8cea1d5b9042ef5bd3ad48ff0aa9ff0",
+              "sourceHash": "sha256:79219836c6bdb8652cc434aab6613473d8dc895d1cbac047bd4a18c1fbd20cea",
+              "validation": "Accepted"
+            }
+          ],
+          "manifestHash": "sha256:968fbb0403cd4491ba72291de29f1ea2ac1b748af25bbb7fd73d85f7a91de785",
+          "revisionHash": "sha256:8fac82287eed49b3be6d800f7ab21d61f8ebf35a460edaa7f557e9806c5b0f8e",
+          "revisions": [
+            "a07255e1074d24906ebac238382040d6f8cea1d5b9042ef5bd3ad48ff0aa9ff0",
+            "fcc090878b21042091e6f52d3ecd1a60c95e25cb1162d619901e4c4bc92cefea"
+          ]
+        },
+        "command": [
+          "python3",
+          "-B",
+          "tests/core1/sh2_r17.py",
+          "--component",
+          "$COMPONENT",
+          "--output",
+          "$OUTPUT"
+        ],
+        "component": "sha256:2ac6cb909fd3818338b747921fa47f7281871daf4ce6efc2a2ef5862ba153101",
+        "componentELF": "sha256:5cfea45fcd999b195827d04aaf67ca8a6de59098a8287a23ea4def322681748d",
+        "environment": {
+          "AURA_MAX_PROJECT_BYTES": null,
+          "AURA_MAX_SPECIALIZATIONS": null,
+          "AURA_SH2_COMPONENT": "/tmp/aura-sh2-qualification-uarq1hyq/participant/program",
+          "LC_ALL": "C",
+          "PYTHONHASHSEED": "11"
+        },
+        "events": [
+          {
+            "component": "OFF",
+            "exit": 0,
+            "request": {
+              "action": "Init",
+              "reason": "SH2 OFF baseline",
+              "source": "/tmp/aura-sh2-qualified-checkout-20261211/examples/physical-memory/project.cj1"
+            },
+            "revision": "sha256:a07255e1074d24906ebac238382040d6f8cea1d5b9042ef5bd3ad48ff0aa9ff0",
+            "status": "Accepted"
+          },
+          {
+            "component": "ON",
+            "exit": 0,
+            "request": {
+              "action": "History"
+            },
+            "revision": "sha256:a07255e1074d24906ebac238382040d6f8cea1d5b9042ef5bd3ad48ff0aa9ff0",
+            "status": "Accepted"
+          },
+          {
+            "component": "ON",
+            "exit": 0,
+            "request": {
+              "action": "Build"
+            },
+            "revision": "sha256:a07255e1074d24906ebac238382040d6f8cea1d5b9042ef5bd3ad48ff0aa9ff0",
+            "status": "Accepted"
+          },
+          {
+            "component": "ON",
+            "exit": 0,
+            "request": {
+              "action": "History"
+            },
+            "revision": "sha256:a07255e1074d24906ebac238382040d6f8cea1d5b9042ef5bd3ad48ff0aa9ff0",
+            "status": "Accepted"
+          },
+          {
+            "component": "ON",
+            "exit": 0,
+            "request": {
+              "action": "Query",
+              "kind": "function",
+              "name": "mapEarlier",
+              "relation": "find"
+            },
+            "revision": "sha256:a07255e1074d24906ebac238382040d6f8cea1d5b9042ef5bd3ad48ff0aa9ff0",
+            "status": "Accepted"
+          },
+          {
+            "component": "ON",
+            "exit": 0,
+            "request": {
+              "action": "Query",
+              "fields": [
+                "id",
+                "hash",
+                "name"
+              ],
+              "id": "ai:433d6d968c0d446fb65fd6a8dfed6cfb:function:4df7a597b9075ee37f37e541",
+              "limit": 1000,
+              "relation": "operations"
+            },
+            "revision": "sha256:a07255e1074d24906ebac238382040d6f8cea1d5b9042ef5bd3ad48ff0aa9ff0",
+            "status": "Accepted"
+          },
+          {
+            "component": "ON",
+            "exit": 0,
+            "request": {
+              "action": "Patch",
+              "baseRevision": "sha256:a07255e1074d24906ebac238382040d6f8cea1d5b9042ef5bd3ad48ff0aa9ff0",
+              "changes": [
+                {
+                  "expect": {
+                    "hash": "sha256:c889b98a35f01949936cc10b4f6037689862829c01175c0d21671a44f8715700"
+                  },
+                  "op": "replace",
+                  "target": "ai:433d6d968c0d446fb65fd6a8dfed6cfb:operation:559d2482f0820ebd8b443139",
+                  "value": [
+                    "<=",
+                    "a.start",
+                    "b.start"
+                  ]
+                }
+              ],
+              "reason": "SH2 use inclusive start ordering"
+            },
+            "revision": "sha256:fcc090878b21042091e6f52d3ecd1a60c95e25cb1162d619901e4c4bc92cefea",
+            "status": "Accepted"
+          },
+          {
+            "component": "ON",
+            "exit": 0,
+            "request": {
+              "action": "History"
+            },
+            "revision": "sha256:fcc090878b21042091e6f52d3ecd1a60c95e25cb1162d619901e4c4bc92cefea",
+            "status": "Accepted"
+          },
+          {
+            "component": "ON",
+            "exit": 0,
+            "request": {
+              "action": "Query",
+              "kind": "function",
+              "name": "mapEarlier",
+              "relation": "find"
+            },
+            "revision": "sha256:fcc090878b21042091e6f52d3ecd1a60c95e25cb1162d619901e4c4bc92cefea",
+            "status": "Accepted"
+          },
+          {
+            "component": "ON",
+            "exit": 0,
+            "request": {
+              "action": "Query",
+              "fields": [
+                "id",
+                "hash",
+                "name"
+              ],
+              "id": "ai:433d6d968c0d446fb65fd6a8dfed6cfb:function:4df7a597b9075ee37f37e541",
+              "limit": 1000,
+              "relation": "operations"
+            },
+            "revision": "sha256:fcc090878b21042091e6f52d3ecd1a60c95e25cb1162d619901e4c4bc92cefea",
+            "status": "Accepted"
+          },
+          {
+            "component": "tampered",
+            "exit": 1,
+            "request": {
+              "action": "Patch",
+              "baseRevision": "sha256:fcc090878b21042091e6f52d3ecd1a60c95e25cb1162d619901e4c4bc92cefea",
+              "changes": [
+                {
+                  "expect": {
+                    "hash": "sha256:e037191a78f02332416d4309752b19fff28e9822191bf4ee634eff0761248b43"
+                  },
+                  "op": "replace",
+                  "target": "ai:433d6d968c0d446fb65fd6a8dfed6cfb:operation:750b97aa939986bb2bc8081e",
+                  "value": [
+                    "<",
+                    "a.start",
+                    "b.start"
+                  ]
+                }
+              ],
+              "reason": "Must reject an unadmitted component"
+            },
+            "response": {
+              "action": "patch",
+              "diagnostics": [
+                {
+                  "causeID": "sha256:9863591147c60b97df8d9a0fac516cf2d11fd169325eb96733fb06b0a70cea54",
+                  "code": "BuildFailed",
+                  "detail": {
+                    "code": "ComponentAdmission",
+                    "context": {},
+                    "detail": "elfHash",
+                    "stage": "bootstrap",
+                    "status": "Rejected"
+                  },
+                  "reason": "CompilerRejected",
+                  "stage": "interface"
+                }
+              ],
+              "format": "AURA.StructuralInterface/1",
+              "published": false,
+              "revision": "sha256:fcc090878b21042091e6f52d3ecd1a60c95e25cb1162d619901e4c4bc92cefea",
+              "status": "Rejected"
+            },
+            "revision": "sha256:fcc090878b21042091e6f52d3ecd1a60c95e25cb1162d619901e4c4bc92cefea",
+            "status": "Rejected"
+          },
+          {
+            "component": "ON",
+            "exit": 0,
+            "request": {
+              "action": "History"
+            },
+            "revision": "sha256:fcc090878b21042091e6f52d3ecd1a60c95e25cb1162d619901e4c4bc92cefea",
+            "status": "Accepted"
+          },
+          {
+            "component": "ON",
+            "exit": 1,
+            "request": {
+              "action": "Patch",
+              "baseRevision": "sha256:a07255e1074d24906ebac238382040d6f8cea1d5b9042ef5bd3ad48ff0aa9ff0",
+              "changes": [
+                {
+                  "expect": {
+                    "hash": "sha256:c889b98a35f01949936cc10b4f6037689862829c01175c0d21671a44f8715700"
+                  },
+                  "op": "replace",
+                  "target": "ai:433d6d968c0d446fb65fd6a8dfed6cfb:operation:559d2482f0820ebd8b443139",
+                  "value": [
+                    "<=",
+                    "a.start",
+                    "b.start"
+                  ]
+                }
+              ]
+            },
+            "response": {
+              "action": "patch",
+              "diagnostics": [
+                {
+                  "actual": "sha256:fcc090878b21042091e6f52d3ecd1a60c95e25cb1162d619901e4c4bc92cefea",
+                  "causeID": "sha256:f6c91b4ef0080c319850510fbd4ea775e840af046aeaddf6e9c317f3de325bee",
+                  "code": "RevisionConflict",
+                  "expected": "sha256:a07255e1074d24906ebac238382040d6f8cea1d5b9042ef5bd3ad48ff0aa9ff0",
+                  "reason": "base revision mismatch",
+                  "stage": "interface"
+                }
+              ],
+              "format": "AURA.StructuralInterface/1",
+              "published": false,
+              "revision": "sha256:fcc090878b21042091e6f52d3ecd1a60c95e25cb1162d619901e4c4bc92cefea",
+              "status": "Rejected"
+            },
+            "revision": "sha256:fcc090878b21042091e6f52d3ecd1a60c95e25cb1162d619901e4c4bc92cefea",
+            "status": "Rejected"
+          },
+          {
+            "component": "ON",
+            "exit": 0,
+            "request": {
+              "action": "History"
+            },
+            "revision": "sha256:fcc090878b21042091e6f52d3ecd1a60c95e25cb1162d619901e4c4bc92cefea",
+            "status": "Accepted"
+          },
+          {
+            "component": "ON",
+            "exit": 0,
+            "request": {
+              "action": "Verify"
+            },
+            "revision": "sha256:fcc090878b21042091e6f52d3ecd1a60c95e25cb1162d619901e4c4bc92cefea",
+            "status": "Accepted"
+          }
+        ],
+        "format": "AURA.SH2.R17Qualification/1",
+        "initial": {
+          "artifactHash": "sha256:4fd7655c9e4c314030c32937fe3f7baa92c79f423cd422a57bebf037dca0347e",
+          "current": "revisions/a07255e1074d24906ebac238382040d6f8cea1d5b9042ef5bd3ad48ff0aa9ff0",
+          "history": [
+            {
+              "buildID": "sha256:b431f4350ce56dd71d2e1fb9758df1e09ee96502023c17ec1d9bdab7943e5fb4",
+              "parent": null,
+              "previousSourceHash": null,
+              "reason": "SH2 OFF baseline",
+              "revision": "sha256:a07255e1074d24906ebac238382040d6f8cea1d5b9042ef5bd3ad48ff0aa9ff0",
+              "sourceHash": "sha256:79219836c6bdb8652cc434aab6613473d8dc895d1cbac047bd4a18c1fbd20cea",
+              "validation": "Accepted"
+            }
+          ],
+          "manifestHash": "sha256:f562d3ff4e6949677448148b90c7b9a4c1928b8ed7735271c1ca258955cf4dea",
+          "revisionHash": "sha256:8c1d653adedfde9e1d2d2749b658b004ce619ecce6061f74ab2656ce039189cb",
+          "revisions": [
+            "a07255e1074d24906ebac238382040d6f8cea1d5b9042ef5bd3ad48ff0aa9ff0"
+          ]
+        },
+        "patch": {
+          "analysis": {
+            "analyzed": [
+              "buddyOk",
+              "isPower",
+              "pageOrder",
+              "blockPages",
+              "chunkCount",
+              "inside",
+              "overlaps",
+              "space",
+              "create",
+              "eraseFree",
+              "seekFree",
+              "insertFree",
+              "mergeBlock",
+              "seedFree",
+              "rangeConflict",
+              "addMapSpan",
+              "addFree",
+              "addSystem",
+              "allocateFrom",
+              "allocate",
+              "allocateAt",
+              "planMerge",
+              "releaseOrder",
+              "release",
+              "reservePages",
+              "unreserve",
+              "statistics",
+              "validate",
+              "diagnose",
+              "outcomeCode",
+              "mapCode",
+              "mapWindowStatus",
+              "mapEarlier",
+              "mapAppend",
+              "inst_8533a734d5078c5ac1e82a5d",
+              "mapNormalize",
+              "mapPopulate",
+              "wireFrame",
+              "wireExecute",
+              "wireEmit",
+              "main"
+            ],
+            "globalChecks": [
+              "declarations",
+              "layouts",
+              "signatures",
+              "call-effects",
+              "worker-affinity",
+              "export-ABI"
+            ],
+            "invalidated": [
+              "addFree",
+              "addMapSpan",
+              "addSystem",
+              "allocate",
+              "allocateAt",
+              "allocateFrom",
+              "blockPages",
+              "buddyOk",
+              "chunkCount",
+              "create",
+              "diagnose",
+              "eraseFree",
+              "insertFree",
+              "inside",
+              "inst_8533a734d5078c5ac1e82a5d",
+              "isPower",
+              "main",
+              "mapAppend",
+              "mapCode",
+              "mapEarlier",
+              "mapNormalize",
+              "mapPopulate",
+              "mapWindowStatus",
+              "mergeBlock",
+              "outcomeCode",
+              "overlaps",
+              "pageOrder",
+              "planMerge",
+              "rangeConflict",
+              "release",
+              "releaseOrder",
+              "reservePages",
+              "seedFree",
+              "seekFree",
+              "space",
+              "statistics",
+              "unreserve",
+              "validate",
+              "wireEmit",
+              "wireExecute",
+              "wireFrame"
+            ],
+            "removed": [],
+            "reused": [],
+            "specializations": {
+              "analyzed": [
+                "inst_8533a734d5078c5ac1e82a5d"
+              ],
+              "removed": [],
+              "reused": []
+            }
+          },
+          "newSemanticEnvironment": "sha256:cee2e0be624d630fe08f723a60376d4fba33aee7f9f92eea3cbe313d16789085",
+          "objects": {
+            "rebuilt": [
+              "structured.o",
+              "structured-runtime.o"
+            ],
+            "reused": []
+          },
+          "oldSemanticEnvironment": "sha256:64a41605651bedc43b9d1bfa787168123391cb28ca0ef665fff9a584842db960"
+        },
+        "platform": "Linux x86_64",
+        "privatePolicyRotation": {
+          "from": "sha256:2ac6cb909fd3818338b747921fa47f7281871daf4ce6efc2a2ef5862ba153101",
+          "pins": {},
+          "previousProductBuildID": "sha256:f13b25376aeedff62f433fcd552b5e0538db18289beaea5be81295d90b071456",
+          "reused": [],
+          "sameComponentELF": "sha256:5cfea45fcd999b195827d04aaf67ca8a6de59098a8287a23ea4def322681748d",
+          "toPrivateFixture": "sha256:da12df3f1aa4982e81931c017e05928a6b1f6965ae91716599f901996027661e",
+          "verifierCallsOnPreviousProduct": 0
+        },
+        "python": "3.14.4",
+        "status": "Accepted",
+        "tamperedELF": "sha256:212175b427af807541b9497b5facd5d9c0cce1ead926392ad34d4f880489de1c",
+        "test": "T8",
+        "unchangedSource": {
+          "bytesEqual": true,
+          "objects": {
+            "rebuilt": [
+              "structured.o",
+              "structured-runtime.o"
+            ],
+            "reused": []
+          },
+          "offBuildID": "sha256:b431f4350ce56dd71d2e1fb9758df1e09ee96502023c17ec1d9bdab7943e5fb4",
+          "offCacheSeal": "sha256:571319cf7aa4c3c62da54a480c15d1a9180a23b8949e32d08bd88b66f91383a6",
+          "offELF": "sha256:4fd7655c9e4c314030c32937fe3f7baa92c79f423cd422a57bebf037dca0347e",
+          "onBuildID": "sha256:320e6b595c36ac19441127e74eb9aca83d97bb2a6224410374ae77e57189de3a",
+          "onCacheSeal": "sha256:aa60dfd639eb5a2a1e44cd5e55671dc12cf20d53b98656c71c31ec0eb61ac3bb",
+          "onELF": "sha256:4fd7655c9e4c314030c32937fe3f7baa92c79f423cd422a57bebf037dca0347e",
+          "sourceHash": "sha256:79219836c6bdb8652cc434aab6613473d8dc895d1cbac047bd4a18c1fbd20cea"
+        },
+        "verify": {
+          "artifactHash": "sha256:012791ace13e3b5b6144a0ffc39dab4afb9178b4d697f31afad944177ff64eb3",
+          "buildID": "sha256:f13b25376aeedff62f433fcd552b5e0538db18289beaea5be81295d90b071456",
+          "diagnostics": [],
+          "status": "Accepted"
+        }
+      }
+    },
+    "regressions": {
+      "actualExit": 0,
+      "argv": [
+        "python3",
+        "-B",
+        "tests/core1/sh2_regressions.py",
+        "--output",
+        "/tmp/aura-sh2-qualification-uarq1hyq/regressions.json"
+      ],
+      "expectedExit": 0,
+      "result": {
+        "archivedDirectDestination": {
+          "Q1/U64": {
+            "edits": [
+              {
+                "after": [
+                  "subq $16,%rsp"
+                ],
+                "before": [
+                  "subq $32,%rsp"
+                ],
+                "oldLine": 689
+              },
+              {
+                "after": [],
+                "before": [
+                  "leaq -24(%rbp),%rdi",
+                  "movq (%rsi),%rax",
+                  "movq %rax,(%rdi)",
+                  "leaq -24(%rbp),%rsi"
+                ],
+                "oldLine": 694
+              }
+            ],
+            "elf": [
+              "sha256:fc52895328157c57a3f62d3c07c0366d4c58a153bd124dd9985f09bf2024c12f",
+              "sha256:04a234784996a01b8b0d65d526d1ee572253103e7c331b9562964d746af8415b"
+            ],
+            "fileBytes": [
+              12272,
+              12256
+            ],
+            "functionSizeChanges": {
+              "encode": [
+                65,
+                51
+              ]
+            },
+            "resolvedSource": "sha256:4f37be7ee1004dec7f2366b45b41c3660e7437042c2589be5cdea1ceaeebfc03"
+          },
+          "Q8": {
+            "edits": [
+              {
+                "after": [
+                  "subq $16,%rsp"
+                ],
+                "before": [
+                  "subq $32,%rsp"
+                ],
+                "oldLine": 689
+              },
+              {
+                "after": [],
+                "before": [
+                  "leaq -24(%rbp),%rdi",
+                  "movq (%rsi),%rax",
+                  "movq %rax,(%rdi)",
+                  "leaq -24(%rbp),%rsi"
+                ],
+                "oldLine": 694
+              }
+            ],
+            "elf": [
+              "sha256:c1345715919855ba57724b867cdbf6820dde01f3de8a565f744c22a5b4efc180",
+              "sha256:08f1fcf512bf93e8a498db91195760e5c005a64b2c824a13a39202c1f3cb6c2b"
+            ],
+            "fileBytes": [
+              12480,
+              12464
+            ],
+            "functionSizeChanges": {
+              "encode": [
+                65,
+                51
+              ]
+            },
+            "resolvedSource": "sha256:01e10534e0de11f03f2f8f945a8202c80434fca874e2a6fad9a9fc3a508de829"
+          }
+        },
+        "commands": [
+          [
+            "sh",
+            "aura",
+            "build",
+            "$PROJECT",
+            "--output",
+            "$REFERENCE"
+          ],
+          [
+            "sh",
+            "aura",
+            "build",
+            "$PROJECT",
+            "--output",
+            "$OUTPUT"
+          ],
+          [
+            "sh",
+            "aura",
+            "verify",
+            "$OUTPUT",
+            "--source",
+            "$PROJECT",
+            "--build-id",
+            "$TRUSTED_PRODUCT_BUILD_ID"
+          ]
+        ],
+        "environment": {
+          "AURA_SH2_COMPONENT": null,
+          "LC_ALL": "C",
+          "PYTHONHASHSEED": "11"
+        },
+        "expectedELF": "sha256:04a234784996a01b8b0d65d526d1ee572253103e7c331b9562964d746af8415b",
+        "format": "AURA.SH2.Regression/1",
+        "observedELF": "sha256:04a234784996a01b8b0d65d526d1ee572253103e7c331b9562964d746af8415b",
+        "omitted": [
+          "R19 FP matrix, Q2-Q8 system-client matrix",
+          "O2-O7 timing campaigns and Q4 link experiments"
+        ],
+        "ordinaryProduct": "Q1/U64",
+        "project": "examples/flow/group-u64.cj1",
+        "referenceMeaning": "SH2 ordinary producer, separate clean output; independent R16 on candidate",
+        "returns": [
+          0,
+          0,
+          0
+        ],
+        "sourceHash": "sha256:b3a41363cf95113e297278c91854723904284eb02ae0008eb5f1dba822f49bfd",
+        "status": "Accepted",
+        "trustedReferenceBuildID": "sha256:c2392320a741bd34a1c0ab4f2ec0a7f572c0733dfe96ad760636980e37d7b063",
+        "verified": {
+          "artifactHash": "sha256:04a234784996a01b8b0d65d526d1ee572253103e7c331b9562964d746af8415b",
+          "buildID": "sha256:c2392320a741bd34a1c0ab4f2ec0a7f572c0733dfe96ad760636980e37d7b063",
+          "diagnostics": [],
+          "root": "sha256:0d4188cb8f5dc2e394a950187559fcbc079699cc317e0b376160aa932828e99c",
+          "stage": "verify",
+          "stages": [
+            "link",
+            "lowering",
+            "native-validation",
+            "objects",
+            "reader",
+            "resolve",
+            "semantic",
+            "sir"
+          ],
+          "status": "Accepted"
+        },
+        "wireCases": {
+          "empty": {
+            "actual": [
+              0,
+              0
+            ],
+            "addressSpaceLimit": null,
+            "expected": [
+              0,
+              0
+            ],
+            "input": [
+              0,
+              18446744073709551615
+            ]
+          },
+          "group": {
+            "actual": [
+              0,
+              2,
+              1,
+              7,
+              2,
+              8
+            ],
+            "addressSpaceLimit": null,
+            "expected": [
+              0,
+              2,
+              1,
+              7,
+              2,
+              8
+            ],
+            "input": [
+              3,
+              18446744073709551615,
+              2,
+              5,
+              1,
+              7,
+              2,
+              3
+            ]
+          },
+          "permuted": {
+            "actual": [
+              0,
+              2,
+              1,
+              7,
+              2,
+              8
+            ],
+            "addressSpaceLimit": null,
+            "expected": [
+              0,
+              2,
+              1,
+              7,
+              2,
+              8
+            ],
+            "input": [
+              3,
+              18446744073709551615,
+              2,
+              3,
+              2,
+              5,
+              1,
+              7
+            ]
+          },
+          "refused-owner": {
+            "actual": [
+              1,
+              1,
+              7,
+              1,
+              2,
+              5
+            ],
+            "addressSpaceLimit": 33554432,
+            "expected": [
+              1,
+              1,
+              7,
+              1,
+              2,
+              5
+            ],
+            "input": [
+              2,
+              1,
+              2,
+              5,
+              1,
+              7
+            ]
+          }
+        }
+      }
+    },
+    "review": {
+      "actualExit": 0,
+      "argv": [
+        "python3",
+        "-B",
+        "tests/core1/sh2_review.py",
+        "--component",
+        "/tmp/aura-sh2-qualification-uarq1hyq/participant/program",
+        "--output",
+        "/tmp/aura-sh2-qualification-uarq1hyq/review.json"
+      ],
+      "expectedExit": 0,
+      "result": {
+        "accepted": {
+          "buildID": "sha256:d2ddfd5c30c4c8c9ab9397e2b6da83c4e88f801980ba4e9f66181281f670aad6",
+          "elfHash": "sha256:4fd7655c9e4c314030c32937fe3f7baa92c79f423cd422a57bebf037dca0347e",
+          "moduleBytes": 7223,
+          "moduleHash": "sha256:d529387d335ab9bd8f9f0c84f7af8284317fc2d42b6c74da51830c9eea58f7be",
+          "receiptHash": "sha256:fea77370462a098e5f80e0ef2e3f04d596980c0fc895819fbaf36711f9bcdc44",
+          "stage": "publish"
+        },
+        "changedParticipant": {
+          "buildID": "sha256:1741f0ab784e426e2693c3ad87d7a1b28a0e4db45b25c0478f2adc4fb3bf0000",
+          "elfHash": "sha256:212175b427af807541b9497b5facd5d9c0cce1ead926392ad34d4f880489de1c",
+          "manifestHash": "sha256:95c3584e7fe8d382a8fb811119f9ced33e7d71be2693ff2d19e73ecfbb963952"
+        },
+        "commands": [
+          {
+            "argv": "sh aura build $SOURCE --output $PMM --sh2-component $COMPONENT",
+            "exit": 0
+          },
+          {
+            "argv": "sh aura verify $PMM --source $SOURCE --build-id $EXPECTED_ID",
+            "exit": 0
+          },
+          {
+            "argv": "$PMM < R11.archivedRun",
+            "exit": 0
+          },
+          {
+            "argv": "sh aura build $SOURCE --output $PMM --sh2-component $CHANGED",
+            "exit": 1
+          },
+          {
+            "argv": "sh aura build $MALFORMED --output $PMM --sh2-component $COMPONENT",
+            "exit": 1
+          },
+          {
+            "argv": "sh aura verify $PMM --source $SOURCE --build-id $EXPECTED_ID",
+            "exit": 0
+          },
+          {
+            "argv": "$PMM < R11.archivedRun",
+            "exit": 0
+          }
+        ],
+        "earlyFrontendRefusal": {
+          "code": "InvalidCJ1",
+          "detail": "cannot read UTF-8 CJ1 project",
+          "reason": "InvalidCJ1",
+          "sh2Invocation": "not-started",
+          "stage": "frontend"
+        },
+        "environment": {
+          "LANG": "C",
+          "LC_ALL": "C",
+          "PATH": "/usr/bin:/bin",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONHASHSEED": "11"
+        },
+        "executionBeforeAndAfter": {
+          "exit": 0,
+          "inputHash": "sha256:16499b10c4f3feec4836cd4c27008c2129e209dee3d0d352aadae81933c9939d",
+          "oracle": "evidence/core1/r11-build-manifest.json#archivedRun",
+          "outputHash": "sha256:3173262d1d85345b8473883de764b1ff959d50fba4e95a6c45bfcf486e37b074"
+        },
+        "expectedProductBuildID": "sha256:d2ddfd5c30c4c8c9ab9397e2b6da83c4e88f801980ba4e9f66181281f670aad6",
+        "findings": [
+          {
+            "area": "controlled driver diagnostics",
+            "defect": "an envelope or admission refusal before process creation lacked the invocation phase",
+            "regression": [
+              "earlyFrontendRefusal",
+              "refusal"
+            ],
+            "resolution": "one public driver boundary records the observed phase"
+          },
+          {
+            "area": "R17 object reuse",
+            "defect": "a previous controlled bundle was verified under the new owner's identity before cache exclusion",
+            "regression": "T8",
+            "resolution": "skip incompatible object cache before verifying it for reuse"
+          }
+        ],
+        "format": "AURA.SH2.IndependentReview/1",
+        "ownerComponentBuildID": "sha256:934eadd9e481cde1cfacef3d9289ab81c812c9adc4fec84902294c220d9fba2e",
+        "pinSource": "evidence/self-hosting/sh2-products.json#controlled.buildID",
+        "publicationAfter": {
+          "bundleHash": "sha256:a9f7e04bdf2c1399e82c27bd6be619ec486e4731e4e0b7090cb3483516bf0fb0",
+          "current": "d2ddfd5c30c4c8c9ab9397e2b6da83c4e88f801980ba4e9f66181281f670aad6",
+          "elfHash": "sha256:4fd7655c9e4c314030c32937fe3f7baa92c79f423cd422a57bebf037dca0347e",
+          "files": 18,
+          "publishedLinks": {
+            "pmm": "pmm.artifacts/current/image",
+            "pmm.build": "pmm.artifacts/current/ir",
+            "pmm.manifest.json": "pmm.artifacts/current/manifest.json"
+          },
+          "storeEntries": [
+            ".aura-r2",
+            "current",
+            "d2ddfd5c30c4c8c9ab9397e2b6da83c4e88f801980ba4e9f66181281f670aad6"
+          ]
+        },
+        "publicationBefore": {
+          "bundleHash": "sha256:a9f7e04bdf2c1399e82c27bd6be619ec486e4731e4e0b7090cb3483516bf0fb0",
+          "current": "d2ddfd5c30c4c8c9ab9397e2b6da83c4e88f801980ba4e9f66181281f670aad6",
+          "elfHash": "sha256:4fd7655c9e4c314030c32937fe3f7baa92c79f423cd422a57bebf037dca0347e",
+          "files": 18,
+          "publishedLinks": {
+            "pmm": "pmm.artifacts/current/image",
+            "pmm.build": "pmm.artifacts/current/ir",
+            "pmm.manifest.json": "pmm.artifacts/current/manifest.json"
+          },
+          "storeEntries": [
+            ".aura-r2",
+            "current",
+            "d2ddfd5c30c4c8c9ab9397e2b6da83c4e88f801980ba4e9f66181281f670aad6"
+          ]
+        },
+        "refusal": {
+          "diagnostic": {
+            "code": "ComponentAdmission",
+            "detail": "buildID",
+            "reason": "ComponentAdmission",
+            "sh2Invocation": "not-started",
+            "stage": "bootstrap"
+          },
+          "published": false
+        },
+        "reviewed": [
+          "controlled public driver",
+          "owner admission",
+          "atomic publication",
+          "standalone verifier"
+        ],
+        "source": "examples/physical-memory/project.cj1",
+        "status": "Accepted",
+        "verificationBeforeAndAfter": {
+          "artifactHash": "sha256:4fd7655c9e4c314030c32937fe3f7baa92c79f423cd422a57bebf037dca0347e",
+          "buildID": "sha256:d2ddfd5c30c4c8c9ab9397e2b6da83c4e88f801980ba4e9f66181281f670aad6",
+          "diagnostics": [],
+          "root": "sha256:37bf0d09d96a421e0fac50f5a345e9ce604d3f59b6e0aa1c5d378d86b6b3edfe",
+          "stage": "verify",
+          "stages": [
+            "link",
+            "lowering",
+            "native-validation",
+            "objects",
+            "reader",
+            "resolve",
+            "semantic",
+            "sir"
+          ],
+          "status": "Accepted"
+        }
+      }
+    },
+    "wire": {
+      "actualExit": 0,
+      "argv": [
+        "python3",
+        "-B",
+        "tests/core1/sh2_wire_controls.py",
+        "/tmp/aura-sh2-qualification-uarq1hyq/participant/program"
+      ],
+      "expectedExit": 0,
+      "result": {
+        "T1": {
+          "original": {
+            "document": "map.cj1",
+            "interface": "AURA.SH2.ModuleProbe/1",
+            "metadataBytes": 128,
+            "metadataHash": "sha256:15a4a54b526dffd3829924b7a0be0d644c51373075324149e4505fe43998acfe",
+            "observation": {
+              "module": "memoryMap",
+              "status": "Accepted"
+            },
+            "rawBytes": 7223,
+            "rawHash": "sha256:d529387d335ab9bd8f9f0c84f7af8284317fc2d42b6c74da51830c9eea58f7be"
+          },
+          "over16KiB": {
+            "document": "map.cj1",
+            "interface": "AURA.SH2.ModuleProbe/1",
+            "metadataBytes": 128,
+            "metadataHash": "sha256:15a4a54b526dffd3829924b7a0be0d644c51373075324149e4505fe43998acfe",
+            "observation": {
+              "module": "memoryMap",
+              "status": "Accepted"
+            },
+            "rawBytes": 23608,
+            "rawHash": "sha256:bcc4b13412183194ec25e7c1e2e394abebfb39e376c1d02fcd8419844baa2d16"
+          },
+          "trailingSpace": {
+            "document": "map.cj1",
+            "interface": "AURA.SH2.ModuleProbe/1",
+            "metadataBytes": 128,
+            "metadataHash": "sha256:15a4a54b526dffd3829924b7a0be0d644c51373075324149e4505fe43998acfe",
+            "observation": {
+              "module": "memoryMap",
+              "status": "Accepted"
+            },
+            "rawBytes": 7223,
+            "rawHash": "sha256:fa6311abc63e5563851f38a01735b2f005b8aef0b14e49fe5e8cae279aec3a32"
+          }
+        },
+        "T4": {
+          "addition": {
+            "actual": "SH2WireSizeOverflow",
+            "detail": "reply header and padded fields",
+            "expected": "SH2WireSizeOverflow",
+            "stage": "sh2-wire"
+          },
+          "escapedMetadata": {
+            "encoderCallsOnRefusal": 0,
+            "exactBytes": 778,
+            "oneByteOver": {
+              "actual": "SH2WireBudget",
+              "detail": "encoded metadata length",
+              "expected": "SH2WireBudget",
+              "stage": "sh2-wire"
+            },
+            "sha256": "sha256:66f3638d77bee9567aae04a7dc9bad033949e6e66251f64aeaa183e4cf8bbf27"
+          },
+          "maxRaw": {
+            "document": "map.cj1",
+            "interface": "AURA.SH2.ModuleProbe/1",
+            "metadataBytes": 128,
+            "metadataHash": "sha256:15a4a54b526dffd3829924b7a0be0d644c51373075324149e4505fe43998acfe",
+            "observation": {
+              "module": "memoryMap",
+              "status": "Accepted"
+            },
+            "rawBytes": 1048576,
+            "rawHash": "sha256:f954ac8b009f965c052519c4e1e395a9f15328596a2b1eaf373d74fe7e169a5f"
+          },
+          "maximumReply": 2097192,
+          "multiplication": {
+            "actual": "SH2WireSizeOverflow",
+            "detail": "word count times eight",
+            "expected": "SH2WireSizeOverflow",
+            "stage": "sh2-wire"
+          },
+          "nativeBadLimit": {
+            "exit": 66,
+            "expectedExit": 66,
+            "inputBytes": 48,
+            "inputHash": "sha256:66b2db5c4f370d3e5d37891c4f83c994f58439385a26b57dfa7a156b43baa1d5",
+            "partialBytes": 0,
+            "phase": "native wire"
+          },
+          "nativeBudget": {
+            "exit": 66,
+            "expectedExit": 66,
+            "inputBytes": 48,
+            "inputHash": "sha256:b25d8376a5c993589195919de587304ef420bc0481356b55fc77d8abcd962a07",
+            "partialBytes": 0,
+            "phase": "native wire"
+          },
+          "nativeOversized": {
+            "exit": 66,
+            "expectedExit": 66,
+            "inputBytes": 48,
+            "inputHash": "sha256:d34be454d3e797a6500155a23a1efcb011195ab5e1c17eeac18469984297d161",
+            "partialBytes": 0,
+            "phase": "native wire"
+          },
+          "overMetadata": {
+            "actual": "SH2WireBudget",
+            "detail": "encoded metadata length",
+            "expected": "SH2WireBudget",
+            "stage": "sh2-wire"
+          },
+          "overRaw": {
+            "actual": "SH2WireBudget",
+            "detail": "document length",
+            "expected": "SH2WireBudget",
+            "stage": "sh2-wire"
+          },
+          "overReply": {
+            "actual": "SH2WireBudget",
+            "detail": "reply length",
+            "expected": "SH2WireBudget",
+            "stage": "sh2-wire"
+          },
+          "simultaneousMaximum": {
+            "metadataBytes": 1048576,
+            "metadataHash": "sha256:73a6645c2a60ab7a0a887bf44361330accdc2059cb3891bfe1accf4813abff4f",
+            "rawBytes": 1048576,
+            "rawHash": "sha256:fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83",
+            "replyBytes": 2097192
+          }
+        },
+        "T5": {
+          "badTerminator": {
+            "exit": 65,
+            "expectedExit": 65,
+            "inputBytes": 200,
+            "inputHash": "sha256:5bd57e543bef47ddc8c7d17ab5428c464d374f48589742209d57fa0b57077293",
+            "partialBytes": 176,
+            "phase": "native wire"
+          },
+          "changedReplyByte": {
+            "actual": "SH2WireMismatch",
+            "detail": "response differs at or after byte 0",
+            "expected": "SH2WireMismatch",
+            "stage": "sh2-wire"
+          },
+          "crash": {
+            "actual": "SH2WireExit",
+            "detail": -9,
+            "expected": "SH2WireExit",
+            "reaped": true,
+            "stage": "sh2-wire"
+          },
+          "fragments": {
+            "maximumReadOrWrite": 3,
+            "receipt": {
+              "document": "map.cj1",
+              "interface": "AURA.SH2.ModuleProbe/1",
+              "metadataBytes": 128,
+              "metadataHash": "sha256:15a4a54b526dffd3829924b7a0be0d644c51373075324149e4505fe43998acfe",
+              "observation": {
+                "module": "memoryMap",
+                "status": "Accepted"
+              },
+              "rawBytes": 10,
+              "rawHash": "sha256:53774a602191430f2be0f9deceba031c95e17ce0591b7ced0d45a1947318d6b9"
+            }
+          },
+          "manualTranscript": {
+            "actualHex": "33524853000000000100000000000000030000000000000002000000000000008000ff00000000007b7d0000000000003552485300000000",
+            "exit": 0,
+            "expectedHex": "33524853000000000100000000000000030000000000000002000000000000008000ff00000000007b7d0000000000003552485300000000",
+            "requestHex": "325248530000000001000000000000000a000000000000000a00000000000000030000000000000002000000000000008000ff00000000007b7d0000000000003452485300000000"
+          },
+          "missingWord": {
+            "exit": 64,
+            "expectedExit": 64,
+            "inputBytes": 192,
+            "inputHash": "sha256:5a643fb67201866efe1e4adf34beb0ba497d2b973e91d627061d8bb499a07b8d",
+            "partialBytes": 176,
+            "phase": "native wire"
+          },
+          "nextRequest": {
+            "document": "map.cj1",
+            "interface": "AURA.SH2.ModuleProbe/1",
+            "metadataBytes": 128,
+            "metadataHash": "sha256:15a4a54b526dffd3829924b7a0be0d644c51373075324149e4505fe43998acfe",
+            "observation": {
+              "module": "memoryMap",
+              "status": "Accepted"
+            },
+            "rawBytes": 10,
+            "rawHash": "sha256:53774a602191430f2be0f9deceba031c95e17ce0591b7ced0d45a1947318d6b9"
+          },
+          "oversizedReply": {
+            "actual": "SH2WireReplyLength",
+            "detail": "extra bytes",
+            "expected": "SH2WireReplyLength",
+            "stage": "sh2-wire"
+          },
+          "partialWord": {
+            "exit": 64,
+            "expectedExit": 64,
+            "inputBytes": 199,
+            "inputHash": "sha256:c25fafcafaa69dc2cdb762442957d665ac0b4bf8a9f63a7f061e30ac2e388148",
+            "partialBytes": 176,
+            "phase": "native wire"
+          },
+          "suspended": {
+            "actual": "SH2WireTimeout",
+            "detail": "module probe",
+            "expected": "SH2WireTimeout",
+            "reaped": true,
+            "stage": "sh2-wire"
+          },
+          "trailingWord": {
+            "exit": 65,
+            "expectedExit": 65,
+            "inputBytes": 208,
+            "inputHash": "sha256:43b55b44b3e100491b8313dddd97e48da4cff37ae2944ea2ac7399f785fef149",
+            "partialBytes": 176,
+            "phase": "native wire"
+          },
+          "truncatedReply": {
+            "actual": "SH2WireReplyLength",
+            "detail": "incomplete exchange",
+            "expected": "SH2WireReplyLength",
+            "stage": "sh2-wire"
+          },
+          "unknownVersion": {
+            "exit": 65,
+            "expectedExit": 65,
+            "inputBytes": 16,
+            "inputHash": "sha256:49163d76350ca02ea4a499ca864a3f3a9e6126e5dfdac7d41a217aa19f39a717",
+            "partialBytes": 0,
+            "phase": "native wire"
+          }
+        },
+        "descriptorBalance": 0
+      }
+    }
+  },
+  "environment": {
+    "AURA_MAX_PROJECT_BYTES": null,
+    "AURA_MAX_SPECIALIZATIONS": null,
+    "AURA_SH2_COMPONENT": null,
+    "HOME": "/home/sansa",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "PATH": "/usr/bin:/bin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONHASHSEED": "11"
+  },
+  "format": "AURA.SH2.Qualification/1",
+  "groups": {
+    "T1": {
+      "actual": "Passed",
+      "expected": "source bytes, snapshot substitution, truncation",
+      "observations": "boundary / wire"
+    },
+    "T2": {
+      "actual": "Passed",
+      "expected": "raw identity, canonical equivalence and exact reader rejection",
+      "observations": "golden / boundary"
+    },
+    "T3": {
+      "actual": "Passed",
+      "expected": "actual insertion order, qualified provenance and exact first failure",
+      "observations": "historical / boundary"
+    },
+    "T4": {
+      "actual": "Passed",
+      "expected": "integers, file, project, metering and arithmetic before allocation",
+      "observations": "golden / boundary / wire"
+    },
+    "T5": {
+      "actual": "Passed",
+      "expected": "resource refusal, cleanup and successful next invocation",
+      "observations": "wire"
+    },
+    "T6": {
+      "actual": "Passed",
+      "expected": "role-limited sealed image, one-field negatives and R9 rebuild",
+      "observations": "admission"
+    },
+    "T7": {
+      "actual": "Passed",
+      "expected": "accepted R16 plus independent ET_REL and ELF refusals, recovery",
+      "observations": "products / review"
+    },
+    "T8": {
+      "actual": "Passed",
+      "expected": "controlled edit, rejected edit, conflict and cold caches",
+      "observations": "r17"
+    },
+    "T9": {
+      "actual": "Passed",
+      "expected": "two clean directories and repeat with exact identities, R19/O8",
+      "observations": "products / regressions"
+    }
+  },
+  "inputs": {
+    "golden": "sha256:5124ff7bd60653713e732bb0ac4e2472a134d9a3d7889a390e3e0d5c18b47b18",
+    "ownerPolicy": "sha256:7f6b61622c22daa8428c1ae520a0690bcc3da7efc926168168267bf265c721e1",
+    "productPins": "sha256:19122b34312d37d15c4ebc1665607524effe2a9a55a84deee56de22daac8a58d"
+  },
+  "p0": "0a22a2cd195712aea44bd6eaa7d6258bc2f70961",
+  "platform": {
+    "kernel": "6.18.40.1-microsoft-standard-WSL2",
+    "libc": "glibc 2.43",
+    "os": "Ubuntu 26.04.1 LTS",
+    "tools": {
+      "as": {
+        "path": "/usr/bin/as",
+        "version": "GNU assembler (GNU Binutils for Ubuntu) 2.46"
+      },
+      "bwrap": {
+        "path": "/usr/bin/bwrap",
+        "version": "bubblewrap 0.11.1"
+      },
+      "cc": {
+        "path": "/usr/bin/cc",
+        "version": "cc (Ubuntu 15.2.0-16ubuntu1) 15.2.0"
+      },
+      "git": {
+        "path": "/usr/bin/git",
+        "version": "git version 2.53.0"
+      },
+      "ld": {
+        "path": "/usr/bin/ld",
+        "version": "GNU ld (GNU Binutils for Ubuntu) 2.46"
+      },
+      "nm": {
+        "path": "/usr/bin/nm",
+        "version": "GNU nm (GNU Binutils for Ubuntu) 2.46"
+      },
+      "objdump": {
+        "path": "/usr/bin/objdump",
+        "version": "GNU objdump (GNU Binutils for Ubuntu) 2.46"
+      },
+      "python3": {
+        "path": "/usr/bin/python3",
+        "version": "Python 3.14.4"
+      },
+      "readelf": {
+        "path": "/usr/bin/readelf",
+        "version": "GNU readelf (GNU Binutils for Ubuntu) 2.46"
+      }
+    }
+  },
+  "status": "Accepted",
+  "target": "linux-x86_64-sysv"
+}
