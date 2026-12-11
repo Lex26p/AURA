@@ -1,0 +1,5036 @@
+{
+  "baseline": "dc000e258d002328c209e8034fccf2315a6e2fd7",
+  "checkout": {
+    "revision": "17311ffb65026125437b048efe7eb6be3ab78a50",
+    "workingTreeClean": true
+  },
+  "commands": {
+    "admission": {
+      "argv": [
+        "python3",
+        "-B",
+        "tests/core1/sh3_admission_test.py",
+        "--component",
+        "/tmp/aura-sh3-qualification-01mq3yhq/index/program",
+        "--sh2-component",
+        "/tmp/aura-sh3-qualification-01mq3yhq/probe/program",
+        "--output",
+        "/tmp/aura-sh3-qualification-01mq3yhq/admission.json"
+      ],
+      "exit": 0,
+      "expectedExit": 0,
+      "result": {
+        "accepted": {
+          "actualSHA": "sha256:c266870ef60c27ec0cf2c820b37e036e7a4a2e3fa446ccd98d810eb60e358c94",
+          "exit": 0,
+          "expectedSHA": "sha256:c266870ef60c27ec0cf2c820b37e036e7a4a2e3fa446ccd98d810eb60e358c94",
+          "inputSHA": "sha256:6b3824a213d20ac62eb31b216c08c16ccf623d22c06a2f31d4a4b7d1bb666af3"
+        },
+        "admissionID": "sha256:a88bf804a7955b9309a6aa188f41c9f6d8e70c03827dd137c94b9c552f4b9604",
+        "buildID": "sha256:f8c69e50c9afdf14edea1e1cee2689f49deabd72d770b1e4afe66c239ffc2e7e",
+        "elfHash": "sha256:61b1e82f4321426a760b25cca2f6f8384820fb4970f8bd857c8a4ca8ace5b9d0",
+        "explicitRecovery": {
+          "actualSHA": "sha256:c266870ef60c27ec0cf2c820b37e036e7a4a2e3fa446ccd98d810eb60e358c94",
+          "exit": 0,
+          "expectedSHA": "sha256:c266870ef60c27ec0cf2c820b37e036e7a4a2e3fa446ccd98d810eb60e358c94",
+          "inputSHA": "sha256:6b3824a213d20ac62eb31b216c08c16ccf623d22c06a2f31d4a4b7d1bb666af3"
+        },
+        "faults": {
+          "abi": {
+            "actualField": "abi",
+            "code": "ComponentAdmission",
+            "executed": false,
+            "expectedField": "abi",
+            "stage": "bootstrap"
+          },
+          "alternativeReceipt": {
+            "actualField": "verifier",
+            "code": "ComponentAdmission",
+            "executed": false,
+            "expectedField": "verifier",
+            "stage": "bootstrap"
+          },
+          "alternativeVerifier": {
+            "actualField": "verifier",
+            "code": "ComponentAdmission",
+            "executed": false,
+            "expectedField": "verifier",
+            "stage": "bootstrap"
+          },
+          "changedELF": {
+            "actualField": "elfHash",
+            "code": "ComponentAdmission",
+            "executed": false,
+            "expectedField": "elfHash",
+            "stage": "bootstrap"
+          },
+          "currentIndexPolicy": {
+            "actualField": "ownerPolicy",
+            "executed": false,
+            "expectedField": "ownerPolicy"
+          },
+          "currentProbePolicy": {
+            "actualField": "ownerPolicy",
+            "executed": false,
+            "expectedField": "ownerPolicy"
+          },
+          "format": {
+            "actualField": "format",
+            "code": "ComponentAdmission",
+            "executed": false,
+            "expectedField": "format",
+            "stage": "bootstrap"
+          },
+          "fullCompiler": {
+            "actual": "CompilerIdentity",
+            "exit": 1,
+            "expected": "CompilerIdentity"
+          },
+          "interface": {
+            "actualField": "interface",
+            "code": "ComponentAdmission",
+            "executed": false,
+            "expectedField": "interface",
+            "stage": "bootstrap"
+          },
+          "otherRole": {
+            "actualField": "role",
+            "code": "ComponentAdmission",
+            "executed": false,
+            "expectedField": "role",
+            "stage": "bootstrap"
+          },
+          "parent": {
+            "actualField": "parent",
+            "code": "ComponentAdmission",
+            "executed": false,
+            "expectedField": "parent",
+            "stage": "bootstrap"
+          },
+          "probeAsIndexELF": {
+            "actualField": "elfHash",
+            "code": "ComponentAdmission",
+            "executed": false,
+            "expectedField": "elfHash",
+            "stage": "bootstrap"
+          },
+          "probeWithOwnClaim": {
+            "actualField": "buildID",
+            "code": "ComponentAdmission",
+            "executed": false,
+            "expectedField": "buildID",
+            "stage": "bootstrap"
+          },
+          "probeWithoutIndexClaim": {
+            "actualField": "descriptor",
+            "code": "ComponentAdmission",
+            "executed": false,
+            "expectedField": "descriptor",
+            "stage": "bootstrap"
+          },
+          "profile": {
+            "actualField": "profile",
+            "code": "ComponentAdmission",
+            "executed": false,
+            "expectedField": "profile",
+            "stage": "bootstrap"
+          },
+          "provenance": {
+            "actualField": "provenance",
+            "code": "ComponentAdmission",
+            "executed": false,
+            "expectedField": "provenance",
+            "stage": "bootstrap"
+          },
+          "rehashedClaimAndReceipt": {
+            "actualField": "buildID",
+            "code": "ComponentAdmission",
+            "executed": false,
+            "expectedField": "buildID",
+            "stage": "bootstrap"
+          },
+          "rehashedManifest": {
+            "actualField": "manifestHash",
+            "code": "ComponentAdmission",
+            "executed": false,
+            "expectedField": "manifestHash",
+            "stage": "bootstrap"
+          },
+          "role": {
+            "actualField": "role",
+            "code": "ComponentAdmission",
+            "executed": false,
+            "expectedField": "role",
+            "stage": "bootstrap"
+          },
+          "sources": {
+            "actualField": "sources",
+            "code": "ComponentAdmission",
+            "executed": false,
+            "expectedField": "sources",
+            "stage": "bootstrap"
+          },
+          "target": {
+            "actualField": "target",
+            "code": "ComponentAdmission",
+            "executed": false,
+            "expectedField": "target",
+            "stage": "bootstrap"
+          },
+          "tools": {
+            "actualField": "tools",
+            "code": "ComponentAdmission",
+            "executed": false,
+            "expectedField": "tools",
+            "stage": "bootstrap"
+          }
+        },
+        "fdRefusals": {
+          "baseline": {
+            "accepted": 0,
+            "actualChange": 100,
+            "after": 104,
+            "attempts": 100,
+            "before": 4,
+            "code": "ComponentAdmission",
+            "exit": 0,
+            "expectedChange": 100,
+            "field": "descriptor",
+            "stage": "bootstrap"
+          },
+          "fixed": {
+            "accepted": 0,
+            "actualChange": 0,
+            "after": 4,
+            "attempts": 100,
+            "before": 4,
+            "code": "ComponentAdmission",
+            "exit": 0,
+            "expectedChange": 0,
+            "fdopenFailureChange": 0,
+            "field": "descriptor",
+            "nextValid": "sha256:2ac6cb909fd3818338b747921fa47f7281871daf4ce6efc2a2ef5862ba153101",
+            "stage": "bootstrap"
+          }
+        },
+        "format": "AURA.SH3.TrustQualification/1",
+        "role": "sh3.definition-index/1",
+        "swappedAndSealed": {
+          "actualSHA": "sha256:c266870ef60c27ec0cf2c820b37e036e7a4a2e3fa446ccd98d810eb60e358c94",
+          "exit": 0,
+          "expectedSHA": "sha256:c266870ef60c27ec0cf2c820b37e036e7a4a2e3fa446ccd98d810eb60e358c94",
+          "inputSHA": "sha256:6b3824a213d20ac62eb31b216c08c16ccf623d22c06a2f31d4a4b7d1bb666af3"
+        },
+        "verifierRoot": "sha256:57597424baab2f79fa917b61a9c576cb65f72f28dfff741e38a82d586b2acf1e"
+      }
+    },
+    "historicalCases": {
+      "argv": [
+        "python3",
+        "-B",
+        "tests/core1/sh3_golden.py"
+      ],
+      "exit": 0,
+      "expectedExit": 0,
+      "result": "Verified 14 historical registration outcomes and actual insertion prefixes"
+    },
+    "historicalSH2": {
+      "argv": [
+        "python3",
+        "-B",
+        "tests/core1/sh2_qualification.py",
+        "--output",
+        "/tmp/aura-sh3-qualification-01mq3yhq/historical-sh2.json"
+      ],
+      "exit": 0,
+      "expectedExit": 0,
+      "result": {
+        "acceptedProducts": {
+          "artifactHash": "sha256:4fd7655c9e4c314030c32937fe3f7baa92c79f423cd422a57bebf037dca0347e",
+          "buildID": "sha256:d2ddfd5c30c4c8c9ab9397e2b6da83c4e88f801980ba4e9f66181281f670aad6",
+          "root": "sha256:37bf0d09d96a421e0fac50f5a345e9ce604d3f59b6e0aa1c5d378d86b6b3edfe",
+          "status": "Accepted"
+        },
+        "checkout": {
+          "revision": "8775d2f3b977b9fc8fb09d70daaa4b7160167646",
+          "workingTreeClean": true
+        },
+        "groups": {
+          "T1": {
+            "actual": "Passed",
+            "expected": "source bytes, snapshot substitution, truncation",
+            "observations": "boundary / wire"
+          },
+          "T2": {
+            "actual": "Passed",
+            "expected": "raw identity, canonical equivalence and exact reader rejection",
+            "observations": "golden / boundary"
+          },
+          "T3": {
+            "actual": "Passed",
+            "expected": "actual insertion order, qualified provenance and exact first failure",
+            "observations": "historical / boundary"
+          },
+          "T4": {
+            "actual": "Passed",
+            "expected": "integers, file, project, metering and arithmetic before allocation",
+            "observations": "golden / boundary / wire"
+          },
+          "T5": {
+            "actual": "Passed",
+            "expected": "resource refusal, cleanup and successful next invocation",
+            "observations": "wire"
+          },
+          "T6": {
+            "actual": "Passed",
+            "expected": "role-limited sealed image, one-field negatives and R9 rebuild",
+            "observations": "admission"
+          },
+          "T7": {
+            "actual": "Passed",
+            "expected": "accepted R16 plus independent ET_REL and ELF refusals, recovery",
+            "observations": "products / review"
+          },
+          "T8": {
+            "actual": "Passed",
+            "expected": "controlled edit, rejected edit, conflict and cold caches",
+            "observations": "r17"
+          },
+          "T9": {
+            "actual": "Passed",
+            "expected": "two clean directories and repeat with exact identities, R19/O8",
+            "observations": "products / regressions"
+          }
+        },
+        "inputs": {
+          "golden": "sha256:5124ff7bd60653713e732bb0ac4e2472a134d9a3d7889a390e3e0d5c18b47b18",
+          "ownerPolicy": "sha256:7f6b61622c22daa8428c1ae520a0690bcc3da7efc926168168267bf265c721e1",
+          "productPins": "sha256:19122b34312d37d15c4ebc1665607524effe2a9a55a84deee56de22daac8a58d"
+        },
+        "r9": {
+          "archiveBuildID": "sha256:c775e1b672ef8b7823e7124d556a29c7853006aa512582f7e2f6d669af47b072",
+          "command": [
+            "sh",
+            "aura",
+            "build-compiler",
+            "--output",
+            "$RECOVERED_R9"
+          ],
+          "elfHash": "sha256:5763da4ce94acffc78e5a2280cd081d9b2c2355f4dc8d2fc40ad74003a448613",
+          "exit": 0,
+          "localRebuild": {
+            "artifactHash": "sha256:5763da4ce94acffc78e5a2280cd081d9b2c2355f4dc8d2fc40ad74003a448613",
+            "buildID": "sha256:65be2816e0f9df0c17a2d0fcf8321fa47f77be7b4614d7c9f6f8cf8e7bc25689",
+            "verifiedUnits": [
+              "allocation",
+              "core1",
+              "flow",
+              "generics",
+              "memory",
+              "system",
+              "tasks"
+            ]
+          },
+          "publishedFrom": "evidence/core1/r9-products.zip",
+          "version": "AURA Core1 Compiler R9/1; producer Core1 R7/1"
+        }
+      }
+    },
+    "matrix": {
+      "argv": [
+        "python3",
+        "-B",
+        "tests/core1/sh3_cases.py",
+        "--component",
+        "/tmp/aura-sh3-qualification-01mq3yhq/index/program",
+        "--output",
+        "/tmp/aura-sh3-qualification-01mq3yhq/matrix.json"
+      ],
+      "exit": 0,
+      "expectedExit": 0,
+      "result": {
+        "T3": {
+          "badBindingFirst": {
+            "actual": {
+              "code": "DuplicateBinding",
+              "detail": "p",
+              "lastAccepted": "frontend",
+              "reason": "DuplicateBinding",
+              "stage": "semantic"
+            },
+            "exit": 1,
+            "expected": {
+              "code": "DuplicateBinding",
+              "detail": "p",
+              "lastAccepted": "frontend",
+              "reason": "DuplicateBinding",
+              "stage": "semantic"
+            },
+            "inputHash": "sha256:21a70e5455a6d25b758c002d1e9933e723ada68408885304129e28f0dc4b914a",
+            "local": {
+              "declarations": [
+                {
+                  "key": "MapWindow",
+                  "kind": "type",
+                  "ordinal": 0,
+                  "qualified": "memoryMap.MapWindow",
+                  "ref": 0
+                },
+                {
+                  "key": "MapEntry",
+                  "kind": "type",
+                  "ordinal": 1,
+                  "qualified": "memoryMap.MapEntry",
+                  "ref": 1
+                },
+                {
+                  "key": "MapRun",
+                  "kind": "type",
+                  "ordinal": 2,
+                  "qualified": "memoryMap.MapRun",
+                  "ref": 2
+                },
+                {
+                  "key": "MapStatus",
+                  "kind": "type",
+                  "ordinal": 3,
+                  "qualified": "memoryMap.MapStatus",
+                  "ref": 3
+                }
+              ],
+              "diagnostics": [
+                {
+                  "code": "DuplicateBinding",
+                  "detail": "p",
+                  "reason": "DuplicateBinding",
+                  "stage": "semantic"
+                }
+              ],
+              "lastAccepted": "frontend",
+              "module": "memoryMap",
+              "status": "Rejected"
+            },
+            "native": {
+              "at": 4,
+              "declarations": [
+                {
+                  "key": "MapWindow",
+                  "kind": "type",
+                  "ordinal": 0,
+                  "qualified": "memoryMap.MapWindow",
+                  "ref": 0
+                },
+                {
+                  "key": "MapEntry",
+                  "kind": "type",
+                  "ordinal": 1,
+                  "qualified": "memoryMap.MapEntry",
+                  "ref": 1
+                },
+                {
+                  "key": "MapRun",
+                  "kind": "type",
+                  "ordinal": 2,
+                  "qualified": "memoryMap.MapRun",
+                  "ref": 2
+                },
+                {
+                  "key": "MapStatus",
+                  "kind": "type",
+                  "ordinal": 3,
+                  "qualified": "memoryMap.MapStatus",
+                  "ref": 3
+                }
+              ],
+              "inputHash": "sha256:21a70e5455a6d25b758c002d1e9933e723ada68408885304129e28f0dc4b914a",
+              "interface": "AURA.SH3.DefinitionIndex/1",
+              "outputHash": "sha256:4f1402bedce061f9419c3ac687b3d86cc1f05f57bde567cd722d656df10116de",
+              "status": "Content"
+            },
+            "rawHash": "sha256:c18bec3536f405bb7b3366fafcd0e28794ab36f573273ee0f4561921fab35f59"
+          },
+          "bothDuplicates": {
+            "actual": {
+              "code": "DuplicateDefinition",
+              "detail": "MapWindow",
+              "lastAccepted": "frontend",
+              "reason": "DuplicateDefinition",
+              "stage": "semantic"
+            },
+            "exit": 1,
+            "expected": {
+              "code": "DuplicateDefinition",
+              "detail": "MapWindow",
+              "lastAccepted": "frontend",
+              "reason": "DuplicateDefinition",
+              "stage": "semantic"
+            },
+            "inputHash": "sha256:e7ca77c1d76dfa3c7168dd0bd8228074f5dd3800193554c365dbba0749a592b6",
+            "local": {
+              "declarations": [
+                {
+                  "key": "MapWindow",
+                  "kind": "type",
+                  "ordinal": 0,
+                  "qualified": "memoryMap.MapWindow",
+                  "ref": 0
+                },
+                {
+                  "key": "MapEntry",
+                  "kind": "type",
+                  "ordinal": 1,
+                  "qualified": "memoryMap.MapEntry",
+                  "ref": 1
+                },
+                {
+                  "key": "MapRun",
+                  "kind": "type",
+                  "ordinal": 2,
+                  "qualified": "memoryMap.MapRun",
+                  "ref": 2
+                },
+                {
+                  "key": "MapStatus",
+                  "kind": "type",
+                  "ordinal": 3,
+                  "qualified": "memoryMap.MapStatus",
+                  "ref": 3
+                }
+              ],
+              "diagnostics": [
+                {
+                  "code": "DuplicateDefinition",
+                  "detail": "MapWindow",
+                  "reason": "DuplicateDefinition",
+                  "stage": "semantic"
+                }
+              ],
+              "lastAccepted": "frontend",
+              "module": "memoryMap",
+              "status": "Rejected"
+            },
+            "native": {
+              "at": 4,
+              "declarations": [
+                {
+                  "key": "MapWindow",
+                  "kind": "type",
+                  "ordinal": 0,
+                  "qualified": "memoryMap.MapWindow",
+                  "ref": 0
+                },
+                {
+                  "key": "MapEntry",
+                  "kind": "type",
+                  "ordinal": 1,
+                  "qualified": "memoryMap.MapEntry",
+                  "ref": 1
+                },
+                {
+                  "key": "MapRun",
+                  "kind": "type",
+                  "ordinal": 2,
+                  "qualified": "memoryMap.MapRun",
+                  "ref": 2
+                },
+                {
+                  "key": "MapStatus",
+                  "kind": "type",
+                  "ordinal": 3,
+                  "qualified": "memoryMap.MapStatus",
+                  "ref": 3
+                }
+              ],
+              "inputHash": "sha256:e7ca77c1d76dfa3c7168dd0bd8228074f5dd3800193554c365dbba0749a592b6",
+              "interface": "AURA.SH3.DefinitionIndex/1",
+              "outputHash": "sha256:7e19305a191ad00a1bf4d8ef651d2612a2ebd337521fa21160fb8f516402020c",
+              "status": "DuplicateDefinition"
+            },
+            "rawHash": "sha256:a6e47a0789ec6846b888120dba406fe291bd5c5529cca2710935e4532bd5ad91"
+          },
+          "builtin": {
+            "actual": {
+              "code": "DuplicateDefinition",
+              "detail": "U64",
+              "lastAccepted": "frontend",
+              "reason": "DuplicateDefinition",
+              "stage": "semantic"
+            },
+            "exit": 1,
+            "expected": {
+              "code": "DuplicateDefinition",
+              "detail": "U64",
+              "lastAccepted": "frontend",
+              "reason": "DuplicateDefinition",
+              "stage": "semantic"
+            },
+            "inputHash": "sha256:53d872fa282d192e1c16dbd3c5099f44278aca0d05b6dd986ad2b79e3a4df482",
+            "local": {
+              "declarations": [],
+              "diagnostics": [
+                {
+                  "code": "DuplicateDefinition",
+                  "detail": "U64",
+                  "reason": "DuplicateDefinition",
+                  "stage": "semantic"
+                }
+              ],
+              "lastAccepted": "frontend",
+              "module": "memoryMap",
+              "status": "Rejected"
+            },
+            "native": {
+              "at": 0,
+              "declarations": [],
+              "inputHash": "sha256:53d872fa282d192e1c16dbd3c5099f44278aca0d05b6dd986ad2b79e3a4df482",
+              "interface": "AURA.SH3.DefinitionIndex/1",
+              "outputHash": "sha256:78ca83ddab3b399205aa51cb6488636a7cb59bb42d443de2e2b4450ac7a88a8c",
+              "status": "DuplicateDefinition"
+            },
+            "rawHash": "sha256:a4e574f4b3bd5b1733d6390163ae3b5082ae2296d919b5c7af65d40a57ee1429"
+          },
+          "duplicateBadParams": {
+            "actual": {
+              "code": "DuplicateDefinition",
+              "detail": "mapCode",
+              "lastAccepted": "frontend",
+              "reason": "DuplicateDefinition",
+              "stage": "semantic"
+            },
+            "exit": 1,
+            "expected": {
+              "code": "DuplicateDefinition",
+              "detail": "mapCode",
+              "lastAccepted": "frontend",
+              "reason": "DuplicateDefinition",
+              "stage": "semantic"
+            },
+            "inputHash": "sha256:5b0304db104595a91bb41247025b06f861806b16add7a604c8ce1204c3343a36",
+            "local": {
+              "declarations": [
+                {
+                  "key": "MapWindow",
+                  "kind": "type",
+                  "ordinal": 0,
+                  "qualified": "memoryMap.MapWindow",
+                  "ref": 0
+                },
+                {
+                  "key": "MapEntry",
+                  "kind": "type",
+                  "ordinal": 1,
+                  "qualified": "memoryMap.MapEntry",
+                  "ref": 1
+                },
+                {
+                  "key": "MapRun",
+                  "kind": "type",
+                  "ordinal": 2,
+                  "qualified": "memoryMap.MapRun",
+                  "ref": 2
+                },
+                {
+                  "key": "MapStatus",
+                  "kind": "type",
+                  "ordinal": 3,
+                  "qualified": "memoryMap.MapStatus",
+                  "ref": 3
+                },
+                {
+                  "key": "mapCode",
+                  "kind": "function",
+                  "ordinal": 4,
+                  "qualified": "memoryMap.mapCode",
+                  "ref": 4
+                },
+                {
+                  "key": "mapWindowStatus",
+                  "kind": "function",
+                  "ordinal": 5,
+                  "qualified": "memoryMap.mapWindowStatus",
+                  "ref": 5
+                },
+                {
+                  "key": "mapEarlier",
+                  "kind": "function",
+                  "ordinal": 6,
+                  "qualified": "memoryMap.mapEarlier",
+                  "ref": 6
+                },
+                {
+                  "key": "mapSort",
+                  "kind": "function",
+                  "ordinal": 7,
+                  "qualified": "memoryMap.mapSort",
+                  "ref": 7
+                },
+                {
+                  "key": "mapAppend",
+                  "kind": "function",
+                  "ordinal": 8,
+                  "qualified": "memoryMap.mapAppend",
+                  "ref": 8
+                },
+                {
+                  "key": "mapNormalize",
+                  "kind": "function",
+                  "ordinal": 9,
+                  "qualified": "memoryMap.mapNormalize",
+                  "ref": 9
+                },
+                {
+                  "key": "mapPopulate",
+                  "kind": "function",
+                  "ordinal": 10,
+                  "qualified": "memoryMap.mapPopulate",
+                  "ref": 10
+                }
+              ],
+              "diagnostics": [
+                {
+                  "code": "DuplicateDefinition",
+                  "detail": "mapCode",
+                  "reason": "DuplicateDefinition",
+                  "stage": "semantic"
+                }
+              ],
+              "lastAccepted": "frontend",
+              "module": "memoryMap",
+              "status": "Rejected"
+            },
+            "native": {
+              "at": 11,
+              "declarations": [
+                {
+                  "key": "MapWindow",
+                  "kind": "type",
+                  "ordinal": 0,
+                  "qualified": "memoryMap.MapWindow",
+                  "ref": 0
+                },
+                {
+                  "key": "MapEntry",
+                  "kind": "type",
+                  "ordinal": 1,
+                  "qualified": "memoryMap.MapEntry",
+                  "ref": 1
+                },
+                {
+                  "key": "MapRun",
+                  "kind": "type",
+                  "ordinal": 2,
+                  "qualified": "memoryMap.MapRun",
+                  "ref": 2
+                },
+                {
+                  "key": "MapStatus",
+                  "kind": "type",
+                  "ordinal": 3,
+                  "qualified": "memoryMap.MapStatus",
+                  "ref": 3
+                },
+                {
+                  "key": "mapCode",
+                  "kind": "function",
+                  "ordinal": 4,
+                  "qualified": "memoryMap.mapCode",
+                  "ref": 4
+                },
+                {
+                  "key": "mapWindowStatus",
+                  "kind": "function",
+                  "ordinal": 5,
+                  "qualified": "memoryMap.mapWindowStatus",
+                  "ref": 5
+                },
+                {
+                  "key": "mapEarlier",
+                  "kind": "function",
+                  "ordinal": 6,
+                  "qualified": "memoryMap.mapEarlier",
+                  "ref": 6
+                },
+                {
+                  "key": "mapSort",
+                  "kind": "function",
+                  "ordinal": 7,
+                  "qualified": "memoryMap.mapSort",
+                  "ref": 7
+                },
+                {
+                  "key": "mapAppend",
+                  "kind": "function",
+                  "ordinal": 8,
+                  "qualified": "memoryMap.mapAppend",
+                  "ref": 8
+                },
+                {
+                  "key": "mapNormalize",
+                  "kind": "function",
+                  "ordinal": 9,
+                  "qualified": "memoryMap.mapNormalize",
+                  "ref": 9
+                },
+                {
+                  "key": "mapPopulate",
+                  "kind": "function",
+                  "ordinal": 10,
+                  "qualified": "memoryMap.mapPopulate",
+                  "ref": 10
+                }
+              ],
+              "inputHash": "sha256:5b0304db104595a91bb41247025b06f861806b16add7a604c8ce1204c3343a36",
+              "interface": "AURA.SH3.DefinitionIndex/1",
+              "outputHash": "sha256:812d22bf303c1c11558d86593f01be55e823b01aea8747a8d2d2dcda6625b739",
+              "status": "DuplicateDefinition"
+            },
+            "rawHash": "sha256:f5df354f9503fdfc330d8c84099a63b3560e0c2431bdd83e9454385e5c4cc3f0"
+          },
+          "duplicateFunction": {
+            "actual": {
+              "code": "DuplicateDefinition",
+              "detail": "mapCode",
+              "lastAccepted": "frontend",
+              "reason": "DuplicateDefinition",
+              "stage": "semantic"
+            },
+            "exit": 1,
+            "expected": {
+              "code": "DuplicateDefinition",
+              "detail": "mapCode",
+              "lastAccepted": "frontend",
+              "reason": "DuplicateDefinition",
+              "stage": "semantic"
+            },
+            "inputHash": "sha256:accb8fcd29b97d97b7429d7c7904037dbdabe3d28517cc9676b16deff1791a59",
+            "local": {
+              "declarations": [
+                {
+                  "key": "MapWindow",
+                  "kind": "type",
+                  "ordinal": 0,
+                  "qualified": "memoryMap.MapWindow",
+                  "ref": 0
+                },
+                {
+                  "key": "MapEntry",
+                  "kind": "type",
+                  "ordinal": 1,
+                  "qualified": "memoryMap.MapEntry",
+                  "ref": 1
+                },
+                {
+                  "key": "MapRun",
+                  "kind": "type",
+                  "ordinal": 2,
+                  "qualified": "memoryMap.MapRun",
+                  "ref": 2
+                },
+                {
+                  "key": "MapStatus",
+                  "kind": "type",
+                  "ordinal": 3,
+                  "qualified": "memoryMap.MapStatus",
+                  "ref": 3
+                },
+                {
+                  "key": "mapCode",
+                  "kind": "function",
+                  "ordinal": 4,
+                  "qualified": "memoryMap.mapCode",
+                  "ref": 4
+                },
+                {
+                  "key": "mapWindowStatus",
+                  "kind": "function",
+                  "ordinal": 5,
+                  "qualified": "memoryMap.mapWindowStatus",
+                  "ref": 5
+                },
+                {
+                  "key": "mapEarlier",
+                  "kind": "function",
+                  "ordinal": 6,
+                  "qualified": "memoryMap.mapEarlier",
+                  "ref": 6
+                },
+                {
+                  "key": "mapSort",
+                  "kind": "function",
+                  "ordinal": 7,
+                  "qualified": "memoryMap.mapSort",
+                  "ref": 7
+                },
+                {
+                  "key": "mapAppend",
+                  "kind": "function",
+                  "ordinal": 8,
+                  "qualified": "memoryMap.mapAppend",
+                  "ref": 8
+                },
+                {
+                  "key": "mapNormalize",
+                  "kind": "function",
+                  "ordinal": 9,
+                  "qualified": "memoryMap.mapNormalize",
+                  "ref": 9
+                },
+                {
+                  "key": "mapPopulate",
+                  "kind": "function",
+                  "ordinal": 10,
+                  "qualified": "memoryMap.mapPopulate",
+                  "ref": 10
+                }
+              ],
+              "diagnostics": [
+                {
+                  "code": "DuplicateDefinition",
+                  "detail": "mapCode",
+                  "reason": "DuplicateDefinition",
+                  "stage": "semantic"
+                }
+              ],
+              "lastAccepted": "frontend",
+              "module": "memoryMap",
+              "status": "Rejected"
+            },
+            "native": {
+              "at": 11,
+              "declarations": [
+                {
+                  "key": "MapWindow",
+                  "kind": "type",
+                  "ordinal": 0,
+                  "qualified": "memoryMap.MapWindow",
+                  "ref": 0
+                },
+                {
+                  "key": "MapEntry",
+                  "kind": "type",
+                  "ordinal": 1,
+                  "qualified": "memoryMap.MapEntry",
+                  "ref": 1
+                },
+                {
+                  "key": "MapRun",
+                  "kind": "type",
+                  "ordinal": 2,
+                  "qualified": "memoryMap.MapRun",
+                  "ref": 2
+                },
+                {
+                  "key": "MapStatus",
+                  "kind": "type",
+                  "ordinal": 3,
+                  "qualified": "memoryMap.MapStatus",
+                  "ref": 3
+                },
+                {
+                  "key": "mapCode",
+                  "kind": "function",
+                  "ordinal": 4,
+                  "qualified": "memoryMap.mapCode",
+                  "ref": 4
+                },
+                {
+                  "key": "mapWindowStatus",
+                  "kind": "function",
+                  "ordinal": 5,
+                  "qualified": "memoryMap.mapWindowStatus",
+                  "ref": 5
+                },
+                {
+                  "key": "mapEarlier",
+                  "kind": "function",
+                  "ordinal": 6,
+                  "qualified": "memoryMap.mapEarlier",
+                  "ref": 6
+                },
+                {
+                  "key": "mapSort",
+                  "kind": "function",
+                  "ordinal": 7,
+                  "qualified": "memoryMap.mapSort",
+                  "ref": 7
+                },
+                {
+                  "key": "mapAppend",
+                  "kind": "function",
+                  "ordinal": 8,
+                  "qualified": "memoryMap.mapAppend",
+                  "ref": 8
+                },
+                {
+                  "key": "mapNormalize",
+                  "kind": "function",
+                  "ordinal": 9,
+                  "qualified": "memoryMap.mapNormalize",
+                  "ref": 9
+                },
+                {
+                  "key": "mapPopulate",
+                  "kind": "function",
+                  "ordinal": 10,
+                  "qualified": "memoryMap.mapPopulate",
+                  "ref": 10
+                }
+              ],
+              "inputHash": "sha256:accb8fcd29b97d97b7429d7c7904037dbdabe3d28517cc9676b16deff1791a59",
+              "interface": "AURA.SH3.DefinitionIndex/1",
+              "outputHash": "sha256:812d22bf303c1c11558d86593f01be55e823b01aea8747a8d2d2dcda6625b739",
+              "status": "DuplicateDefinition"
+            },
+            "rawHash": "sha256:e69c3a00bb618822067038466eb7bb94400c596fea5351dae65c8ad977aab1a7"
+          },
+          "emptyDuplicate": {
+            "actual": {
+              "code": "DuplicateDefinition",
+              "detail": "MapWindow",
+              "lastAccepted": "frontend",
+              "reason": "DuplicateDefinition",
+              "stage": "semantic"
+            },
+            "exit": 1,
+            "expected": {
+              "code": "DuplicateDefinition",
+              "detail": "MapWindow",
+              "lastAccepted": "frontend",
+              "reason": "DuplicateDefinition",
+              "stage": "semantic"
+            },
+            "inputHash": "sha256:36d65fd74c0eabd45228ddecef5a9b1c81920ea813798e3be42dfc67988be7cf",
+            "local": {
+              "declarations": [
+                {
+                  "key": "MapWindow",
+                  "kind": "type",
+                  "ordinal": 0,
+                  "qualified": "memoryMap.MapWindow",
+                  "ref": 0
+                },
+                {
+                  "key": "MapEntry",
+                  "kind": "type",
+                  "ordinal": 1,
+                  "qualified": "memoryMap.MapEntry",
+                  "ref": 1
+                },
+                {
+                  "key": "MapRun",
+                  "kind": "type",
+                  "ordinal": 2,
+                  "qualified": "memoryMap.MapRun",
+                  "ref": 2
+                },
+                {
+                  "key": "MapStatus",
+                  "kind": "type",
+                  "ordinal": 3,
+                  "qualified": "memoryMap.MapStatus",
+                  "ref": 3
+                }
+              ],
+              "diagnostics": [
+                {
+                  "code": "DuplicateDefinition",
+                  "detail": "MapWindow",
+                  "reason": "DuplicateDefinition",
+                  "stage": "semantic"
+                }
+              ],
+              "lastAccepted": "frontend",
+              "module": "memoryMap",
+              "status": "Rejected"
+            },
+            "native": {
+              "at": 4,
+              "declarations": [
+                {
+                  "key": "MapWindow",
+                  "kind": "type",
+                  "ordinal": 0,
+                  "qualified": "memoryMap.MapWindow",
+                  "ref": 0
+                },
+                {
+                  "key": "MapEntry",
+                  "kind": "type",
+                  "ordinal": 1,
+                  "qualified": "memoryMap.MapEntry",
+                  "ref": 1
+                },
+                {
+                  "key": "MapRun",
+                  "kind": "type",
+                  "ordinal": 2,
+                  "qualified": "memoryMap.MapRun",
+                  "ref": 2
+                },
+                {
+                  "key": "MapStatus",
+                  "kind": "type",
+                  "ordinal": 3,
+                  "qualified": "memoryMap.MapStatus",
+                  "ref": 3
+                }
+              ],
+              "inputHash": "sha256:36d65fd74c0eabd45228ddecef5a9b1c81920ea813798e3be42dfc67988be7cf",
+              "interface": "AURA.SH3.DefinitionIndex/1",
+              "outputHash": "sha256:7e19305a191ad00a1bf4d8ef651d2612a2ebd337521fa21160fb8f516402020c",
+              "status": "DuplicateDefinition"
+            },
+            "rawHash": "sha256:6c9cd913275a6b75cb4409e49e9e7dc90f9b1e321f6bcb743fa892904b4ef80d"
+          },
+          "laterLayout": {
+            "actual": {
+              "code": "UnknownType",
+              "detail": "NoSuchType",
+              "lastAccepted": "frontend",
+              "reason": "UnknownType",
+              "stage": "semantic"
+            },
+            "exit": 1,
+            "expected": {
+              "code": "UnknownType",
+              "detail": "NoSuchType",
+              "lastAccepted": "frontend",
+              "reason": "UnknownType",
+              "stage": "semantic"
+            },
+            "inputHash": "sha256:0619d1ec9560194ae22d54acc0e81e8b3a4a6ca82047990d793fffdbefe11515",
+            "local": {
+              "declarations": [
+                {
+                  "key": "MapWindow",
+                  "kind": "type",
+                  "ordinal": 0,
+                  "qualified": "memoryMap.MapWindow",
+                  "ref": 0
+                },
+                {
+                  "key": "MapEntry",
+                  "kind": "type",
+                  "ordinal": 1,
+                  "qualified": "memoryMap.MapEntry",
+                  "ref": 1
+                },
+                {
+                  "key": "MapRun",
+                  "kind": "type",
+                  "ordinal": 2,
+                  "qualified": "memoryMap.MapRun",
+                  "ref": 2
+                },
+                {
+                  "key": "MapStatus",
+                  "kind": "type",
+                  "ordinal": 3,
+                  "qualified": "memoryMap.MapStatus",
+                  "ref": 3
+                },
+                {
+                  "key": "mapCode",
+                  "kind": "function",
+                  "ordinal": 4,
+                  "qualified": "memoryMap.mapCode",
+                  "ref": 4
+                },
+                {
+                  "key": "mapWindowStatus",
+                  "kind": "function",
+                  "ordinal": 5,
+                  "qualified": "memoryMap.mapWindowStatus",
+                  "ref": 5
+                },
+                {
+                  "key": "mapEarlier",
+                  "kind": "function",
+                  "ordinal": 6,
+                  "qualified": "memoryMap.mapEarlier",
+                  "ref": 6
+                },
+                {
+                  "key": "mapSort",
+                  "kind": "function",
+                  "ordinal": 7,
+                  "qualified": "memoryMap.mapSort",
+                  "ref": 7
+                },
+                {
+                  "key": "mapAppend",
+                  "kind": "function",
+                  "ordinal": 8,
+                  "qualified": "memoryMap.mapAppend",
+                  "ref": 8
+                },
+                {
+                  "key": "mapNormalize",
+                  "kind": "function",
+                  "ordinal": 9,
+                  "qualified": "memoryMap.mapNormalize",
+                  "ref": 9
+                },
+                {
+                  "key": "mapPopulate",
+                  "kind": "function",
+                  "ordinal": 10,
+                  "qualified": "memoryMap.mapPopulate",
+                  "ref": 10
+                }
+              ],
+              "diagnostics": [],
+              "module": "memoryMap",
+              "status": "Accepted"
+            },
+            "native": {
+              "at": null,
+              "declarations": [
+                {
+                  "key": "MapWindow",
+                  "kind": "type",
+                  "ordinal": 0,
+                  "qualified": "memoryMap.MapWindow",
+                  "ref": 0
+                },
+                {
+                  "key": "MapEntry",
+                  "kind": "type",
+                  "ordinal": 1,
+                  "qualified": "memoryMap.MapEntry",
+                  "ref": 1
+                },
+                {
+                  "key": "MapRun",
+                  "kind": "type",
+                  "ordinal": 2,
+                  "qualified": "memoryMap.MapRun",
+                  "ref": 2
+                },
+                {
+                  "key": "MapStatus",
+                  "kind": "type",
+                  "ordinal": 3,
+                  "qualified": "memoryMap.MapStatus",
+                  "ref": 3
+                },
+                {
+                  "key": "mapCode",
+                  "kind": "function",
+                  "ordinal": 4,
+                  "qualified": "memoryMap.mapCode",
+                  "ref": 4
+                },
+                {
+                  "key": "mapWindowStatus",
+                  "kind": "function",
+                  "ordinal": 5,
+                  "qualified": "memoryMap.mapWindowStatus",
+                  "ref": 5
+                },
+                {
+                  "key": "mapEarlier",
+                  "kind": "function",
+                  "ordinal": 6,
+                  "qualified": "memoryMap.mapEarlier",
+                  "ref": 6
+                },
+                {
+                  "key": "mapSort",
+                  "kind": "function",
+                  "ordinal": 7,
+                  "qualified": "memoryMap.mapSort",
+                  "ref": 7
+                },
+                {
+                  "key": "mapAppend",
+                  "kind": "function",
+                  "ordinal": 8,
+                  "qualified": "memoryMap.mapAppend",
+                  "ref": 8
+                },
+                {
+                  "key": "mapNormalize",
+                  "kind": "function",
+                  "ordinal": 9,
+                  "qualified": "memoryMap.mapNormalize",
+                  "ref": 9
+                },
+                {
+                  "key": "mapPopulate",
+                  "kind": "function",
+                  "ordinal": 10,
+                  "qualified": "memoryMap.mapPopulate",
+                  "ref": 10
+                }
+              ],
+              "inputHash": "sha256:0619d1ec9560194ae22d54acc0e81e8b3a4a6ca82047990d793fffdbefe11515",
+              "interface": "AURA.SH3.DefinitionIndex/1",
+              "outputHash": "sha256:12a7358fc9fed0de217718b45b8365fad0c507014d690597b2866f0fd6de2a01",
+              "status": "Accepted"
+            },
+            "rawHash": "sha256:aab1613ccf49913e02540a3d0b2500545a8668bc84d0cde5d72c9a1d8d0ac2f4"
+          },
+          "laterModule": {
+            "actual": {
+              "code": "DuplicateDefinition",
+              "detail": "mapCode",
+              "lastAccepted": "frontend",
+              "reason": "DuplicateDefinition",
+              "stage": "semantic"
+            },
+            "exit": 1,
+            "expected": {
+              "code": "DuplicateDefinition",
+              "detail": "mapCode",
+              "lastAccepted": "frontend",
+              "reason": "DuplicateDefinition",
+              "stage": "semantic"
+            },
+            "inputHash": "sha256:0619d1ec9560194ae22d54acc0e81e8b3a4a6ca82047990d793fffdbefe11515",
+            "local": {
+              "declarations": [
+                {
+                  "key": "MapWindow",
+                  "kind": "type",
+                  "ordinal": 0,
+                  "qualified": "memoryMap.MapWindow",
+                  "ref": 0
+                },
+                {
+                  "key": "MapEntry",
+                  "kind": "type",
+                  "ordinal": 1,
+                  "qualified": "memoryMap.MapEntry",
+                  "ref": 1
+                },
+                {
+                  "key": "MapRun",
+                  "kind": "type",
+                  "ordinal": 2,
+                  "qualified": "memoryMap.MapRun",
+                  "ref": 2
+                },
+                {
+                  "key": "MapStatus",
+                  "kind": "type",
+                  "ordinal": 3,
+                  "qualified": "memoryMap.MapStatus",
+                  "ref": 3
+                },
+                {
+                  "key": "mapCode",
+                  "kind": "function",
+                  "ordinal": 4,
+                  "qualified": "memoryMap.mapCode",
+                  "ref": 4
+                },
+                {
+                  "key": "mapWindowStatus",
+                  "kind": "function",
+                  "ordinal": 5,
+                  "qualified": "memoryMap.mapWindowStatus",
+                  "ref": 5
+                },
+                {
+                  "key": "mapEarlier",
+                  "kind": "function",
+                  "ordinal": 6,
+                  "qualified": "memoryMap.mapEarlier",
+                  "ref": 6
+                },
+                {
+                  "key": "mapSort",
+                  "kind": "function",
+                  "ordinal": 7,
+                  "qualified": "memoryMap.mapSort",
+                  "ref": 7
+                },
+                {
+                  "key": "mapAppend",
+                  "kind": "function",
+                  "ordinal": 8,
+                  "qualified": "memoryMap.mapAppend",
+                  "ref": 8
+                },
+                {
+                  "key": "mapNormalize",
+                  "kind": "function",
+                  "ordinal": 9,
+                  "qualified": "memoryMap.mapNormalize",
+                  "ref": 9
+                },
+                {
+                  "key": "mapPopulate",
+                  "kind": "function",
+                  "ordinal": 10,
+                  "qualified": "memoryMap.mapPopulate",
+                  "ref": 10
+                }
+              ],
+              "diagnostics": [],
+              "module": "memoryMap",
+              "status": "Accepted"
+            },
+            "native": {
+              "at": null,
+              "declarations": [
+                {
+                  "key": "MapWindow",
+                  "kind": "type",
+                  "ordinal": 0,
+                  "qualified": "memoryMap.MapWindow",
+                  "ref": 0
+                },
+                {
+                  "key": "MapEntry",
+                  "kind": "type",
+                  "ordinal": 1,
+                  "qualified": "memoryMap.MapEntry",
+                  "ref": 1
+                },
+                {
+                  "key": "MapRun",
+                  "kind": "type",
+                  "ordinal": 2,
+                  "qualified": "memoryMap.MapRun",
+                  "ref": 2
+                },
+                {
+                  "key": "MapStatus",
+                  "kind": "type",
+                  "ordinal": 3,
+                  "qualified": "memoryMap.MapStatus",
+                  "ref": 3
+                },
+                {
+                  "key": "mapCode",
+                  "kind": "function",
+                  "ordinal": 4,
+                  "qualified": "memoryMap.mapCode",
+                  "ref": 4
+                },
+                {
+                  "key": "mapWindowStatus",
+                  "kind": "function",
+                  "ordinal": 5,
+                  "qualified": "memoryMap.mapWindowStatus",
+                  "ref": 5
+                },
+                {
+                  "key": "mapEarlier",
+                  "kind": "function",
+                  "ordinal": 6,
+                  "qualified": "memoryMap.mapEarlier",
+                  "ref": 6
+                },
+                {
+                  "key": "mapSort",
+                  "kind": "function",
+                  "ordinal": 7,
+                  "qualified": "memoryMap.mapSort",
+                  "ref": 7
+                },
+                {
+                  "key": "mapAppend",
+                  "kind": "function",
+                  "ordinal": 8,
+                  "qualified": "memoryMap.mapAppend",
+                  "ref": 8
+                },
+                {
+                  "key": "mapNormalize",
+                  "kind": "function",
+                  "ordinal": 9,
+                  "qualified": "memoryMap.mapNormalize",
+                  "ref": 9
+                },
+                {
+                  "key": "mapPopulate",
+                  "kind": "function",
+                  "ordinal": 10,
+                  "qualified": "memoryMap.mapPopulate",
+                  "ref": 10
+                }
+              ],
+              "inputHash": "sha256:0619d1ec9560194ae22d54acc0e81e8b3a4a6ca82047990d793fffdbefe11515",
+              "interface": "AURA.SH3.DefinitionIndex/1",
+              "outputHash": "sha256:12a7358fc9fed0de217718b45b8365fad0c507014d690597b2866f0fd6de2a01",
+              "status": "Accepted"
+            },
+            "rawHash": "sha256:d529387d335ab9bd8f9f0c84f7af8284317fc2d42b6c74da51830c9eea58f7be"
+          },
+          "middle": {
+            "actual": {
+              "code": "DuplicateDefinition",
+              "detail": "mapCode",
+              "lastAccepted": "frontend",
+              "reason": "DuplicateDefinition",
+              "stage": "semantic"
+            },
+            "exit": 1,
+            "expected": {
+              "code": "DuplicateDefinition",
+              "detail": "mapCode",
+              "lastAccepted": "frontend",
+              "reason": "DuplicateDefinition",
+              "stage": "semantic"
+            },
+            "inputHash": "sha256:0bb3489cb0667b7eb37d569fae473b1f86c8c1b165b1d95a0abd86081c6aa0ee",
+            "local": {
+              "declarations": [
+                {
+                  "key": "MapWindow",
+                  "kind": "type",
+                  "ordinal": 0,
+                  "qualified": "memoryMap.MapWindow",
+                  "ref": 0
+                },
+                {
+                  "key": "MapEntry",
+                  "kind": "type",
+                  "ordinal": 1,
+                  "qualified": "memoryMap.MapEntry",
+                  "ref": 1
+                },
+                {
+                  "key": "MapRun",
+                  "kind": "type",
+                  "ordinal": 2,
+                  "qualified": "memoryMap.MapRun",
+                  "ref": 2
+                },
+                {
+                  "key": "MapStatus",
+                  "kind": "type",
+                  "ordinal": 3,
+                  "qualified": "memoryMap.MapStatus",
+                  "ref": 3
+                },
+                {
+                  "key": "mapCode",
+                  "kind": "function",
+                  "ordinal": 4,
+                  "qualified": "memoryMap.mapCode",
+                  "ref": 4
+                },
+                {
+                  "key": "mapWindowStatus",
+                  "kind": "function",
+                  "ordinal": 5,
+                  "qualified": "memoryMap.mapWindowStatus",
+                  "ref": 5
+                }
+              ],
+              "diagnostics": [
+                {
+                  "code": "DuplicateDefinition",
+                  "detail": "mapCode",
+                  "reason": "DuplicateDefinition",
+                  "stage": "semantic"
+                }
+              ],
+              "lastAccepted": "frontend",
+              "module": "memoryMap",
+              "status": "Rejected"
+            },
+            "native": {
+              "at": 6,
+              "declarations": [
+                {
+                  "key": "MapWindow",
+                  "kind": "type",
+                  "ordinal": 0,
+                  "qualified": "memoryMap.MapWindow",
+                  "ref": 0
+                },
+                {
+                  "key": "MapEntry",
+                  "kind": "type",
+                  "ordinal": 1,
+                  "qualified": "memoryMap.MapEntry",
+                  "ref": 1
+                },
+                {
+                  "key": "MapRun",
+                  "kind": "type",
+                  "ordinal": 2,
+                  "qualified": "memoryMap.MapRun",
+                  "ref": 2
+                },
+                {
+                  "key": "MapStatus",
+                  "kind": "type",
+                  "ordinal": 3,
+                  "qualified": "memoryMap.MapStatus",
+                  "ref": 3
+                },
+                {
+                  "key": "mapCode",
+                  "kind": "function",
+                  "ordinal": 4,
+                  "qualified": "memoryMap.mapCode",
+                  "ref": 4
+                },
+                {
+                  "key": "mapWindowStatus",
+                  "kind": "function",
+                  "ordinal": 5,
+                  "qualified": "memoryMap.mapWindowStatus",
+                  "ref": 5
+                }
+              ],
+              "inputHash": "sha256:0bb3489cb0667b7eb37d569fae473b1f86c8c1b165b1d95a0abd86081c6aa0ee",
+              "interface": "AURA.SH3.DefinitionIndex/1",
+              "outputHash": "sha256:24a2ab520f71b94c004b4051a033fd3812b191ba463f000a50d7bfc755ecbc7e",
+              "status": "DuplicateDefinition"
+            },
+            "rawHash": "sha256:e03bdb2376b6bd967234307faf2dc0c487284269e406a707d799654585d72f07"
+          },
+          "missingShape": {
+            "actual": {
+              "code": "InvalidCore1CJ1",
+              "detail": "expected fields id, params, locals, result, body",
+              "lastAccepted": "profile",
+              "reason": "InvalidCore1CJ1",
+              "stage": "frontend"
+            },
+            "exit": 1,
+            "expected": {
+              "code": "InvalidCore1CJ1",
+              "detail": "expected fields id, params, locals, result, body",
+              "lastAccepted": "profile",
+              "reason": "InvalidCore1CJ1",
+              "stage": "frontend"
+            },
+            "inputHash": "sha256:01eeca5803092858ef09348573575fb537076a8d9ccadd417fbfbc1f4fbc424f",
+            "local": {
+              "declarations": [
+                {
+                  "key": "MapWindow",
+                  "kind": "type",
+                  "ordinal": 0,
+                  "qualified": "memoryMap.MapWindow",
+                  "ref": 0
+                },
+                {
+                  "key": "MapEntry",
+                  "kind": "type",
+                  "ordinal": 1,
+                  "qualified": "memoryMap.MapEntry",
+                  "ref": 1
+                },
+                {
+                  "key": "MapRun",
+                  "kind": "type",
+                  "ordinal": 2,
+                  "qualified": "memoryMap.MapRun",
+                  "ref": 2
+                },
+                {
+                  "key": "MapStatus",
+                  "kind": "type",
+                  "ordinal": 3,
+                  "qualified": "memoryMap.MapStatus",
+                  "ref": 3
+                },
+                {
+                  "key": "mapCode",
+                  "kind": "function",
+                  "ordinal": 4,
+                  "qualified": "memoryMap.mapCode",
+                  "ref": 4
+                },
+                {
+                  "key": "mapWindowStatus",
+                  "kind": "function",
+                  "ordinal": 5,
+                  "qualified": "memoryMap.mapWindowStatus",
+                  "ref": 5
+                },
+                {
+                  "key": "mapEarlier",
+                  "kind": "function",
+                  "ordinal": 6,
+                  "qualified": "memoryMap.mapEarlier",
+                  "ref": 6
+                },
+                {
+                  "key": "mapSort",
+                  "kind": "function",
+                  "ordinal": 7,
+                  "qualified": "memoryMap.mapSort",
+                  "ref": 7
+                },
+                {
+                  "key": "mapAppend",
+                  "kind": "function",
+                  "ordinal": 8,
+                  "qualified": "memoryMap.mapAppend",
+                  "ref": 8
+                },
+                {
+                  "key": "mapNormalize",
+                  "kind": "function",
+                  "ordinal": 9,
+                  "qualified": "memoryMap.mapNormalize",
+                  "ref": 9
+                },
+                {
+                  "key": "mapPopulate",
+                  "kind": "function",
+                  "ordinal": 10,
+                  "qualified": "memoryMap.mapPopulate",
+                  "ref": 10
+                }
+              ],
+              "diagnostics": [
+                {
+                  "code": "InvalidCore1CJ1",
+                  "detail": "expected fields id, params, locals, result, body",
+                  "reason": "InvalidCore1CJ1",
+                  "stage": "frontend"
+                }
+              ],
+              "lastAccepted": "profile",
+              "module": "memoryMap",
+              "status": "Rejected"
+            },
+            "native": {
+              "at": 11,
+              "declarations": [
+                {
+                  "key": "MapWindow",
+                  "kind": "type",
+                  "ordinal": 0,
+                  "qualified": "memoryMap.MapWindow",
+                  "ref": 0
+                },
+                {
+                  "key": "MapEntry",
+                  "kind": "type",
+                  "ordinal": 1,
+                  "qualified": "memoryMap.MapEntry",
+                  "ref": 1
+                },
+                {
+                  "key": "MapRun",
+                  "kind": "type",
+                  "ordinal": 2,
+                  "qualified": "memoryMap.MapRun",
+                  "ref": 2
+                },
+                {
+                  "key": "MapStatus",
+                  "kind": "type",
+                  "ordinal": 3,
+                  "qualified": "memoryMap.MapStatus",
+                  "ref": 3
+                },
+                {
+                  "key": "mapCode",
+                  "kind": "function",
+                  "ordinal": 4,
+                  "qualified": "memoryMap.mapCode",
+                  "ref": 4
+                },
+                {
+                  "key": "mapWindowStatus",
+                  "kind": "function",
+                  "ordinal": 5,
+                  "qualified": "memoryMap.mapWindowStatus",
+                  "ref": 5
+                },
+                {
+                  "key": "mapEarlier",
+                  "kind": "function",
+                  "ordinal": 6,
+                  "qualified": "memoryMap.mapEarlier",
+                  "ref": 6
+                },
+                {
+                  "key": "mapSort",
+                  "kind": "function",
+                  "ordinal": 7,
+                  "qualified": "memoryMap.mapSort",
+                  "ref": 7
+                },
+                {
+                  "key": "mapAppend",
+                  "kind": "function",
+                  "ordinal": 8,
+                  "qualified": "memoryMap.mapAppend",
+                  "ref": 8
+                },
+                {
+                  "key": "mapNormalize",
+                  "kind": "function",
+                  "ordinal": 9,
+                  "qualified": "memoryMap.mapNormalize",
+                  "ref": 9
+                },
+                {
+                  "key": "mapPopulate",
+                  "kind": "function",
+                  "ordinal": 10,
+                  "qualified": "memoryMap.mapPopulate",
+                  "ref": 10
+                }
+              ],
+              "inputHash": "sha256:01eeca5803092858ef09348573575fb537076a8d9ccadd417fbfbc1f4fbc424f",
+              "interface": "AURA.SH3.DefinitionIndex/1",
+              "outputHash": "sha256:32603c42959fd3e813c5b3fe3c229323dd18dc35d88203087c89176f258c7c58",
+              "status": "Shape"
+            },
+            "rawHash": "sha256:d703470b42f82791d829e57706aaa7842a0d657f187e5a1879cdb297d2880b93"
+          },
+          "original": {
+            "actual": null,
+            "exit": 0,
+            "expected": null,
+            "inputHash": "sha256:0619d1ec9560194ae22d54acc0e81e8b3a4a6ca82047990d793fffdbefe11515",
+            "local": {
+              "declarations": [
+                {
+                  "key": "MapWindow",
+                  "kind": "type",
+                  "ordinal": 0,
+                  "qualified": "memoryMap.MapWindow",
+                  "ref": 0
+                },
+                {
+                  "key": "MapEntry",
+                  "kind": "type",
+                  "ordinal": 1,
+                  "qualified": "memoryMap.MapEntry",
+                  "ref": 1
+                },
+                {
+                  "key": "MapRun",
+                  "kind": "type",
+                  "ordinal": 2,
+                  "qualified": "memoryMap.MapRun",
+                  "ref": 2
+                },
+                {
+                  "key": "MapStatus",
+                  "kind": "type",
+                  "ordinal": 3,
+                  "qualified": "memoryMap.MapStatus",
+                  "ref": 3
+                },
+                {
+                  "key": "mapCode",
+                  "kind": "function",
+                  "ordinal": 4,
+                  "qualified": "memoryMap.mapCode",
+                  "ref": 4
+                },
+                {
+                  "key": "mapWindowStatus",
+                  "kind": "function",
+                  "ordinal": 5,
+                  "qualified": "memoryMap.mapWindowStatus",
+                  "ref": 5
+                },
+                {
+                  "key": "mapEarlier",
+                  "kind": "function",
+                  "ordinal": 6,
+                  "qualified": "memoryMap.mapEarlier",
+                  "ref": 6
+                },
+                {
+                  "key": "mapSort",
+                  "kind": "function",
+                  "ordinal": 7,
+                  "qualified": "memoryMap.mapSort",
+                  "ref": 7
+                },
+                {
+                  "key": "mapAppend",
+                  "kind": "function",
+                  "ordinal": 8,
+                  "qualified": "memoryMap.mapAppend",
+                  "ref": 8
+                },
+                {
+                  "key": "mapNormalize",
+                  "kind": "function",
+                  "ordinal": 9,
+                  "qualified": "memoryMap.mapNormalize",
+                  "ref": 9
+                },
+                {
+                  "key": "mapPopulate",
+                  "kind": "function",
+                  "ordinal": 10,
+                  "qualified": "memoryMap.mapPopulate",
+                  "ref": 10
+                }
+              ],
+              "diagnostics": [],
+              "module": "memoryMap",
+              "status": "Accepted"
+            },
+            "native": {
+              "at": null,
+              "declarations": [
+                {
+                  "key": "MapWindow",
+                  "kind": "type",
+                  "ordinal": 0,
+                  "qualified": "memoryMap.MapWindow",
+                  "ref": 0
+                },
+                {
+                  "key": "MapEntry",
+                  "kind": "type",
+                  "ordinal": 1,
+                  "qualified": "memoryMap.MapEntry",
+                  "ref": 1
+                },
+                {
+                  "key": "MapRun",
+                  "kind": "type",
+                  "ordinal": 2,
+                  "qualified": "memoryMap.MapRun",
+                  "ref": 2
+                },
+                {
+                  "key": "MapStatus",
+                  "kind": "type",
+                  "ordinal": 3,
+                  "qualified": "memoryMap.MapStatus",
+                  "ref": 3
+                },
+                {
+                  "key": "mapCode",
+                  "kind": "function",
+                  "ordinal": 4,
+                  "qualified": "memoryMap.mapCode",
+                  "ref": 4
+                },
+                {
+                  "key": "mapWindowStatus",
+                  "kind": "function",
+                  "ordinal": 5,
+                  "qualified": "memoryMap.mapWindowStatus",
+                  "ref": 5
+                },
+                {
+                  "key": "mapEarlier",
+                  "kind": "function",
+                  "ordinal": 6,
+                  "qualified": "memoryMap.mapEarlier",
+                  "ref": 6
+                },
+                {
+                  "key": "mapSort",
+                  "kind": "function",
+                  "ordinal": 7,
+                  "qualified": "memoryMap.mapSort",
+                  "ref": 7
+                },
+                {
+                  "key": "mapAppend",
+                  "kind": "function",
+                  "ordinal": 8,
+                  "qualified": "memoryMap.mapAppend",
+                  "ref": 8
+                },
+                {
+                  "key": "mapNormalize",
+                  "kind": "function",
+                  "ordinal": 9,
+                  "qualified": "memoryMap.mapNormalize",
+                  "ref": 9
+                },
+                {
+                  "key": "mapPopulate",
+                  "kind": "function",
+                  "ordinal": 10,
+                  "qualified": "memoryMap.mapPopulate",
+                  "ref": 10
+                }
+              ],
+              "inputHash": "sha256:0619d1ec9560194ae22d54acc0e81e8b3a4a6ca82047990d793fffdbefe11515",
+              "interface": "AURA.SH3.DefinitionIndex/1",
+              "outputHash": "sha256:12a7358fc9fed0de217718b45b8365fad0c507014d690597b2866f0fd6de2a01",
+              "status": "Accepted"
+            },
+            "rawHash": "sha256:d529387d335ab9bd8f9f0c84f7af8284317fc2d42b6c74da51830c9eea58f7be"
+          },
+          "previousFunction": {
+            "actual": {
+              "code": "DuplicateDefinition",
+              "detail": "buddyOk",
+              "lastAccepted": "frontend",
+              "reason": "DuplicateDefinition",
+              "stage": "semantic"
+            },
+            "exit": 1,
+            "expected": {
+              "code": "DuplicateDefinition",
+              "detail": "buddyOk",
+              "lastAccepted": "frontend",
+              "reason": "DuplicateDefinition",
+              "stage": "semantic"
+            },
+            "inputHash": "sha256:ba02fa2bf3a08edd59e79cbefc9992adc89d895fa0a127c9476b5c1e8bd1376c",
+            "local": {
+              "declarations": [
+                {
+                  "key": "MapWindow",
+                  "kind": "type",
+                  "ordinal": 0,
+                  "qualified": "memoryMap.MapWindow",
+                  "ref": 0
+                },
+                {
+                  "key": "MapEntry",
+                  "kind": "type",
+                  "ordinal": 1,
+                  "qualified": "memoryMap.MapEntry",
+                  "ref": 1
+                },
+                {
+                  "key": "MapRun",
+                  "kind": "type",
+                  "ordinal": 2,
+                  "qualified": "memoryMap.MapRun",
+                  "ref": 2
+                },
+                {
+                  "key": "MapStatus",
+                  "kind": "type",
+                  "ordinal": 3,
+                  "qualified": "memoryMap.MapStatus",
+                  "ref": 3
+                }
+              ],
+              "diagnostics": [
+                {
+                  "code": "DuplicateDefinition",
+                  "detail": "buddyOk",
+                  "reason": "DuplicateDefinition",
+                  "stage": "semantic"
+                }
+              ],
+              "lastAccepted": "frontend",
+              "module": "memoryMap",
+              "status": "Rejected"
+            },
+            "native": {
+              "at": 4,
+              "declarations": [
+                {
+                  "key": "MapWindow",
+                  "kind": "type",
+                  "ordinal": 0,
+                  "qualified": "memoryMap.MapWindow",
+                  "ref": 0
+                },
+                {
+                  "key": "MapEntry",
+                  "kind": "type",
+                  "ordinal": 1,
+                  "qualified": "memoryMap.MapEntry",
+                  "ref": 1
+                },
+                {
+                  "key": "MapRun",
+                  "kind": "type",
+                  "ordinal": 2,
+                  "qualified": "memoryMap.MapRun",
+                  "ref": 2
+                },
+                {
+                  "key": "MapStatus",
+                  "kind": "type",
+                  "ordinal": 3,
+                  "qualified": "memoryMap.MapStatus",
+                  "ref": 3
+                }
+              ],
+              "inputHash": "sha256:ba02fa2bf3a08edd59e79cbefc9992adc89d895fa0a127c9476b5c1e8bd1376c",
+              "interface": "AURA.SH3.DefinitionIndex/1",
+              "outputHash": "sha256:7e19305a191ad00a1bf4d8ef651d2612a2ebd337521fa21160fb8f516402020c",
+              "status": "DuplicateDefinition"
+            },
+            "rawHash": "sha256:b33075499dadc4237ff1ace9ab472ff3d8bb47b3c9377fdb1cb60a41cce0b572"
+          },
+          "previousType": {
+            "actual": {
+              "code": "DuplicateDefinition",
+              "detail": "Span",
+              "lastAccepted": "frontend",
+              "reason": "DuplicateDefinition",
+              "stage": "semantic"
+            },
+            "exit": 1,
+            "expected": {
+              "code": "DuplicateDefinition",
+              "detail": "Span",
+              "lastAccepted": "frontend",
+              "reason": "DuplicateDefinition",
+              "stage": "semantic"
+            },
+            "inputHash": "sha256:dc9d5f03dfac785aba55c488c9db669c00f053dcbf051ca07c3458920f4bb6a8",
+            "local": {
+              "declarations": [],
+              "diagnostics": [
+                {
+                  "code": "DuplicateDefinition",
+                  "detail": "Span",
+                  "reason": "DuplicateDefinition",
+                  "stage": "semantic"
+                }
+              ],
+              "lastAccepted": "frontend",
+              "module": "memoryMap",
+              "status": "Rejected"
+            },
+            "native": {
+              "at": 0,
+              "declarations": [],
+              "inputHash": "sha256:dc9d5f03dfac785aba55c488c9db669c00f053dcbf051ca07c3458920f4bb6a8",
+              "interface": "AURA.SH3.DefinitionIndex/1",
+              "outputHash": "sha256:78ca83ddab3b399205aa51cb6488636a7cb59bb42d443de2e2b4450ac7a88a8c",
+              "status": "DuplicateDefinition"
+            },
+            "rawHash": "sha256:fcdd094d2e990f9aecf472e670d1d234e9d69c3a544e1fcdf89681f32c8c7951"
+          },
+          "separateTables": {
+            "actual": null,
+            "exit": 0,
+            "expected": null,
+            "inputHash": "sha256:39611914a57a3e5e981fa888a141ea46554695f42ebb564cee132ad0ad3a8db9",
+            "local": {
+              "declarations": [
+                {
+                  "key": "MapWindow",
+                  "kind": "type",
+                  "ordinal": 0,
+                  "qualified": "memoryMap.MapWindow",
+                  "ref": 0
+                },
+                {
+                  "key": "MapEntry",
+                  "kind": "type",
+                  "ordinal": 1,
+                  "qualified": "memoryMap.MapEntry",
+                  "ref": 1
+                },
+                {
+                  "key": "MapRun",
+                  "kind": "type",
+                  "ordinal": 2,
+                  "qualified": "memoryMap.MapRun",
+                  "ref": 2
+                },
+                {
+                  "key": "MapStatus",
+                  "kind": "type",
+                  "ordinal": 3,
+                  "qualified": "memoryMap.MapStatus",
+                  "ref": 3
+                },
+                {
+                  "key": "mapCode",
+                  "kind": "function",
+                  "ordinal": 4,
+                  "qualified": "memoryMap.mapCode",
+                  "ref": 4
+                },
+                {
+                  "key": "mapWindowStatus",
+                  "kind": "function",
+                  "ordinal": 5,
+                  "qualified": "memoryMap.mapWindowStatus",
+                  "ref": 5
+                },
+                {
+                  "key": "mapEarlier",
+                  "kind": "function",
+                  "ordinal": 6,
+                  "qualified": "memoryMap.mapEarlier",
+                  "ref": 6
+                },
+                {
+                  "key": "mapSort",
+                  "kind": "function",
+                  "ordinal": 7,
+                  "qualified": "memoryMap.mapSort",
+                  "ref": 7
+                },
+                {
+                  "key": "mapAppend",
+                  "kind": "function",
+                  "ordinal": 8,
+                  "qualified": "memoryMap.mapAppend",
+                  "ref": 8
+                },
+                {
+                  "key": "mapNormalize",
+                  "kind": "function",
+                  "ordinal": 9,
+                  "qualified": "memoryMap.mapNormalize",
+                  "ref": 9
+                },
+                {
+                  "key": "mapPopulate",
+                  "kind": "function",
+                  "ordinal": 10,
+                  "qualified": "memoryMap.mapPopulate",
+                  "ref": 10
+                },
+                {
+                  "key": "MapWindow",
+                  "kind": "function",
+                  "ordinal": 11,
+                  "qualified": "memoryMap.MapWindow",
+                  "ref": 11
+                }
+              ],
+              "diagnostics": [],
+              "module": "memoryMap",
+              "status": "Accepted"
+            },
+            "native": {
+              "at": null,
+              "declarations": [
+                {
+                  "key": "MapWindow",
+                  "kind": "type",
+                  "ordinal": 0,
+                  "qualified": "memoryMap.MapWindow",
+                  "ref": 0
+                },
+                {
+                  "key": "MapEntry",
+                  "kind": "type",
+                  "ordinal": 1,
+                  "qualified": "memoryMap.MapEntry",
+                  "ref": 1
+                },
+                {
+                  "key": "MapRun",
+                  "kind": "type",
+                  "ordinal": 2,
+                  "qualified": "memoryMap.MapRun",
+                  "ref": 2
+                },
+                {
+                  "key": "MapStatus",
+                  "kind": "type",
+                  "ordinal": 3,
+                  "qualified": "memoryMap.MapStatus",
+                  "ref": 3
+                },
+                {
+                  "key": "mapCode",
+                  "kind": "function",
+                  "ordinal": 4,
+                  "qualified": "memoryMap.mapCode",
+                  "ref": 4
+                },
+                {
+                  "key": "mapWindowStatus",
+                  "kind": "function",
+                  "ordinal": 5,
+                  "qualified": "memoryMap.mapWindowStatus",
+                  "ref": 5
+                },
+                {
+                  "key": "mapEarlier",
+                  "kind": "function",
+                  "ordinal": 6,
+                  "qualified": "memoryMap.mapEarlier",
+                  "ref": 6
+                },
+                {
+                  "key": "mapSort",
+                  "kind": "function",
+                  "ordinal": 7,
+                  "qualified": "memoryMap.mapSort",
+                  "ref": 7
+                },
+                {
+                  "key": "mapAppend",
+                  "kind": "function",
+                  "ordinal": 8,
+                  "qualified": "memoryMap.mapAppend",
+                  "ref": 8
+                },
+                {
+                  "key": "mapNormalize",
+                  "kind": "function",
+                  "ordinal": 9,
+                  "qualified": "memoryMap.mapNormalize",
+                  "ref": 9
+                },
+                {
+                  "key": "mapPopulate",
+                  "kind": "function",
+                  "ordinal": 10,
+                  "qualified": "memoryMap.mapPopulate",
+                  "ref": 10
+                },
+                {
+                  "key": "MapWindow",
+                  "kind": "function",
+                  "ordinal": 11,
+                  "qualified": "memoryMap.MapWindow",
+                  "ref": 11
+                }
+              ],
+              "inputHash": "sha256:39611914a57a3e5e981fa888a141ea46554695f42ebb564cee132ad0ad3a8db9",
+              "interface": "AURA.SH3.DefinitionIndex/1",
+              "outputHash": "sha256:96c660a94986b1922849e8feb5c121244cd5465b79561c25528662ee073933ad",
+              "status": "Accepted"
+            },
+            "rawHash": "sha256:4f8c63c63e725972b6e2dd47d116d50f52232d110f5d333c97a942ddab1535c8"
+          }
+        },
+        "expectedCases": 14,
+        "repeat": "duplicateBadParams"
+      }
+    },
+    "order": {
+      "argv": [
+        "python3",
+        "-B",
+        "tests/core1/sh3_order.py",
+        "--component",
+        "/tmp/aura-sh3-qualification-01mq3yhq/index/program",
+        "--output",
+        "/tmp/aura-sh3-qualification-01mq3yhq/order.json"
+      ],
+      "exit": 0,
+      "expectedExit": 0,
+      "result": {
+        "badConsumer": {
+          "code": "SH3ConsumerOrder",
+          "detail": "memoryMap",
+          "reason": "SH3ConsumerOrder",
+          "stage": "sh3-wire"
+        },
+        "badReply": {
+          "code": "SH3WireReference",
+          "detail": "declaration key",
+          "reason": "SH3WireReference",
+          "stage": "sh3-wire"
+        },
+        "containerFailures": {
+          "badFunctions": {
+            "declarations": [
+              {
+                "key": "MapWindow",
+                "kind": "type",
+                "ordinal": 0,
+                "qualified": "memoryMap.MapWindow",
+                "ref": 0
+              },
+              {
+                "key": "MapEntry",
+                "kind": "type",
+                "ordinal": 1,
+                "qualified": "memoryMap.MapEntry",
+                "ref": 1
+              },
+              {
+                "key": "MapRun",
+                "kind": "type",
+                "ordinal": 2,
+                "qualified": "memoryMap.MapRun",
+                "ref": 2
+              },
+              {
+                "key": "MapStatus",
+                "kind": "type",
+                "ordinal": 3,
+                "qualified": "memoryMap.MapStatus",
+                "ref": 3
+              }
+            ],
+            "diagnostics": [
+              {
+                "code": "InvalidCore1CJ1",
+                "detail": "expected an array",
+                "reason": "InvalidCore1CJ1",
+                "stage": "frontend"
+              }
+            ],
+            "lastAccepted": "profile",
+            "module": "memoryMap",
+            "status": "Rejected"
+          },
+          "badTypes": {
+            "declarations": [],
+            "diagnostics": [
+              {
+                "code": "InvalidCore1CJ1",
+                "detail": "expected an array",
+                "reason": "InvalidCore1CJ1",
+                "stage": "frontend"
+              }
+            ],
+            "lastAccepted": "profile",
+            "module": "memoryMap",
+            "status": "Rejected"
+          },
+          "earlierDuplicate": {
+            "declarations": [
+              {
+                "key": "MapWindow",
+                "kind": "type",
+                "ordinal": 0,
+                "qualified": "memoryMap.MapWindow",
+                "ref": 0
+              },
+              {
+                "key": "MapEntry",
+                "kind": "type",
+                "ordinal": 1,
+                "qualified": "memoryMap.MapEntry",
+                "ref": 1
+              },
+              {
+                "key": "MapRun",
+                "kind": "type",
+                "ordinal": 2,
+                "qualified": "memoryMap.MapRun",
+                "ref": 2
+              },
+              {
+                "key": "MapStatus",
+                "kind": "type",
+                "ordinal": 3,
+                "qualified": "memoryMap.MapStatus",
+                "ref": 3
+              }
+            ],
+            "diagnostics": [
+              {
+                "code": "DuplicateDefinition",
+                "detail": "MapWindow",
+                "reason": "DuplicateDefinition",
+                "stage": "semantic"
+              }
+            ],
+            "lastAccepted": "frontend",
+            "module": "memoryMap",
+            "status": "Rejected"
+          }
+        },
+        "expectedAndDirect": [
+          {
+            "key": "MapWindow",
+            "kind": "type",
+            "ordinal": 0,
+            "qualified": "memoryMap.MapWindow",
+            "ref": 0
+          },
+          {
+            "key": "MapEntry",
+            "kind": "type",
+            "ordinal": 1,
+            "qualified": "memoryMap.MapEntry",
+            "ref": 1
+          },
+          {
+            "key": "MapRun",
+            "kind": "type",
+            "ordinal": 2,
+            "qualified": "memoryMap.MapRun",
+            "ref": 2
+          },
+          {
+            "key": "MapStatus",
+            "kind": "type",
+            "ordinal": 3,
+            "qualified": "memoryMap.MapStatus",
+            "ref": 3
+          },
+          {
+            "key": "mapCode",
+            "kind": "function",
+            "ordinal": 4,
+            "qualified": "memoryMap.mapCode",
+            "ref": 4
+          },
+          {
+            "key": "mapWindowStatus",
+            "kind": "function",
+            "ordinal": 5,
+            "qualified": "memoryMap.mapWindowStatus",
+            "ref": 5
+          },
+          {
+            "key": "mapEarlier",
+            "kind": "function",
+            "ordinal": 6,
+            "qualified": "memoryMap.mapEarlier",
+            "ref": 6
+          },
+          {
+            "key": "mapSort",
+            "kind": "function",
+            "ordinal": 7,
+            "qualified": "memoryMap.mapSort",
+            "ref": 7
+          },
+          {
+            "key": "mapAppend",
+            "kind": "function",
+            "ordinal": 8,
+            "qualified": "memoryMap.mapAppend",
+            "ref": 8
+          },
+          {
+            "key": "mapNormalize",
+            "kind": "function",
+            "ordinal": 9,
+            "qualified": "memoryMap.mapNormalize",
+            "ref": 9
+          },
+          {
+            "key": "mapPopulate",
+            "kind": "function",
+            "ordinal": 10,
+            "qualified": "memoryMap.mapPopulate",
+            "ref": 10
+          }
+        ],
+        "format": "AURA.SH3.OrderRegression/1",
+        "inputHash": "sha256:0619d1ec9560194ae22d54acc0e81e8b3a4a6ca82047990d793fffdbefe11515",
+        "nativeReplyHash": "sha256:12a7358fc9fed0de217718b45b8365fad0c507014d690597b2866f0fd6de2a01",
+        "newAfterTableSwap": [
+          {
+            "key": "MapWindow",
+            "kind": "type",
+            "ordinal": 0,
+            "qualified": "memoryMap.MapWindow"
+          },
+          {
+            "key": "MapEntry",
+            "kind": "type",
+            "ordinal": 1,
+            "qualified": "memoryMap.MapEntry"
+          },
+          {
+            "key": "MapRun",
+            "kind": "type",
+            "ordinal": 2,
+            "qualified": "memoryMap.MapRun"
+          },
+          {
+            "key": "MapStatus",
+            "kind": "type",
+            "ordinal": 3,
+            "qualified": "memoryMap.MapStatus"
+          },
+          {
+            "key": "mapWindowStatus",
+            "kind": "function",
+            "ordinal": 4,
+            "qualified": "memoryMap.mapWindowStatus"
+          },
+          {
+            "key": "mapCode",
+            "kind": "function",
+            "ordinal": 5,
+            "qualified": "memoryMap.mapCode"
+          },
+          {
+            "key": "mapEarlier",
+            "kind": "function",
+            "ordinal": 6,
+            "qualified": "memoryMap.mapEarlier"
+          },
+          {
+            "key": "mapSort",
+            "kind": "function",
+            "ordinal": 7,
+            "qualified": "memoryMap.mapSort"
+          },
+          {
+            "key": "mapAppend",
+            "kind": "function",
+            "ordinal": 8,
+            "qualified": "memoryMap.mapAppend"
+          },
+          {
+            "key": "mapNormalize",
+            "kind": "function",
+            "ordinal": 9,
+            "qualified": "memoryMap.mapNormalize"
+          },
+          {
+            "key": "mapPopulate",
+            "kind": "function",
+            "ordinal": 10,
+            "qualified": "memoryMap.mapPopulate"
+          }
+        ],
+        "oldAfterTableSwap": [
+          {
+            "key": "MapWindow",
+            "kind": "type",
+            "ordinal": 0,
+            "qualified": "memoryMap.MapWindow"
+          },
+          {
+            "key": "MapEntry",
+            "kind": "type",
+            "ordinal": 1,
+            "qualified": "memoryMap.MapEntry"
+          },
+          {
+            "key": "MapRun",
+            "kind": "type",
+            "ordinal": 2,
+            "qualified": "memoryMap.MapRun"
+          },
+          {
+            "key": "MapStatus",
+            "kind": "type",
+            "ordinal": 3,
+            "qualified": "memoryMap.MapStatus"
+          },
+          {
+            "key": "mapCode",
+            "kind": "function",
+            "ordinal": 4,
+            "qualified": "memoryMap.mapCode"
+          },
+          {
+            "key": "mapWindowStatus",
+            "kind": "function",
+            "ordinal": 5,
+            "qualified": "memoryMap.mapWindowStatus"
+          },
+          {
+            "key": "mapEarlier",
+            "kind": "function",
+            "ordinal": 6,
+            "qualified": "memoryMap.mapEarlier"
+          },
+          {
+            "key": "mapSort",
+            "kind": "function",
+            "ordinal": 7,
+            "qualified": "memoryMap.mapSort"
+          },
+          {
+            "key": "mapAppend",
+            "kind": "function",
+            "ordinal": 8,
+            "qualified": "memoryMap.mapAppend"
+          },
+          {
+            "key": "mapNormalize",
+            "kind": "function",
+            "ordinal": 9,
+            "qualified": "memoryMap.mapNormalize"
+          },
+          {
+            "key": "mapPopulate",
+            "kind": "function",
+            "ordinal": 10,
+            "qualified": "memoryMap.mapPopulate"
+          }
+        ],
+        "oldObserverSHA": "sha256:b3598119f5b7fd60c4de85410c7292db8598422cee2089622b5431f48e769623",
+        "oldRevision": "dc000e258d002328c209e8034fccf2315a6e2fd7",
+        "scalarFP": {
+          "F64": {
+            "declarations": [],
+            "diagnostics": [
+              {
+                "code": "DuplicateDefinition",
+                "detail": "F64",
+                "reason": "DuplicateDefinition",
+                "stage": "semantic"
+              }
+            ],
+            "inputHash": "sha256:6d208cd00fa72df912e24979a66b4273ae2a9ed046201dcef3459b3392ede56e",
+            "status": "Rejected"
+          },
+          "FpToU64": {
+            "declarations": [],
+            "diagnostics": [
+              {
+                "code": "DuplicateDefinition",
+                "detail": "FpToU64",
+                "reason": "DuplicateDefinition",
+                "stage": "semantic"
+              }
+            ],
+            "inputHash": "sha256:81ac5f8c1519137fcc713b5c5a529dd6ee41615e83bed31596baa462ca115679",
+            "status": "Rejected"
+          },
+          "Value": {
+            "declarations": [
+              {
+                "key": "Value",
+                "kind": "type",
+                "ordinal": 0,
+                "qualified": "values.Value",
+                "ref": 0
+              },
+              {
+                "key": "decode",
+                "kind": "function",
+                "ordinal": 1,
+                "qualified": "values.decode",
+                "ref": 1
+              },
+              {
+                "key": "encode",
+                "kind": "function",
+                "ordinal": 2,
+                "qualified": "values.encode",
+                "ref": 2
+              },
+              {
+                "key": "sumValues",
+                "kind": "function",
+                "ordinal": 3,
+                "qualified": "values.sumValues",
+                "ref": 3
+              }
+            ],
+            "diagnostics": [],
+            "inputHash": "sha256:ff527f853cc8a566fe1e73a288200144aaf30df60568e8bbd3a90359eab94ccb",
+            "status": "Accepted"
+          }
+        },
+        "source": "sha256:d529387d335ab9bd8f9f0c84f7af8284317fc2d42b6c74da51830c9eea58f7be",
+        "validAfterRefusals": true,
+        "wrongTerminal": {
+          "Content": {
+            "code": "SH3WireReference",
+            "detail": "refusal slot",
+            "reason": "SH3WireReference",
+            "stage": "sh3-wire"
+          },
+          "DuplicateDefinition": {
+            "code": "SH3WireReference",
+            "detail": "refusal slot",
+            "reason": "SH3WireReference",
+            "stage": "sh3-wire"
+          }
+        }
+      }
+    },
+    "prepare": {
+      "argv": [
+        "python3",
+        "-B",
+        "tools/sh3_prepare.py",
+        "--output",
+        "/tmp/aura-sh3-qualification-01mq3yhq/index/program"
+      ],
+      "exit": 0,
+      "expectedExit": 0,
+      "result": "{\"buildID\": \"sha256:f8c69e50c9afdf14edea1e1cee2689f49deabd72d770b1e4afe66c239ffc2e7e\", \"elfHash\": \"sha256:61b1e82f4321426a760b25cca2f6f8384820fb4970f8bd857c8a4ca8ace5b9d0\", \"environment\": {\"LANG\": \"C\", \"LC_ALL\": \"C\", \"PATH\": \"/usr/bin:/bin\", \"PYTHONDONTWRITEBYTECODE\": \"1\", \"PYTHONHASHSEED\": \"0\"}, \"mode\": \"reproduction\", \"parentGit\": \"dc000e258d002328c209e8034fccf2315a6e2fd7\", \"status\": \"Accepted\", \"verifierRoot\": \"sha256:57597424baab2f79fa917b61a9c576cb65f72f28dfff741e38a82d586b2acf1e\"}"
+    },
+    "prepareSH2": {
+      "argv": [
+        "python3",
+        "-B",
+        "tools/sh2_prepare.py",
+        "--output",
+        "/tmp/aura-sh3-qualification-01mq3yhq/probe/program"
+      ],
+      "exit": 0,
+      "expectedExit": 0,
+      "result": "{\"buildID\": \"sha256:934eadd9e481cde1cfacef3d9289ab81c812c9adc4fec84902294c220d9fba2e\", \"elfHash\": \"sha256:5cfea45fcd999b195827d04aaf67ca8a6de59098a8287a23ea4def322681748d\", \"environment\": {\"LANG\": \"C\", \"LC_ALL\": \"C\", \"PATH\": \"/usr/bin:/bin\", \"PYTHONDONTWRITEBYTECODE\": \"1\", \"PYTHONHASHSEED\": \"0\"}, \"mode\": \"reproduction\", \"parentGit\": \"0a22a2cd195712aea44bd6eaa7d6258bc2f70961\", \"status\": \"Accepted\", \"verifierRoot\": \"sha256:928c37c0ae4c5477789a07370c570f9319fae135fa880e1c737e893cc26cb5e6\"}"
+    },
+    "products": {
+      "argv": [
+        "python3",
+        "-B",
+        "tests/core1/sh3_products.py",
+        "--component",
+        "/tmp/aura-sh3-qualification-01mq3yhq/index/program",
+        "--sh2-component",
+        "/tmp/aura-sh3-qualification-01mq3yhq/probe/program",
+        "--output",
+        "/tmp/aura-sh3-qualification-01mq3yhq/products.json"
+      ],
+      "exit": 0,
+      "expectedExit": 0,
+      "result": {
+        "T4": {
+          "events": [
+            {
+              "event": "armed",
+              "mode": "poison"
+            },
+            {
+              "event": "legacy",
+              "module": "buddy"
+            },
+            {
+              "event": "legacy",
+              "module": "console"
+            },
+            {
+              "event": "consumer",
+              "rows": [
+                {
+                  "key": "MapWindow",
+                  "kind": "type",
+                  "ordinal": 0,
+                  "qualified": "memoryMap.MapWindow",
+                  "ref": 0
+                },
+                {
+                  "key": "MapEntry",
+                  "kind": "type",
+                  "ordinal": 1,
+                  "qualified": "memoryMap.MapEntry",
+                  "ref": 1
+                },
+                {
+                  "key": "MapRun",
+                  "kind": "type",
+                  "ordinal": 2,
+                  "qualified": "memoryMap.MapRun",
+                  "ref": 2
+                },
+                {
+                  "key": "MapStatus",
+                  "kind": "type",
+                  "ordinal": 3,
+                  "qualified": "memoryMap.MapStatus",
+                  "ref": 3
+                },
+                {
+                  "key": "mapCode",
+                  "kind": "function",
+                  "ordinal": 4,
+                  "qualified": "memoryMap.mapCode",
+                  "ref": 4
+                },
+                {
+                  "key": "mapWindowStatus",
+                  "kind": "function",
+                  "ordinal": 5,
+                  "qualified": "memoryMap.mapWindowStatus",
+                  "ref": 5
+                },
+                {
+                  "key": "mapEarlier",
+                  "kind": "function",
+                  "ordinal": 6,
+                  "qualified": "memoryMap.mapEarlier",
+                  "ref": 6
+                },
+                {
+                  "key": "mapSort",
+                  "kind": "function",
+                  "ordinal": 7,
+                  "qualified": "memoryMap.mapSort",
+                  "ref": 7
+                },
+                {
+                  "key": "mapAppend",
+                  "kind": "function",
+                  "ordinal": 8,
+                  "qualified": "memoryMap.mapAppend",
+                  "ref": 8
+                },
+                {
+                  "key": "mapNormalize",
+                  "kind": "function",
+                  "ordinal": 9,
+                  "qualified": "memoryMap.mapNormalize",
+                  "ref": 9
+                },
+                {
+                  "key": "mapPopulate",
+                  "kind": "function",
+                  "ordinal": 10,
+                  "qualified": "memoryMap.mapPopulate",
+                  "ref": 10
+                }
+              ]
+            }
+          ],
+          "execution": {
+            "exit": 0,
+            "inputHash": "sha256:16499b10c4f3feec4836cd4c27008c2129e209dee3d0d352aadae81933c9939d",
+            "oracle": "evidence/core1/r11-build-manifest.json#archivedRun",
+            "outputHash": "sha256:3173262d1d85345b8473883de764b1ff959d50fba4e95a6c45bfcf486e37b074"
+          },
+          "guardControl": {
+            "code": "SH3TestLegacyRegistration",
+            "detail": "memoryMap",
+            "reason": "SH3TestLegacyRegistration",
+            "stage": "test-producer"
+          },
+          "index": {
+            "declarations": [
+              {
+                "key": "MapWindow",
+                "kind": "type",
+                "ordinal": 0,
+                "qualified": "memoryMap.MapWindow",
+                "ref": 0
+              },
+              {
+                "key": "MapEntry",
+                "kind": "type",
+                "ordinal": 1,
+                "qualified": "memoryMap.MapEntry",
+                "ref": 1
+              },
+              {
+                "key": "MapRun",
+                "kind": "type",
+                "ordinal": 2,
+                "qualified": "memoryMap.MapRun",
+                "ref": 2
+              },
+              {
+                "key": "MapStatus",
+                "kind": "type",
+                "ordinal": 3,
+                "qualified": "memoryMap.MapStatus",
+                "ref": 3
+              },
+              {
+                "key": "mapCode",
+                "kind": "function",
+                "ordinal": 4,
+                "qualified": "memoryMap.mapCode",
+                "ref": 4
+              },
+              {
+                "key": "mapWindowStatus",
+                "kind": "function",
+                "ordinal": 5,
+                "qualified": "memoryMap.mapWindowStatus",
+                "ref": 5
+              },
+              {
+                "key": "mapEarlier",
+                "kind": "function",
+                "ordinal": 6,
+                "qualified": "memoryMap.mapEarlier",
+                "ref": 6
+              },
+              {
+                "key": "mapSort",
+                "kind": "function",
+                "ordinal": 7,
+                "qualified": "memoryMap.mapSort",
+                "ref": 7
+              },
+              {
+                "key": "mapAppend",
+                "kind": "function",
+                "ordinal": 8,
+                "qualified": "memoryMap.mapAppend",
+                "ref": 8
+              },
+              {
+                "key": "mapNormalize",
+                "kind": "function",
+                "ordinal": 9,
+                "qualified": "memoryMap.mapNormalize",
+                "ref": 9
+              },
+              {
+                "key": "mapPopulate",
+                "kind": "function",
+                "ordinal": 10,
+                "qualified": "memoryMap.mapPopulate",
+                "ref": 10
+              }
+            ],
+            "diagnostics": [],
+            "module": "memoryMap",
+            "status": "Accepted"
+          },
+          "inputHash": "sha256:0619d1ec9560194ae22d54acc0e81e8b3a4a6ca82047990d793fffdbefe11515",
+          "module": "memoryMap",
+          "outputHash": "sha256:12a7358fc9fed0de217718b45b8365fad0c507014d690597b2866f0fd6de2a01",
+          "plan": "sha256:824ab0c9be7cbb865ce6352b12f35ea63911c5b725c828e68e953ef99cf467f2",
+          "sir": "sha256:583e7758feefc6a4af6a62a1e20f45d74409a0a93227ac19ef5f47156527758f"
+        },
+        "T7": {
+          "after": {
+            "buildID": "sha256:57ca7ab3f136a059e332758af1475e7523522654ef2ec241c211879a84800603",
+            "current": "57ca7ab3f136a059e332758af1475e7523522654ef2ec241c211879a84800603",
+            "elf": "sha256:4fd7655c9e4c314030c32937fe3f7baa92c79f423cd422a57bebf037dca0347e",
+            "files": {
+              "input-module-0.cj1": "sha256:917f93829c58e8f14de4e80ba30302054e5c5b4e3f2b225353b123e46189b1ad",
+              "input-module-1.cj1": "sha256:d529387d335ab9bd8f9f0c84f7af8284317fc2d42b6c74da51830c9eea58f7be",
+              "input-module-2.cj1": "sha256:8bbe4d6c68d971e39ca5f25f187dffd9e7b13aa4c1682d86b736d57f26d2cfc2",
+              "input-project.cj1": "sha256:ef414a56d7c5b95c7cc91ff3bf433e5938b6bd96edb5a7fb037734caff1edfdc",
+              "lowering-map.json": "sha256:bdb4cda5f4397b6618035ce1c63cd4683c740fb647ecd2b71c5b38f7853cf5c6",
+              "native-control.json": "sha256:8ad4c11ee140be049637eaab28f9c936da2878385e0f5c98bf71cc27cb764bd1",
+              "native-machine.json": "sha256:d89ad98f753d2005b23c8171b91e1102fe14b19f3f061c23cff48796029b99eb",
+              "provenance.json": "sha256:6df3bb3011613bfd058c6491cdc584f74d27907d5d897fe5c2274aa738cbcf90",
+              "resolved.cj1": "sha256:79219836c6bdb8652cc434aab6613473d8dc895d1cbac047bd4a18c1fbd20cea",
+              "runtime-link.json": "sha256:1d9c7c98bfef769690148b508b5ac9301ddc788334d95e6ef76c1fa30dde8b0b",
+              "semantic-plan.json": "sha256:824ab0c9be7cbb865ce6352b12f35ea63911c5b725c828e68e953ef99cf467f2",
+              "sh3-definitions.json": "sha256:8719dcbe3e5a36203ec4edade8b67cb5b925c2f5291703c3d1ec5b10560bfde0",
+              "sh3-index.json": "sha256:8562271e1cba6ae0390c527f2b1887475b2bb16df5325a830b62bb8172aac9cf",
+              "sir.json": "sha256:583e7758feefc6a4af6a62a1e20f45d74409a0a93227ac19ef5f47156527758f",
+              "structured-runtime.o": "sha256:828541e94c4e5d9dcb2a93c312a31f1d86efd242fed53ceddfab98c4276e8d19",
+              "structured.o": "sha256:89077eeebd1e61251f2bc4c768f0f51cc1478b9bc0ce710217ea77f608fa8f41",
+              "structured.s": "sha256:1403aa26aff2aa826eef8d7f378699c8af49d85dfdf4bfbb0be98437457f1576"
+            },
+            "manifest": "sha256:5cad29bbb26de25977c1b3b6d0c4cd2bcdfa58e1692be9be9c7a560b1a768e5b"
+          },
+          "before": {
+            "buildID": "sha256:57ca7ab3f136a059e332758af1475e7523522654ef2ec241c211879a84800603",
+            "current": "57ca7ab3f136a059e332758af1475e7523522654ef2ec241c211879a84800603",
+            "elf": "sha256:4fd7655c9e4c314030c32937fe3f7baa92c79f423cd422a57bebf037dca0347e",
+            "files": {
+              "input-module-0.cj1": "sha256:917f93829c58e8f14de4e80ba30302054e5c5b4e3f2b225353b123e46189b1ad",
+              "input-module-1.cj1": "sha256:d529387d335ab9bd8f9f0c84f7af8284317fc2d42b6c74da51830c9eea58f7be",
+              "input-module-2.cj1": "sha256:8bbe4d6c68d971e39ca5f25f187dffd9e7b13aa4c1682d86b736d57f26d2cfc2",
+              "input-project.cj1": "sha256:ef414a56d7c5b95c7cc91ff3bf433e5938b6bd96edb5a7fb037734caff1edfdc",
+              "lowering-map.json": "sha256:bdb4cda5f4397b6618035ce1c63cd4683c740fb647ecd2b71c5b38f7853cf5c6",
+              "native-control.json": "sha256:8ad4c11ee140be049637eaab28f9c936da2878385e0f5c98bf71cc27cb764bd1",
+              "native-machine.json": "sha256:d89ad98f753d2005b23c8171b91e1102fe14b19f3f061c23cff48796029b99eb",
+              "provenance.json": "sha256:6df3bb3011613bfd058c6491cdc584f74d27907d5d897fe5c2274aa738cbcf90",
+              "resolved.cj1": "sha256:79219836c6bdb8652cc434aab6613473d8dc895d1cbac047bd4a18c1fbd20cea",
+              "runtime-link.json": "sha256:1d9c7c98bfef769690148b508b5ac9301ddc788334d95e6ef76c1fa30dde8b0b",
+              "semantic-plan.json": "sha256:824ab0c9be7cbb865ce6352b12f35ea63911c5b725c828e68e953ef99cf467f2",
+              "sh3-definitions.json": "sha256:8719dcbe3e5a36203ec4edade8b67cb5b925c2f5291703c3d1ec5b10560bfde0",
+              "sh3-index.json": "sha256:8562271e1cba6ae0390c527f2b1887475b2bb16df5325a830b62bb8172aac9cf",
+              "sir.json": "sha256:583e7758feefc6a4af6a62a1e20f45d74409a0a93227ac19ef5f47156527758f",
+              "structured-runtime.o": "sha256:828541e94c4e5d9dcb2a93c312a31f1d86efd242fed53ceddfab98c4276e8d19",
+              "structured.o": "sha256:89077eeebd1e61251f2bc4c768f0f51cc1478b9bc0ce710217ea77f608fa8f41",
+              "structured.s": "sha256:1403aa26aff2aa826eef8d7f378699c8af49d85dfdf4bfbb0be98437457f1576"
+            },
+            "manifest": "sha256:5cad29bbb26de25977c1b3b6d0c4cd2bcdfa58e1692be9be9c7a560b1a768e5b"
+          },
+          "damage": {
+            "program": {
+              "actual": "ELFIdentity",
+              "after": "sha256:e91fe3225bb733949f9d5635dbcae65cae7e3ab75435037be1492c643fc83308",
+              "before": "sha256:4fd7655c9e4c314030c32937fe3f7baa92c79f423cd422a57bebf037dca0347e",
+              "exit": 1,
+              "expected": "ELFIdentity"
+            },
+            "rehashedBooleanReference": {
+              "actual": {
+                "code": "SH3IndexIdentity",
+                "definition": "published definitions",
+                "detail": {
+                  "actual": null,
+                  "expected": null
+                },
+                "operation": "verify-identity",
+                "reason": "SH3IndexIdentity",
+                "stage": "consistency"
+              },
+              "exit": 1,
+              "expected": "SH3IndexIdentity",
+              "unchangedELF": "sha256:4fd7655c9e4c314030c32937fe3f7baa92c79f423cd422a57bebf037dca0347e"
+            },
+            "sh3-definitions.json": {
+              "actual": "SH3IndexIdentity",
+              "after": "sha256:f00ab9a8f61b978c9ebedb93990be7f1f119c1972425403cc2b0bdd73a010bca",
+              "before": "sha256:8719dcbe3e5a36203ec4edade8b67cb5b925c2f5291703c3d1ec5b10560bfde0",
+              "exit": 1,
+              "expected": "SH3IndexIdentity"
+            },
+            "sh3-index.json": {
+              "actual": "SH3ReceiptIdentity",
+              "after": "sha256:d35b5769584ef7b99a7358711c0d28eadd8a672147fa9d138226b92da729df60",
+              "before": "sha256:8562271e1cba6ae0390c527f2b1887475b2bb16df5325a830b62bb8172aac9cf",
+              "exit": 1,
+              "expected": "SH3ReceiptIdentity"
+            },
+            "structured.o": {
+              "actual": "ObjectIdentity",
+              "after": "sha256:c18cd298dec9e1448700f1e2ec03f3f6385b5c4d1306cd7cbbc1399db83c6ba5",
+              "before": "sha256:89077eeebd1e61251f2bc4c768f0f51cc1478b9bc0ce710217ea77f608fa8f41",
+              "exit": 1,
+              "expected": "ObjectIdentity"
+            }
+          },
+          "expectedBuildID": "sha256:57ca7ab3f136a059e332758af1475e7523522654ef2ec241c211879a84800603",
+          "faults": {
+            "absent": {
+              "actual": {
+                "code": "SH3WireFrame",
+                "detail": "reply length",
+                "reason": "SH3WireFrame",
+                "sh3Invocation": "started",
+                "stage": "sh3-wire"
+              },
+              "exit": 1,
+              "expected": "SH3WireFrame"
+            },
+            "bad-ref": {
+              "actual": {
+                "code": "SH3WireReference",
+                "detail": "source ordinal",
+                "reason": "SH3WireReference",
+                "sh3Invocation": "started",
+                "stage": "sh3-wire"
+              },
+              "exit": 1,
+              "expected": "SH3WireReference"
+            },
+            "damaged": {
+              "actual": {
+                "code": "SH3WireFrame",
+                "detail": "reply version",
+                "reason": "SH3WireFrame",
+                "sh3Invocation": "started",
+                "stage": "sh3-wire"
+              },
+              "exit": 1,
+              "expected": "SH3WireFrame"
+            },
+            "swap": {
+              "actual": {
+                "code": "SH3WireReference",
+                "detail": "declaration key",
+                "reason": "SH3WireReference",
+                "sh3Invocation": "started",
+                "stage": "sh3-wire"
+              },
+              "exit": 1,
+              "expected": "SH3WireReference"
+            },
+            "unadmitted": {
+              "actual": {
+                "code": "ComponentAdmission",
+                "detail": "descriptor",
+                "reason": "ComponentAdmission",
+                "sh3Invocation": "not-started",
+                "stage": "bootstrap"
+              },
+              "exit": 1,
+              "expected": "ComponentAdmission"
+            }
+          },
+          "ordinaryRecovery": "sha256:4b566badd1bc00ef667f06373e0c01f158416ba4c9f349143b511fd16cae782a",
+          "previousExecution": {
+            "exit": 0,
+            "inputHash": "sha256:16499b10c4f3feec4836cd4c27008c2129e209dee3d0d352aadae81933c9939d",
+            "oracle": "evidence/core1/r11-build-manifest.json#archivedRun",
+            "outputHash": "sha256:3173262d1d85345b8473883de764b1ff959d50fba4e95a6c45bfcf486e37b074"
+          },
+          "productVerify": {
+            "artifactHash": "sha256:4fd7655c9e4c314030c32937fe3f7baa92c79f423cd422a57bebf037dca0347e",
+            "buildID": "sha256:57ca7ab3f136a059e332758af1475e7523522654ef2ec241c211879a84800603",
+            "diagnostics": [],
+            "root": "sha256:baa813aef4d2a5eaec38b9dd12d410089cfc4cc5f8f668e7160623bb71616092",
+            "stage": "verify",
+            "stages": [
+              "link",
+              "lowering",
+              "native-validation",
+              "objects",
+              "reader",
+              "resolve",
+              "semantic",
+              "sir"
+            ],
+            "status": "Accepted"
+          }
+        },
+        "T8": {
+          "elf": "sha256:4fd7655c9e4c314030c32937fe3f7baa92c79f423cd422a57bebf037dca0347e",
+          "indexed": "sha256:57ca7ab3f136a059e332758af1475e7523522654ef2ec241c211879a84800603",
+          "observed": "sha256:bc5d377c0359bba52ab0b528a0c563465d90df6dfe39afe617c0a31c0360b503",
+          "ordinary": "sha256:4b566badd1bc00ef667f06373e0c01f158416ba4c9f349143b511fd16cae782a"
+        },
+        "T9": {
+          "allArtifactsEqual": true,
+          "clean1": {
+            "buildID": "sha256:57ca7ab3f136a059e332758af1475e7523522654ef2ec241c211879a84800603",
+            "current": "57ca7ab3f136a059e332758af1475e7523522654ef2ec241c211879a84800603",
+            "elf": "sha256:4fd7655c9e4c314030c32937fe3f7baa92c79f423cd422a57bebf037dca0347e",
+            "files": {
+              "input-module-0.cj1": "sha256:917f93829c58e8f14de4e80ba30302054e5c5b4e3f2b225353b123e46189b1ad",
+              "input-module-1.cj1": "sha256:d529387d335ab9bd8f9f0c84f7af8284317fc2d42b6c74da51830c9eea58f7be",
+              "input-module-2.cj1": "sha256:8bbe4d6c68d971e39ca5f25f187dffd9e7b13aa4c1682d86b736d57f26d2cfc2",
+              "input-project.cj1": "sha256:ef414a56d7c5b95c7cc91ff3bf433e5938b6bd96edb5a7fb037734caff1edfdc",
+              "lowering-map.json": "sha256:bdb4cda5f4397b6618035ce1c63cd4683c740fb647ecd2b71c5b38f7853cf5c6",
+              "native-control.json": "sha256:8ad4c11ee140be049637eaab28f9c936da2878385e0f5c98bf71cc27cb764bd1",
+              "native-machine.json": "sha256:d89ad98f753d2005b23c8171b91e1102fe14b19f3f061c23cff48796029b99eb",
+              "provenance.json": "sha256:6df3bb3011613bfd058c6491cdc584f74d27907d5d897fe5c2274aa738cbcf90",
+              "resolved.cj1": "sha256:79219836c6bdb8652cc434aab6613473d8dc895d1cbac047bd4a18c1fbd20cea",
+              "runtime-link.json": "sha256:1d9c7c98bfef769690148b508b5ac9301ddc788334d95e6ef76c1fa30dde8b0b",
+              "semantic-plan.json": "sha256:824ab0c9be7cbb865ce6352b12f35ea63911c5b725c828e68e953ef99cf467f2",
+              "sh3-definitions.json": "sha256:8719dcbe3e5a36203ec4edade8b67cb5b925c2f5291703c3d1ec5b10560bfde0",
+              "sh3-index.json": "sha256:8562271e1cba6ae0390c527f2b1887475b2bb16df5325a830b62bb8172aac9cf",
+              "sir.json": "sha256:583e7758feefc6a4af6a62a1e20f45d74409a0a93227ac19ef5f47156527758f",
+              "structured-runtime.o": "sha256:828541e94c4e5d9dcb2a93c312a31f1d86efd242fed53ceddfab98c4276e8d19",
+              "structured.o": "sha256:89077eeebd1e61251f2bc4c768f0f51cc1478b9bc0ce710217ea77f608fa8f41",
+              "structured.s": "sha256:1403aa26aff2aa826eef8d7f378699c8af49d85dfdf4bfbb0be98437457f1576"
+            },
+            "manifest": "sha256:5cad29bbb26de25977c1b3b6d0c4cd2bcdfa58e1692be9be9c7a560b1a768e5b"
+          },
+          "clean2": {
+            "buildID": "sha256:57ca7ab3f136a059e332758af1475e7523522654ef2ec241c211879a84800603",
+            "current": "57ca7ab3f136a059e332758af1475e7523522654ef2ec241c211879a84800603",
+            "elf": "sha256:4fd7655c9e4c314030c32937fe3f7baa92c79f423cd422a57bebf037dca0347e",
+            "files": {
+              "input-module-0.cj1": "sha256:917f93829c58e8f14de4e80ba30302054e5c5b4e3f2b225353b123e46189b1ad",
+              "input-module-1.cj1": "sha256:d529387d335ab9bd8f9f0c84f7af8284317fc2d42b6c74da51830c9eea58f7be",
+              "input-module-2.cj1": "sha256:8bbe4d6c68d971e39ca5f25f187dffd9e7b13aa4c1682d86b736d57f26d2cfc2",
+              "input-project.cj1": "sha256:ef414a56d7c5b95c7cc91ff3bf433e5938b6bd96edb5a7fb037734caff1edfdc",
+              "lowering-map.json": "sha256:bdb4cda5f4397b6618035ce1c63cd4683c740fb647ecd2b71c5b38f7853cf5c6",
+              "native-control.json": "sha256:8ad4c11ee140be049637eaab28f9c936da2878385e0f5c98bf71cc27cb764bd1",
+              "native-machine.json": "sha256:d89ad98f753d2005b23c8171b91e1102fe14b19f3f061c23cff48796029b99eb",
+              "provenance.json": "sha256:6df3bb3011613bfd058c6491cdc584f74d27907d5d897fe5c2274aa738cbcf90",
+              "resolved.cj1": "sha256:79219836c6bdb8652cc434aab6613473d8dc895d1cbac047bd4a18c1fbd20cea",
+              "runtime-link.json": "sha256:1d9c7c98bfef769690148b508b5ac9301ddc788334d95e6ef76c1fa30dde8b0b",
+              "semantic-plan.json": "sha256:824ab0c9be7cbb865ce6352b12f35ea63911c5b725c828e68e953ef99cf467f2",
+              "sh3-definitions.json": "sha256:8719dcbe3e5a36203ec4edade8b67cb5b925c2f5291703c3d1ec5b10560bfde0",
+              "sh3-index.json": "sha256:8562271e1cba6ae0390c527f2b1887475b2bb16df5325a830b62bb8172aac9cf",
+              "sir.json": "sha256:583e7758feefc6a4af6a62a1e20f45d74409a0a93227ac19ef5f47156527758f",
+              "structured-runtime.o": "sha256:828541e94c4e5d9dcb2a93c312a31f1d86efd242fed53ceddfab98c4276e8d19",
+              "structured.o": "sha256:89077eeebd1e61251f2bc4c768f0f51cc1478b9bc0ce710217ea77f608fa8f41",
+              "structured.s": "sha256:1403aa26aff2aa826eef8d7f378699c8af49d85dfdf4bfbb0be98437457f1576"
+            },
+            "manifest": "sha256:5cad29bbb26de25977c1b3b6d0c4cd2bcdfa58e1692be9be9c7a560b1a768e5b"
+          },
+          "historicalExpected": {
+            "semantic-plan.json": "sha256:824ab0c9be7cbb865ce6352b12f35ea63911c5b725c828e68e953ef99cf467f2",
+            "sir.json": "sha256:583e7758feefc6a4af6a62a1e20f45d74409a0a93227ac19ef5f47156527758f"
+          },
+          "repeat": {
+            "buildID": "sha256:57ca7ab3f136a059e332758af1475e7523522654ef2ec241c211879a84800603",
+            "current": "57ca7ab3f136a059e332758af1475e7523522654ef2ec241c211879a84800603",
+            "elf": "sha256:4fd7655c9e4c314030c32937fe3f7baa92c79f423cd422a57bebf037dca0347e",
+            "files": {
+              "input-module-0.cj1": "sha256:917f93829c58e8f14de4e80ba30302054e5c5b4e3f2b225353b123e46189b1ad",
+              "input-module-1.cj1": "sha256:d529387d335ab9bd8f9f0c84f7af8284317fc2d42b6c74da51830c9eea58f7be",
+              "input-module-2.cj1": "sha256:8bbe4d6c68d971e39ca5f25f187dffd9e7b13aa4c1682d86b736d57f26d2cfc2",
+              "input-project.cj1": "sha256:ef414a56d7c5b95c7cc91ff3bf433e5938b6bd96edb5a7fb037734caff1edfdc",
+              "lowering-map.json": "sha256:bdb4cda5f4397b6618035ce1c63cd4683c740fb647ecd2b71c5b38f7853cf5c6",
+              "native-control.json": "sha256:8ad4c11ee140be049637eaab28f9c936da2878385e0f5c98bf71cc27cb764bd1",
+              "native-machine.json": "sha256:d89ad98f753d2005b23c8171b91e1102fe14b19f3f061c23cff48796029b99eb",
+              "provenance.json": "sha256:6df3bb3011613bfd058c6491cdc584f74d27907d5d897fe5c2274aa738cbcf90",
+              "resolved.cj1": "sha256:79219836c6bdb8652cc434aab6613473d8dc895d1cbac047bd4a18c1fbd20cea",
+              "runtime-link.json": "sha256:1d9c7c98bfef769690148b508b5ac9301ddc788334d95e6ef76c1fa30dde8b0b",
+              "semantic-plan.json": "sha256:824ab0c9be7cbb865ce6352b12f35ea63911c5b725c828e68e953ef99cf467f2",
+              "sh3-definitions.json": "sha256:8719dcbe3e5a36203ec4edade8b67cb5b925c2f5291703c3d1ec5b10560bfde0",
+              "sh3-index.json": "sha256:8562271e1cba6ae0390c527f2b1887475b2bb16df5325a830b62bb8172aac9cf",
+              "sir.json": "sha256:583e7758feefc6a4af6a62a1e20f45d74409a0a93227ac19ef5f47156527758f",
+              "structured-runtime.o": "sha256:828541e94c4e5d9dcb2a93c312a31f1d86efd242fed53ceddfab98c4276e8d19",
+              "structured.o": "sha256:89077eeebd1e61251f2bc4c768f0f51cc1478b9bc0ce710217ea77f608fa8f41",
+              "structured.s": "sha256:1403aa26aff2aa826eef8d7f378699c8af49d85dfdf4bfbb0be98437457f1576"
+            },
+            "manifest": "sha256:5cad29bbb26de25977c1b3b6d0c4cd2bcdfa58e1692be9be9c7a560b1a768e5b"
+          }
+        }
+      }
+    },
+    "r17": {
+      "argv": [
+        "python3",
+        "-B",
+        "tests/core1/sh2_r17.py",
+        "--component",
+        "/tmp/aura-sh3-qualification-01mq3yhq/probe/program",
+        "--output",
+        "/tmp/aura-sh3-qualification-01mq3yhq/r17.json"
+      ],
+      "exit": 0,
+      "expectedExit": 0,
+      "result": {
+        "afterConflict": {
+          "artifactHash": "sha256:012791ace13e3b5b6144a0ffc39dab4afb9178b4d697f31afad944177ff64eb3",
+          "current": "revisions/f3a80376870e701b9246e8ccfbf1abd92a9234d5ba42a32729bbcfae83e60990",
+          "history": [
+            {
+              "buildID": "sha256:8de1e4f7d034ffb17316b9265d052159ad764834343be47a1aa674f2575dd5f8",
+              "parent": "sha256:233fe6b7b0851592c76ad38f2eeb4da9bfb75a9d4082e18ed86b7d1969ae7175",
+              "previousSourceHash": "sha256:79219836c6bdb8652cc434aab6613473d8dc895d1cbac047bd4a18c1fbd20cea",
+              "reason": "SH2 use inclusive start ordering",
+              "revision": "sha256:f3a80376870e701b9246e8ccfbf1abd92a9234d5ba42a32729bbcfae83e60990",
+              "sourceHash": "sha256:bd6e01cc31100aedc063dba1fdfc124648388496c41756c2ed5091bcf259b930",
+              "validation": "Accepted"
+            },
+            {
+              "buildID": "sha256:273b3133d71614593eb83dbb8399641fb769001f07d9f5c07358985692ba2b91",
+              "parent": null,
+              "previousSourceHash": null,
+              "reason": "SH2 OFF baseline",
+              "revision": "sha256:233fe6b7b0851592c76ad38f2eeb4da9bfb75a9d4082e18ed86b7d1969ae7175",
+              "sourceHash": "sha256:79219836c6bdb8652cc434aab6613473d8dc895d1cbac047bd4a18c1fbd20cea",
+              "validation": "Accepted"
+            }
+          ],
+          "manifestHash": "sha256:96d9a5809c6bb57c4e3d98c4d8eb7723cede4eeb7308db352bb788f39e870d3e",
+          "revisionHash": "sha256:1c3bc265088208ca8ec6ff483ec5ca3bfebf73de7d8b81366037ffddaa0c0f62",
+          "revisions": [
+            "233fe6b7b0851592c76ad38f2eeb4da9bfb75a9d4082e18ed86b7d1969ae7175",
+            "f3a80376870e701b9246e8ccfbf1abd92a9234d5ba42a32729bbcfae83e60990"
+          ]
+        },
+        "afterRejection": {
+          "artifactHash": "sha256:012791ace13e3b5b6144a0ffc39dab4afb9178b4d697f31afad944177ff64eb3",
+          "current": "revisions/f3a80376870e701b9246e8ccfbf1abd92a9234d5ba42a32729bbcfae83e60990",
+          "history": [
+            {
+              "buildID": "sha256:8de1e4f7d034ffb17316b9265d052159ad764834343be47a1aa674f2575dd5f8",
+              "parent": "sha256:233fe6b7b0851592c76ad38f2eeb4da9bfb75a9d4082e18ed86b7d1969ae7175",
+              "previousSourceHash": "sha256:79219836c6bdb8652cc434aab6613473d8dc895d1cbac047bd4a18c1fbd20cea",
+              "reason": "SH2 use inclusive start ordering",
+              "revision": "sha256:f3a80376870e701b9246e8ccfbf1abd92a9234d5ba42a32729bbcfae83e60990",
+              "sourceHash": "sha256:bd6e01cc31100aedc063dba1fdfc124648388496c41756c2ed5091bcf259b930",
+              "validation": "Accepted"
+            },
+            {
+              "buildID": "sha256:273b3133d71614593eb83dbb8399641fb769001f07d9f5c07358985692ba2b91",
+              "parent": null,
+              "previousSourceHash": null,
+              "reason": "SH2 OFF baseline",
+              "revision": "sha256:233fe6b7b0851592c76ad38f2eeb4da9bfb75a9d4082e18ed86b7d1969ae7175",
+              "sourceHash": "sha256:79219836c6bdb8652cc434aab6613473d8dc895d1cbac047bd4a18c1fbd20cea",
+              "validation": "Accepted"
+            }
+          ],
+          "manifestHash": "sha256:96d9a5809c6bb57c4e3d98c4d8eb7723cede4eeb7308db352bb788f39e870d3e",
+          "revisionHash": "sha256:1c3bc265088208ca8ec6ff483ec5ca3bfebf73de7d8b81366037ffddaa0c0f62",
+          "revisions": [
+            "233fe6b7b0851592c76ad38f2eeb4da9bfb75a9d4082e18ed86b7d1969ae7175",
+            "f3a80376870e701b9246e8ccfbf1abd92a9234d5ba42a32729bbcfae83e60990"
+          ]
+        },
+        "afterSuccess": {
+          "artifactHash": "sha256:012791ace13e3b5b6144a0ffc39dab4afb9178b4d697f31afad944177ff64eb3",
+          "current": "revisions/f3a80376870e701b9246e8ccfbf1abd92a9234d5ba42a32729bbcfae83e60990",
+          "history": [
+            {
+              "buildID": "sha256:8de1e4f7d034ffb17316b9265d052159ad764834343be47a1aa674f2575dd5f8",
+              "parent": "sha256:233fe6b7b0851592c76ad38f2eeb4da9bfb75a9d4082e18ed86b7d1969ae7175",
+              "previousSourceHash": "sha256:79219836c6bdb8652cc434aab6613473d8dc895d1cbac047bd4a18c1fbd20cea",
+              "reason": "SH2 use inclusive start ordering",
+              "revision": "sha256:f3a80376870e701b9246e8ccfbf1abd92a9234d5ba42a32729bbcfae83e60990",
+              "sourceHash": "sha256:bd6e01cc31100aedc063dba1fdfc124648388496c41756c2ed5091bcf259b930",
+              "validation": "Accepted"
+            },
+            {
+              "buildID": "sha256:273b3133d71614593eb83dbb8399641fb769001f07d9f5c07358985692ba2b91",
+              "parent": null,
+              "previousSourceHash": null,
+              "reason": "SH2 OFF baseline",
+              "revision": "sha256:233fe6b7b0851592c76ad38f2eeb4da9bfb75a9d4082e18ed86b7d1969ae7175",
+              "sourceHash": "sha256:79219836c6bdb8652cc434aab6613473d8dc895d1cbac047bd4a18c1fbd20cea",
+              "validation": "Accepted"
+            }
+          ],
+          "manifestHash": "sha256:96d9a5809c6bb57c4e3d98c4d8eb7723cede4eeb7308db352bb788f39e870d3e",
+          "revisionHash": "sha256:1c3bc265088208ca8ec6ff483ec5ca3bfebf73de7d8b81366037ffddaa0c0f62",
+          "revisions": [
+            "233fe6b7b0851592c76ad38f2eeb4da9bfb75a9d4082e18ed86b7d1969ae7175",
+            "f3a80376870e701b9246e8ccfbf1abd92a9234d5ba42a32729bbcfae83e60990"
+          ]
+        },
+        "command": [
+          "python3",
+          "-B",
+          "tests/core1/sh2_r17.py",
+          "--component",
+          "$COMPONENT",
+          "--output",
+          "$OUTPUT"
+        ],
+        "component": "sha256:2ac6cb909fd3818338b747921fa47f7281871daf4ce6efc2a2ef5862ba153101",
+        "componentELF": "sha256:5cfea45fcd999b195827d04aaf67ca8a6de59098a8287a23ea4def322681748d",
+        "environment": {
+          "AURA_MAX_PROJECT_BYTES": null,
+          "AURA_MAX_SPECIALIZATIONS": null,
+          "AURA_SH2_COMPONENT": "/tmp/aura-sh3-qualification-01mq3yhq/probe/program",
+          "LC_ALL": "C",
+          "PYTHONHASHSEED": "11"
+        },
+        "events": [
+          {
+            "component": "OFF",
+            "exit": 0,
+            "request": {
+              "action": "Init",
+              "reason": "SH2 OFF baseline",
+              "source": "/tmp/sh3-final-hdy9a34k/tree/examples/physical-memory/project.cj1"
+            },
+            "revision": "sha256:233fe6b7b0851592c76ad38f2eeb4da9bfb75a9d4082e18ed86b7d1969ae7175",
+            "status": "Accepted"
+          },
+          {
+            "component": "ON",
+            "exit": 0,
+            "request": {
+              "action": "History"
+            },
+            "revision": "sha256:233fe6b7b0851592c76ad38f2eeb4da9bfb75a9d4082e18ed86b7d1969ae7175",
+            "status": "Accepted"
+          },
+          {
+            "component": "ON",
+            "exit": 0,
+            "request": {
+              "action": "Build"
+            },
+            "revision": "sha256:233fe6b7b0851592c76ad38f2eeb4da9bfb75a9d4082e18ed86b7d1969ae7175",
+            "status": "Accepted"
+          },
+          {
+            "component": "ON",
+            "exit": 0,
+            "request": {
+              "action": "History"
+            },
+            "revision": "sha256:233fe6b7b0851592c76ad38f2eeb4da9bfb75a9d4082e18ed86b7d1969ae7175",
+            "status": "Accepted"
+          },
+          {
+            "component": "ON",
+            "exit": 0,
+            "request": {
+              "action": "Query",
+              "kind": "function",
+              "name": "mapEarlier",
+              "relation": "find"
+            },
+            "revision": "sha256:233fe6b7b0851592c76ad38f2eeb4da9bfb75a9d4082e18ed86b7d1969ae7175",
+            "status": "Accepted"
+          },
+          {
+            "component": "ON",
+            "exit": 0,
+            "request": {
+              "action": "Query",
+              "fields": [
+                "id",
+                "hash",
+                "name"
+              ],
+              "id": "ai:6d23cfae5adf46f4b9837963cbedb47e:function:8e46a51330e741775208e4aa",
+              "limit": 1000,
+              "relation": "operations"
+            },
+            "revision": "sha256:233fe6b7b0851592c76ad38f2eeb4da9bfb75a9d4082e18ed86b7d1969ae7175",
+            "status": "Accepted"
+          },
+          {
+            "component": "ON",
+            "exit": 0,
+            "request": {
+              "action": "Patch",
+              "baseRevision": "sha256:233fe6b7b0851592c76ad38f2eeb4da9bfb75a9d4082e18ed86b7d1969ae7175",
+              "changes": [
+                {
+                  "expect": {
+                    "hash": "sha256:c889b98a35f01949936cc10b4f6037689862829c01175c0d21671a44f8715700"
+                  },
+                  "op": "replace",
+                  "target": "ai:6d23cfae5adf46f4b9837963cbedb47e:operation:6982272d9f0ba9c6f83acc27",
+                  "value": [
+                    "<=",
+                    "a.start",
+                    "b.start"
+                  ]
+                }
+              ],
+              "reason": "SH2 use inclusive start ordering"
+            },
+            "revision": "sha256:f3a80376870e701b9246e8ccfbf1abd92a9234d5ba42a32729bbcfae83e60990",
+            "status": "Accepted"
+          },
+          {
+            "component": "ON",
+            "exit": 0,
+            "request": {
+              "action": "History"
+            },
+            "revision": "sha256:f3a80376870e701b9246e8ccfbf1abd92a9234d5ba42a32729bbcfae83e60990",
+            "status": "Accepted"
+          },
+          {
+            "component": "ON",
+            "exit": 0,
+            "request": {
+              "action": "Query",
+              "kind": "function",
+              "name": "mapEarlier",
+              "relation": "find"
+            },
+            "revision": "sha256:f3a80376870e701b9246e8ccfbf1abd92a9234d5ba42a32729bbcfae83e60990",
+            "status": "Accepted"
+          },
+          {
+            "component": "ON",
+            "exit": 0,
+            "request": {
+              "action": "Query",
+              "fields": [
+                "id",
+                "hash",
+                "name"
+              ],
+              "id": "ai:6d23cfae5adf46f4b9837963cbedb47e:function:8e46a51330e741775208e4aa",
+              "limit": 1000,
+              "relation": "operations"
+            },
+            "revision": "sha256:f3a80376870e701b9246e8ccfbf1abd92a9234d5ba42a32729bbcfae83e60990",
+            "status": "Accepted"
+          },
+          {
+            "component": "tampered",
+            "exit": 1,
+            "request": {
+              "action": "Patch",
+              "baseRevision": "sha256:f3a80376870e701b9246e8ccfbf1abd92a9234d5ba42a32729bbcfae83e60990",
+              "changes": [
+                {
+                  "expect": {
+                    "hash": "sha256:e037191a78f02332416d4309752b19fff28e9822191bf4ee634eff0761248b43"
+                  },
+                  "op": "replace",
+                  "target": "ai:6d23cfae5adf46f4b9837963cbedb47e:operation:a80a7aa8ad777e6961457913",
+                  "value": [
+                    "<",
+                    "a.start",
+                    "b.start"
+                  ]
+                }
+              ],
+              "reason": "Must reject an unadmitted component"
+            },
+            "response": {
+              "action": "patch",
+              "diagnostics": [
+                {
+                  "causeID": "sha256:9863591147c60b97df8d9a0fac516cf2d11fd169325eb96733fb06b0a70cea54",
+                  "code": "BuildFailed",
+                  "detail": {
+                    "code": "ComponentAdmission",
+                    "context": {},
+                    "detail": "elfHash",
+                    "stage": "bootstrap",
+                    "status": "Rejected"
+                  },
+                  "reason": "CompilerRejected",
+                  "stage": "interface"
+                }
+              ],
+              "format": "AURA.StructuralInterface/1",
+              "published": false,
+              "revision": "sha256:f3a80376870e701b9246e8ccfbf1abd92a9234d5ba42a32729bbcfae83e60990",
+              "status": "Rejected"
+            },
+            "revision": "sha256:f3a80376870e701b9246e8ccfbf1abd92a9234d5ba42a32729bbcfae83e60990",
+            "status": "Rejected"
+          },
+          {
+            "component": "ON",
+            "exit": 0,
+            "request": {
+              "action": "History"
+            },
+            "revision": "sha256:f3a80376870e701b9246e8ccfbf1abd92a9234d5ba42a32729bbcfae83e60990",
+            "status": "Accepted"
+          },
+          {
+            "component": "ON",
+            "exit": 1,
+            "request": {
+              "action": "Patch",
+              "baseRevision": "sha256:233fe6b7b0851592c76ad38f2eeb4da9bfb75a9d4082e18ed86b7d1969ae7175",
+              "changes": [
+                {
+                  "expect": {
+                    "hash": "sha256:c889b98a35f01949936cc10b4f6037689862829c01175c0d21671a44f8715700"
+                  },
+                  "op": "replace",
+                  "target": "ai:6d23cfae5adf46f4b9837963cbedb47e:operation:6982272d9f0ba9c6f83acc27",
+                  "value": [
+                    "<=",
+                    "a.start",
+                    "b.start"
+                  ]
+                }
+              ]
+            },
+            "response": {
+              "action": "patch",
+              "diagnostics": [
+                {
+                  "actual": "sha256:f3a80376870e701b9246e8ccfbf1abd92a9234d5ba42a32729bbcfae83e60990",
+                  "causeID": "sha256:f6c91b4ef0080c319850510fbd4ea775e840af046aeaddf6e9c317f3de325bee",
+                  "code": "RevisionConflict",
+                  "expected": "sha256:233fe6b7b0851592c76ad38f2eeb4da9bfb75a9d4082e18ed86b7d1969ae7175",
+                  "reason": "base revision mismatch",
+                  "stage": "interface"
+                }
+              ],
+              "format": "AURA.StructuralInterface/1",
+              "published": false,
+              "revision": "sha256:f3a80376870e701b9246e8ccfbf1abd92a9234d5ba42a32729bbcfae83e60990",
+              "status": "Rejected"
+            },
+            "revision": "sha256:f3a80376870e701b9246e8ccfbf1abd92a9234d5ba42a32729bbcfae83e60990",
+            "status": "Rejected"
+          },
+          {
+            "component": "ON",
+            "exit": 0,
+            "request": {
+              "action": "History"
+            },
+            "revision": "sha256:f3a80376870e701b9246e8ccfbf1abd92a9234d5ba42a32729bbcfae83e60990",
+            "status": "Accepted"
+          },
+          {
+            "component": "ON",
+            "exit": 0,
+            "request": {
+              "action": "Verify"
+            },
+            "revision": "sha256:f3a80376870e701b9246e8ccfbf1abd92a9234d5ba42a32729bbcfae83e60990",
+            "status": "Accepted"
+          }
+        ],
+        "format": "AURA.SH2.R17Qualification/1",
+        "initial": {
+          "artifactHash": "sha256:4fd7655c9e4c314030c32937fe3f7baa92c79f423cd422a57bebf037dca0347e",
+          "current": "revisions/233fe6b7b0851592c76ad38f2eeb4da9bfb75a9d4082e18ed86b7d1969ae7175",
+          "history": [
+            {
+              "buildID": "sha256:273b3133d71614593eb83dbb8399641fb769001f07d9f5c07358985692ba2b91",
+              "parent": null,
+              "previousSourceHash": null,
+              "reason": "SH2 OFF baseline",
+              "revision": "sha256:233fe6b7b0851592c76ad38f2eeb4da9bfb75a9d4082e18ed86b7d1969ae7175",
+              "sourceHash": "sha256:79219836c6bdb8652cc434aab6613473d8dc895d1cbac047bd4a18c1fbd20cea",
+              "validation": "Accepted"
+            }
+          ],
+          "manifestHash": "sha256:eeb380e71bcedfb6eeb3bb264b8d5ddc2bf11c7bdb1d07174f69fd0907463c63",
+          "revisionHash": "sha256:b58587fa3bab08c312a879ffb246a95f001b6137295936f68362d85ead1b8d97",
+          "revisions": [
+            "233fe6b7b0851592c76ad38f2eeb4da9bfb75a9d4082e18ed86b7d1969ae7175"
+          ]
+        },
+        "patch": {
+          "analysis": {
+            "analyzed": [
+              "buddyOk",
+              "isPower",
+              "pageOrder",
+              "blockPages",
+              "chunkCount",
+              "inside",
+              "overlaps",
+              "space",
+              "create",
+              "eraseFree",
+              "seekFree",
+              "insertFree",
+              "mergeBlock",
+              "seedFree",
+              "rangeConflict",
+              "addMapSpan",
+              "addFree",
+              "addSystem",
+              "allocateFrom",
+              "allocate",
+              "allocateAt",
+              "planMerge",
+              "releaseOrder",
+              "release",
+              "reservePages",
+              "unreserve",
+              "statistics",
+              "validate",
+              "diagnose",
+              "outcomeCode",
+              "mapCode",
+              "mapWindowStatus",
+              "mapEarlier",
+              "mapAppend",
+              "inst_8533a734d5078c5ac1e82a5d",
+              "mapNormalize",
+              "mapPopulate",
+              "wireFrame",
+              "wireExecute",
+              "wireEmit",
+              "main"
+            ],
+            "globalChecks": [
+              "declarations",
+              "layouts",
+              "signatures",
+              "call-effects",
+              "worker-affinity",
+              "export-ABI"
+            ],
+            "invalidated": [
+              "addFree",
+              "addMapSpan",
+              "addSystem",
+              "allocate",
+              "allocateAt",
+              "allocateFrom",
+              "blockPages",
+              "buddyOk",
+              "chunkCount",
+              "create",
+              "diagnose",
+              "eraseFree",
+              "insertFree",
+              "inside",
+              "inst_8533a734d5078c5ac1e82a5d",
+              "isPower",
+              "main",
+              "mapAppend",
+              "mapCode",
+              "mapEarlier",
+              "mapNormalize",
+              "mapPopulate",
+              "mapWindowStatus",
+              "mergeBlock",
+              "outcomeCode",
+              "overlaps",
+              "pageOrder",
+              "planMerge",
+              "rangeConflict",
+              "release",
+              "releaseOrder",
+              "reservePages",
+              "seedFree",
+              "seekFree",
+              "space",
+              "statistics",
+              "unreserve",
+              "validate",
+              "wireEmit",
+              "wireExecute",
+              "wireFrame"
+            ],
+            "removed": [],
+            "reused": [],
+            "specializations": {
+              "analyzed": [
+                "inst_8533a734d5078c5ac1e82a5d"
+              ],
+              "removed": [],
+              "reused": []
+            }
+          },
+          "newSemanticEnvironment": "sha256:942fdced1695cc105844da3135dddf9acef2a247284d8feadb87b0c63d1c652c",
+          "objects": {
+            "rebuilt": [
+              "structured.o",
+              "structured-runtime.o"
+            ],
+            "reused": []
+          },
+          "oldSemanticEnvironment": "sha256:e146603d8163f2d00df712fb4b9e478af4de08feb3b7081c607287b5619393ec"
+        },
+        "platform": "Linux x86_64",
+        "privatePolicyRotation": {
+          "from": "sha256:2ac6cb909fd3818338b747921fa47f7281871daf4ce6efc2a2ef5862ba153101",
+          "pins": {},
+          "previousProductBuildID": "sha256:8de1e4f7d034ffb17316b9265d052159ad764834343be47a1aa674f2575dd5f8",
+          "reused": [],
+          "sameComponentELF": "sha256:5cfea45fcd999b195827d04aaf67ca8a6de59098a8287a23ea4def322681748d",
+          "toPrivateFixture": "sha256:da12df3f1aa4982e81931c017e05928a6b1f6965ae91716599f901996027661e",
+          "verifierCallsOnPreviousProduct": 0
+        },
+        "python": "3.14.4",
+        "status": "Accepted",
+        "tamperedELF": "sha256:212175b427af807541b9497b5facd5d9c0cce1ead926392ad34d4f880489de1c",
+        "test": "T8",
+        "unchangedSource": {
+          "bytesEqual": true,
+          "objects": {
+            "rebuilt": [
+              "structured.o",
+              "structured-runtime.o"
+            ],
+            "reused": []
+          },
+          "offBuildID": "sha256:273b3133d71614593eb83dbb8399641fb769001f07d9f5c07358985692ba2b91",
+          "offCacheSeal": "sha256:3b24dcf9e06867f447cf08c6d9f086bc885c3c9a55dfcac81828031352a123c6",
+          "offELF": "sha256:4fd7655c9e4c314030c32937fe3f7baa92c79f423cd422a57bebf037dca0347e",
+          "onBuildID": "sha256:8f94369d0f4c26fd2ce46885a1b586db2939163af669593264b6bca228917b5b",
+          "onCacheSeal": "sha256:4d52dc5e1517f6a2ea76189a6af0fcc5d78a92985a5108c3490e7dd1f4a05d0a",
+          "onELF": "sha256:4fd7655c9e4c314030c32937fe3f7baa92c79f423cd422a57bebf037dca0347e",
+          "sourceHash": "sha256:79219836c6bdb8652cc434aab6613473d8dc895d1cbac047bd4a18c1fbd20cea"
+        },
+        "verify": {
+          "artifactHash": "sha256:012791ace13e3b5b6144a0ffc39dab4afb9178b4d697f31afad944177ff64eb3",
+          "buildID": "sha256:8de1e4f7d034ffb17316b9265d052159ad764834343be47a1aa674f2575dd5f8",
+          "diagnostics": [],
+          "status": "Accepted"
+        }
+      }
+    },
+    "review": {
+      "argv": [
+        "python3",
+        "-B",
+        "tests/core1/sh3_review.py",
+        "--component",
+        "/tmp/aura-sh3-qualification-01mq3yhq/index/program",
+        "--output",
+        "/tmp/aura-sh3-qualification-01mq3yhq/review.json"
+      ],
+      "exit": 0,
+      "expectedExit": 0,
+      "result": {
+        "commands": [
+          {
+            "actual": "SH3TestLegacyRegistration",
+            "command": [
+              "sh",
+              "aura",
+              "build",
+              "/tmp/sh3-final-hdy9a34k/tree/examples/physical-memory/project.cj1",
+              "--output",
+              "/tmp/sh3-review-yxlbptyo/pmm"
+            ],
+            "exit": 1,
+            "expected": "SH3TestLegacyRegistration",
+            "injection": "poison"
+          },
+          {
+            "actual": "Accepted",
+            "command": [
+              "sh",
+              "aura",
+              "build",
+              "/tmp/sh3-final-hdy9a34k/tree/examples/physical-memory/project.cj1",
+              "--output",
+              "/tmp/sh3-review-yxlbptyo/pmm",
+              "--sh3-index",
+              "/tmp/aura-sh3-qualification-01mq3yhq/index/program"
+            ],
+            "exit": 0,
+            "expected": "Accepted",
+            "injection": "poison"
+          },
+          {
+            "actual": "Accepted",
+            "command": [
+              "sh",
+              "aura",
+              "verify",
+              "/tmp/sh3-review-yxlbptyo/pmm",
+              "--source",
+              "/tmp/sh3-final-hdy9a34k/tree/examples/physical-memory/project.cj1",
+              "--build-id",
+              "sha256:57ca7ab3f136a059e332758af1475e7523522654ef2ec241c211879a84800603"
+            ],
+            "exit": 0,
+            "expected": "Accepted"
+          },
+          {
+            "actual": "DuplicateDefinition",
+            "command": [
+              "sh",
+              "aura",
+              "build",
+              "/tmp/sh3-review-yxlbptyo/mixed-case/project.cj1",
+              "--output",
+              "/tmp/sh3-review-yxlbptyo/pmm",
+              "--sh3-index",
+              "/tmp/aura-sh3-qualification-01mq3yhq/index/program"
+            ],
+            "exit": 1,
+            "expected": "DuplicateDefinition",
+            "injection": "poison"
+          },
+          {
+            "actual": "SH3WireReference",
+            "command": [
+              "sh",
+              "aura",
+              "build",
+              "/tmp/sh3-final-hdy9a34k/tree/examples/physical-memory/project.cj1",
+              "--output",
+              "/tmp/sh3-review-yxlbptyo/pmm",
+              "--sh3-index",
+              "/tmp/aura-sh3-qualification-01mq3yhq/index/program"
+            ],
+            "exit": 1,
+            "expected": "SH3WireReference",
+            "injection": "swap"
+          },
+          {
+            "actual": "Accepted",
+            "command": [
+              "sh",
+              "aura",
+              "verify",
+              "/tmp/sh3-review-yxlbptyo/pmm",
+              "--source",
+              "/tmp/sh3-final-hdy9a34k/tree/examples/physical-memory/project.cj1",
+              "--build-id",
+              "sha256:57ca7ab3f136a059e332758af1475e7523522654ef2ec241c211879a84800603"
+            ],
+            "exit": 0,
+            "expected": "Accepted"
+          }
+        ],
+        "findings": [
+          {
+            "area": "Analysis.__init__ with scalar-fp",
+            "defect": "scalar_fp.register shadowed the native registration callback",
+            "fix": "Keep scalar registration distinct from the per-module callback; exercise F64 name in active profile",
+            "regression": "tests/core1/sh3_order.py:extended_profile"
+          },
+          {
+            "area": "terminal index diagnostics",
+            "defect": "flipping one reply word between Content and DuplicateDefinition preserved a valid-looking reference",
+            "fix": "validate the single reported failure against the live namespace after installing its prefix",
+            "observedBefore": [
+              "false DuplicateDefinition for a fresh name",
+              "false InvalidCore1CJ1 for an occupied name"
+            ],
+            "regression": "tests/core1/sh3_order.py"
+          }
+        ],
+        "format": "AURA.SH3.IndependentReview/1",
+        "observations": {
+          "afterMixedDefect": {
+            "bundleHash": "sha256:f3dac350bc051d2e5a6963310a72559fa23de8f80d9f04ae1f98ef509ef4cbf5",
+            "current": "57ca7ab3f136a059e332758af1475e7523522654ef2ec241c211879a84800603",
+            "elfHash": "sha256:4fd7655c9e4c314030c32937fe3f7baa92c79f423cd422a57bebf037dca0347e",
+            "files": 19,
+            "publishedLinks": {
+              "pmm": "pmm.artifacts/current/image",
+              "pmm.build": "pmm.artifacts/current/ir",
+              "pmm.manifest.json": "pmm.artifacts/current/manifest.json"
+            },
+            "storeEntries": [
+              ".aura-r2",
+              "57ca7ab3f136a059e332758af1475e7523522654ef2ec241c211879a84800603",
+              "current"
+            ]
+          },
+          "afterPermutation": {
+            "bundleHash": "sha256:f3dac350bc051d2e5a6963310a72559fa23de8f80d9f04ae1f98ef509ef4cbf5",
+            "current": "57ca7ab3f136a059e332758af1475e7523522654ef2ec241c211879a84800603",
+            "elfHash": "sha256:4fd7655c9e4c314030c32937fe3f7baa92c79f423cd422a57bebf037dca0347e",
+            "files": 19,
+            "publishedLinks": {
+              "pmm": "pmm.artifacts/current/image",
+              "pmm.build": "pmm.artifacts/current/ir",
+              "pmm.manifest.json": "pmm.artifacts/current/manifest.json"
+            },
+            "storeEntries": [
+              ".aura-r2",
+              "57ca7ab3f136a059e332758af1475e7523522654ef2ec241c211879a84800603",
+              "current"
+            ]
+          },
+          "archivedRunBeforeAndAfter": {
+            "exit": 0,
+            "inputHash": "sha256:16499b10c4f3feec4836cd4c27008c2129e209dee3d0d352aadae81933c9939d",
+            "oracle": "evidence/core1/r11-build-manifest.json#archivedRun",
+            "outputHash": "sha256:3173262d1d85345b8473883de764b1ff959d50fba4e95a6c45bfcf486e37b074"
+          },
+          "before": {
+            "bundleHash": "sha256:f3dac350bc051d2e5a6963310a72559fa23de8f80d9f04ae1f98ef509ef4cbf5",
+            "current": "57ca7ab3f136a059e332758af1475e7523522654ef2ec241c211879a84800603",
+            "elfHash": "sha256:4fd7655c9e4c314030c32937fe3f7baa92c79f423cd422a57bebf037dca0347e",
+            "files": 19,
+            "publishedLinks": {
+              "pmm": "pmm.artifacts/current/image",
+              "pmm.build": "pmm.artifacts/current/ir",
+              "pmm.manifest.json": "pmm.artifacts/current/manifest.json"
+            },
+            "storeEntries": [
+              ".aura-r2",
+              "57ca7ab3f136a059e332758af1475e7523522654ef2ec241c211879a84800603",
+              "current"
+            ]
+          },
+          "component": "sha256:a88bf804a7955b9309a6aa188f41c9f6d8e70c03827dd137c94b9c552f4b9604",
+          "externalVerifyBeforeAndAfter": {
+            "artifactHash": "sha256:4fd7655c9e4c314030c32937fe3f7baa92c79f423cd422a57bebf037dca0347e",
+            "buildID": "sha256:57ca7ab3f136a059e332758af1475e7523522654ef2ec241c211879a84800603",
+            "diagnostics": [],
+            "root": "sha256:baa813aef4d2a5eaec38b9dd12d410089cfc4cc5f8f668e7160623bb71616092",
+            "stage": "verify",
+            "stages": [
+              "link",
+              "lowering",
+              "native-validation",
+              "objects",
+              "reader",
+              "resolve",
+              "semantic",
+              "sir"
+            ],
+            "status": "Accepted"
+          },
+          "mixedDefect": {
+            "code": "DuplicateDefinition",
+            "detail": "mapCode",
+            "expected": {
+              "code": "DuplicateDefinition",
+              "detail": "mapCode",
+              "lastAccepted": "frontend",
+              "reason": "DuplicateDefinition",
+              "stage": "semantic"
+            },
+            "firstConflict": 11,
+            "lastAccepted": "frontend",
+            "moduleSHA": "sha256:f5df354f9503fdfc330d8c84099a63b3560e0c2431bdd83e9454385e5c4cc3f0",
+            "nativeStatus": "DuplicateDefinition",
+            "prefix": [
+              {
+                "key": "MapWindow",
+                "kind": "type",
+                "ordinal": 0,
+                "qualified": "memoryMap.MapWindow",
+                "ref": 0
+              },
+              {
+                "key": "MapEntry",
+                "kind": "type",
+                "ordinal": 1,
+                "qualified": "memoryMap.MapEntry",
+                "ref": 1
+              },
+              {
+                "key": "MapRun",
+                "kind": "type",
+                "ordinal": 2,
+                "qualified": "memoryMap.MapRun",
+                "ref": 2
+              },
+              {
+                "key": "MapStatus",
+                "kind": "type",
+                "ordinal": 3,
+                "qualified": "memoryMap.MapStatus",
+                "ref": 3
+              },
+              {
+                "key": "mapCode",
+                "kind": "function",
+                "ordinal": 4,
+                "qualified": "memoryMap.mapCode",
+                "ref": 4
+              },
+              {
+                "key": "mapWindowStatus",
+                "kind": "function",
+                "ordinal": 5,
+                "qualified": "memoryMap.mapWindowStatus",
+                "ref": 5
+              },
+              {
+                "key": "mapEarlier",
+                "kind": "function",
+                "ordinal": 6,
+                "qualified": "memoryMap.mapEarlier",
+                "ref": 6
+              },
+              {
+                "key": "mapSort",
+                "kind": "function",
+                "ordinal": 7,
+                "qualified": "memoryMap.mapSort",
+                "ref": 7
+              },
+              {
+                "key": "mapAppend",
+                "kind": "function",
+                "ordinal": 8,
+                "qualified": "memoryMap.mapAppend",
+                "ref": 8
+              },
+              {
+                "key": "mapNormalize",
+                "kind": "function",
+                "ordinal": 9,
+                "qualified": "memoryMap.mapNormalize",
+                "ref": 9
+              },
+              {
+                "key": "mapPopulate",
+                "kind": "function",
+                "ordinal": 10,
+                "qualified": "memoryMap.mapPopulate",
+                "ref": 10
+              }
+            ],
+            "stage": "semantic"
+          },
+          "nativeRegistrationOfOtherModules": [
+            "buddy",
+            "console"
+          ],
+          "nativeReplyHash": "sha256:12a7358fc9fed0de217718b45b8365fad0c507014d690597b2866f0fd6de2a01",
+          "nextModuleReadRows": [
+            {
+              "key": "MapWindow",
+              "kind": "type",
+              "ordinal": 0,
+              "qualified": "memoryMap.MapWindow",
+              "ref": 0
+            },
+            {
+              "key": "MapEntry",
+              "kind": "type",
+              "ordinal": 1,
+              "qualified": "memoryMap.MapEntry",
+              "ref": 1
+            },
+            {
+              "key": "MapRun",
+              "kind": "type",
+              "ordinal": 2,
+              "qualified": "memoryMap.MapRun",
+              "ref": 2
+            },
+            {
+              "key": "MapStatus",
+              "kind": "type",
+              "ordinal": 3,
+              "qualified": "memoryMap.MapStatus",
+              "ref": 3
+            },
+            {
+              "key": "mapCode",
+              "kind": "function",
+              "ordinal": 4,
+              "qualified": "memoryMap.mapCode",
+              "ref": 4
+            },
+            {
+              "key": "mapWindowStatus",
+              "kind": "function",
+              "ordinal": 5,
+              "qualified": "memoryMap.mapWindowStatus",
+              "ref": 5
+            },
+            {
+              "key": "mapEarlier",
+              "kind": "function",
+              "ordinal": 6,
+              "qualified": "memoryMap.mapEarlier",
+              "ref": 6
+            },
+            {
+              "key": "mapSort",
+              "kind": "function",
+              "ordinal": 7,
+              "qualified": "memoryMap.mapSort",
+              "ref": 7
+            },
+            {
+              "key": "mapAppend",
+              "kind": "function",
+              "ordinal": 8,
+              "qualified": "memoryMap.mapAppend",
+              "ref": 8
+            },
+            {
+              "key": "mapNormalize",
+              "kind": "function",
+              "ordinal": 9,
+              "qualified": "memoryMap.mapNormalize",
+              "ref": 9
+            },
+            {
+              "key": "mapPopulate",
+              "kind": "function",
+              "ordinal": 10,
+              "qualified": "memoryMap.mapPopulate",
+              "ref": 10
+            }
+          ],
+          "ordinaryRegistration": [
+            "buddy",
+            "memoryMap"
+          ],
+          "permutation": {
+            "actual": {
+              "code": "SH3WireReference",
+              "detail": "declaration key",
+              "reason": "SH3WireReference",
+              "sh3Invocation": "started",
+              "stage": "sh3-wire"
+            },
+            "expected": "SH3WireReference",
+            "mode": "swap two returned records and renumber both positions"
+          },
+          "saturatedNamespace": {
+            "count": 4096,
+            "expectedCount": 4096,
+            "inputHash": "sha256:8c1a0b4d96b55070ffbfbb9a7746caa9bc9c9ec28680fe9689f139a3fe83449f",
+            "keyBytes": 48,
+            "outputHash": "sha256:55e9fd17c551586013455d5197a90d3913b847425c104fdc5d1f3fd1d782052c"
+          },
+          "trustSource": "evidence/self-hosting/sh3-products.json#indexed.buildID",
+          "trustedBuildID": "sha256:57ca7ab3f136a059e332758af1475e7523522654ef2ec241c211879a84800603",
+          "verifiedPlanAndSIR": {
+            "semantic-plan.json": "sha256:824ab0c9be7cbb865ce6352b12f35ea63911c5b725c828e68e953ef99cf467f2",
+            "sir.json": "sha256:583e7758feefc6a4af6a62a1e20f45d74409a0a93227ac19ef5f47156527758f"
+          }
+        },
+        "reviewScope": "Independent review of index algorithm, semantic consumer, producer integration and R16 publication",
+        "status": "Accepted"
+      }
+    },
+    "sh2Boundary": {
+      "argv": [
+        "python3",
+        "-B",
+        "tests/core1/sh2_boundary.py",
+        "--component",
+        "/tmp/aura-sh3-qualification-01mq3yhq/probe/program",
+        "--output",
+        "/tmp/aura-sh3-qualification-01mq3yhq/sh2Boundary.json"
+      ],
+      "exit": 0,
+      "expectedExit": 0,
+      "result": {
+        "cases": {
+          "badUTF8": {
+            "actual": "Rejected",
+            "bytes": 1,
+            "expected": "Rejected",
+            "first": [
+              {
+                "code": "InvalidCJ1",
+                "detail": "map.cj1",
+                "reason": "InvalidCJ1",
+                "stage": "frontend"
+              }
+            ],
+            "invocation": "not-started",
+            "rawHash": "sha256:a8100ae6aa1940d0b663bb31cd466142ebbdbd5187131b92d93818987832eb89"
+          },
+          "bothKeys": {
+            "actual": "Rejected",
+            "bytes": 7240,
+            "expected": "Rejected",
+            "first": [
+              {
+                "code": "InvalidCJ1",
+                "detail": "map.cj1",
+                "reason": "InvalidCJ1",
+                "stage": "frontend"
+              }
+            ],
+            "invocation": "not-started",
+            "rawHash": "sha256:d3604e779bdb4026b2be10e65b72993611813dcb5209749b4109e1700a7df777"
+          },
+          "duplicateFunction": {
+            "actual": "Rejected",
+            "bytes": 6543,
+            "declarationCount": 11,
+            "expected": "Rejected",
+            "first": [
+              {
+                "code": "DuplicateDefinition",
+                "detail": "mapCode",
+                "reason": "DuplicateDefinition",
+                "stage": "semantic"
+              }
+            ],
+            "invocation": "returned",
+            "metadataHash": "sha256:80a17be8388cabd4a1cb58124f3e520e782bfe75092347fc5b3d625b525afda6",
+            "modelHash": "sha256:e69c3a00bb618822067038466eb7bb94400c596fea5351dae65c8ad977aab1a7",
+            "rawHash": "sha256:e69c3a00bb618822067038466eb7bb94400c596fea5351dae65c8ad977aab1a7"
+          },
+          "duplicateType": {
+            "actual": "Rejected",
+            "bytes": 6236,
+            "declarationCount": 4,
+            "expected": "Rejected",
+            "first": [
+              {
+                "code": "DuplicateDefinition",
+                "detail": "MapWindow",
+                "reason": "DuplicateDefinition",
+                "stage": "semantic"
+              }
+            ],
+            "invocation": "returned",
+            "metadataHash": "sha256:6765395cebc3444d82c76335cf4e789aa593b8cc2c6e75475e79067000d7d070",
+            "modelHash": "sha256:5f925b464d48ff3759c9d95c0cd01fa23915436f51fcd46beb4122860a2e0f9a",
+            "rawHash": "sha256:5f925b464d48ff3759c9d95c0cd01fa23915436f51fcd46beb4122860a2e0f9a"
+          },
+          "escapedId": {
+            "actual": "Accepted",
+            "bytes": 7228,
+            "declarationCount": 11,
+            "expected": "Accepted",
+            "first": [],
+            "invocation": "returned",
+            "metadataHash": "sha256:3211ed759a767a7dd1a7bb5a8c20cc5d72bb49b6d08be86b0e70ce2ba247597a",
+            "modelHash": "sha256:ecafe75462fce9fc2ab585ea82b32dbe6afb5a1d1b25017457bc36609684e840",
+            "rawHash": "sha256:fc89dc69bd9ed271d596f3895cdaf141d84e1447f5cadc3ef93c16e18577184f"
+          },
+          "escapedKeyA": {
+            "actual": "Rejected",
+            "bytes": 7234,
+            "declarationCount": 0,
+            "expected": "Rejected",
+            "first": [
+              {
+                "code": "InvalidCore1CJ1",
+                "detail": "expected fields id, types, functions",
+                "reason": "InvalidCore1CJ1",
+                "stage": "frontend"
+              }
+            ],
+            "invocation": "returned",
+            "metadataHash": "sha256:1c6de79fef68426cb48a79c9dde57018a3316571311f2631bce21e79fb4fe54b",
+            "modelHash": "sha256:5c545dca4fda4d87a33cc49ee2741f88270e5133f531ea41c052f2a9b1baa975",
+            "rawHash": "sha256:0a9a012215507cb0de1b8ee8192fc654ba95a75fc697bd147de3868f4db2d246"
+          },
+          "keyA": {
+            "actual": "Rejected",
+            "bytes": 7229,
+            "declarationCount": 0,
+            "expected": "Rejected",
+            "first": [
+              {
+                "code": "InvalidCore1CJ1",
+                "detail": "expected fields id, types, functions",
+                "reason": "InvalidCore1CJ1",
+                "stage": "frontend"
+              }
+            ],
+            "invocation": "returned",
+            "metadataHash": "sha256:1c6de79fef68426cb48a79c9dde57018a3316571311f2631bce21e79fb4fe54b",
+            "modelHash": "sha256:5c545dca4fda4d87a33cc49ee2741f88270e5133f531ea41c052f2a9b1baa975",
+            "rawHash": "sha256:c72fce0e716a3585442ea0cdecacea1352de1e21f2a39c0983f08e79115e2787"
+          },
+          "moduleAtLimit": {
+            "actual": "Rejected",
+            "bytes": 1048576,
+            "expected": "Rejected",
+            "first": [
+              {
+                "code": "InvalidCore1CJ1",
+                "detail": "module set exceeds project budget",
+                "reason": "InvalidCore1CJ1",
+                "stage": "frontend"
+              }
+            ],
+            "invocation": "not-started",
+            "rawHash": "sha256:29bef37c43c8f8c01faea157427bebc9317e05d57c554d1925b96223405d5af3"
+          },
+          "moduleOverLimit": {
+            "actual": "Rejected",
+            "bytes": 1048577,
+            "expected": "Rejected",
+            "first": [
+              {
+                "code": "InvalidCore1CJ1",
+                "detail": "module exceeds Core1 document budget",
+                "reason": "InvalidCore1CJ1",
+                "stage": "frontend"
+              }
+            ],
+            "invocation": "not-started",
+            "rawHash": "sha256:6f2436609b5e15204bc3e0e81bd0cbd9e5a62f79a8c3881f344bf325ece1c2d0"
+          },
+          "over16KiB": {
+            "actual": "Accepted",
+            "bytes": 20480,
+            "declarationCount": 11,
+            "expected": "Accepted",
+            "first": [],
+            "invocation": "returned",
+            "metadataHash": "sha256:3211ed759a767a7dd1a7bb5a8c20cc5d72bb49b6d08be86b0e70ce2ba247597a",
+            "modelHash": "sha256:ecafe75462fce9fc2ab585ea82b32dbe6afb5a1d1b25017457bc36609684e840",
+            "rawHash": "sha256:7b539fd262dab2b3173e5a2f899d032522a399f771ceb7ac15102e1abccfefc9"
+          },
+          "projectAtLimit": {
+            "actual": "Accepted",
+            "bytes": 999985,
+            "declarationCount": 11,
+            "expected": "Accepted",
+            "first": [],
+            "invocation": "returned",
+            "metadataHash": "sha256:3211ed759a767a7dd1a7bb5a8c20cc5d72bb49b6d08be86b0e70ce2ba247597a",
+            "modelHash": "sha256:ecafe75462fce9fc2ab585ea82b32dbe6afb5a1d1b25017457bc36609684e840",
+            "rawHash": "sha256:20bb4fa50cab20ba3fbf7cf8c05ddce1975dec16d69e8033c143accc410dcab9"
+          },
+          "projectOverLimit": {
+            "actual": "Rejected",
+            "bytes": 999986,
+            "expected": "Rejected",
+            "first": [
+              {
+                "code": "InvalidCore1CJ1",
+                "detail": "module set exceeds project budget",
+                "reason": "InvalidCore1CJ1",
+                "stage": "frontend"
+              }
+            ],
+            "invocation": "not-started",
+            "rawHash": "sha256:079f2cec48db6a47052e5f7bc14ef3178caf4a7d1fe741aab655556e05e3ea69"
+          },
+          "real": {
+            "actual": "Accepted",
+            "bytes": 7223,
+            "declarationCount": 11,
+            "expected": "Accepted",
+            "first": [],
+            "invocation": "returned",
+            "metadataHash": "sha256:3211ed759a767a7dd1a7bb5a8c20cc5d72bb49b6d08be86b0e70ce2ba247597a",
+            "modelHash": "sha256:ecafe75462fce9fc2ab585ea82b32dbe6afb5a1d1b25017457bc36609684e840",
+            "rawHash": "sha256:d529387d335ab9bd8f9f0c84f7af8284317fc2d42b6c74da51830c9eea58f7be"
+          },
+          "separateTables": {
+            "actual": "Accepted",
+            "bytes": 6231,
+            "declarationCount": 12,
+            "expected": "Accepted",
+            "first": [],
+            "invocation": "returned",
+            "metadataHash": "sha256:6e0e82e3df3701ec8fe0a9682f07be617034da8728ce11447675d8ffce048398",
+            "modelHash": "sha256:4f8c63c63e725972b6e2dd47d116d50f52232d110f5d333c97a942ddab1535c8",
+            "rawHash": "sha256:4f8c63c63e725972b6e2dd47d116d50f52232d110f5d333c97a942ddab1535c8"
+          },
+          "singleSurrogate": {
+            "actual": "Rejected",
+            "bytes": 7222,
+            "declarationCount": 4,
+            "expected": "Rejected",
+            "first": [
+              {
+                "code": "InvalidCore1CJ1",
+                "detail": "invalid identifier",
+                "reason": "InvalidCore1CJ1",
+                "stage": "frontend"
+              }
+            ],
+            "invocation": "returned",
+            "metadataHash": "sha256:94c65326dbfa878095bc3620bbfc62704c5f40c864cd29e48efb9fc6607cf6fd",
+            "modelHash": null,
+            "rawHash": "sha256:8387de22d6d9e0ef30ea417796a95c1de6a68c894eff213064d6ab1f8d79c23e"
+          },
+          "space": {
+            "actual": "Accepted",
+            "bytes": 7223,
+            "declarationCount": 11,
+            "expected": "Accepted",
+            "first": [],
+            "invocation": "returned",
+            "metadataHash": "sha256:3211ed759a767a7dd1a7bb5a8c20cc5d72bb49b6d08be86b0e70ce2ba247597a",
+            "modelHash": "sha256:ecafe75462fce9fc2ab585ea82b32dbe6afb5a1d1b25017457bc36609684e840",
+            "rawHash": "sha256:fa6311abc63e5563851f38a01735b2f005b8aef0b14e49fe5e8cae279aec3a32"
+          },
+          "surrogatePair": {
+            "actual": "Rejected",
+            "bytes": 7228,
+            "declarationCount": 4,
+            "expected": "Rejected",
+            "first": [
+              {
+                "code": "InvalidCore1CJ1",
+                "detail": "invalid identifier",
+                "reason": "InvalidCore1CJ1",
+                "stage": "frontend"
+              }
+            ],
+            "invocation": "returned",
+            "metadataHash": "sha256:94c65326dbfa878095bc3620bbfc62704c5f40c864cd29e48efb9fc6607cf6fd",
+            "modelHash": "sha256:5843f0e145ee0b7d5d7017f6f85f8ffc105689eb333e509694f29e41d9cec0ef",
+            "rawHash": "sha256:9b054fe3424dae2e4ad136b3ba8230de0fd2e4d2fe4eadb8bde1f929c3df6b6c"
+          },
+          "truncatedJSON": {
+            "actual": "Rejected",
+            "bytes": 7221,
+            "expected": "Rejected",
+            "first": [
+              {
+                "code": "InvalidCJ1",
+                "detail": "map.cj1",
+                "reason": "InvalidCJ1",
+                "stage": "frontend"
+              }
+            ],
+            "invocation": "not-started",
+            "rawHash": "sha256:602dc6bd9ee38bf8d9643eb4a52ad2dfa96530bab126800620e1013e569a39ea"
+          },
+          "twoDefects": {
+            "actual": "Rejected",
+            "bytes": 6628,
+            "declarationCount": 4,
+            "expected": "Rejected",
+            "first": [
+              {
+                "code": "DuplicateDefinition",
+                "detail": "MapWindow",
+                "reason": "DuplicateDefinition",
+                "stage": "semantic"
+              }
+            ],
+            "invocation": "returned",
+            "metadataHash": "sha256:6765395cebc3444d82c76335cf4e789aa593b8cc2c6e75475e79067000d7d070",
+            "modelHash": "sha256:a6e47a0789ec6846b888120dba406fe291bd5c5529cca2710935e4532bd5ad91",
+            "rawHash": "sha256:a6e47a0789ec6846b888120dba406fe291bd5c5529cca2710935e4532bd5ad91"
+          },
+          "u64Max": {
+            "actual": "Accepted",
+            "bytes": 6250,
+            "declarationCount": 12,
+            "expected": "Accepted",
+            "first": [],
+            "invocation": "returned",
+            "metadataHash": "sha256:6e0e82e3df3701ec8fe0a9682f07be617034da8728ce11447675d8ffce048398",
+            "modelHash": "sha256:fba8be9112acccd919170f0e3f167cf249021197fd5c69c458395066383fa86d",
+            "rawHash": "sha256:fba8be9112acccd919170f0e3f167cf249021197fd5c69c458395066383fa86d"
+          },
+          "u64Next": {
+            "actual": "Rejected",
+            "bytes": 6250,
+            "expected": "Rejected",
+            "first": [
+              {
+                "code": "InvalidCJ1",
+                "detail": "map.cj1",
+                "reason": "InvalidCJ1",
+                "stage": "frontend"
+              }
+            ],
+            "invocation": "not-started",
+            "rawHash": "sha256:177ee9f910992257ca921481aaf99db573f2f70ed7aee7b89ffe886543b6099d"
+          },
+          "utf8Scalar": {
+            "actual": "Rejected",
+            "bytes": 7220,
+            "declarationCount": 4,
+            "expected": "Rejected",
+            "first": [
+              {
+                "code": "InvalidCore1CJ1",
+                "detail": "invalid identifier",
+                "reason": "InvalidCore1CJ1",
+                "stage": "frontend"
+              }
+            ],
+            "invocation": "returned",
+            "metadataHash": "sha256:94c65326dbfa878095bc3620bbfc62704c5f40c864cd29e48efb9fc6607cf6fd",
+            "modelHash": "sha256:5843f0e145ee0b7d5d7017f6f85f8ffc105689eb333e509694f29e41d9cec0ef",
+            "rawHash": "sha256:d0ceaaddc88a6d2775055726069de4509d13f4e6382ec7eb3c4be934ba46bd6a"
+          }
+        },
+        "oracle": "sha256:5124ff7bd60653713e732bb0ac4e2472a134d9a3d7889a390e3e0d5c18b47b18",
+        "snapshot": {
+          "closed": "SH2StaleReference",
+          "first": {
+            "key": "MapWindow",
+            "kind": "type",
+            "ordinal": 0,
+            "qualified": "memoryMap.MapWindow"
+          },
+          "foreign": "SH2StaleReference",
+          "tableBytesAfter": 168,
+          "tableBytesBefore": 72
+        },
+        "sourceReplacement": {
+          "expectedAndActual": [
+            "sha256:d529387d335ab9bd8f9f0c84f7af8284317fc2d42b6c74da51830c9eea58f7be",
+            "sha256:fa6311abc63e5563851f38a01735b2f005b8aef0b14e49fe5e8cae279aec3a32"
+          ]
+        }
+      }
+    },
+    "sh2Golden": {
+      "argv": [
+        "python3",
+        "-B",
+        "tests/core1/sh2_golden.py"
+      ],
+      "exit": 0,
+      "expectedExit": 0,
+      "result": "Verified 22 module cases and 12 reader/budget cases."
+    },
+    "vectors": {
+      "argv": [
+        "python3",
+        "-B",
+        "tests/core1/sh3_independent_vectors.py",
+        "--component",
+        "/tmp/aura-sh3-qualification-01mq3yhq/index/program",
+        "--output",
+        "/tmp/aura-sh3-qualification-01mq3yhq/vectors.json"
+      ],
+      "exit": 0,
+      "expectedExit": 0,
+      "result": {
+        "actual": {
+          "Accepted": 26,
+          "Content": 170,
+          "DuplicateDefinition": 140,
+          "Shape": 240
+        },
+        "admissionID": "sha256:a88bf804a7955b9309a6aa188f41c9f6d8e70c03827dd137c94b9c552f4b9604",
+        "elfHash": "sha256:61b1e82f4321426a760b25cca2f6f8384820fb4970f8bd857c8a4ca8ace5b9d0",
+        "expected": {
+          "Accepted": 26,
+          "Content": 170,
+          "DuplicateDefinition": 140,
+          "Shape": 240
+        },
+        "expectedStreamSHA256": "ad51227cc6f40cca192406bf73483bc36af5c6b0b26265d4a4ebda38a79a82b1",
+        "format": "AURA.SH3.IndependentVectors/1",
+        "matched": 576,
+        "status": "Accepted",
+        "streamSHA256": "ad51227cc6f40cca192406bf73483bc36af5c6b0b26265d4a4ebda38a79a82b1"
+      }
+    },
+    "wire": {
+      "argv": [
+        "python3",
+        "-B",
+        "tests/core1/sh3_wire_controls.py",
+        "--component",
+        "/tmp/aura-sh3-qualification-01mq3yhq/index/program",
+        "--output",
+        "/tmp/aura-sh3-qualification-01mq3yhq/wire.json"
+      ],
+      "exit": 0,
+      "expectedExit": 0,
+      "result": {
+        "T2": {
+          "contentBeforeLaterDuplicate": {
+            "accepted": 0,
+            "actualStatus": "Content",
+            "expectedStatus": "Content",
+            "faultRef": 0,
+            "inputSHA": "sha256:f419beff4558cd14e6eec19899db5d6dbaec1e1a076a418f121b2b2d9abbf5c8",
+            "module": "X",
+            "outputSHA": "sha256:22a8037a8c5603d01f3a7fbdc44b99ab8187cb55ae0b9ee48e23cf7703187ade",
+            "requestBytes": 248
+          },
+          "differentRealModule": {
+            "accepted": 40,
+            "actualStatus": "Accepted",
+            "expectedStatus": "Accepted",
+            "faultRef": null,
+            "inputSHA": "sha256:93a586988b4ac52e30064105a5cebdf2d2c3bf8d70fb7bebb585cfca53f6b6d1",
+            "module": "buddy",
+            "outputSHA": "sha256:dec35f634080de518f3b9e597362155b5bf42ed21709bde34d49cd8bd7ee3dab",
+            "requestBytes": 3304
+          },
+          "duplicateBeforeContent": {
+            "accepted": 1,
+            "actualStatus": "DuplicateDefinition",
+            "expectedStatus": "DuplicateDefinition",
+            "faultRef": 1,
+            "inputSHA": "sha256:7ca0b38a29d1c64d1ce05fe70317e6df255d012e8b1f3ea2c35417392910a7dc",
+            "module": "X",
+            "outputSHA": "sha256:93aaf6b2d444f1b229b346b21d1f6ad06ef151d05dba19857b7ae6570924279e",
+            "requestBytes": 312
+          },
+          "empty": {
+            "accepted": 0,
+            "actualStatus": "Accepted",
+            "expectedStatus": "Accepted",
+            "faultRef": null,
+            "inputSHA": "sha256:4c64153f0e62af90846bcccd8de7efa49039e7688a7942d6b35feba65bc8d48b",
+            "module": "Void",
+            "outputSHA": "sha256:9d3a7c540deb9551daf09ccfd060e384715a0d32c63216125b3b242d1fc2a68a",
+            "requestBytes": 104
+          },
+          "exactNames": {
+            "accepted": 6,
+            "actualStatus": "Accepted",
+            "expectedStatus": "Accepted",
+            "faultRef": null,
+            "inputSHA": "sha256:283f1cf1e72fe12149333f8f8b6cdb03e5ff1d679b15f726c771fc197f8a899a",
+            "module": "Alternate",
+            "outputSHA": "sha256:15e3f060fe22ce80d72ad2052860a81c09393619995b47f5b8deaee672f3877f",
+            "requestBytes": 536
+          },
+          "memoryMap": {
+            "accepted": 11,
+            "actualStatus": "Accepted",
+            "expectedStatus": "Accepted",
+            "faultRef": null,
+            "inputSHA": "sha256:0619d1ec9560194ae22d54acc0e81e8b3a4a6ca82047990d793fffdbefe11515",
+            "module": "memoryMap",
+            "outputSHA": "sha256:12a7358fc9fed0de217718b45b8365fad0c507014d690597b2866f0fd6de2a01",
+            "requestBytes": 3776
+          },
+          "newSourceOrder": {
+            "accepted": 6,
+            "actualStatus": "Accepted",
+            "expectedStatus": "Accepted",
+            "faultRef": null,
+            "inputSHA": "sha256:d15ecc41ae577e18066efe17700d512d8078a38a3ccb46908c2471da2ec6daa5",
+            "module": "Alternate",
+            "outputSHA": "sha256:b919931b2c93615c9027440ebc0f435dd3afeeb7fa104fa75d24606e1ffacc0e",
+            "requestBytes": 536
+          },
+          "over16KiB": {
+            "accepted": 300,
+            "actualStatus": "Accepted",
+            "expectedStatus": "Accepted",
+            "faultRef": null,
+            "inputSHA": "sha256:4a60c5c5454daffb6b747b62e95f4d00c50265a0560e5716e4a4528d8c189b90",
+            "module": "Batch",
+            "outputSHA": "sha256:4d42b2e421fd23cf0b92e37e5d3f3b06bd919b369be24680f1eb82f00c5eac65",
+            "requestBytes": 21704
+          },
+          "shapeBeforeDuplicate": {
+            "accepted": 0,
+            "actualStatus": "Shape",
+            "expectedStatus": "Shape",
+            "faultRef": 0,
+            "inputSHA": "sha256:16db9612e76f850febd240d945f26820a8da9ad4007c69a01da752d24e2824d9",
+            "module": "X",
+            "outputSHA": "sha256:1dc04c1c8661330ccbe016a15936e49ba6ce9fff4dc0a8e23bce62fdde8ef5ff",
+            "requestBytes": 240
+          }
+        },
+        "T5": {
+          "atBoolean": {
+            "actual": "SH3WireReference",
+            "detail": "failure prefix",
+            "expected": "SH3WireReference",
+            "stage": "sh3-wire"
+          },
+          "atFloat": {
+            "actual": "SH3WireReference",
+            "detail": "failure prefix",
+            "expected": "SH3WireReference",
+            "stage": "sh3-wire"
+          },
+          "badPadding": {
+            "actual": "SH3WireFrame",
+            "detail": "name length or padding",
+            "expected": "SH3WireFrame",
+            "stage": "sh3-wire",
+            "suppliedSHA": "sha256:dedd408b092f9a1e5df00aeabd63e0bd657380cc02b4d85c042ada1732a49381"
+          },
+          "bytesOverflow": {
+            "actual": "SH3WireOverflow",
+            "detail": "byte count",
+            "expected": "SH3WireOverflow",
+            "stage": "sh3-wire"
+          },
+          "entryBudget": {
+            "actualExit": 66,
+            "expectedExit": 66,
+            "stdoutBytes": 0,
+            "suppliedSHA": "sha256:a73c00558e86d86b49b179c785b8d74907e5ba2ac694255442e3e2ee735b5f80"
+          },
+          "extraWord": {
+            "actualExit": 65,
+            "expectedExit": 65,
+            "stdoutBytes": 336,
+            "suppliedSHA": "sha256:ec25062a7e76c3a9eb50ac625bd06d5af6450c0ccd81bad1a673b102a471fb9d"
+          },
+          "foreignRef": {
+            "actual": "SH3WireReference",
+            "detail": "source ordinal",
+            "expected": "SH3WireReference",
+            "stage": "sh3-wire",
+            "suppliedSHA": "sha256:3b5208450a8fcc811a1ff68db413680308150b62f613e489853e5a2137f1e924"
+          },
+          "hostBudget": {
+            "actual": "SH3WireBudget",
+            "detail": "entry capacity",
+            "expected": "SH3WireBudget",
+            "stage": "sh3-wire"
+          },
+          "hostMemoryDiagnostic": {
+            "actual": "SH3IndexMemory",
+            "detail": 67,
+            "expected": "SH3IndexMemory",
+            "stage": "sh3-wire"
+          },
+          "invalidCount": {
+            "actualExit": 66,
+            "expectedExit": 66,
+            "stdoutBytes": 0,
+            "suppliedSHA": "sha256:40af50634cab0b1b1cdf86438d42804f528b106f2b52d189a18339da9ce9450d"
+          },
+          "kernelMemoryExhaustion": {
+            "actualExit": 67,
+            "expectedExit": 67,
+            "inputSHA": "sha256:8a6b62a95dc0d282e51046b0a0353d7f02173e47d41f6c891b3646e3575bc32d",
+            "limitBytes": 65536,
+            "stdoutBytes": 0
+          },
+          "missing": {
+            "actual": "SH3WireFrame",
+            "detail": "reply length",
+            "expected": "SH3WireFrame",
+            "stage": "sh3-wire",
+            "suppliedSHA": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "omittedLast": {
+            "actual": "SH3WireReference",
+            "detail": "incomplete accepted index",
+            "expected": "SH3WireReference",
+            "stage": "sh3-wire",
+            "suppliedSHA": "sha256:ce45816958f93ca89f0f9f8921691e03a412d4f4bdc2c1ed9705ac16ff172c9b"
+          },
+          "ordinalBoolean": {
+            "actual": "SH3WireReference",
+            "detail": "source ordinal",
+            "expected": "SH3WireReference",
+            "stage": "sh3-wire"
+          },
+          "ordinalFloat": {
+            "actual": "SH3WireReference",
+            "detail": "source ordinal",
+            "expected": "SH3WireReference",
+            "stage": "sh3-wire"
+          },
+          "overflow": {
+            "actual": "SH3WireOverflow",
+            "detail": "record count",
+            "expected": "SH3WireOverflow",
+            "stage": "sh3-wire"
+          },
+          "oversized": {
+            "actual": "SH3WireFrame",
+            "detail": "reply length",
+            "expected": "SH3WireFrame",
+            "stage": "sh3-wire",
+            "suppliedSHA": "sha256:bf25ad800550716a4bd7d959ea812b89ab3ab3b15b81400df8393f1ce7945aab"
+          },
+          "partialRequest": {
+            "actualExit": 64,
+            "expectedExit": 64,
+            "stdoutBytes": 336,
+            "suppliedSHA": "sha256:f9e2bf8a4421e0b0a4e0bfd44d80a42ffd9fe665df8494444eb7b402a85f41c8"
+          },
+          "refBoolean": {
+            "actual": "SH3WireReference",
+            "detail": "source ordinal",
+            "expected": "SH3WireReference",
+            "stage": "sh3-wire"
+          },
+          "refFloat": {
+            "actual": "SH3WireReference",
+            "detail": "source ordinal",
+            "expected": "SH3WireReference",
+            "stage": "sh3-wire"
+          },
+          "renumberedOrder": {
+            "actual": "SH3WireReference",
+            "detail": "source ordinal",
+            "expected": "SH3WireReference",
+            "stage": "sh3-wire",
+            "suppliedSHA": "sha256:811f462e9f9473ff55890626e506bcffe38718ab17060179cf91d948fd3a9979"
+          },
+          "renumberedReferences": {
+            "actual": "SH3WireReference",
+            "detail": "declaration key",
+            "expected": "SH3WireReference",
+            "stage": "sh3-wire",
+            "suppliedSHA": "sha256:661a58d4003ebb6619b2173fe9a7bea71a173f9c68cb2fb9400d7d27bd124dcd"
+          },
+          "reordered": {
+            "actual": "SH3WireOrder",
+            "detail": "insertion ordinal",
+            "expected": "SH3WireOrder",
+            "stage": "sh3-wire",
+            "suppliedSHA": "sha256:dadf510553e18e7ff52dc38b483f09d63e6b4989f94738d52b3c12d27c5b4059"
+          },
+          "repeated": {
+            "actual": "SH3WireOrder",
+            "detail": "insertion ordinal",
+            "expected": "SH3WireOrder",
+            "stage": "sh3-wire",
+            "suppliedSHA": "sha256:0b754fe2f4569ffe85dac3a8d7054441363d5f1f3394207facf318339dd1059f"
+          },
+          "timeout": {
+            "actual": "SH3WireTimeout",
+            "detail": "index transaction",
+            "expected": "SH3WireTimeout",
+            "stage": "sh3-wire"
+          },
+          "truncated": {
+            "actual": "SH3WireFrame",
+            "detail": "reply length",
+            "expected": "SH3WireFrame",
+            "stage": "sh3-wire",
+            "suppliedSHA": "sha256:e9d68b077b1ffdb677d705331d9873a14042d608d8c32c0747ac0437ec080f50"
+          },
+          "unknownVersion": {
+            "actualExit": 65,
+            "expectedExit": 65,
+            "stdoutBytes": 0,
+            "suppliedSHA": "sha256:b2f89a2c6cd095f8ec2a5ec977dcbcdaba432bdf184a9623e66b9f92be5ff369"
+          },
+          "wrongKind": {
+            "actual": "SH3WireReference",
+            "detail": "declaration kind or phase",
+            "expected": "SH3WireReference",
+            "stage": "sh3-wire",
+            "suppliedSHA": "sha256:f40dd66ece18ccca22e046e718f7f03c56b96c35ed6fd5022fb0237f8fac6e8a"
+          },
+          "wrongOwner": {
+            "actual": "SH3WireReference",
+            "detail": "module identity",
+            "expected": "SH3WireReference",
+            "stage": "sh3-wire",
+            "suppliedSHA": "sha256:3d072be97369f729592655a2b54461010d5e02be2135e78ac6e305368c8f1d04"
+          }
+        },
+        "admissionID": "sha256:a88bf804a7955b9309a6aa188f41c9f6d8e70c03827dd137c94b9c552f4b9604",
+        "descriptorBalance": 0,
+        "elfHash": "sha256:61b1e82f4321426a760b25cca2f6f8384820fb4970f8bd857c8a4ca8ace5b9d0",
+        "independentReceiptChecks": {
+          "mutations": {
+            "resealedIncomingContext": {
+              "actual": "SH3IndexIdentity",
+              "expected": "SH3IndexIdentity",
+              "item": "incoming namespace",
+              "receiptSHA": "sha256:6d55c6cab79b3abebdff4fe4b709fd0bdcd1dd2a2efa5db766d33d5b1636305b",
+              "stage": "consistency"
+            },
+            "resealedResultBoolean": {
+              "actual": "SH3IndexIdentity",
+              "expected": "SH3IndexIdentity",
+              "item": "published definitions",
+              "receiptSHA": "sha256:4d1d29885dee1e3ab776bbed3527bceb237bce18f361aa22ee91e832533c415b",
+              "stage": "consistency"
+            },
+            "resealedResultFloat": {
+              "actual": "SH3IndexIdentity",
+              "expected": "SH3IndexIdentity",
+              "item": "published definitions",
+              "receiptSHA": "sha256:a647cac90ad6644b4d2d4a161086e3b15dd173e073e0df1fee1bdd04690c2363",
+              "stage": "consistency"
+            }
+          },
+          "ordinaryPlanMatched": true,
+          "originalReceipt": "sha256:8562271e1cba6ae0390c527f2b1887475b2bb16df5325a830b62bb8172aac9cf"
+        },
+        "interface": "AURA.SH3.DefinitionIndex/1",
+        "recoveredOutput": "sha256:18ae9f72154dbee6feb0076c0cfae95067363e9c852268346b6f1caf7cd88bf3",
+        "status": "Accepted"
+      }
+    }
+  },
+  "environment": {
+    "HOME": "/home/sansa",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "PATH": "/usr/bin:/bin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONHASHSEED": "11"
+  },
+  "format": "AURA.SH3.Qualification/1",
+  "groups": {
+    "T1": {
+      "actual": "Passed",
+      "expected": "fd leak and insertion-order defect measured before and after",
+      "observations": [
+        "admission",
+        "order"
+      ]
+    },
+    "T2": {
+      "actual": "Passed",
+      "expected": "pinned Core1 ELF returns exact indexes from different inputs",
+      "observations": [
+        "prepare",
+        "wire",
+        "vectors"
+      ]
+    },
+    "T3": {
+      "actual": "Passed",
+      "expected": "14 historical first outcomes and actual insertion prefixes, including late failures",
+      "observations": [
+        "historicalCases",
+        "matrix"
+      ]
+    },
+    "T4": {
+      "actual": "Passed",
+      "expected": "offline legacy poison, downstream object identities, plan, SIR and historical R11 execution",
+      "observations": [
+        "products",
+        "review"
+      ]
+    },
+    "T5": {
+      "actual": "Passed",
+      "expected": "ordering/reference/budget/transport failures and next successful invocation",
+      "observations": [
+        "wire",
+        "order",
+        "products"
+      ]
+    },
+    "T6": {
+      "actual": "Passed",
+      "expected": "role-specific owner admission, sealed executable and explicit refusal",
+      "observations": [
+        "admission"
+      ]
+    },
+    "T7": {
+      "actual": "Passed",
+      "expected": "external pinned R16, separate index/receipt/object/image mutations, previous usable publication",
+      "observations": [
+        "products",
+        "review"
+      ]
+    },
+    "T8": {
+      "actual": "Passed",
+      "expected": "current ordinary, SH2, public R17 edit, refusal and conflict plus original SH2 qualification",
+      "observations": [
+        "r17",
+        "products",
+        "historicalSH2",
+        "sh2Golden",
+        "sh2Boundary"
+      ]
+    },
+    "T9": {
+      "actual": "Passed",
+      "expected": "exact products twice from clean directories, repeat, historical comparison and deterministic failure",
+      "observations": [
+        "products",
+        "matrix"
+      ]
+    }
+  },
+  "kernel": "6.18.40.1-microsoft-standard-WSL2",
+  "libc": "glibc 2.43",
+  "os": "Ubuntu 26.04.1 LTS",
+  "pins": {
+    "golden": "sha256:2f57f3e21d8e9ab09a1373319a223afc5c2d89abf300f29b0bf3d023f8efe667",
+    "owner": "sha256:874b966690edbc3953430687af12e269499374025865284cb79cdd348d50fad3",
+    "products": "sha256:19c82cfd37b5c49543fd5651941c9697d0e192a3eabc2d885dba97b01af12f01"
+  },
+  "status": "Accepted",
+  "target": "linux-x86_64-sysv",
+  "tools": {
+    "as": "GNU assembler (GNU Binutils for Ubuntu) 2.46",
+    "bwrap": "bubblewrap 0.11.1",
+    "cc": "cc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+    "git": "git version 2.53.0",
+    "ld": "GNU ld (GNU Binutils for Ubuntu) 2.46",
+    "objdump": "GNU objdump (GNU Binutils for Ubuntu) 2.46",
+    "python3": "Python 3.14.4",
+    "readelf": "GNU readelf (GNU Binutils for Ubuntu) 2.46"
+  }
+}

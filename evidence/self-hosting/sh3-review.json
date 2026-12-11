@@ -1,0 +1,399 @@
+{
+  "commands": [
+    {
+      "actual": "SH3TestLegacyRegistration",
+      "command": [
+        "sh",
+        "aura",
+        "build",
+        "/mnt/c/Projects/AURA/examples/physical-memory/project.cj1",
+        "--output",
+        "/tmp/sh3-review-4kiwspew/pmm"
+      ],
+      "exit": 1,
+      "expected": "SH3TestLegacyRegistration",
+      "injection": "poison"
+    },
+    {
+      "actual": "Accepted",
+      "command": [
+        "sh",
+        "aura",
+        "build",
+        "/mnt/c/Projects/AURA/examples/physical-memory/project.cj1",
+        "--output",
+        "/tmp/sh3-review-4kiwspew/pmm",
+        "--sh3-index",
+        "/mnt/c/Projects/AURA/build/core1/sh3/trusted/index"
+      ],
+      "exit": 0,
+      "expected": "Accepted",
+      "injection": "poison"
+    },
+    {
+      "actual": "Accepted",
+      "command": [
+        "sh",
+        "aura",
+        "verify",
+        "/tmp/sh3-review-4kiwspew/pmm",
+        "--source",
+        "/mnt/c/Projects/AURA/examples/physical-memory/project.cj1",
+        "--build-id",
+        "sha256:57ca7ab3f136a059e332758af1475e7523522654ef2ec241c211879a84800603"
+      ],
+      "exit": 0,
+      "expected": "Accepted"
+    },
+    {
+      "actual": "DuplicateDefinition",
+      "command": [
+        "sh",
+        "aura",
+        "build",
+        "/tmp/sh3-review-4kiwspew/mixed-case/project.cj1",
+        "--output",
+        "/tmp/sh3-review-4kiwspew/pmm",
+        "--sh3-index",
+        "/mnt/c/Projects/AURA/build/core1/sh3/trusted/index"
+      ],
+      "exit": 1,
+      "expected": "DuplicateDefinition",
+      "injection": "poison"
+    },
+    {
+      "actual": "SH3WireReference",
+      "command": [
+        "sh",
+        "aura",
+        "build",
+        "/mnt/c/Projects/AURA/examples/physical-memory/project.cj1",
+        "--output",
+        "/tmp/sh3-review-4kiwspew/pmm",
+        "--sh3-index",
+        "/mnt/c/Projects/AURA/build/core1/sh3/trusted/index"
+      ],
+      "exit": 1,
+      "expected": "SH3WireReference",
+      "injection": "swap"
+    },
+    {
+      "actual": "Accepted",
+      "command": [
+        "sh",
+        "aura",
+        "verify",
+        "/tmp/sh3-review-4kiwspew/pmm",
+        "--source",
+        "/mnt/c/Projects/AURA/examples/physical-memory/project.cj1",
+        "--build-id",
+        "sha256:57ca7ab3f136a059e332758af1475e7523522654ef2ec241c211879a84800603"
+      ],
+      "exit": 0,
+      "expected": "Accepted"
+    }
+  ],
+  "findings": [
+    {
+      "area": "Analysis.__init__ with scalar-fp",
+      "defect": "scalar_fp.register shadowed the native registration callback",
+      "fix": "Keep scalar registration distinct from the per-module callback; exercise F64 name in active profile",
+      "regression": "tests/core1/sh3_order.py:extended_profile"
+    },
+    {
+      "area": "terminal index diagnostics",
+      "defect": "flipping one reply word between Content and DuplicateDefinition preserved a valid-looking reference",
+      "fix": "validate the single reported failure against the live namespace after installing its prefix",
+      "observedBefore": [
+        "false DuplicateDefinition for a fresh name",
+        "false InvalidCore1CJ1 for an occupied name"
+      ],
+      "regression": "tests/core1/sh3_order.py"
+    }
+  ],
+  "format": "AURA.SH3.IndependentReview/1",
+  "observations": {
+    "afterMixedDefect": {
+      "bundleHash": "sha256:f3dac350bc051d2e5a6963310a72559fa23de8f80d9f04ae1f98ef509ef4cbf5",
+      "current": "57ca7ab3f136a059e332758af1475e7523522654ef2ec241c211879a84800603",
+      "elfHash": "sha256:4fd7655c9e4c314030c32937fe3f7baa92c79f423cd422a57bebf037dca0347e",
+      "files": 19,
+      "publishedLinks": {
+        "pmm": "pmm.artifacts/current/image",
+        "pmm.build": "pmm.artifacts/current/ir",
+        "pmm.manifest.json": "pmm.artifacts/current/manifest.json"
+      },
+      "storeEntries": [
+        ".aura-r2",
+        "57ca7ab3f136a059e332758af1475e7523522654ef2ec241c211879a84800603",
+        "current"
+      ]
+    },
+    "afterPermutation": {
+      "bundleHash": "sha256:f3dac350bc051d2e5a6963310a72559fa23de8f80d9f04ae1f98ef509ef4cbf5",
+      "current": "57ca7ab3f136a059e332758af1475e7523522654ef2ec241c211879a84800603",
+      "elfHash": "sha256:4fd7655c9e4c314030c32937fe3f7baa92c79f423cd422a57bebf037dca0347e",
+      "files": 19,
+      "publishedLinks": {
+        "pmm": "pmm.artifacts/current/image",
+        "pmm.build": "pmm.artifacts/current/ir",
+        "pmm.manifest.json": "pmm.artifacts/current/manifest.json"
+      },
+      "storeEntries": [
+        ".aura-r2",
+        "57ca7ab3f136a059e332758af1475e7523522654ef2ec241c211879a84800603",
+        "current"
+      ]
+    },
+    "archivedRunBeforeAndAfter": {
+      "exit": 0,
+      "inputHash": "sha256:16499b10c4f3feec4836cd4c27008c2129e209dee3d0d352aadae81933c9939d",
+      "oracle": "evidence/core1/r11-build-manifest.json#archivedRun",
+      "outputHash": "sha256:3173262d1d85345b8473883de764b1ff959d50fba4e95a6c45bfcf486e37b074"
+    },
+    "before": {
+      "bundleHash": "sha256:f3dac350bc051d2e5a6963310a72559fa23de8f80d9f04ae1f98ef509ef4cbf5",
+      "current": "57ca7ab3f136a059e332758af1475e7523522654ef2ec241c211879a84800603",
+      "elfHash": "sha256:4fd7655c9e4c314030c32937fe3f7baa92c79f423cd422a57bebf037dca0347e",
+      "files": 19,
+      "publishedLinks": {
+        "pmm": "pmm.artifacts/current/image",
+        "pmm.build": "pmm.artifacts/current/ir",
+        "pmm.manifest.json": "pmm.artifacts/current/manifest.json"
+      },
+      "storeEntries": [
+        ".aura-r2",
+        "57ca7ab3f136a059e332758af1475e7523522654ef2ec241c211879a84800603",
+        "current"
+      ]
+    },
+    "component": "sha256:a88bf804a7955b9309a6aa188f41c9f6d8e70c03827dd137c94b9c552f4b9604",
+    "externalVerifyBeforeAndAfter": {
+      "artifactHash": "sha256:4fd7655c9e4c314030c32937fe3f7baa92c79f423cd422a57bebf037dca0347e",
+      "buildID": "sha256:57ca7ab3f136a059e332758af1475e7523522654ef2ec241c211879a84800603",
+      "diagnostics": [],
+      "root": "sha256:baa813aef4d2a5eaec38b9dd12d410089cfc4cc5f8f668e7160623bb71616092",
+      "stage": "verify",
+      "stages": [
+        "link",
+        "lowering",
+        "native-validation",
+        "objects",
+        "reader",
+        "resolve",
+        "semantic",
+        "sir"
+      ],
+      "status": "Accepted"
+    },
+    "mixedDefect": {
+      "code": "DuplicateDefinition",
+      "detail": "mapCode",
+      "expected": {
+        "code": "DuplicateDefinition",
+        "detail": "mapCode",
+        "lastAccepted": "frontend",
+        "reason": "DuplicateDefinition",
+        "stage": "semantic"
+      },
+      "firstConflict": 11,
+      "lastAccepted": "frontend",
+      "moduleSHA": "sha256:f5df354f9503fdfc330d8c84099a63b3560e0c2431bdd83e9454385e5c4cc3f0",
+      "nativeStatus": "DuplicateDefinition",
+      "prefix": [
+        {
+          "key": "MapWindow",
+          "kind": "type",
+          "ordinal": 0,
+          "qualified": "memoryMap.MapWindow",
+          "ref": 0
+        },
+        {
+          "key": "MapEntry",
+          "kind": "type",
+          "ordinal": 1,
+          "qualified": "memoryMap.MapEntry",
+          "ref": 1
+        },
+        {
+          "key": "MapRun",
+          "kind": "type",
+          "ordinal": 2,
+          "qualified": "memoryMap.MapRun",
+          "ref": 2
+        },
+        {
+          "key": "MapStatus",
+          "kind": "type",
+          "ordinal": 3,
+          "qualified": "memoryMap.MapStatus",
+          "ref": 3
+        },
+        {
+          "key": "mapCode",
+          "kind": "function",
+          "ordinal": 4,
+          "qualified": "memoryMap.mapCode",
+          "ref": 4
+        },
+        {
+          "key": "mapWindowStatus",
+          "kind": "function",
+          "ordinal": 5,
+          "qualified": "memoryMap.mapWindowStatus",
+          "ref": 5
+        },
+        {
+          "key": "mapEarlier",
+          "kind": "function",
+          "ordinal": 6,
+          "qualified": "memoryMap.mapEarlier",
+          "ref": 6
+        },
+        {
+          "key": "mapSort",
+          "kind": "function",
+          "ordinal": 7,
+          "qualified": "memoryMap.mapSort",
+          "ref": 7
+        },
+        {
+          "key": "mapAppend",
+          "kind": "function",
+          "ordinal": 8,
+          "qualified": "memoryMap.mapAppend",
+          "ref": 8
+        },
+        {
+          "key": "mapNormalize",
+          "kind": "function",
+          "ordinal": 9,
+          "qualified": "memoryMap.mapNormalize",
+          "ref": 9
+        },
+        {
+          "key": "mapPopulate",
+          "kind": "function",
+          "ordinal": 10,
+          "qualified": "memoryMap.mapPopulate",
+          "ref": 10
+        }
+      ],
+      "stage": "semantic"
+    },
+    "nativeRegistrationOfOtherModules": [
+      "buddy",
+      "console"
+    ],
+    "nativeReplyHash": "sha256:12a7358fc9fed0de217718b45b8365fad0c507014d690597b2866f0fd6de2a01",
+    "nextModuleReadRows": [
+      {
+        "key": "MapWindow",
+        "kind": "type",
+        "ordinal": 0,
+        "qualified": "memoryMap.MapWindow",
+        "ref": 0
+      },
+      {
+        "key": "MapEntry",
+        "kind": "type",
+        "ordinal": 1,
+        "qualified": "memoryMap.MapEntry",
+        "ref": 1
+      },
+      {
+        "key": "MapRun",
+        "kind": "type",
+        "ordinal": 2,
+        "qualified": "memoryMap.MapRun",
+        "ref": 2
+      },
+      {
+        "key": "MapStatus",
+        "kind": "type",
+        "ordinal": 3,
+        "qualified": "memoryMap.MapStatus",
+        "ref": 3
+      },
+      {
+        "key": "mapCode",
+        "kind": "function",
+        "ordinal": 4,
+        "qualified": "memoryMap.mapCode",
+        "ref": 4
+      },
+      {
+        "key": "mapWindowStatus",
+        "kind": "function",
+        "ordinal": 5,
+        "qualified": "memoryMap.mapWindowStatus",
+        "ref": 5
+      },
+      {
+        "key": "mapEarlier",
+        "kind": "function",
+        "ordinal": 6,
+        "qualified": "memoryMap.mapEarlier",
+        "ref": 6
+      },
+      {
+        "key": "mapSort",
+        "kind": "function",
+        "ordinal": 7,
+        "qualified": "memoryMap.mapSort",
+        "ref": 7
+      },
+      {
+        "key": "mapAppend",
+        "kind": "function",
+        "ordinal": 8,
+        "qualified": "memoryMap.mapAppend",
+        "ref": 8
+      },
+      {
+        "key": "mapNormalize",
+        "kind": "function",
+        "ordinal": 9,
+        "qualified": "memoryMap.mapNormalize",
+        "ref": 9
+      },
+      {
+        "key": "mapPopulate",
+        "kind": "function",
+        "ordinal": 10,
+        "qualified": "memoryMap.mapPopulate",
+        "ref": 10
+      }
+    ],
+    "ordinaryRegistration": [
+      "buddy",
+      "memoryMap"
+    ],
+    "permutation": {
+      "actual": {
+        "code": "SH3WireReference",
+        "detail": "declaration key",
+        "reason": "SH3WireReference",
+        "sh3Invocation": "started",
+        "stage": "sh3-wire"
+      },
+      "expected": "SH3WireReference",
+      "mode": "swap two returned records and renumber both positions"
+    },
+    "saturatedNamespace": {
+      "count": 4096,
+      "expectedCount": 4096,
+      "inputHash": "sha256:8c1a0b4d96b55070ffbfbb9a7746caa9bc9c9ec28680fe9689f139a3fe83449f",
+      "keyBytes": 48,
+      "outputHash": "sha256:55e9fd17c551586013455d5197a90d3913b847425c104fdc5d1f3fd1d782052c"
+    },
+    "trustSource": "evidence/self-hosting/sh3-products.json#indexed.buildID",
+    "trustedBuildID": "sha256:57ca7ab3f136a059e332758af1475e7523522654ef2ec241c211879a84800603",
+    "verifiedPlanAndSIR": {
+      "semantic-plan.json": "sha256:824ab0c9be7cbb865ce6352b12f35ea63911c5b725c828e68e953ef99cf467f2",
+      "sir.json": "sha256:583e7758feefc6a4af6a62a1e20f45d74409a0a93227ac19ef5f47156527758f"
+    }
+  },
+  "reviewScope": "Independent review of index algorithm, semantic consumer, producer integration and R16 publication",
+  "status": "Accepted"
+}
